@@ -1,5 +1,5 @@
 # Multi-site analysis: cluster analysis, ordination and group tests
-# R script exported from FieldClass v1.31 on 2026-12-01.
+# R script exported from FieldClass v1.32 on 2026-12-01.
 # It repeats the analysis with R and the package vegan and then compares R's results with the app's.
 #
 # Files: keep this script in the same folder as community.csv, sites.csv.
@@ -111,7 +111,7 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # of similarities (ANOSIM; Clarke 1993). Homogeneity of multivariate dispersion was checked with
 # PERMDISP (Anderson 2006), using distances to group spatial medians. Environmental variables
 # (Depth_cm, Veg_cover_pct, Shade_pct) were fitted to the NMDS ordination as vectors, with
-# significance assessed by 999 permutations. Analyses were carried out in FieldClass v1.31 (Jana
+# significance assessed by 999 permutations. Analyses were carried out in FieldClass v1.32 (Jana
 # 2026). All reported values can be reproduced with the R script exported from the app, which uses
 # R (R Core Team 2024) and the package vegan (Oksanen et al.).
 #
@@ -123,7 +123,7 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # Clarke, K.R. (1993) Non-parametric multivariate analyses of changes in community structure.
 # Australian Journal of Ecology 18: 117–143.
 # Jana, P.K. (2026) FieldClass: an offline workspace for biology research and teaching, version
-# 1.31 [software]. https://github.com/shripkj-stack/fieldclass
+# 1.32 [software]. Zenodo. https://doi.org/10.5281/zenodo.24728988
 # Kruskal, J.B. (1964) Nonmetric multidimensional scaling: a numerical method. Psychometrika 29:
 # 115–129.
 # Legendre, P. & Legendre, L. (2012) Numerical Ecology, 3rd English edn. Elsevier, Amsterdam.

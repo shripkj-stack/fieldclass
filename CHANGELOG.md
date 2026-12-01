@@ -1,7 +1,10 @@
 # Changelog
 
+## 1.33 — 2026-12-02
+- Citation uses the all-versions DOI [10.5281/zenodo.24728987](https://doi.org/10.5281/zenodo.24728987), which always resolves to the latest version. Each release also has its own version DOI on Zenodo.
+
 ## 1.32 — 2026-12-02
-- Citable with DOI [10.5281/zenodo.24728988](https://doi.org/10.5281/zenodo.24728988): added to the README, CITATION.cff and the app's own citation in every Methods text.
+- DOI added to the README, CITATION.cff and the app's own citation in every Methods text.
 
 ## 1.31 — 2026-12-02
 - Renamed to **FieldClass** (formerly Biology Research & Teaching Desktop). Workspaces, backups and question files from earlier versions keep working.
