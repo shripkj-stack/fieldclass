@@ -1,0 +1,38 @@
+
+	Kruskal-Wallis rank sum test
+
+data:  y by group
+Kruskal-Wallis chi-squared = 15.948, df = 3, p-value = 0.001162
+
+  .y. group1 group2 n1 n2  statistic            p        p.adj p.adj.signif
+1   y      A      B  6  5  2.4756319 1.330006e-02 0.0665003213           ns
+2   y      A      C  6  5 -1.6459606 9.977186e-02 0.2065892066           ns
+3   y      A      D  6  5  0.5754171 5.650092e-01 0.5650092198           ns
+4   y      B      C  5  5 -3.9461244 7.942637e-05 0.0004765582          ***
+5   y      B      D  5  5 -1.8193171 6.886307e-02 0.2065892066           ns
+6   y      C      D  5  5  2.1268073 3.343610e-02 0.1337443927           ns
+   B    C    D    A 
+ "a"  "b" "ab" "ab" 
+
+Comparison with Biology Research & Teaching Desktop:
+  Mean of A                                    R: 13.83333       app: 13.83333       MATCH
+  Mean of B                                    R: 19             app: 19             MATCH
+  Mean of C                                    R: 11             app: 11             MATCH
+  Mean of D                                    R: 14.6           app: 14.6           MATCH
+  Kruskal-Wallis H                             R: 15.94813       app: 15.94813       MATCH
+  Kruskal-Wallis p                             R: 0.001162092    app: 0.001162092    MATCH
+  B - A: z                                     R: 2.475632       app: 2.475632       MATCH
+  B - A: adjusted p                            R: 0.06650032     app: 0.06650032     MATCH
+  C - A: z                                     R: -1.645961      app: -1.645961      MATCH
+  C - A: adjusted p                            R: 0.2065892      app: 0.2065892      MATCH
+  D - A: z                                     R: 0.5754171      app: 0.5754171      MATCH
+  D - A: adjusted p                            R: 0.5650092      app: 0.5650092      MATCH
+  C - B: z                                     R: -3.946124      app: -3.946124      MATCH
+  C - B: adjusted p                            R: 0.0004765582   app: 0.0004765582   MATCH
+  D - B: z                                     R: -1.819317      app: -1.819317      MATCH
+  D - B: adjusted p                            R: 0.2065892      app: 0.2065892      MATCH
+  D - C: z                                     R: 2.126807       app: 2.126807       MATCH
+  D - C: adjusted p                            R: 0.1337444      app: 0.1337444      MATCH
+All 18 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024) with rstatix 0.7.2, multcompView 0.1.9.

@@ -1,0 +1,39 @@
+
+	One-way analysis of means (not assuming equal variances)
+
+data:  y and group
+F = 8.3328, num df = 3.000, denom df = 10.037, p-value = 0.004459
+
+  .y. group1 group2  estimate   conf.low conf.high p.adj p.adj.signif
+1   y      A      B  2.333333  -7.609947 12.276614 0.840           ns
+2   y      A      C -4.952381 -16.327052  6.422290 0.573           ns
+3   y      A      D -2.066667 -12.055522  7.922189 0.876           ns
+4   y      B      C -7.285714 -16.244237  1.672809 0.112           ns
+5   y      B      D -4.400000  -7.256905 -1.543095 0.006           **
+6   y      C      D  2.885714  -6.076796 11.848225 0.707           ns
+   B    C    D    A 
+ "a" "ab"  "b" "ab" 
+
+Comparison with Biology Research & Teaching Desktop:
+  Mean of A                                    R: 16.66667       app: 16.66667       MATCH
+  Mean of B                                    R: 19             app: 19             MATCH
+  Mean of C                                    R: 11.71429       app: 11.71429       MATCH
+  Mean of D                                    R: 14.6           app: 14.6           MATCH
+  Welch F                                      R: 8.332755       app: 8.332755       MATCH
+  Welch denominator df                         R: 10.03682       app: 10.03682       MATCH
+  Welch p                                      R: 0.004458979    app: 0.004458979    MATCH
+  B - A: difference                            R: 2.333333       app: 2.333333       MATCH
+  B - A: adjusted p                            R: 0.8397614      app: 0.8397614      MATCH
+  C - A: difference                            R: -4.952381      app: -4.952381      MATCH
+  C - A: adjusted p                            R: 0.5734643      app: 0.5734643      MATCH
+  D - A: difference                            R: -2.066667      app: -2.066667      MATCH
+  D - A: adjusted p                            R: 0.8756027      app: 0.8756027      MATCH
+  C - B: difference                            R: -7.285714      app: -7.285714      MATCH
+  C - B: adjusted p                            R: 0.1115952      app: 0.1115952      MATCH
+  D - B: difference                            R: -4.4           app: -4.4           MATCH
+  D - B: adjusted p                            R: 0.005639399    app: 0.005639399    MATCH
+  D - C: difference                            R: 2.885714       app: 2.885714       MATCH
+  D - C: adjusted p                            R: 0.7070697      app: 0.7070697      MATCH
+All 19 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024) with rstatix 0.7.2, multcompView 0.1.9.

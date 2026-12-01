@@ -1,0 +1,62 @@
+ Family: poisson  ( log )
+Formula:          
+Eggs_inserted ~ Substrate + Temp_C + offset(log(Minutes)) + (1 |  
+    Pond/Female)
+Data: d
+
+     AIC      BIC   logLik deviance df.resid 
+   857.1    877.9   -422.5    845.1      234 
+
+Random effects:
+
+Conditional model:
+ Groups      Name        Variance Std.Dev.
+ Female:Pond (Intercept) 0.06908  0.2628  
+ Pond        (Intercept) 0.18880  0.4345  
+Number of obs: 240, groups:  Female:Pond, 60; Pond, 8
+
+Conditional model:
+                         Estimate Std. Error z value Pr(>|z|)    
+(Intercept)              -4.81521    0.54392  -8.853  < 2e-16 ***
+SubstrateFloating leaf   -0.76093    0.10791  -7.052 1.77e-12 ***
+SubstrateSubmerged plant -1.20106    0.13196  -9.102  < 2e-16 ***
+Temp_C                    0.10686    0.01765   6.053 1.42e-09 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Single term deletions
+
+Model:
+Eggs_inserted ~ Substrate + Temp_C + offset(log(Minutes)) + (1 | 
+    Pond/Female)
+          Df    AIC     LRT  Pr(>Chi)    
+<none>       857.06                      
+Substrate  2 985.70 132.641 < 2.2e-16 ***
+Temp_C     1 891.33  36.277 1.711e-09 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+# R2 for Mixed Models
+
+  Conditional R2: 0.216
+     Marginal R2: 0.124
+Nakagawa R2 (app method): marginal 0.3757, conditional 0.6540
+
+Comparison with Biology Research & Teaching Desktop:
+  (Intercept): estimate                        R: -4.815212      app: -4.815212      MATCH
+  (Intercept): SE                              R: 0.5439228      app: 0.5439222      MATCH
+  SubstrateFloating leaf: estimate             R: -0.7609315     app: -0.7609313     MATCH
+  SubstrateFloating leaf: SE                   R: 0.1079051      app: 0.1079051      MATCH
+  SubstrateSubmerged plant: estimate           R: -1.201061      app: -1.201061      MATCH
+  SubstrateSubmerged plant: SE                 R: 0.1319574      app: 0.1319574      MATCH
+  Temp_C: estimate                             R: 0.1068618      app: 0.1068618      MATCH
+  Temp_C: SE                                   R: 0.01765407     app: 0.01765405     MATCH
+  SD of random intercept (Pond)                R: 0.4345152      app: 0.4345153      MATCH
+  SD of random intercept (Female (within Pond)) R: 0.2628239      app: 0.2628239      MATCH
+  Log-likelihood                               R: -422.5278      app: -422.5278      MATCH
+  Marginal R2 (Nakagawa, app method)           R: 0.3757427      app: 0.3757426      MATCH
+  Conditional R2 (Nakagawa, app method)        R: 0.6539872      app: 0.6539872      MATCH
+All 13 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024) with glmmTMB 1.1.8, performance 0.10.8.
+Warning message:
+mu of 0.1 is too close to zero, estimate of random effect variances may
+  be unreliable. 

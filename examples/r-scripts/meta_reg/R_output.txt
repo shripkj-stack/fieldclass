@@ -1,0 +1,43 @@
+
+Mixed-Effects Model (k = 8; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0.0064 (SE = 0.0339)
+tau (square root of estimated tau^2 value):             0.0800
+I^2 (residual heterogeneity / unaccounted variability): 11.40%
+H^2 (unaccounted variability / sampling variability):   1.13
+R^2 (amount of heterogeneity accounted for):            5.52%
+
+Test for Residual Heterogeneity:
+QE(df = 5) = 4.9550, p-val = 0.4214
+
+Test of Moderators (coefficients 2:3):
+F(df1 = 2, df2 = 5) = 1.7943, p-val = 0.2586
+
+Model Results:
+
+                estimate       se     tval  df    pval     ci.lb    ci.ub    
+intrcpt           6.5406  30.3528   0.2155   5  0.8379  -71.4838  84.5649    
+Year             -0.0030   0.0151  -0.1999   5  0.8495   -0.0417   0.0357    
+ModeratorField   -0.3264   0.1865  -1.7501   5  0.1405   -0.8058   0.1530    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Comparison with Biology Research & Teaching Desktop:
+  Intercept: estimate                          R: 6.540558       app: 6.540558       MATCH
+  Intercept: SE                                R: 30.35281       app: 30.35281       MATCH
+  Intercept: p                                 R: 0.8379039      app: 0.8379039      MATCH
+  Year: estimate                               R: -0.003011552   app: -0.003011552   MATCH
+  Year: SE                                     R: 0.01506895     app: 0.01506895     MATCH
+  Year: p                                      R: 0.8494706      app: 0.8494706      MATCH
+  Moderator: Field: estimate                   R: -0.3263988     app: -0.3263988     MATCH
+  Moderator: Field: SE                         R: 0.1865001      app: 0.1865001      MATCH
+  Moderator: Field: p                          R: 0.1404993      app: 0.1404993      MATCH
+  Test of moderators (QM)                      R: 1.794292       app: 1.794292       MATCH
+  QM p-value                                   R: 0.2585956      app: 0.2585956      MATCH
+  Residual heterogeneity QE                    R: 4.954985       app: 4.954985       MATCH
+  tau^2                                        R: 0.006407655    app: 0.006407655    MATCH
+All 13 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024) with metafor 4.4.0.

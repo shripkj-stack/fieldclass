@@ -1,0 +1,16 @@
+site,Habitat,Depth_cm,Veg_cover_pct,Shade_pct
+Pond 1,Pond,80,72,14
+Pond 2,Pond,65,54,34
+Pond 3,Pond,58,75,8
+Pond 4,Pond,71,53,31
+Pond 5,Pond,80,77,9
+Paddy 1,Paddy field,25,71,19
+Paddy 2,Paddy field,42,79,8
+Paddy 3,Paddy field,25,63,31
+Paddy 4,Paddy field,32,89,2
+Paddy 5,Paddy field,20,72,16
+Stream 1,Stream,56,45,49
+Stream 2,Stream,30,46,44
+Stream 3,Stream,47,38,53
+Stream 4,Stream,28,52,42
+Stream 5,Stream,43,38,54

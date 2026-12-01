@@ -1,0 +1,38 @@
+
+	Chi-squared test for given probabilities
+
+data:  used
+X-squared = 88.997, df = 4, p-value < 2.2e-16
+
+                 used    r available   lower   upper   ivlev manly_w w_lower
+Floating leaves    46 0.46      0.15 0.33162 0.58838  0.5082   3.067 2.21081
+Emergent stems     31 0.31      0.25 0.19087 0.42913  0.1071   1.240 0.76348
+Submerged plants    9 0.09      0.20 0.01628 0.16372 -0.3793   0.450 0.08142
+Algal mats          3 0.03      0.15 0.00000 0.07394 -0.6667   0.200 0.00000
+Woody debris       11 0.11      0.25 0.02940 0.19060 -0.3889   0.440 0.11762
+                 w_upper manly_alpha     selection
+Floating leaves   3.9225     0.56825     preferred
+Emergent stems    1.7165     0.22977 in proportion
+Submerged plants  0.8186     0.08338       avoided
+Algal mats        0.4929     0.03706       avoided
+Woody debris      0.7624     0.08153       avoided
+G = 74.3400, p = 2.748e-15
+
+Comparison with Biology Research & Teaching Desktop:
+  Chi-squared                                  R: 88.99667       app: 88.99667       MATCH
+  Chi-squared p                                R: 2.150873e-18   app: 2.150873e-18   MATCH
+  G                                            R: 74.33996       app: 74.33996       MATCH
+  G p                                          R: 2.747928e-15   app: 2.747928e-15   MATCH
+  Floating leaves: Manly w                     R: 3.066667       app: 3.066667       MATCH
+  Floating leaves: upper Bonferroni limit      R: 0.5883787      app: 0.5883787      MATCH
+  Emergent stems: Manly w                      R: 1.24           app: 1.24           MATCH
+  Emergent stems: upper Bonferroni limit       R: 0.4291304      app: 0.4291304      MATCH
+  Submerged plants: Manly w                    R: 0.45           app: 0.45           MATCH
+  Submerged plants: upper Bonferroni limit     R: 0.1637155      app: 0.1637155      MATCH
+  Algal mats: Manly w                          R: 0.2            app: 0.2            MATCH
+  Algal mats: upper Bonferroni limit           R: 0.07394036     app: 0.07394036     MATCH
+  Woody debris: Manly w                        R: 0.44           app: 0.44           MATCH
+  Woody debris: upper Bonferroni limit         R: 0.1905951      app: 0.1905951      MATCH
+All 14 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024).

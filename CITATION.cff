@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Biology Research & Teaching Desktop"
+version: "1.30"
+date-released: "2026-12-01"
+license: MIT
+repository-code: "https://github.com/shripkj-stack/biology-research-teaching-desktop"
+abstract: "A single-file, offline web application for biology research and teaching: statistics (t-tests to generalised linear mixed models), meta-analysis, community ecology (diversity, cluster analysis, NMDS, PERMANOVA), field-ecology methods, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (704 checks in 125 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers."
+authors:
+  - family-names: Jana
+    given-names: Pathik Kr
+    orcid: "https://orcid.org/0000-0002-8721-3249"
+    affiliation: "Department of Zoology, Debra Thana Sahid Kshudiram Smriti Mahavidyalaya, Debra, Paschim Medinipur, West Bengal, India"
+keywords:
+  - biology
+  - ecology
+  - statistics
+  - meta-analysis
+  - community ecology
+  - mixed models
+  - teaching
+  - question bank
+  - offline
+  - reproducibility

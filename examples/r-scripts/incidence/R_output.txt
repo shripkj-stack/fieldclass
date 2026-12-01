@@ -1,0 +1,28 @@
+    Species     chao chao.se    jack1 jack1.se jack2     boot   boot.se n
+All       6 6.833333 1.88463 7.666667 1.178511     9 6.688186 0.6335615 6
+Species Accumulation Curve
+Accumulation method: exact
+Call: specaccum(comm = X, method = "exact") 
+
+                                                  
+Sites      1 2.000000 3.000000 4.000000 5.000000 6
+Richness   3 4.333333 4.950000 5.333333 5.666667 6
+sd       NaN 0.302867 0.502558 0.596285 0.471405 0
+
+Comparison with Biology Research & Teaching Desktop:
+  Observed richness                            R: 6              app: 6              MATCH
+  Chao2                                        R: 6.833333       app: 6.833333       MATCH
+  Chao2 SE                                     R: 1.88463        app: 1.88463        MATCH
+  Jackknife 1                                  R: 7.666667       app: 7.666667       MATCH
+  Jackknife 1 SE                               R: 1.178511       app: 1.178511       MATCH
+  Jackknife 2                                  R: 9              app: 9              MATCH
+  Bootstrap                                    R: 6.688186       app: 6.688186       MATCH
+  Bootstrap SE                                 R: 0.6335615      app: 0.6335615      MATCH
+  Accumulation: richness with 3 units          R: 4.95           app: 4.95           MATCH
+  Accumulation: SD with 3 units                R: 0.5025576      app: 0.5025576      MATCH
+  Accumulation: richness with 6 units          R: 6              app: 6              MATCH
+All 11 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024) with vegan 2.6.4.
+Warning message:
+In sqrt(V + cv) : NaNs produced

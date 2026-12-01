@@ -1,0 +1,33 @@
+
+Random-Effects Model (k = 8; tau^2 estimator: REML)
+
+tau^2 (estimated amount of total heterogeneity): 0.0068 (SE = 0.0272)
+tau (square root of estimated tau^2 value):      0.0824
+I^2 (total heterogeneity / total variability):   12.48%
+H^2 (total variability / sampling variability):  1.14
+
+Test for Heterogeneity:
+Q(df = 7) = 8.8116, p-val = 0.2665
+
+Model Results:
+
+estimate      se    tval  df    pval   ci.lb   ci.ub     
+  0.3290  0.0869  3.7852   7  0.0068  0.1235  0.5346  ** 
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+
+Comparison with Biology Research & Teaching Desktop:
+  Pooled estimate                              R: 0.3290261      app: 0.3290261      MATCH
+  SE                                           R: 0.08692332     app: 0.08692332     MATCH
+  CI lower                                     R: 0.1234851      app: 0.1234851      MATCH
+  CI upper                                     R: 0.5345671      app: 0.5345671      MATCH
+  Q                                            R: 8.811563       app: 8.811563       MATCH
+  Q p-value                                    R: 0.2664697      app: 0.2664697      MATCH
+  tau^2                                        R: 0.006781692    app: 0.006781692    MATCH
+  I^2 (%)                                      R: 12.48105       app: 12.48105       MATCH
+  H^2                                          R: 1.14261        app: 1.14261        MATCH
+All 9 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024) with metafor 4.4.0.

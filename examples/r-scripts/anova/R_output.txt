@@ -1,0 +1,33 @@
+            Df Sum Sq Mean Sq F value   Pr(>F)    
+group        2  168.8   84.38   42.19 1.34e-05 ***
+Residuals   10   20.0    2.00                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+eta^2 = 0.8941; omega^2 = 0.8637
+                  diff        lwr        upr        p adj
+Pond B-Pond A      5.5   2.899379  8.1006209 0.0004616328
+Pond B (2)-Pond A -3.0  -5.741295 -0.2587049 0.0327060075
+Pond B (2)-Pond B -8.5 -11.100621 -5.8993791 0.0000116904
+
+Comparison with Biology Research & Teaching Desktop:
+  F                                            R: 42.19231       app: 42.19231       MATCH
+  p                                            R: 1.335039e-05   app: 1.335039e-05   MATCH
+  SS between                                   R: 168.7692       app: 168.7692       MATCH
+  SS within                                    R: 20             app: 20             MATCH
+  eta squared                                  R: 0.8940505      app: 0.8940505      MATCH
+  omega squared                                R: 0.8637097      app: 0.8637097      MATCH
+  Tukey Pond B - Pond A: difference            R: 5.5            app: 5.5            MATCH
+  Tukey Pond B - Pond A: lower                 R: 2.899379       app: 2.899379       MATCH
+  Tukey Pond B - Pond A: upper                 R: 8.100621       app: 8.100621       MATCH
+  Tukey Pond B - Pond A: adjusted p            R: 0.0004616328   app: 0.0004616328   MATCH
+  Tukey Pond B (2) - Pond A: difference        R: -3             app: -3             MATCH
+  Tukey Pond B (2) - Pond A: lower             R: -5.741295      app: -5.741295      MATCH
+  Tukey Pond B (2) - Pond A: upper             R: -0.2587049     app: -0.2587049     MATCH
+  Tukey Pond B (2) - Pond A: adjusted p        R: 0.03270601     app: 0.03270601     MATCH
+  Tukey Pond B (2) - Pond B: difference        R: -8.5           app: -8.5           MATCH
+  Tukey Pond B (2) - Pond B: lower             R: -11.10062      app: -11.10062      MATCH
+  Tukey Pond B (2) - Pond B: upper             R: -5.899379      app: -5.899379      MATCH
+  Tukey Pond B (2) - Pond B: adjusted p        R: 1.16904e-05    app: 1.16904e-05    MATCH
+All 18 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024).

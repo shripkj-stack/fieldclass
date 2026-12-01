@@ -1,0 +1,536 @@
+# Biology Research & Teaching Desktop - statistical benchmark reference values
+# Reproduces every reference value used by the app's Validation page.
+# Requires: R >= 4.0, metafor, vegan, jsonlite, lme4, lmerTest, glmmTMB, performance, rstatix, multcompView
+#   install.packages(c("metafor", "metadat", "vegan", "jsonlite"))
+# Run:  Rscript brtd_validation_reference.R   (writes brtd_reference.json)
+
+suppressPackageStartupMessages({ library(metafor); library(metadat); library(vegan); library(jsonlite) })
+# Iterative estimators (REML) are run to a tight convergence threshold so that the reference values are the exact optimum
+# (metafor's default threshold of 1e-5 can leave tau^2 about 1e-5 from the optimum). trimfill(), regtest(), leave1out()
+# and predict() reuse the control settings of the fitted model.
+CTRL <- list(threshold = 1e-12, maxiter = 5000)
+cases <- list()
+add <- function(id, module, label, inputs, ref, source) {
+  cases[[length(cases) + 1]] <<- list(id = id, module = module, label = label,
+                                      inputs = inputs, ref = ref, source = source)
+}
+num <- function(x) unname(as.numeric(x))
+
+## ---------------- Meta-analysis: effect sizes ----------------
+data(dat.bcg, package = "metadat"); data(dat.normand1999, package = "metadat")
+bcg <- dat.bcg
+bin <- lapply(seq_len(nrow(bcg)), function(i) list(study = paste0(bcg$author[i], " ", bcg$year[i]),
+  e1 = bcg$tpos[i], n1 = bcg$tpos[i] + bcg$tneg[i], e0 = bcg$cpos[i], n0 = bcg$cpos[i] + bcg$cneg[i],
+  group = as.character(bcg$alloc[i])))
+zero <- data.frame(study = c("Z1","Z2","Z3","Z4","Z5"), e1 = c(0, 3, 1, 5, 0), n1 = c(20, 25, 30, 40, 15),
+                   e0 = c(4, 6, 0, 9, 2), n0 = c(22, 24, 28, 41, 15))
+zl <- lapply(seq_len(nrow(zero)), function(i) as.list(zero[i, ]))
+nm <- dat.normand1999
+cont <- lapply(seq_len(nrow(nm)), function(i) list(study = nm$source[i],
+  m1 = nm$m1i[i], sd1 = nm$sd1i[i], n1 = nm$n1i[i], m0 = nm$m2i[i], sd0 = nm$sd2i[i], n0 = nm$n2i[i]))
+
+es_case <- function(id, measure, label, studies, esc) {
+  add(id, "Meta-analysis: effect sizes", label, list(measure = measure, studies = studies),
+      list(yi = num(esc$yi), vi = num(esc$vi)), sprintf("metafor::escalc(measure = \"%s\")",
+      c(logOR = "OR", logRR = "RR", MD = "MD", SMD = "SMD", logRRmean = "ROM")[[measure]]))
+}
+e_or  <- escalc("OR", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg)
+e_rr  <- escalc("RR", ai = tpos, bi = tneg, ci = cpos, di = cneg, data = bcg)
+e_zor <- escalc("OR", ai = e1, bi = n1 - e1, ci = e0, di = n0 - e0, data = zero)   # add = 1/2, to = "only0"
+e_zrr <- escalc("RR", ai = e1, bi = n1 - e1, ci = e0, di = n0 - e0, data = zero)
+e_md  <- escalc("MD",  m1i = m1i, sd1i = sd1i, n1i = n1i, m2i = m2i, sd2i = sd2i, n2i = n2i, data = nm)
+e_smd <- escalc("SMD", m1i = m1i, sd1i = sd1i, n1i = n1i, m2i = m2i, sd2i = sd2i, n2i = n2i, data = nm)
+e_rom <- escalc("ROM", m1i = m1i, sd1i = sd1i, n1i = n1i, m2i = m2i, sd2i = sd2i, n2i = n2i, data = nm)
+es_case("es_bcg_or", "logOR", "Log odds ratio - BCG vaccine trials (k = 13)", bin, e_or)
+es_case("es_bcg_rr", "logRR", "Log risk ratio - BCG vaccine trials (k = 13)", bin, e_rr)
+es_case("es_zero_or", "logOR", "Log odds ratio with zero cells (0.5 correction)", zl, e_zor)
+es_case("es_zero_rr", "logRR", "Log risk ratio with zero cells (0.5 correction)", zl, e_zrr)
+es_case("es_norm_md", "MD", "Mean difference - Normand 1999 (k = 9)", cont, e_md)
+es_case("es_norm_smd", "SMD", "Hedges' g - Normand 1999 (k = 9)", cont, e_smd)
+es_case("es_norm_rom", "logRRmean", "Log response ratio - Normand 1999 (k = 9)", cont, e_rom)
+
+## ---------------- Meta-analysis: models ----------------
+model_ref <- function(fit) list(mu = num(coef(fit)), se = num(fit$se), lo = num(fit$ci.lb), hi = num(fit$ci.ub),
+  tau2 = num(fit$tau2), Q = num(fit$QE), Qp = num(fit$QEp), I2 = num(fit$I2), H2 = num(fit$H2), k = fit$k)
+fit_case <- function(id, label, esc, method, test = "z", level = 95, measureLabel) {
+  fit <- rma(yi, vi, control = CTRL, data = esc, method = method, test = test, level = level)
+  add(id, "Meta-analysis: models", label,
+      list(yi = num(esc$yi), vi = num(esc$vi), model = c(EE = "fixed", DL = "random", REML = "reml")[[method]],
+           kh = test != "z", level = level),
+      model_ref(fit), sprintf("metafor::rma(method = \"%s\"%s%s)", method,
+      if (test != "z") sprintf(", test = \"%s\"", test) else "", if (level != 95) sprintf(", level = %d", level) else ""))
+}
+fit_case("ma_bcg_fe",   "BCG log RR - fixed effect (inverse variance)", e_rr, "EE")
+fit_case("ma_bcg_dl",   "BCG log RR - random effects, DerSimonian-Laird", e_rr, "DL")
+fit_case("ma_bcg_reml", "BCG log RR - random effects, REML", e_rr, "REML")
+fit_case("ma_bcg_kh",   "BCG log RR - REML + modified Knapp-Hartung", e_rr, "REML", "adhoc")
+fit_case("ma_bcg_dl90", "BCG log RR - DL, 90% CI", e_rr, "DL", level = 90)
+fit_case("ma_bcg_or_reml", "BCG log OR - REML, 99% CI", e_or, "REML", level = 99)
+fit_case("ma_norm_smd_reml", "Normand Hedges' g - REML", e_smd, "REML")
+fit_case("ma_norm_md_dlkh", "Normand MD - DL + modified Knapp-Hartung", e_md, "DL", "adhoc")
+fit_case("ma_zero_or_dl", "Zero-cell log OR - DL", e_zor, "DL")
+
+loo <- leave1out(rma(yi, vi, control = CTRL, data = e_rr, method = "REML"))
+add("ma_bcg_loo", "Meta-analysis: sensitivity", "Leave-one-out (REML) - BCG log RR",
+    list(yi = num(e_rr$yi), vi = num(e_rr$vi), model = "reml", kh = FALSE, level = 95),
+    list(mu = num(loo$estimate), lo = num(loo$ci.lb), hi = num(loo$ci.ub), tau2 = num(loo$tau2)), "metafor::leave1out()")
+sg <- lapply(c("alternate", "random", "systematic"), function(g) { f <- rma(yi, vi, control = CTRL, data = e_rr, subset = alloc == g, method = "REML")
+  list(group = g, k = f$k, mu = num(coef(f)), lo = num(f$ci.lb), hi = num(f$ci.ub), tau2 = num(f$tau2)) })
+add("ma_bcg_subgroup", "Meta-analysis: sensitivity", "Subgroups by allocation (REML, fitted separately) - BCG log RR",
+    list(yi = num(e_rr$yi), vi = num(e_rr$vi), groups = as.character(bcg$alloc), model = "reml", kh = FALSE, level = 95),
+    list(groups = sg), "metafor::rma(subset = alloc == g)")
+
+## ---------------- Statistics Lab ----------------
+s1 <- sleep$extra[sleep$group == 1]; s2 <- sleep$extra[sleep$group == 2]
+for (ve in c(FALSE, TRUE)) {
+  tt <- t.test(s1, s2, var.equal = ve)
+  add(if (ve) "st_t_student" else "st_t_welch", "Statistics Lab", sprintf("%s t-test - sleep data (unpaired)", if (ve) "Student" else "Welch"),
+      list(a = s1, b = s2, method = if (ve) "student" else "welch"),
+      list(t = num(tt$statistic), df = num(tt$parameter), p = num(tt$p.value), lo = num(tt$conf.int[1]), hi = num(tt$conf.int[2])),
+      sprintf("t.test(var.equal = %s)", ve))
+}
+ct <- cor.test(cars$speed, cars$dist)
+add("st_cor_cars", "Statistics Lab", "Pearson correlation - cars (speed vs distance)", list(x = cars$speed, y = cars$dist),
+    list(r = num(ct$estimate), t = num(ct$statistic), df = num(ct$parameter), p = num(ct$p.value), lo = num(ct$conf.int[1]), hi = num(ct$conf.int[2])), "cor.test()")
+ct2 <- cor.test(iris$Petal.Length, iris$Petal.Width)
+add("st_cor_iris", "Statistics Lab", "Pearson correlation, extreme p - iris petal length vs width", list(x = iris$Petal.Length, y = iris$Petal.Width),
+    list(r = num(ct2$estimate), t = num(ct2$statistic), df = num(ct2$parameter), p = num(ct2$p.value), lo = num(ct2$conf.int[1]), hi = num(ct2$conf.int[2])), "cor.test()")
+av <- summary(aov(weight ~ group, data = PlantGrowth))[[1]]
+add("st_anova_plant", "Statistics Lab", "One-way ANOVA - PlantGrowth (3 groups)",
+    list(groups = lapply(split(PlantGrowth$weight, PlantGrowth$group), num)),
+    list(F = num(av$`F value`[1]), df1 = num(av$Df[1]), df2 = num(av$Df[2]), p = num(av$`Pr(>F)`[1]),
+         eta2 = num(av$`Sum Sq`[1] / sum(av$`Sum Sq`))), "aov()")
+he <- margin.table(HairEyeColor, c(1, 2)); cs <- chisq.test(he, correct = FALSE)
+add("st_chi_haireye", "Statistics Lab", "Chi-square independence - Hair x Eye colour (4 x 4)", list(table = unname(lapply(seq_len(nrow(he)), function(i) num(he[i, ])))),
+    list(chi = num(cs$statistic), df = num(cs$parameter), p = num(cs$p.value), minE = min(cs$expected)), "chisq.test(correct = FALSE)")
+m22 <- matrix(c(20, 15, 10, 25), 2, byrow = TRUE); cs2 <- chisq.test(m22, correct = FALSE)
+add("st_chi_2x2", "Statistics Lab", "Chi-square independence - 2 x 2", list(table = list(c(20, 15), c(10, 25))),
+    list(chi = num(cs2$statistic), df = num(cs2$parameter), p = num(cs2$p.value), minE = min(cs2$expected)), "chisq.test(correct = FALSE)")
+tr <- t.test(rivers)
+add("st_desc_rivers", "Statistics Lab", "Descriptive statistics - rivers (n = 141)", list(x = num(rivers)),
+    list(mean = mean(rivers), sd = sd(rivers), median = median(rivers), q1 = num(quantile(rivers, .25, type = 7)), q3 = num(quantile(rivers, .75, type = 7)),
+         lo = num(tr$conf.int[1]), hi = num(tr$conf.int[2])), "mean(), sd(), quantile(type = 7), t.test()$conf.int")
+
+## ---------------- Biology Toolkit: ecology ----------------
+data(BCI, package = "vegan")
+x1 <- num(BCI[1, ][BCI[1, ] > 0]); x2 <- num(BCI[2, ][BCI[2, ] > 0])
+er <- estimateR(num(BCI[1, ]))
+add("eco_div_bci1", "Biology Toolkit: ecology", sprintf("Diversity - BCI plot 1 (S = %d, N = %d)", length(x1), sum(x1)), list(counts = x1),
+    list(H = diversity(BCI[1, ]), simpson = diversity(BCI[1, ], "simpson"), invsimp = diversity(BCI[1, ], "invsimpson"),
+         fisher = num(fisher.alpha(BCI[1, ])), chao1 = num(er["S.chao1"]), ace = num(er["S.ACE"]), rare50 = num(rarefy(BCI[1, ], 50)),
+         hill1 = num(exp(renyi(BCI[1, ], scales = 1))), hill2 = num(renyi(BCI[1, ], scales = 2, hill = TRUE))),
+    "vegan::diversity(), fisher.alpha(), estimateR(), rarefy(), renyi()")
+small <- c(42, 17, 9, 5, 2, 1, 1, 1); ers <- estimateR(small)
+add("eco_div_small", "Biology Toolkit: ecology", "Diversity - small sample with singletons", list(counts = small),
+    list(H = diversity(small), simpson = diversity(small, "simpson"), invsimp = diversity(small, "invsimpson"),
+         fisher = num(fisher.alpha(small)), chao1 = num(ers["S.chao1"]), ace = num(ers["S.ACE"]), rare50 = num(rarefy(small, 50)),
+         hill1 = exp(diversity(small)), hill2 = diversity(small, "invsimpson")), "vegan")
+pair <- BCI[1:2, colSums(BCI[1:2, ]) > 0]
+add("eco_beta_bci12", "Biology Toolkit: ecology", "Similarity - BCI plots 1 vs 2", list(a = num(pair[1, ]), b = num(pair[2, ])),
+    list(bray = num(vegdist(pair, "bray")), horn = 1 - num(vegdist(pair, "horn")), jaccard = 1 - num(vegdist(pair, "jaccard", binary = TRUE)),
+         sorensen = 1 - num(vegdist(pair, "bray", binary = TRUE))), "vegan::vegdist(bray / horn / jaccard, binary)")
+# Mark-recapture and dispersion: published formulas evaluated in base R
+M <- 120; C <- 95; R <- 18
+add("eco_mr", "Biology Toolkit: ecology", "Chapman mark-recapture (M = 120, C = 95, R = 18)", list(M = M, C = C, R = R),
+    list(N = (M + 1) * (C + 1) / (R + 1) - 1, se = sqrt((M + 1) * (C + 1) * (M - R) * (C - R) / ((R + 1)^2 * (R + 2))),
+         plo = (M + 1) * (C + 1) / (qchisq(.975, 2 * R + 2) / 2 + 1) - 1, phi = (M + 1) * (C + 1) / (qchisq(.025, 2 * R) / 2 + 1) - 1),
+    "Chapman (1951); Seber (1982) variance; Poisson CI via qchisq (Krebs 1999)")
+q <- c(0, 3, 1, 0, 7, 2, 0, 0, 5, 1, 0, 9, 0, 1, 2, 0, 4, 0, 0, 6); n <- length(q); Tt <- sum(q); vmr <- var(q) / mean(q)
+Id <- n * sum(q * (q - 1)) / (Tt * (Tt - 1)); Mu <- (qchisq(.025, n - 1) - n + Tt) / (Tt - 1); Mc <- (qchisq(.975, n - 1) - n + Tt) / (Tt - 1)
+Ip <- if (Id >= Mc && Mc > 1) 0.5 + 0.5 * (Id - Mc) / (n - Mc) else if (Mc > Id && Id >= 1) 0.5 * (Id - 1) / (Mc - 1) else
+      if (1 > Id && Id > Mu) -0.5 * (Id - 1) / (Mu - 1) else -0.5 + 0.5 * (Id - Mu) / Mu
+add("eco_disp", "Biology Toolkit: ecology", "Dispersion - 20 quadrat counts", list(counts = q),
+    list(vmr = vmr, chi = vmr * (n - 1), pUpper = pchisq(vmr * (n - 1), n - 1, lower.tail = FALSE), Id = Id, Ip = Ip),
+    "Index of dispersion; Morisita (1962); Smith-Gill (1975) via qchisq")
+
+## ---------------- Extended coverage (v1.4 benchmark extension) ----------------
+# Log choice ratio (Biology/behaviour choice tests): ln(n1/n0), var = 1/n1 + 1/n0
+ch <- data.frame(n1 = c(34, 12, 50, 7), n0 = c(16, 20, 25, 3))
+add("es_choice", "Meta-analysis: effect sizes", "Log choice ratio - 4 choice experiments",
+    list(measure = "logChoice", studies = lapply(seq_len(nrow(ch)), function(i) list(n1 = ch$n1[i], n0 = ch$n0[i]))),
+    list(yi = log(ch$n1 / ch$n0), vi = 1 / ch$n1 + 1 / ch$n0), "log(n1/n0); var = 1/n1 + 1/n0 (formula in base R)")
+# Mean difference built from raw observations (Meta-Analysis Studio: Data Laboratory integration)
+pg1 <- PlantGrowth$weight[PlantGrowth$group == "trt2"]; pg0 <- PlantGrowth$weight[PlantGrowth$group == "ctrl"]
+emd <- escalc("MD", m1i = mean(pg1), sd1i = sd(pg1), n1i = length(pg1), m2i = mean(pg0), sd2i = sd(pg0), n2i = length(pg0))
+add("es_md_raw", "Meta-analysis: effect sizes", "Mean difference from raw data - PlantGrowth trt2 vs ctrl",
+    list(t = pg1, c = pg0), list(yi = num(emd$yi), vi = num(emd$vi)), "metafor::escalc(\"MD\") on mean(), sd(), length() of raw values")
+# Leave-one-out with DL + modified Knapp-Hartung
+loo2 <- leave1out(rma(yi, vi, control = CTRL, data = e_md, method = "DL", test = "adhoc"))
+add("ma_norm_loo_dlkh", "Meta-analysis: sensitivity", "Leave-one-out (DL + modified Knapp-Hartung) - Normand MD",
+    list(yi = num(e_md$yi), vi = num(e_md$vi), model = "random", kh = TRUE, level = 95),
+    list(mu = num(loo2$estimate), lo = num(loo2$ci.lb), hi = num(loo2$ci.ub), tau2 = num(loo2$tau2)), "metafor::leave1out(rma(method = \"DL\", test = \"adhoc\"))")
+# Effect sizes reported by the t-test: Cohen's d and Hedges' g (exact J)
+eg <- escalc("SMD", m1i = mean(s1), sd1i = sd(s1), n1i = length(s1), m2i = mean(s2), sd2i = sd(s2), n2i = length(s2))
+sp_ <- sqrt(((length(s1) - 1) * var(s1) + (length(s2) - 1) * var(s2)) / (length(s1) + length(s2) - 2))
+add("st_t_effect", "Statistics Lab", "t-test effect sizes - sleep data (Cohen's d, Hedges' g)", list(a = s1, b = s2, method = "student"),
+    list(d = (mean(s1) - mean(s2)) / sp_, g = num(eg$yi)), "Cohen's d (pooled SD); metafor::escalc(\"SMD\") for Hedges' g")
+# ANOVA omega-squared, chi-square Cramer's V, descriptive CV and IQR
+add("st_anova_es", "Statistics Lab", "ANOVA effect sizes - PlantGrowth (omega-squared)", list(groups = lapply(split(PlantGrowth$weight, PlantGrowth$group), num)),
+    list(omega2 = num((av$`Sum Sq`[1] - av$Df[1] * av$`Mean Sq`[2]) / (sum(av$`Sum Sq`) + av$`Mean Sq`[2]))), "omega^2 = (SSB - df1*MSW)/(SST + MSW) from aov()")
+add("st_chi_v", "Statistics Lab", "Cramer's V - Hair x Eye colour", list(table = unname(lapply(seq_len(nrow(he)), function(i) num(he[i, ])))),
+    list(V = num(sqrt(cs$statistic / (sum(he) * (min(dim(he)) - 1))))), "sqrt(chisq / (N (min(r, c) - 1))) from chisq.test()")
+add("st_desc_cv", "Statistics Lab", "Coefficient of variation and IQR - rivers", list(x = num(rivers)),
+    list(cv = sd(rivers) / mean(rivers) * 100, iqr = IQR(rivers, type = 7), variance = var(rivers)), "sd()/mean(); IQR(type = 7); var()")
+# Data Quality: IQR outlier fences (quantile type 7, 1.5 x IQR)
+oz <- airquality$Ozone; qz <- quantile(oz, c(.25, .75), na.rm = TRUE, type = 7); iq <- diff(qz)
+add("dq_iqr", "Data Quality", "IQR outlier fences - airquality Ozone (with missing values)", list(x = num(oz)),
+    list(q1 = num(qz[1]), q3 = num(qz[2]), lo = num(qz[1] - 1.5 * iq), hi = num(qz[2] + 1.5 * iq), nflag = sum(oz < qz[1] - 1.5 * iq | oz > qz[2] + 1.5 * iq, na.rm = TRUE)),
+    "quantile(type = 7, na.rm = TRUE); 1.5 x IQR rule")
+# Remaining diversity indices
+dext <- function(x) { x <- x[x > 0]; N <- sum(x); S <- length(x); H <- diversity(x)
+  list(margalef = (S - 1) / log(N), menhinick = S / sqrt(N), brillouin = (lfactorial(N) - sum(lfactorial(x))) / N,
+       pielou = H / log(S), bp = max(x) / N, simpson_unb = num(simpson.unb(x)), buzas = exp(H) / S, simpE = diversity(x, "invsimpson") / S) }
+add("eco_div_extra_bci1", "Biology Toolkit: ecology", "Richness, evenness and dominance indices - BCI plot 1", list(counts = x1), dext(x1),
+    "vegan::diversity(), simpson.unb(); Margalef, Menhinick, Brillouin (lfactorial), Pielou, Berger-Parker formulas")
+add("eco_div_extra_small", "Biology Toolkit: ecology", "Richness, evenness and dominance indices - small sample", list(counts = small), dext(small), "as above")
+# Hutcheson t-test for Shannon diversity (BCI plots 1 vs 2)
+hut <- function(a, b) { v <- function(x) { x <- x[x > 0]; N <- sum(x); p <- x / N; H <- -sum(p * log(p)); list(H = H, var = (sum(p * log(p)^2) - H^2) / N + (length(x) - 1) / (2 * N^2), N = N) }
+  A <- v(a); B <- v(b); t <- (A$H - B$H) / sqrt(A$var + B$var); df <- (A$var + B$var)^2 / (A$var^2 / A$N + B$var^2 / B$N)
+  list(t = t, df = df, p = 2 * pt(-abs(t), df)) }
+add("eco_hutcheson", "Biology Toolkit: ecology", "Hutcheson t-test for Shannon H' - BCI plots 1 vs 2", list(a = x1, b = x2), hut(x1, x2), "Hutcheson (1970) in base R; pt()")
+# Lincoln-Petersen and normal CI for Chapman; dispersion extras
+add("eco_mr_extra", "Biology Toolkit: ecology", "Lincoln-Petersen and normal-approximation CI (M = 120, C = 95, R = 18)", list(M = M, C = C, R = R),
+    list(lp = M * C / R, nlo = (M + 1) * (C + 1) / (R + 1) - 1 - qnorm(.975) * sqrt((M + 1) * (C + 1) * (M - R) * (C - R) / ((R + 1)^2 * (R + 2))),
+         nhi = (M + 1) * (C + 1) / (R + 1) - 1 + qnorm(.975) * sqrt((M + 1) * (C + 1) * (M - R) * (C - R) / ((R + 1)^2 * (R + 2)))), "Lincoln (1930), Petersen; qnorm()")
+add("eco_disp_extra", "Biology Toolkit: ecology", "Green's index and Lloyd's mean crowding - 20 quadrats", list(counts = q),
+    list(green = (vmr - 1) / (Tt - 1), mstar = mean(q) + (vmr - 1), patch = (mean(q) + (vmr - 1)) / mean(q), pLower = pchisq(vmr * (n - 1), n - 1)),
+    "Green (1966); Lloyd (1967); pchisq()")
+# Importance Value Index (Curtis & McIntosh 1951)
+iv <- data.frame(sp = c("Shorea robusta", "Terminalia arjuna", "Syzygium cumini", "Madhuca longifolia", "Lantana camara"),
+                 n = c(48, 12, 9, 4, 30), q = c(9, 5, 4, 3, 6), ba = c(3.42, 1.10, 0.86, 0.95, 0.04)); Qt <- 10
+Fq <- iv$q / Qt * 100; RD <- iv$n / sum(iv$n) * 100; RF <- Fq / sum(Fq) * 100; RDo <- iv$ba / sum(iv$ba) * 100
+add("eco_ivi", "Biology Toolkit: ecology", "Importance Value Index - 5 species, 10 quadrats",
+    list(Q = Qt, species = lapply(seq_len(nrow(iv)), function(i) list(name = iv$sp[i], n = iv$n[i], q = iv$q[i], ba = iv$ba[i]))),
+    list(RD = RD, RF = RF, RDo = RDo, IVI = RD + RF + RDo, AF = (iv$n / iv$q) / Fq), "Curtis & McIntosh (1951); Whitford (1949) A/F - formulas in base R")
+
+## ---------------- v1.6: meta-regression, publication bias, prediction intervals ----------------
+data(dat.hackshaw1998, package = "metadat"); hk <- dat.hackshaw1998
+reg_ref <- function(f) list(b = num(f$beta), se = num(f$se), lo = num(f$ci.lb), hi = num(f$ci.ub), tau2 = num(f$tau2),
+  QE = num(f$QE), QEp = num(f$QEp), QM = num(f$QM), QMp = num(f$QMp), I2 = num(f$I2), H2 = num(f$H2), R2 = if (is.null(f$R2)) NA else num(f$R2))
+reg_case <- function(id, label, mods, types, method, test = "z") {
+  fm <- as.formula(paste("~", paste(sapply(names(mods), function(m) if (types[[m]] == "categorical") sprintf("factor(%s)", m) else m), collapse = " + ")))
+  d <- data.frame(yi = e_rr$yi, vi = e_rr$vi, mods); f <- rma(yi, vi, control = CTRL, mods = fm, data = d, method = method, test = test)
+  add(id, "Meta-analysis: regression", label, list(yi = num(e_rr$yi), vi = num(e_rr$vi), mods = mods, types = types,
+      model = c(EE = "fixed", DL = "random", REML = "reml")[[method]], kh = test != "z", level = 95), reg_ref(f),
+      sprintf("metafor::rma(mods = %s, method = \"%s\"%s)", deparse(fm), method, if (test != "z") sprintf(", test = \"%s\"", test) else ""))
+}
+reg_case("mr_bcg_ablat_reml", "Meta-regression on latitude (REML) - BCG log RR", list(ablat = bcg$ablat), list(ablat = "continuous"), "REML")
+reg_case("mr_bcg_ablat_dl", "Meta-regression on latitude (DL) - BCG log RR", list(ablat = bcg$ablat), list(ablat = "continuous"), "DL")
+reg_case("mr_bcg_ablat_fe", "Meta-regression on latitude (fixed effect) - BCG log RR", list(ablat = bcg$ablat), list(ablat = "continuous"), "EE")
+reg_case("mr_bcg_alloc_reml", "Categorical moderator: allocation (REML) - BCG log RR", list(alloc = as.character(bcg$alloc)), list(alloc = "categorical"), "REML")
+reg_case("mr_bcg_two_kh", "Latitude + year, REML + modified Knapp-Hartung - BCG log RR", list(ablat = bcg$ablat, year = bcg$year), list(ablat = "continuous", year = "continuous"), "REML", "adhoc")
+reg_case("mr_bcg_alloc_dl_kh", "Allocation, DL + modified Knapp-Hartung (F test) - BCG log RR", list(alloc = as.character(bcg$alloc)), list(alloc = "categorical"), "DL", "adhoc")
+eg_case <- function(id, label, yi, vi, method, model) {
+  f <- rma(yi, vi, control = CTRL, method = method); r <- regtest(f, model = model)
+  add(id, "Meta-analysis: publication bias", label, list(yi = num(yi), vi = num(vi), model = c(EE = "fixed", DL = "random", REML = "reml")[[method]], eggerModel = model),
+      list(stat = num(r$zval), p = num(r$pval), est = num(r$est), lo = num(r$ci.lb), hi = num(r$ci.ub)), sprintf("metafor::regtest(rma(method = \"%s\"), model = \"%s\")", method, model))
+}
+eg_case("eg_bcg_rma", "Egger's test, meta-regression on SE (REML) - BCG log RR", e_rr$yi, e_rr$vi, "REML", "rma")
+eg_case("eg_bcg_lm", "Egger's test, classic weighted regression - BCG log RR", e_rr$yi, e_rr$vi, "REML", "lm")
+eg_case("eg_hack_rma", "Egger's test, meta-regression on SE (fixed effect) - Hackshaw 1998", hk$yi, hk$vi, "EE", "rma")
+eg_case("eg_hack_lm", "Egger's test, classic weighted regression - Hackshaw 1998", hk$yi, hk$vi, "EE", "lm")
+tf_case <- function(id, label, yi, vi, method, estimator = "L0", side = NULL) {
+  f <- rma(yi, vi, control = CTRL, method = method); t <- if (is.null(side)) trimfill(f, estimator = estimator) else trimfill(f, estimator = estimator, side = side)
+  add(id, "Meta-analysis: publication bias", label, list(yi = num(yi), vi = num(vi), model = c(EE = "fixed", DL = "random", REML = "reml")[[method]], estimator = estimator, side = if (is.null(side)) NA else side),
+      list(k0 = t$k0, side = t$side, mu = num(t$beta), se = num(t$se), lo = num(t$ci.lb), hi = num(t$ci.ub), tau2 = num(t$tau2), seK0 = num(t$se.k0), filled = num(t$yi[t$fill])),
+      sprintf("metafor::trimfill(rma(method = \"%s\"), estimator = \"%s\"%s)", method, estimator, if (is.null(side)) "" else sprintf(", side = \"%s\"", side)))
+}
+tf_case("tf_hack_fe", "Trim-and-fill L0, fixed effect - Hackshaw 1998", hk$yi, hk$vi, "EE")
+tf_case("tf_hack_dl", "Trim-and-fill L0, DL - Hackshaw 1998", hk$yi, hk$vi, "DL")
+tf_case("tf_hack_reml_r0", "Trim-and-fill R0, REML - Hackshaw 1998", hk$yi, hk$vi, "REML", "R0")
+tf_case("tf_bcg_reml", "Trim-and-fill L0 (side chosen automatically), REML - BCG log RR", e_rr$yi, e_rr$vi, "REML")
+tf_case("tf_hack_right", "Trim-and-fill L0, side forced right, fixed effect - Hackshaw 1998", hk$yi, hk$vi, "EE", "L0", "right")
+pr_case <- function(id, label, esc, method, test = "z") { f <- rma(yi, vi, control = CTRL, data = esc, method = method, test = test); p <- predict(f)
+  add(id, "Meta-analysis: models", label, list(yi = num(esc$yi), vi = num(esc$vi), model = c(EE = "fixed", DL = "random", REML = "reml")[[method]], kh = test != "z", level = 95),
+      list(pred = num(p$pred), piLo = num(p$pi.lb), piHi = num(p$pi.ub)), sprintf("metafor::predict(rma(method = \"%s\"%s))", method, if (test != "z") sprintf(", test = \"%s\"", test) else "")) }
+pr_case("pi_bcg_reml", "95% prediction interval, REML - BCG log RR", e_rr, "REML")
+pr_case("pi_bcg_reml_kh", "95% prediction interval, REML + modified Knapp-Hartung - BCG log RR", e_rr, "REML", "adhoc")
+pr_case("pi_norm_dl", "95% prediction interval, DL - Normand Hedges' g", e_smd, "DL")
+
+## ---------------- Statistics Lab: rank & post-hoc tests (v1.7) ----------------
+M7 <- "Statistics Lab: rank & post-hoc tests"
+pt7 <- t.test(s1, s2, paired = TRUE)
+add("np_paired_sleep", M7, "Paired t-test - sleep data (10 pairs)", list(a = num(s1), b = num(s2)),
+    list(t = num(pt7$statistic), df = num(pt7$parameter), p = num(pt7$p.value), lo = num(pt7$conf.int[1]), hi = num(pt7$conf.int[2]), meanDiff = num(pt7$estimate)), "t.test(paired = TRUE)")
+sr7 <- suppressWarnings(wilcox.test(s1, s2, paired = TRUE))
+add("np_sr_sleep", M7, "Wilcoxon signed-rank - sleep data (ties and a zero; normal approximation)", list(a = num(s1), b = num(s2)),
+    list(V = num(sr7$statistic), p = num(sr7$p.value)), "wilcox.test(paired = TRUE)")
+dx <- c(1.83, 0.50, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.30); dy <- c(0.878, 0.647, 0.598, 2.05, 1.06, 1.29, 1.06, 3.14, 1.29)
+sr8 <- wilcox.test(dx, dy, paired = TRUE)
+add("np_sr_exact", M7, "Wilcoxon signed-rank - Hollander & Wolfe depression scores (exact, n = 9)", list(a = dx, b = dy),
+    list(V = num(sr8$statistic), p = num(sr8$p.value)), "wilcox.test(paired = TRUE, exact)")
+set.seed(7); la <- round(rnorm(60, 10, 2), 4); lb <- round(la + rnorm(60, 0.4, 1), 4)
+sr9 <- wilcox.test(la, lb, paired = TRUE)
+add("np_sr_n60", M7, "Wilcoxon signed-rank - simulated 60 pairs (no ties; normal approximation)", list(a = la, b = lb),
+    list(V = num(sr9$statistic), p = num(sr9$p.value)), "wilcox.test(paired = TRUE)")
+mx <- c(0.80, 0.83, 1.89, 1.04, 1.45, 1.38, 1.91, 1.64, 0.73, 1.46); my <- c(1.15, 0.88, 0.90, 0.74, 1.21)
+mw1 <- wilcox.test(mx, my)
+add("np_mw_exact", M7, "Mann-Whitney U - permeability data (exact, 10 vs 5)", list(x = mx, y = my),
+    list(W = num(mw1$statistic), p = num(mw1$p.value)), "wilcox.test() exact")
+mw2 <- suppressWarnings(wilcox.test(dx, dy))
+add("np_mw_ties", M7, "Mann-Whitney U - depression scores, unpaired (ties; normal approximation)", list(x = dx, y = dy),
+    list(W = num(mw2$statistic), p = num(mw2$p.value)), "wilcox.test()")
+oz5 <- na.omit(airquality$Ozone[airquality$Month == 5]); oz8 <- na.omit(airquality$Ozone[airquality$Month == 8])
+mw3 <- suppressWarnings(wilcox.test(oz5, oz8))
+add("np_mw_airq", M7, "Mann-Whitney U - airquality ozone, May vs August", list(x = num(oz5), y = num(oz8)),
+    list(W = num(mw3$statistic), p = num(mw3$p.value)), "wilcox.test()")
+set.seed(11); ux <- round(rnorm(55, 0, 1), 5); uy <- round(rnorm(45, 0.5, 1), 5)
+mw4 <- wilcox.test(ux, uy)
+add("np_mw_large", M7, "Mann-Whitney U - simulated 55 vs 45 (no ties; normal approximation)", list(x = ux, y = uy),
+    list(W = num(mw4$statistic), p = num(mw4$p.value)), "wilcox.test()")
+kw1 <- kruskal.test(weight ~ group, PlantGrowth)
+add("np_kw_plant", M7, "Kruskal-Wallis - PlantGrowth (3 groups)", list(groups = lapply(split(PlantGrowth$weight, PlantGrowth$group), num)),
+    list(H = num(kw1$statistic), df = num(kw1$parameter), p = num(kw1$p.value)), "kruskal.test()")
+aq <- na.omit(airquality[, c("Ozone", "Month")]); kw2 <- kruskal.test(Ozone ~ Month, aq)
+add("np_kw_airq", M7, "Kruskal-Wallis - airquality ozone by month (5 groups, many ties)", list(groups = lapply(split(aq$Ozone, aq$Month), num)),
+    list(H = num(kw2$statistic), df = num(kw2$parameter), p = num(kw2$p.value)), "kruskal.test()")
+spx <- 1:8; spy <- c(2, 1, 4, 3, 6, 5, 8, 7); sp1 <- cor.test(spx, spy, method = "spearman")
+add("np_sp_exact", M7, "Spearman - n = 8, no ties (exact permutation)", list(x = spx, y = spy),
+    list(rho = num(sp1$estimate), S = num(sp1$statistic), p = num(sp1$p.value)), "cor.test(method = 'spearman')")
+set.seed(3); ex <- sample(25); ey <- order(order(ex + rnorm(25, 0, 9)))
+sp2 <- cor.test(ex, ey, method = "spearman")
+add("np_sp_edgeworth", M7, "Spearman - n = 25, no ties (AS 89 Edgeworth series)", list(x = num(ex), y = num(ey)),
+    list(rho = num(sp2$estimate), S = num(sp2$statistic), p = num(sp2$p.value)), "cor.test(method = 'spearman')")
+sp3 <- suppressWarnings(cor.test(cars$speed, cars$dist, method = "spearman"))
+add("np_sp_ties", M7, "Spearman - cars speed vs distance (ties; t approximation)", list(x = num(cars$speed), y = num(cars$dist)),
+    list(rho = num(sp3$estimate), S = num(sp3$statistic), p = num(sp3$p.value)), "cor.test(method = 'spearman')")
+tk1 <- TukeyHSD(aov(weight ~ group, PlantGrowth))$group
+add("np_tukey_plant", M7, "Tukey HSD - PlantGrowth (balanced, 3 groups)", list(groups = lapply(split(PlantGrowth$weight, PlantGrowth$group), num)),
+    list(diff = num(tk1[, "diff"]), lo = num(tk1[, "lwr"]), hi = num(tk1[, "upr"]), p = num(tk1[, "p adj"])), "TukeyHSD(aov())")
+tk2 <- TukeyHSD(aov(weight ~ feed, chickwts))$feed
+add("np_tukey_chick", M7, "Tukey-Kramer HSD - chickwts (unbalanced, 6 feeds, 15 pairs)", list(groups = lapply(split(chickwts$weight, chickwts$feed), num)),
+    list(diff = num(tk2[, "diff"]), lo = num(tk2[, "lwr"]), hi = num(tk2[, "upr"]), p = num(tk2[, "p adj"])), "TukeyHSD(aov())")
+gq <- c(0.5, 2, 3.5, 5, 8, 3.2, 4.1, 2.9); gk <- c(2, 3, 3, 6, 10, 4, 5, 20); gdf <- c(5, 27, 12, 60, 200, 1500, 8000, 30000)
+add("np_ptukey_grid", M7, "Studentized range - ptukey upper tail and qtukey(0.95) grid", list(q = gq, k = gk, df = gdf),
+    list(pUpper = ptukey(gq, gk, gdf, lower.tail = FALSE), qcrit = qtukey(0.95, gk, gdf)), "ptukey(), qtukey()")
+
+## ---------------- v1.8: Biology Toolkit - units, lab, population, selection, richness ----------------
+MU <- "Biology Toolkit: units & lab"; MP <- "Biology Toolkit: population & field methods"
+ft <- 0.3048
+uc <- list(
+  c("area", "bigha_wb", "m2", 1, 14400 * ft^2), c("area", "acre", "ha", 1, 4046.8564224 / 1e4), c("area", "ha", "katha_wb", 1, 1e4 / (720 * ft^2)),
+  c("length", "mi", "km", 1, 1.609344), c("length", "um", "in", 2540, 2540e-6 / 0.0254), c("volume", "usgal", "l", 1, 3.785411784),
+  c("mass", "lb", "kg", 1, 0.45359237), c("mass", "kDa", "g", 66.5, 66.5e3 * 1.66053906660e-24), c("temperature", "F", "C", 98.6, (98.6 - 32) * 5 / 9),
+  c("temperature", "C", "K", -40, 233.15), c("temperature", "K", "F", 0, -459.67), c("pressure", "atm", "mmHg", 1, 760), c("pressure", "psi", "kPa", 14.7, 14.7 * 0.45359237 * 9.80665 / 0.0254^2 / 1e3),
+  c("energy", "kcal", "kJ", 1, 4.184), c("speed", "kmh", "ms", 36, 10), c("flow", "cusec", "ls", 1, ft^3 * 1000), c("density", "m2", "ha", 0.35, 3500),
+  c("massconc", "pctwv", "mgL", 0.9, 9000), c("molar", "mM", "nM", 0.25, 250000), c("light", "klux", "ppfd", 50, 925), c("light", "wm2", "ppfd", 100, 457),
+  c("angle", "deg", "rad", 30, pi / 6), c("yield", "tha", "lbac", 2.5, 2500 * 0.40468564224 / 0.45359237), c("freq", "perMin", "Hz", 120, 2), c("time", "wk", "h", 2, 336))
+add("bt_units", MU, "Unit conversions - 25 conversions across 18 quantities (exact definitions)",
+    list(cat = sapply(uc, `[`, 1), from = sapply(uc, `[`, 2), to = sapply(uc, `[`, 3), value = as.numeric(sapply(uc, `[`, 4))),
+    list(result = as.numeric(sapply(uc, `[`, 5))), "SI / NIST SP 811 exact factors; 1 ft = 0.3048 m")
+dms <- function(d, m, s, sgn = 1) sgn * (d + m / 60 + s / 3600)
+lat1 <- dms(22, 25, 24.6); lon1 <- dms(87, 19, 18.5); lat2 <- dms(21, 37, 12); lon2 <- dms(88, 3, 30)
+hav <- function(a, b, c, d) { r <- pi / 180; h <- sin((c - a) * r / 2)^2 + cos(a * r) * cos(c * r) * sin((d - b) * r / 2)^2; 2 * 6371.0088 * asin(sqrt(h)) }
+brg <- function(a, b, c, d) { r <- pi / 180; (atan2(sin((d - b) * r) * cos(c * r), cos(a * r) * sin(c * r) - sin(a * r) * cos(c * r) * cos((d - b) * r)) / r + 360) %% 360 }
+add("bt_geo", MU, "Coordinates - DMS to decimal, haversine distance and bearing (Debra to Digha)",
+    list(a = "22 25 24.6 N", b = "87 19 18.5 E", c = "21 37 12 N", d = "88 3 30 E"),
+    list(dd = c(lat1, lon1, lat2, lon2), km = hav(lat1, lon1, lat2, lon2), bearing = brg(lat1, lon1, lat2, lon2)), "haversine formula (R = 6371.0088 km)")
+hwe_exact <- function(AA, Aa, aa) {
+  n <- AA + Aa + aa; nA <- 2 * AA + Aa; na <- 2 * aa + Aa; rare <- min(nA, na)
+  h <- seq(rare %% 2, rare, by = 2); hr <- (rare - h) / 2; hc <- n - h - hr
+  lp <- lfactorial(n) + lfactorial(nA) + lfactorial(na) + h * log(2) - lfactorial(hr) - lfactorial(h) - lfactorial(hc) - lfactorial(2 * n)
+  pr <- exp(lp); pr <- pr / sum(pr); sum(pr[pr <= pr[h == Aa] * (1 + 1e-7)]) }
+for (g in list(c(298, 489, 213), c(5, 2, 9), c(14, 2, 0), c(0, 21, 0))) {
+  n <- sum(g); p <- (2 * g[1] + g[2]) / (2 * n); e <- n * c(p^2, 2 * p * (1 - p), (1 - p)^2); chi <- sum((g - e)^2 / e)
+  add(sprintf("bt_hwe_%d_%d_%d", g[1], g[2], g[3]), MU, sprintf("Hardy-Weinberg exact and chi-square test - AA/Aa/aa = %d/%d/%d", g[1], g[2], g[3]),
+      list(g = g), list(p = p, chi = chi, pchi = pchisq(chi, 1, lower.tail = FALSE), pExact = hwe_exact(g[1], g[2], g[3]), Fis = 1 - (g[2] / n) / (2 * p * (1 - p))),
+      "full enumeration of the heterozygote distribution (Levene 1949; Wigginton et al. 2005)")
+}
+add("bt_molar", MU, "Molarity, dilution and centrifuge formulas", list(M = 0.1, V = 0.25, MW = 58.44, C1 = 10, C2 = 0.5, V2 = 100, rpm = 12000, r = 8.5),
+    list(mass = 0.1 * 0.25 * 58.44, V1 = 0.5 * 100 / 10, rcf = 1.118e-5 * 8.5 * 12000^2), "mass = MVW; C1V1 = C2V2; RCF = 1.118e-5 r RPM^2")
+## Schnabel / Schumacher-Eschmeyer (formulas of FSA::mrClosed, re-implemented)
+sn <- c(10, 27, 17, 7, 1, 5, 6, 15, 9, 18, 16, 5, 7, 19); sm <- c(0, 0, 0, 0, 0, 0, 2, 1, 5, 5, 4, 2, 2, 3); sR <- sn; sR[length(sR)] <- 0
+sM <- cumsum(sR - sm) - (sR - sm); s.m <- sum(sm); s.nM <- sum(sn * sM); s.nM2 <- sum(sn * sM^2); s.mM <- sum(sm * sM); s.m2n <- sum(sm^2 / sn)
+Nsch <- s.nM / (s.m + 1); pl <- c(qchisq(0.025, 2 * s.m) / 2, qchisq(0.975, 2 * s.m + 2) / 2); Nse <- s.nM2 / s.mM
+dfse <- length(sn) - 2; seI <- sqrt(((s.m2n - s.mM^2 / s.nM2) / dfse) / s.nM2); ciSE <- 1 / (1 / Nse + c(1, -1) * qt(0.975, dfse) * seI)
+add("bt_schnabel", MP, "Schnabel and Schumacher-Eschmeyer - 14 occasions", list(n = sn, m = sm),
+    list(N = Nsch, lo = s.nM / (pl[2] + 1), hi = s.nM / (pl[1] + 1), M = sM, Nse = Nse, seLo = ciSE[1], seHi = ciSE[2]), "FSA::mrClosed formulas (Chapman-modified Schnabel, Poisson CI; Schumacher-Eschmeyer t CI)")
+sn2 <- c(32, 41, 38, 45, 40, 36); sm2 <- c(0, 6, 11, 19, 21, 22); sR2 <- c(30, 40, 35, 44, 38, 0)
+sM2 <- cumsum(sR2 - sm2) - (sR2 - sm2); t.m <- sum(sm2); t.nM <- sum(sn2 * sM2); invse <- sqrt((t.m + 1) / t.nM^2); N2 <- t.nM / (t.m + 1)
+ci2 <- rev(1 / (1 / N2 + c(-1, 1) * qt(0.975, length(sn2) - 1) * invse))
+add("bt_schnabel_large", MP, "Schnabel with losses on capture (sum of recaptures >= 50; normal CI)", list(n = sn2, m = sm2, R = sR2),
+    list(N = N2, lo = min(ci2), hi = max(ci2), M = sM2), "FSA::mrClosed formulas (normal CI on 1/N)")
+## removal (FSA::removal formulas)
+zN <- function(N, p, k) { q <- 1 - p; N * (1 - q^k) * q^k / ((1 - q^k)^2 - (p * k)^2 * q^(k - 1)) }
+zP <- function(N, p, k) { q <- 1 - p; ((q * p)^2) * (1 - q^k) / (N * (q * ((1 - q^k)^2) - ((p * k)^2) * (q^k))) }
+rem <- function(catch, method) {
+  k <- length(catch); T <- sum(catch); X <- sum((k - seq_len(k)) * catch); i <- seq_len(k)
+  if (method == "Seber2") { N <- catch[1]^2 / (catch[1] - catch[2]); vN <- catch[1]^2 * catch[2]^2 * (catch[1] + catch[2]) / (catch[1] - catch[2])^4; p <- 1 - catch[2] / catch[1]; vp <- catch[2] * (catch[1] + catch[2]) / catch[1]^3 }
+  else { if (method == "Seber3") { N <- (6 * X^2 - 3 * X * T - T^2 + T * sqrt(T^2 + 6 * X * T - 3 * X^2)) / (18 * (X - T)); p <- (3 * X - T - sqrt(T^2 + 6 * X * T - 3 * X^2)) / (2 * X) }
+    else if (method == "Zippin") { N <- T; while ((N + 0.5) * ((k * N - X - T)^k) >= (N - T + 0.5) * ((k * N - X)^k)) N <- N + 1; p <- T / (k * N - X) }
+    else { N <- T; while (((N + 1) / (N - T + 1)) * prod((k * N - X - T + 1 + k - i) / (k * N - X + 2 + k - i)) >= 1) N <- N + 1; p <- T / (k * N - X) }
+    vN <- zN(N, p, k); vp <- zP(N, p, k) }
+  z <- qnorm(0.975); list(N = N, seN = sqrt(vN), lo = N - z * sqrt(vN), hi = N + z * sqrt(vN), p = p, sep = sqrt(vp)) }
+for (cs in list(list(c(38, 26, 12), "CarleStrub"), list(c(38, 26, 12), "Zippin"), list(c(38, 26, 12), "Seber3"), list(c(45, 17), "Seber2"), list(c(120, 71, 48, 30), "CarleStrub"), list(c(120, 71, 48, 30), "Zippin")))
+  add(sprintf("bt_removal_%s_%d", cs[[2]], length(cs[[1]])), MP, sprintf("Removal - %s, catches %s", cs[[2]], paste(cs[[1]], collapse = ", ")),
+      list(catch = cs[[1]], method = cs[[2]]), rem(cs[[1]], cs[[2]]), "FSA::removal formulas")
+## population growth
+gt <- 0:5; gN <- c(52, 77, 108, 166, 238, 352); gf <- summary(lm(log(gN) ~ gt))$coefficients
+add("bt_growth_series", MP, "Exponential growth rate from a census series (log-linear regression)", list(t = gt, N = gN),
+    list(r = gf[2, 1], se = gf[2, 2], lo = confint(lm(log(gN) ~ gt))[2, 1], hi = confint(lm(log(gN) ~ gt))[2, 2], N0 = exp(gf[1, 1])), "lm(log(N) ~ t)")
+add("bt_logistic", MP, "Logistic projection and time to K/2", list(N0 = 20, r = 0.6, K = 800, t = 7.5),
+    list(Nt = 800 / (1 + (780 / 20) * exp(-0.6 * 7.5)), tHalf = log(780 / 20) / 0.6), "N(t) = K / (1 + ((K - N0)/N0) exp(-rt))")
+## life table
+lx0 <- 0:6; nx0 <- c(1000, 600, 340, 180, 80, 22, 4); mx0 <- c(0, 0, 0.6, 2.4, 3.1, 2.0, 0.5)
+nxt <- c(nx0[-1], 0); Lx <- (nx0 + nxt) / 2; Tx <- rev(cumsum(rev(Lx))); lm0 <- nx0 / nx0[1] * mx0; R0 <- sum(lm0); Tc <- sum(lx0 * lm0) / R0
+rEL <- uniroot(function(r) sum(exp(-r * lx0) * lm0) - 1, c(-2, 2), tol = 1e-14)$root
+add("bt_lifetable", MP, "Cohort life table with fecundity (R0, Tc, Euler-Lotka r)", list(x = lx0, nx = nx0, mx = mx0),
+    list(qx = (nx0 - nxt) / nx0, ex = Tx / nx0, R0 = R0, Tc = Tc, r = rEL), "life-table identities; uniroot(Euler-Lotka)")
+## degree-days, single sine
+ddS <- function(tn, tx, th) { if (tn >= th) return((tx + tn) / 2 - th); if (tx <= th) return(0); a <- (tx - tn) / 2; M <- (tx + tn) / 2; th0 <- asin((th - M) / a); ((M - th) * (pi / 2 - th0) + a * cos(th0)) / pi }
+tmin <- c(14.2, 15.0, 13.1, 9.8, 8.5, 21, 3); tmax <- c(29.8, 31.1, 27.5, 24.0, 21.7, 38, 9.5)
+add("bt_degreedays", MP, "Degree-days - single sine (10 C) and with 30 C horizontal cutoff; simple average",
+    list(tmin = tmin, tmax = tmax, tl = 10, tu = 30),
+    list(sine = mapply(ddS, tmin, tmax, 10), sineCut = mapply(function(a, b) ddS(a, b, 10) - ddS(a, b, 30), tmin, tmax), avg = pmax(0, (tmin + tmax) / 2 - 10)), "Baskerville & Emin (1969) closed form")
+## length-weight
+LL <- c(28.1, 30.4, 31.9, 33.0, 34.7, 36.2, 29.5, 32.4, 35.1, 37.0); WW <- c(0.031, 0.038, 0.045, 0.050, 0.057, 0.066, 0.036, 0.046, 0.060, 0.071)
+lw <- lm(log10(WW) ~ log10(LL)); lwc <- summary(lw)$coefficients; t3 <- (lwc[2, 1] - 3) / lwc[2, 2]
+add("bt_lengthweight", MP, "Length-weight relationship W = aL^b and test of isometry", list(L = LL, W = WW),
+    list(a = 10^lwc[1, 1], b = lwc[2, 1], seb = lwc[2, 2], r2 = summary(lw)$r.squared, p3 = 2 * pt(-abs(t3), lw$df.residual)), "lm(log10(W) ~ log10(L))")
+## resource selection (Manly et al. 2002 design I; Neu et al. 1974)
+ru <- c(46, 31, 9, 3, 11); ra <- c(0.15, 0.25, 0.20, 0.15, 0.25); rn <- sum(ru); rr <- ru / rn; rp <- ra / sum(ra); rw <- rr / rp; zb <- qnorm(1 - 0.05 / (2 * length(ru)))
+cs <- chisq.test(ru, p = rp)
+add("bt_selection", MP, "Resource selection - oviposition substrates (Ivlev, Jacobs, Manly, Neu)", list(names = c("Floating leaves", "Emergent stems", "Submerged plants", "Algal mats", "Woody debris"), used = ru, avail = ra),
+    list(E = (rr - rp) / (rr + rp), D = (rr - rp) / (rr + rp - 2 * rr * rp), w = rw, B = rw / sum(rw), lo = pmax(0, rr - zb * sqrt(rr * (1 - rr) / rn)), hi = pmin(1, rr + zb * sqrt(rr * (1 - rr) / rn)),
+         wlo = pmax(0, rw - zb * sqrt(rr * (1 - rr) / (rn * rp^2))), chi = unname(cs$statistic), pchi = cs$p.value, G = 2 * sum(ru * log(ru / (rn * rp)))), "chisq.test(p = availability); Manly et al. (2002) formulas")
+nA <- c(46, 31, 9, 3, 11); nB <- c(12, 40, 22, 1, 5); pA <- nA / sum(nA); pB <- nB / sum(nB); la <- sum(nA * (nA - 1)) / (sum(nA) * (sum(nA) - 1)); lb <- sum(nB * (nB - 1)) / (sum(nB) * (sum(nB) - 1))
+add("bt_niche", MP, "Niche breadth (Levins, Hurlbert, Smith) and overlap (Pianka, Schoener, Morisita)", list(A = nA, B = nB, avail = ra),
+    list(B_A = 1 / sum(pA^2), BA_A = (1 / sum(pA^2) - 1) / 4, hurlbert_A = 1 / sum(pA^2 / rp), smith_A = sum(sqrt(pA * rp)), pianka = sum(pA * pB) / sqrt(sum(pA^2) * sum(pB^2)),
+         schoener = 1 - 0.5 * sum(abs(pA - pB)), morisita = 2 * sum(nA * nB) / ((la + lb) * sum(nA) * sum(nB)), horn = 2 * sum(pA * pB) / (sum(pA^2) + sum(pB^2))), "Krebs (1999) chapter 14 formulas")
+## incidence-based richness and accumulation (vegan)
+data(dune)
+for (cc in list(list("dune", dune, "dune meadows (20 sites x 30 species, vegan)"),
+                list("odonata", matrix(c(12,4,0,2,0,0, 8,0,3,0,1,0, 15,6,1,0,0,0, 0,2,5,1,0,0, 9,1,0,0,0,2, 11,0,2,3,0,0), 6, byrow = TRUE), "6 transects x 6 damselfly species"))) {
+  sp <- specpool(cc[[2]]); sa <- specaccum(cc[[2]], method = "exact")
+  add(paste0("bt_specpool_", cc[[1]]), MP, paste("Incidence richness estimators and exact accumulation -", cc[[3]]), list(X = unname(lapply(seq_len(nrow(cc[[2]])), function(i) num(cc[[2]][i, ])))),
+      list(S = sp$Species, chao = sp$chao, chaoSE = sp$chao.se, jack1 = sp$jack1, jack1SE = sp$jack1.se, jack2 = sp$jack2, boot = sp$boot, bootSE = sp$boot.se, acc = num(sa$richness), accSD = num(sa$sd)),
+      "vegan::specpool(); vegan::specaccum(method = 'exact')")
+}
+pa <- dune > 0; tab <- table(factor(pa[, "Agrostol"], c(TRUE, FALSE)), factor(pa[, "Alopgeni"], c(TRUE, FALSE)))
+add("bt_assoc_dune", MP, "Species association 2 x 2 - dune: Agrostis stolonifera vs Alopecurus geniculatus", list(x = num(dune[, "Agrostol"]), y = num(dune[, "Alopgeni"])),
+    list(chi = unname(suppressWarnings(chisq.test(tab, correct = FALSE))$statistic), p = suppressWarnings(chisq.test(tab, correct = FALSE))$p.value,
+         chiY = unname(suppressWarnings(chisq.test(tab))$statistic), pY = suppressWarnings(chisq.test(tab))$p.value, ochiai = tab[1, 1] / sqrt(sum(tab[1, ]) * sum(tab[, 1]))), "chisq.test() on the 2 x 2 presence table")
+## point-centred quarter
+pq <- c(2.4, 3.1, 4.0, 2.2, 1.8, 3.6, 2.9, 5.2, 3.3, 2.0, 2.7, 4.4); Nq <- length(pq)
+add("bt_pcq", MP, "Point-centred quarter method - Cottam-Curtis and Pollard densities", list(dist = pq, points = rep(1:3, each = 4)),
+    list(dens = 1e4 / mean(pq)^2, pollard = 1e4 * 4 * (Nq - 1) / (pi * sum(pq^2)), lo = 1e4 * 2 * qchisq(0.025, 2 * Nq) / (pi * sum(pq^2)), hi = 1e4 * 2 * qchisq(0.975, 2 * Nq) / (pi * sum(pq^2))), "Cottam & Curtis (1956); Pollard (1971)")
+
+## ---------------- v1.8.1: relative abundance, Shannon-Wiener and dominance status ----------------
+domcode <- function(pct, br) { k <- length(br); sapply(pct, function(v) { i <- which(v >= br - 1e-12)[1]; k - i + 1 }) }
+B6 <- c(32, 10, 3.2, 1, 0.32, 0); B5 <- c(31.7, 10.1, 3.2, 1, 0); B10 <- c(10.0000001, 5.0000001, 2.0000001, 1, 0)
+data(BCI)
+for (cc in list(list("odonata", c(42, 17, 9, 5, 2, 1), c(11, 9, 6, 4, 2, 1), 12), list("bci", sort(num(BCI[1, BCI[1, ] > 0]), decreasing = TRUE), NULL, 0))) {
+  n <- cc[[2]]; N <- sum(n); p <- n / N; pct <- 100 * p; H <- -sum(p * log(p)); S <- length(n)
+  v <- (sum(p * log(p)^2) - H^2) / N + (S - 1) / (2 * N^2)
+  ref <- list(pct = pct, cum = cumsum(pct), H = H, H2 = H / log(2), varH = v, lo = H - qnorm(0.975) * sqrt(v), hi = H + qnorm(0.975) * sqrt(v),
+              J = H / log(S), contrib = -p * log(p), eng6 = domcode(pct, B6), eng5 = domcode(pct, B5), five10 = domcode(pct, B10))
+  inp <- list(counts = n)
+  if (!is.null(cc[[3]])) { ref$freq <- 100 * cc[[3]] / cc[[4]]; inp$occ <- cc[[3]]; inp$nOcc <- cc[[4]] }
+  add(paste0("bt_dom_", cc[[1]]), "Biology Toolkit: ecology", paste("Relative abundance, Shannon-Wiener H (Hutcheson variance) and dominance classes -", if (cc[[1]] == "bci") "BCI plot 1" else "six damselfly species"),
+      inp, ref, "base R; vegan::diversity() for H; Engelmann (1978) class boundaries via findInterval logic")
+  stopifnot(abs(H - vegan::diversity(n)) < 1e-12)
+}
+
+## ---- Biology Toolkit: multivariate community analysis (v1.16) ----
+data(dune, package = "vegan"); data(dune.env, package = "vegan"); data(varespec, package = "vegan"); data(varechem, package = "vegan")
+M16 <- "Biology Toolkit: multivariate community analysis"
+mat <- function(x) unname(as.matrix(x))
+dd <- vegan::vegdist(dune, "bray")
+add("ms_dist_dune", M16, "Dissimilarities - dune meadows (20 sites x 30 species)", list(comm = mat(dune)),
+    list(bray = as.vector(dd), jaccard = as.vector(vegan::vegdist(dune, "jaccard", binary = TRUE)),
+         sorensen = as.vector(vegan::vegdist(dune, "bray", binary = TRUE)), euclidean = as.vector(vegan::vegdist(dune, "euclidean")),
+         hellinger = as.vector(dist(vegan::decostand(dune, "hellinger"))), bray_wis = as.vector(vegan::vegdist(vegan::wisconsin(sqrt(dune)), "bray"))),
+    "vegan::vegdist(), decostand(), wisconsin()")
+hc <- lapply(c(average = "average", complete = "complete", single = "single", ward = "ward.D2"), function(m) hclust(dd, m))
+add("ms_hclust_dune", M16, "Hierarchical clustering of Bray-Curtis - dune", list(comm = mat(dune)),
+    c(setNames(lapply(hc, function(h) sort(h$height)), paste0("h_", names(hc))),
+      setNames(lapply(hc, function(h) cor(cophenetic(h), dd)), paste0("coph_", names(hc))),
+      list(cut3_average = unname(cutree(hc$average, 3)), cut4_ward = unname(cutree(hc$ward, 4)))),
+    "stats::hclust(), cophenetic(), cutree()")
+pc <- suppressWarnings(cmdscale(dd, k = nrow(dune) - 1, eig = TRUE))
+add("ms_pcoa_dune", M16, "Principal coordinates (PCoA) of Bray-Curtis - dune", list(comm = mat(dune)),
+    list(eig = pc$eig, abs_axis1 = abs(pc$points[, 1]), abs_axis2 = abs(pc$points[, 2])), "stats::cmdscale(eig = TRUE)")
+add("ms_pca_vare", M16, "PCA - lichen pastures (24 sites x 44 species)", list(comm = mat(varespec)),
+    list(sdev_hellinger = prcomp(vegan::decostand(varespec, "hellinger"))$sdev, sdev_scaled = prcomp(varespec, scale. = TRUE)$sdev),
+    "stats::prcomp() on Hellinger-transformed and on standardised data")
+for (cc in list(list("dune", dune), list("vare", varespec))) {
+  x <- cc[[2]]; d <- vegan::vegdist(x, "bray"); dw <- vegan::vegdist(vegan::wisconsin(sqrt(x)), "bray")
+  st <- function(D, k) { set.seed(1); vegan::metaMDS(D, k = k, trymax = 200, trace = 0)$stress }
+  add(paste0("ms_nmds_", cc[[1]]), M16, paste0("NMDS global minimum stress - ", if (cc[[1]] == "dune") "dune" else "lichen pastures"),
+      list(comm = mat(x), seed = 1), list(stress2 = st(d, 2), stress3 = st(d, 3), stress2_wis = st(dw, 2)),
+      "vegan::metaMDS(trymax = 200) best stress; the app must reach the same minimum")
+}
+g <- as.character(dune.env$Management)
+bd <- vegan::betadisper(dd, g, type = "centroid")
+add("ms_groups_dune", M16, "PERMANOVA, ANOSIM and PERMDISP by management - dune", list(comm = mat(dune), group = g),
+    list(F = vegan::adonis2(dd ~ g, permutations = 99)$F[1], R2 = vegan::adonis2(dd ~ g, permutations = 99)$R2[1],
+         anosimR = unname(vegan::anosim(dd, g, permutations = 99)$statistic), dispDist = unname(bd$distances),
+         dispF = anova(bd)$`F value`[1], p = anova(bd)$`Pr(>F)`[1]),
+    "vegan::adonis2(), anosim(), betadisper(type = \"centroid\") + anova()")
+bd2 <- vegan::betadisper(dd, g)
+add("ms_disp_median_dune", M16, "PERMDISP around spatial medians (vegan default) - dune", list(comm = mat(dune), group = g),
+    list(dispDist = unname(bd2$distances), dispF = anova(bd2)$`F value`[1], p = anova(bd2)$`Pr(>F)`[1]),
+    "vegan::betadisper() (type = \"median\") + anova()")
+set.seed(1); mv <- vegan::metaMDS(varespec, trace = 0, trymax = 200)
+env <- varechem[, c("N", "P", "K", "Ca", "pH", "Humdepth")]; ef <- vegan::envfit(mv, env, permutations = 99)
+add("ms_envfit_vare", M16, "Environmental vectors fitted to NMDS - lichen pastures", list(points = mat(scores(mv, "sites")), env = lapply(env, unname)),
+    list(r2 = unname(ef$vectors$r), arrows = as.vector(t(ef$vectors$arrows))), "vegan::envfit() vectors (r² and unit direction)")
+
+## ---- Statistics Lab: mixed models (v1.17) ----
+M17 <- "Statistics Lab: mixed models"
+fe_ <- function(m) { s <- coef(summary(m)); if (is.list(s) && !is.null(s$cond)) s <- s$cond; list(est = unname(s[, 1]), se = unname(s[, 2])) }
+sd_ <- function(m) { if (inherits(m, "glmmTMB")) return(unname(sapply(glmmTMB::VarCorr(m)$cond, function(x) attr(x, "stddev")))); v <- as.data.frame(lme4::VarCorr(m)); v$sdcor }
+ss <- lme4::sleepstudy; m <- lmerTest::lmer(Reaction ~ Days + (1 | Subject), ss)
+add("mm_lmm_sleep", M17, "LMM, REML: sleepstudy (Reaction ~ Days + (1 | Subject))", list(y = ss$Reaction, Days = ss$Days, Subject = as.character(ss$Subject)),
+    c(fe_(m), list(sd = sd_(m), remlcrit = unname(lme4::REMLcrit(m)), df = unname(coef(summary(m))[, "df"]), p = unname(coef(summary(m))[, 5]),
+      r2 = rev(unname(unlist(performance::r2_nakagawa(m)))), loglik_ml = as.numeric(logLik(update(m, REML = FALSE))))),
+    "lmerTest::lmer() (Satterthwaite df); performance::r2_nakagawa(); ML log-likelihood")
+pn <- lme4::Penicillin; m <- lme4::lmer(diameter ~ 1 + (1 | plate) + (1 | sample), pn)
+add("mm_lmm_crossed", M17, "LMM, crossed random intercepts: Penicillin", list(y = pn$diameter, plate = as.character(pn$plate), sample = as.character(pn$sample)),
+    c(fe_(m), list(sd = sd_(m), remlcrit = unname(lme4::REMLcrit(m)))), "lme4::lmer(diameter ~ 1 + (1|plate) + (1|sample))")
+pa <- lme4::Pastes; m <- lme4::lmer(strength ~ 1 + (1 | batch/cask), pa)
+add("mm_lmm_nested", M17, "LMM, nested random intercepts: Pastes (cask within batch)", list(y = pa$strength, batch = as.character(pa$batch), cask = as.character(pa$cask)),
+    c(fe_(m), list(sd = sd_(m)[c(2, 1, 3)], remlcrit = unname(lme4::REMLcrit(m)))), "lme4::lmer(strength ~ 1 + (1|batch/cask))")
+cb <- lme4::cbpp; m <- glmmTMB::glmmTMB(cbind(incidence, size - incidence) ~ period + (1 | herd), cb, family = binomial)
+mq <- lme4::glmer(cbind(incidence, size - incidence) ~ period + (1 | herd), cb, binomial, nAGQ = 10)
+add("mm_glmm_binomial", M17, "Binomial GLMM (successes/trials), Laplace and 10-point AGQ: cbpp", list(y = cb$incidence, size = cb$size, period = as.character(cb$period), herd = as.character(cb$herd)),
+    c(fe_(m), list(sd = sd_(m), loglik = as.numeric(logLik(m)), r2 = rev(unname(unlist(performance::r2_nakagawa(lme4::glmer(cbind(incidence, size - incidence) ~ period + (1 | herd), cb, binomial))))),
+      agq_est = unname(lme4::fixef(mq)), agq_sd = sd_(mq), agq_loglik = as.numeric(logLik(mq)) - 0.5 * (mq@resp$aic() - sum(mq@resp$devResid())))),
+    "glmmTMB::glmmTMB(family = binomial) (exact Laplace); lme4::glmer(nAGQ = 10), log-likelihood with the binomial constant restored")
+gt <- lme4::grouseticks; gt$YEAR <- as.character(gt$YEAR)
+m <- glmmTMB::glmmTMB(TICKS ~ YEAR + cHEIGHT + (1 | BROOD) + (1 | LOCATION), gt, family = poisson)
+m0 <- glmmTMB::glmmTMB(TICKS ~ cHEIGHT + (1 | BROOD) + (1 | LOCATION), gt, family = poisson)
+pr <- residuals(m, type = "pearson"); chi <- sum(pr^2); rdf <- nrow(gt) - 6
+add("mm_glmm_poisson", M17, "Poisson GLMM, two random intercepts: grouse ticks", list(y = gt$TICKS, YEAR = gt$YEAR, cHEIGHT = gt$cHEIGHT, BROOD = as.character(gt$BROOD), LOCATION = as.character(gt$LOCATION)),
+    c(fe_(m), list(sd = c(attr(glmmTMB::VarCorr(m)$cond$BROOD, "stddev"), attr(glmmTMB::VarCorr(m)$cond$LOCATION, "stddev")), loglik = as.numeric(logLik(m)),
+      lrt_year = 2 * (as.numeric(logLik(m)) - as.numeric(logLik(m0))), dispersion = chi / rdf)),
+    "glmmTMB::glmmTMB(family = poisson); likelihood-ratio test for YEAR; Pearson dispersion ratio")
+m <- glmmTMB::glmmTMB(TICKS ~ YEAR + cHEIGHT + (1 | LOCATION), gt, family = glmmTMB::nbinom2)
+add("mm_glmm_nbinom", M17, "Negative binomial (NB2) GLMM: grouse ticks", list(y = gt$TICKS, YEAR = gt$YEAR, cHEIGHT = gt$cHEIGHT, LOCATION = as.character(gt$LOCATION)),
+    c(fe_(m), list(sd = unname(attr(glmmTMB::VarCorr(m)$cond$LOCATION, "stddev")), loglik = as.numeric(logLik(m)), theta = sigma(m))), "glmmTMB::glmmTMB(family = nbinom2)")
+
+## ---- Statistics Lab: post-hoc tests and compact letter displays (v1.18) ----
+M18 <- "Statistics Lab: post-hoc tests & letters"
+for (cc in list(list("plant", PlantGrowth$weight, PlantGrowth$group, "PlantGrowth (3 groups)"), list("insect", InsectSprays$count, InsectSprays$spray, "InsectSprays (6 groups)"), list("chick", chickwts$weight, chickwts$feed, "chickwts (6 groups, unequal n)"))) {
+  y <- cc[[2]]; g <- as.character(cc[[3]]); lev <- unique(g); d <- data.frame(y = y, g = factor(g, levels = lev)); k <- length(lev)
+  grp <- lapply(setNames(lev, lev), function(l) y[g == l])
+  ow <- oneway.test(y ~ g, d, var.equal = FALSE)
+  pr <- t(combn(k, 2)); m <- sapply(grp, mean); v <- sapply(grp, var); n <- sapply(grp, length)
+  a <- v[pr[, 1]] / n[pr[, 1]]; b <- v[pr[, 2]] / n[pr[, 2]]; dfw <- (a + b)^2 / (a^2 / (n[pr[, 1]] - 1) + b^2 / (n[pr[, 2]] - 1))
+  q <- abs(m[pr[, 2]] - m[pr[, 1]]) / sqrt((a + b) / 2); ghp <- ptukey(q, k, dfw, lower.tail = FALSE)
+  gh <- rstatix::games_howell_test(d, y ~ g); stopifnot(max(abs(gh$estimate - unname(m[pr[, 2]] - m[pr[, 1]]))) < 1e-10, max(abs(round(ghp, 3) - round(gh$p.adj, 3))) < 1.1e-3)
+  dn <- rstatix::dunn_test(d, y ~ g, p.adjust.method = "holm"); dbh <- rstatix::dunn_test(d, y ~ g, p.adjust.method = "BH")
+  av <- aov(y ~ g, d); tk <- TukeyHSD(av); L <- multcompView::multcompLetters4(av, tk)$g$Letters
+  q7 <- lapply(grp, function(v) unname(quantile(v, c(.25, .5, .75), type = 7)))
+  add(paste0("ph_", cc[[1]]), M18, paste("Welch ANOVA, Games-Howell, Dunn, Tukey letters -", cc[[4]]), list(groups = unname(grp), labels = lev),
+      list(welchF = unname(ow$statistic), welchDf2 = unname(ow$parameter[2]), welchP = ow$p.value,
+           ghDiff = unname(m[pr[, 2]] - m[pr[, 1]]), ghP = unname(ghp),
+           dunnZ = dn$statistic, dunnPholm = dn$p.adj, dunnPbh = dbh$p.adj,
+           tukeyLetters = paste(unname(L[lev]), collapse = "|"), quartiles = unlist(q7, use.names = FALSE)),
+      "oneway.test(var.equal = FALSE); Games-Howell via ptukey() (checked against rstatix::games_howell_test); rstatix::dunn_test(); multcompView::multcompLetters4(aov, TukeyHSD); quantile(type = 7)")
+}
+
+out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
+            metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)
+writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, na = "null", pretty = TRUE), "brtd_reference.json")
+cat("Wrote", length(cases), "benchmark cases to brtd_reference.json\n")

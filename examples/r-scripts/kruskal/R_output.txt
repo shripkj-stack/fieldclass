@@ -1,0 +1,16 @@
+
+	Kruskal-Wallis rank sum test
+
+data:  y by group
+Kruskal-Wallis chi-squared = 11.181, df = 2, p-value = 0.003733
+
+epsilon^2 = 0.8601
+
+Comparison with Biology Research & Teaching Desktop:
+  H (chi-squared)                              R: 11.18115       app: 11.18115       MATCH
+  df                                           R: 2              app: 2              MATCH
+  p                                            R: 0.003732875    app: 0.003732875    MATCH
+  epsilon squared                              R: 0.8600887      app: 0.8600887      MATCH
+All 4 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024).

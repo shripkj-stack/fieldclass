@@ -1,0 +1,35 @@
+{
+  "title": "Biology Research & Teaching Desktop",
+  "upload_type": "software",
+  "version": "1.30",
+  "description": "<p>A single-file, offline web application for biology research and teaching: statistics (t-tests to generalised linear mixed models), meta-analysis, community ecology (diversity, cluster analysis, NMDS, PERMANOVA), field-ecology methods, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (704 checks in 125 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers.</p>",
+  "creators": [
+    {
+      "name": "Jana, Pathik Kr",
+      "orcid": "0000-0002-8721-3249",
+      "affiliation": "Department of Zoology, Debra Thana Sahid Kshudiram Smriti Mahavidyalaya, West Bengal, India"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "biology",
+    "ecology",
+    "statistics",
+    "meta-analysis",
+    "community ecology",
+    "mixed models",
+    "teaching",
+    "question bank",
+    "offline",
+    "reproducibility",
+    "R"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/shripkj-stack/biology-research-teaching-desktop",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
+}

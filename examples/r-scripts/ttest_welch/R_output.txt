@@ -1,0 +1,25 @@
+
+	Welch Two Sample t-test
+
+data:  g1 and g2
+t = 2.4814, df = 8.9242, p-value = 0.03512
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ 0.3225571 7.0774429
+sample estimates:
+mean of x mean of y 
+     14.7      11.0 
+
+Cohen's d = 1.4860; Hedges' g = 1.3580
+
+Comparison with Biology Research & Teaching Desktop:
+  t                                            R: 2.481415       app: 2.481415       MATCH
+  df                                           R: 8.924151       app: 8.924151       MATCH
+  p (two-sided)                                R: 0.03512022     app: 0.03512022     MATCH
+  95% CI lower                                 R: 0.3225571      app: 0.3225571      MATCH
+  95% CI upper                                 R: 7.077443       app: 7.077443       MATCH
+  Cohen's d                                    R: 1.485956       app: 1.485956       MATCH
+  Hedges' g                                    R: 1.357978       app: 1.357978       MATCH
+All 7 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024).

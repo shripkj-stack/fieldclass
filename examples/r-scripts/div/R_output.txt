@@ -1,0 +1,27 @@
+                     S                      N              Shannon_H 
+                6.0000                76.0000                 1.2471 
+Simpson_1_minus_sum_p2             InvSimpson               Pielou_J 
+                0.6253                 2.6691                 0.6960 
+               Hill_N1               Margalef              Menhinick 
+                3.4803                 1.1545                 0.6882 
+    Simpson_unbiased_D                  Chao1                    ACE 
+                0.3663                 6.0000                 6.7480 
+          Fisher_alpha              Brillouin  Rarefied_richness_n20 
+                1.5280                 1.1403                 4.4603 
+
+Comparison with Biology Research & Teaching Desktop:
+  Shannon H (ln)                               R: 1.247112       app: 1.247112       MATCH
+  Sum of p^2 (lambda)                          R: 0.3746537      app: 0.3746537      MATCH
+  Pielou's J                                   R: 0.6960262      app: 0.6960262      MATCH
+  Hill N1                                      R: 3.480276       app: 3.480276       MATCH
+  Margalef                                     R: 1.154539       app: 1.154539       MATCH
+  Menhinick                                    R: 0.6882472      app: 0.6882472      MATCH
+  Chao1 (bias-corrected)                       R: 6              app: 6              MATCH
+  ACE                                          R: 6.748047       app: 6.748047       MATCH
+  Fisher's alpha                               R: 1.528012       app: 1.528011       MATCH
+  Brillouin                                    R: 1.140286       app: 1.140286       MATCH
+  Simpson D (unbiased)                         R: 0.3663158      app: 0.3663158      MATCH
+  Rarefied richness (n = 20)                   R: 4.460308       app: 4.460308       MATCH
+All 12 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024) with vegan 2.6.4.

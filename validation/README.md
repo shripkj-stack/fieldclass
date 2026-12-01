@@ -1,0 +1,43 @@
+# Validation against R
+
+The app's calculations are checked against R in two independent ways.
+
+## 1. Reference cases (built into the app)
+
+`brtd_reference.R` computes 125 reference cases with R and established packages; `brtd_reference.json` holds the results (R version 4.3.3 (2024-02-29), metafor 4.4.0, vegan 2.6.4, generated 2026-11-26). The same reference values are embedded in the app, so anyone can re-run the comparison offline: **Statistical Validation** page → *Run all checks*.
+
+Result for version 1.30: **all 704 compared values agree** with R within the stated tolerances.
+
+| Module | Cases |
+|---|---|
+| Biology Toolkit: ecology | 13 |
+| Biology Toolkit: multivariate community analysis | 9 |
+| Biology Toolkit: population & field methods | 19 |
+| Biology Toolkit: units & lab | 7 |
+| Data Quality | 1 |
+| Meta-analysis: effect sizes | 9 |
+| Meta-analysis: models | 12 |
+| Meta-analysis: publication bias | 9 |
+| Meta-analysis: regression | 6 |
+| Meta-analysis: sensitivity | 3 |
+| Statistics Lab | 12 |
+| Statistics Lab: mixed models | 6 |
+| Statistics Lab: post-hoc tests & letters | 3 |
+| Statistics Lab: rank & post-hoc tests | 16 |
+
+To regenerate the reference values yourself:
+
+```r
+# in an empty folder; needs metafor, metadat, vegan, lme4, lmerTest, glmmTMB, performance, rstatix, FSA, multcompView and jsonlite
+source("brtd_reference.R")   # writes brtd_reference.json
+```
+
+## 2. Exported R scripts (every analysis)
+
+Every analysis in the app has an **⤓ R script** button. The script contains the data and settings, re-runs the analysis with standard R packages and ends by comparing each key value with the app's, printing `MATCH` or `DIFFERS`. During development 49 analyses covering all modules were run through R this way, and every compared value matched. Worked examples, with R's output, are in [`../examples/r-scripts`](../examples/r-scripts).
+
+## Known, expected differences
+
+- **NMDS stress and permutation p-values** (PERMANOVA, ANOSIM, envfit) depend on random numbers, and R's generator differs from the app's; they agree approximately, and the scripts compare them with a tolerance.
+- **PERMDISP around spatial medians**: vegan finds each median numerically with `optim()`, the app solves it exactly, so the results agree to about 5–6 significant digits.
+- **R² for Poisson/negative-binomial mixed models with an offset**: the app uses λ = the mean expected count per observation (offset included); `performance::r2_nakagawa()` may differ. The exported script prints both.

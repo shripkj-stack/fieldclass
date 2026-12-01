@@ -1,0 +1,52 @@
+# Changelog
+
+## 1.30 — 2026-12-01
+- "Create questions with AI" sends each syllabus topic together with its content.
+
+## 1.29
+- Syllabus topics have a *Topic content* field; the Question Bank filters by topic from a dropdown.
+
+## 1.28
+- **Methods text** for every analysis: a draft methods paragraph naming the tests, settings and R packages, with references.
+
+## 1.27
+- PERMDISP can use group spatial medians (vegan's default, now the default here) or centroids; spatial medians are solved exactly.
+- REML meta-analysis and meta-regression refined to full precision (Fisher scoring, as metafor).
+- Negative squared distances in PERMDISP set to zero, as in vegan.
+- R scripts added for niche breadth/overlap, cohort life tables and the Importance Value Index.
+
+## 1.26
+- **R script export** for every statistical analysis: the script re-runs the analysis with standard R packages and checks that R gives the same numbers.
+
+## 1.25
+- Workspace-wide search (Ctrl+K or /) across questions, literature, dataset values, courses, papers, quizzes and more.
+
+## 1.24
+- Faster start-up: Excel engine unpacked on first use; packed engines moved after the main script; Bengali font set up in idle time.
+
+## 1.23
+- Syllabus coverage: question-bank coverage of each unit and topic, by Bloom's level and difficulty, with gap filling.
+
+## 1.22
+- Question usage history (where and when each question was used, and how students performed).
+
+## 1.21
+- Bengali and bilingual printing of papers and quizzes, with an embedded Bengali font.
+
+## 1.20
+- Pictures in questions; real Word (.docx) export of papers.
+
+## 1.19
+- Offline OCR (Tesseract) for scanned PDFs and images, installed once from the npm registry.
+
+## 1.18
+- Journal-ready group comparison charts with significance letters; SVG, PNG and TIFF export at 300/600 dpi.
+
+## 1.17
+- Generalised linear mixed models (Gaussian, Poisson, negative binomial, binomial), validated against lme4/lmerTest/glmmTMB.
+
+## 1.16
+- Multi-site community analysis: cluster analysis, NMDS, PCoA, PCA, PERMANOVA, ANOSIM, PERMDISP, envfit (vegan-equivalent).
+
+## 1.0–1.15
+- Earlier development: Statistics Lab, Meta-Analysis Studio, Research Hub (projects, literature, screening, extraction, manuscripts, PRISMA 2020), Data Laboratory, Data Quality & Excel, Teaching Studio (courses, question bank, exam builder, student quizzes), Biology Toolkit, Document Studio, statistical validation against R, backups and offline storage.

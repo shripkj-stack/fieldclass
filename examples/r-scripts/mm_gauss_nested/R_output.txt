@@ -1,0 +1,61 @@
+Linear mixed model fit by REML. t-tests use Satterthwaite's method [
+lmerModLmerTest]
+Formula: Eggs_inserted ~ Substrate + Temp_C + (1 | Pond/Female)
+   Data: d
+
+REML criterion at convergence: 1157.6
+
+Scaled residuals: 
+    Min      1Q  Median      3Q     Max 
+-1.9274 -0.5387 -0.0550  0.3137  6.1759 
+
+Random effects:
+ Groups      Name        Variance Std.Dev.
+ Female:Pond (Intercept) 0.509    0.7135  
+ Pond        (Intercept) 2.882    1.6976  
+ Residual                6.296    2.5091  
+Number of obs: 240, groups:  Female:Pond, 60; Pond, 8
+
+Fixed effects:
+                          Estimate Std. Error        df t value Pr(>|t|)    
+(Intercept)               -3.72218    2.13731 207.82579  -1.742 0.083071 .  
+SubstrateFloating leaf    -2.00972    0.39675 177.32487  -5.065 1.02e-06 ***
+SubstrateSubmerged plant  -2.62327    0.39767 177.61036  -6.597 4.66e-10 ***
+Temp_C                     0.26196    0.07022 226.40469   3.731 0.000242 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Correlation of Fixed Effects:
+            (Intr) SbstFl SbstSp
+SbstrtFltnl -0.072              
+SbstrtSbmrp -0.127  0.333       
+Temp_C      -0.953  0.010  0.069
+Type III Analysis of Variance Table with Satterthwaite's method
+          Sum Sq Mean Sq NumDF  DenDF F value    Pr(>F)    
+Substrate 332.19  166.09     2 177.47  26.382 9.313e-11 ***
+Temp_C     87.62   87.62     1 226.41  13.917 0.0002416 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+# R2 for Mixed Models
+
+  Conditional R2: 0.456
+     Marginal R2: 0.162
+
+Comparison with Biology Research & Teaching Desktop:
+  (Intercept): estimate                        R: -3.722178      app: -3.722178      MATCH
+  (Intercept): SE                              R: 2.137309       app: 2.137308       MATCH
+  SubstrateFloating leaf: estimate             R: -2.009719      app: -2.009719      MATCH
+  SubstrateFloating leaf: SE                   R: 0.3967524      app: 0.3967524      MATCH
+  SubstrateSubmerged plant: estimate           R: -2.623271      app: -2.623271      MATCH
+  SubstrateSubmerged plant: SE                 R: 0.3976673      app: 0.3976673      MATCH
+  Temp_C: estimate                             R: 0.2619629      app: 0.2619629      MATCH
+  Temp_C: SE                                   R: 0.07022072     app: 0.07022073     MATCH
+  SD of random intercept (Pond)                R: 1.697594       app: 1.697588       MATCH
+  SD of random intercept (Female (within Pond)) R: 0.7134501      app: 0.7134509      MATCH
+  Residual SD                                  R: 2.509148       app: 2.509149       MATCH
+  Log-likelihood                               R: -578.809       app: -578.809       MATCH
+  Marginal R2 (Nakagawa)                       R: 0.1622808      app: 0.1622811      MATCH
+  Conditional R2 (Nakagawa)                    R: 0.4555262      app: 0.4555251      MATCH
+All 14 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024) with lmerTest 3.1.3, performance 0.10.8.

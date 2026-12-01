@@ -1,0 +1,116 @@
+Cophenetic correlation: 0.6611 
+PCoA % variation (first axes): 51.46 14.21 7.83 
+                             PC1        PC2        PC3
+Standard deviation     0.1344394 0.06991784 0.06116946
+Proportion of Variance 0.4727100 0.12786000 0.09786000
+Cumulative Proportion  0.4727100 0.60057000 0.69843000
+
+Call:
+metaMDS(comm = D, k = 2, try = 20, trymax = 100, trace = FALSE) 
+
+global Multidimensional Scaling using monoMDS
+
+Data:     D 
+Distance: bray 
+
+Dimensions: 2 
+Stress:     0.09455439 
+Stress type 1, weak ties
+Best solution was repeated 8 times in 20 tries
+The best solution was from try 10 (random start)
+Scaling: centring, PC rotation, halfchange scaling 
+Species: scores missing
+
+Permutation test for adonis under reduced model
+Terms added sequentially (first to last)
+Permutation: free
+Number of permutations: 999
+
+adonis2(formula = D ~ grp, permutations = 999)
+         Df SumOfSqs      R2      F Pr(>F)    
+grp       2  0.60117 0.48339 5.6141  0.001 ***
+Residual 12  0.64249 0.51661                  
+Total    14  1.24365 1.00000                  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Call:
+anosim(x = D, grouping = grp, permutations = 999) 
+Dissimilarity: bray 
+
+ANOSIM statistic R: 0.6036 
+      Significance: 0.001 
+
+Permutation: free
+Number of permutations: 999
+
+Analysis of Variance Table
+
+Response: Distances
+          Df    Sum Sq   Mean Sq F value Pr(>F)
+Groups     2 0.0023857 0.0011929  0.7997  0.472
+Residuals 12 0.0178993 0.0014916               
+                   pair        F        R2     p p_holm
+1   Paddy field vs Pond 2.877236 0.2645190 0.048  0.048
+2 Paddy field vs Stream 9.428533 0.5409826 0.010  0.030
+3        Pond vs Stream 4.852557 0.3775558 0.010  0.030
+
+***VECTORS
+
+                  Dim1     Dim2     r2 Pr(>r)    
+Depth_cm      -0.15838  0.98738 0.4704  0.019 *  
+Veg_cover_pct  0.95566  0.29447 0.8292  0.001 ***
+Shade_pct     -0.87197 -0.48956 0.8342  0.001 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Permutation: free
+Number of permutations: 999
+
+
+
+***VECTORS
+
+                 NMDS1    NMDS2     r2 Pr(>r)    
+Depth_cm       0.15571 -0.98780 0.5072  0.017 *  
+Veg_cover_pct -0.91325 -0.40741 0.8333  0.001 ***
+Shade_pct      0.81601  0.57803 0.8380  0.001 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+Permutation: free
+Number of permutations: 999
+
+
+
+Comparison with Biology Research & Teaching Desktop:
+  Dissimilarity: sum of all pairs              R: 42.58058       app: 42.58058       MATCH
+  Dissimilarity: largest                       R: 0.7284415      app: 0.7284415      MATCH
+  Cluster: largest merge height                R: 0.4711599      app: 0.4711599      MATCH
+  Cluster: sum of merge heights                R: 4.219632       app: 4.219632       MATCH
+  Cophenetic correlation                       R: 0.6610805      app: 0.6610805      MATCH
+  PCoA axis 1 eigenvalue                       R: 0.6695078      app: 0.6695078      MATCH
+  PCoA axis 1 (%)                              R: 51.46192       app: 51.46192       MATCH
+  PCA axis 1 SD                                R: 0.1344394      app: 0.1344394      MATCH
+  NMDS stress (random starts; differences below 0.01 are normal) R: 0.09455439     app: 0.09455447     MATCH
+  PERMANOVA pseudo-F                           R: 5.614142       app: 5.614142       MATCH
+  PERMANOVA R2                                 R: 0.4833885      app: 0.4833885      MATCH
+  PERMANOVA p (permutations; expect small differences) R: 0.001          app: 0.001          MATCH
+  ANOSIM R                                     R: 0.6035556      app: 0.6035556      MATCH
+  ANOSIM p (permutations)                      R: 0.001          app: 0.001          MATCH
+  Dispersion (betadisper) F                    R: 0.7997053      app: 0.7997063      MATCH
+  Dispersion p                                 R: 0.4720271      app: 0.4720267      MATCH
+  Pairwise Pond vs Paddy field: F              R: 2.877236       app: 2.877236       MATCH
+  Pairwise Pond vs Paddy field: R2             R: 0.264519       app: 0.264519       MATCH
+  Pairwise Pond vs Stream: F                   R: 4.852557       app: 4.852557       MATCH
+  Pairwise Pond vs Stream: R2                  R: 0.3775558      app: 0.3775558      MATCH
+  Pairwise Paddy field vs Stream: F            R: 9.428533       app: 9.428533       MATCH
+  Pairwise Paddy field vs Stream: R2           R: 0.5409826      app: 0.5409826      MATCH
+  envfit on PCoA: Depth_cm r2                  R: 0.4703637      app: 0.4703637      MATCH
+  envfit on PCoA: Veg_cover_pct r2             R: 0.8291559      app: 0.8291559      MATCH
+  envfit on PCoA: Shade_pct r2                 R: 0.8341533      app: 0.8341533      MATCH
+All 25 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024) with vegan 2.6.4.
+Warning message:
+In cmdscale(D, k = 14, eig = TRUE) :
+  only 9 of the first 14 eigenvalues are > 0
+species scores not available
