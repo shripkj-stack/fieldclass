@@ -24,12 +24,5 @@
     "offline",
     "reproducibility",
     "R"
-  ],
-  "related_identifiers": [
-    {
-      "identifier": "https://github.com/shripkj-stack/fieldclass",
-      "relation": "isSupplementTo",
-      "resource_type": "software"
-    }
   ]
 }
