@@ -3992,7 +3992,7 @@ function rxScript(sp){const d=new Date(),ds=`${d.getFullYear()}-${String(d.getMo
   ...ck.map(c=>`brtd_check(${rxStr(rxAsciiLabel(c[0]))}, ${c[1]}, ${rxNum(c[2])}${c[3]?`, ${c[3]}`:''})`),
   'cat(if (brtd_bad == 0) sprintf("All %d values match the app.\\n", brtd_n) else sprintf("%d of %d values differ from the app - see above.\\n", brtd_bad, brtd_n))']:[];
  const wrapC=t=>{const out=[];let line='#';for(const w of String(t).split(/\s+/)){if(line.length+w.length>98){out.push(line);line='#'}line+=' '+w}if(line!=='#')out.push(line);return out};
- const ver=['','# ---- Software versions for your methods section ----',`brtd_pk <- ${pk.length?rxVec(pk,rxStr):'character(0)'}`,
+ const ver=['','# ---- Software versions for your methods section ----',`brtd_pk <- ${pk.length?rxVec(pk,rxStr):'character(0)'}`,...(sp.optPackages&&sp.optPackages.length?[`brtd_pk <- c(brtd_pk, Filter(function(p) requireNamespace(p, quietly = TRUE), ${rxVec(sp.optPackages,rxStr)}))  # optional packages, if installed`]:[]),
   'cat(sprintf("\\nSoftware sentence (versions on this computer): Results were reproduced in R %s (R Core Team %s)%s.\\n", getRversion(), R.version$year,',
   '  if (length(brtd_pk)) paste0(" with ", paste(sprintf("%s %s", brtd_pk, sapply(brtd_pk, function(p) as.character(packageVersion(p)))), collapse = ", ")) else ""))'];
  const mt=sp.methods,cite=['','# ---- Suggested methods text (also shown by the app\'s Methods text button) ----',...(mt?[...wrapC(mt.text),'#','# References',...mt.refs.flatMap(r=>wrapC(r))]:[]),'#',`# Citation entries from R: citation()${pk.map(p=>`; citation(${rxStr(p)})`).join('')}`,...(sp.cite||[]).map(c=>'# '+c)];
@@ -4665,7 +4665,7 @@ function rxInext(){const S=INX.res;if(!S)return null;const inc=S.inc,dt=inc?'inc
   if(st.cov){checks.push([`${nm}: size for coverage`,`m_cov[[${i+1}]]`,st.cov.m]);[0,1,2].forEach(q=>checks.push([`${nm}: at coverage, q = ${q}`,`std_cov[${i+1}, ${q+1}]`,st.cov.qd[q]]))}
   [0,1,2].forEach(q=>checks.push([`${nm}: iNEXT asymptote q = ${q}`,`asy_inext[${i+1}, ${q+1}]`,a.asy[q],'1e-5']));if(st.size)[0,1,2].forEach(q=>checks.push([`${nm}: iNEXT at size, q = ${q}`,`size_inext[${i+1}, ${q+1}]`,st.size.qd[q],'1e-5']));
   if(st.cov)[0,1,2].forEach(q=>checks.push([`${nm}: iNEXT at coverage, q = ${q}`,`cov_inext[${i+1}, ${q+1}]`,st.cov.qd[q],'1e-3']))});
- return {title:'Hill numbers: rarefaction and extrapolation (iNEXT)',slug:'hill_rarefaction_extrapolation',packages:[],body,checks,
+ return {title:'Hill numbers: rarefaction and extrapolation (iNEXT)',slug:'hill_rarefaction_extrapolation',packages:[],optPackages:['iNEXT'],body,checks,
   notes:['Optional package for curves, confidence intervals and plots: install.packages("iNEXT")','Bootstrap confidence intervals depend on random numbers, so they differ slightly between R and the app; point estimates agree.','iNEXT finds the size for a given coverage numerically, so its coverage-based values may differ in the 4th significant digit.']}}
 Object.assign(RXR,{hill73:'Hill, M.O. (1973) Diversity and evenness: a unifying notation and its consequences. Ecology 54: 427–432.',
  chao14:'Chao, A., Gotelli, N.J., Hsieh, T.C., Sander, E.L., Ma, K.H., Colwell, R.K. & Ellison, A.M. (2014) Rarefaction and extrapolation with Hill numbers: a framework for sampling and estimation in species diversity studies. Ecological Monographs 84: 45–67.',

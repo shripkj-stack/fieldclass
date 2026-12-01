@@ -161,6 +161,7 @@ cat(if (brtd_bad == 0) sprintf("All %d values match the app.\n", brtd_n) else sp
 
 # ---- Software versions for your methods section ----
 brtd_pk <- character(0)
+brtd_pk <- c(brtd_pk, Filter(function(p) requireNamespace(p, quietly = TRUE), c("iNEXT")))  # optional packages, if installed
 cat(sprintf("\nSoftware sentence (versions on this computer): Results were reproduced in R %s (R Core Team %s)%s.\n", getRversion(), R.version$year,
   if (length(brtd_pk)) paste0(" with ", paste(sprintf("%s %s", brtd_pk, sapply(brtd_pk, function(p) as.character(packageVersion(p)))), collapse = ", ")) else ""))
 

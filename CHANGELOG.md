@@ -2,7 +2,8 @@
 
 ## 1.35 — 2026-12-02
 - Biology Toolkit: new **Rarefaction & extrapolation** tab (iNEXT method; Chao et al. 2014). Hill numbers q = 0, 1, 2 for one or more assemblages from abundance data, incidence frequencies or a presence/absence table: size-based, sample-completeness and coverage-based curves, asymptotic estimates (Chao1/Chao2, Chao–Wang–Jost Shannon, Simpson), comparison at equal size and at equal coverage, bootstrap confidence intervals, plain-language findings, SVG figures, CSV, R script and methods paragraph.
-- Validation: 8 new reference cases, including iNEXT's published output for its spider, ant and ciliate examples; 780 of 780 values agree.
+- Validation: 8 new reference cases, including iNEXT's published output for its spider, ant and ciliate examples; 780 of 780 values agree. The exported R script was also run with the iNEXT package itself (iNEXT 3.0.2, R 4.6.2, Windows): all 40 compared values match, including asymptotic estimates and iNEXT's `estimateD()` at equal size and equal coverage.
+- Exported R scripts now name optional packages they used (e.g. iNEXT) and their versions in the software sentence.
 
 ## 1.34 — 2026-12-02
 - Mixed models: **simulated-residual checks** (randomized quantile residuals, DHARMa approach) with uniformity (exact Kolmogorov–Smirnov), dispersion and zero-inflation tests and residual plots.

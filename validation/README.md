@@ -36,7 +36,7 @@ source("brtd_reference.R")   # writes brtd_reference.json
 
 ## 2. Exported R scripts (every analysis)
 
-Every analysis in the app has an **⤓ R script** button. The script contains the data and settings, re-runs the analysis with standard R packages and ends by comparing each key value with the app's, printing `MATCH` or `DIFFERS`. During development 49 analyses covering all modules were run through R this way, and every compared value matched. Worked examples, with R's output, are in [`../examples/r-scripts`](../examples/r-scripts).
+Every analysis in the app has an **⤓ R script** button. The script contains the data and settings, re-runs the analysis with standard R packages and ends by comparing each key value with the app's, printing `MATCH` or `DIFFERS`. During development 49 analyses covering all modules were run through R this way, and every compared value matched. The Hill-number rarefaction/extrapolation tool (v1.35) was additionally checked against the iNEXT package itself: the exported script, run with iNEXT 3.0.2 under R 4.6.2 on Windows, matched all 40 compared values (asymptotic estimates and `estimateD()` at equal size and equal coverage); the output is in [`../examples/r-scripts/hill_inext/R_output_iNEXT_3.0.2.txt`](../examples/r-scripts/hill_inext/R_output_iNEXT_3.0.2.txt). Bootstrap confidence intervals differ slightly between runs, as expected for a random resampling method. Worked examples, with R's output, are in [`../examples/r-scripts`](../examples/r-scripts).
 
 ## Known, expected differences
 
