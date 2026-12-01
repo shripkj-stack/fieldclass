@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.32 — 2026-12-02
+- Citable with DOI [10.5281/zenodo.24728988](https://doi.org/10.5281/zenodo.24728988): added to the README, CITATION.cff and the app's own citation in every Methods text.
+
 ## 1.31 — 2026-12-02
 - Renamed to **FieldClass** (formerly Biology Research & Teaching Desktop). Workspaces, backups and question files from earlier versions keep working.
 - Neutral starter examples on first start.
