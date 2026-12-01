@@ -1,7 +1,11 @@
 # Changelog
 
+## 1.31 — 2026-12-02
+- Neutral starter examples on first start.
+- Zenodo metadata: licence given as Zenodo's identifier `mit`.
+
 ## 1.30 — 2026-12-01
-- "Create questions with AI" sends each syllabus topic together with its content.
+- First public release. "Create questions with AI" sends each syllabus topic together with its content.
 
 ## 1.29
 - Syllabus topics have a *Topic content* field; the Question Bank filters by topic from a dropdown.

@@ -2,7 +2,7 @@
 
 **A private, offline workspace for biology research and teaching — in a single HTML file.**
 
-![version](https://img.shields.io/badge/version-1.30-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) ![validated](https://img.shields.io/badge/validated%20against%20R-704%2F704%20checks-brightgreen)
+![version](https://img.shields.io/badge/version-1.31-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) ![validated](https://img.shields.io/badge/validated%20against%20R-704%2F704%20checks-brightgreen)
 
 A single-file, offline web application for biology research and teaching: statistics (t-tests to generalised linear mixed models), meta-analysis, community ecology (diversity, cluster analysis, NMDS, PERMANOVA), field-ecology methods, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (704 checks in 125 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers.
 
@@ -40,7 +40,7 @@ The calculations are checked against R (R version 4.3.3 (2024-02-29); metafor, v
 
 Please cite the version you used (see [`CITATION.cff`](CITATION.cff); GitHub's *Cite this repository* button gives APA and BibTeX):
 
-> Jana, P.K. (2026) *Biology Research & Teaching Desktop* (version 1.30) [Software]. https://github.com/shripkj-stack/biology-research-teaching-desktop
+> Jana, P.K. (2026) *Biology Research & Teaching Desktop* (version 1.31) [Software]. https://github.com/shripkj-stack/biology-research-teaching-desktop
 
 Also cite the original methods and, if you report R results, R and the R packages — the app's **📝 Methods text** button lists them for each analysis.
 
