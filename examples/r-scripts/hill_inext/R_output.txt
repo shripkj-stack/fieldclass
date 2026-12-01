@@ -1,0 +1,68 @@
+
+Sample summary
+        size S_obs coverage
+Girdled  168    26   0.9289
+Logged   252    37   0.9446
+
+Asymptotic diversity (Chao1/Chao2 richness, Shannon and Simpson diversity)
+             q0      q1     q2
+Girdled 43.8929 13.8263 8.1748
+Logged  61.4028 16.3371 6.9204
+
+Diversity at a common size of 336
+             q0      q1     q2
+Girdled 34.7307 13.0170 8.0039
+Logged  41.2432 14.8601 6.8005
+
+Diversity at a common coverage of 96.36% (sizes needed: 336, 436.57)
+             q0      q1     q2
+Girdled 34.7307 13.0170 8.0039
+Logged  45.3645 15.2556 6.8278
+
+The iNEXT package is not installed, so the rows marked iNEXT below use the base-R transcription.
+Install it for curves with confidence intervals and plots: install.packages("iNEXT")
+
+Comparison with FieldClass:
+  Girdled: sample coverage                     R: 0.9288554      app: 0.9288554      MATCH
+  Girdled: asymptote q = 0                     R: 43.89286       app: 43.89286       MATCH
+  Girdled: asymptote q = 1                     R: 13.82625       app: 13.82625       MATCH
+  Girdled: asymptote q = 2                     R: 8.174825       app: 8.174825       MATCH
+  Girdled: at size 336, q = 0                  R: 34.73073       app: 34.73073       MATCH
+  Girdled: at size 336, q = 1                  R: 13.01697       app: 13.01697       MATCH
+  Girdled: at size 336, q = 2                  R: 8.003912       app: 8.003912       MATCH
+  Girdled: size for coverage                   R: 336            app: 336            MATCH
+  Girdled: at coverage, q = 0                  R: 34.73073       app: 34.73073       MATCH
+  Girdled: at coverage, q = 1                  R: 13.01697       app: 13.01697       MATCH
+  Girdled: at coverage, q = 2                  R: 8.003912       app: 8.003912       MATCH
+  Girdled: iNEXT asymptote q = 0               R: 43.89286       app: 43.89286       MATCH
+  Girdled: iNEXT asymptote q = 1               R: 13.82625       app: 13.82625       MATCH
+  Girdled: iNEXT asymptote q = 2               R: 8.174825       app: 8.174825       MATCH
+  Girdled: iNEXT at size, q = 0                R: 34.73073       app: 34.73073       MATCH
+  Girdled: iNEXT at size, q = 1                R: 13.01697       app: 13.01697       MATCH
+  Girdled: iNEXT at size, q = 2                R: 8.003912       app: 8.003912       MATCH
+  Girdled: iNEXT at coverage, q = 0            R: 34.73073       app: 34.73073       MATCH
+  Girdled: iNEXT at coverage, q = 1            R: 13.01697       app: 13.01697       MATCH
+  Girdled: iNEXT at coverage, q = 2            R: 8.003912       app: 8.003912       MATCH
+  Logged: sample coverage                      R: 0.9445706      app: 0.9445706      MATCH
+  Logged: asymptote q = 0                      R: 61.40278       app: 61.40278       MATCH
+  Logged: asymptote q = 1                      R: 16.33707       app: 16.33707       MATCH
+  Logged: asymptote q = 2                      R: 6.92035        app: 6.92035        MATCH
+  Logged: at size 336, q = 0                   R: 41.2432        app: 41.2432        MATCH
+  Logged: at size 336, q = 1                   R: 14.86012       app: 14.86012       MATCH
+  Logged: at size 336, q = 2                   R: 6.800524       app: 6.800524       MATCH
+  Logged: size for coverage                    R: 436.5714       app: 436.5714       MATCH
+  Logged: at coverage, q = 0                   R: 45.36451       app: 45.36451       MATCH
+  Logged: at coverage, q = 1                   R: 15.25558       app: 15.25558       MATCH
+  Logged: at coverage, q = 2                   R: 6.827759       app: 6.827759       MATCH
+  Logged: iNEXT asymptote q = 0                R: 61.40278       app: 61.40278       MATCH
+  Logged: iNEXT asymptote q = 1                R: 16.33707       app: 16.33707       MATCH
+  Logged: iNEXT asymptote q = 2                R: 6.92035        app: 6.92035        MATCH
+  Logged: iNEXT at size, q = 0                 R: 41.2432        app: 41.2432        MATCH
+  Logged: iNEXT at size, q = 1                 R: 14.86012       app: 14.86012       MATCH
+  Logged: iNEXT at size, q = 2                 R: 6.800524       app: 6.800524       MATCH
+  Logged: iNEXT at coverage, q = 0             R: 45.36451       app: 45.36451       MATCH
+  Logged: iNEXT at coverage, q = 1             R: 15.25558       app: 15.25558       MATCH
+  Logged: iNEXT at coverage, q = 2             R: 6.827759       app: 6.827759       MATCH
+All 40 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024).

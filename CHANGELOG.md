@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.35 — 2026-12-02
+- Biology Toolkit: new **Rarefaction & extrapolation** tab (iNEXT method; Chao et al. 2014). Hill numbers q = 0, 1, 2 for one or more assemblages from abundance data, incidence frequencies or a presence/absence table: size-based, sample-completeness and coverage-based curves, asymptotic estimates (Chao1/Chao2, Chao–Wang–Jost Shannon, Simpson), comparison at equal size and at equal coverage, bootstrap confidence intervals, plain-language findings, SVG figures, CSV, R script and methods paragraph.
+- Validation: 8 new reference cases, including iNEXT's published output for its spider, ant and ciliate examples; 780 of 780 values agree.
+
 ## 1.34 — 2026-12-02
 - Mixed models: **simulated-residual checks** (randomized quantile residuals, DHARMa approach) with uniformity (exact Kolmogorov–Smirnov), dispersion and zero-inflation tests and residual plots.
 - Mixed models: **AICc model selection** over all combinations of the fixed effects (optionally Poisson vs negative binomial), with Akaike weights and relative importance; any candidate can be fitted with one click.

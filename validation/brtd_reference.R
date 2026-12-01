@@ -549,6 +549,120 @@ k1 <- ks.test(u1, "punif"); k2 <- ks.test(u2, "punif")
 add("ks_uniform", M34, "Kolmogorov-Smirnov test against the uniform distribution (exact, n = 40; asymptotic, n = 150)", list(u1 = u1, u2 = u2),
     list(D = c(unname(k1$statistic), unname(k2$statistic)), p = c(k1$p.value, k2$p.value)), "ks.test(x, \"punif\")")
 
+## ---- Hill numbers: rarefaction & extrapolation (iNEXT 3.0.2 point estimators; v1.35) ----
+M35 <- "Biology Toolkit: Hill numbers (rarefaction & extrapolation)"
+## Base-R transcription of the point estimators in iNEXT 3.0.2 (Chao et al. 2014; Hsieh, Ma & Chao 2016).
+## x: abundance counts, or c(T, incidence frequencies) when inc = TRUE.
+inx_split <- function(x, inc) {
+  if (inc) list(N = x[1], y = x[-1][x[-1] > 0], U = sum(x[-1])) else list(N = sum(x), y = x[x > 0], U = sum(x))
+}
+inx_f0 <- function(y, N) { f1 <- sum(y == 1); f2 <- sum(y == 2); if (f2 == 0) (N - 1) / N * f1 * (f1 - 1) / 2 else (N - 1) / N * f1^2 / 2 / f2 }
+## rarefied Hill numbers at integer size m < N (iNEXT's RTD / RTD_inc)
+inx_rtd <- function(y, N, U, m, inc) {
+  fh <- sapply(1:m, function(k) { ok <- y >= k & y <= N - m + k; sum(exp(lchoose(y[ok], k) + lchoose(N - y[ok], m - k) - lchoose(N, m))) })
+  k <- 1:m; Ut <- if (inc) m * U / N else m
+  c(sum(fh), exp(-sum(k / Ut * log(k / Ut) * fh)), 1 / sum((k / Ut)^2 * fh))
+}
+inx_obs <- function(y, U) { p <- y / U; c(length(y), exp(-sum(p * log(p))), 1 / sum(p^2)) }
+inx_asy <- function(y, N, U, inc) {
+  f1 <- sum(y == 1); f2 <- sum(y == 2); S <- length(y)
+  A <- if (f2 > 0 && f1 > 0) 2 * f2 / ((N - 1) * f1 + 2 * f2) else if (f2 == 0 && f1 > 1) 2 / ((N - 1) * (f1 - 1) + 2) else 1
+  tail <- if (A == 1) 0 else (f1 / N) * (1 - A)^(1 - N) * round(-log(A) - sum((1 - A)^(1:(N - 1)) / (1:(N - 1))), 12)
+  yy <- y[y <= N - 1]; h <- sum(sapply(yy, function(v) v / N * sum(1 / (v:(N - 1)))))
+  if (!inc) c(S + inx_f0(y, N), exp(h + tail), 1 / sum(y * (y - 1) / N / (N - 1)))
+  else c(S + inx_f0(y, N), exp((N / U) * (h + tail) + log(U / N)), (U / N)^2 / sum(y * (y - 1) / N / (N - 1)))
+}
+inx_chat_int <- function(y, N, U, m, inc) {
+  f1 <- sum(y == 1); f0 <- inx_f0(y, N); A <- if (f1 > 0) N * f0 / (N * f0 + f1) else 1; D <- if (inc) U else N
+  if (m < N) { yy <- y[(N - y) >= m]; 1 - sum(yy / D * exp(lgamma(N - yy + 1) - lgamma(N - yy - m + 1) - lgamma(N) + lgamma(N - m))) }
+  else if (m == N) 1 - f1 / D * A else 1 - f1 / D * A^(m - N + 1)
+}
+inx_chat <- function(x, m, inc = FALSE) {
+  s <- inx_split(x, inc)
+  sapply(m, function(mm) if (mm < s$N && mm != round(mm)) (ceiling(mm) - mm) * inx_chat_int(s$y, s$N, s$U, floor(mm), inc) + (mm - floor(mm)) * inx_chat_int(s$y, s$N, s$U, ceiling(mm), inc)
+                         else inx_chat_int(s$y, s$N, s$U, mm, inc))
+}
+## Hill numbers q = 0, 1, 2 at size m (rarefaction, observed or extrapolation); returns a 3 x length(m) matrix
+inx_qd <- function(x, m, inc = FALSE) {
+  s <- inx_split(x, inc); y <- s$y; N <- s$N; U <- s$U
+  obs <- inx_obs(y, U); asy <- inx_asy(y, N, U, inc); r1 <- inx_rtd(y, N, U, N - 1, inc)
+  beta <- ifelse(asy != r1, (obs - r1) / (asy - r1), 0)
+  one <- function(mm) {
+    if (mm < N) { if (mm == round(mm)) inx_rtd(y, N, U, mm, inc) else (ceiling(mm) - mm) * inx_rtd(y, N, U, floor(mm), inc) + (mm - floor(mm)) * inx_rtd(y, N, U, ceiling(mm), inc) }
+    else if (mm == N) obs
+    else { e <- obs + (asy - obs) * (1 - (1 - beta)^(mm - N))
+      e[3] <- if (inc) 1 / ((1 / mm) * (N / U) + (1 - 1 / mm) * sum(y * (y - 1) / U^2 / (1 - 1 / N))) else 1 / ((1 / mm) + (1 - 1 / mm) * sum(y * (y - 1) / N / (N - 1)))
+      e }
+  }
+  sapply(m, one)
+}
+## sample size that reaches coverage C (iNEXT's invChat, solved exactly)
+inx_m_for_C <- function(x, C, inc = FALSE) {
+  s <- inx_split(x, inc); y <- s$y; N <- s$N; U <- s$U; refC <- inx_chat(x, N, inc)
+  if (abs(refC - C) < 1e-14) return(N)
+  if (C < refC) { mm <- uniroot(function(m) inx_chat(x, m, inc) - C, c(0, N), tol = 1e-12)$root }
+  else { f1 <- sum(y == 1); f2 <- sum(y == 2); D <- if (inc) U else N
+    A <- if (f1 > 0 && f2 > 0) (N - 1) * f1 / ((N - 1) * f1 + 2 * f2) else if (f1 > 1 && f2 == 0) (N - 1) * (f1 - 1) / ((N - 1) * (f1 - 1) + 2) else 0
+    mm <- N + if (A == 0) 0 else (log(D / f1) + log(1 - C)) / log(A) - 1 }
+  max(mm, 1)
+}
+## iNEXT's default knots: 40 sizes from 1 to the endpoint, the reference sample in the middle
+inx_knots <- function(N, endpoint = 2 * N, knots = 40) {
+  m <- if (endpoint <= N) floor(seq(1, endpoint, length.out = floor(knots))) else
+    c(floor(seq(1, N - 1, length.out = floor(knots / 2) - 1)), N, floor(seq(N + 1, endpoint, length.out = floor(knots / 2))))
+  unique(c(1, m[-1]))
+}
+
+inx_case <- function(id, label, data, inc, m = NULL, size = NULL, cov = NULL, end = NULL, src = "Base-R transcription of iNEXT 3.0.2 (Chao et al. 2014; Hsieh, Ma & Chao 2016)") {
+  N <- sapply(data, function(v) if (inc) v[1] else sum(v))
+  ref <- list(SC_ref = sapply(seq_along(data), function(i) inx_chat(data[[i]], N[i], inc)),
+              D_obs = unlist(lapply(data, function(v) { s <- inx_split(v, inc); inx_obs(s$y, s$U) })),
+              D_asy = unlist(lapply(data, function(v) { s <- inx_split(v, inc); inx_asy(s$y, s$N, s$U, inc) })))
+  kflag <- !is.null(end) || isTRUE(attr(m, "k")); if (!is.null(m)) attr(m, "k") <- NULL
+  if (identical(m, "knots")) m <- lapply(N, function(n) inx_knots(n, if (is.null(end)) 2 * n else end))
+  if (!is.null(m)) m <- unname(m)
+  if (!is.null(m)) { Q <- do.call(cbind, lapply(seq_along(data), function(i) inx_qd(data[[i]], m[[i]], inc)))
+    ref$D0_m <- Q[1, ]; ref$D1_m <- Q[2, ]; ref$D2_m <- Q[3, ]
+    ref$SC_m <- unlist(lapply(seq_along(data), function(i) inx_chat(data[[i]], m[[i]], inc)))
+    if (kflag) ref$knots_m <- unlist(m) }
+  sz <- if (identical(size, "default")) min(2 * N) else size; cv <- if (identical(cov, "default")) min(sapply(seq_along(data), function(i) inx_chat(data[[i]], 2 * N[i], inc))) else cov
+  if (identical(size, "default") && identical(cov, "default")) ref$levels_std <- c(sz, cv)
+  if (!is.null(sz)) ref$D_size <- unlist(lapply(data, function(v) inx_qd(v, sz, inc)))
+  if (!is.null(cv)) { mc <- sapply(data, function(v) inx_m_for_C(v, cv, inc)); ref$m_cov <- unname(mc)
+    ref$D_cov <- unlist(lapply(seq_along(data), function(i) inx_qd(data[[i]], mc[i], inc))) }
+  inp <- list(inc = inc, names = names(data), data = unname(lapply(data, function(v) if (inc) v[-1] else v)), m = m, size = size, cov = cov, end = end)
+  if (inc) inp$T <- unname(N)
+  add(id, M35, label, inp[!sapply(inp, is.null)], ref, src)
+}
+spider <- list(Girdled = c(46, 22, 17, 15, 15, 9, 8, 6, 6, 4, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+               Logged = c(88, 22, 16, 15, 13, 10, 8, 8, 7, 7, 7, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1))
+ant <- list(h50m = c(599,rep(1,49),rep(2,23),rep(3,18),rep(4,14),rep(5,9),rep(6,10),rep(7,4),rep(8,8),rep(9,6),rep(10,2),rep(11,1),12,12,13,13,rep(14,5),15,15,rep(16,4),17,17,17,18,18,19,19,20,20,20,21,22,23,23,25,27,27,29,30,30,31,33,39,40,43,46,46,47,48,51,52,52,56,56,58,58,61,61,65,69,72,77,79,82,83,84,86,91,95,97,98,98,106,113,124,126,127,128,129,129,182,183,186,195,222,236,263,330),
+  h500m = c(230,rep(1,71),rep(2,34),rep(3,12),rep(4,14),rep(5,9),rep(6,11),rep(7,8),rep(8,4),rep(9,7),rep(10,5),rep(11,2),12,12,12,13,13,13,13,14,14,15,16,16,17,17,17,17,18,19,20,21,21,23,24,25,25,25,26,27,30,31,31,32,32,33,34,36,37,38,38,38,38,39,39,41,42,43,44,45,46,47,49,52,52,53,54,56,60,60,65,73,78,123,131,133),
+  h1070m = c(150,rep(1,28),rep(2,16),rep(3,13),rep(4,3),rep(5,1),rep(6,3),rep(7,6),rep(8,1),rep(9,1),rep(10,1),rep(11,4),12,12,12,13,13,13,13,14,15,16,16,16,16,18,19,19,21,22,23,24,25,25,25,26,30,31,31,31,32,34,36,38,39,43,43,45,45,46,54,60,68,74,80,96,99),
+  h1500m = c(200,rep(1,13),rep(2,4),rep(3,2),rep(4,2),rep(5,4),rep(6,2),rep(9,4),rep(11,2),rep(17,2),18,19,23,23,24,25,25,25,29,30,32,33,43,50,53,73,74,76,79,113,144),
+  h2000m = c(200,1,2,2,3,4,8,8,13,15,19,23,34,59,80))
+ciliates <- list(EtoshaPan = c(19, 14, 12, 11, 10, 10, 9, 9, 8, 8, 8, 7, 7, 7, 7, 6, 6, 6, 6, 6, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+  CentralNamibDesert = c(17, 16, 16, 16, 15, 15, 15, 12, 11, 9, 8, 8, 7, 6, 6, 6, 6, 6, 6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+  SouthernNamibDesert = c(15, 13, 12, 12, 11, 11, 10, 9, 9, 8, 8, 7, 6, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1))
+pub <- "Published output in the iNEXT 3.0.2 package vignette (Hsieh, Ma & Chao); values printed to 3-4 decimals"
+add("inext_pub_spider", M35, "Published iNEXT output, abundance data (spider): coverage, asymptotes, richness curve", list(inc = FALSE, names = names(spider), data = unname(spider), m = list(c(84, 168, 248, 336), c(126, 252, 371, 504))),
+    list(SC_ref = c(0.9289, 0.9446), D_obs = c(26, 12.060, 7.840, 37, 14.421, 6.761), D_asy = c(43.893, 13.826, 8.175, 61.403, 16.337, 6.920),
+         D0_m = c(18.912, 26.000, 30.883, 34.731, 28.268, 37.000, 42.786, 47.644), SC_m = c(0.900, 0.929, 0.948, 0.964, 0.908, 0.945, 0.958, 0.969)), pub)
+add("inext_pub_ciliates", M35, "Published iNEXT output, incidence data (ciliates): coverage, asymptotes, richness curve", list(inc = TRUE, names = names(ciliates), data = unname(lapply(ciliates, function(v) v[-1])), T = unname(sapply(ciliates, `[`, 1)), m = list(c(1, 10, 20, 88, 150), c(1, 10, 24, 87, 150), c(1, 9, 30, 93, 150))),
+    list(SC_ref = c(0.8017, 0.8425, 0.7816), D_obs = c(216, 158.367, 116.677, 130, 81.812, 54.225, 150, 103.705, 72.327), D_asy = c(339.255, 222.936, 142.833, 196.706, 106.480, 59.556, 262.067, 149.910, 84.597),
+         D0_m = c(27.158, 153.260, 221.386, 333.606, 338.901, 22.294, 98.993, 151.018, 195.191, 196.656, 23.867, 112.485, 207.213, 259.337, 261.886),
+         SC_m = c(0.1901402, 0.6799226, 0.8103610, 0.9909111, 0.9994305, 0.3743404, 0.7635124, 0.8921419, 0.9964228, 0.9998814, 0.2821229, 0.6993084, 0.8931001, 0.9946808, 0.9996478)), pub)
+add("inext_pub_ant", M35, "Published iNEXT output, incidence data (ants): diversity at 98.5% coverage", list(inc = TRUE, names = names(ant), data = unname(lapply(ant, function(v) v[-1])), T = unname(sapply(ant, `[`, 1)), cov = 0.985),
+    list(m_cov = c(327.165, 342.859, 158.951, 125.959, 104.631), D_cov = c(197.488, 78.053, 50.461, 268.726, 103.847, 64.758, 123.609, 59.592, 41.775, 50.479, 26.249, 18.649, 12.910, 7.711, 5.795)), pub)
+mk <- function(m) { attr(m, "k") <- TRUE; m }
+inx_case("inext_ref_spider", "Abundance curves q = 0, 1, 2 at iNEXT's 40 knots, asymptotes, default size and coverage comparisons (spider)", spider, FALSE, m = mk(lapply(sapply(spider, sum), function(n) inx_knots(n))), size = "default", cov = "default")
+inx_case("inext_ref_ant", "Incidence curves at 40 knots, asymptotes, default comparisons (ants, 5 elevations)", ant, TRUE, m = mk(lapply(sapply(ant, `[`, 1), function(n) inx_knots(n))), size = "default", cov = "default")
+inx_case("inext_ref_ciliates", "Incidence curves to endpoint 150, comparison at 300 units and 99% coverage (ciliates)", ciliates, TRUE, m = "knots", end = 150, size = 300, cov = 0.99)
+edge <- list(nodoubletons = c(10, 3, 1, 1, 1), onesingleton = c(9, 4, 3, 3, 1), nosingletons = c(12, 5, 4, 2, 2), few = c(3, 1, 1), allbutone = c(6, 1, 1, 1, 1, 1, 1))
+inx_case("inext_ref_edge", "Edge cases: no doubletons, one singleton, no singletons, tiny samples; fractional sizes", edge, FALSE, m = lapply(edge, function(v) { n <- sum(v); c(1, 2, n - 1, n, n + 0.5, 2 * n, 5 * n, n / 2 + 0.37) }), size = 25, cov = 0.8)
+edgei <- list(noQ2 = c(6, 1, 1, 1, 3, 5), allQ1 = c(4, 1, 1, 1), T2 = c(2, 2, 1, 1, 1))
+inx_case("inext_ref_edge_inc", "Edge cases for incidence data: no duplicates, only uniques, two sampling units", edgei, TRUE, m = lapply(edgei, function(v) { n <- v[1]; c(1, n - 1, n, n + 1, 2 * n, 3.5 * n) }), size = 5, cov = 0.6)
+
 out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
             metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, na = "null", pretty = TRUE), "brtd_reference.json")
