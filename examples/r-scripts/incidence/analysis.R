@@ -1,5 +1,5 @@
 # Incidence-based richness estimators and species accumulation
-# R script exported from Biology Research & Teaching Desktop v1.30 on 2026-12-01.
+# R script exported from FieldClass v1.31 on 2026-12-01.
 # It repeats the analysis with R and the package vegan and then compares R's results with the app's.
 #
 # Files: keep this script in the same folder as incidence.csv.
@@ -24,7 +24,7 @@ brtd_check <- function(what, r, app, tol = 1e-6) {
   brtd_n <<- brtd_n + 1; if (!ok) brtd_bad <<- brtd_bad + 1
   cat(sprintf("  %-44s R: %-14s app: %-14s %s\n", what, format(signif(r, 7)), format(signif(app, 7)), if (ok) "MATCH" else "DIFFERS"))
 }
-cat("\nComparison with Biology Research & Teaching Desktop:\n")
+cat("\nComparison with FieldClass:\n")
 brtd_check("Observed richness", sp$Species, 6)
 brtd_check("Chao2", sp$chao, 6.833333333333333)
 brtd_check("Chao2 SE", sp$chao.se, 1.8846297430245238)
@@ -47,16 +47,17 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # Species richness across 6 sampling units was estimated with the incidence-based Chao2 (Chao
 # 1987), first- and second-order jackknife (Burnham & Overton 1979) and bootstrap (Smith & van
 # Belle 1984) estimators, and the expected species-accumulation curve was calculated analytically
-# (Ugland et al. 2003). Analyses were carried out in Biology Research & Teaching Desktop v1.30
-# (Jana 2026). All reported values can be reproduced with the R script exported from the app, which
-# uses R (R Core Team 2024) and the package vegan (Oksanen et al.).
+# (Ugland et al. 2003). Analyses were carried out in FieldClass v1.31 (Jana 2026). All reported
+# values can be reproduced with the R script exported from the app, which uses R (R Core Team 2024)
+# and the package vegan (Oksanen et al.).
 #
 # References
 # Burnham, K.P. & Overton, W.S. (1979) Robust estimation of population size when capture
 # probabilities vary among animals. Ecology 60: 927–936.
 # Chao, A. (1987) Estimating the population size for capture–recapture data with unequal
 # catchability. Biometrics 43: 783–791.
-# Jana, P.K. (2026) Biology Research & Teaching Desktop, version 1.30 [software].
+# Jana, P.K. (2026) FieldClass: an offline workspace for biology research and teaching, version
+# 1.31 [software]. https://github.com/shripkj-stack/fieldclass
 # Oksanen, J., Simpson, G.L., Blanchet, F.G., Kindt, R., Legendre, P., Minchin, P.R. et al. vegan:
 # Community Ecology Package. R package. https://CRAN.R-project.org/package=vegan
 # R Core Team (2024) R: A Language and Environment for Statistical Computing. R Foundation for

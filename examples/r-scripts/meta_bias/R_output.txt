@@ -38,7 +38,7 @@ estimate      se    zval    pval   ci.lb   ci.ub
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 
-Comparison with Biology Research & Teaching Desktop:
+Comparison with FieldClass:
   Egger (rma) test statistic                   R: 0.9783703      app: 0.9783703      MATCH
   Egger (rma) p                                R: 0.3278912      app: 0.3278912      MATCH
   Egger (rma) limit estimate                   R: 0.03108496     app: 0.03108496     MATCH

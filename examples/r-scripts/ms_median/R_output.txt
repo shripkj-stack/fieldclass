@@ -81,7 +81,7 @@ Number of permutations: 999
 
 
 
-Comparison with Biology Research & Teaching Desktop:
+Comparison with FieldClass:
   Dissimilarity: sum of all pairs              R: 42.58058       app: 42.58058       MATCH
   Dissimilarity: largest                       R: 0.7284415      app: 0.7284415      MATCH
   Cluster: largest merge height                R: 0.4711599      app: 0.4711599      MATCH

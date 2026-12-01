@@ -1,4 +1,4 @@
-# Biology Research & Teaching Desktop - statistical benchmark reference values
+# FieldClass - statistical benchmark reference values
 # Reproduces every reference value used by the app's Validation page.
 # Requires: R >= 4.0, metafor, vegan, jsonlite, lme4, lmerTest, glmmTMB, performance, rstatix, multcompView
 #   install.packages(c("metafor", "metadat", "vegan", "jsonlite"))

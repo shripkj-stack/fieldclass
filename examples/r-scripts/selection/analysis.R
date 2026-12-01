@@ -1,5 +1,5 @@
 # Resource selection (use vs availability)
-# R script exported from Biology Research & Teaching Desktop v1.30 on 2026-12-01.
+# R script exported from FieldClass v1.31 on 2026-12-01.
 # It repeats the analysis with base R only and then compares R's results with the app's.
 #
 # The data are written into the script, so it runs on its own (in RStudio: open it and click Source).
@@ -27,7 +27,7 @@ brtd_check <- function(what, r, app, tol = 1e-6) {
   brtd_n <<- brtd_n + 1; if (!ok) brtd_bad <<- brtd_bad + 1
   cat(sprintf("  %-44s R: %-14s app: %-14s %s\n", what, format(signif(r, 7)), format(signif(app, 7)), if (ok) "MATCH" else "DIFFERS"))
 }
-cat("\nComparison with Biology Research & Teaching Desktop:\n")
+cat("\nComparison with FieldClass:\n")
 brtd_check("Chi-squared", chi$statistic, 88.99666666666666)
 brtd_check("Chi-squared p", chi$p.value, 2.1508734937808152e-18, 0.000001)
 brtd_check("G", G, 74.33995735978328)
@@ -54,14 +54,14 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # a G-test. Resources were classed as used more or less than expected when the availability fell
 # outside the Bonferroni-adjusted 95% confidence interval of the proportion used (Neu et al. 1974);
 # Manly’s selection ratios (Manly et al. 2002) and Ivlev’s electivity index (Ivlev 1961) are also
-# reported. Analyses were carried out in Biology Research & Teaching Desktop v1.30 (Jana 2026). All
-# reported values can be reproduced with the R script exported from the app, which uses R (R Core
-# Team 2024).
+# reported. Analyses were carried out in FieldClass v1.31 (Jana 2026). All reported values can be
+# reproduced with the R script exported from the app, which uses R (R Core Team 2024).
 #
 # References
 # Ivlev, V.S. (1961) Experimental Ecology of the Feeding of Fishes. Yale University Press, New
 # Haven.
-# Jana, P.K. (2026) Biology Research & Teaching Desktop, version 1.30 [software].
+# Jana, P.K. (2026) FieldClass: an offline workspace for biology research and teaching, version
+# 1.31 [software]. https://github.com/shripkj-stack/fieldclass
 # Manly, B.F.J., McDonald, L.L., Thomas, D.L., McDonald, T.L. & Erickson, W.P. (2002) Resource
 # Selection by Animals, 2nd edn. Kluwer, Dordrecht.
 # Neu, C.W., Byers, C.R. & Peek, J.M. (1974) A technique for analysis of utilization–availability

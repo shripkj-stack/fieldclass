@@ -1,5 +1,5 @@
 # Publication bias: Egger tests and trim-and-fill
-# R script exported from Biology Research & Teaching Desktop v1.30 on 2026-12-01.
+# R script exported from FieldClass v1.31 on 2026-12-01.
 # It repeats the analysis with R and the package metafor and then compares R's results with the app's.
 #
 # Files: keep this script in the same folder as effects.csv.
@@ -29,7 +29,7 @@ brtd_check <- function(what, r, app, tol = 1e-6) {
   brtd_n <<- brtd_n + 1; if (!ok) brtd_bad <<- brtd_bad + 1
   cat(sprintf("  %-44s R: %-14s app: %-14s %s\n", what, format(signif(r, 7)), format(signif(app, 7)), if (ok) "MATCH" else "DIFFERS"))
 }
-cat("\nComparison with Biology Research & Teaching Desktop:\n")
+cat("\nComparison with FieldClass:\n")
 brtd_check("Egger (rma) test statistic", eg$zval, 0.9783702661788743)
 brtd_check("Egger (rma) p", eg$pval, 0.327891228612602, 0.000001)
 brtd_check("Egger (rma) limit estimate", eg$est, 0.03108495853694304)
@@ -49,16 +49,17 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # as a meta-regression with the standard error as moderator and in its classical
 # weighted-regression form. The trim-and-fill method (Duval & Tweedie 2000; estimator L0, missing
 # studies imputed on the left side) was used to estimate the effect after adjusting for funnel-plot
-# asymmetry. Analyses were carried out in Biology Research & Teaching Desktop v1.30 (Jana 2026).
-# All reported values can be reproduced with the R script exported from the app, which uses R (R
-# Core Team 2024) and the package metafor (Viechtbauer 2010).
+# asymmetry. Analyses were carried out in FieldClass v1.31 (Jana 2026). All reported values can be
+# reproduced with the R script exported from the app, which uses R (R Core Team 2024) and the
+# package metafor (Viechtbauer 2010).
 #
 # References
 # Duval, S. & Tweedie, R. (2000) Trim and fill: a simple funnel-plot-based method of testing and
 # adjusting for publication bias in meta-analysis. Biometrics 56: 455–463.
 # Egger, M., Davey Smith, G., Schneider, M. & Minder, C. (1997) Bias in meta-analysis detected by a
 # simple, graphical test. BMJ 315: 629–634.
-# Jana, P.K. (2026) Biology Research & Teaching Desktop, version 1.30 [software].
+# Jana, P.K. (2026) FieldClass: an offline workspace for biology research and teaching, version
+# 1.31 [software]. https://github.com/shripkj-stack/fieldclass
 # R Core Team (2024) R: A Language and Environment for Statistical Computing. R Foundation for
 # Statistical Computing, Vienna, Austria. https://www.R-project.org/
 # Viechtbauer, W. (2010) Conducting meta-analyses in R with the metafor package. Journal of

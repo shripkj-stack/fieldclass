@@ -1,5 +1,5 @@
 # Group comparison: Kruskal–Wallis test with Dunn comparisons
-# R script exported from Biology Research & Teaching Desktop v1.30 on 2026-12-01.
+# R script exported from FieldClass v1.31 on 2026-12-01.
 # It repeats the analysis with R and the packages rstatix, multcompView and then compares R's results with the app's.
 #
 # The data are written into the script, so it runs on its own (in RStudio: open it and click Source).
@@ -32,7 +32,7 @@ brtd_check <- function(what, r, app, tol = 1e-6) {
   brtd_n <<- brtd_n + 1; if (!ok) brtd_bad <<- brtd_bad + 1
   cat(sprintf("  %-44s R: %-14s app: %-14s %s\n", what, format(signif(r, 7)), format(signif(app, 7)), if (ok) "MATCH" else "DIFFERS"))
 }
-cat("\nComparison with Biology Research & Teaching Desktop:\n")
+cat("\nComparison with FieldClass:\n")
 brtd_check("Mean of A", mean(d$y[d$group == "A"]), 13.833333333333334)
 brtd_check("Mean of B", mean(d$y[d$group == "B"]), 19)
 brtd_check("Mean of C", mean(d$y[d$group == "C"]), 11)
@@ -62,10 +62,10 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # Groups (n = 6, 5, 5, 5) were compared with the Kruskal–Wallis test (Kruskal & Wallis 1952)
 # followed by Dunn’s pairwise tests (Dunn 1964) with Holm adjustment of p-values (Holm 1979).
 # Groups sharing a letter in the figure do not differ significantly (α = 0.05); letters were
-# assigned with the insert-and-absorb algorithm (Piepho 2004). Analyses were carried out in Biology
-# Research & Teaching Desktop v1.30 (Jana 2026). All reported values can be reproduced with the R
-# script exported from the app, which uses R (R Core Team 2024) and the packages rstatix
-# (Kassambara) and multcompView (Graves et al.).
+# assigned with the insert-and-absorb algorithm (Piepho 2004). Analyses were carried out in
+# FieldClass v1.31 (Jana 2026). All reported values can be reproduced with the R script exported
+# from the app, which uses R (R Core Team 2024) and the packages rstatix (Kassambara) and
+# multcompView (Graves et al.).
 #
 # References
 # Dunn, O.J. (1964) Multiple comparisons using rank sums. Technometrics 6: 241–252.
@@ -73,7 +73,8 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # Comparisons. R package. https://CRAN.R-project.org/package=multcompView
 # Holm, S. (1979) A simple sequentially rejective multiple test procedure. Scandinavian Journal of
 # Statistics 6: 65–70.
-# Jana, P.K. (2026) Biology Research & Teaching Desktop, version 1.30 [software].
+# Jana, P.K. (2026) FieldClass: an offline workspace for biology research and teaching, version
+# 1.31 [software]. https://github.com/shripkj-stack/fieldclass
 # Kassambara, A. rstatix: Pipe-Friendly Framework for Basic Statistical Tests. R package.
 # https://CRAN.R-project.org/package=rstatix
 # Kruskal, W.H. & Wallis, W.A. (1952) Use of ranks in one-criterion variance analysis. Journal of

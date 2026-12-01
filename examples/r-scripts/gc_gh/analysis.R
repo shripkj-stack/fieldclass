@@ -1,5 +1,5 @@
 # Group comparison: Welch ANOVA with Games–Howell comparisons
-# R script exported from Biology Research & Teaching Desktop v1.30 on 2026-12-01.
+# R script exported from FieldClass v1.31 on 2026-12-01.
 # It repeats the analysis with R and the packages rstatix, multcompView and then compares R's results with the app's.
 #
 # The data are written into the script, so it runs on its own (in RStudio: open it and click Source).
@@ -38,7 +38,7 @@ brtd_check <- function(what, r, app, tol = 1e-6) {
   brtd_n <<- brtd_n + 1; if (!ok) brtd_bad <<- brtd_bad + 1
   cat(sprintf("  %-44s R: %-14s app: %-14s %s\n", what, format(signif(r, 7)), format(signif(app, 7)), if (ok) "MATCH" else "DIFFERS"))
 }
-cat("\nComparison with Biology Research & Teaching Desktop:\n")
+cat("\nComparison with FieldClass:\n")
 brtd_check("Mean of A", mean(d$y[d$group == "A"]), 16.666666666666668)
 brtd_check("Mean of B", mean(d$y[d$group == "B"]), 19)
 brtd_check("Mean of C", mean(d$y[d$group == "C"]), 11.714285714285714)
@@ -69,17 +69,18 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # Because variances were not assumed equal, group means (n = 6, 5, 7, 5) were compared with Welch’s
 # one-way ANOVA (Welch 1951) followed by Games–Howell pairwise comparisons (Games & Howell 1976).
 # Groups sharing a letter in the figure do not differ significantly (α = 0.05); letters were
-# assigned with the insert-and-absorb algorithm (Piepho 2004). Analyses were carried out in Biology
-# Research & Teaching Desktop v1.30 (Jana 2026). All reported values can be reproduced with the R
-# script exported from the app, which uses R (R Core Team 2024) and the packages rstatix
-# (Kassambara) and multcompView (Graves et al.).
+# assigned with the insert-and-absorb algorithm (Piepho 2004). Analyses were carried out in
+# FieldClass v1.31 (Jana 2026). All reported values can be reproduced with the R script exported
+# from the app, which uses R (R Core Team 2024) and the packages rstatix (Kassambara) and
+# multcompView (Graves et al.).
 #
 # References
 # Games, P.A. & Howell, J.F. (1976) Pairwise multiple comparison procedures with unequal n’s and/or
 # variances: a Monte Carlo study. Journal of Educational Statistics 1: 113–125.
 # Graves, S., Piepho, H.-P., Selzer, L. & Dorai-Raj, S. multcompView: Visualizations of Paired
 # Comparisons. R package. https://CRAN.R-project.org/package=multcompView
-# Jana, P.K. (2026) Biology Research & Teaching Desktop, version 1.30 [software].
+# Jana, P.K. (2026) FieldClass: an offline workspace for biology research and teaching, version
+# 1.31 [software]. https://github.com/shripkj-stack/fieldclass
 # Kassambara, A. rstatix: Pipe-Friendly Framework for Basic Statistical Tests. R package.
 # https://CRAN.R-project.org/package=rstatix
 # Piepho, H.-P. (2004) An algorithm for a letter-based representation of all-pairwise comparisons.

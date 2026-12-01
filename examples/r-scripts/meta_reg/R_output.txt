@@ -24,7 +24,7 @@ ModeratorField   -0.3264   0.1865  -1.7501   5  0.1405   -0.8058   0.1530
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 
-Comparison with Biology Research & Teaching Desktop:
+Comparison with FieldClass:
   Intercept: estimate                          R: 6.540558       app: 6.540558       MATCH
   Intercept: SE                                R: 30.35281       app: 30.35281       MATCH
   Intercept: p                                 R: 0.8379039      app: 0.8379039      MATCH

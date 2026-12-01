@@ -1,5 +1,5 @@
 # Meta-regression on Year, Moderator
-# R script exported from Biology Research & Teaching Desktop v1.30 on 2026-12-01.
+# R script exported from FieldClass v1.31 on 2026-12-01.
 # It repeats the analysis with R and the package metafor and then compares R's results with the app's.
 #
 # Files: keep this script in the same folder as effects.csv.
@@ -25,7 +25,7 @@ brtd_check <- function(what, r, app, tol = 1e-6) {
   brtd_n <<- brtd_n + 1; if (!ok) brtd_bad <<- brtd_bad + 1
   cat(sprintf("  %-44s R: %-14s app: %-14s %s\n", what, format(signif(r, 7)), format(signif(app, 7)), if (ok) "MATCH" else "DIFFERS"))
 }
-cat("\nComparison with Biology Research & Teaching Desktop:\n")
+cat("\nComparison with FieldClass:\n")
 brtd_check("Intercept: estimate", res$b["intrcpt", 1], 6.540557755189031, 0.000001)
 brtd_check("Intercept: SE", res$se[1], 30.35280863059445, 0.000001)
 brtd_check("Intercept: p", res$pval[1], 0.8379038825779224, 0.00001)
@@ -51,12 +51,13 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # (continuous) and Moderator (categorical; reference level “Lab”), with τ² estimated by REML
 # (Viechtbauer 2005) and the modified Knapp–Hartung adjustment (Knapp & Hartung 2003; Röver et al.
 # 2015). The omnibus test of moderators (QM) and the test for residual heterogeneity (QE) are
-# reported. Analyses were carried out in Biology Research & Teaching Desktop v1.30 (Jana 2026). All
-# reported values can be reproduced with the R script exported from the app, which uses R (R Core
-# Team 2024) and the package metafor (Viechtbauer 2010).
+# reported. Analyses were carried out in FieldClass v1.31 (Jana 2026). All reported values can be
+# reproduced with the R script exported from the app, which uses R (R Core Team 2024) and the
+# package metafor (Viechtbauer 2010).
 #
 # References
-# Jana, P.K. (2026) Biology Research & Teaching Desktop, version 1.30 [software].
+# Jana, P.K. (2026) FieldClass: an offline workspace for biology research and teaching, version
+# 1.31 [software]. https://github.com/shripkj-stack/fieldclass
 # Knapp, G. & Hartung, J. (2003) Improved tests for a random effects meta-regression with a single
 # covariate. Statistics in Medicine 22: 2693–2710.
 # R Core Team (2024) R: A Language and Environment for Statistical Computing. R Foundation for

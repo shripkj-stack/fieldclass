@@ -1,5 +1,5 @@
 # Mixed model: Eggs_inserted ~ Substrate + Temp_C + offset(log(Minutes)) + (1 | Pond/Female)
-# R script exported from Biology Research & Teaching Desktop v1.30 on 2026-12-01.
+# R script exported from FieldClass v1.31 on 2026-12-01.
 # It repeats the analysis with R and the packages glmmTMB, performance and then compares R's results with the app's.
 #
 # Files: keep this script in the same folder as data.csv.
@@ -43,7 +43,7 @@ brtd_check <- function(what, r, app, tol = 1e-6) {
   brtd_n <<- brtd_n + 1; if (!ok) brtd_bad <<- brtd_bad + 1
   cat(sprintf("  %-44s R: %-14s app: %-14s %s\n", what, format(signif(r, 7)), format(signif(app, 7)), if (ok) "MATCH" else "DIFFERS"))
 }
-cat("\nComparison with Biology Research & Teaching Desktop:\n")
+cat("\nComparison with FieldClass:\n")
 brtd_check("(Intercept): estimate", b[["(Intercept)"]], -4.81521203874682, 0.0001)
 brtd_check("(Intercept): SE", se[["(Intercept)"]], 0.5439221622088042, 0.0001)
 brtd_check("SubstrateFloating leaf: estimate", b[["SubstrateFloating leaf"]], -0.7609312795803084, 0.0001)
@@ -72,10 +72,10 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # were assessed with Wald z-tests and likelihood-ratio tests. Overdispersion was checked with the
 # ratio of the Pearson χ² to the residual degrees of freedom (0.87). Marginal and conditional R²
 # were calculated following Nakagawa et al. (2017), using the lognormal approximation with λ = the
-# mean expected count per observation (offset included). Analyses were carried out in Biology
-# Research & Teaching Desktop v1.30 (Jana 2026). All reported values can be reproduced with the R
-# script exported from the app, which uses R (R Core Team 2024) and the packages glmmTMB (Brooks et
-# al. 2017) and performance (Lüdecke et al. 2021).
+# mean expected count per observation (offset included). Analyses were carried out in FieldClass
+# v1.31 (Jana 2026). All reported values can be reproduced with the R script exported from the app,
+# which uses R (R Core Team 2024) and the packages glmmTMB (Brooks et al. 2017) and performance
+# (Lüdecke et al. 2021).
 #
 # References
 # Bolker, B.M. et al. (2009) Generalized linear mixed models: a practical guide for ecology and
@@ -83,7 +83,8 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # Brooks, M.E., Kristensen, K., van Benthem, K.J., Magnusson, A., Berg, C.W., Nielsen, A. et al.
 # (2017) glmmTMB balances speed and flexibility among packages for zero-inflated generalized linear
 # mixed modeling. The R Journal 9(2): 378–400.
-# Jana, P.K. (2026) Biology Research & Teaching Desktop, version 1.30 [software].
+# Jana, P.K. (2026) FieldClass: an offline workspace for biology research and teaching, version
+# 1.31 [software]. https://github.com/shripkj-stack/fieldclass
 # Lüdecke, D., Ben-Shachar, M.S., Patil, I., Waggoner, P. & Makowski, D. (2021) performance: an R
 # package for assessment, comparison and testing of statistical models. Journal of Open Source
 # Software 6(60): 3139.

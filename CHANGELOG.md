@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.31 — 2026-12-02
+- Renamed to **FieldClass** (formerly Biology Research & Teaching Desktop). Workspaces, backups and question files from earlier versions keep working.
 - Neutral starter examples on first start.
 - Zenodo metadata: licence given as Zenodo's identifier `mit`.
 

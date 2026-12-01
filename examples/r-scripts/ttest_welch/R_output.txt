@@ -12,7 +12,7 @@ mean of x mean of y
 
 Cohen's d = 1.4860; Hedges' g = 1.3580
 
-Comparison with Biology Research & Teaching Desktop:
+Comparison with FieldClass:
   t                                            R: 2.481415       app: 2.481415       MATCH
   df                                           R: 8.924151       app: 8.924151       MATCH
   p (two-sided)                                R: 0.03512022     app: 0.03512022     MATCH

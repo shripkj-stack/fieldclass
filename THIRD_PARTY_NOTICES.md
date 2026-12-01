@@ -1,6 +1,6 @@
 # Third-party components
 
-`biology-research-teaching-desktop.html` bundles the components below. Each keeps its own licence; their full licence texts are also embedded in the HTML file itself.
+`fieldclass.html` bundles the components below. Each keeps its own licence; their full licence texts are also embedded in the HTML file itself.
 
 | Component | Version | Licence | Use in the app |
 |---|---|---|---|

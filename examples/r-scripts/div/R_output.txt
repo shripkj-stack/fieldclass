@@ -9,7 +9,7 @@ Simpson_1_minus_sum_p2             InvSimpson               Pielou_J
           Fisher_alpha              Brillouin  Rarefied_richness_n20 
                 1.5280                 1.1403                 4.4603 
 
-Comparison with Biology Research & Teaching Desktop:
+Comparison with FieldClass:
   Shannon H (ln)                               R: 1.247112       app: 1.247112       MATCH
   Sum of p^2 (lambda)                          R: 0.3746537      app: 0.3746537      MATCH
   Pielou's J                                   R: 0.6960262      app: 0.6960262      MATCH

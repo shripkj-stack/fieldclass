@@ -1,5 +1,5 @@
 # Multi-site analysis: cluster analysis, ordination and group tests
-# R script exported from Biology Research & Teaching Desktop v1.30 on 2026-12-01.
+# R script exported from FieldClass v1.31 on 2026-12-01.
 # It repeats the analysis with R and the package vegan and then compares R's results with the app's.
 #
 # Files: keep this script in the same folder as community.csv, sites.csv.
@@ -65,7 +65,7 @@ brtd_check <- function(what, r, app, tol = 1e-6) {
   brtd_n <<- brtd_n + 1; if (!ok) brtd_bad <<- brtd_bad + 1
   cat(sprintf("  %-44s R: %-14s app: %-14s %s\n", what, format(signif(r, 7)), format(signif(app, 7)), if (ok) "MATCH" else "DIFFERS"))
 }
-cat("\nComparison with Biology Research & Teaching Desktop:\n")
+cat("\nComparison with FieldClass:\n")
 brtd_check("Dissimilarity: sum of all pairs", sum(D), 42.58057907359132)
 brtd_check("Dissimilarity: largest", max(D), 0.7284414892968389)
 brtd_check("Cluster: largest merge height", max(hc$height), 0.4711598635877563)
@@ -111,9 +111,9 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # of similarities (ANOSIM; Clarke 1993). Homogeneity of multivariate dispersion was checked with
 # PERMDISP (Anderson 2006), using distances to group spatial medians. Environmental variables
 # (Depth_cm, Veg_cover_pct, Shade_pct) were fitted to the NMDS ordination as vectors, with
-# significance assessed by 999 permutations. Analyses were carried out in Biology Research &
-# Teaching Desktop v1.30 (Jana 2026). All reported values can be reproduced with the R script
-# exported from the app, which uses R (R Core Team 2024) and the package vegan (Oksanen et al.).
+# significance assessed by 999 permutations. Analyses were carried out in FieldClass v1.31 (Jana
+# 2026). All reported values can be reproduced with the R script exported from the app, which uses
+# R (R Core Team 2024) and the package vegan (Oksanen et al.).
 #
 # References
 # Anderson, M.J. (2001) A new method for non-parametric multivariate analysis of variance. Austral
@@ -122,7 +122,8 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # Biometrics 62: 245–253.
 # Clarke, K.R. (1993) Non-parametric multivariate analyses of changes in community structure.
 # Australian Journal of Ecology 18: 117–143.
-# Jana, P.K. (2026) Biology Research & Teaching Desktop, version 1.30 [software].
+# Jana, P.K. (2026) FieldClass: an offline workspace for biology research and teaching, version
+# 1.31 [software]. https://github.com/shripkj-stack/fieldclass
 # Kruskal, J.B. (1964) Nonmetric multidimensional scaling: a numerical method. Psychometrika 29:
 # 115–129.
 # Legendre, P. & Legendre, L. (2012) Numerical Ecology, 3rd English edn. Elsevier, Amsterdam.

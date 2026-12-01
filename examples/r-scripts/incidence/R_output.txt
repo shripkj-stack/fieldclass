@@ -9,7 +9,7 @@ Sites      1 2.000000 3.000000 4.000000 5.000000 6
 Richness   3 4.333333 4.950000 5.333333 5.666667 6
 sd       NaN 0.302867 0.502558 0.596285 0.471405 0
 
-Comparison with Biology Research & Teaching Desktop:
+Comparison with FieldClass:
   Observed richness                            R: 6              app: 6              MATCH
   Chao2                                        R: 6.833333       app: 6.833333       MATCH
   Chao2 SE                                     R: 1.88463        app: 1.88463        MATCH

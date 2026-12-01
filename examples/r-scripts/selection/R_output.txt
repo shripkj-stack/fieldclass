@@ -18,7 +18,7 @@ Algal mats        0.4929     0.03706       avoided
 Woody debris      0.7624     0.08153       avoided
 G = 74.3400, p = 2.748e-15
 
-Comparison with Biology Research & Teaching Desktop:
+Comparison with FieldClass:
   Chi-squared                                  R: 88.99667       app: 88.99667       MATCH
   Chi-squared p                                R: 2.150873e-18   app: 2.150873e-18   MATCH
   G                                            R: 74.33996       app: 74.33996       MATCH

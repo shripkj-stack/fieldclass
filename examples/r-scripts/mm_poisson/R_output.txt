@@ -40,7 +40,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
      Marginal R2: 0.124
 Nakagawa R2 (app method): marginal 0.3757, conditional 0.6540
 
-Comparison with Biology Research & Teaching Desktop:
+Comparison with FieldClass:
   (Intercept): estimate                        R: -4.815212      app: -4.815212      MATCH
   (Intercept): SE                              R: 0.5439228      app: 0.5439222      MATCH
   SubstrateFloating leaf: estimate             R: -0.7609315     app: -0.7609313     MATCH

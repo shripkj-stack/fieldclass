@@ -1,5 +1,5 @@
 # One-way ANOVA with Tukey HSD
-# R script exported from Biology Research & Teaching Desktop v1.30 on 2026-12-01.
+# R script exported from FieldClass v1.31 on 2026-12-01.
 # It repeats the analysis with base R only and then compares R's results with the app's.
 #
 # The data are written into the script, so it runs on its own (in RStudio: open it and click Source).
@@ -25,7 +25,7 @@ brtd_check <- function(what, r, app, tol = 1e-6) {
   brtd_n <<- brtd_n + 1; if (!ok) brtd_bad <<- brtd_bad + 1
   cat(sprintf("  %-44s R: %-14s app: %-14s %s\n", what, format(signif(r, 7)), format(signif(app, 7)), if (ok) "MATCH" else "DIFFERS"))
 }
-cat("\nComparison with Biology Research & Teaching Desktop:\n")
+cat("\nComparison with FieldClass:\n")
 brtd_check("F", tab[1, "F value"], 42.19230769230769)
 brtd_check("p", tab[1, "Pr(>F)"], 0.000013350389850274508, 0.000001)
 brtd_check("SS between", tab[1, "Sum Sq"], 168.76923076923077)
@@ -55,12 +55,13 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # Differences among the 3 groups (n = 4, 5, 4) were tested with one-way ANOVA; effect sizes are η²
 # and ω². Pairwise differences were tested with Tukey’s honestly significant difference test (Tukey
 # 1949), in the Tukey–Kramer form for unequal group sizes (Kramer 1956), with family-wise 95%
-# confidence intervals. The significance level was α = 0.05. Analyses were carried out in Biology
-# Research & Teaching Desktop v1.30 (Jana 2026). All reported values can be reproduced with the R
-# script exported from the app, which uses R (R Core Team 2024).
+# confidence intervals. The significance level was α = 0.05. Analyses were carried out in
+# FieldClass v1.31 (Jana 2026). All reported values can be reproduced with the R script exported
+# from the app, which uses R (R Core Team 2024).
 #
 # References
-# Jana, P.K. (2026) Biology Research & Teaching Desktop, version 1.30 [software].
+# Jana, P.K. (2026) FieldClass: an offline workspace for biology research and teaching, version
+# 1.31 [software]. https://github.com/shripkj-stack/fieldclass
 # Kramer, C.Y. (1956) Extension of multiple range tests to group means with unequal numbers of
 # replications. Biometrics 12: 307–310.
 # R Core Team (2024) R: A Language and Environment for Statistical Computing. R Foundation for

@@ -14,7 +14,7 @@ Kruskal-Wallis chi-squared = 15.948, df = 3, p-value = 0.001162
    B    C    D    A 
  "a"  "b" "ab" "ab" 
 
-Comparison with Biology Research & Teaching Desktop:
+Comparison with FieldClass:
   Mean of A                                    R: 13.83333       app: 13.83333       MATCH
   Mean of B                                    R: 19             app: 19             MATCH
   Mean of C                                    R: 11             app: 11             MATCH

@@ -1,5 +1,5 @@
 # Kruskal–Wallis rank-sum test
-# R script exported from Biology Research & Teaching Desktop v1.30 on 2026-12-01.
+# R script exported from FieldClass v1.31 on 2026-12-01.
 # It repeats the analysis with base R only and then compares R's results with the app's.
 #
 # The data are written into the script, so it runs on its own (in RStudio: open it and click Source).
@@ -21,7 +21,7 @@ brtd_check <- function(what, r, app, tol = 1e-6) {
   brtd_n <<- brtd_n + 1; if (!ok) brtd_bad <<- brtd_bad + 1
   cat(sprintf("  %-44s R: %-14s app: %-14s %s\n", what, format(signif(r, 7)), format(signif(app, 7)), if (ok) "MATCH" else "DIFFERS"))
 }
-cat("\nComparison with Biology Research & Teaching Desktop:\n")
+cat("\nComparison with FieldClass:\n")
 brtd_check("H (chi-squared)", kw$statistic, 11.181152993348123)
 brtd_check("df", kw$parameter, 2)
 brtd_check("p", kw$p.value, 0.003732875254092594, 0.000001)
@@ -36,11 +36,12 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # ---- Suggested methods text (also shown by the app's Methods text button) ----
 # Differences among the 3 groups (n = 4, 5, 5) were tested with the Kruskal–Wallis rank-sum test
 # with tie correction (Kruskal & Wallis 1952); the effect size is ε² = H/(n − 1). Analyses were
-# carried out in Biology Research & Teaching Desktop v1.30 (Jana 2026). All reported values can be
-# reproduced with the R script exported from the app, which uses R (R Core Team 2024).
+# carried out in FieldClass v1.31 (Jana 2026). All reported values can be reproduced with the R
+# script exported from the app, which uses R (R Core Team 2024).
 #
 # References
-# Jana, P.K. (2026) Biology Research & Teaching Desktop, version 1.30 [software].
+# Jana, P.K. (2026) FieldClass: an offline workspace for biology research and teaching, version
+# 1.31 [software]. https://github.com/shripkj-stack/fieldclass
 # Kruskal, W.H. & Wallis, W.A. (1952) Use of ranks in one-criterion variance analysis. Journal of
 # the American Statistical Association 47: 583–621.
 # R Core Team (2024) R: A Language and Environment for Statistical Computing. R Foundation for

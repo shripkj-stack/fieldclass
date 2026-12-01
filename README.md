@@ -1,6 +1,8 @@
-# Biology Research & Teaching Desktop
+# FieldClass
 
 **A private, offline workspace for biology research and teaching — in a single HTML file.**
+
+*FieldClass* (formerly *Biology Research & Teaching Desktop*) is named for the two places it serves: research in the field and teaching in class.
 
 ![version](https://img.shields.io/badge/version-1.31-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) ![validated](https://img.shields.io/badge/validated%20against%20R-704%2F704%20checks-brightgreen)
 
@@ -10,7 +12,7 @@ Author: **Pathik Kr Jana** ([ORCID 0000-0002-8721-3249](https://orcid.org/0000-0
 
 ## Get started
 
-1. Download [`biology-research-teaching-desktop.html`](biology-research-teaching-desktop.html) (≈3.5 MB) — or the zip from the latest release.
+1. Download [`fieldclass.html`](fieldclass.html) (≈3.5 MB) — or the zip from the latest release.
 2. Open it in Chrome, Edge or Firefox (desktop or phone). No installation, no account, no internet needed.
 3. Use *Settings & Backup* to set up automatic backups of your workspace.
 
@@ -40,7 +42,7 @@ The calculations are checked against R (R version 4.3.3 (2024-02-29); metafor, v
 
 Please cite the version you used (see [`CITATION.cff`](CITATION.cff); GitHub's *Cite this repository* button gives APA and BibTeX):
 
-> Jana, P.K. (2026) *Biology Research & Teaching Desktop* (version 1.31) [Software]. https://github.com/shripkj-stack/biology-research-teaching-desktop
+> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 1.31) [Software]. https://github.com/shripkj-stack/fieldclass
 
 Also cite the original methods and, if you report R results, R and the R packages — the app's **📝 Methods text** button lists them for each analysis.
 

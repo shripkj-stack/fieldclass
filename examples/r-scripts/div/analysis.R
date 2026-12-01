@@ -1,5 +1,5 @@
 # Diversity indices
-# R script exported from Biology Research & Teaching Desktop v1.30 on 2026-12-01.
+# R script exported from FieldClass v1.31 on 2026-12-01.
 # It repeats the analysis with R and the package vegan and then compares R's results with the app's.
 #
 # The data are written into the script, so it runs on its own (in RStudio: open it and click Source).
@@ -38,7 +38,7 @@ brtd_check <- function(what, r, app, tol = 1e-6) {
   brtd_n <<- brtd_n + 1; if (!ok) brtd_bad <<- brtd_bad + 1
   cat(sprintf("  %-44s R: %-14s app: %-14s %s\n", what, format(signif(r, 7)), format(signif(app, 7)), if (ok) "MATCH" else "DIFFERS"))
 }
-cat("\nComparison with Biology Research & Teaching Desktop:\n")
+cat("\nComparison with FieldClass:\n")
 brtd_check("Shannon H (ln)", H, 1.2471115516524691)
 brtd_check("Sum of p^2 (lambda)", 1 - simpson, 0.37465373961218845)
 brtd_check("Pielou's J", J, 0.6960262094720577)
@@ -64,9 +64,9 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # and the richness indices of Margalef and Menhinick (Margalef 1958; Menhinick 1964). Total
 # richness was estimated with the bias-corrected Chao1 (Chao 1984) and ACE (Chao & Lee 1992)
 # estimators, and Fisher’s α was calculated (Fisher et al. 1943). Richness was rarefied to 20
-# individuals (Hurlbert 1971). Analyses were carried out in Biology Research & Teaching Desktop
-# v1.30 (Jana 2026). All reported values can be reproduced with the R script exported from the app,
-# which uses R (R Core Team 2024) and the package vegan (Oksanen et al.).
+# individuals (Hurlbert 1971). Analyses were carried out in FieldClass v1.31 (Jana 2026). All
+# reported values can be reproduced with the R script exported from the app, which uses R (R Core
+# Team 2024) and the package vegan (Oksanen et al.).
 #
 # References
 # Chao, A. (1984) Nonparametric estimation of the number of classes in a population. Scandinavian
@@ -78,7 +78,8 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # 12: 42–58.
 # Hurlbert, S.H. (1971) The nonconcept of species diversity: a critique and alternative parameters.
 # Ecology 52: 577–586.
-# Jana, P.K. (2026) Biology Research & Teaching Desktop, version 1.30 [software].
+# Jana, P.K. (2026) FieldClass: an offline workspace for biology research and teaching, version
+# 1.31 [software]. https://github.com/shripkj-stack/fieldclass
 # Margalef, R. (1958) Information theory in ecology. General Systems 3: 36–71.
 # Menhinick, E.F. (1964) A comparison of some species-individuals diversity indices applied to
 # samples of field insects. Ecology 45: 859–861.

@@ -18,7 +18,7 @@ estimate      se    tval  df    pval   ci.lb   ci.ub
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 
-Comparison with Biology Research & Teaching Desktop:
+Comparison with FieldClass:
   Pooled estimate                              R: 0.3290261      app: 0.3290261      MATCH
   SE                                           R: 0.08692332     app: 0.08692332     MATCH
   CI lower                                     R: 0.1234851      app: 0.1234851      MATCH

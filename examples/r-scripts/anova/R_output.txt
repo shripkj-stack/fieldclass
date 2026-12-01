@@ -9,7 +9,7 @@ Pond B-Pond A      5.5   2.899379  8.1006209 0.0004616328
 Pond B (2)-Pond A -3.0  -5.741295 -0.2587049 0.0327060075
 Pond B (2)-Pond B -8.5 -11.100621 -5.8993791 0.0000116904
 
-Comparison with Biology Research & Teaching Desktop:
+Comparison with FieldClass:
   F                                            R: 42.19231       app: 42.19231       MATCH
   p                                            R: 1.335039e-05   app: 1.335039e-05   MATCH
   SS between                                   R: 168.7692       app: 168.7692       MATCH
