@@ -1,5 +1,5 @@
 # Welch two-sample t-test
-# R script exported from FieldClass v1.32 on 2026-12-01.
+# R script exported from FieldClass v1.33 on 2026-12-01.
 # It repeats the analysis with base R only and then compares R's results with the app's.
 #
 # The data are written into the script, so it runs on its own (in RStudio: open it and click Source).
@@ -42,7 +42,7 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # The two groups (n = 5 and 6) were compared with Welch’s two-sample t-test, which does not assume
 # equal variances (Welch 1947). The effect size is Hedges’ g with the exact small-sample correction
 # (Hedges 1981). Tests were two-sided with α = 0.05, and the 95% confidence interval of the
-# difference in means is reported. Analyses were carried out in FieldClass v1.32 (Jana 2026). All
+# difference in means is reported. Analyses were carried out in FieldClass v1.33 (Jana 2026). All
 # reported values can be reproduced with the R script exported from the app, which uses R (R Core
 # Team 2024).
 #
@@ -50,7 +50,7 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # Hedges, L.V. (1981) Distribution theory for Glass’s estimator of effect size and related
 # estimators. Journal of Educational Statistics 6: 107–128.
 # Jana, P.K. (2026) FieldClass: an offline workspace for biology research and teaching, version
-# 1.32 [software]. Zenodo. https://doi.org/10.5281/zenodo.24728988
+# 1.33 [software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
 # R Core Team (2024) R: A Language and Environment for Statistical Computing. R Foundation for
 # Statistical Computing, Vienna, Austria. https://www.R-project.org/
 # Welch, B.L. (1947) The generalization of “Student’s” problem when several different population

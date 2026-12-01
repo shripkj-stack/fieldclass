@@ -1,5 +1,5 @@
 # Mixed model: Eggs_inserted ~ Substrate + Temp_C + (1 | Pond/Female)
-# R script exported from FieldClass v1.31 on 2026-12-01.
+# R script exported from FieldClass v1.34 on 2026-12-01.
 # It repeats the analysis with R and the packages lmerTest, performance and then compares R's results with the app's.
 #
 # Files: keep this script in the same folder as data.csv.
@@ -61,7 +61,7 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # effects and random intercepts for Pond and Female (within Pond). Parameters were estimated by
 # restricted maximum likelihood (REML), and fixed effects were tested with t-tests using
 # Satterthwaite degrees of freedom. Marginal and conditional R² were calculated following Nakagawa
-# et al. (2017). Analyses were carried out in FieldClass v1.31 (Jana 2026). All reported values can
+# et al. (2017). Analyses were carried out in FieldClass v1.34 (Jana 2026). All reported values can
 # be reproduced with the R script exported from the app, which uses R (R Core Team 2024) and the
 # packages lmerTest (Kuznetsova et al. 2017) and performance (Lüdecke et al. 2021).
 #
@@ -69,7 +69,7 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # Bolker, B.M. et al. (2009) Generalized linear mixed models: a practical guide for ecology and
 # evolution. Trends in Ecology & Evolution 24: 127–135.
 # Jana, P.K. (2026) FieldClass: an offline workspace for biology research and teaching, version
-# 1.31 [software]. https://github.com/shripkj-stack/fieldclass
+# 1.34 [software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
 # Kuznetsova, A., Brockhoff, P.B. & Christensen, R.H.B. (2017) lmerTest package: tests in linear
 # mixed effects models. Journal of Statistical Software 82(13): 1–26.
 # Lüdecke, D., Ben-Shachar, M.S., Patil, I., Waggoner, P. & Makowski, D. (2021) performance: an R

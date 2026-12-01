@@ -18,5 +18,7 @@ Each folder holds a script exported with the **⤓ R script** button, the data f
 | [div](div/analysis.R) | Diversity indices, Chao1, ACE, rarefaction (vegan) | 12 / 12 |
 | [incidence](incidence/analysis.R) | Chao2, jackknife, bootstrap, species accumulation (vegan) | 11 / 11 |
 | [selection](selection/analysis.R) | Resource selection (Neu et al.; Manly) | 14 / 14 |
+| [mmdiag_od_pois](mmdiag_od_pois/analysis.R) | Simulated-residual checks: overdispersed counts fitted as Poisson (flagged) | 4 / 4 |
+| [mmsel_famcmp](mmsel_famcmp/analysis.R) | AICc model selection, Poisson vs negative binomial (glmmTMB) | 16 / 16 |
 
 To run one: open `analysis.R` in RStudio, set the working directory to its folder (Session → Set Working Directory → To Source File Location) and click *Source*.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.34 — 2026-12-02
+- Mixed models: **simulated-residual checks** (randomized quantile residuals, DHARMa approach) with uniformity (exact Kolmogorov–Smirnov), dispersion and zero-inflation tests and residual plots.
+- Mixed models: **AICc model selection** over all combinations of the fixed effects (optionally Poisson vs negative binomial), with Akaike weights and relative importance; any candidate can be fitted with one click.
+- Fixed: the classic residual plots of linear mixed models.
+- Validation: 3 new reference cases (AIC/AICc against glmmTMB and lme4; Kolmogorov–Smirnov against ks.test); 713 of 713 values agree.
+
 ## 1.33 — 2026-12-02
 - Citation uses the all-versions DOI [10.5281/zenodo.24728987](https://doi.org/10.5281/zenodo.24728987), which always resolves to the latest version. Each release also has its own version DOI on Zenodo.
 

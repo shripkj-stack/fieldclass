@@ -1,5 +1,5 @@
 # Mixed model: Eggs_inserted ~ Substrate + Temp_C + offset(log(Minutes)) + (1 | Pond/Female)
-# R script exported from FieldClass v1.31 on 2026-12-01.
+# R script exported from FieldClass v1.34 on 2026-12-01.
 # It repeats the analysis with R and the packages glmmTMB, performance and then compares R's results with the app's.
 #
 # Files: keep this script in the same folder as data.csv.
@@ -73,7 +73,7 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # ratio of the Pearson χ² to the residual degrees of freedom (0.87). Marginal and conditional R²
 # were calculated following Nakagawa et al. (2017), using the lognormal approximation with λ = the
 # mean expected count per observation (offset included). Analyses were carried out in FieldClass
-# v1.31 (Jana 2026). All reported values can be reproduced with the R script exported from the app,
+# v1.34 (Jana 2026). All reported values can be reproduced with the R script exported from the app,
 # which uses R (R Core Team 2024) and the packages glmmTMB (Brooks et al. 2017) and performance
 # (Lüdecke et al. 2021).
 #
@@ -84,7 +84,7 @@ cat(sprintf("\nSoftware sentence (versions on this computer): Results were repro
 # (2017) glmmTMB balances speed and flexibility among packages for zero-inflated generalized linear
 # mixed modeling. The R Journal 9(2): 378–400.
 # Jana, P.K. (2026) FieldClass: an offline workspace for biology research and teaching, version
-# 1.31 [software]. https://github.com/shripkj-stack/fieldclass
+# 1.34 [software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
 # Lüdecke, D., Ben-Shachar, M.S., Patil, I., Waggoner, P. & Makowski, D. (2021) performance: an R
 # package for assessment, comparison and testing of statistical models. Journal of Open Source
 # Software 6(60): 3139.

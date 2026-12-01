@@ -4,9 +4,9 @@ The app's calculations are checked against R in two independent ways.
 
 ## 1. Reference cases (built into the app)
 
-`brtd_reference.R` computes 125 reference cases with R and established packages; `brtd_reference.json` holds the results (R version 4.3.3 (2024-02-29), metafor 4.4.0, vegan 2.6.4, generated 2026-11-26). The same reference values are embedded in the app, so anyone can re-run the comparison offline: **Statistical Validation** page → *Run all checks*.
+`brtd_reference.R` computes 128 reference cases with R and established packages; `brtd_reference.json` holds the results (R version 4.3.3 (2024-02-29), metafor 4.4.0, vegan 2.6.4, generated 2026-11-26). The same reference values are embedded in the app, so anyone can re-run the comparison offline: **Statistical Validation** page → *Run all checks*.
 
-Result for version 1.33: **all 704 compared values agree** with R within the stated tolerances.
+Result for version 1.34: **all 713 compared values agree** with R within the stated tolerances.
 
 | Module | Cases |
 |---|---|
@@ -22,6 +22,7 @@ Result for version 1.33: **all 704 compared values agree** with R within the sta
 | Meta-analysis: sensitivity | 3 |
 | Statistics Lab | 12 |
 | Statistics Lab: mixed models | 6 |
+| Statistics Lab: model checking & selection | 3 |
 | Statistics Lab: post-hoc tests & letters | 3 |
 | Statistics Lab: rank & post-hoc tests | 16 |
 

@@ -1,0 +1,30 @@
+                        model k   logLik    AIC   AICc    delta      weight
+              Temp_C | nbinom 4  -609.07 1226.1 1226.3   0.0000  6.3725e-01
+  Substrate + Temp_C | nbinom 6  -607.61 1227.2 1227.6   1.2793  3.3614e-01
+    (intercept only) | nbinom 3  -613.91 1233.8 1233.9   7.6112  1.4176e-02
+           Substrate | nbinom 5  -611.96 1233.9 1234.2   7.8739  1.2431e-02
+ Substrate + Temp_C | poisson 5 -1031.46 2072.9 2073.2 846.8747 8.0873e-185
+             Temp_C | poisson 3 -1042.24 2090.5 2090.6 864.2812 1.3429e-188
+          Substrate | poisson 4 -1072.54 2153.1 2153.2 926.9429 3.3206e-202
+   (intercept only) | poisson 2 -1084.89 2173.8 2173.8 947.5161 1.1319e-206
+
+Comparison with FieldClass:
+  AIC: (intercept only) (poisson)              R: 2173.771       app: 2173.771       MATCH
+  Akaike weight: (intercept only) (poisson)    R: 1.131909e-206  app: 1.131909e-206  MATCH
+  AIC: (intercept only) (nbinom)               R: 1233.815       app: 1233.815       MATCH
+  Akaike weight: (intercept only) (nbinom)     R: 0.01417643     app: 0.01417643     MATCH
+  AIC: Substrate (poisson)                     R: 2153.079       app: 2153.079       MATCH
+  Akaike weight: Substrate (poisson)           R: 3.320556e-202  app: 3.320556e-202  MATCH
+  AIC: Substrate (nbinom)                      R: 1233.923       app: 1233.923       MATCH
+  Akaike weight: Substrate (nbinom)            R: 0.01243111     app: 0.01243111     MATCH
+  AIC: Temp_C (poisson)                        R: 2090.485       app: 2090.485       MATCH
+  Akaike weight: Temp_C (poisson)              R: 1.342897e-188  app: 1.342897e-188  MATCH
+  AIC: Temp_C (nbinom)                         R: 1226.136       app: 1226.136       MATCH
+  Akaike weight: Temp_C (nbinom)               R: 0.6372541      app: 0.6372541      MATCH
+  AIC: Substrate + Temp_C (poisson)            R: 2072.924       app: 2072.924       MATCH
+  Akaike weight: Substrate + Temp_C (poisson)  R: 8.087252e-185  app: 8.087252e-185  MATCH
+  AIC: Substrate + Temp_C (nbinom)             R: 1227.225       app: 1227.225       MATCH
+  Akaike weight: Substrate + Temp_C (nbinom)   R: 0.3361383      app: 0.3361383      MATCH
+All 16 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024) with glmmTMB 1.1.8.

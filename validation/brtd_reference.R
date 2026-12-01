@@ -530,6 +530,25 @@ for (cc in list(list("plant", PlantGrowth$weight, PlantGrowth$group, "PlantGrowt
       "oneway.test(var.equal = FALSE); Games-Howell via ptukey() (checked against rstatix::games_howell_test); rstatix::dunn_test(); multcompView::multcompLetters4(aov, TukeyHSD); quantile(type = 7)")
 }
 
+## ---- Mixed models: AIC/AICc model selection; KS test used by the simulated-residual check (v1.34) ----
+M34 <- "Statistics Lab: model checking & selection"
+aicc_ <- function(m) { k <- attr(logLik(m), "df"); n <- nobs(m); AIC(m) + 2 * k * (k + 1) / (n - k - 1) }
+gt <- lme4::grouseticks; gt$YEAR <- as.character(gt$YEAR)
+fs <- c("1", "YEAR", "cHEIGHT", "YEAR + cHEIGHT")
+mp <- lapply(fs, function(f) glmmTMB::glmmTMB(as.formula(paste("TICKS ~", f, "+ (1 | BROOD) + (1 | LOCATION)")), gt, family = poisson))
+mn <- lapply(fs, function(f) glmmTMB::glmmTMB(as.formula(paste("TICKS ~", f, "+ (1 | LOCATION)")), gt, family = glmmTMB::nbinom2))
+allm <- c(mp, mn); ac <- sapply(allm, aicc_); wt <- exp(-(ac - min(ac)) / 2); wt <- wt / sum(wt)
+add("mm_select_grouse", M34, "AIC/AICc model selection, Poisson and NB2 GLMMs: grouse ticks", list(y = gt$TICKS, YEAR = gt$YEAR, cHEIGHT = gt$cHEIGHT, BROOD = as.character(gt$BROOD), LOCATION = as.character(gt$LOCATION)),
+    list(aic = sapply(allm, AIC), aicc = ac, k = sapply(allm, function(m) attr(logLik(m), "df")), weight = wt), "glmmTMB::glmmTMB(); AIC(); AICc = AIC + 2k(k + 1)/(n - k - 1); Akaike weights")
+ss <- lme4::sleepstudy
+ml <- list(lme4::lmer(Reaction ~ 1 + (1 | Subject), ss, REML = FALSE), lme4::lmer(Reaction ~ Days + (1 | Subject), ss, REML = FALSE))
+add("mm_select_sleep", M34, "AIC/AICc for linear mixed models fitted by ML: sleepstudy", list(y = ss$Reaction, Days = ss$Days, Subject = as.character(ss$Subject)),
+    list(aic = sapply(ml, AIC), aicc = sapply(ml, aicc_), k = sapply(ml, function(m) attr(logLik(m), "df"))), "lme4::lmer(REML = FALSE); AIC(); AICc")
+set.seed(34); u1 <- round(rbeta(40, 1.3, 1), 6); u2 <- round(rbeta(150, 1, 1.15), 6)
+k1 <- ks.test(u1, "punif"); k2 <- ks.test(u2, "punif")
+add("ks_uniform", M34, "Kolmogorov-Smirnov test against the uniform distribution (exact, n = 40; asymptotic, n = 150)", list(u1 = u1, u2 = u2),
+    list(D = c(unname(k1$statistic), unname(k2$statistic)), p = c(k1$p.value, k2$p.value)), "ks.test(x, \"punif\")")
+
 out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
             metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, na = "null", pretty = TRUE), "brtd_reference.json")

@@ -1,0 +1,18 @@
+
+	Asymptotic one-sample Kolmogorov-Smirnov test
+
+data:  app_res
+D = 0.20259, p-value = 5.566e-09
+alternative hypothesis: two-sided
+
+Dispersion ratio (observed / simulated residual variance): 1.425
+Zero-inflation ratio (observed / expected zeros): 2.082
+
+Comparison with FieldClass:
+  KS statistic D (app residuals)               R: 0.2025858      app: 0.2025858      MATCH
+  KS p-value (app residuals)                   R: 5.566307e-09   app: 5.566307e-09   MATCH
+  Dispersion ratio (simulation-based, approximate) R: 1.424814       app: 1.349212       MATCH
+  Zero-inflation ratio (simulation-based, approximate) R: 2.081574       app: 2.077562       MATCH
+All 4 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024) with glmmTMB 1.1.8.
