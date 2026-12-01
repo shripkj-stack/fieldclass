@@ -10,11 +10,19 @@ A single-file, offline web application for biology research and teaching: statis
 
 Author: **Pathik Kr Jana** ([ORCID 0000-0002-8721-3249](https://orcid.org/0000-0002-8721-3249)), Department of Zoology, Debra Thana Sahid Kshudiram Smriti Mahavidyalaya, West Bengal, India.
 
-## Get started
+## How to get FieldClass
 
-1. Download [`fieldclass.html`](fieldclass.html) (≈3.5 MB) — or the zip from the latest release.
-2. Open it in Chrome, Edge or Firefox (desktop or phone). No installation, no account, no internet needed.
-3. Use *Settings & Backup* to set up automatic backups of your workspace.
+1. **Download:** click **[Download FieldClass (latest version)](https://github.com/shripkj-stack/fieldclass/releases/latest/download/fieldclass.html)**. The file (about 3.5 MB) is saved to your Downloads folder.
+   *Or* open the [Releases page](https://github.com/shripkj-stack/fieldclass/releases), choose a version and click `fieldclass.html` under **Assets**.
+2. **Move it** somewhere permanent, e.g. Documents. Always open it from the same place: your work is stored in the browser for that file location.
+3. **Open it** by double-clicking. It opens in your browser (Chrome or Edge recommended; Firefox also works). No installation, no account and no internet needed.
+4. **Back up your work:** use *Settings & Backup → Download backup* regularly, or set up automatic backups.
+5. **On a phone:** download the file, then open it from the Files app in Chrome.
+6. **To update:** download the new version and replace the old file in the same place. Your workspace stays.
+
+**Archived, citable copy:** open [doi.org/10.5281/zenodo.24728987](https://doi.org/10.5281/zenodo.24728987), download the zip under **Files**, unzip it and open `fieldclass.html`.
+
+> Tip: clicking `fieldclass.html` in the file list above shows its code instead of downloading it. Use the download link instead.
 
 ## Privacy
 
