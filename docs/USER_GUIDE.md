@@ -1,0 +1,345 @@
+# FieldClass — User guide (version 1.37)
+
+*An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
+
+**Cite:** Jana, P.K. (2026) FieldClass [software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
+
+## Contents
+
+1. [Getting started](#1-getting-started) — What FieldClass is, opening it, where your work is kept, backups and privacy.
+2. [Home Dashboard](#2-home-dashboard) — Overview of your workspace, tasks and deadlines.
+3. [Data Laboratory](#3-data-laboratory) — Create, edit and validate datasets; import and export CSV.
+4. [Data Quality & Excel](#4-data-quality--excel) — Excel import/export, data dictionary, safe cleaning with undo, outliers and validation rules.
+5. [Statistics Lab](#5-statistics-lab) — Choosing a test, running it, reading and reporting the result.
+6. [Meta-Analysis Studio](#6-meta-analysis-studio) — Effect sizes, random-effects models, forest plots, bias and moderators.
+7. [Research Hub](#7-research-hub) — Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.
+8. [Teaching Studio](#8-teaching-studio) — Courses and syllabus, materials, schedule, question bank, exam papers and student quizzes.
+9. [Biology Toolkit](#9-biology-toolkit) — Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.
+10. [Document Studio](#10-document-studio) — Private PDF tools that never upload your files.
+11. [Reproducibility, R scripts and citing](#11-reproducibility-r-scripts-and-citing) — R scripts that re-run each analysis, methods paragraphs, validation and citation.
+12. [Troubleshooting & FAQ](#12-troubleshooting--faq) — Common problems and their solutions.
+
+
+## 1. Getting started
+
+*What FieldClass is, opening it, where your work is kept, backups and privacy.* 
+
+**FieldClass** is a workspace for biology research and teaching that runs entirely in your web browser from a single file, `fieldclass.html`. There is nothing to install, no account and no server: your data stay on your computer. 
+
+### Opening FieldClass 
+
+1. Download `fieldclass.html` (from the [latest release](https://github.com/shripkj-stack/fieldclass/releases/latest/download/fieldclass.html)). 
+2. Move it to a permanent place, for example *Documents\FieldClass*, and always open it from there. 
+3. Double-click it. It opens in your browser; Chrome or Edge are recommended, Firefox also works.
+
+
+> **Important — where your work is stored.** FieldClass saves your work automatically in the browser’s storage *for that file location*. If you open a copy of the file from another folder, or in another browser, you will see an empty workspace — your data are not lost; open the file from its usual place again. Moving work between places is done with a backup (below).
+
+
+### Finding your way 
+
+The sidebar on the left opens each module. The **Search workspace** box at the top (shortcut `Ctrl`+`K`) searches all your projects, references, datasets, questions and tools at once. Every page has a breadcrumb showing where you are.      
+
+| Module | Use it for |
+|---|---|
+| Home Dashboard | Overview, tasks and deadlines, quick access |
+| Research Hub | Projects, literature, screening, evidence extraction, manuscripts, PRISMA 2020 diagram |
+| Data Laboratory | Datasets: create, edit, validate, import and export |
+| Data Quality & Excel | Excel import/export, data dictionary, cleaning with undo, outliers, validation rules |
+| Statistics Lab | Test-choice guide, tests, mixed models, publication-quality group charts |
+| Meta-Analysis Studio | Effect sizes, random-effects models, forest plots, publication bias, meta-regression |
+| Teaching Studio | Courses and syllabus, materials, schedule, question bank, exam papers, student quizzes |
+| Biology Toolkit | Diversity, rarefaction (iNEXT), multivariate community analysis, population and field methods, lab calculators |
+| Document Studio | Private PDF tools: merge, split, compress, convert, OCR |
+| Statistical Validation | Re-run the comparison of FieldClass’s calculations with R |
+| Settings & Backup | Backups, storage, offline use, component updates |
+
+
+### Back up your work 
+
+Browsers can clear stored data (for example when you “clear browsing data”). Protect your work in **Settings & Backup**: 
+
+- **Download backup** saves the whole workspace as one `.json` file. Restore it with **Restore backup** on any computer. 
+- **Automatic backups to a folder** (Chrome and Edge): choose a folder, for example in OneDrive or Google Drive, and FieldClass writes a backup there every few minutes while you work, keeping the most recent files. 
+- **Ask the browser to keep this data** makes the browser treat your workspace as persistent storage.
+
+
+A yellow bar at the top of the window reminds you when the workspace has never been backed up. 
+
+### Privacy 
+
+All calculations, documents and data stay on your computer. FieldClass never uploads anything. The only optional internet actions are ones you start yourself: downloading the OCR engine once (Document Studio), checking for component updates (Settings), and copying a prompt to an AI assistant of your choice when creating questions (Teaching Studio) — in that case you decide what to paste. 
+
+### Updating to a new version 
+
+Download the new `fieldclass.html` and replace the old file *in the same place* with the same name. Your workspace stays. If the name or folder changes, restore a backup. 
+
+### On a phone 
+
+Download the file to the phone and open it from the Files app in Chrome. For a phone or tablet installation from a web address, see **Settings & Backup → Install & offline use**.
+
+
+## 2. Home Dashboard
+
+*Overview of your workspace, tasks and deadlines.* 
+
+The dashboard counts your research projects, datasets and saved questions, and lists **Tasks and deadlines**: your own tasks (**＋ Add task**) plus what is coming up elsewhere in the workspace: manuscript and assignment deadlines in the next 14 days and classes in the next 7 days. **Quick access** tiles open each module; **Active research projects** and **Recent datasets** take you straight back to your work.
+
+
+## 3. Data Laboratory
+
+*Create, edit and validate datasets; import and export CSV.* 
+
+A **dataset** is a table: one row per record (an individual, plot, observation) and one column per **variable**. Datasets made here are used by the Statistics Lab, Mixed models, Group charts, Meta-Analysis and the Biology Toolkit (look for *Load from a Data Laboratory dataset*). 
+
+### Create a dataset
+
+- **＋ Blank dataset** — give it a name and, optionally, the variable names.
+- **Create from template** — ready-made layouts with variable types and allowed categories already set: odonate behavioural observations, roosting behaviour, oviposition observations, ecological site survey and laboratory measurements.
+- **Import CSV** — a header row followed by data; blank or duplicate column names are renamed. For Excel files use *Data Quality & Excel*.
+
+
+### Edit
+
+- **Open** a dataset to edit it like a spreadsheet. Cells save automatically when you leave them.
+- **⚙ Variable** sets a variable’s type (text, number, categorical with fixed choices, date, yes/no), whether it is required, the allowed choices and numeric limits. Invalid values are highlighted.
+- **＋ Variable**, **＋ Row**, **Rename dataset** and **Dataset metadata** (description and data source, e.g. study or field notebook).
+
+
+### Check and export
+
+**Quality report** lists missing values, invalid entries and duplicates. **Export CSV** saves the table for R, Excel or a data repository. 
+
+> **Good practice:** keep one row per observation (“long” format), put identifiers such as female, pond or plot in their own columns, and record units in the variable name (e.g. `Length_mm`).
+
+
+
+## 4. Data Quality & Excel
+
+*Excel import/export, data dictionary, safe cleaning with undo, outliers and validation rules.* 
+
+- **📥 Import Excel workbook** — choose a `.xlsx` file and the sheet; it becomes a dataset.
+- **📤 Export dataset to Excel** — writes a formatted `.xlsx`.
+- **📚 Data dictionary** — a table of every variable with type, units and rules; export it as CSV for a data paper or repository.
+
+
+### Cleaning a dataset safely
+
+1. Choose the dataset (and a variable where needed).
+2. **Run quality report** to see problems.
+3. **Preview cleaning** shows what would change — cells with extra spaces and exact duplicate rows — before anything is applied.
+4. **Convert selected column to numeric** turns number-like text into numbers and reports values it could not convert (write decimals with a point, e.g. 12.5).
+5. **Flag IQR outliers** marks values beyond 1.5 × the interquartile range for you to check — nothing is deleted.
+6. **Add validation rule** / **Run validation** check conditions such as “Temperature between 5 and 45”.
+
+
+Every change can be reversed with **Undo**/**Redo** and is recorded in the **audit log**, which you can export to document data handling.
+
+
+## 5. Statistics Lab
+
+*Choosing a test, running it, reading and reporting the result.* 
+
+### Not sure which test? Use the guide 
+
+The **🧭 Which test should I use?** card at the top of the Statistics Lab asks what you want to find out and about your design, then checks your data and recommends a test. 
+
+1. **What do you want to find out?** — compare groups, a relationship between two measurements, an association in a table, observed counts vs an expected ratio, several predictors, diversity, or combining studies. 
+2. **About your data** — the type of outcome (measurement, score, count, yes/no), the number of groups, and whether the groups contain *different individuals*, *the same individuals* (paired/repeated), or *several measurements per individual or site*. The last case is pseudoreplication; the guide sends you to mixed models. 
+3. **Check your data** — paste values or choose a dataset, then **Check data & recommend**. You get Shapiro–Wilk normality tests per group, skewness, outliers, the Brown–Forsythe test of equal spread, normal Q–Q plots, or expected counts for tables. 
+4. The **Recommended** box names the test with its reasons and alternatives. **▶ Run** opens the test with your data filled in.
+
+
+> **How the guide decides.** Two groups: Welch’s t-test by default (it does not assume equal variances). Three or more: ANOVA + Tukey when spread is similar, Welch’s ANOVA + Games–Howell when it differs. A rank test (Mann–Whitney, Kruskal–Wallis + Dunn, Wilcoxon, Friedman) when a group is clearly non-normal in a small sample or has extreme outliers. With 30 or more values and only mild skew, mean-based tests are robust and are kept. Tables: chi-square when all expected counts are ≥ 5, otherwise Fisher’s exact test.
+
+
+Each test card also has a **🧭 Which test?** button that sends its data to the guide. 
+
+### The tests         
+
+| Card | Tests | Data entry |
+|---|---|---|
+| Descriptive statistics | n, mean, SD, SE, 95% CI, median, quartiles | values separated by commas, spaces or lines |
+| Independent samples t-test | Welch or Student t-test; Mann–Whitney U | two boxes of values |
+| Paired comparison | paired t-test; Wilcoxon signed-rank | two boxes in the same order |
+| Correlation | Pearson, Spearman; simple linear regression | X and Y in the same order |
+| One-way ANOVA | ANOVA + Tukey HSD; Kruskal–Wallis | one group per line: `Pond: 31.2, 30.8, …` |
+| Chi-square | test of independence; Fisher’s exact (2 × 2) | `20, 15; 10, 25` (rows separated by ;) |
+| Goodness of fit | chi-square goodness of fit; exact binomial for two categories | `Yellow round, 315, 9` (category, observed, expected ratio) |
+| Friedman test | three or more conditions on the same subjects | one row per subject, one column per condition |
+
+
+### Reading and reporting a result 
+
+- The **p-value** is the probability of a difference at least this large if there were no real difference. p < 0.05 is conventionally called significant, but report the exact value.
+- Always report an **effect size** with its **confidence interval** (mean difference, Cohen’s d, η², r, odds ratio) — it shows how big the effect is, which matters more biologically than the p-value.
+- A non-significant result is not proof of no difference, especially with small samples.
+
+
+Example: *“Females at ponds were larger than those in paddy fields (31.1 vs 29.2 mm; Welch’s t = 5.14, df = 18.0, p < 0.001; mean difference 1.93 mm, 95% CI 1.14–2.72).”* 
+
+### Group comparison chart 
+
+**📊 Group comparison chart** draws box, bar or dot plots with significance letters (compact letter display) or brackets from Tukey, Games–Howell or Dunn tests, sized for journal columns (85, 114 or 174 mm), in Arial or Times, with print-safe greys or colour-blind-safe colours. Export as SVG, PNG or TIFF at 300 or 600 dpi. From the ANOVA card, **📊 Chart with letters** sends your groups to the chart. 
+
+### Mixed models 
+
+Use a mixed model when observations are grouped — several females per pond, repeated bouts per female, plots in blocks. The grouping is a **random effect**; the factors you are interested in are **fixed effects**. 
+
+1. **Data:** choose a dataset in long format, or **Load example: damselfly oviposition**.
+2. **Model:** the response; the distribution (Gaussian for measurements, Poisson or negative binomial for counts, binomial for yes/no or successes out of trials); an optional **offset** for observation effort (e.g. minutes watched); one or two random-intercept groupings (tick *nested* if, for example, female codes are reused in each pond); the fixed effects and an optional interaction.
+3. **Fit model**. The tabs show fixed effects, random effects (variances, ICC), effect plots, diagnostics, tests, model selection and a report.
+
+
+**Diagnostics** include simulated (DHARMa-style) residuals with tests for uniformity, dispersion and zero-inflation — if a Poisson model is overdispersed, refit with the negative binomial. **Model selection** compares all combinations of the fixed effects by AICc with Akaike weights.
+
+
+## 6. Meta-Analysis Studio
+
+*Effect sizes, random-effects models, forest plots, bias and moderators.* 
+
+1. **Effect-size calculator** — choose the measure: log odds ratio or log risk ratio (events/totals), mean difference, Hedges’ g, log response ratio (ratio of means) or log choice ratio (counts). Enter each study’s summary data and click **Calculate and add study**. A moderator (e.g. habitat, region) can be recorded for subgroup analysis. You can also import effect sizes from CSV, or create mean-difference effects from a Data Laboratory dataset. 
+2. **Meta-analysis model** — fixed-effect, or random-effects with DerSimonian–Laird or REML. The **Knapp–Hartung** adjustment (recommended with random effects) gives more honest confidence intervals when there are few studies. **Run meta-analysis** reports the pooled effect, its CI, the prediction interval and heterogeneity (Q, τ², I²). 
+3. **Forest plot** — options for order, subgroups, labels, axis and size; export as SVG. 
+4. **Sensitivity** — leave-one-out, DL vs REML comparison, subgroup analysis. 
+5. **Publication bias** — funnel plot, Egger’s regression test and Duval & Tweedie trim-and-fill. 
+6. **Meta-regression** — moderators (numeric or categorical) explaining heterogeneity. 
+7. **Reporting** — **Generate Results paragraph**, HTML report, model summary CSV; the **analysis history** records every model run.
+
+
+> Check that every effect points in the same direction (record it in *Effect direction note*), that effects are independent (one per study, or handle dependence), and report τ² and the prediction interval, not only the pooled mean.
+
+
+
+## 7. Research Hub
+
+*Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.* 
+
+- **Projects** — title, description, type and status; references can be assigned to a project. 
+- **Literature Library** — add references by hand (title, authors, year, source, DOI, abstract, keywords, tags, the database where you found it) or **Import CSV** (exports from Scopus or Web of Science work: author, year, title, source title, DOI, abstract). Search, tag and **Export references CSV**. Possible duplicates are detected from DOIs and titles. 
+- **Screening** — record a decision for each record and stage (title/abstract, full text): include, exclude (with a reason) or maybe. 
+- **Evidence extraction** — study characteristics and findings in a consistent form, ready for synthesis or meta-analysis. 
+- **Manuscripts** — track stage, target journal and deadlines. 
+- **PRISMA 2020 diagram** — built automatically from your library and screening decisions; numbers can be adjusted (databases, registers, duplicates, other methods) and the diagram checks that each box equals the previous box minus its exclusions. Export SVG or PNG (300 dpi), the counts as CSV, or a ready-written Results sentence.
+
+
+
+## 8. Teaching Studio
+
+*Courses and syllabus, materials, schedule, question bank, exam papers and student quizzes.* 
+
+- **Courses & syllabus** — add courses and their topics, each with a title and topic content. **📋 Paste syllabus** turns a syllabus you copy from a document into topics in one step. **Syllabus coverage** shows which topics have been taught and how many questions each has. 
+- **Materials** — a searchable library of notes, slides, links and readings with course, topic, type and file location. 
+- **Schedule & assignments** — classes and deadlines; upcoming ones also appear on the Home Dashboard. Export as CSV.
+
+
+### Question bank 
+
+Add questions — MCQ, true/false, fill in the blank, short answer, long answer, diagram, practical and case-based — with course, topic, marks, difficulty (easy, moderate, difficult), Bloom’s level and an answer or key. Filter by course, topic (drop-down) or type. Import many at once with the **CSV template**, or exchange questions as JSON. 
+
+**🤖 Create questions with AI** builds a prompt from the course’s syllabus topics and their content, which you copy into an AI assistant of your choice; paste its reply (JSON) back with **📥 Import JSON**. Imported questions are selected for review — check every question before using it. The **usage report** shows when and where each question was used. 
+
+### Exam papers 
+
+1. **Paper details** — title, course, institution, time, full marks, instructions and language: English, Bengali or bilingual.
+2. **Blueprint** — one row per section (question type, number of questions, marks each, difficulty, words the topic should contain). **🎲 Generate paper from blueprint** draws matching questions from the bank.
+3. **Draft** — swap, reorder or shuffle questions.
+4. **Output** — save to *Saved papers*, print or save as PDF (question paper and answer key separately), or export to Word or text.
+
+
+### Student quizzes 
+
+In the question bank select MCQ or true/false questions and click **📱 Student quiz**. The quiz is one HTML file that works offline on students’ phones; share it by any messenger. Students’ results come back as small files or codes that you import in **Student quizzes** to see scores and averages.
+
+
+## 9. Biology Toolkit
+
+*Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.* 
+
+Most tools accept pasted data (**Use example data** shows the format) or **Load from a Data Laboratory dataset**, and give an R script and methods text.             
+
+| Tab | What it does |
+|---|---|
+| Diversity indices | Shannon, Simpson, evenness, Hill numbers, Chao1, ACE, Fisher’s α, Berger–Parker, Margalef, Menhinick, rarefied richness, dominance classes and frequency of occurrence for one sample |
+| Compare communities | two samples: Hutcheson’s t-test of Shannon diversity, Jaccard, Sørensen, Bray–Curtis, Morisita–Horn |
+| Rarefaction & extrapolation | Hill numbers (q = 0, 1, 2) compared at equal sample size and equal coverage, with bootstrap confidence intervals — the iNEXT method |
+| Multivariate | sites × species tables: cluster analysis, NMDS, PCoA, PCA, PERMANOVA, ANOSIM, PERMDISP, environmental fitting (envfit) |
+| Richness & accumulation | repeated surveys: Chao2, jackknife, bootstrap richness and species-accumulation curves |
+| Mark–recapture | Lincoln–Petersen/Chapman, Schnabel, Schumacher–Eschmeyer, removal (Carle & Strub, Zippin) |
+| Population | growth rates, logistic projection, length–weight relationship, cohort life tables, growing degree-days |
+| Resource selection & niche | use vs availability (Neu, Manly, Ivlev), niche breadth and overlap |
+| Spatial dispersion | random, clumped or regular pattern from quadrat counts |
+| IVI & plotless | Importance Value Index (quadrats); point-centred quarter method |
+| Lab calculators | molarity, dilution, serial dilution, centrifuge RPM ⇄ RCF, Hardy–Weinberg test |
+| Units & coordinates | unit conversion (also whole columns), molar ⇄ mass concentration, coordinates and distances between sites |
+
+
+### Worked example: comparing diversity fairly 
+
+Two habitats sampled with different effort cannot be compared by their raw species counts. In **Rarefaction & extrapolation**, enter one column of counts per habitat (or click **Insert example** for iNEXT’s spider data) and click **Run analysis**. 
+
+- **Key findings** summarises sample coverage (completeness), species probably missed and which habitat is richer at equal coverage.
+- The **curves** show diversity against sample size (solid: rarefaction; dashed: extrapolation), sample completeness, and diversity against coverage. Download them as SVG figures.
+- The **standardized comparison** gives estimates at a common sample size and a common coverage with 95% confidence intervals. Non-overlapping intervals indicate a significant difference.
+
+
+> Report: *“Species richness was compared at equal sample coverage (96.4%) using Hill numbers (Chao et al. 2014): Logged 45.4 (95% CI …) vs Girdled 34.7 (…).”* The **Methods text** button writes the full paragraph with references.
+
+
+
+## 10. Document Studio
+
+*Private PDF tools that never upload your files.* 
+
+Merge PDFs (and images as pages), organise pages (reorder, rotate, delete), split or extract pages, images → PDF (e.g. photographed field sheets), PDF → images, compress, add watermarks and page numbers, inspect and remove metadata, and extract text. The PDF engines are built into the app; files are held in memory only and nothing is uploaded. 
+
+**🔎 Read scanned pages (OCR)** turns scans and photos of pages into searchable text with the Tesseract engine. It needs a one-time download of the engine and language models (English and Bengali); after that it works offline, and during recognition the engine has no network access.
+
+
+## 11. Reproducibility, R scripts and citing
+
+*R scripts that re-run each analysis, methods paragraphs, validation and citation.* 
+
+### ⤓ R script 
+
+After an analysis, the **⤓ R script** button saves a script containing your data and settings. Open it in RStudio and click **Source**: it repeats the analysis with standard R packages and ends by comparing each key value with FieldClass, printing `MATCH` or `DIFFERS`, followed by a software sentence with the versions on your computer. Attach the script to a paper’s supplementary material so that reviewers can reproduce your numbers. 
+
+If R reports that a package is missing, install it once, e.g. `install.packages("vegan")`. On slow connections first run `options(timeout = 600)` and choose a nearby mirror with `chooseCRANmirror()`. 
+
+### 📝 Methods text
+
+Writes a methods paragraph describing the analysis, its settings and the references to cite. Edit it to fit your paper; check the R and package versions printed by the script. 
+
+### Statistical validation
+
+The **Statistical Validation** page compares FieldClass with values computed in R for more than 160 reference cases (all modules). The checks run as soon as you open the page (**▶ Run validation again** repeats them), on your own computer; the reference R script and results are also on GitHub. 
+
+### Citing FieldClass
+
+Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* [software]. Zenodo. [https://doi.org/10.5281/zenodo.24728987](https://doi.org/10.5281/zenodo.24728987). Add the version you used (shown at the bottom of the sidebar) and cite the methods and R packages named in the methods text.
+
+
+## 12. Troubleshooting & FAQ
+
+*Common problems and their solutions.* 
+
+**My workspace is empty.**
+You probably opened the file from a different folder or browser (each keeps its own storage), or the file has a different name. Open it from its usual place, or **Restore backup** in Settings. 
+
+**Clicking the file on GitHub shows code instead of the app.**
+Use the download link of the latest release, or the file listed under **Assets** on the Releases page. 
+
+**Automatic backups are not available.**
+They need Chrome or Edge (folder access). In Firefox use **Download backup** regularly. 
+
+**The R script says DIFFERS.**
+Small differences can come from different package versions or from random resampling (bootstrap, permutations); the script notes where this is expected. Otherwise report it as an issue on GitHub with the script attached. 
+
+**Installing an R package times out.**
+Run `options(timeout = 600)`, choose a nearby mirror, and install with `type = "binary"` on Windows. 
+
+**A test result looks wrong.**
+Check that values are in the right boxes and order (paired tests), that decimal commas were converted, and look at the data checks in the test-choice guide. 
+
+**Where do I report a problem or suggest a feature?**
+On the [GitHub Issues page](https://github.com/shripkj-stack/fieldclass/issues).

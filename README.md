@@ -4,11 +4,15 @@
 
 *FieldClass* (formerly *Biology Research & Teaching Desktop*) is named for the two places it serves: research in the field and teaching in class.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.36-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) ![validated](https://img.shields.io/badge/validated%20against%20R-880%2F880%20checks-brightgreen)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.37-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) ![validated](https://img.shields.io/badge/validated%20against%20R-880%2F880%20checks-brightgreen)
 
 A single-file, offline web application for biology research and teaching: statistics (t-tests to generalised linear mixed models) with a guided test choice, meta-analysis, community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA), field-ecology methods, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (880 checks in 164 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers.
 
 Author: **Pathik Kr Jana** ([ORCID 0000-0002-8721-3249](https://orcid.org/0000-0002-8721-3249)), Department of Zoology, Debra Thana Sahid Kshudiram Smriti Mahavidyalaya, West Bengal, India.
+
+## User guide
+
+The guide is built into the app (**📖 Help** in the top bar) and is also available here: [**User guide (PDF)**](docs/FieldClass_user_guide.pdf) · [online version](docs/USER_GUIDE.md).
 
 ## How to get FieldClass
 
@@ -51,7 +55,7 @@ The calculations are checked against R (R version 4.3.3 (2024-02-29); metafor, v
 
 Please cite FieldClass with its all-versions DOI (see [`CITATION.cff`](CITATION.cff); GitHub's *Cite this repository* button gives APA and BibTeX) and state the version you used. Each version also has its own DOI, listed on the [Zenodo record](https://doi.org/10.5281/zenodo.24728987).
 
-> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 1.36) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
+> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 1.37) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
 
 Source code: https://github.com/shripkj-stack/fieldclass
 

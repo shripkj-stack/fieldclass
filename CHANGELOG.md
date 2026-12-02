@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.37 — 2026-12-02
+- New **Help & user guide**: every module explained with worked examples that open in one click (“Try it”), a search box, and a **📖 Help** button in the top bar that opens the chapter for the current page. The whole guide prints or saves as PDF; it is also in this repository as [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) and [`docs/FieldClass_user_guide.pdf`](docs/FieldClass_user_guide.pdf).
+- The workspace search (Ctrl+K) now also finds the test-choice guide and the user guide.
+
 ## 1.36 — 2026-12-02
 - Statistics Lab: new **“Which test should I use?”** guide. Questions about the study (goal, outcome type, number of groups, independent/paired/nested design) lead to a recommendation; pasted data or a dataset are then checked — Shapiro–Wilk normality per group, skewness, outliers (Tukey’s fences), Brown–Forsythe equal-variance test, Q–Q plots, expected counts — and the guide names the test with its reasons and alternatives, opens it with the data filled in, and exports an R script and methods paragraph. Also covers paired and repeated designs, correlation vs regression, chi-square vs Fisher, goodness of fit, mixed models (pseudoreplication), GLMs, diversity and meta-analysis.
 - Statistics Lab: new **Fisher’s exact test** (2 × 2; conditional MLE odds ratio with exact CI), **chi-square goodness of fit** with **exact binomial test** (Clopper–Pearson CI), **Friedman test** (Kendall’s W) and **simple linear regression** (with residual check and plot), each with R script and methods text. “🧭 Which test?” buttons on the t-test, paired, ANOVA, correlation and chi-square cards open the guide with that card’s data.
