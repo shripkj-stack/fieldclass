@@ -1,0 +1,15 @@
+       [,1]   [,2]
+[1,] 13.333 11.667
+[2,] 10.667  9.333
+
+	Pearson's Chi-squared test
+
+data:  tab
+X-squared = 7.875, df = 1, p-value = 0.005012
+
+
+Comparison with FieldClass:
+  Minimum expected count                       R: 9.333333       app: 9.333333       MATCH
+All 1 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024).

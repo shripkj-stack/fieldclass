@@ -4,9 +4,9 @@
 
 *FieldClass* (formerly *Biology Research & Teaching Desktop*) is named for the two places it serves: research in the field and teaching in class.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.35-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) ![validated](https://img.shields.io/badge/validated%20against%20R-780%2F780%20checks-brightgreen)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.36-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) ![validated](https://img.shields.io/badge/validated%20against%20R-880%2F880%20checks-brightgreen)
 
-A single-file, offline web application for biology research and teaching: statistics (t-tests to generalised linear mixed models), meta-analysis, community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA), field-ecology methods, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (780 checks in 136 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers.
+A single-file, offline web application for biology research and teaching: statistics (t-tests to generalised linear mixed models) with a guided test choice, meta-analysis, community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA), field-ecology methods, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (880 checks in 164 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers.
 
 Author: **Pathik Kr Jana** ([ORCID 0000-0002-8721-3249](https://orcid.org/0000-0002-8721-3249)), Department of Zoology, Debra Thana Sahid Kshudiram Smriti Mahavidyalaya, West Bengal, India.
 
@@ -30,9 +30,10 @@ Everything runs in your browser. Workspaces are stored in the browser on your co
 
 ## What it does
 
-- **Statistics Lab** — descriptive statistics, t-tests, Mann–Whitney, paired tests, Wilcoxon signed-rank, Pearson/Spearman correlation, one-way ANOVA with Tukey HSD, Kruskal–Wallis, chi-square; journal-ready group comparison charts with significance letters (Tukey, Games–Howell, Dunn) exported as SVG, PNG or TIFF at 300–600 dpi.
+- **Statistics Lab** — descriptive statistics, t-tests, Mann–Whitney, paired tests, Wilcoxon signed-rank, Pearson/Spearman correlation, simple linear regression, one-way ANOVA with Tukey HSD, Kruskal–Wallis, Friedman, chi-square, Fisher’s exact test, goodness of fit and exact binomial test, Shapiro–Wilk and Brown–Forsythe checks; journal-ready group comparison charts with significance letters (Tukey, Games–Howell, Dunn) exported as SVG, PNG or TIFF at 300–600 dpi.
 - **Mixed models** — linear and generalised linear mixed models (Gaussian, Poisson, negative binomial, binomial) with crossed or nested random intercepts, offsets, interactions, Nakagawa R², likelihood-ratio tests, simulated-residual checks (DHARMa approach) and AICc model selection with Akaike weights.
 - **Meta-Analysis Studio** — effect-size calculation, fixed/DL/REML models with (modified) Knapp–Hartung, heterogeneity, subgroups, meta-regression, leave-one-out, Egger tests, trim-and-fill, forest and funnel plots.
+- **Choosing a test** — a guide that asks about the study design, checks normality (Shapiro–Wilk), equal variances (Brown–Forsythe), outliers and expected counts, recommends the test with reasons and opens it with the data.
 - **Community ecology** — diversity indices, Chao1/ACE, rarefaction, rarefaction and extrapolation with Hill numbers (q = 0, 1, 2) by sample size and by sample coverage with bootstrap confidence intervals (iNEXT method), Hutcheson's t, similarity indices, incidence-based richness estimators and species accumulation, cluster analysis, NMDS, PCoA, PCA, PERMANOVA, ANOSIM, PERMDISP and environmental fitting.
 - **Field methods** — resource selection and niche breadth/overlap, dispersion indices, mark–recapture, life tables, growth rates, length–weight relationships, IVI and point-centred quarter, degree-days, laboratory and unit calculators.
 - **Research Hub** — projects, literature, title/abstract screening, data extraction, manuscripts and PRISMA 2020 flow diagrams.
@@ -44,13 +45,13 @@ Everything runs in your browser. Workspaces are stored in the browser on your co
 
 ## Validation
 
-The calculations are checked against R (R version 4.3.3 (2024-02-29); metafor, vegan, lme4, lmerTest, glmmTMB, performance and others): **780 of 780 reference values agree**, and the check can be re-run inside the app (*Statistical Validation*). Every analysis can also be exported as an R script that re-runs it and confirms the result. See [`validation/`](validation) and [`examples/r-scripts/`](examples/r-scripts).
+The calculations are checked against R (R version 4.3.3 (2024-02-29); metafor, vegan, lme4, lmerTest, glmmTMB, performance and others): **880 of 880 reference values agree**, and the check can be re-run inside the app (*Statistical Validation*). Every analysis can also be exported as an R script that re-runs it and confirms the result. See [`validation/`](validation) and [`examples/r-scripts/`](examples/r-scripts).
 
 ## How to cite
 
 Please cite FieldClass with its all-versions DOI (see [`CITATION.cff`](CITATION.cff); GitHub's *Cite this repository* button gives APA and BibTeX) and state the version you used. Each version also has its own DOI, listed on the [Zenodo record](https://doi.org/10.5281/zenodo.24728987).
 
-> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 1.35) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
+> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 1.36) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
 
 Source code: https://github.com/shripkj-stack/fieldclass
 

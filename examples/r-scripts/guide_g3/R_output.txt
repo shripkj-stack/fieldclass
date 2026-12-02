@@ -1,0 +1,60 @@
+$Pond
+
+	Shapiro-Wilk normality test
+
+data:  v
+W = 0.95862, p-value = 0.7968
+
+
+$Paddy
+
+	Shapiro-Wilk normality test
+
+data:  v
+W = 0.97762, p-value = 0.9502
+
+
+$River
+
+	Shapiro-Wilk normality test
+
+data:  v
+W = 0.92592, p-value = 0.4797
+
+
+Analysis of Variance Table
+
+Response: abs(y - ave(y, g, FUN = median))
+          Df Sum Sq Mean Sq F value Pr(>F)
+g          2 0.4900 0.24500  0.5809 0.5681
+Residuals 21 8.8563 0.42173               
+Largest / smallest SD = 1.700
+            Df Sum Sq Mean Sq F value  Pr(>F)   
+g            2  17.77   8.885   8.612 0.00186 **
+Residuals   21  21.67   1.032                   
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = y ~ g)
+
+$g
+              diff       lwr       upr     p adj
+Paddy-Pond  -1.625 -2.905121 -0.344879 0.0114957
+River-Pond   0.350 -0.930121  1.630121 0.7723170
+River-Paddy  1.975  0.694879  3.255121 0.0023414
+
+
+Comparison with FieldClass:
+  Shapiro-Wilk W (Pond)                        R: 0.9586157      app: 0.9586157      MATCH
+  Shapiro-Wilk p (Pond)                        R: 0.7968144      app: 0.7968144      MATCH
+  Shapiro-Wilk W (Paddy)                       R: 0.9776153      app: 0.9776153      MATCH
+  Shapiro-Wilk p (Paddy)                       R: 0.9501559      app: 0.9501559      MATCH
+  Shapiro-Wilk W (River)                       R: 0.9259216      app: 0.9259216      MATCH
+  Shapiro-Wilk p (River)                       R: 0.4797235      app: 0.4797235      MATCH
+  Brown-Forsythe F                             R: 0.5809457      app: 0.5809457      MATCH
+  Brown-Forsythe p                             R: 0.5681081      app: 0.5681081      MATCH
+All 8 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024).

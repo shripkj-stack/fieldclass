@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
 title: "FieldClass: an offline workspace for biology research and teaching"
-version: "1.35"
+version: "1.36"
 date-released: "2026-12-02"
 license: MIT
 doi: "10.5281/zenodo.24728987"
@@ -11,7 +11,7 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24728987"
     description: "Zenodo archive (all versions)"
-abstract: "A single-file, offline web application for biology research and teaching: statistics (t-tests to generalised linear mixed models), meta-analysis, community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA), field-ecology methods, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (780 checks in 136 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers."
+abstract: "A single-file, offline web application for biology research and teaching: statistics (t-tests to generalised linear mixed models) with a guided test choice, meta-analysis, community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA), field-ecology methods, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (880 checks in 164 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers."
 authors:
   - family-names: Jana
     given-names: Pathik Kr

@@ -663,6 +663,38 @@ inx_case("inext_ref_edge", "Edge cases: no doubletons, one singleton, no singlet
 edgei <- list(noQ2 = c(6, 1, 1, 1, 3, 5), allQ1 = c(4, 1, 1, 1), T2 = c(2, 2, 1, 1, 1))
 inx_case("inext_ref_edge_inc", "Edge cases for incidence data: no duplicates, only uniques, two sampling units", edgei, TRUE, m = lapply(edgei, function(v) { n <- v[1]; c(1, n - 1, n, n + 1, 2 * n, 3.5 * n) }), size = 5, cov = 0.6)
 
+## ---- Assumption checks and added tests for the test-choice guide (v1.36) ----
+M36 <- "Statistics Lab: assumption checks & added tests"
+tg_fisher_tight <- function(t, conf = 0.95) { m <- sum(t[, 1]); n <- sum(t[, 2]); k <- sum(t[1, ]); x <- t[1, 1]; lo <- max(0, k - n); hi <- min(k, m); s <- lo:hi; ld <- dhyper(s, m, n, k, log = TRUE)
+  pn <- function(psi, upper) { l <- ld + s * log(psi); w <- exp(l - max(l)); sum(w[if (upper) s >= x else s <= x]) / sum(w) }
+  mn <- function(psi) { l <- ld + s * log(psi); w <- exp(l - max(l)); sum(s * w) / sum(w) }
+  a <- (1 - conf) / 2; f <- function(g, tg) uniroot(function(u) g(exp(u)) - tg, c(-60, 60), tol = 1e-13)$root
+  c(or = if (x == lo) 0 else if (x == hi) Inf else exp(f(mn, x)), lo = if (x == lo) 0 else exp(f(function(p) pn(p, TRUE), a)), hi = if (x == hi) Inf else exp(f(function(p) pn(p, FALSE), a))) }
+set.seed(2036)
+sw_data <- list(n3 = c(4.1, 5.0, 9.7), n4 = c(2.2, 2.9, 3.1, 7.5), n7 = round(rnorm(7, 10, 2), 2), n11 = round(rexp(11), 3), n12 = round(rnorm(12, 50, 8), 1),
+  n20_ties = c(3, 4, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 8, 8, 9, 10, 12, 15, 21), n50 = round(rlnorm(50), 3), n200 = round(rnorm(200), 4), n1000 = round(runif(1000), 4))
+for (k in names(sw_data)) { x <- sw_data[[k]]; r <- shapiro.test(x); add(paste0("tg_sw_", k), M36, sprintf("Shapiro–Wilk test, n = %d%s", length(x), if (grepl("ties", k)) " (ties)" else ""), list(kind = "sw", x = x), list(sw_W = unname(r$statistic), sw_p = r$p.value), "R stats::shapiro.test") }
+lev_data <- list(a = list(c(12.1, 13.4, 11.8, 14.2, 12.9), c(15.2, 18.9, 11.3, 20.4, 16.1, 13.8), c(12.5, 12.8, 13.1, 12.2)),
+  b = list(round(rnorm(15, 5, 1), 2), round(rnorm(12, 6, 3), 2)), c = list(c(1, 1, 2, 2, 3), c(4, 8, 9, 13, 20, 2), c(5, 5, 6), c(7, 7.5, 9, 14)))
+for (k in names(lev_data)) { g <- lev_data[[k]]; y <- unlist(g); f <- factor(rep(seq_along(g), lengths(g))); a1 <- anova(lm(abs(y - ave(y, f, FUN = median)) ~ f)); a2 <- anova(lm(abs(y - ave(y, f, FUN = mean)) ~ f))
+  add(paste0("tg_lev_", k), M36, sprintf("Brown–Forsythe and Levene tests, %d groups", length(g)), list(kind = "lev", g = g), list(bf_F = a1$`F value`[1], bf_p = a1$`Pr(>F)`[1], lev_F = a2$`F value`[1], lev_p = a2$`Pr(>F)`[1]), "Brown–Forsythe = car::leveneTest default (centre = median), computed as anova(lm(|y - median| ~ g)); Levene with means likewise") }
+fi_data <- list(a = matrix(c(3, 1, 1, 3), 2), b = matrix(c(1, 13, 4, 2), 2), c = matrix(c(12, 3, 0, 9), 2), d = matrix(c(18, 6, 7, 14), 2), e = matrix(c(40, 35, 12, 28), 2))
+for (k in names(fi_data)) { t <- fi_data[[k]]; r <- fisher.test(t); tt <- tg_fisher_tight(t); ref <- list(fe_p = r$p.value, fe_pl = fisher.test(t, alternative = "less")$p.value, fe_pg = fisher.test(t, alternative = "greater")$p.value, fe_or = unname(tt["or"]), fe_lo = unname(tt["lo"]))
+  if (is.finite(tt["hi"])) ref$fe_hi <- unname(tt["hi"]); add(paste0("tg_fisher_", k), M36, sprintf("Fisher's exact test, 2 x 2 table (%s)", paste(t, collapse = ", ")), list(kind = "fisher", t = lapply(1:2, function(i) t[i, ])), ref, "R fisher.test (p-values); odds ratio and CI: the same conditional-likelihood equations as fisher.test, solved with uniroot(tol = 1e-13)") }
+gof_data <- list(mendel = list(c(315, 101, 108, 32), c(9, 3, 3, 1)), equal = list(c(12, 30, 18, 20), c(1, 1, 1, 1)), two = list(c(14, 6), c(3, 1)))
+for (k in names(gof_data)) { x <- gof_data[[k]][[1]]; p <- gof_data[[k]][[2]]; r <- suppressWarnings(chisq.test(x, p = p / sum(p))); ref <- list(gof_chi = unname(r$statistic), gof_p = r$p.value)
+  if (length(x) == 2) { b <- binom.test(x[1], sum(x), p[1] / sum(p)); ref$bin_p <- b$p.value; ref$bin_lo <- b$conf.int[1]; ref$bin_hi <- b$conf.int[2] }
+  add(paste0("tg_gof_", k), M36, sprintf("Goodness of fit, %d categories%s", length(x), if (length(x) == 2) " + exact binomial" else ""), list(kind = "gof", x = x, p = p), ref, "R chisq.test(x, p = ) and binom.test") }
+for (b in list(c(0, 9, 0.5), c(7, 7, 0.25), c(3, 40, 0.1))) { r <- binom.test(b[1], b[2], b[3]); add(sprintf("tg_binom_%d_%d", b[1], b[2]), M36, sprintf("Exact binomial test, %d of %d, p0 = %g", b[1], b[2], b[3]), list(kind = "binom", x = b[1], n = b[2], p0 = b[3]), list(bin_p = r$p.value, bin_lo = r$conf.int[1], bin_hi = r$conf.int[2]), "R binom.test") }
+fr_data <- list(a = matrix(c(12, 14, 15, 10, 13, 13, 11, 12, 16, 14, 15, 17, 9, 12, 12, 13, 13, 16, 12, 15, 14, 10, 11, 14), ncol = 3, byrow = TRUE), b = matrix(round(rnorm(40, rep(c(1, 1.5, 1.2, 2), 10), 1), 1), ncol = 4, byrow = TRUE))
+for (k in names(fr_data)) { m <- fr_data[[k]]; r <- friedman.test(m); add(paste0("tg_friedman_", k), M36, sprintf("Friedman test, %d subjects x %d conditions%s", nrow(m), ncol(m), if (k == "a") " (ties)" else ""), list(kind = "friedman", m = lapply(seq_len(nrow(m)), function(i) m[i, ])), list(fr_chi = unname(r$statistic), fr_p = r$p.value), "R friedman.test") }
+lr_data <- list(a = list(x = c(21.3, 22.8, 23.1, 24.0, 24.6, 25.2, 25.9, 26.4, 27.1, 28.0, 28.7, 29.5), y = c(17.0, 18.1, 18.0, 19.2, 19.0, 19.9, 20.6, 20.4, 21.5, 22.0, 22.4, 23.3)), b = list(x = round(runif(30, 0, 50), 1), y = NULL))
+lr_data$b$y <- round(3 - 0.2 * lr_data$b$x + rnorm(30, 0, 4), 2)
+for (k in names(lr_data)) { x <- lr_data[[k]]$x; y <- lr_data[[k]]$y; f <- lm(y ~ x); s <- summary(f); ci <- confint(f)
+  add(paste0("tg_linreg_", k), M36, sprintf("Simple linear regression, n = %d", length(x)), list(kind = "linreg", x = x, y = y), list(lr_a = coef(s)[1, 1], lr_b = coef(s)[2, 1], lr_seA = coef(s)[1, 2], lr_seB = coef(s)[2, 2], lr_pB = coef(s)[2, 4], lr_r2 = s$r.squared, lr_adj = s$adj.r.squared, lr_loB = ci[2, 1], lr_hiB = ci[2, 2]), "R lm(y ~ x), confint()") }
+sk_x <- c(1.2, 1.9, 2.0, 2.4, 3.1, 3.3, 4.8, 7.9, 12.5, 2.2); n <- length(sk_x); g1 <- mean((sk_x - mean(sk_x))^3) / mean((sk_x - mean(sk_x))^2)^1.5
+add("tg_skew", M36, "Sample skewness G1 (adjusted Fisher–Pearson)", list(kind = "skew", x = sk_x), list(skew_G1 = g1 * sqrt(n * (n - 1)) / (n - 2)), "Formula G1 = g1 * sqrt(n(n-1)) / (n-2), as e1071::skewness(type = 2)")
+
 out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
             metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, na = "null", pretty = TRUE), "brtd_reference.json")

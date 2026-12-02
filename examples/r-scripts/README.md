@@ -21,5 +21,7 @@ Each folder holds a script exported with the **⤓ R script** button, the data f
 | [mmdiag_od_pois](mmdiag_od_pois/analysis.R) | Simulated-residual checks: overdispersed counts fitted as Poisson (flagged) | 4 / 4 |
 | [mmsel_famcmp](mmsel_famcmp/analysis.R) | AICc model selection, Poisson vs negative binomial (glmmTMB) | 16 / 16 |
 | [hill_inext](hill_inext/analysis.R) | Hill numbers: rarefaction and extrapolation, spider data (base-R transcription of iNEXT) | 40 / 40 |
+| [guide_g3](guide_g3/analysis.R) | Test-choice guide: three groups (Shapiro–Wilk, Brown–Forsythe, then ANOVA + Tukey) | 8 / 8 |
+| [guide_table](guide_table/analysis.R) | Test-choice guide: contingency table (expected counts, then chi-square) | 1 / 1 |
 
 To run one: open `analysis.R` in RStudio, set the working directory to its folder (Session → Set Working Directory → To Source File Location) and click *Source*.
