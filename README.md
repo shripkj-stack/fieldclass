@@ -4,7 +4,7 @@
 
 *FieldClass* (formerly *Biology Research & Teaching Desktop*) is named for the two places it serves: research in the field and teaching in class.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.38-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) ![validated](https://img.shields.io/badge/validated%20against%20R-880%2F880%20checks-brightgreen)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.39-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) ![validated](https://img.shields.io/badge/validated%20against%20R-880%2F880%20checks-brightgreen)
 
 A single-file, offline web application for biology research and teaching: statistics (t-tests to generalised linear mixed models) with a guided test choice, meta-analysis, community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA), field-ecology methods, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (880 checks in 164 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers.
 
@@ -47,6 +47,7 @@ Everything runs in your browser. Workspaces are stored in the browser on your co
 - **Document Studio** — merge, split, compress and edit PDFs; offline OCR.
 - **Reproducibility** — every analysis has **⤓ R script** (re-runs it in R and checks the numbers) and **📝 Methods text** (a methods paragraph with references).
 - **Workspace search** (Ctrl+K) across everything.
+- **Safe by design** — Recently deleted bin with Undo, backup restore with preview and merge, automatic safety copies, automatic backups to a folder; dark mode.
 
 ## Validation
 
@@ -56,7 +57,7 @@ The calculations are checked against R (R version 4.3.3 (2024-02-29); metafor, v
 
 Please cite FieldClass with its all-versions DOI (see [`CITATION.cff`](CITATION.cff); GitHub's *Cite this repository* button gives APA and BibTeX) and state the version you used. Each version also has its own DOI, listed on the [Zenodo record](https://doi.org/10.5281/zenodo.24728987).
 
-> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 1.38) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
+> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 1.39) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
 
 Source code: https://github.com/shripkj-stack/fieldclass
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.39 — 2026-12-02
+- **Dark mode**: 🌙 button in the top bar, or Settings → Appearance (Light, Dark, Match this computer). Every page was checked for text contrast (WCAG AA); charts keep a white background so they look as exported, and printing is always light.
+- **Recently deleted**: deleted datasets, rows, projects, literature, screening and extraction records, manuscripts, effect sizes, moderator columns, courses, topics, resources, classes, assignments, questions, saved papers, tasks, quizzes and quiz results are kept for 30 days and can be put back where they were; every deletion shows an **Undo** button. All browser confirmation boxes are replaced by the app's own dialogs; Cancel is the default for destructive actions.
+- **Safer restore**: restoring a backup first shows what it contains (new and different items per module) and offers **Replace** or **Merge** (add new items, keep or replace items that differ). A **safety copy** of the workspace is kept automatically before every restore, merge or reset (last 3, in Settings), with Undo.
+- **Large datasets**: the dataset editor shows 200 rows per page (50–500 or all), with row numbers, *Only rows with problems* and *Next problem*; filters and checks always cover every row. A 20,000-row dataset opens in about 30 ms instead of 0.6 s.
+- **Dialogs keep the keyboard focus**: the page behind is inactive, Tab cycles inside the dialog, Escape closes it and focus returns to where you were.
+- **Validation page**: results are stored for the exact program version and shown at once; *Run validation again* recomputes.
+
 ## 1.38 — 2026-12-02
 - Data Laboratory (Scientific Data Manager): new **Data sheet designer**. Choose one of 16 study types (behaviour, oviposition, transect/point counts, quadrats, traps, mark–recapture, morphometrics, laboratory and field experiments, dose–response bioassay, water quality, phenology, life history, Darwin Core occurrences, questionnaire, custom), describe the study in a form, and get an **Excel workbook** with drop-down lists, allowed ranges, date/time and unique-ID checks, a help message on every column, frozen header and filters, README, Data_Dictionary, Lists and Metadata sheets, and — for experiments — a **randomised, pre-filled layout** (IDs, treatments, blocks, replicates, time points; seeded). Also a paper field sheet, CSV template, dataset in FieldClass, and reusable design files.
 - **Optional AI help**: the form becomes a prompt (with FieldClass’s draft) for any AI assistant; its JSON reply is checked, cleaned and shown for review. Only the form text is in the prompt, never data.

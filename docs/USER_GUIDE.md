@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.38)
+# FieldClass — User guide (version 1.39)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -59,12 +59,20 @@ The sidebar on the left opens each module. The **Search workspace** box at the t
 
 Browsers can clear stored data (for example when you “clear browsing data”). Protect your work in **Settings & Backup**: 
 
-- **Download backup** saves the whole workspace as one `.json` file. Restore it with **Restore backup** on any computer. 
+- **Download backup** saves the whole workspace as one `.json` file. **Restore backup** first shows what the file contains (how many datasets, projects, questions… are new or different) and lets you **replace** the workspace with it or **merge** it in — useful for combining work from a laptop and a college computer. Before any restore, merge or reset, a **safety copy** of the current workspace is kept in the browser (the last 3, under Settings → Safety copies), and the message that appears has an **Undo** button. 
 - **Automatic backups to a folder** (Chrome and Edge): choose a folder, for example in OneDrive or Google Drive, and FieldClass writes a backup there every few minutes while you work, keeping the most recent files. 
 - **Ask the browser to keep this data** makes the browser treat your workspace as persistent storage.
 
 
 A yellow bar at the top of the window reminds you when the workspace has never been backed up. 
+
+### Deleted something by mistake?
+
+Deleted datasets, rows, projects, literature records, questions, courses, quizzes, effect sizes and other items go to **Recently deleted** (Settings & Backup) for 30 days. Click **Undo** in the message that appears, or **Restore** in the list; the item goes back where it was. Larger items (a dataset, project, course, quiz or manuscript) ask before deleting. Recently deleted is included in backups. 
+
+### Dark mode
+
+The 🌙 button in the top bar switches to dark mode; **Settings → Appearance** also offers “Match this computer”. The choice is saved in this browser. Charts keep a white background, so they look as they will when exported or printed, and printouts are always light. 
 
 ### Privacy 
 
@@ -113,7 +121,7 @@ The Excel workbook contains a **README** (how to fill it in), the **data sheet**
 
 ### Work with a dataset
 
-- **Open** a dataset to edit it like a spreadsheet; cells save when you leave them. Invalid values, missing required values and duplicate IDs are highlighted — hover over a cell for the reason.
+- **Open** a dataset to edit it like a spreadsheet; cells save when you leave them. Invalid values, missing required values and duplicate IDs are highlighted — hover over a cell for the reason. Large datasets are shown a page at a time (200 rows by default; change it under the table); the filter, **Only rows with problems** and **Next problem ▸** search every row, and the row number in the first column always refers to the whole dataset.
 - **⚙ Variable** sets type (text, number, whole number, category, date, time, yes/no), unit, description, allowed choices, limits, required and unique ID.
 - **📋 Dataset metadata** records title, abstract, creators with ORCID, keywords, study area, coordinates, dates, methods, licence and related publication.
 - **Export Excel** writes the same validated workbook (data, dictionary, lists, metadata); **📄 README for archiving** writes a Markdown file describing the data and every variable, ready for Zenodo, Dryad or a journal’s data repository; **🖨️ Paper field sheet** prints blank sheets with the same columns and category codes.
@@ -338,6 +346,12 @@ You probably opened the file from a different folder or browser (each keeps its 
 
 **Clicking the file on GitHub shows code instead of the app.**
 Use the download link of the latest release, or the file listed under **Assets** on the Releases page. 
+
+**I deleted a dataset (or a question, a row…) by mistake.**
+Open **Settings & Backup → Recently deleted** and click **Restore**. Items are kept for 30 days. 
+
+**A restore replaced work I wanted to keep.**
+Open **Settings & Backup → Safety copies** and restore the copy made “Before restoring …”. Next time choose **Merge**, which keeps your current work. 
 
 **Automatic backups are not available.**
 They need Chrome or Edge (folder access). In Firefox use **Download backup** regularly. 
