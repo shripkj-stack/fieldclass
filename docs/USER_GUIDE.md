@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.37)
+# FieldClass — User guide (version 1.38)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -8,7 +8,7 @@
 
 1. [Getting started](#1-getting-started) — What FieldClass is, opening it, where your work is kept, backups and privacy.
 2. [Home Dashboard](#2-home-dashboard) — Overview of your workspace, tasks and deadlines.
-3. [Data Laboratory](#3-data-laboratory) — Create, edit and validate datasets; import and export CSV.
+3. [Data Laboratory (Scientific Data Manager)](#3-data-laboratory-scientific-data-manager) — Design data sheets for your study, enter and check data, export documented Excel and CSV files.
 4. [Data Quality & Excel](#4-data-quality--excel) — Excel import/export, data dictionary, safe cleaning with undo, outliers and validation rules.
 5. [Statistics Lab](#5-statistics-lab) — Choosing a test, running it, reading and reporting the result.
 6. [Meta-Analysis Studio](#6-meta-analysis-studio) — Effect sizes, random-effects models, forest plots, bias and moderators.
@@ -44,7 +44,7 @@ The sidebar on the left opens each module. The **Search workspace** box at the t
 |---|---|
 | Home Dashboard | Overview, tasks and deadlines, quick access |
 | Research Hub | Projects, literature, screening, evidence extraction, manuscripts, PRISMA 2020 diagram |
-| Data Laboratory | Datasets: create, edit, validate, import and export |
+| Data Laboratory | Design data sheets (Excel with drop-downs and checks), datasets: enter, validate, import, export, archive |
 | Data Quality & Excel | Excel import/export, data dictionary, cleaning with undo, outliers, validation rules |
 | Statistics Lab | Test-choice guide, tests, mixed models, publication-quality group charts |
 | Meta-Analysis Studio | Effect sizes, random-effects models, forest plots, publication bias, meta-regression |
@@ -86,31 +86,41 @@ Download the file to the phone and open it from the Files app in Chrome. For a p
 The dashboard counts your research projects, datasets and saved questions, and lists **Tasks and deadlines**: your own tasks (**＋ Add task**) plus what is coming up elsewhere in the workspace: manuscript and assignment deadlines in the next 14 days and classes in the next 7 days. **Quick access** tiles open each module; **Active research projects** and **Recent datasets** take you straight back to your work.
 
 
-## 3. Data Laboratory
+## 3. Data Laboratory (Scientific Data Manager)
 
-*Create, edit and validate datasets; import and export CSV.* 
+*Design data sheets for your study, enter and check data, export documented Excel and CSV files.* 
 
-A **dataset** is a table: one row per record (an individual, plot, observation) and one column per **variable**. Datasets made here are used by the Statistics Lab, Mixed models, Group charts, Meta-Analysis and the Biology Toolkit (look for *Load from a Data Laboratory dataset*). 
+A **dataset** is a table: one row per observation unit (an individual, plot, visit, specimen) and one column per **variable**. Datasets are used by the Statistics Lab, Mixed models, Group charts, Meta-Analysis and the Biology Toolkit (look for *Load from a Data Laboratory dataset*). 
 
-### Create a dataset
+### Design a data sheet for your study 
 
-- **＋ Blank dataset** — give it a name and, optionally, the variable names.
-- **Create from template** — ready-made layouts with variable types and allowed categories already set: odonate behavioural observations, roosting behaviour, oviposition observations, ecological site survey and laboratory measurements.
-- **Import CSV** — a header row followed by data; blank or duplicate column names are renamed. For Excel files use *Data Quality & Excel*.
+**🧪 Design a data sheet** builds a ready-to-use Excel workbook from a short description of your study. 
 
-
-### Edit
-
-- **Open** a dataset to edit it like a spreadsheet. Cells save automatically when you leave them.
-- **⚙ Variable** sets a variable’s type (text, number, categorical with fixed choices, date, yes/no), whether it is required, the allowed choices and numeric limits. Invalid values are highlighted.
-- **＋ Variable**, **＋ Row**, **Rename dataset** and **Dataset metadata** (description and data source, e.g. study or field notebook).
+1. **Choose the study type** — behavioural observation, oviposition, transect or point counts, quadrats, trap catches, mark–recapture, morphometrics, laboratory or field experiment, dose–response bioassay, water quality, phenology, development/life history, species occurrences (Darwin Core, ready for GBIF), questionnaire, or custom. Sensible variables and category lists are filled in. 
+2. **Describe the study** — the aim, what *one row* is (the most important decision), factors and their levels (`Treatment: Control, Low, High` or `Concentration (mg/L): 0, 1, 5`), replicates and blocks for experiments, repeated time points, the measured variables (`Body_length, mm, 10, 60`; unit `count` gives whole numbers), category lists, species and sites, and what else to record (date, time, GPS, observer, weather, temperature, notes). 
+3. **⚙️ Build the data sheet** — the design appears for review: rename variables, change types, units, allowed values and limits, mark required and unique-ID columns, reorder, add a linked sheet (e.g. Sites). A check lists anything that breaks the tidy-data rules. 
+4. **Get the workbook** — **📥 Download Excel workbook**, **➕ Create dataset in FieldClass**, **🖨️ Print paper field sheet**, a CSV template, or save the design as a file to reuse next season.
 
 
-### Check and export
+The Excel workbook contains a **README** (how to fill it in), the **data sheet** with drop-down lists, allowed ranges, date and time checks, a help message on every column, unique-ID checking, a frozen header and filters (required columns have yellow headers), a **Data_Dictionary**, the **Lists** used by the drop-downs, and **Metadata**. For experiments, the rows can be **pre-filled from the design** — IDs, treatments, blocks and replicates in a **randomised order** (with a seed so the layout can be reproduced). 
 
-**Quality report** lists missing values, invalid entries and duplicates. **Export CSV** saves the table for R, Excel or a data repository. 
+> **Optional: let an AI refine the design.** **🤖 Get help from an AI** writes a prompt from your form (including FieldClass’s draft) that you copy into an AI assistant of your choice; paste its JSON reply back with **Use the AI’s design**. Only the text of the form is in the prompt — never your data — and the AI’s design is checked and shown for review before anything is created.
 
-> **Good practice:** keep one row per observation (“long” format), put identifiers such as female, pond or plot in their own columns, and record units in the variable name (e.g. `Length_mm`).
+
+### Bring filled sheets back 
+
+**📥 Import Excel / CSV**: a workbook made by FieldClass is recognised from its Data_Dictionary — every variable comes back with its type, unit, allowed values, limits and required/unique settings, and invalid entries are highlighted at once. Any other Excel sheet or CSV file is imported as plain data. 
+
+### Work with a dataset
+
+- **Open** a dataset to edit it like a spreadsheet; cells save when you leave them. Invalid values, missing required values and duplicate IDs are highlighted — hover over a cell for the reason.
+- **⚙ Variable** sets type (text, number, whole number, category, date, time, yes/no), unit, description, allowed choices, limits, required and unique ID.
+- **📋 Dataset metadata** records title, abstract, creators with ORCID, keywords, study area, coordinates, dates, methods, licence and related publication.
+- **Export Excel** writes the same validated workbook (data, dictionary, lists, metadata); **📄 README for archiving** writes a Markdown file describing the data and every variable, ready for Zenodo, Dryad or a journal’s data repository; **🖨️ Paper field sheet** prints blank sheets with the same columns and category codes.
+- In the list of datasets you can search, sort, see which datasets have cells to check, and **Duplicate** a dataset (with or without its records — handy for a new season).
+
+
+> **Seven rules for good data sheets** are shown on the Data Laboratory page: one row per observation unit, a unique ID in every row, clean names, fixed lists for categories, dates as YYYY-MM-DD, empty means not recorded (0 means counted and none found), and no colours or merged cells as data.
 
 
 

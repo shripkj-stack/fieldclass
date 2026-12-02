@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.38 — 2026-12-02
+- Data Laboratory (Scientific Data Manager): new **Data sheet designer**. Choose one of 16 study types (behaviour, oviposition, transect/point counts, quadrats, traps, mark–recapture, morphometrics, laboratory and field experiments, dose–response bioassay, water quality, phenology, life history, Darwin Core occurrences, questionnaire, custom), describe the study in a form, and get an **Excel workbook** with drop-down lists, allowed ranges, date/time and unique-ID checks, a help message on every column, frozen header and filters, README, Data_Dictionary, Lists and Metadata sheets, and — for experiments — a **randomised, pre-filled layout** (IDs, treatments, blocks, replicates, time points; seeded). Also a paper field sheet, CSV template, dataset in FieldClass, and reusable design files.
+- **Optional AI help**: the form becomes a prompt (with FieldClass’s draft) for any AI assistant; its JSON reply is checked, cleaned and shown for review. Only the form text is in the prompt, never data.
+- **Filled workbooks import back** with all variable rules (type, unit, lists, limits, required, unique IDs); problem cells are highlighted with the reason.
+- Data Manager: units and descriptions for variables, whole-number and time types, unique-ID (duplicate) checks, Yes/No cells, dataset search/sort/duplicate, problem counts in the list, expanded metadata (creators/ORCID, keywords, coverage, methods, licence, publication, funding), **README for archiving**, Excel export with validation (also from Data Quality & Excel), and “seven rules for good data sheets”.
+- User guide updated (Data Laboratory chapter with a worked example).
+
 ## 1.37 — 2026-12-02
 - New **Help & user guide**: every module explained with worked examples that open in one click (“Try it”), a search box, and a **📖 Help** button in the top bar that opens the chapter for the current page. The whole guide prints or saves as PDF; it is also in this repository as [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) and [`docs/FieldClass_user_guide.pdf`](docs/FieldClass_user_guide.pdf).
 - The workspace search (Ctrl+K) now also finds the test-choice guide and the user guide.
