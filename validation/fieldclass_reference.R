@@ -2,7 +2,7 @@
 # Reproduces every reference value used by the app's Validation page.
 # Requires: R >= 4.0, metafor, vegan, jsonlite, lme4, lmerTest, glmmTMB, performance, rstatix, multcompView
 #   install.packages(c("metafor", "metadat", "vegan", "jsonlite"))
-# Run:  Rscript brtd_validation_reference.R   (writes brtd_reference.json)
+# Run:  Rscript fieldclass_validation_reference.R   (writes fieldclass_reference.json)
 
 suppressPackageStartupMessages({ library(metafor); library(metadat); library(vegan); library(jsonlite) })
 # Iterative estimators (REML) are run to a tight convergence threshold so that the reference values are the exact optimum
@@ -697,5 +697,5 @@ add("tg_skew", M36, "Sample skewness G1 (adjusted Fisher–Pearson)", list(kind 
 
 out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
             metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)
-writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, na = "null", pretty = TRUE), "brtd_reference.json")
-cat("Wrote", length(cases), "benchmark cases to brtd_reference.json\n")
+writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, na = "null", pretty = TRUE), "fieldclass_reference.json")
+cat("Wrote", length(cases), "benchmark cases to fieldclass_reference.json\n")

@@ -6,6 +6,7 @@
 - **Filled workbooks import back** with all variable rules (type, unit, lists, limits, required, unique IDs); problem cells are highlighted with the reason.
 - Data Manager: units and descriptions for variables, whole-number and time types, unique-ID (duplicate) checks, Yes/No cells, dataset search/sort/duplicate, problem counts in the list, expanded metadata (creators/ORCID, keywords, coverage, methods, licence, publication, funding), **README for archiving**, Excel export with validation (also from Data Quality & Excel), and “seven rules for good data sheets”.
 - User guide updated (Data Laboratory chapter with a worked example).
+- Fixes: Help page and dataset search fit on phone screens; dates in new files use your local date (not UTC); file names now start with `fieldclass_` (backups, auto-backups, validation files; older auto-backups are still recognised; OCR packs save as `.fcocr`, `.brtdocr` still opens); screen-reader labels for 20 more controls; removed stale version text.
 
 ## 1.37 — 2026-12-02
 - New **Help & user guide**: every module explained with worked examples that open in one click (“Try it”), a search box, and a **📖 Help** button in the top bar that opens the chapter for the current page. The whole guide prints or saves as PDF; it is also in this repository as [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) and [`docs/FieldClass_user_guide.pdf`](docs/FieldClass_user_guide.pdf).
