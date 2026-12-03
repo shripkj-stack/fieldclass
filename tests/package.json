@@ -1,0 +1,8 @@
+{
+  "name": "fieldclass-tests",
+  "private": true,
+  "type": "module",
+  "description": "Headless check of fieldclass.html: runs the R validation suite and opens every page",
+  "scripts": { "test": "node run_validation.mjs ../fieldclass.html" },
+  "devDependencies": { "playwright": "^1.48.0" }
+}

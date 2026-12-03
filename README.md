@@ -4,11 +4,13 @@
 
 *FieldClass* (formerly *Biology Research & Teaching Desktop*) is named for the two places it serves: research in the field and teaching in class.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.40-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) ![validated](https://img.shields.io/badge/validated%20against%20R-1065%2F1065%20checks-brightgreen)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.40-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) [![validation](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml/badge.svg)](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml) ![validated](https://img.shields.io/badge/validated%20against%20R-1065%2F1065%20checks-brightgreen)
 
 A single-file, offline web application for biology research and teaching: statistics (t-tests, ANOVA and GLMs to generalised linear mixed models, power analysis) with a guided test choice, meta-analysis, community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA), field-ecology methods, dose–response (LC50), survival curves, circular statistics, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (1065 checks in 208 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers.
 
 Author: **Pathik Kr Jana** ([ORCID 0000-0002-8721-3249](https://orcid.org/0000-0002-8721-3249)), Department of Zoology, Debra Thana Sahid Kshudiram Smriti Mahavidyalaya, West Bengal, India.
+
+![FieldClass home dashboard](docs/screenshot.png)
 
 ## User guide
 
@@ -65,9 +67,13 @@ Source code: https://github.com/shripkj-stack/fieldclass
 
 Also cite the original methods and, if you report R results, R and the R packages — the app's **📝 Methods text** button lists them for each analysis.
 
-## Development
+## Development and contributing
 
-Developed by P.K. Jana with AI assistance (Anthropic's Claude) for code writing and testing. Every statistical method is checked against established R packages as described above; the automated test suite used during development covers each module.
+Developed by P.K. Jana with AI assistance (Anthropic's Claude) for code writing and testing. Every statistical method is checked against established R packages as described above.
+
+- **Automated checks:** on every change, GitHub Actions opens `fieldclass.html` in a headless browser, runs the full validation suite against the R reference values and opens every page ([`tests/`](tests)).
+- **Found a problem or a result that differs from R?** Please [open an issue](https://github.com/shripkj-stack/fieldclass/issues/new/choose) — there is a template for each case.
+- **Want to contribute?** See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Licence
 
