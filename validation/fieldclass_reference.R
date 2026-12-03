@@ -1,7 +1,8 @@
 # FieldClass - statistical benchmark reference values
 # Reproduces every reference value used by the app's Validation page.
-# Requires: R >= 4.0, metafor, vegan, jsonlite, lme4, lmerTest, glmmTMB, performance, rstatix, multcompView
-#   install.packages(c("metafor", "metadat", "vegan", "jsonlite"))
+# Requires: R >= 4.0, metafor, vegan, jsonlite, lme4, lmerTest, glmmTMB, performance, rstatix, multcompView,
+#   car, emmeans, pwr, circular (MASS and survival come with R)
+#   install.packages(c("metafor", "metadat", "vegan", "jsonlite", "car", "emmeans", "pwr", "circular"))
 # Run:  Rscript fieldclass_validation_reference.R   (writes fieldclass_reference.json)
 
 suppressPackageStartupMessages({ library(metafor); library(metadat); library(vegan); library(jsonlite) })
@@ -694,6 +695,108 @@ for (k in names(lr_data)) { x <- lr_data[[k]]$x; y <- lr_data[[k]]$y; f <- lm(y 
   add(paste0("tg_linreg_", k), M36, sprintf("Simple linear regression, n = %d", length(x)), list(kind = "linreg", x = x, y = y), list(lr_a = coef(s)[1, 1], lr_b = coef(s)[2, 1], lr_seA = coef(s)[1, 2], lr_seB = coef(s)[2, 2], lr_pB = coef(s)[2, 4], lr_r2 = s$r.squared, lr_adj = s$adj.r.squared, lr_loB = ci[2, 1], lr_hiB = ci[2, 2]), "R lm(y ~ x), confint()") }
 sk_x <- c(1.2, 1.9, 2.0, 2.4, 3.1, 3.3, 4.8, 7.9, 12.5, 2.2); n <- length(sk_x); g1 <- mean((sk_x - mean(sk_x))^3) / mean((sk_x - mean(sk_x))^2)^1.5
 add("tg_skew", M36, "Sample skewness G1 (adjusted Fisher–Pearson)", list(kind = "skew", x = sk_x), list(skew_G1 = g1 * sqrt(n * (n - 1)) / (n - 2)), "Formula G1 = g1 * sqrt(n(n-1)) / (n-2), as e1071::skewness(type = 2)")
+## ---- Added analyses (v1.40): dose-response, survival, linear models & GLMs, power, circular, McNemar, Mantel ----
+suppressPackageStartupMessages({ library(MASS); library(survival); library(car); library(emmeans); library(pwr); library(circular) })
+emm_options(msg.interaction = FALSE)
+## Dose-response: probit/logit on log dose, Abbott correction, Pearson heterogeneity, Fieller (fiducial) limits
+MDR <- "Biology Toolkit: dose-response (LC50)"
+fc_fieller <- function(a, b, V, eta, crit) { A <- b^2 - crit^2 * V[2, 2]; B <- 2 * (b * (a - eta) - crit^2 * V[1, 2]); C <- (a - eta)^2 - crit^2 * V[1, 1]
+  if (A <= 0 || B^2 - 4 * A * C < 0) return(c(NA, NA)); sort((-B + c(-1, 1) * sqrt(B^2 - 4 * A * C)) / (2 * A)) }
+fc_dr <- function(dose, n, dead, link, logt = "log10", abbott = "auto", het = "auto", ps = c(0.1, 0.5, 0.9), conf = 0.95) {
+  ctl <- dose == 0; pc <- if (is.numeric(abbott)) abbott else if (abbott == "auto" && any(ctl)) sum(dead[ctl]) / sum(n[ctl]) else 0
+  p <- dead[!ctl] / n[!ctl]; pa <- pmax(0, (p - pc) / (1 - pc)); x <- switch(logt, log10 = log10(dose[!ctl]), ln = log(dose[!ctl]), none = dose[!ctl]); w <- n[!ctl]
+  m <- suppressWarnings(glm(pa ~ x, family = binomial(link = link), weights = w, control = glm.control(epsilon = 1e-15, maxit = 200)))
+  X2 <- sum(residuals(m, "pearson")^2); df <- length(x) - 2; ph <- pchisq(X2, df, lower.tail = FALSE); useh <- het == "always" || (het == "auto" && ph < 0.05); h <- if (useh) X2 / df else 1
+  V <- vcov(m) * h; crit <- if (useh) qt(1 - (1 - conf) / 2, df) else qnorm(1 - (1 - conf) / 2); a <- coef(m)[[1]]; b <- coef(m)[[2]]
+  eta <- if (link == "probit") qnorm(ps) else qlogis(ps); un <- switch(logt, log10 = function(v) 10^v, ln = exp, none = identity)
+  fl <- sapply(eta, function(e) fc_fieller(a, b, V, e, crit))
+  list(dr_a = a, dr_b = b, dr_seb = sqrt(V[2, 2]), dr_X2 = X2, dr_lc = un((eta - a) / b), dr_lo = un(fl[1, ]), dr_hi = un(fl[2, ])) }
+DRD <- list(
+  list(id = "a", lab = "probit, Abbott (control 6%)", dose = c(0, 0, 1, 2, 4, 8, 16, 32), n = rep(25, 8), dead = c(1, 2, 3, 6, 11, 17, 22, 25), link = "probit"),
+  list(id = "b", lab = "logit, Abbott (control 6%)", dose = c(0, 0, 1, 2, 4, 8, 16, 32), n = rep(25, 8), dead = c(1, 2, 3, 6, 11, 17, 22, 25), link = "logit"),
+  list(id = "c", lab = "probit, heterogeneous data (Finney correction)", dose = c(0.5, 1, 2, 4, 8, 16), n = rep(40, 6), dead = c(1, 14, 6, 30, 20, 39), link = "probit"),
+  list(id = "d", lab = "probit, unequal group sizes", dose = c(0, 10, 18, 32, 56, 100, 180), n = c(50, 48, 50, 49, 50, 50, 47), dead = c(4, 7, 12, 21, 33, 44, 46), link = "probit"),
+  list(id = "e", lab = "logit on ln(dose), known control mortality 5%, no heterogeneity correction", dose = c(0, 10, 18, 32, 56, 100, 180), n = c(50, 48, 50, 49, 50, 50, 47), dead = c(4, 7, 12, 21, 33, 44, 46), link = "logit", logt = "ln", abbott = 0.05, het = "never"))
+for (D in DRD) { lg <- if (is.null(D$logt)) "log10" else D$logt; ab <- if (is.null(D$abbott)) "auto" else D$abbott; ht <- if (is.null(D$het)) "auto" else D$het
+  add(paste0("c40_dr_", D$id), MDR, paste("Dose-response:", D$lab), list(kind = "dr", dose = D$dose, n = D$n, dead = D$dead, link = D$link, log = lg, abbott = ab, het = ht, ps = c(0.1, 0.5, 0.9)),
+    fc_dr(D$dose, D$n, D$dead, D$link, lg, ab, ht), "R glm(binomial, weights = n) on Abbott-corrected proportions; Fieller limits (Finney 1971)") }
+## Survival: Kaplan-Meier and log-rank / Peto-Peto
+MSV <- "Biology Toolkit: survival (Kaplan-Meier, log-rank)"
+set.seed(41); mkS <- function(n, rate, cens) { t <- round(rexp(n, rate), 1) + 0.1; c <- round(runif(n, 0, cens), 1) + 0.1; list(time = pmin(t, c), status = as.integer(t <= c)) }
+g1 <- mkS(30, 0.1, 25); g2 <- mkS(28, 0.18, 25); g3 <- mkS(25, 0.06, 30)
+SV <- data.frame(time = c(g1$time, g2$time, g3$time), status = c(g1$status, g2$status, g3$status), grp = rep(c("A", "B", "C"), c(30, 28, 25))); SV$time[c(5, 40, 70)] <- SV$time[c(6, 41, 71)]
+for (g in c("A", "B", "C")) { x <- SV[SV$grp == g, ]; s <- survfit(Surv(time, status) ~ 1, data = x); at <- c(2, 5, 10); ss <- summary(s, times = at, extend = TRUE); tb <- summary(s)$table
+  ref <- list(km_surv = ss$surv, km_lo = ss$lower, km_hi = ss$upper, km_med = unname(tb["median"]), km_medlo = unname(tb["0.95LCL"])); if (is.finite(tb["0.95UCL"])) ref$km_medhi <- unname(tb["0.95UCL"])
+  add(paste0("c40_km_", g), MSV, sprintf("Kaplan-Meier, group %s (n = %d, %d events)", g, nrow(x), sum(x$status)), list(kind = "km", time = x$time, status = x$status, at = at), ref, "R survival::survfit (log confidence limits)") }
+for (rho in 0:1) { sd <- survdiff(Surv(time, status) ~ grp, data = SV, rho = rho)
+  add(paste0("c40_lr_", rho), MSV, if (rho == 0) "Log-rank test, 3 groups with ties" else "Peto-Peto test (rho = 1), 3 groups", list(kind = "lr", time = SV$time, status = SV$status, group = SV$grp, rho = rho),
+    list(lr_chisq = sd$chisq, lr_p = pchisq(sd$chisq, 2, lower.tail = FALSE), lr_O = sd$obs, lr_E = sd$exp), "R survival::survdiff") }
+half <- c(1, 2, 3, 4, 5, 6); hs <- c(1, 1, 1, 0, 1, 1); add("c40_km_half", MSV, "Kaplan-Meier median when the curve is exactly 0.5 on an interval", list(kind = "km", time = half, status = hs, at = c(2, 4)),
+  list(km_surv = summary(survfit(Surv(half, hs) ~ 1), times = c(2, 4))$surv, km_med = unname(summary(survfit(Surv(half, hs) ~ 1))$table["median"])), "R survival::survfit")
+## Linear models and GLMs without random effects
+MGL <- "Statistics Lab: linear models & GLMs"
+set.seed(140); n <- 60; A <- rep(c("a1", "a2", "a3"), each = 20); B <- rep(rep(c("b1", "b2"), each = 10), 3); x <- round(runif(n, 1, 10), 2)
+y <- round(5 + (A == "a2") * 2 + (A == "a3") * 3.5 + (B == "b2") * 1.2 + 0.4 * x + (A == "a3" & B == "b2") * 1.5 + rnorm(n, 0, 1.2), 2); keep <- -c(3, 17, 25, 44, 59)
+cnt <- rnbinom(n, mu = exp(0.5 + 0.4 * (A == "a2") + 0.8 * (B == "b2") + 0.08 * x), size = 2.5); cntp <- rpois(n, exp(0.8 + 0.3 * (A == "a3") + 0.06 * x))
+tri <- sample(5:15, n, replace = TRUE); suc <- rbinom(n, tri, plogis(-0.6 + 0.7 * (A == "a2") + 0.15 * x)); bin <- rbinom(n, 1, plogis(-1 + 0.9 * (B == "b2") + 0.2 * x)); eff <- round(runif(n, 1, 4), 1)
+GD <- data.frame(A, B, x, y, cnt, cntp, tri, suc, bin, eff)[keep, ]; GD$A <- factor(GD$A); GD$B <- factor(GD$B)
+CT <- glm.control(epsilon = 1e-14, maxit = 200)
+fc_glm <- function(id, lab, fo, fam, terms, type = 2, emm = NULL, extra = list(), link = "logit", ycol, trials = NULL, offset = NULL) {
+  fitf <- function() switch(fam, gaussian = lm(fo, data = GD), poisson = glm(fo, family = poisson, data = GD, control = CT), nbinom = glm.nb(fo, data = GD, control = glm.control(epsilon = 1e-12, maxit = 200)), binomial = glm(fo, family = binomial(link = link), data = GD, control = CT))
+  m <- fitf(); if (type == 3) { op <- options(contrasts = c("contr.sum", "contr.poly")); m3 <- fitf(); a <- Anova(m3, type = 3); options(op) } else a <- Anova(m, type = 2)
+  st <- if (fam == "gaussian") a$`F value` else a$`LR Chisq`; pv <- a[[grep("^Pr", names(a))[1]]]; ok <- !is.na(st) & rownames(a) != "(Intercept)"
+  ref <- list(gl_coef = unname(coef(m)), gl_se = unname(sqrt(diag(vcov(m)))), gl_aic = AIC(m), gl_stat = st[ok], gl_p = pv[ok])
+  if (fam == "nbinom") ref$gl_theta <- m$theta
+  if (!is.null(emm)) { em <- if (is.null(offset)) emmeans(m, emm) else emmeans(m, emm, offset = 0); e <- summary(em); pr <- summary(pairs(em, adjust = "tukey")); ref$gl_emm <- e$emmean; ref$gl_emmse <- e$SE; ref$gl_pairp <- pr$p.value }
+  inp <- list(kind = "glm", y = GD[[ycol]], fam = fam, link = link, type = type, terms = terms, emm = if (is.null(emm)) "" else emm,
+    factors = list(A = as.character(GD$A), B = as.character(GD$B)), nums = list(x = GD$x))
+  if (!is.null(trials)) inp$m <- GD[[trials]]; if (!is.null(offset)) inp$offset <- log(GD[[offset]])
+  add(paste0("c40_glm_", id), MGL, lab, inp, ref, paste("R", if (fam == "gaussian") "lm" else if (fam == "nbinom") "MASS::glm.nb" else "glm", "+ car::Anova", if (!is.null(emm)) "+ emmeans (Tukey)" else "")) }
+fc_glm("anova2", "Two-way ANOVA with interaction, unbalanced (Type II)", y ~ A * B, "gaussian", list("A", "B", c("A", "B")), 2, "A", ycol = "y")
+fc_glm("anova3", "Two-way ANOVA with interaction, unbalanced (Type III)", y ~ A * B, "gaussian", list("A", "B", c("A", "B")), 3, ycol = "y")
+fc_glm("ancova", "ANCOVA: factor + covariate", y ~ A + x, "gaussian", list("A", "x"), 2, "A", ycol = "y")
+fc_glm("slopes", "ANCOVA with factor x covariate (separate slopes)", y ~ A * x, "gaussian", list("A", "x", c("A", "x")), 2, ycol = "y")
+fc_glm("pois", "Poisson GLM, factor + covariate", cntp ~ A + x, "poisson", list("A", "x"), 2, "A", ycol = "cntp")
+fc_glm("poisoff", "Poisson GLM with effort offset", cntp ~ A + x + offset(log(eff)), "poisson", list("A", "x"), 2, "A", ycol = "cntp", offset = "eff")
+fc_glm("nb", "Negative binomial GLM, two factors + covariate", cnt ~ A + B + x, "nbinom", list("A", "B", "x"), 2, "B", ycol = "cnt")
+fc_glm("nbint", "Negative binomial GLM with interaction (Type III)", cnt ~ A * B, "nbinom", list("A", "B", c("A", "B")), 3, ycol = "cnt")
+fc_glm("binT", "Binomial GLM (successes out of trials), logit", cbind(suc, tri - suc) ~ A + x, "binomial", list("A", "x"), 2, "A", ycol = "suc", trials = "tri")
+fc_glm("binP", "Binomial GLM (successes out of trials), probit", cbind(suc, tri - suc) ~ A + x, "binomial", list("A", "x"), 2, ycol = "suc", trials = "tri", link = "probit")
+fc_glm("bin01", "Logistic regression (0/1) with factor x covariate (Type III)", bin ~ B * x, "binomial", list("B", "x", c("B", "x")), 3, ycol = "bin")
+## Power and sample size
+MPW <- "Statistics Lab: power & sample size"; TL <- 1e-12
+PW <- list(
+  list("t_power", "Two-sample t: power (n = 15, delta = 1.2, sd = 1.5)", list(fn = "t", type = "two", n = 15, delta = 1.2, sd = 1.5), power.t.test(n = 15, delta = 1.2, sd = 1.5)$power),
+  list("t_n", "Two-sample t: n for 80% power (delta = 0.8, sd = 1)", list(fn = "t", type = "two", solve = "n", delta = 0.8, sd = 1, power = 0.8), power.t.test(delta = 0.8, sd = 1, power = 0.8, tol = TL)$n),
+  list("t_delta", "Two-sample t: detectable difference (n = 12, sd = 2, power 0.9)", list(fn = "t", type = "two", solve = "delta", n = 12, sd = 2, power = 0.9), power.t.test(n = 12, sd = 2, power = 0.9, tol = TL)$delta),
+  list("t_paired", "Paired t: number of pairs (delta = 3, sd = 4)", list(fn = "t", type = "paired", solve = "n", delta = 3, sd = 4, power = 0.8), power.t.test(delta = 3, sd = 4, power = 0.8, type = "paired", tol = TL)$n),
+  list("t_one", "One-sample t, one-sided: power (n = 20)", list(fn = "t", type = "one", alt = "one", n = 20, delta = 1, sd = 2), power.t.test(n = 20, delta = 1, sd = 2, type = "one.sample", alternative = "one.sided")$power),
+  list("a_power", "One-way ANOVA: power (4 groups, n = 6)", list(fn = "anova", groups = 4, n = 6, bv = 1.5, wv = 4), power.anova.test(groups = 4, n = 6, between.var = 1.5, within.var = 4)$power),
+  list("a_n", "One-way ANOVA: n per group (3 groups, 80% power)", list(fn = "anova", groups = 3, solve = "n", bv = 1, wv = 3, power = 0.8), uniroot(function(n) power.anova.test(groups = 3, n = n, between.var = 1, within.var = 3)$power - 0.8, c(2, 1e5), tol = TL)$root),
+  list("p_power", "Two proportions: power (0.5 vs 0.75, n = 50)", list(fn = "prop", n = 50, p1 = 0.5, p2 = 0.75), power.prop.test(n = 50, p1 = 0.5, p2 = 0.75)$power),
+  list("p_n", "Two proportions: n per group (0.2 vs 0.35, 90% power)", list(fn = "prop", solve = "n", p1 = 0.2, p2 = 0.35, power = 0.9), power.prop.test(p1 = 0.2, p2 = 0.35, power = 0.9, tol = TL)$n),
+  list("p_one", "Two proportions, one-sided: power", list(fn = "prop", n = 40, p1 = 0.3, p2 = 0.6, alt = "one"), power.prop.test(n = 40, p1 = 0.3, p2 = 0.6, alternative = "one.sided")$power),
+  list("r_power", "Correlation: power (r = 0.4, n = 30)", list(fn = "r", n = 30, r = 0.4), pwr.r.test(n = 30, r = 0.4)$power),
+  list("r_one", "Correlation, one-sided: power (r = 0.5, n = 25)", list(fn = "r", n = 25, r = 0.5, alt = "one"), pwr.r.test(n = 25, r = 0.5, alternative = "greater")$power))
+for (P in PW) add(paste0("c40_pw_", P[[1]]), MPW, P[[2]], c(list(kind = "pw"), P[[3]]), list(pw = P[[4]]), "R stats power.t.test / power.anova.test / power.prop.test; pwr::pwr.r.test")
+## Circular statistics
+MCI <- "Biology Toolkit: circular statistics"
+zar <- function(deg, conf = 0.95) { x <- deg * pi / 180; n <- length(x); R <- sqrt(sum(cos(x))^2 + sum(sin(x))^2); rb <- R / n; chi <- qchisq(conf, 1)
+  if (rb <= 0.9 && rb > sqrt(chi / (2 * n))) acos(sqrt(2 * n * (2 * R^2 - n * chi) / (4 * n - chi)) / R) else if (rb > 0.9) acos(sqrt(n^2 - (n^2 - R^2) * exp(chi / n)) / R) else NA }
+CID <- list(times = c(5.5, 6.2, 6.0, 7.1, 5.8, 18.2, 6.4, 6.9, 7.5, 5.2, 6.6, 8.1, 6.3, 5.9) * 15, dirs = c(350, 10, 20, 340, 5, 355, 30, 15, 2, 345), wide = c(10, 80, 150, 200, 260, 300, 330, 40, 120, 220, 250, 95))
+for (k in names(CID)) { d <- CID[[k]]; cx <- circular(d * pi / 180); ref <- list(ci_mu = (as.numeric(mean(cx)) %% (2 * pi)) * 180 / pi, ci_rbar = as.numeric(rho.circular(cx)), ci_p = rayleigh.test(cx)$p.value, ci_sd = as.numeric(sd.circular(cx)), ci_kappa = as.numeric(A1inv(as.numeric(rho.circular(cx))))); z <- zar(d); if (is.finite(z)) ref$ci_delta <- z * 180 / pi
+  add(paste0("c40_ci_", k), MCI, paste("Circular summary and Rayleigh test:", k), list(kind = "circ", deg = d), ref, "R circular 0.5 (mean, rho, sd.circular, rayleigh.test, A1inv); Zar (2010) confidence interval") }
+ww <- suppressWarnings(watson.williams.test(list(circular(CID$dirs * pi / 180), circular(c(80, 95, 110, 70, 100, 90, 85, 120, 75, 105, 98) * pi / 180))))
+add("c40_ci_ww", MCI, "Watson-Williams test, two groups", list(kind = "ww", g = list(CID$dirs, c(80, 95, 110, 70, 100, 90, 85, 120, 75, 105, 98))), list(ww_F = unname(ww$statistic), ww_p = ww$p.value), "R circular::watson.williams.test")
+## McNemar
+MMC <- "Statistics Lab: McNemar test"
+for (t in list(c(30, 14, 5, 51), c(10, 9, 2, 4), c(45, 12, 11, 32))) { m <- matrix(t, 2, byrow = TRUE); a <- mcnemar.test(m); u <- mcnemar.test(m, correct = FALSE)
+  add(paste0("c40_mc_", paste(t, collapse = "_")), MMC, sprintf("McNemar test, b = %d, c = %d", t[2], t[3]), list(kind = "mcn", t = list(t[1:2], t[3:4])), list(mc_chi = unname(a$statistic), mc_p = a$p.value, mc_chiU = unname(u$statistic), mc_pU = u$p.value, mc_pe = binom.test(t[2], t[2] + t[3])$p.value), "R stats::mcnemar.test, binom.test") }
+## Mantel
+MMT <- "Biology Toolkit: Mantel test"
+data(mite, package = "vegan"); data(mite.xy, package = "vegan"); sp <- as.matrix(mite[1:30, 1:12]); xy <- as.matrix(mite.xy[1:30, ])
+for (k in list(c("bray", "pearson"), c("bray", "spearman"), c("jaccard", "pearson"))) { r <- mantel(vegdist(sp, k[1]), dist(xy), method = k[2], permutations = 99)$statistic
+  add(paste0("c40_mt_", k[1], "_", k[2]), MMT, sprintf("Mantel r: %s dissimilarity vs Euclidean distance (%s), mite data", k[1], k[2]), list(kind = "mantel", A = lapply(seq_len(nrow(sp)), function(i) sp[i, ]), B = lapply(seq_len(nrow(xy)), function(i) xy[i, ]), dA = k[1], method = k[2]), list(mt_r = unname(r)), "R vegan::mantel (statistic)") }
 
 out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
             metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)

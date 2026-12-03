@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.39)
+# FieldClass — User guide (version 1.40)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -131,6 +131,10 @@ The Excel workbook contains a **README** (how to fill it in), the **data sheet**
 > **Seven rules for good data sheets** are shown on the Data Laboratory page: one row per observation unit, a unique ID in every row, clean names, fixed lists for categories, dates as YYYY-MM-DD, empty means not recorded (0 means counted and none found), and no colours or merged cells as data.
 
 
+### From design to analysis
+
+When the design is ready, **📈 Analyse this design** (step 4 of the designer) lists the analyses that fit it — for example LC50 analysis for a bioassay, a two-way ANOVA or count GLM for a factorial experiment, a mixed model when there are blocks or repeated measurements, survival analysis for development time — and opens the chosen one with your dataset filled in. **How many replicates do I need?** opens the power calculator with your number of treatment groups.
+
 
 ## 4. Data Quality & Excel
 
@@ -209,7 +213,26 @@ Use a mixed model when observations are grouped — several females per pond, re
 3. **Fit model**. The tabs show fixed effects, random effects (variances, ICC), effect plots, diagnostics, tests, model selection and a report.
 
 
-**Diagnostics** include simulated (DHARMa-style) residuals with tests for uniformity, dispersion and zero-inflation — if a Poisson model is overdispersed, refit with the negative binomial. **Model selection** compares all combinations of the fixed effects by AICc with Akaike weights.
+**Diagnostics** include simulated (DHARMa-style) residuals with tests for uniformity, dispersion and zero-inflation — if a Poisson model is overdispersed, refit with the negative binomial. **Model selection** compares all combinations of the fixed effects by AICc with Akaike weights. 
+
+### Linear models & GLMs (no random effects)
+
+For two or more factors, covariates, or count and yes/no responses when the units are independent (no blocks, no repeated measurements): **Statistics Lab → Linear models & GLMs**. 
+
+1. Paste the table (one row per unit, header row) or load a dataset, then choose the **response**. FieldClass suggests the model: Normal for measurements, Poisson or negative binomial for counts, binomial for 0/1 or “successes out of trials”. For counts collected with different effort (trap-hours, transect length), choose the effort column as **offset** to analyse rates. 
+2. Give each other column a role: **factor** (groups) or **covariate** (numeric). Tick interactions if the effect of one factor may depend on another. 
+3. **Fit model**. You get Type II tests (or Type III), the coefficients (as rate or odds ratios for counts and yes/no data), **estimated marginal means** for each factor with Tukey-adjusted pairwise comparisons, an interaction plot, and residual plots.
+
+
+Checks built in: for ANCOVA the page tests whether the slopes differ between groups; for Poisson and binomial models it measures **overdispersion** and offers the negative binomial in one click. Results agree with R’s lm, glm, MASS::glm.nb, car::Anova and emmeans (Statistical Validation page). 
+
+### Power & sample size
+
+**Statistics Lab → Power & sample size** answers “how many replicates do I need?” for two-group, paired and one-sample t-tests, one-way ANOVA, two proportions and correlation. Enter the smallest difference that matters biologically and the variability you expect (from a pilot study or the literature); choose whether to find the sample size, the power, or the smallest detectable effect. The power curve shows how power grows with sample size. The data-sheet designer links here with your number of treatment groups. 
+
+### McNemar’s test
+
+For yes/no data measured twice on the same individuals (before/after, or two methods on the same samples), use the McNemar card in the Statistics Lab: enter the 2 × 2 table of first × second classification, or paste the two columns. With fewer than 25 individuals that changed, the exact (binomial) version is reported.
 
 
 ## 6. Meta-Analysis Studio
@@ -303,6 +326,22 @@ Two habitats sampled with different effort cannot be compared by their raw speci
 
 > Report: *“Species richness was compared at equal sample coverage (96.4%) using Hill numbers (Chao et al. 2014): Logged 45.4 (95% CI …) vs Girdled 34.7 (…).”* The **Methods text** button writes the full paragraph with references.
 
+
+### Dose–response (LC50 / LD50)
+
+For toxicity and insecticide bioassays: one row per container or dose with the dose, number exposed and number dead (dose 0 = controls). The tab fits a probit (or logit) line on log dose, corrects for control mortality with **Abbott’s formula**, tests goodness of fit (heterogeneity χ²) and gives LC10, LC50, LC90 (any levels you choose) with **fiducial limits**; if the data are heterogeneous, the heterogeneity factor and t-values are used (Finney 1971). With a group column (population, strain, compound) each group gets its own line and the LC50s are compared with the ratio test. Control mortality above 20% is flagged as invalid. 
+
+### Survival & development time
+
+For time to death, emergence, hatching or moulting when some individuals had not reached the event when observation stopped (censored): one row per individual with the time, whether the event happened, and an optional group. You get Kaplan–Meier curves with confidence bands, the median time with its confidence limits, survival at chosen times, and the log-rank test (or Peto–Peto) with pairwise comparisons. 
+
+### Activity times & directions
+
+Times of day (hh:mm), compass directions, months or days of the year are circular: 23:30 is next to 00:30. The tab gives the mean time with its confidence interval, the concentration (R̄), the **Rayleigh test** of whether activity has a preferred time, the **Watson–Williams test** between groups (e.g. males vs females), and rose diagrams. 
+
+### Distance decay (Mantel test)
+
+Paste a site × species table and a table of site coordinates (or environmental variables). The Mantel test correlates the community dissimilarity (Bray–Curtis, Jaccard, Sørensen…) with the geographic distance (great-circle km from latitude/longitude) and tests it by permutation; the distance-decay plot shows similarity against distance.
 
 
 ## 10. Document Studio

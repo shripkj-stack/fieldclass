@@ -1,6 +1,17 @@
 # Changelog
 
-## 1.39 — 2026-12-02
+## 1.40 — 2026-12-03
+- **Linear models & GLMs** (Statistics Lab): two-way and factorial ANOVA, ANCOVA (with a test of equal slopes), multiple regression, and GLMs for counts (Poisson, negative binomial, with an effort offset) and yes/no data (binomial: logit, probit, cloglog). Type II or III tests, coefficients with rate/odds ratios, estimated marginal means with Tukey comparisons, interaction plot, overdispersion check and residual plots. Matches R's lm, glm, MASS::glm.nb, car::Anova and emmeans.
+- **Power & sample size**: two-sample, paired and one-sample t-tests, one-way ANOVA, two proportions and correlation — sample size, power or smallest detectable effect, with a power curve. Matches power.t.test, power.anova.test, power.prop.test and pwr::pwr.r.test.
+- **Dose–response (LC50/LD50)** (Biology Toolkit): probit or logit on log dose, Abbott's correction, heterogeneity χ² with Finney's correction, fiducial (Fieller) limits for any LC level, per-group curves and the LC50 ratio test.
+- **Survival & development time**: Kaplan–Meier curves with confidence bands, medians with confidence limits, survival at chosen times, log-rank or Peto–Peto tests with Holm-adjusted pairwise comparisons. Matches the survival package.
+- **Activity times & directions**: circular mean and confidence interval, R̄, circular SD, κ, Rayleigh test, Watson–Williams test between groups, rose diagrams (times of day, degrees, months, days). Matches the circular package.
+- **Distance decay (Mantel test)**: community dissimilarity (Bray–Curtis, Jaccard, Sørensen, Euclidean) against geographic distance (great-circle km or Euclidean), permutation test and distance-decay plot. Matches vegan::mantel.
+- **McNemar's test** for paired yes/no data (continuity-corrected and exact), linked from the test-choice guide, which also gains a goal for these specialised analyses.
+- **Analyse this design** in the data-sheet designer: suggests the analyses that fit the design and opens them with the dataset filled in; links to the power calculator.
+- Every new analysis has an R script export (checks that R gives the same numbers) and a methods paragraph with references. The Validation page now has 1065 checks in 208 cases (185 new).
+- Fixed: 17 validation labels showed garbled characters (e.g. Shapiro–Wilk) because the reference values had been generated in a non-UTF-8 locale.
+
 - **Dark mode**: 🌙 button in the top bar, or Settings → Appearance (Light, Dark, Match this computer). Every page was checked for text contrast (WCAG AA); charts keep a white background so they look as exported, and printing is always light.
 - **Recently deleted**: deleted datasets, rows, projects, literature, screening and extraction records, manuscripts, effect sizes, moderator columns, courses, topics, resources, classes, assignments, questions, saved papers, tasks, quizzes and quiz results are kept for 30 days and can be put back where they were; every deletion shows an **Undo** button. All browser confirmation boxes are replaced by the app's own dialogs; Cancel is the default for destructive actions.
 - **Safer restore**: restoring a backup first shows what it contains (new and different items per module) and offers **Replace** or **Merge** (add new items, keep or replace items that differ). A **safety copy** of the workspace is kept automatically before every restore, merge or reset (last 3, in Settings), with Undo.

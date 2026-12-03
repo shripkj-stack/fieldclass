@@ -4,16 +4,20 @@ The app's calculations are checked against R in two independent ways.
 
 ## 1. Reference cases (built into the app)
 
-`fieldclass_reference.R` computes 164 reference cases with R and established packages; `fieldclass_reference.json` holds the results (R version 4.3.3 (2024-02-29), metafor 4.4.0, vegan 2.6.4, generated 2026-11-26). The same reference values are embedded in the app, so anyone can re-run the comparison offline: **Statistical Validation** page → *Run all checks*.
+`fieldclass_reference.R` computes 208 reference cases with R and established packages; `fieldclass_reference.json` holds the results (R version 4.3.3 (2024-02-29), metafor 4.4.0, vegan 2.6.4, generated 2026-11-26). The same reference values are embedded in the app, so anyone can re-run the comparison offline: **Statistical Validation** page → *Run all checks*.
 
-Result for version 1.39: **all 880 compared values agree** with R within the stated tolerances.
+Result for version 1.40: **all 1065 compared values agree** with R within the stated tolerances.
 
 | Module | Cases |
 |---|---|
 | Biology Toolkit: Hill numbers (rarefaction & extrapolation) | 8 |
+| Biology Toolkit: Mantel test | 3 |
+| Biology Toolkit: circular statistics | 4 |
+| Biology Toolkit: dose-response (LC50) | 5 |
 | Biology Toolkit: ecology | 13 |
 | Biology Toolkit: multivariate community analysis | 9 |
 | Biology Toolkit: population & field methods | 19 |
+| Biology Toolkit: survival (Kaplan-Meier, log-rank) | 6 |
 | Biology Toolkit: units & lab | 7 |
 | Data Quality | 1 |
 | Meta-analysis: effect sizes | 9 |
@@ -22,10 +26,13 @@ Result for version 1.39: **all 880 compared values agree** with R within the sta
 | Meta-analysis: regression | 6 |
 | Meta-analysis: sensitivity | 3 |
 | Statistics Lab | 12 |
+| Statistics Lab: McNemar test | 3 |
 | Statistics Lab: assumption checks & added tests | 28 |
+| Statistics Lab: linear models & GLMs | 11 |
 | Statistics Lab: mixed models | 6 |
 | Statistics Lab: model checking & selection | 3 |
 | Statistics Lab: post-hoc tests & letters | 3 |
+| Statistics Lab: power & sample size | 12 |
 | Statistics Lab: rank & post-hoc tests | 16 |
 
 To regenerate the reference values yourself:
