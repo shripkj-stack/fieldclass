@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.45 — 2026-12-07
+Easier to use; no calculation changed (all 1223 validation checks still agree with R).
+- **A welcome for new users**: "Where would you like to start?" with four starting points (analyse my data, ecology and field methods, teaching, see an example). The backup reminder no longer appears while the workspace holds only the sample items.
+- **Empty boxes no longer look filled**: the grey sample text in input boxes starts with "For example:" in light italics.
+- **Statistics Lab**: the everyday tests (t-tests, ANOVA, correlation, chi-square and more) come first; the guide, models, mixed models, power and group charts are compact tiles above them.
+- **Plain-language results**: two-group, paired, multi-group and correlation tests end with one sentence saying what the result means; means and SDs are rounded sensibly; "p = < 0.0001" corrected to "p < 0.0001" throughout; the Tukey table fits its card; the ANOVA note points to Welch ANOVA under *Chart with letters*.
+- **Biology Toolkit**: the 17 tools are grouped (species and communities; populations and animals; field, vegetation and laboratory) with a short introduction.
+- **Consistency**: page titles match the sidebar (Statistics Lab, Data Laboratory, Research Hub, Group charts); one wording for example buttons ("Use example data"); no duplicate example buttons; no version tag on every page heading.
+- **Readability**: the smallest text is larger; header buttons no longer wrap; on phones the backup bar and Home page are compact, with the summary figures two per row.
+
 ## 1.44 — 2026-12-07
 - **Optional second backup folder** (Settings & Backup → Automatic backups): the same backup file is also written to a second folder — another drive, a USB stick or a folder synced by Google Drive for desktop or OneDrive — so a copy survives if one disk fails or is lost. The two folders are written independently; if the second drive is unplugged or needs permission, backups continue in the first folder and a note says so, with *Try again* / *Allow* buttons. FieldClass refuses the same folder, or a folder inside the first one; both folders keep the same number of recent files. Everything is still written only to the user's own computer.
 - User guide: new "What FieldClass can do" chapter listing every module and analysis, and a note on second backup folders.

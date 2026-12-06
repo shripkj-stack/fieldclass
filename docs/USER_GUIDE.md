@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.44)
+# FieldClass — User guide (version 1.45)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -283,7 +283,7 @@ Example: *“Females at ponds were larger than those in paddy fields (31.1 vs 29
 
 Use a mixed model when observations are grouped — several females per pond, repeated bouts per female, plots in blocks. The grouping is a **random effect**; the factors you are interested in are **fixed effects**. 
 
-1. **Data:** choose a dataset in long format, or **Load example: damselfly oviposition** (or **fish growth in 10 lakes** for random slopes).
+1. **Data:** choose a dataset in long format, or **Use example data: damselfly oviposition** (or **fish growth in 10 lakes** for random slopes).
 2. **Model:** the response; the distribution (Gaussian for measurements, Poisson or negative binomial for counts, binomial for yes/no or successes out of trials); an optional **offset** for observation effort (e.g. minutes watched); one or two random-intercept groupings (tick *nested* if, for example, female codes are reused in each pond); the fixed effects and an optional interaction.
 3. **Fit model**. The tabs show fixed effects, random effects (variances, ICC), effect plots, diagnostics, tests, model selection and a report.
 
@@ -303,7 +303,7 @@ For two or more factors, covariates, or count and yes/no responses when the unit
 
 Checks built in: for ANCOVA the page tests whether the slopes differ between groups; for Poisson and binomial models it measures **overdispersion** and offers the negative binomial in one click. Results agree with R’s lm, glm, MASS::glm.nb, car::Anova and emmeans (Statistical Validation page). 
 
-**Counts with many zeros.** Field counts often have more zeros than a Poisson or negative binomial model expects — quadrats of unsuitable habitat, sites the species never reached, surveys missed by chance (Martin et al. 2005). Choose a **zero-inflated** model (zeros from two sources: structural and chance) or a **hurdle** model (one process decides zero or not, another how many), each with a Poisson or negative binomial count part. Under the variable roles, tick which variables enter the zero part. The results compare all six count models by AIC with the number of zeros each expects, then give the count-part coefficients (rate ratios), the zero-part coefficients (odds ratios) and predicted counts for each group. Results agree with the pscl package (zeroinfl, hurdle). Try **Example with many zeros (reef fish)**. 
+**Counts with many zeros.** Field counts often have more zeros than a Poisson or negative binomial model expects — quadrats of unsuitable habitat, sites the species never reached, surveys missed by chance (Martin et al. 2005). Choose a **zero-inflated** model (zeros from two sources: structural and chance) or a **hurdle** model (one process decides zero or not, another how many), each with a Poisson or negative binomial count part. Under the variable roles, tick which variables enter the zero part. The results compare all six count models by AIC with the number of zeros each expects, then give the count-part coefficients (rate ratios), the zero-part coefficients (odds ratios) and predicted counts for each group. Results agree with the pscl package (zeroinfl, hurdle). Try **Use example data: many zeros (reef fish)**. 
 
 ### Power & sample size
 
@@ -397,7 +397,7 @@ Most tools accept pasted data (**Use example data** fills in an example and show
 
 ### Worked example: comparing diversity fairly 
 
-Two habitats sampled with different effort cannot be compared by their raw species counts. In **Rarefaction & extrapolation**, enter one column of counts per habitat (or click **Insert example** for iNEXT’s spider data) and click **Run analysis**. 
+Two habitats sampled with different effort cannot be compared by their raw species counts. In **Rarefaction & extrapolation**, enter one column of counts per habitat (or click **Use example data** for iNEXT’s spider data) and click **Run analysis**. 
 
 - **Key findings** summarises sample coverage (completeness), species probably missed and which habitat is richer at equal coverage.
 - The **curves** show diversity against sample size (solid: rarefaction; dashed: extrapolation), sample completeness, and diversity against coverage. Download them as SVG figures.

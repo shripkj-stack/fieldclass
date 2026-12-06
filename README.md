@@ -4,7 +4,7 @@
 
 *FieldClass* (formerly *Biology Research & Teaching Desktop*) is named for the two places it serves: research in the field and teaching in class.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.44-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) [![validation](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml/badge.svg)](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml) ![validated](https://img.shields.io/badge/validated%20against%20R-1223%2F1223%20checks-brightgreen)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.45-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) [![validation](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml/badge.svg)](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml) ![validated](https://img.shields.io/badge/validated%20against%20R-1223%2F1223%20checks-brightgreen)
 
 A single-file, offline web application for biology research and teaching: statistics (t-tests, ANOVA and GLMs, including zero-inflated and hurdle count models, to generalised linear mixed models with random slopes, power analysis) with a guided test choice, meta-analysis, community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA, indicator species, CCA and RDA, beta-diversity partitioning), field-ecology methods including occupancy with imperfect detection, Cormack–Jolly–Seber survival with goodness-of-fit tests and Jolly–Seber population size, dose–response (LC50), survival curves, circular statistics, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (1223 checks in 244 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers.
 
@@ -64,7 +64,7 @@ The calculations are checked against R (R version 4.3.3 (2024-02-29); metafor, v
 
 Please cite FieldClass with its all-versions DOI (see [`CITATION.cff`](CITATION.cff); GitHub's *Cite this repository* button gives APA and BibTeX) and state the version you used. Each version also has its own DOI, listed on the [Zenodo record](https://doi.org/10.5281/zenodo.24728987).
 
-> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 1.44) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
+> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 1.45) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
 
 Source code: https://github.com/shripkj-stack/fieldclass
 

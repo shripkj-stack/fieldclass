@@ -6,7 +6,7 @@ The app's calculations are checked against R in two independent ways.
 
 `fieldclass_reference.R` computes 244 reference cases with R and established packages; `fieldclass_reference.json` holds the results (R version 4.3.3 (2024-02-29), metafor 4.4.0, vegan 2.6.4, generated 2026-11-26). The same reference values are embedded in the app, so anyone can re-run the comparison offline: **Statistical Validation** page → *Run all checks*.
 
-Result for version 1.44: **all 1223 compared values agree** with R within the stated tolerances.
+Result for version 1.45: **all 1223 compared values agree** with R within the stated tolerances.
 
 | Module | Cases |
 |---|---|

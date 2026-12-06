@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
 title: "FieldClass: an offline workspace for biology research and teaching"
-version: "1.44"
+version: "1.45"
 date-released: "2026-12-07"
 license: MIT
 doi: "10.5281/zenodo.24728987"
