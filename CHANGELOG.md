@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.44 — 2026-12-07
+- **Optional second backup folder** (Settings & Backup → Automatic backups): the same backup file is also written to a second folder — another drive, a USB stick or a folder synced by Google Drive for desktop or OneDrive — so a copy survives if one disk fails or is lost. The two folders are written independently; if the second drive is unplugged or needs permission, backups continue in the first folder and a note says so, with *Try again* / *Allow* buttons. FieldClass refuses the same folder, or a folder inside the first one; both folders keep the same number of recent files. Everything is still written only to the user's own computer.
+- User guide: new "What FieldClass can do" chapter listing every module and analysis, and a note on second backup folders.
+- No changes to any analysis: all 1223 validation checks agree with R.
+
 ## 1.43 — 2026-12-06
 Four methods, each checked against R, with new example data (all invented):
 - **Beta-diversity partitioning** (Biology Toolkit → Many sites, new *Beta diversity* tab): multiple-site Sørensen and Jaccard dissimilarity split into turnover and nestedness, and Bray–Curtis into balanced variation and abundance gradients (Baselga 2010, 2013); values within each group, resampled to equal numbers of sites, and the mean over pairs of sites. Formulas as the betapart package.

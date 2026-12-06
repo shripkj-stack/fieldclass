@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.43)
+# FieldClass — User guide (version 1.44)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -62,6 +62,7 @@ Browsers can clear stored data (for example when you “clear browsing data”).
 
 - **Download backup** saves the whole workspace as one `.json` file. **Restore backup** first shows what the file contains (how many datasets, projects, questions… are new or different) and lets you **replace** the workspace with it or **merge** it in — useful for combining work from a laptop and a college computer. Before any restore, merge or reset, a **safety copy** of the current workspace is kept in the browser (the last 3, under Settings → Safety copies), and the message that appears has an **Undo** button. 
 - **Automatic backups to a folder** (Chrome and Edge): choose a folder, for example in OneDrive or Google Drive, and FieldClass writes a backup there every few minutes while you work, keeping the most recent files. 
+- **Second backup folder (optional)**: FieldClass can write the same backup to a second folder as well, so a copy survives if one disk fails or is lost. Choose a folder on a different drive, a USB stick, or a folder synced by Google Drive for desktop or OneDrive — the cloud program then keeps an off-site copy, while FieldClass itself only writes to your computer. If the second drive is unplugged, backups continue in the first folder and a note at the top of the window says so; click **Try again** when the drive is back. The browser does not reveal which drive a folder is on, so make sure the two folders really are on different drives. 
 - **Ask the browser to keep this data** makes the browser treat your workspace as persistent storage.
 
 
@@ -147,7 +148,7 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 |---|---|---|
 | Reproducibility | ⤓ R script and 📝 Methods text for every analysis; Statistical Validation page with R reference values | Reproducibility, R scripts and citing |
 | Example data | **Use example data** in every tool (plants, birds, fish, insects, amphibians and mammals; land, fresh water and sea; all invented); **⤓ Example data (Excel)**: every example in one workbook with the results you should get | Statistics Lab |
-| Privacy and safety | Runs offline from one file; data stay on your computer; Recently deleted (30 days) with Undo; backups with preview and merge, automatic safety copies and backups to a folder | Getting started |
+| Privacy and safety | Runs offline from one file; data stay on your computer; Recently deleted (30 days) with Undo; backups with preview and merge, automatic safety copies and automatic backups to one or two folders (for example a second drive, USB stick or cloud-synced folder) | Getting started |
 | Convenience | Workspace search (Ctrl+K), Help with “Try it” examples, dark mode, collapsible sidebar, phone-friendly layout | Getting started |
 
 
