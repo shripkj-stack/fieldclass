@@ -4,9 +4,9 @@
 
 *FieldClass* (formerly *Biology Research & Teaching Desktop*) is named for the two places it serves: research in the field and teaching in class.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.42-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) [![validation](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml/badge.svg)](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml) ![validated](https://img.shields.io/badge/validated%20against%20R-1148%2F1148%20checks-brightgreen)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.43-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) [![validation](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml/badge.svg)](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml) ![validated](https://img.shields.io/badge/validated%20against%20R-1223%2F1223%20checks-brightgreen)
 
-A single-file, offline web application for biology research and teaching: statistics (t-tests, ANOVA and GLMs to generalised linear mixed models with random slopes, power analysis) with a guided test choice, meta-analysis, community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA, indicator species, CCA and RDA), field-ecology methods including occupancy with imperfect detection and Cormack–Jolly–Seber survival, dose–response (LC50), survival curves, circular statistics, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (1148 checks in 225 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers.
+A single-file, offline web application for biology research and teaching: statistics (t-tests, ANOVA and GLMs, including zero-inflated and hurdle count models, to generalised linear mixed models with random slopes, power analysis) with a guided test choice, meta-analysis, community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA, indicator species, CCA and RDA, beta-diversity partitioning), field-ecology methods including occupancy with imperfect detection, Cormack–Jolly–Seber survival with goodness-of-fit tests and Jolly–Seber population size, dose–response (LC50), survival curves, circular statistics, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (1223 checks in 244 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers.
 
 Author: **Pathik Kr Jana** ([ORCID 0000-0002-8721-3249](https://orcid.org/0000-0002-8721-3249)), Department of Zoology, Debra Thana Sahid Kshudiram Smriti Mahavidyalaya, West Bengal, India.
 
@@ -50,6 +50,7 @@ Everything runs in your browser. Workspaces are stored in the browser on your co
 - **Teaching Studio** — courses and syllabus (topics with content), syllabus coverage, study materials, schedule, a question bank with Bloom's levels, usage history and AI-assisted question creation, exam paper builder with Bengali/bilingual printing and Word export, and offline student quizzes with item analysis.
 - **Document Studio** — merge, split, compress and edit PDFs; offline OCR.
 - **Occupancy, survival of marked animals, indicator species, CCA/RDA and random slopes** — single-season occupancy with imperfect detection, Cormack–Jolly–Seber survival, IndVal and SIMPER, constrained ordination with permutation tests, and correlated random slopes in mixed models.
+- **Population size, goodness of fit, beta diversity and counts with many zeros** — Jolly–Seber (POPAN) superpopulation size, numbers present and arrivals; U-CARE goodness-of-fit tests and ĉ for survival models (QAICc, inflated SEs); turnover and nestedness components of beta diversity; zero-inflated and hurdle Poisson and negative binomial models compared by AIC.
 - **Example data** — every tool has a *Use example data* button, and **⤓ Example data (Excel)** downloads all the examples as one workbook with the expected results ([`examples/FieldClass_example_data.xlsx`](examples/FieldClass_example_data.xlsx)) — ready-made practice exercises for students.
 - **Reproducibility** — every analysis has **⤓ R script** (re-runs it in R and checks the numbers) and **📝 Methods text** (a methods paragraph with references).
 - **Workspace search** (Ctrl+K) across everything.
@@ -57,15 +58,15 @@ Everything runs in your browser. Workspaces are stored in the browser on your co
 
 ## Validation
 
-The calculations are checked against R (R version 4.3.3 (2024-02-29); metafor, vegan, lme4, lmerTest, glmmTMB, performance, survival, MASS, car, emmeans, circular and others): **1148 of 1148 reference values agree**, and the check can be re-run inside the app (*Statistical Validation*). Every analysis can also be exported as an R script that re-runs it and confirms the result. See [`validation/`](validation) and [`examples/r-scripts/`](examples/r-scripts).
+The calculations are checked against R (R version 4.3.3 (2024-02-29); metafor, vegan, lme4, lmerTest, glmmTMB, performance, survival, MASS, car, emmeans, circular, pscl and others): **1223 of 1223 reference values agree**, and the check can be re-run inside the app (*Statistical Validation*). Every analysis can also be exported as an R script that re-runs it and confirms the result. See [`validation/`](validation) and [`examples/r-scripts/`](examples/r-scripts).
 
 ## How to cite
 
 Please cite FieldClass with its all-versions DOI (see [`CITATION.cff`](CITATION.cff); GitHub's *Cite this repository* button gives APA and BibTeX) and state the version you used. Each version also has its own DOI, listed on the [Zenodo record](https://doi.org/10.5281/zenodo.24728987).
 
-> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 1.42) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
+> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 1.43) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
 
-Source code: https://github.com/shripkj-stack/fieldclass
+Source code: https://github.com/GITHUB_USER/fieldclass
 
 Also cite the original methods and, if you report R results, R and the R packages — the app's **📝 Methods text** button lists them for each analysis.
 

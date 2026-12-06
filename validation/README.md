@@ -4,15 +4,18 @@ The app's calculations are checked against R in two independent ways.
 
 ## 1. Reference cases (built into the app)
 
-`fieldclass_reference.R` computes 225 reference cases with R and established packages; `fieldclass_reference.json` holds the results (R version 4.3.3 (2024-02-29), metafor 4.4.0, vegan 2.6.4, generated 2026-11-26). The same reference values are embedded in the app, so anyone can re-run the comparison offline: **Statistical Validation** page → *Run all checks*.
+`fieldclass_reference.R` computes 244 reference cases with R and established packages; `fieldclass_reference.json` holds the results (R version 4.3.3 (2024-02-29), metafor 4.4.0, vegan 2.6.4, generated 2026-11-26). The same reference values are embedded in the app, so anyone can re-run the comparison offline: **Statistical Validation** page → *Run all checks*.
 
-Result for version 1.42: **all 1148 compared values agree** with R within the stated tolerances.
+Result for version 1.43: **all 1223 compared values agree** with R within the stated tolerances.
 
 | Module | Cases |
 |---|---|
+| Biology Toolkit: CJS goodness of fit (U-CARE) | 4 |
 | Biology Toolkit: Cormack-Jolly-Seber survival | 4 |
 | Biology Toolkit: Hill numbers (rarefaction & extrapolation) | 8 |
+| Biology Toolkit: Jolly-Seber (POPAN) population size | 4 |
 | Biology Toolkit: Mantel test | 3 |
+| Biology Toolkit: beta-diversity partitioning | 3 |
 | Biology Toolkit: circular statistics | 4 |
 | Biology Toolkit: constrained ordination (CCA, RDA) | 4 |
 | Biology Toolkit: dose-response (LC50) | 5 |
@@ -39,6 +42,7 @@ Result for version 1.42: **all 1148 compared values agree** with R within the st
 | Statistics Lab: post-hoc tests & letters | 3 |
 | Statistics Lab: power & sample size | 12 |
 | Statistics Lab: rank & post-hoc tests | 16 |
+| Statistics Lab: zero-inflated and hurdle count models | 8 |
 
 To regenerate the reference values yourself:
 

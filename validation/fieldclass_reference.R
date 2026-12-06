@@ -1,7 +1,7 @@
 # FieldClass - statistical benchmark reference values
 # Reproduces every reference value used by the app's Validation page.
 # Requires: R >= 4.0, metafor, vegan, jsonlite, lme4, lmerTest, glmmTMB, performance, rstatix, multcompView,
-#   car, emmeans, pwr, circular (MASS and survival come with R)
+#   car, emmeans, pwr, circular, pscl (MASS and survival come with R)
 #   install.packages(c("metafor", "metadat", "vegan", "jsonlite", "car", "emmeans", "pwr", "circular"))
 # Run:  Rscript fieldclass_validation_reference.R   (writes fieldclass_reference.json)
 
@@ -1836,6 +1836,934 @@ for (mm in list(list("dipper_dot", dp, ".", ".", FALSE, "European dipper (Lebret
                 list("dipper_sex", dp, "g", ".", TRUE, "European dipper, phi(sex) p(.)"), list("mice_gt", mi, "g", "t", TRUE, "wood mice by sex, phi(sex) p(t)"))) {
   d <- mm[[2]]; ch <- if (is.null(d$ch)) d$History else d$ch; gr <- if (mm[[5]]) (if (is.null(d$sex)) d$Sex else d$sex) else rep("", length(ch))
   add(paste0("c42_cjs_", mm[[1]]), MCJ, paste("CJS:", mm[[6]]), list(kind = "cjs", ch = ch, group = gr, phi = mm[[3]], p = mm[[4]]), cjs_fit(ch, gr, mm[[3]], mm[[4]]), "CJS likelihood (Lebreton et al. 1992) in base R, optim BFGS; dipper phi(.)p(.) agrees with the published 0.5602 / 0.9026") }
+
+## ---- Added analyses (v1.43): beta-diversity partitioning, CJS goodness of fit (U-CARE), Jolly-Seber (POPAN), zero-inflated and hurdle counts ----
+suppressPackageStartupMessages({ library(pscl); library(MASS) })
+TXT43 <- list(
+  islands_comm = "Site,Pycnonotus cafer,Acridotheres tristis,Corvus splendens,Dicrurus macrocercus,Copsychus saularis,Orthotomus sutorius,Nectarinia asiatica,Halcyon smyrnensis,Psittacula krameri,Oriolus xanthornus,Dendrocitta vagabunda,Megalaima haemacephala,Ploceus philippinus,Treron phoenicopterus,Eudynamys scolopaceus,Merops orientalis
+Island A,14,17,19,18,8,9,11,8,8,11,0,6,3,1,1,1
+Island B,9,19,20,15,9,11,14,11,3,7,4,1,2,0,0,0
+Island C,18,9,18,13,12,4,15,8,5,4,3,3,1,0,0,0
+Island D,15,18,8,11,10,11,5,5,7,1,0,1,0,0,0,0
+Island E,12,11,9,10,5,8,3,5,4,0,1,0,0,0,0,0
+Island F,14,5,8,7,7,9,5,5,2,3,0,2,0,0,0,0
+Island G,10,14,8,11,4,5,10,2,4,0,0,0,0,0,0,0
+Island H,9,11,6,6,3,2,6,5,0,0,0,0,0,0,0,0
+Island I,7,7,5,9,4,4,0,0,0,0,0,0,0,0,0,0
+Island J,10,4,7,3,4,0,0,0,0,0,0,0,0,0,0,0
+Island K,5,5,5,3,1,0,0,0,0,0,0,0,0,0,0,0
+Island L,4,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+",
+  plants_comm = "Site,Shorea robusta,Syzygium cumini,Terminalia arjuna,Lantana camara,Chromolaena odorata,Cynodon dactylon,Imperata cylindrica,Desmodium triflorum,Typha domingensis,Ipomoea aquatica,Cyperus rotundus,Nymphaea nouchali
+Forest 1,19,25,9,56,19,0,0,0,0,0,0,0
+Forest 2,30,24,8,32,33,0,0,0,0,1,2,0
+Forest 3,22,5,11,7,6,0,0,0,0,0,0,0
+Forest 4,32,11,13,17,25,0,0,0,0,1,1,0
+Forest 5,11,1,15,30,1,0,0,0,0,0,0,0
+Grassland 1,0,0,2,16,7,30,35,3,0,0,26,0
+Grassland 2,0,0,0,24,20,19,21,7,1,1,11,0
+Grassland 3,0,0,1,4,4,9,79,8,0,0,0,0
+Grassland 4,0,2,1,15,6,111,16,16,0,0,5,0
+Grassland 5,0,1,2,11,16,62,2,3,0,2,8,0
+Wetland 1,2,7,20,10,10,15,5,26,16,25,27,9
+Wetland 2,1,12,6,24,22,8,8,4,21,50,10,0
+Wetland 3,0,5,1,10,9,12,7,11,1,21,4,5
+Wetland 4,0,1,12,13,9,15,8,0,16,20,31,5
+Wetland 5,3,0,5,3,5,21,1,4,25,6,10,3",
+  reef_comm = "Site,Abudefduf vaigiensis,Acanthurus triostegus,Thalassoma lunare,Dascyllus aruanus,Chaetodon trifascialis,Pomacentrus moluccensis,Chromis viridis,Ctenochaetus striatus,Scarus ghobban,Lutjanus kasmira,Pseudanthias squamipinnis,Parupeneus barberinus
+Flat 1,24,29,12,0,0,1,7,1,0,0,0,10
+Flat 2,17,70,29,0,0,1,0,9,0,0,0,5
+Flat 3,25,39,11,0,0,0,0,4,3,0,0,3
+Flat 4,30,27,1,0,0,0,0,2,3,1,0,0
+Flat 5,0,46,19,0,1,0,1,0,3,0,0,0
+Crest 1,6,8,12,3,9,44,62,7,7,1,0,0
+Crest 2,3,6,22,91,1,10,86,4,4,1,3,9
+Crest 3,1,0,13,29,13,6,44,15,1,1,19,2
+Crest 4,2,6,35,19,13,16,125,26,16,1,5,1
+Crest 5,5,12,8,39,3,5,44,22,0,1,3,0
+Slope 1,0,0,2,0,3,8,28,30,5,15,36,3
+Slope 2,0,0,4,0,2,52,60,13,9,5,21,7
+Slope 3,0,0,5,6,11,6,10,38,2,62,17,15
+Slope 4,2,4,7,17,6,10,11,7,22,5,14,4
+Slope 5,10,10,4,0,0,0,5,13,9,0,0,4",
+  dipper = "\"ch\",\"sex\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000100\",\"Female\"
+\"0000100\",\"Female\"
+\"0000100\",\"Female\"
+\"0000100\",\"Female\"
+\"0000100\",\"Female\"
+\"0000100\",\"Female\"
+\"0000100\",\"Female\"
+\"0000100\",\"Male\"
+\"0000100\",\"Male\"
+\"0000100\",\"Male\"
+\"0000100\",\"Male\"
+\"0000100\",\"Male\"
+\"0000100\",\"Male\"
+\"0000100\",\"Male\"
+\"0000100\",\"Male\"
+\"0000100\",\"Male\"
+\"0000110\",\"Female\"
+\"0000110\",\"Female\"
+\"0000110\",\"Female\"
+\"0000110\",\"Female\"
+\"0000110\",\"Female\"
+\"0000110\",\"Female\"
+\"0000110\",\"Male\"
+\"0000110\",\"Male\"
+\"0000110\",\"Male\"
+\"0000111\",\"Female\"
+\"0000111\",\"Female\"
+\"0000111\",\"Female\"
+\"0000111\",\"Female\"
+\"0000111\",\"Female\"
+\"0000111\",\"Female\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Male\"
+\"0001000\",\"Male\"
+\"0001000\",\"Male\"
+\"0001000\",\"Male\"
+\"0001000\",\"Male\"
+\"0001000\",\"Male\"
+\"0001001\",\"Female\"
+\"0001001\",\"Male\"
+\"0001011\",\"Female\"
+\"0001100\",\"Female\"
+\"0001100\",\"Female\"
+\"0001100\",\"Female\"
+\"0001100\",\"Female\"
+\"0001100\",\"Female\"
+\"0001100\",\"Male\"
+\"0001100\",\"Male\"
+\"0001100\",\"Male\"
+\"0001100\",\"Male\"
+\"0001100\",\"Male\"
+\"0001100\",\"Male\"
+\"0001110\",\"Female\"
+\"0001110\",\"Female\"
+\"0001110\",\"Female\"
+\"0001110\",\"Female\"
+\"0001110\",\"Male\"
+\"0001110\",\"Male\"
+\"0001110\",\"Male\"
+\"0001111\",\"Female\"
+\"0001111\",\"Female\"
+\"0001111\",\"Male\"
+\"0001111\",\"Male\"
+\"0001111\",\"Male\"
+\"0001111\",\"Male\"
+\"0001111\",\"Male\"
+\"0001111\",\"Male\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010110\",\"Male\"
+\"0011000\",\"Female\"
+\"0011000\",\"Female\"
+\"0011000\",\"Female\"
+\"0011000\",\"Female\"
+\"0011000\",\"Male\"
+\"0011000\",\"Male\"
+\"0011000\",\"Male\"
+\"0011000\",\"Male\"
+\"0011000\",\"Male\"
+\"0011000\",\"Male\"
+\"0011000\",\"Male\"
+\"0011000\",\"Male\"
+\"0011100\",\"Female\"
+\"0011100\",\"Female\"
+\"0011100\",\"Male\"
+\"0011100\",\"Male\"
+\"0011100\",\"Male\"
+\"0011100\",\"Male\"
+\"0011110\",\"Female\"
+\"0011110\",\"Male\"
+\"0011111\",\"Female\"
+\"0011111\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0110000\",\"Female\"
+\"0110000\",\"Female\"
+\"0110000\",\"Female\"
+\"0110000\",\"Female\"
+\"0110000\",\"Male\"
+\"0110000\",\"Male\"
+\"0110000\",\"Male\"
+\"0110000\",\"Male\"
+\"0110000\",\"Male\"
+\"0110000\",\"Male\"
+\"0110000\",\"Male\"
+\"0110110\",\"Female\"
+\"0111000\",\"Female\"
+\"0111000\",\"Male\"
+\"0111100\",\"Female\"
+\"0111100\",\"Female\"
+\"0111100\",\"Male\"
+\"0111110\",\"Female\"
+\"0111111\",\"Female\"
+\"0111111\",\"Female\"
+\"1000000\",\"Female\"
+\"1000000\",\"Female\"
+\"1000000\",\"Female\"
+\"1000000\",\"Female\"
+\"1000000\",\"Male\"
+\"1000000\",\"Male\"
+\"1000000\",\"Male\"
+\"1000000\",\"Male\"
+\"1000000\",\"Male\"
+\"1010000\",\"Female\"
+\"1010000\",\"Male\"
+\"1100000\",\"Female\"
+\"1100000\",\"Female\"
+\"1100000\",\"Male\"
+\"1100000\",\"Male\"
+\"1100000\",\"Male\"
+\"1100000\",\"Male\"
+\"1101110\",\"Female\"
+\"1111000\",\"Female\"
+\"1111000\",\"Male\"
+\"1111100\",\"Female\"
+\"1111110\",\"Male\"
+",
+  mice = "ID,History,Sex
+M001,1110000,Female
+M002,1100000,Female
+M003,1100101,Female
+M004,1111101,Female
+M005,1111101,Female
+M006,1011000,Female
+M007,1110000,Female
+M008,1110000,Female
+M009,1111111,Female
+M010,1000000,Female
+M011,1010000,Male
+M012,1000000,Male
+M013,1000000,Male
+M014,1000000,Male
+M015,1010000,Male
+M016,1000000,Male
+M017,1000000,Male
+M018,1000000,Male
+M019,1100000,Male
+M020,1000000,Male
+M021,1001101,Male
+M022,1011000,Male
+M023,1010000,Male
+M024,0111100,Female
+M025,0100000,Female
+M026,0111000,Female
+M027,0101111,Female
+M028,0101000,Female
+M029,0101111,Female
+M030,0110000,Female
+M031,0101001,Female
+M032,0111000,Female
+M033,0110100,Female
+M034,0111111,Female
+M035,0101000,Female
+M036,0110000,Female
+M037,0100000,Female
+M038,0100000,Male
+M039,0110010,Male
+M040,0100000,Male
+M041,0111000,Male
+M042,0111011,Male
+M043,0110000,Male
+M044,0111000,Male
+M045,0110000,Male
+M046,0100000,Male
+M047,0110000,Male
+M048,0111101,Male
+M049,0110000,Male
+M050,0100000,Male
+M051,0100000,Male
+M052,0011101,Female
+M053,0010000,Female
+M054,0010000,Female
+M055,0010010,Female
+M056,0010000,Female
+M057,0010000,Female
+M058,0010111,Female
+M059,0010000,Female
+M060,0011011,Female
+M061,0010000,Female
+M062,0010000,Male
+M063,0011100,Male
+M064,0010000,Male
+M065,0010000,Male
+M066,0011100,Male
+M067,0011001,Male
+M068,0010000,Male
+M069,0011100,Male
+M070,0011100,Male
+M071,0010000,Male
+M072,0011000,Male
+M073,0011001,Male
+M074,0001001,Female
+M075,0001000,Female
+M076,0001100,Female
+M077,0001100,Female
+M078,0001000,Female
+M079,0001110,Female
+M080,0001100,Female
+M081,0001111,Female
+M082,0001001,Female
+M083,0001110,Female
+M084,0001011,Female
+M085,0001101,Female
+M086,0001110,Female
+M087,0001101,Male
+M088,0001111,Male
+M089,0001100,Male
+M090,0001000,Male
+M091,0001110,Male
+M092,0001000,Male
+M093,0001100,Male
+M094,0001100,Male
+M095,0001011,Male
+M096,0001111,Male
+M097,0001010,Male
+M098,0001100,Male
+M099,0001000,Male
+M100,0001000,Male
+M101,0000100,Female
+M102,0000100,Female
+M103,0000110,Female
+M104,0000111,Female
+M105,0000110,Female
+M106,0000101,Female
+M107,0000111,Female
+M108,0000111,Female
+M109,0000111,Female
+M110,0000110,Female
+M111,0000100,Female
+M112,0000111,Female
+M113,0000100,Female
+M114,0000100,Male
+M115,0000110,Male
+M116,0000100,Male
+M117,0000101,Male
+M118,0000110,Male
+M119,0000101,Male
+M120,0000100,Male
+M121,0000100,Male
+M122,0000110,Male
+M123,0000111,Male
+M124,0000100,Male
+M125,0000011,Female
+M126,0000011,Female
+M127,0000011,Female
+M128,0000011,Female
+M129,0000011,Female
+M130,0000011,Female
+M131,0000011,Female
+M132,0000011,Female
+M133,0000011,Female
+M134,0000011,Male
+M135,0000010,Male
+M136,0000010,Male
+M137,0000010,Male
+M138,0000011,Male
+M139,0000010,Male
+M140,0000011,Male
+M141,0000010,Male
+M142,0000011,Male",
+  toads = "ID,History,Sex
+T001,0000100,Male
+T002,1000000,Male
+T003,0110000,Male
+T004,0011000,Male
+T005,0100000,Male
+T006,1110000,Male
+T007,0011000,Male
+T008,0001011,Male
+T009,1000000,Male
+T010,1011010,Male
+T011,0010000,Male
+T012,0000011,Male
+T013,0000110,Male
+T014,0100000,Male
+T015,0000010,Male
+T016,0010101,Male
+T017,1001000,Male
+T018,0000110,Male
+T019,0100110,Male
+T020,0100000,Male
+T021,0000100,Male
+T022,0001100,Male
+T023,0101000,Male
+T024,0000110,Male
+T025,1100011,Male
+T026,0100000,Male
+T027,0001011,Male
+T028,0100000,Male
+T029,1000000,Male
+T030,1000000,Male
+T031,0001111,Male
+T032,0001000,Male
+T033,0000001,Male
+T034,0000010,Male
+T035,1111000,Male
+T036,1100000,Male
+T037,0100010,Male
+T038,0010000,Male
+T039,0101011,Male
+T040,1000000,Male
+T041,0111001,Male
+T042,0010010,Male
+T043,0011100,Male
+T044,0000101,Male
+T045,1001110,Male
+T046,0000100,Male
+T047,0000001,Male
+T048,0011010,Male
+T049,0001100,Male
+T050,0000101,Male
+T051,0000010,Male
+T052,0000010,Male
+T053,0100010,Male
+T054,0101000,Male
+T055,1000000,Male
+T056,0001000,Male
+T057,1000000,Male
+T058,1010010,Male
+T059,0011010,Male
+T060,0000001,Male
+T061,0110010,Male
+T062,0111100,Male
+T063,0100100,Male
+T064,0010000,Male
+T065,0000111,Male
+T066,1110011,Male
+T067,0100110,Male
+T068,0000101,Male
+T069,1101100,Male
+T070,0000101,Male
+T071,0001010,Male
+T072,0010101,Male
+T073,0011100,Male
+T074,1000111,Male
+T075,0010000,Male
+T076,0000101,Male
+T077,0000100,Male
+T078,0001100,Male
+T079,1000000,Male
+T080,1010000,Male
+T081,1110001,Male
+T082,1000000,Male
+T083,1001000,Male
+T084,0100100,Male
+T085,0001000,Male
+T086,1111000,Male
+T087,0001100,Male
+T088,0001000,Male
+T089,0011100,Male
+T090,0000100,Male
+T091,0100111,Male
+T092,0100000,Male
+T093,0000101,Male
+T094,0100100,Male
+T095,0000010,Male
+T096,0101100,Male
+T097,0110000,Male
+T098,0001000,Male
+T099,0111011,Male
+T100,0111000,Male
+T101,0111000,Male
+T102,0110100,Male
+T103,0001111,Male
+T104,0010100,Male
+T105,0000100,Male
+T106,0010101,Male
+T107,0001010,Male
+T108,1100000,Male
+T109,1000000,Male
+T110,1100000,Male
+T111,0110000,Male
+T112,0001110,Male
+T113,0110000,Male
+T114,0000001,Male
+T115,0001010,Male
+T116,0001000,Male
+T117,0010100,Male
+T118,0100111,Male
+T119,0000110,Male
+T120,1111000,Male
+T121,0101011,Male
+T122,0001000,Male
+T123,0000111,Male
+T124,0011000,Male
+T125,0101000,Male
+T126,0110001,Male
+T127,0000001,Female
+T128,0010000,Female
+T129,1000000,Female
+T130,0000001,Female
+T131,0011000,Female
+T132,0101000,Female
+T133,0000001,Female
+T134,0011100,Female
+T135,1000000,Female
+T136,0010000,Female
+T137,0010010,Female
+T138,0011000,Female
+T139,0000010,Female
+T140,0010100,Female
+T141,0010101,Female
+T142,0001000,Female
+T143,0001000,Female
+T144,0100000,Female
+T145,0001110,Female
+T146,0111000,Female
+T147,0001001,Female
+T148,0000100,Female
+T149,0011000,Female
+T150,0001110,Female
+T151,0010000,Female
+T152,0001010,Female
+T153,0001100,Female
+T154,1100000,Female
+T155,0100000,Female
+T156,0000100,Female
+T157,0101111,Female
+T158,0000011,Female
+T159,0001000,Female
+T160,0000011,Female
+T161,0000010,Female
+T162,0100000,Female
+T163,0001000,Female
+T164,0011100,Female
+T165,0000110,Female
+T166,0000110,Female
+T167,0101000,Female
+T168,0010011,Female
+T169,0110000,Female
+T170,0010000,Female
+T171,0100000,Female
+T172,1100000,Female
+T173,0010000,Female
+T174,0110000,Female
+T175,0000001,Female
+T176,0000010,Female
+T177,0100000,Female
+T178,0001000,Female
+T179,0100000,Female
+T180,0000010,Female
+T181,0110000,Female
+T182,0100000,Female
+T183,0010000,Female
+T184,0000110,Female
+T185,0000110,Female
+T186,0100000,Female
+T187,0010000,Female
+T188,0001010,Female
+T189,0001000,Female
+T190,0010000,Female
+T191,0000010,Female
+T192,0000100,Female
+T193,0001000,Female
+",
+  reefjuv = "Quadrat	Substrate	Depth_m	Juveniles
+Q001	Live coral	5.6	12
+Q002	Live coral	2	7
+Q003	Live coral	8.6	1
+Q004	Live coral	2.2	12
+Q005	Live coral	2.8	7
+Q006	Live coral	14.4	0
+Q007	Live coral	3.1	0
+Q008	Live coral	5.8	0
+Q009	Live coral	13.4	2
+Q010	Live coral	3.6	8
+Q011	Live coral	4.3	6
+Q012	Live coral	7.7	4
+Q013	Live coral	13.8	0
+Q014	Live coral	13.1	0
+Q015	Live coral	11.5	0
+Q016	Live coral	9.5	0
+Q017	Live coral	8.3	5
+Q018	Live coral	6.3	1
+Q019	Live coral	4	0
+Q020	Live coral	8.2	1
+Q021	Live coral	4.6	0
+Q022	Live coral	10.8	0
+Q023	Live coral	6.7	9
+Q024	Live coral	6.6	3
+Q025	Live coral	2.8	9
+Q026	Live coral	8.3	5
+Q027	Live coral	7.2	4
+Q028	Live coral	2.2	2
+Q029	Live coral	3.6	0
+Q030	Live coral	7.2	8
+Q031	Live coral	8.6	1
+Q032	Live coral	6.3	2
+Q033	Live coral	7.4	4
+Q034	Live coral	4.6	1
+Q035	Live coral	12.6	2
+Q036	Live coral	10.3	4
+Q037	Live coral	5.6	0
+Q038	Live coral	3.3	9
+Q039	Live coral	5.3	1
+Q040	Live coral	2.8	10
+Q041	Rubble	5.2	2
+Q042	Rubble	4.8	0
+Q043	Rubble	8.4	2
+Q044	Rubble	10.5	0
+Q045	Rubble	6.3	0
+Q046	Rubble	13.2	2
+Q047	Rubble	10.3	0
+Q048	Rubble	2.2	0
+Q049	Rubble	8.9	0
+Q050	Rubble	12.8	0
+Q051	Rubble	8.5	0
+Q052	Rubble	9.8	0
+Q053	Rubble	7.5	0
+Q054	Rubble	6.1	0
+Q055	Rubble	4.9	4
+Q056	Rubble	7.8	3
+Q057	Rubble	7.4	0
+Q058	Rubble	12.6	0
+Q059	Rubble	4.1	0
+Q060	Rubble	9.8	0
+Q061	Rubble	3.8	2
+Q062	Rubble	11.8	0
+Q063	Rubble	4.3	0
+Q064	Rubble	9.5	0
+Q065	Rubble	11.8	5
+Q066	Rubble	4.4	0
+Q067	Rubble	2.7	0
+Q068	Rubble	8.5	0
+Q069	Rubble	4.5	0
+Q070	Rubble	10.1	0
+Q071	Rubble	10.9	0
+Q072	Rubble	7.5	0
+Q073	Rubble	7.5	0
+Q074	Rubble	4.7	1
+Q075	Rubble	14.2	0
+Q076	Rubble	9	0
+Q077	Rubble	5.5	1
+Q078	Rubble	6.3	6
+Q079	Rubble	6.7	0
+Q080	Rubble	4.9	11
+Q081	Sand	2.7	0
+Q082	Sand	8.5	0
+Q083	Sand	8.6	0
+Q084	Sand	5.1	0
+Q085	Sand	12.6	0
+Q086	Sand	7.4	0
+Q087	Sand	4.5	0
+Q088	Sand	10.4	0
+Q089	Sand	12.6	0
+Q090	Sand	4.9	0
+Q091	Sand	6.8	0
+Q092	Sand	11.9	0
+Q093	Sand	2.2	0
+Q094	Sand	8.2	0
+Q095	Sand	12.5	0
+Q096	Sand	5.1	1
+Q097	Sand	12	1
+Q098	Sand	4.5	0
+Q099	Sand	9.6	0
+Q100	Sand	4.9	1
+Q101	Sand	12.2	0
+Q102	Sand	10.8	4
+Q103	Sand	7.3	2
+Q104	Sand	7.3	0
+Q105	Sand	4.7	0
+Q106	Sand	5.4	4
+Q107	Sand	11	0
+Q108	Sand	11.6	0
+Q109	Sand	9.3	0
+Q110	Sand	3.9	0
+Q111	Sand	11.2	0
+Q112	Sand	3.2	0
+Q113	Sand	7.7	0
+Q114	Sand	12.7	0
+Q115	Sand	10.7	0
+Q116	Sand	5.9	0
+Q117	Sand	14.1	0
+Q118	Sand	7.8	3
+Q119	Sand	8.8	0
+Q120	Sand	5.2	0
+")
+rd43 <- function(f) read.csv(text = f, check.names = FALSE, stringsAsFactors = FALSE, colClasses = "character")
+## Multiple-site beta diversity partitioning (Baselga 2010, 2013), formulas as betapart::beta.multi and beta.multi.abund
+MBP <- "Biology Toolkit: beta-diversity partitioning"
+bp_multi <- function(X) {
+  P <- (X > 0) * 1; sh <- P %*% t(P); ns <- abs(sweep(sh, 2, diag(sh))); lt <- lower.tri(sh)
+  mn <- sum(pmin(ns, t(ns))[lt]); mx <- sum(pmax(ns, t(ns))[lt]); a <- sum(diag(sh)) - sum(colSums(P) > 0)
+  n <- nrow(X); A <- B <- matrix(0, n, n); for (i in 1:n) for (j in 1:n) { A[i, j] <- sum(pmin(X[i, ], X[j, ])); B[i, j] <- sum(X[i, ]) - A[i, j] }
+  amn <- sum(pmin(B, t(B))[lt]); amx <- sum(pmax(B, t(B))[lt]); Ash <- sum(X) - sum(apply(X, 2, max))
+  c(sor = (mn + mx) / (mn + mx + 2 * a), sim = mn / (mn + a), sne = (a / (mn + a)) * ((mx - mn) / (2 * a + mx + mn)),
+    jac = (mn + mx) / (mn + mx + a), jtu = 2 * mn / (2 * mn + a), jne = (a / (2 * mn + a)) * ((mx - mn) / (a + mx + mn)),
+    bray = (amn + amx) / (amn + amx + 2 * Ash), bal = amn / (amn + Ash), gra = (Ash / (amn + Ash)) * ((amx - amn) / (2 * Ash + amx + amn)))
+}
+for (k in c("islands", "plants", "reef")) {
+  cm <- rd43(TXT43[[paste0(k, "_comm")]]); X <- as.matrix(sapply(cm[, -1], as.numeric)); b <- bp_multi(X)
+  add(paste0("c43_beta_", k), MBP, paste("Multiple-site beta diversity (Sorensen, Jaccard, Bray-Curtis):", c(islands = "birds on 12 islands", plants = "plants in forest, grassland and wetland plots", reef = "fish in three reef zones")[[k]]),
+    list(kind = "beta", X = unname(X)), list(bp = num(b)), "Formulas of betapart::beta.multi and beta.multi.abund (Baselga 2010, 2013), written out in base R")
+}
+## Goodness of fit of the CJS model: U-CARE tests 3.SR, 3.SM, 2.CT, 2.CL (as R2ucare), per group and summed
+MGF <- "Biology Toolkit: CJS goodness of fit (U-CARE)"
+uc_test <- function(M, two = FALSE) {
+  rs <- rowSums(M); cs <- colSums(M); keepr <- rs > 0; keepc <- cs > 0
+  df <- if (any(keepr) && any(keepc)) (sum(keepr) - 1) * (sum(keepc) - 1) else 0
+  if (df <= 0) return(c(stat = 0, p = 0, df = 0, signed = 0, done = 0))
+  S <- M[keepr, keepc, drop = FALSE]; E <- outer(rowSums(S), colSums(S)) / sum(S)
+  if (any(E < 2)) { p <- fisher.test(S)$p.value; if (1 - p < 1e-15) p <- 1; st <- round(qchisq(1 - p, if (two) 1 else df), 3); p <- round(p, 3) }
+  else { st <- round(sum((S - E)^2 / E), 3); p <- round(pchisq(sum((S - E)^2 / E), df, lower.tail = FALSE), 3) }
+  c(stat = st, p = p, df = if (two) 1 else df, signed = if (two) round(sign(S[1, 1] - E[1, 1]) * sqrt(st), 3) else 0, done = 1)
+}
+uc_pool <- function(M) {          # pool the last columns of a 2 x k table until all expected values are >= 2
+  tr <- FALSE; if (nrow(M) > 2) { M <- t(M); tr <- TRUE }
+  if (ncol(M) <= 2) return(if (tr) t(M) else M)
+  N <- sum(M); if (N == 0) return(matrix(0, 2, 2))
+  low <- function(A) any(outer(rowSums(A), colSums(A)) / N < 2); flip <- FALSE
+  while (low(M)) { k <- ncol(M); if (k == 2) break
+    M[, k - 1] <- M[, k - 1] + M[, k]; M <- M[, 1:(k - 1), drop = FALSE]
+    if (colSums(M)[1] < colSums(M)[ncol(M)]) { M <- M[, ncol(M):1, drop = FALSE]; flip <- !flip } }
+  if (flip) M <- M[, ncol(M):1, drop = FALSE]
+  if (tr) t(M) else M
+}
+uc_gof <- function(X) {
+  n <- nrow(X); K <- ncol(X)
+  m <- matrix(0, K - 1, K - 1)                      # m-array: released at i, next seen at j
+  for (r in 1:n) { d <- which(X[r, ] == 1); if (length(d) > 1) for (t in 2:length(d)) m[d[t - 1], d[t] - 1] <- m[d[t - 1], d[t] - 1] + 1 }
+  sr <- sm <- NULL; before <- rep(0, n); after <- rowSums(X) - X[, 1]
+  for (j in 2:(K - 1)) {
+    before <- before + X[, j - 1]; after <- after - X[, j]; seen <- which(X[, j] == 1)
+    T3 <- matrix(0, 2, 2); for (i in seen) T3[if (before[i] > 0) 1 else 2, if (after[i] > 0) 1 else 2] <- T3[if (before[i] > 0) 1 else 2, if (after[i] > 0) 1 else 2] + 1
+    sr <- rbind(sr, if (length(seen) && all(rowSums(T3) > 0) && all(colSums(T3) > 0)) uc_test(T3, TRUE) else c(stat = 0, p = 0, df = 0, signed = 0, done = 0))
+    again <- seen[after[seen] > 0]; U <- c(stat = 0, p = 0, df = 0, signed = 0, done = 0)
+    if (length(again)) { W <- matrix(0, 2, K - j); for (i in again) { t1 <- which(X[i, (j + 1):K] == 1)[1]; W[if (before[i] > 0) 1 else 2, t1] <- W[if (before[i] > 0) 1 else 2, t1] + 1 }
+      W <- uc_pool(W); if (any(W > 0) && (sum(rowSums(W) > 0) - 1) * (sum(colSums(W) > 0) - 1) > 0) U <- uc_test(W) }
+    sm <- rbind(sm, U) }
+  km1 <- K - 1; ct <- cl <- NULL
+  for (i in 2:(km1 - 1)) { rw <- 1:(i - 1); cc <- (i + 1):km1
+    T2 <- matrix(c(sum(m[rw, i]), sum(m[rw, cc]), m[i, i], sum(m[i, cc])), 2, 2, byrow = TRUE)
+    ct <- rbind(ct, if (all(rowSums(T2) > 0) && all(colSums(T2) > 0)) uc_test(T2, TRUE) else c(stat = 0, p = 0, df = 0, signed = 0, done = 0)) }
+  if (km1 - 2 >= 2) for (i in 2:(km1 - 2)) { rw <- 1:(i - 1); cc <- (i + 1):km1
+    T2 <- rbind(colSums(m[rw, cc, drop = FALSE]), m[i, cc]); T2 <- uc_pool(T2)
+    cl <- rbind(cl, if (any(T2 > 0) && (sum(rowSums(T2) > 0) - 1) * (sum(colSums(T2) > 0) - 1) > 0) uc_test(T2) else c(stat = 0, p = 0, df = 0, signed = 0, done = 0)) }
+  comp <- function(A, dfcol) c(stat = round(sum(A[, "stat"]), 3), df = sum(A[, dfcol]))
+  out <- rbind(sr = comp(sr, "done"), sm = comp(sm, "df"), ct = comp(ct, "done"), cl = if (is.null(cl)) c(stat = 0, df = 0) else comp(cl, "df"))
+  list(components = out, total = c(stat = round(sum(out[, "stat"]), 3), df = sum(out[, "df"])),
+       signed_sr = round(sum(sr[, "signed"]) / sqrt(nrow(sr)), 3), signed_ct = round(sum(ct[, "signed"]) / sqrt(nrow(ct)), 3))
+}
+hist_of <- function(d) { h <- d[[2]]; T <- nchar(h[1]); f <- regexpr("1", h); keep <- f > 0 & f < T; list(h = h[keep], g = d[[3]][keep]) }
+for (k in c("dipper", "mice")) for (byg in c(TRUE, FALSE)) {
+  dd <- if (k == "dipper") read.csv(text = TXT43[["dipper"]], colClasses = "character") else { x <- read.csv(text = TXT43[["mice"]], colClasses = "character"); x[, c(1, 2, 3)] }
+  if (k == "dipper") dd <- data.frame(id = seq_len(nrow(dd)), h = dd$ch, g = dd$sex, stringsAsFactors = FALSE)
+  hh <- hist_of(dd); g <- if (byg) hh$g else rep("", length(hh$h)); H <- do.call(rbind, lapply(strsplit(hh$h, ""), as.integer))
+  res <- lapply(unique(g), function(l) uc_gof(H[g == l, , drop = FALSE])); comp <- Reduce(`+`, lapply(res, function(x) x$components)); tot <- Reduce(`+`, lapply(res, function(x) x$total))
+  add(paste0("c43_gof_", k, if (byg) "_sex" else "_pooled"), MGF, paste("U-CARE tests,", if (k == "dipper") "European dipper (Lebreton et al. 1992)" else "wood mice example", if (byg) "by sex, summed" else "pooled"),
+    list(kind = "gof", ch = hh$h, group = if (byg) hh$g else rep("", length(hh$h))),
+    list(gf_stat = num(round(comp[, "stat"], 3)), gf_df = num(comp[, "df"]), gf_total = num(round(tot[["stat"]], 3)), gf_chat = num(tot[["stat"]] / tot[["df"]])),
+    "Independent base-R implementation following R2ucare (Gimenez et al. 2018): Pearson chi-square, Fisher's exact test when an expected value < 2")
+}
+## Jolly-Seber, POPAN parameterisation (Schwarz & Arnason 1996), maximum likelihood with optim
+MPO <- "Biology Toolkit: Jolly-Seber (POPAN) population size"
+popan_fit <- function(H, phim, pm) {
+  Tn <- ncol(H); u <- nrow(H); tab <- table(apply(H, 1, paste, collapse = "")); hs <- lapply(strsplit(names(tab), ""), as.integer); nn <- as.numeric(tab)
+  ff <- sapply(hs, function(h) which(h == 1)[1]); ll_ <- sapply(hs, function(h) max(which(h == 1)))
+  split <- function(par) { k <- 0; take <- function(n) { v <- par[k + seq_len(n)]; k <<- k + n; v }
+    phi <- plogis(if (phim == "t") take(Tn - 1) else rep(take(1), Tn - 1))
+    if (pm == "t") { v <- plogis(take(Tn - 2)); p <- c(v[1], v, v[Tn - 2]) } else p <- rep(plogis(take(1)), Tn)
+    b <- take(Tn - 1); list(phi = phi, p = p, pent = c(1, exp(b)) / (1 + sum(exp(b))), f0 = exp(take(1))) }
+  nll <- function(par) { s <- split(par); phi <- s$phi; p <- s$p; N <- u + s$f0
+    psi <- numeric(Tn); psi[1] <- s$pent[1]; for (t in 1:(Tn - 1)) psi[t + 1] <- psi[t] * (1 - p[t]) * phi[t] + s$pent[t + 1]
+    chi <- rep(1, Tn); for (t in (Tn - 1):1) chi[t] <- (1 - phi[t]) + phi[t] * (1 - p[t + 1]) * chi[t + 1]
+    P0 <- sum(psi[-Tn] * (1 - p[-Tn]) * (1 - phi)) + psi[Tn] * (1 - p[Tn])
+    ll <- lgamma(N + 1) - lgamma(N - u + 1) + (N - u) * log(P0) - sum(lgamma(nn + 1))
+    for (k in seq_along(hs)) { h <- hs[[k]]; f <- ff[k]; l <- ll_[k]; lp <- log(psi[f]) + log(p[f])
+      if (l > f) for (t in f:(l - 1)) lp <- lp + log(phi[t]) + dbinom(h[t + 1], 1, p[t + 1], log = TRUE)
+      ll <- ll + nn[k] * (lp + log(chi[l])) }
+    if (is.finite(ll)) -ll else 1e300 }
+  K <- (if (phim == "t") Tn - 1 else 1) + (if (pm == "t") Tn - 2 else 1) + Tn
+  fit <- optim(c(rep(0, K - 1), log(max(1, u / 2))), nll, method = "BFGS", control = list(reltol = 1e-14, maxit = 10000))
+  for (r in 1:3) fit <- optim(fit$par, nll, method = if (r == 2) "Nelder-Mead" else "BFGS", control = list(reltol = 1e-14, maxit = 20000))
+  s <- split(fit$par); N <- u + s$f0; Nt <- N * s$pent[1]; for (t in 1:(Tn - 1)) Nt <- c(Nt, Nt[t] * s$phi[t] + N * s$pent[t + 1])
+  list(ll = -fit$value, N = N, Nt = Nt, phi = s$phi, p = s$p)
+}
+for (cs in list(c("toads", ".", "."), c("toads", "t", "."), c("mice", ".", "."), c("dipper", ".", "."))) {
+  k <- cs[1]; dd <- if (k == "dipper") { x <- read.csv(text = TXT43[["dipper"]], colClasses = "character"); data.frame(id = seq_len(nrow(x)), h = x$ch, g = x$sex) } else read.csv(text = TXT43[[k]], colClasses = "character")
+  h <- dd[[2]]; g <- dd[[3]]; keep <- grepl("1", h); h <- h[keep]; g <- g[keep]; gl <- unique(g)
+  fits <- lapply(gl, function(l) popan_fit(do.call(rbind, lapply(strsplit(h[g == l], ""), as.integer)), cs[2], cs[3]))
+  add(paste0("c43_popan_", k, "_", if (cs[2] == "t") "phit" else "phidot"), MPO, paste0("POPAN phi(", cs[2], ") p(", cs[3], ") pent(t), ", c(toads = "common toads at a breeding pond", mice = "wood mice", dipper = "European dipper")[[k]], ", by sex"),
+    list(kind = "popan", ch = h, group = g, phi = cs[2], p = cs[3]),
+    list(po_ll = sum(sapply(fits, function(x) x$ll)), po_N = num(sapply(fits, function(x) x$N)), po_Nt = num(unlist(lapply(fits, function(x) x$Nt))), po_phi = num(unlist(lapply(fits, function(x) x$phi))), po_p = num(sapply(fits, function(x) x$p[2]))),
+    "POPAN likelihood (Schwarz & Arnason 1996) written out in base R, maximised with optim (BFGS and Nelder-Mead)")
+}
+## Zero-inflated and hurdle count models (pscl)
+MZI <- "Statistics Lab: zero-inflated and hurdle count models"
+zd <- read.delim(text = TXT43[["reefjuv"]], stringsAsFactors = FALSE); zd$Substrate <- factor(zd$Substrate, levels = c("Live coral", "Rubble", "Sand"))
+for (k in c("zip", "zinb", "hp", "hnb")) {
+  for (zf in c("Substrate", "Substrate + Depth_m")) {
+    fo <- as.formula(paste("Juveniles ~ Substrate + Depth_m |", zf))
+    m <- if (k %in% c("zip", "zinb")) zeroinfl(fo, data = zd, dist = if (k == "zinb") "negbin" else "poisson", control = zeroinfl.control(reltol = 1e-14, maxit = 20000))
+         else hurdle(fo, data = zd, dist = if (k == "hnb") "negbin" else "poisson", zero.dist = "binomial", control = hurdle.control(reltol = 1e-14, maxit = 20000))
+    ref <- list(zi_count = num(coef(m, model = "count")), zi_zero = num(coef(m, model = "zero")), zi_se = num(sqrt(diag(vcov(m)))), zi_ll = as.numeric(logLik(m)))
+    if (k %in% c("zinb", "hnb")) ref$zi_theta <- m$theta
+    add(paste0("c43_zi_", k, if (zf == "Substrate") "_z1" else "_z2"), MZI, paste0(c(zip = "Zero-inflated Poisson", zinb = "Zero-inflated negative binomial", hp = "Hurdle Poisson", hnb = "Hurdle negative binomial")[[k]], ", juvenile reef fish per quadrat: Substrate + Depth | ", zf),
+      list(kind = "zi", model = k, y = zd$Juveniles, substrate = as.character(zd$Substrate), depth = zd$Depth_m, zeroDepth = zf != "Substrate"), ref, paste0("pscl::", if (k %in% c("zip", "zinb")) "zeroinfl" else "hurdle", " (reltol = 1e-14)"))
+  }
+}
 
 out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
             metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)

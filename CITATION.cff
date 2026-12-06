@@ -2,16 +2,16 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
 title: "FieldClass: an offline workspace for biology research and teaching"
-version: "1.42"
+version: "1.43"
 date-released: "2026-12-06"
 license: MIT
 doi: "10.5281/zenodo.24728987"
-repository-code: "https://github.com/shripkj-stack/fieldclass"
+repository-code: "https://github.com/GITHUB_USER/fieldclass"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24728987"
     description: "Zenodo archive (all versions)"
-abstract: "A single-file, offline web application for biology research and teaching: statistics (t-tests, ANOVA and GLMs to generalised linear mixed models with random slopes, power analysis) with a guided test choice, meta-analysis, community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA, indicator species, CCA and RDA), field-ecology methods including occupancy with imperfect detection and Cormack–Jolly–Seber survival, dose–response (LC50), survival curves, circular statistics, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (1148 checks in 225 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers."
+abstract: "A single-file, offline web application for biology research and teaching: statistics (t-tests, ANOVA and GLMs, including zero-inflated and hurdle count models, to generalised linear mixed models with random slopes, power analysis) with a guided test choice, meta-analysis, community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA, indicator species, CCA and RDA, beta-diversity partitioning), field-ecology methods including occupancy with imperfect detection, Cormack–Jolly–Seber survival with goodness-of-fit tests and Jolly–Seber population size, dose–response (LC50), survival curves, circular statistics, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (1223 checks in 244 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers."
 authors:
   - family-names: Jana
     given-names: Pathik Kr

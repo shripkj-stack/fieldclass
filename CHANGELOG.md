@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.43 — 2026-12-06
+Four methods, each checked against R, with new example data (all invented):
+- **Beta-diversity partitioning** (Biology Toolkit → Many sites, new *Beta diversity* tab): multiple-site Sørensen and Jaccard dissimilarity split into turnover and nestedness, and Bray–Curtis into balanced variation and abundance gradients (Baselga 2010, 2013); values within each group, resampled to equal numbers of sites, and the mean over pairs of sites. Formulas as the betapart package.
+- **Goodness of fit for survival models** (Mark–recapture → Cormack–Jolly–Seber): the U-CARE tests 3.SR (transience), 3.SM, 2.CT (trap-dependence) and 2.CL, run for each group and summed, and the overdispersion factor ĉ; when ĉ > 1, models are ranked by QAICc and standard errors are inflated by √ĉ (can be switched off). Matches R2ucare's conventions; dipper data: χ² = 21.338 (21 df) by sex.
+- **Population size of open populations: Jolly–Seber (POPAN)** (Mark–recapture, new card): superpopulation size N, animals present at each occasion and arrivals between occasions, with delta-method SEs; φ and p constant or time-varying, entry probabilities time-varying, compared by AICc; each group analysed separately (Schwarz & Arnason 1996).
+- **Zero-inflated and hurdle count models** (Statistics Lab → Linear models & GLMs): zero-inflated and hurdle Poisson and negative binomial models, with a choice of variables for the zero part; all six count models compared by AIC with the zeros each one expects; count-part rate ratios, zero-part odds ratios and predicted counts for each group. Matches pscl::zeroinfl and hurdle.
+- **New example data**: birds on 12 islands of different size (beta diversity), common toads at a breeding pond (POPAN), juvenile reef fish in quadrats with many zeros (zero-inflated models). The example workbook now has 59 sheets and 59 expected results.
+- **Validation**: 19 new reference cases (75 values); the Validation page now has 1223 checks in 244 cases, all agreeing with R. Each new analysis has an R script export and a methods paragraph with references.
+- User guide: new sections on beta diversity, goodness of fit and ĉ, Jolly–Seber population size and counts with many zeros, with “Try it” examples.
+
 ## 1.42 — 2026-12-06
 Five ecological methods, each checked against R, with example data from several groups of organisms (all invented):
 - **Indicator species (IndVal) and SIMPER** (Biology Toolkit → Many sites, new *Indicator species* tab): the group-equalised indicator value with specificity, fidelity and permutation p-values (Dufrêne & Legendre 1997; De Cáceres & Legendre 2009), and the species contributing most to the Bray–Curtis dissimilarity between groups. Matches indicspecies::multipatt(duleg = TRUE) and vegan::simper.

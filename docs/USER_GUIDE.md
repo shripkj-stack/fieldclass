@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.42)
+# FieldClass — User guide (version 1.43)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -237,6 +237,8 @@ For two or more factors, covariates, or count and yes/no responses when the unit
 
 Checks built in: for ANCOVA the page tests whether the slopes differ between groups; for Poisson and binomial models it measures **overdispersion** and offers the negative binomial in one click. Results agree with R’s lm, glm, MASS::glm.nb, car::Anova and emmeans (Statistical Validation page). 
 
+**Counts with many zeros.** Field counts often have more zeros than a Poisson or negative binomial model expects — quadrats of unsuitable habitat, sites the species never reached, surveys missed by chance (Martin et al. 2005). Choose a **zero-inflated** model (zeros from two sources: structural and chance) or a **hurdle** model (one process decides zero or not, another how many), each with a Poisson or negative binomial count part. Under the variable roles, tick which variables enter the zero part. The results compare all six count models by AIC with the number of zeros each expects, then give the count-part coefficients (rate ratios), the zero-part coefficients (odds ratios) and predicted counts for each group. Results agree with the pscl package (zeroinfl, hurdle). Try **Example with many zeros (reef fish)**. 
+
 ### Power & sample size
 
 **Statistics Lab → Power & sample size** answers “how many replicates do I need?” for two-group, paired and one-sample t-tests, one-way ANOVA, two proportions and correlation. Enter the smallest difference that matters biologically and the variability you expect (from a pilot study or the literature); choose whether to find the sample size, the power, or the smallest detectable effect. The power curve shows how power grows with sample size. The data-sheet designer links here with your number of treatment groups. 
@@ -315,9 +317,9 @@ Most tools accept pasted data (**Use example data** fills in an example and show
 | Diversity indices | Shannon, Simpson, evenness, Hill numbers, Chao1, ACE, Fisher’s α, Berger–Parker, Margalef, Menhinick, rarefied richness, dominance classes and frequency of occurrence for one sample |
 | Compare communities | two samples: Hutcheson’s t-test of Shannon diversity, Jaccard, Sørensen, Bray–Curtis, Morisita–Horn |
 | Rarefaction & extrapolation | Hill numbers (q = 0, 1, 2) compared at equal sample size and equal coverage, with bootstrap confidence intervals — the iNEXT method |
-| Multivariate | sites × species tables: cluster analysis, NMDS, PCoA, PCA, PERMANOVA, ANOSIM, PERMDISP, environmental fitting (envfit), indicator species (IndVal) and SIMPER, constrained ordination (CCA, RDA) with permutation tests |
+| Multivariate | sites × species tables: cluster analysis, NMDS, PCoA, PCA, PERMANOVA, ANOSIM, PERMDISP, environmental fitting (envfit), indicator species (IndVal) and SIMPER, constrained ordination (CCA, RDA) with permutation tests, beta-diversity partitioning (turnover and nestedness) |
 | Richness & accumulation | repeated surveys: Chao2, jackknife, bootstrap richness and species-accumulation curves |
-| Mark–recapture | Lincoln–Petersen/Chapman, Schnabel, Schumacher–Eschmeyer, removal (Carle & Strub, Zippin); open-population survival (Cormack–Jolly–Seber) |
+| Mark–recapture | Lincoln–Petersen/Chapman, Schnabel, Schumacher–Eschmeyer, removal (Carle & Strub, Zippin); open-population survival (Cormack–Jolly–Seber) with goodness-of-fit tests (U-CARE) and ĉ; open-population size and arrivals (Jolly–Seber, POPAN) |
 | Occupancy & detection | presence/absence from repeated visits: occupancy ψ and detection probability p, with site and visit covariates |
 | Population | growth rates, logistic projection, length–weight relationship, cohort life tables, growing degree-days |
 | Resource selection & niche | use vs availability (Neu, Manly, Ivlev), niche breadth and overlap |
@@ -369,7 +371,19 @@ When each site was surveyed two or more times in a season (bird point counts, fr
 
 ### Survival of marked animals (Cormack–Jolly–Seber)
 
-For animals marked and then recaptured or resighted on three or more occasions (ringed birds, tagged fish, marked insects, photo-identified mammals), the **Open population** card in Mark–recapture estimates apparent survival φ between occasions and recapture probability p. Paste one capture history per animal (e.g. `1011001`), optionally with a group such as sex. Models with constant, time-varying and group-specific φ and p are compared by AICc. “Apparent” survival includes permanent emigration. The method was checked against the classic European dipper data (Lebreton et al. 1992): φ = 0.560, p = 0.903.
+For animals marked and then recaptured or resighted on three or more occasions (ringed birds, tagged fish, marked insects, photo-identified mammals), the **Open population** card in Mark–recapture estimates apparent survival φ between occasions and recapture probability p. Paste one capture history per animal (e.g. `1011001`), optionally with a group such as sex. Models with constant, time-varying and group-specific φ and p are compared by AICc. “Apparent” survival includes permanent emigration. The method was checked against the classic European dipper data (Lebreton et al. 1992): φ = 0.560, p = 0.903. 
+
+### Beta diversity: turnover or nestedness?
+
+The **Beta diversity** tab in Many sites splits the difference in species composition among all sites into **turnover** (species replacing one another from site to site) and **nestedness** (poorer sites holding subsets of the species of richer ones) — Baselga (2010, 2013). It gives the multiple-site Sørensen (βSOR = βSIM + βSNE) and Jaccard values, the Bray–Curtis split into balanced variation and abundance gradients, the values within each group, and the mean over pairs of sites. When groups have different numbers of sites, they are also compared after resampling to the same number. Mostly turnover: conserve many sites, not only the richest; mostly nestedness: the richest sites hold most species. Try the example “Birds on 12 islands of different size”. The formulas are those of the betapart R package. 
+
+### Does the survival model fit? Goodness of fit and ĉ
+
+After fitting survival models (Cormack–Jolly–Seber), the **Goodness of fit (U-CARE tests)** card checks the assumptions behind them: TEST 3.SR (transients: newly marked animals less likely to be seen again), TEST 3.SM, TEST 2.CT (trap-dependence: being caught changes the chance of being caught next time) and TEST 2.CL (Pradel et al. 2005; Choquet et al. 2009). The tests are run for each group and summed, as in the R2ucare package (Gimenez et al. 2018). Their total χ²/df is the overdispersion factor **ĉ**. If ĉ is above 1, models are ranked by QAICc and standard errors are multiplied by √ĉ (Burnham & Anderson 2002); you can switch this off. If ĉ is above 3, look at which test is large (transients, trap-dependence): the model structure itself needs changing. 
+
+### How many animals used the site? Jolly–Seber (POPAN)
+
+The **Open population: size and arrivals** card in Mark–recapture uses the same capture histories (one per animal, optional group) to estimate the **superpopulation N** — all animals present at some time during the study, caught or not — together with the number present at each occasion, N(t), and the number arriving (births and immigrants) between occasions (Schwarz & Arnason 1996). Models with constant or time-varying survival φ and capture probability p, and time-varying entry pent, are compared by AICc; each group (such as sex) is analysed separately. Typical uses: amphibians at a breeding pond, butterflies or dragonflies over a flight season, turtles on a nesting beach, bats at a roost. Click **Use the histories from the survival box** to analyse the same animals. Try the common toad example.
 
 
 ## 10. Document Studio
