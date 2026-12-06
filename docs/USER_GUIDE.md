@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.41)
+# FieldClass — User guide (version 1.42)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -217,10 +217,12 @@ Example: *“Females at ponds were larger than those in paddy fields (31.1 vs 29
 
 Use a mixed model when observations are grouped — several females per pond, repeated bouts per female, plots in blocks. The grouping is a **random effect**; the factors you are interested in are **fixed effects**. 
 
-1. **Data:** choose a dataset in long format, or **Load example: damselfly oviposition**.
+1. **Data:** choose a dataset in long format, or **Load example: damselfly oviposition** (or **fish growth in 10 lakes** for random slopes).
 2. **Model:** the response; the distribution (Gaussian for measurements, Poisson or negative binomial for counts, binomial for yes/no or successes out of trials); an optional **offset** for observation effort (e.g. minutes watched); one or two random-intercept groupings (tick *nested* if, for example, female codes are reused in each pond); the fixed effects and an optional interaction.
 3. **Fit model**. The tabs show fixed effects, random effects (variances, ICC), effect plots, diagnostics, tests, model selection and a report.
 
+
+**Random slopes.** With one grouping variable you can also let the effect of a numeric predictor vary among its levels — for example the effect of temperature among sites, or the growth rate (length on age) among lakes: choose it under **Random slope**. The model becomes `(1 + x | group)`, with a correlated random intercept and slope as in lme4. The Random effects tab gives the SD of the slopes and the intercept–slope correlation, plots each level’s slope deviation, and **Compare with random intercept only** gives a likelihood-ratio test. A *singular* fit (correlation ±1 or a variance of 0) means the data cannot support the random slope. 
 
 **Diagnostics** include simulated (DHARMa-style) residuals with tests for uniformity, dispersion and zero-inflation — if a Poisson model is overdispersed, refit with the negative binomial. **Model selection** compares all combinations of the fixed effects by AICc with Akaike weights. 
 
@@ -306,16 +308,17 @@ In the question bank select MCQ or true/false questions and click **📱 Student
 
 *Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.* 
 
-Most tools accept pasted data (**Use example data** fills in an example and shows the format) or **Load from a Data Laboratory dataset**, and give an R script and methods text. **⤓ Example data (Excel)** downloads all the examples as one workbook, with the results you should get (see the Statistics Lab chapter).             
+Most tools accept pasted data (**Use example data** fills in an example and shows the format) or **Load from a Data Laboratory dataset**, and give an R script and methods text. **⤓ Example data (Excel)** downloads all the examples as one workbook, with the results you should get (see the Statistics Lab chapter).              
 
 | Tab | What it does |
 |---|---|
 | Diversity indices | Shannon, Simpson, evenness, Hill numbers, Chao1, ACE, Fisher’s α, Berger–Parker, Margalef, Menhinick, rarefied richness, dominance classes and frequency of occurrence for one sample |
 | Compare communities | two samples: Hutcheson’s t-test of Shannon diversity, Jaccard, Sørensen, Bray–Curtis, Morisita–Horn |
 | Rarefaction & extrapolation | Hill numbers (q = 0, 1, 2) compared at equal sample size and equal coverage, with bootstrap confidence intervals — the iNEXT method |
-| Multivariate | sites × species tables: cluster analysis, NMDS, PCoA, PCA, PERMANOVA, ANOSIM, PERMDISP, environmental fitting (envfit) |
+| Multivariate | sites × species tables: cluster analysis, NMDS, PCoA, PCA, PERMANOVA, ANOSIM, PERMDISP, environmental fitting (envfit), indicator species (IndVal) and SIMPER, constrained ordination (CCA, RDA) with permutation tests |
 | Richness & accumulation | repeated surveys: Chao2, jackknife, bootstrap richness and species-accumulation curves |
-| Mark–recapture | Lincoln–Petersen/Chapman, Schnabel, Schumacher–Eschmeyer, removal (Carle & Strub, Zippin) |
+| Mark–recapture | Lincoln–Petersen/Chapman, Schnabel, Schumacher–Eschmeyer, removal (Carle & Strub, Zippin); open-population survival (Cormack–Jolly–Seber) |
+| Occupancy & detection | presence/absence from repeated visits: occupancy ψ and detection probability p, with site and visit covariates |
 | Population | growth rates, logistic projection, length–weight relationship, cohort life tables, growing degree-days |
 | Resource selection & niche | use vs availability (Neu, Manly, Ivlev), niche breadth and overlap |
 | Spatial dispersion | random, clumped or regular pattern from quadrat counts |
@@ -350,7 +353,23 @@ Times of day (hh:mm), compass directions, months or days of the year are circula
 
 ### Distance decay (Mantel test)
 
-Paste a site × species table and a table of site coordinates (or environmental variables). The Mantel test correlates the community dissimilarity (Bray–Curtis, Jaccard, Sørensen…) with the geographic distance (great-circle km from latitude/longitude) and tests it by permutation; the distance-decay plot shows similarity against distance.
+Paste a site × species table and a table of site coordinates (or environmental variables). The Mantel test correlates the community dissimilarity (Bray–Curtis, Jaccard, Sørensen…) with the geographic distance (great-circle km from latitude/longitude) and tests it by permutation; the distance-decay plot shows similarity against distance. 
+
+### Indicator species and SIMPER
+
+In **Many sites**, choose **Group sites by** (e.g. Habitat or Zone) and run. The **Indicator species** tab lists, for each species, the group it characterises: its **IndVal** (0–1) combines *specificity* A (how concentrated its abundance is in that group) and *fidelity* B (the share of the group’s sites where it occurs), with a permutation p-value (Dufrêne & Legendre 1997; De Cáceres & Legendre 2009). **SIMPER** shows which species contribute most to the Bray–Curtis dissimilarity between each pair of groups. Try the plant example (forest, grassland and wetland plots) or the reef-fish example. 
+
+### Constrained ordination: CCA and RDA
+
+When the Site information table has numeric environmental variables (soil pH, moisture, depth, canopy or coral cover…), the **CCA / RDA** tab shows how much of the community variation they explain together, tests the whole model and each variable’s *marginal* (unique) effect by permutation, gives variance inflation factors (above 10 = variables too correlated: drop one), and draws a triplot. **CCA** (unimodal responses, raw abundances) suits long gradients; **RDA** (linear) is used with Hellinger-transformed counts or with measurements. Results reproduce vegan’s cca(), rda() and anova(). 
+
+### Occupancy with imperfect detection
+
+When each site was surveyed two or more times in a season (bird point counts, frog call surveys, camera traps, plant or insect searches), a species that was not recorded may still be present. **Occupancy & detection** estimates the true occupancy ψ and the detection probability p per visit (MacKenzie et al. 2002). Paste one row per site with 1/0 for each visit (leave a cell empty if that visit was not made); optionally a site covariate (habitat, measured once) for ψ and a visit covariate (temperature, time of day) for p. The tool fits all combinations, ranks them by AIC, and reports ψ, p, the naive occupancy and the chance of detecting the species at least once with your number of visits — if it is below about 85%, plan more visits. 
+
+### Survival of marked animals (Cormack–Jolly–Seber)
+
+For animals marked and then recaptured or resighted on three or more occasions (ringed birds, tagged fish, marked insects, photo-identified mammals), the **Open population** card in Mark–recapture estimates apparent survival φ between occasions and recapture probability p. Paste one capture history per animal (e.g. `1011001`), optionally with a group such as sex. Models with constant, time-varying and group-specific φ and p are compared by AICc. “Apparent” survival includes permanent emigration. The method was checked against the classic European dipper data (Lebreton et al. 1992): φ = 0.560, p = 0.903.
 
 
 ## 10. Document Studio

@@ -798,6 +798,1045 @@ data(mite, package = "vegan"); data(mite.xy, package = "vegan"); sp <- as.matrix
 for (k in list(c("bray", "pearson"), c("bray", "spearman"), c("jaccard", "pearson"))) { r <- mantel(vegdist(sp, k[1]), dist(xy), method = k[2], permutations = 99)$statistic
   add(paste0("c40_mt_", k[1], "_", k[2]), MMT, sprintf("Mantel r: %s dissimilarity vs Euclidean distance (%s), mite data", k[1], k[2]), list(kind = "mantel", A = lapply(seq_len(nrow(sp)), function(i) sp[i, ]), B = lapply(seq_len(nrow(xy)), function(i) xy[i, ]), dA = k[1], method = k[2]), list(mt_r = unname(r)), "R vegan::mantel (statistic)") }
 
+## ---- Added analyses (v1.42): indicator species, SIMPER, CCA/RDA, random slopes, occupancy, Cormack-Jolly-Seber ----
+suppressPackageStartupMessages({ library(vegan); library(lme4); library(lmerTest); library(glmmTMB) })
+TXT <- list(
+  plants_comm = "Site,Shorea robusta,Syzygium cumini,Terminalia arjuna,Lantana camara,Chromolaena odorata,Cynodon dactylon,Imperata cylindrica,Desmodium triflorum,Typha domingensis,Ipomoea aquatica,Cyperus rotundus,Nymphaea nouchali
+Forest 1,19,25,9,56,19,0,0,0,0,0,0,0
+Forest 2,30,24,8,32,33,0,0,0,0,1,2,0
+Forest 3,22,5,11,7,6,0,0,0,0,0,0,0
+Forest 4,32,11,13,17,25,0,0,0,0,1,1,0
+Forest 5,11,1,15,30,1,0,0,0,0,0,0,0
+Grassland 1,0,0,2,16,7,30,35,3,0,0,26,0
+Grassland 2,0,0,0,24,20,19,21,7,1,1,11,0
+Grassland 3,0,0,1,4,4,9,79,8,0,0,0,0
+Grassland 4,0,2,1,15,6,111,16,16,0,0,5,0
+Grassland 5,0,1,2,11,16,62,2,3,0,2,8,0
+Wetland 1,2,7,20,10,10,15,5,26,16,25,27,9
+Wetland 2,1,12,6,24,22,8,8,4,21,50,10,0
+Wetland 3,0,5,1,10,9,12,7,11,1,21,4,5
+Wetland 4,0,1,12,13,9,15,8,0,16,20,31,5
+Wetland 5,3,0,5,3,5,21,1,4,25,6,10,3",
+  plants_info = "Site,Habitat,Soil_moisture_pct,Soil_pH,Canopy_cover_pct
+Forest 1,Forest,34,5.2,88
+Forest 2,Forest,38,4.8,61
+Forest 3,Forest,33,5.5,78
+Forest 4,Forest,27,6.0,88
+Forest 5,Forest,32,6.1,84
+Grassland 1,Grassland,19,6.8,0
+Grassland 2,Grassland,30,6.6,7
+Grassland 3,Grassland,20,7.2,7
+Grassland 4,Grassland,21,6.4,12
+Grassland 5,Grassland,26,6.8,11
+Wetland 1,Wetland,92,6.8,11
+Wetland 2,Wetland,59,7.2,32
+Wetland 3,Wetland,67,6.7,7
+Wetland 4,Wetland,75,7.3,25
+Wetland 5,Wetland,61,7.1,19",
+  reef_comm = "Site,Abudefduf vaigiensis,Acanthurus triostegus,Thalassoma lunare,Dascyllus aruanus,Chaetodon trifascialis,Pomacentrus moluccensis,Chromis viridis,Ctenochaetus striatus,Scarus ghobban,Lutjanus kasmira,Pseudanthias squamipinnis,Parupeneus barberinus
+Flat 1,24,29,12,0,0,1,7,1,0,0,0,10
+Flat 2,17,70,29,0,0,1,0,9,0,0,0,5
+Flat 3,25,39,11,0,0,0,0,4,3,0,0,3
+Flat 4,30,27,1,0,0,0,0,2,3,1,0,0
+Flat 5,0,46,19,0,1,0,1,0,3,0,0,0
+Crest 1,6,8,12,3,9,44,62,7,7,1,0,0
+Crest 2,3,6,22,91,1,10,86,4,4,1,3,9
+Crest 3,1,0,13,29,13,6,44,15,1,1,19,2
+Crest 4,2,6,35,19,13,16,125,26,16,1,5,1
+Crest 5,5,12,8,39,3,5,44,22,0,1,3,0
+Slope 1,0,0,2,0,3,8,28,30,5,15,36,3
+Slope 2,0,0,4,0,2,52,60,13,9,5,21,7
+Slope 3,0,0,5,6,11,6,10,38,2,62,17,15
+Slope 4,2,4,7,17,6,10,11,7,22,5,14,4
+Slope 5,10,10,4,0,0,0,5,13,9,0,0,4",
+  reef_info = "Site,Zone,Depth_m,Coral_cover_pct,Rugosity
+Flat 1,Reef flat,1.4,24,1.40
+Flat 2,Reef flat,0.9,12,1.48
+Flat 3,Reef flat,1.2,8,1.37
+Flat 4,Reef flat,1.8,7,1.34
+Flat 5,Reef flat,2.0,26,1.40
+Crest 1,Reef crest,2.8,52,1.73
+Crest 2,Reef crest,4.2,59,2.16
+Crest 3,Reef crest,7.9,65,1.77
+Crest 4,Reef crest,5.6,58,1.83
+Crest 5,Reef crest,5.2,59,1.79
+Slope 1,Reef slope,10.5,30,1.75
+Slope 2,Reef slope,14.0,39,1.76
+Slope 3,Reef slope,12.2,45,1.69
+Slope 4,Reef slope,8.1,53,1.48
+Slope 5,Reef slope,6.1,22,1.35",
+  fish = "Lake,Fish,Sex,Age,Length
+Lake 1,F1,Female,3,18.0
+Lake 1,F2,Male,1,12.3
+Lake 1,F3,Female,6,35.6
+Lake 1,F4,Male,1,13.6
+Lake 1,F5,Female,6,32.7
+Lake 1,F6,Male,4,25.3
+Lake 1,F7,Female,0,8.0
+Lake 1,F8,Male,0,7.5
+Lake 1,F9,Female,3,24.8
+Lake 1,F10,Male,0,7.5
+Lake 1,F11,Female,1,14.1
+Lake 1,F12,Male,4,27.9
+Lake 2,F13,Female,5,29.7
+Lake 2,F14,Male,1,9.8
+Lake 2,F15,Female,4,25.4
+Lake 2,F16,Male,2,16.4
+Lake 2,F17,Female,7,32.8
+Lake 2,F18,Male,7,37.0
+Lake 2,F19,Female,1,15.0
+Lake 2,F20,Male,4,20.7
+Lake 2,F21,Female,7,34.1
+Lake 2,F22,Male,6,30.9
+Lake 2,F23,Female,5,26.8
+Lake 2,F24,Male,5,27.7
+Lake 3,F25,Female,3,20.5
+Lake 3,F26,Male,3,17.2
+Lake 3,F27,Female,4,22.4
+Lake 3,F28,Male,7,32.2
+Lake 3,F29,Female,3,21.9
+Lake 3,F30,Male,4,24.9
+Lake 3,F31,Female,3,17.7
+Lake 3,F32,Male,4,21.2
+Lake 3,F33,Female,3,21.5
+Lake 3,F34,Male,5,22.2
+Lake 3,F35,Female,4,22.6
+Lake 3,F36,Male,5,25.8
+Lake 4,F37,Female,6,39.2
+Lake 4,F38,Male,6,38.7
+Lake 4,F39,Female,3,25.6
+Lake 4,F40,Male,7,44.0
+Lake 4,F41,Female,4,29.6
+Lake 4,F42,Male,7,42.2
+Lake 4,F43,Female,7,45.1
+Lake 4,F44,Male,4,28.4
+Lake 4,F45,Female,2,22.2
+Lake 4,F46,Male,1,15.4
+Lake 4,F47,Female,4,30.0
+Lake 4,F48,Male,1,15.4
+Lake 5,F49,Female,6,28.4
+Lake 5,F50,Male,4,19.9
+Lake 5,F51,Female,3,20.5
+Lake 5,F52,Male,2,15.0
+Lake 5,F53,Female,3,21.4
+Lake 5,F54,Male,6,35.1
+Lake 5,F55,Female,0,8.9
+Lake 5,F56,Male,0,8.5
+Lake 5,F57,Female,5,28.5
+Lake 5,F58,Male,2,17.7
+Lake 5,F59,Female,6,31.3
+Lake 5,F60,Male,0,9.3
+Lake 6,F61,Female,6,36.6
+Lake 6,F62,Male,7,38.1
+Lake 6,F63,Female,7,42.4
+Lake 6,F64,Male,1,13.1
+Lake 6,F65,Female,3,22.7
+Lake 6,F66,Male,7,38.6
+Lake 6,F67,Female,2,17.8
+Lake 6,F68,Male,0,4.5
+Lake 6,F69,Female,4,24.9
+Lake 6,F70,Male,6,36.0
+Lake 6,F71,Female,5,27.5
+Lake 6,F72,Male,6,36.9
+Lake 7,F73,Female,3,22.4
+Lake 7,F74,Male,2,18.5
+Lake 7,F75,Female,2,16.4
+Lake 7,F76,Male,7,32.7
+Lake 7,F77,Female,6,30.2
+Lake 7,F78,Male,4,20.9
+Lake 7,F79,Female,7,36.1
+Lake 7,F80,Male,2,14.7
+Lake 7,F81,Female,1,12.9
+Lake 7,F82,Male,2,14.2
+Lake 7,F83,Female,0,8.3
+Lake 7,F84,Male,7,30.8
+Lake 8,F85,Female,1,13.4
+Lake 8,F86,Male,3,22.8
+Lake 8,F87,Female,1,13.8
+Lake 8,F88,Male,4,26.8
+Lake 8,F89,Female,4,25.6
+Lake 8,F90,Male,7,39.5
+Lake 8,F91,Female,5,35.9
+Lake 8,F92,Male,2,17.0
+Lake 8,F93,Female,6,35.3
+Lake 8,F94,Male,6,37.2
+Lake 8,F95,Female,5,35.4
+Lake 8,F96,Male,5,29.2
+Lake 9,F97,Female,3,20.5
+Lake 9,F98,Male,5,28.7
+Lake 9,F99,Female,3,20.9
+Lake 9,F100,Male,2,17.5
+Lake 9,F101,Female,1,13.1
+Lake 9,F102,Male,7,32.3
+Lake 9,F103,Female,6,34.6
+Lake 9,F104,Male,3,20.2
+Lake 9,F105,Female,1,15.8
+Lake 9,F106,Male,5,27.8
+Lake 9,F107,Female,3,21.1
+Lake 9,F108,Male,5,26.9
+Lake 10,F109,Female,2,18.6
+Lake 10,F110,Male,0,10.8
+Lake 10,F111,Female,1,12.6
+Lake 10,F112,Male,0,13.7
+Lake 10,F113,Female,3,22.3
+Lake 10,F114,Male,0,11.6
+Lake 10,F115,Female,2,18.9
+Lake 10,F116,Male,2,18.6
+Lake 10,F117,Female,5,27.3
+Lake 10,F118,Male,1,16.2
+Lake 10,F119,Female,7,30.1
+Lake 10,F120,Male,1,17.3
+",
+  birds = "Site,Temp,Count,Present
+S1,-1.92,2,0
+S1,-0.23,1,0
+S1,1.04,1,1
+S1,-1.28,0,1
+S1,0.53,1,1
+S1,0.96,1,1
+S1,-0.25,2,1
+S1,0.6,2,1
+S1,0.63,8,0
+S1,-0.3,0,0
+S2,-1.78,3,0
+S2,-0.2,2,0
+S2,-0.49,1,1
+S2,2.11,1,0
+S2,-0.82,1,0
+S2,0.19,3,1
+S2,0.8,1,0
+S2,1.02,0,0
+S2,-1.13,0,0
+S2,-1.92,1,0
+S3,-0.72,8,0
+S3,-0.17,0,0
+S3,0.82,6,0
+S3,0.58,2,1
+S3,0.29,3,0
+S3,-1.56,4,0
+S3,0.26,2,1
+S3,-0.94,3,1
+S3,0.7,4,0
+S3,-1.52,1,1
+S4,-0.26,1,1
+S4,0.57,4,0
+S4,1.73,1,0
+S4,-0.39,6,1
+S4,1.54,2,1
+S4,-1.17,1,1
+S4,0.64,0,1
+S4,1.18,6,1
+S4,0.28,2,1
+S4,-0.22,3,0
+S5,-0.31,1,1
+S5,1.64,1,0
+S5,-0.04,1,0
+S5,2.64,2,0
+S5,1.93,2,1
+S5,0.53,2,0
+S5,-0.64,0,1
+S5,1.05,1,0
+S5,1.61,3,1
+S5,-0.13,2,0
+S6,-0.12,3,1
+S6,-0.1,2,0
+S6,0.61,0,0
+S6,-2.36,2,0
+S6,0.35,0,0
+S6,-0.21,0,0
+S6,-0.04,2,0
+S6,-0.42,1,0
+S6,-1.42,1,0
+S6,-1.66,2,0
+S7,-0.18,1,0
+S7,-1.52,2,0
+S7,1.35,1,1
+S7,1.08,3,1
+S7,2.39,3,1
+S7,0.68,2,1
+S7,0.79,2,0
+S7,-2.08,1,0
+S7,-0.74,4,0
+S7,0.73,3,0
+S8,-0.75,2,0
+S8,0.47,5,1
+S8,0.6,6,0
+S8,0.49,2,0
+S8,1.08,2,1
+S8,1.1,9,1
+S8,0.56,3,1
+S8,-0.18,1,1
+S8,0.29,1,0
+S8,1.32,5,1
+S9,0.48,1,1
+S9,0.83,3,1
+S9,-1.42,1,0
+S9,-0.16,2,0
+S9,-1.4,0,0
+S9,-1.07,0,0
+S9,-0.12,2,0
+S9,0.47,2,0
+S9,-0.03,2,1
+S9,-1.74,0,0
+S10,1.21,6,1
+S10,-0.76,0,1
+S10,-1.2,2,0
+S10,-0.28,1,1
+S10,-1.14,5,0
+S10,0.15,4,0
+S10,-0.19,3,1
+S10,-0.13,2,0
+S10,2.04,4,1
+S10,0.97,4,1
+S11,1.88,7,1
+S11,-0.73,5,1
+S11,-0.26,7,1
+S11,1.2,3,1
+S11,-0.74,1,1
+S11,0.31,3,1
+S11,-1.15,1,1
+S11,-0.03,5,1
+S11,-2.1,3,0
+S11,0.26,0,0
+S12,-0.92,1,1
+S12,0.88,1,0
+S12,-0.64,1,1
+S12,0.5,12,0
+S12,-1.73,0,0
+S12,-1.46,3,1
+S12,1.15,4,1
+S12,0.26,0,0
+S12,0.99,0,1
+S12,-1.17,2,1
+",
+  dipper = "\"ch\",\"sex\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Female\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000001\",\"Male\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Female\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000010\",\"Male\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Female\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000011\",\"Male\"
+\"0000100\",\"Female\"
+\"0000100\",\"Female\"
+\"0000100\",\"Female\"
+\"0000100\",\"Female\"
+\"0000100\",\"Female\"
+\"0000100\",\"Female\"
+\"0000100\",\"Female\"
+\"0000100\",\"Male\"
+\"0000100\",\"Male\"
+\"0000100\",\"Male\"
+\"0000100\",\"Male\"
+\"0000100\",\"Male\"
+\"0000100\",\"Male\"
+\"0000100\",\"Male\"
+\"0000100\",\"Male\"
+\"0000100\",\"Male\"
+\"0000110\",\"Female\"
+\"0000110\",\"Female\"
+\"0000110\",\"Female\"
+\"0000110\",\"Female\"
+\"0000110\",\"Female\"
+\"0000110\",\"Female\"
+\"0000110\",\"Male\"
+\"0000110\",\"Male\"
+\"0000110\",\"Male\"
+\"0000111\",\"Female\"
+\"0000111\",\"Female\"
+\"0000111\",\"Female\"
+\"0000111\",\"Female\"
+\"0000111\",\"Female\"
+\"0000111\",\"Female\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0000111\",\"Male\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Female\"
+\"0001000\",\"Male\"
+\"0001000\",\"Male\"
+\"0001000\",\"Male\"
+\"0001000\",\"Male\"
+\"0001000\",\"Male\"
+\"0001000\",\"Male\"
+\"0001001\",\"Female\"
+\"0001001\",\"Male\"
+\"0001011\",\"Female\"
+\"0001100\",\"Female\"
+\"0001100\",\"Female\"
+\"0001100\",\"Female\"
+\"0001100\",\"Female\"
+\"0001100\",\"Female\"
+\"0001100\",\"Male\"
+\"0001100\",\"Male\"
+\"0001100\",\"Male\"
+\"0001100\",\"Male\"
+\"0001100\",\"Male\"
+\"0001100\",\"Male\"
+\"0001110\",\"Female\"
+\"0001110\",\"Female\"
+\"0001110\",\"Female\"
+\"0001110\",\"Female\"
+\"0001110\",\"Male\"
+\"0001110\",\"Male\"
+\"0001110\",\"Male\"
+\"0001111\",\"Female\"
+\"0001111\",\"Female\"
+\"0001111\",\"Male\"
+\"0001111\",\"Male\"
+\"0001111\",\"Male\"
+\"0001111\",\"Male\"
+\"0001111\",\"Male\"
+\"0001111\",\"Male\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Female\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010000\",\"Male\"
+\"0010110\",\"Male\"
+\"0011000\",\"Female\"
+\"0011000\",\"Female\"
+\"0011000\",\"Female\"
+\"0011000\",\"Female\"
+\"0011000\",\"Male\"
+\"0011000\",\"Male\"
+\"0011000\",\"Male\"
+\"0011000\",\"Male\"
+\"0011000\",\"Male\"
+\"0011000\",\"Male\"
+\"0011000\",\"Male\"
+\"0011000\",\"Male\"
+\"0011100\",\"Female\"
+\"0011100\",\"Female\"
+\"0011100\",\"Male\"
+\"0011100\",\"Male\"
+\"0011100\",\"Male\"
+\"0011100\",\"Male\"
+\"0011110\",\"Female\"
+\"0011110\",\"Male\"
+\"0011111\",\"Female\"
+\"0011111\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Female\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0100000\",\"Male\"
+\"0110000\",\"Female\"
+\"0110000\",\"Female\"
+\"0110000\",\"Female\"
+\"0110000\",\"Female\"
+\"0110000\",\"Male\"
+\"0110000\",\"Male\"
+\"0110000\",\"Male\"
+\"0110000\",\"Male\"
+\"0110000\",\"Male\"
+\"0110000\",\"Male\"
+\"0110000\",\"Male\"
+\"0110110\",\"Female\"
+\"0111000\",\"Female\"
+\"0111000\",\"Male\"
+\"0111100\",\"Female\"
+\"0111100\",\"Female\"
+\"0111100\",\"Male\"
+\"0111110\",\"Female\"
+\"0111111\",\"Female\"
+\"0111111\",\"Female\"
+\"1000000\",\"Female\"
+\"1000000\",\"Female\"
+\"1000000\",\"Female\"
+\"1000000\",\"Female\"
+\"1000000\",\"Male\"
+\"1000000\",\"Male\"
+\"1000000\",\"Male\"
+\"1000000\",\"Male\"
+\"1000000\",\"Male\"
+\"1010000\",\"Female\"
+\"1010000\",\"Male\"
+\"1100000\",\"Female\"
+\"1100000\",\"Female\"
+\"1100000\",\"Male\"
+\"1100000\",\"Male\"
+\"1100000\",\"Male\"
+\"1100000\",\"Male\"
+\"1101110\",\"Female\"
+\"1111000\",\"Female\"
+\"1111000\",\"Male\"
+\"1111100\",\"Female\"
+\"1111110\",\"Male\"
+",
+  mice = "ID,History,Sex
+M001,1110000,Female
+M002,1100000,Female
+M003,1100101,Female
+M004,1111101,Female
+M005,1111101,Female
+M006,1011000,Female
+M007,1110000,Female
+M008,1110000,Female
+M009,1111111,Female
+M010,1000000,Female
+M011,1010000,Male
+M012,1000000,Male
+M013,1000000,Male
+M014,1000000,Male
+M015,1010000,Male
+M016,1000000,Male
+M017,1000000,Male
+M018,1000000,Male
+M019,1100000,Male
+M020,1000000,Male
+M021,1001101,Male
+M022,1011000,Male
+M023,1010000,Male
+M024,0111100,Female
+M025,0100000,Female
+M026,0111000,Female
+M027,0101111,Female
+M028,0101000,Female
+M029,0101111,Female
+M030,0110000,Female
+M031,0101001,Female
+M032,0111000,Female
+M033,0110100,Female
+M034,0111111,Female
+M035,0101000,Female
+M036,0110000,Female
+M037,0100000,Female
+M038,0100000,Male
+M039,0110010,Male
+M040,0100000,Male
+M041,0111000,Male
+M042,0111011,Male
+M043,0110000,Male
+M044,0111000,Male
+M045,0110000,Male
+M046,0100000,Male
+M047,0110000,Male
+M048,0111101,Male
+M049,0110000,Male
+M050,0100000,Male
+M051,0100000,Male
+M052,0011101,Female
+M053,0010000,Female
+M054,0010000,Female
+M055,0010010,Female
+M056,0010000,Female
+M057,0010000,Female
+M058,0010111,Female
+M059,0010000,Female
+M060,0011011,Female
+M061,0010000,Female
+M062,0010000,Male
+M063,0011100,Male
+M064,0010000,Male
+M065,0010000,Male
+M066,0011100,Male
+M067,0011001,Male
+M068,0010000,Male
+M069,0011100,Male
+M070,0011100,Male
+M071,0010000,Male
+M072,0011000,Male
+M073,0011001,Male
+M074,0001001,Female
+M075,0001000,Female
+M076,0001100,Female
+M077,0001100,Female
+M078,0001000,Female
+M079,0001110,Female
+M080,0001100,Female
+M081,0001111,Female
+M082,0001001,Female
+M083,0001110,Female
+M084,0001011,Female
+M085,0001101,Female
+M086,0001110,Female
+M087,0001101,Male
+M088,0001111,Male
+M089,0001100,Male
+M090,0001000,Male
+M091,0001110,Male
+M092,0001000,Male
+M093,0001100,Male
+M094,0001100,Male
+M095,0001011,Male
+M096,0001111,Male
+M097,0001010,Male
+M098,0001100,Male
+M099,0001000,Male
+M100,0001000,Male
+M101,0000100,Female
+M102,0000100,Female
+M103,0000110,Female
+M104,0000111,Female
+M105,0000110,Female
+M106,0000101,Female
+M107,0000111,Female
+M108,0000111,Female
+M109,0000111,Female
+M110,0000110,Female
+M111,0000100,Female
+M112,0000111,Female
+M113,0000100,Female
+M114,0000100,Male
+M115,0000110,Male
+M116,0000100,Male
+M117,0000101,Male
+M118,0000110,Male
+M119,0000101,Male
+M120,0000100,Male
+M121,0000100,Male
+M122,0000110,Male
+M123,0000111,Male
+M124,0000100,Male
+M125,0000011,Female
+M126,0000011,Female
+M127,0000011,Female
+M128,0000011,Female
+M129,0000011,Female
+M130,0000011,Female
+M131,0000011,Female
+M132,0000011,Female
+M133,0000011,Female
+M134,0000011,Male
+M135,0000010,Male
+M136,0000010,Male
+M137,0000010,Male
+M138,0000011,Male
+M139,0000010,Male
+M140,0000011,Male
+M141,0000010,Male
+M142,0000011,Male",
+  occ_frogs_det = "Site,Visit 1,Visit 2,Visit 3,Visit 4
+Pond 1,0,1,0,0
+Pond 2,0,0,0,0
+Pond 3,0,1,0,0
+Pond 4,1,1,1,0
+Pond 5,0,0,1,1
+Pond 6,0,0,0,0
+Pond 7,0,0,0,
+Pond 8,0,0,0,0
+Pond 9,0,0,0,0
+Pond 10,0,0,0,0
+Pond 11,1,0,0,1
+Pond 12,1,,0,0
+Pond 13,0,0,0,0
+Pond 14,0,0,0,
+Pond 15,0,1,,0
+Pond 16,1,0,0,
+Pond 17,1,1,1,1
+Pond 18,,0,1,
+Pond 19,1,0,0,0
+Pond 20,0,0,0,0
+Pond 21,0,0,0,0
+Pond 22,1,0,1,1
+Pond 23,0,0,0,0
+Pond 24,1,0,0,0
+Pond 25,0,0,1,0
+Pond 26,1,1,1,0
+Pond 27,0,0,0,0
+Pond 28,0,0,0,0
+Pond 29,1,0,0,1
+Pond 30,0,0,0,0
+Pond 31,1,0,1,1
+Pond 32,0,0,0,0
+Pond 33,0,0,0,0
+Pond 34,,0,0,
+Pond 35,1,1,0,1
+Pond 36,1,,0,0
+Pond 37,,0,0,0
+Pond 38,0,1,1,1
+Pond 39,0,0,0,0
+Pond 40,0,0,0,0",
+  occ_frogs_site = "Site,Emergent_veg_pct
+Pond 1,90
+Pond 2,2
+Pond 3,54
+Pond 4,33
+Pond 5,35
+Pond 6,40
+Pond 7,2
+Pond 8,40
+Pond 9,26
+Pond 10,98
+Pond 11,50
+Pond 12,37
+Pond 13,39
+Pond 14,30
+Pond 15,22
+Pond 16,36
+Pond 17,56
+Pond 18,40
+Pond 19,66
+Pond 20,41
+Pond 21,46
+Pond 22,79
+Pond 23,57
+Pond 24,34
+Pond 25,41
+Pond 26,57
+Pond 27,88
+Pond 28,39
+Pond 29,40
+Pond 30,67
+Pond 31,25
+Pond 32,39
+Pond 33,64
+Pond 34,58
+Pond 35,47
+Pond 36,60
+Pond 37,2
+Pond 38,67
+Pond 39,24
+Pond 40,8",
+  occ_frogs_obs = "Site,Visit 1,Visit 2,Visit 3,Visit 4
+Pond 1,24.8,26.1,22.7,20.8
+Pond 2,24.1,23.8,28.2,26.2
+Pond 3,24.6,27.3,23.4,21.2
+Pond 4,25.8,25.7,23.4,21.7
+Pond 5,24.7,16.5,26.1,25.5
+Pond 6,19.1,24.2,21.1,26.3
+Pond 7,17.9,21.3,26.1,
+Pond 8,17.5,22.5,25.0,22.2
+Pond 9,28.8,20.4,25.1,20.9
+Pond 10,28.2,23.9,22.9,18.8
+Pond 11,29.0,26.3,26.3,27.4
+Pond 12,25.0,,21.6,21.6
+Pond 13,28.1,19.6,22.2,23.0
+Pond 14,24.7,25.7,20.3,
+Pond 15,24.0,27.6,,24.6
+Pond 16,23.0,24.9,23.3,
+Pond 17,21.6,24.4,23.7,25.6
+Pond 18,,31.7,28.5,
+Pond 19,17.9,23.0,22.2,25.6
+Pond 20,17.2,27.5,27.2,20.1
+Pond 21,21.1,21.6,24.1,25.9
+Pond 22,30.1,23.4,26.3,24.5
+Pond 23,29.3,26.2,28.1,20.8
+Pond 24,23.4,21.6,28.5,26.0
+Pond 25,23.1,22.6,25.5,21.9
+Pond 26,21.2,25.4,31.4,23.3
+Pond 27,22.3,20.5,20.0,25.6
+Pond 28,26.6,24.0,25.0,24.3
+Pond 29,24.4,19.4,22.6,24.3
+Pond 30,21.7,22.6,21.5,23.0
+Pond 31,26.6,22.8,23.5,26.4
+Pond 32,25.9,29.1,17.7,26.6
+Pond 33,22.6,24.4,26.5,27.2
+Pond 34,,24.5,28.8,
+Pond 35,23.6,26.4,22.3,30.5
+Pond 36,27.1,,23.9,22.9
+Pond 37,,26.2,22.2,25.1
+Pond 38,23.9,28.8,22.0,27.1
+Pond 39,22.1,21.1,21.9,20.4
+Pond 40,24.4,27.1,24.5,25.9",
+  occ_birds_det = "Site,Visit 1,Visit 2,Visit 3
+Point 1,0,0,0
+Point 2,0,0,0
+Point 3,0,0,0
+Point 4,0,1,0
+Point 5,1,0,1
+Point 6,0,0,0
+Point 7,0,0,0
+Point 8,0,0,0
+Point 9,0,0,0
+Point 10,0,0,1
+Point 11,1,1,0
+Point 12,1,0,1
+Point 13,1,1,0
+Point 14,1,0,1
+Point 15,1,1,0
+Point 16,0,0,0
+Point 17,0,0,0
+Point 18,0,0,0
+Point 19,1,1,1
+Point 20,1,0,0
+Point 21,0,0,0
+Point 22,0,0,0
+Point 23,0,0,0
+Point 24,0,0,0
+Point 25,0,0,1
+Point 26,0,0,0
+Point 27,0,0,0
+Point 28,0,0,0
+Point 29,1,1,0
+Point 30,0,0,0",
+  occ_birds_site = "Site,Canopy_height_m
+Point 1,14.0
+Point 2,11.4
+Point 3,16.8
+Point 4,20.1
+Point 5,23.7
+Point 6,18.5
+Point 7,15.2
+Point 8,14.1
+Point 9,21.7
+Point 10,26.2
+Point 11,19.4
+Point 12,11.8
+Point 13,13.2
+Point 14,26.0
+Point 15,19.0
+Point 16,9.3
+Point 17,17.6
+Point 18,12.2
+Point 19,14.9
+Point 20,15.6
+Point 21,14.4
+Point 22,20.8
+Point 23,17.7
+Point 24,15.1
+Point 25,20.0
+Point 26,22.1
+Point 27,9.8
+Point 28,16.7
+Point 29,13.1
+Point 30,17.1",
+  occ_birds_obs = "Site,Visit 1,Visit 2,Visit 3
+Point 1,32,91,88
+Point 2,76,43,72
+Point 3,41,29,100
+Point 4,40,143,122
+Point 5,5,102,40
+Point 6,91,92,5
+Point 7,79,78,133
+Point 8,37,123,41
+Point 9,75,52,155
+Point 10,116,199,119
+Point 11,128,128,63
+Point 12,87,151,72
+Point 13,98,89,117
+Point 14,74,83,101
+Point 15,95,51,130
+Point 16,32,36,32
+Point 17,134,74,46
+Point 18,39,109,43
+Point 19,33,118,36
+Point 20,75,90,70
+Point 21,88,150,67
+Point 22,33,7,81
+Point 23,74,102,69
+Point 24,68,58,67
+Point 25,97,73,95
+Point 26,176,112,19
+Point 27,168,106,48
+Point 28,131,91,62
+Point 29,61,45,92
+Point 30,138,75,109")
+rd <- function(f) read.csv(text = f, check.names = FALSE, stringsAsFactors = FALSE, colClasses = "character")
+## Indicator species (IndVal.g, single groups) and SIMPER
+MIV <- "Biology Toolkit: indicator species & SIMPER"
+iv_stat <- function(X, g) { m <- sapply(levels(g), function(l) colMeans(X[g == l, , drop = FALSE])); A <- m / rowSums(m); A[is.na(A)] <- 0
+  B <- sapply(levels(g), function(l) colMeans(X[g == l, , drop = FALSE] > 0)); iv <- sqrt(A * B); k <- apply(iv, 1, which.max)
+  list(stat = iv[cbind(seq_len(nrow(iv)), k)], A = A[cbind(seq_len(nrow(iv)), k)], B = B[cbind(seq_len(nrow(iv)), k)]) }
+for (k in c("plants", "reef")) {
+  cm <- rd(TXT[[paste0(k, "_comm")]]); inf <- rd(TXT[[paste0(k, "_info")]]); X <- as.matrix(sapply(cm[, -1], as.numeric)); grp <- inf[[2]]; g <- factor(grp, levels = unique(grp))
+  o <- iv_stat(X, g); sm <- simper(X, g, permutations = 0)
+  add(paste0("c42_iv_", k), MIV, paste("IndVal.g and SIMPER:", if (k == "plants") "plants in forest, grassland and wetland plots" else "fish in three reef zones"),
+    list(kind = "indval", X = unname(X), groups = grp),
+    list(iv_stat = num(o$stat), iv_A = num(o$A), iv_B = num(o$B), sm_overall = num(sapply(sm, function(s) sum(s$average))), sm_avg = num(unlist(lapply(sm, function(s) s$average)))),
+    "IndVal.g formula as indicspecies::multipatt(duleg = TRUE); vegan::simper") }
+## Constrained ordination
+MCO <- "Biology Toolkit: constrained ordination (CCA, RDA)"
+for (k in c("plants", "reef")) for (meth in c("cca", "rda")) {
+  cm <- rd(TXT[[paste0(k, "_comm")]]); inf <- rd(TXT[[paste0(k, "_info")]]); X <- as.matrix(sapply(cm[, -1], as.numeric)); env <- as.data.frame(sapply(inf[, 3:5], as.numeric))
+  mod <- if (meth == "cca") cca(X ~ ., data = env) else rda(decostand(X, "hellinger") ~ ., data = env)
+  f_all <- (mod$CCA$tot.chi / mod$CCA$qrank) / (mod$CA$tot.chi / (nrow(X) - mod$CCA$qrank - 1))
+  mar <- sapply(names(env), function(v) { red <- if (meth == "cca") cca(X ~ ., data = env[, setdiff(names(env), v), drop = FALSE]) else rda(decostand(X, "hellinger") ~ ., data = env[, setdiff(names(env), v), drop = FALSE]); (mod$CCA$tot.chi - red$CCA$tot.chi) / (mod$CA$tot.chi / (nrow(X) - 4)) })
+  add(paste0("c42_", meth, "_", k), MCO, paste(toupper(meth), if (meth == "rda") "(Hellinger)" else "", "on the", if (k == "plants") "plant plots" else "reef fish", "example, 3 environmental variables"),
+    list(kind = "constr", method = meth, trans = if (meth == "rda") "hel" else "none", X = unname(X), env = lapply(env, num), envNames = names(env)),
+    list(co_tot = mod$tot.chi, co_con = mod$CCA$tot.chi, co_eig = num(mod$CCA$eig), co_F = f_all, co_margF = num(mar), co_vif = num(vif.cca(mod)), co_bp1 = num(abs(mod$CCA$biplot[, 1]))),
+    paste0("vegan::", meth, ", vif.cca; marginal F as anova(..., by = \"margin\")")) }
+## Mixed models with a random slope
+MRS <- "Statistics Lab: mixed models with random slopes"
+fd <- read.csv(text = TXT[["fish"]]); fd$Sex <- factor(fd$Sex, levels = c("Female", "Male"))
+for (reml in c(TRUE, FALSE)) { m <- lmer(Length ~ Age + Sex + (1 + Age | Lake), data = fd, REML = reml); vc <- as.data.frame(VarCorr(m))
+  ref <- list(rs_beta = num(fixef(m)), rs_se = num(sqrt(diag(as.matrix(vcov(m))))), rs_sd0 = vc$sdcor[vc$grp == "Lake" & vc$var1 == "(Intercept)" & is.na(vc$var2)], rs_sd1 = vc$sdcor[vc$grp == "Lake" & vc$var1 == "Age" & is.na(vc$var2)], rs_cor = vc$sdcor[vc$grp == "Lake" & !is.na(vc$var2)], rs_sigma = sigma(m), rs_ll = as.numeric(logLik(m)))
+  if (reml) ref$rs_df <- num(summary(m)$coefficients[, "df"])
+  add(paste0("c42_rs_fish_", if (reml) "reml" else "ml"), MRS, paste("LMM (1 + Age | Lake), fish growth in 10 lakes,", if (reml) "REML, Satterthwaite df" else "ML"),
+    list(kind = "rs", fam = "gaussian", reml = reml, y = fd$Length, x = fd$Age, fac = as.character(fd$Sex), facRef = "Female", group = fd$Lake), ref, if (reml) "lme4::lmer + lmerTest (Satterthwaite)" else "lme4::lmer (REML = FALSE)") }
+bd <- read.csv(text = TXT[["birds"]])
+m <- glmmTMB(Present ~ Temp + (1 + Temp | Site), data = bd, family = binomial); S <- VarCorr(m)$cond$Site
+add("c42_rs_bird_bin", MRS, "Binomial GLMM (1 + Temp | Site), Laplace", list(kind = "rs", fam = "binomial", reml = FALSE, y = bd$Present, x = bd$Temp, fac = NULL, group = bd$Site),
+  list(rs_beta = num(fixef(m)$cond), rs_se = num(sqrt(diag(vcov(m)$cond))), rs_sd0 = num(attr(S, "stddev")[1]), rs_sd1 = num(attr(S, "stddev")[2]), rs_cor = attr(S, "correlation")[1, 2], rs_ll = as.numeric(logLik(m))), "glmmTMB (Laplace)")
+## Single-season occupancy (likelihood of MacKenzie et al. 2002, fitted with optim)
+MOC <- "Biology Toolkit: occupancy (single season)"
+occ_fit <- function(y, xpsi, xp) { nb <- if (is.null(xpsi)) 1 else 2; na <- if (is.null(xp)) 1 else 2
+  nll <- function(par) { psi <- rep_len(plogis(par[1] + if (nb == 2) par[2] * xpsi else 0), nrow(y)); ll <- 0
+    for (i in seq_len(nrow(y))) { ok <- !is.na(y[i, ]); if (!is.null(xp)) ok <- ok & !is.na(xp[i, ]); if (!any(ok)) next
+      p <- rep_len(plogis(par[nb + 1] + if (na == 2) par[nb + 2] * xp[i, ok] else 0), sum(ok)); yi <- y[i, ok]
+      ll <- ll + if (any(yi == 1)) log(psi[i]) + sum(dbinom(yi, 1, p, log = TRUE)) else log(psi[i] * prod(1 - p) + 1 - psi[i]) }
+    -ll }
+  f <- optim(rep(0, nb + na), nll, method = "BFGS", hessian = TRUE, control = list(reltol = 1e-14, maxit = 5000)); f <- optim(f$par, nll, method = "BFGS", hessian = TRUE, control = list(reltol = 1e-14, maxit = 5000))
+  list(oc_est = num(f$par), oc_se = num(sqrt(diag(solve(f$hessian)))), oc_ll = -f$value) }
+for (k in c("frogs", "birds")) { dt <- rd(TXT[[paste0("occ_", k, "_det")]]); st <- rd(TXT[[paste0("occ_", k, "_site")]]); ob <- rd(TXT[[paste0("occ_", k, "_obs")]])
+  y <- suppressWarnings(matrix(as.numeric(as.matrix(dt[, -1])), nrow = nrow(dt))); sc <- as.numeric(st[[2]]); xs <- as.numeric(scale(sc)); O <- suppressWarnings(matrix(as.numeric(as.matrix(ob[, -1])), nrow = nrow(ob)))
+  xo <- matrix((O - mean(O, na.rm = TRUE)) / sd(O, na.rm = TRUE), nrow = nrow(O))
+  ycl <- lapply(seq_len(nrow(y)), function(i) ifelse(is.na(y[i, ]), NA, y[i, ]))
+  for (mm in list(c("full", TRUE, TRUE), c("null", FALSE, FALSE))) { full <- mm[2] == "TRUE"
+    add(paste0("c42_occ_", k, "_", mm[1]), MOC, paste("Occupancy,", if (k == "frogs") "frogs at 40 ponds" else "woodpeckers at 30 points", if (full) "psi(site covariate) p(visit covariate)" else "psi(.) p(.)"),
+      list(kind = "occ", y = ycl, site = sc, obs = lapply(seq_len(nrow(O)), function(i) O[i, ]), psiCov = full, pCov = full),
+      occ_fit(y, if (full) xs else NULL, if (full) xo else NULL), "Occupancy likelihood (MacKenzie et al. 2002) in base R, optim BFGS") } }
+## Cormack-Jolly-Seber
+MCJ <- "Biology Toolkit: Cormack-Jolly-Seber survival"
+cjs_fit <- function(ch, grp, phi, p) { H <- do.call(rbind, lapply(strsplit(ch, ""), as.integer)); Tn <- ncol(H); gl <- unique(grp); gi <- match(grp, gl); G <- length(gl)
+  pidx <- matrix(0, G, Tn - 1); qidx <- matrix(NA, G, Tn); k <- 0
+  if (phi == ".") { k <- 1; pidx[] <- 1 } else if (phi == "t") { for (t in 1:(Tn - 1)) { k <- k + 1; pidx[, t] <- k } } else { for (g in 1:G) { k <- k + 1; pidx[g, ] <- k } }
+  if (p == ".") { k <- k + 1; qidx[] <- k } else if (p == "t") { for (t in 2:Tn) { k <- k + 1; qidx[, t] <- k } } else { for (g in 1:G) { k <- k + 1; qidx[g, ] <- k } }
+  keep <- apply(H, 1, function(h) { f <- which(h == 1)[1]; !is.na(f) && f < Tn }); H <- H[keep, , drop = FALSE]; gi <- gi[keep]
+  nll <- function(par) { pr <- plogis(par); ll <- 0
+    for (g in 1:G) { ph <- pr[pidx[g, ]]; pp <- pr[qidx[g, ]]; chi <- rep(1, Tn); for (t in (Tn - 1):1) chi[t] <- (1 - ph[t]) + ph[t] * (1 - pp[t + 1]) * chi[t + 1]
+      for (i in which(gi == g)) { h <- H[i, ]; f <- which(h == 1)[1]; l <- max(which(h == 1)); if (l > f) for (t in f:(l - 1)) ll <- ll + log(ph[t]) + dbinom(h[t + 1], 1, pp[t + 1], log = TRUE); ll <- ll + log(chi[l]) } }
+    -ll }
+  f <- optim(rep(0.5, k), nll, method = "BFGS", hessian = TRUE, control = list(reltol = 1e-14, maxit = 5000)); f <- optim(f$par, nll, method = "BFGS", hessian = TRUE, control = list(reltol = 1e-14, maxit = 5000))
+  list(cj_est = num(f$par), cj_se = num(sqrt(diag(solve(f$hessian)))), cj_ll = -f$value) }
+dp <- read.csv(text = TXT[["dipper"]], colClasses = "character"); mi <- read.csv(text = TXT[["mice"]], colClasses = "character")
+for (mm in list(list("dipper_dot", dp, ".", ".", FALSE, "European dipper (Lebreton et al. 1992), phi(.) p(.)"), list("dipper_t", dp, "t", ".", FALSE, "European dipper, phi(t) p(.)"),
+                list("dipper_sex", dp, "g", ".", TRUE, "European dipper, phi(sex) p(.)"), list("mice_gt", mi, "g", "t", TRUE, "wood mice by sex, phi(sex) p(t)"))) {
+  d <- mm[[2]]; ch <- if (is.null(d$ch)) d$History else d$ch; gr <- if (mm[[5]]) (if (is.null(d$sex)) d$Sex else d$sex) else rep("", length(ch))
+  add(paste0("c42_cjs_", mm[[1]]), MCJ, paste("CJS:", mm[[6]]), list(kind = "cjs", ch = ch, group = gr, phi = mm[[3]], p = mm[[4]]), cjs_fit(ch, gr, mm[[3]], mm[[4]]), "CJS likelihood (Lebreton et al. 1992) in base R, optim BFGS; dipper phi(.)p(.) agrees with the published 0.5602 / 0.9026") }
+
 out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
             metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, na = "null", pretty = TRUE), "fieldclass_reference.json")
