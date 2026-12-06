@@ -2,7 +2,8 @@
 
 ## 1.45 — 2026-12-07
 Easier to use; no calculation changed (all 1223 validation checks still agree with R).
-- **A welcome for new users**: "Where would you like to start?" with four starting points (analyse my data, ecology and field methods, teaching, see an example). The backup reminder no longer appears while the workspace holds only the sample items.
+- **A welcome for new users**: "Where would you like to start?" with four starting points (analyse my data, ecology and field methods, teaching, see an example).
+- **A clean start**: new users begin with an empty workspace — the sample projects and the demo dataset are no longer created. Every tool's *Use example data* button and the example workbook cover learning. Existing workspaces are not changed.
 - **Empty boxes no longer look filled**: the grey sample text in input boxes starts with "For example:" in light italics.
 - **Statistics Lab**: the everyday tests (t-tests, ANOVA, correlation, chi-square and more) come first; the guide, models, mixed models, power and group charts are compact tiles above them.
 - **Plain-language results**: two-group, paired, multi-group and correlation tests end with one sentence saying what the result means; means and SDs are rounded sensibly; "p = < 0.0001" corrected to "p < 0.0001" throughout; the Tukey table fits its card; the ANOVA note points to Welch ANOVA under *Chart with letters*.
