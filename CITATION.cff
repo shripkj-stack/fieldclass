@@ -6,7 +6,7 @@ version: "1.43"
 date-released: "2026-12-06"
 license: MIT
 doi: "10.5281/zenodo.24728987"
-repository-code: "https://github.com/GITHUB_USER/fieldclass"
+repository-code: "https://github.com/shripkj-stack/fieldclass"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24728987"

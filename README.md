@@ -66,7 +66,7 @@ Please cite FieldClass with its all-versions DOI (see [`CITATION.cff`](CITATION.
 
 > Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 1.43) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
 
-Source code: https://github.com/GITHUB_USER/fieldclass
+Source code: https://github.com/shripkj-stack/fieldclass
 
 Also cite the original methods and, if you report R results, R and the R packages — the app's **📝 Methods text** button lists them for each analysis.
 
