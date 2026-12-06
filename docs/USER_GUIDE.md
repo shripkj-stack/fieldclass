@@ -7,17 +7,18 @@
 ## Contents
 
 1. [Getting started](#1-getting-started) — What FieldClass is, opening it, where your work is kept, backups and privacy.
-2. [Home Dashboard](#2-home-dashboard) — Overview of your workspace, tasks and deadlines.
-3. [Data Laboratory (Scientific Data Manager)](#3-data-laboratory-scientific-data-manager) — Design data sheets for your study, enter and check data, export documented Excel and CSV files.
-4. [Data Quality & Excel](#4-data-quality--excel) — Excel import/export, data dictionary, safe cleaning with undo, outliers and validation rules.
-5. [Statistics Lab](#5-statistics-lab) — Choosing a test, running it, reading and reporting the result.
-6. [Meta-Analysis Studio](#6-meta-analysis-studio) — Effect sizes, random-effects models, forest plots, bias and moderators.
-7. [Research Hub](#7-research-hub) — Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.
-8. [Teaching Studio](#8-teaching-studio) — Courses and syllabus, materials, schedule, question bank, exam papers and student quizzes.
-9. [Biology Toolkit](#9-biology-toolkit) — Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.
-10. [Document Studio](#10-document-studio) — Private PDF tools that never upload your files.
-11. [Reproducibility, R scripts and citing](#11-reproducibility-r-scripts-and-citing) — R scripts that re-run each analysis, methods paragraphs, validation and citation.
-12. [Troubleshooting & FAQ](#12-troubleshooting--faq) — Common problems and their solutions.
+2. [What FieldClass can do](#2-what-fieldclass-can-do) — Every module and analysis on one page, with the chapter that explains it.
+3. [Home Dashboard](#3-home-dashboard) — Overview of your workspace, tasks and deadlines.
+4. [Data Laboratory (Scientific Data Manager)](#4-data-laboratory-scientific-data-manager) — Design data sheets for your study, enter and check data, export documented Excel and CSV files.
+5. [Data Quality & Excel](#5-data-quality--excel) — Excel import/export, data dictionary, safe cleaning with undo, outliers and validation rules.
+6. [Statistics Lab](#6-statistics-lab) — Choosing a test, running it, reading and reporting the result.
+7. [Meta-Analysis Studio](#7-meta-analysis-studio) — Effect sizes, random-effects models, forest plots, bias and moderators.
+8. [Research Hub](#8-research-hub) — Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.
+9. [Teaching Studio](#9-teaching-studio) — Courses and syllabus, materials, schedule, question bank, exam papers and student quizzes.
+10. [Biology Toolkit](#10-biology-toolkit) — Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.
+11. [Document Studio](#11-document-studio) — Private PDF tools that never upload your files.
+12. [Reproducibility, R scripts and citing](#12-reproducibility-r-scripts-and-citing) — R scripts that re-run each analysis, methods paragraphs, validation and citation.
+13. [Troubleshooting & FAQ](#13-troubleshooting--faq) — Common problems and their solutions.
 
 
 ## 1. Getting started
@@ -87,14 +88,78 @@ Download the new `fieldclass.html` and replace the old file *in the same place* 
 Download the file to the phone and open it from the Files app in Chrome. For a phone or tablet installation from a web address, see **Settings & Backup → Install & offline use**.
 
 
-## 2. Home Dashboard
+## 2. What FieldClass can do
+
+*Every module and analysis on one page, with the chapter that explains it.* 
+
+A summary of everything in FieldClass. Each area is explained in the chapter named in the last column. Analyses marked **✓** are checked against R: their values are compared with R’s on the **Statistical Validation** page (all agree), and each has an **⤓ R script** that re-runs it in R and a **📝 Methods text** with references. 
+
+### Statistics        
+
+| Area | What it does | Chapter |
+|---|---|---|
+| Basic tests ✓ | Descriptive statistics; Student’s and Welch’s t-tests, Mann–Whitney, paired t-test, Wilcoxon signed-rank; one-way ANOVA with Tukey HSD, Welch ANOVA with Games–Howell, Kruskal–Wallis with Dunn (Holm), Friedman; Pearson and Spearman correlation, simple linear regression; chi-square, Fisher’s exact test, goodness of fit, exact binomial test, McNemar’s test | Statistics Lab |
+| Which test? | A guide that asks about the design, checks normality (Shapiro–Wilk), equal variances (Brown–Forsythe), outliers and expected counts, recommends a test with reasons and opens it with the data | Statistics Lab |
+| Group charts | Bar and box charts with significance letters (Tukey, Games–Howell, Dunn), exported as SVG, PNG or TIFF at 300–600 dpi | Statistics Lab |
+| Linear models & GLMs ✓ | Two-way and factorial ANOVA, ANCOVA, multiple regression; Poisson, negative binomial (with an effort offset) and binomial GLMs; Type II/III tests, rate and odds ratios, estimated marginal means with Tukey comparisons, interaction and residual plots, overdispersion check; zero-inflated and hurdle Poisson and negative binomial models compared by AIC with the zeros each expects | Statistics Lab |
+| Mixed models ✓ | Linear and generalised linear mixed models (Gaussian, Poisson, negative binomial, binomial): crossed or nested random intercepts, random slopes, offsets, interactions; REML/ML with Satterthwaite df, Nakagawa R², likelihood-ratio tests, simulated-residual checks, AICc model selection | Statistics Lab |
+| Power & sample size ✓ | t-tests, one-way ANOVA, two proportions and correlation: sample size, power or smallest detectable effect, with a power curve | Statistics Lab |
+| Meta-analysis ✓ | Effect sizes (log odds and risk ratios, mean difference, Hedges’ g, log response ratio, log choice ratio); fixed-effect, DerSimonian–Laird and REML models with Knapp–Hartung; heterogeneity, subgroups, meta-regression, leave-one-out, Egger’s test, trim-and-fill, forest and funnel plots | Meta-Analysis Studio |
+
+
+### Ecology and field biology (Biology Toolkit)  
+
+| Tab | What it does | Chapter |
+|---|---|---|
+| Diversity indices ✓ | Shannon, Simpson, evenness and other indices; Chao1 and ACE; rarefaction; Hutcheson’s t-test | Biology Toolkit |
+| Compare communities ✓ | Similarity of two communities (Jaccard, Sørensen, Bray–Curtis and others) | Biology Toolkit |
+| Rarefaction & extrapolation ✓ | Rarefaction and extrapolation with Hill numbers (q = 0, 1, 2) by sample size and by coverage, with bootstrap confidence intervals (iNEXT method) | Biology Toolkit |
+| Many sites: cluster & ordination ✓ | Sites × species tables: cluster analysis, NMDS, PCoA, PCA, PERMANOVA, ANOSIM, PERMDISP, envfit, indicator species (IndVal) and SIMPER, CCA and RDA with permutation tests, beta diversity split into turnover and nestedness | Biology Toolkit |
+| Richness & accumulation ✓ | Incidence-based richness (Chao2, jackknife, bootstrap) and species-accumulation curves | Biology Toolkit |
+| Mark–recapture & removal ✓ | Lincoln–Petersen/Chapman, Schnabel, Schumacher–Eschmeyer, removal sampling (Carle & Strub, Zippin); Cormack–Jolly–Seber survival with U-CARE goodness-of-fit tests and ĉ; Jolly–Seber (POPAN) population size, numbers present and arrivals | Biology Toolkit |
+| Occupancy & detection ✓ | Occupancy ψ and detection probability p from repeated visits, with site and visit covariates | Biology Toolkit |
+| Population dynamics ✓ | Growth rates, logistic projection, cohort life tables, length–weight relationships | Biology Toolkit |
+| Resource selection & niche ✓ | Resource selection (Neu, Manly, Ivlev), niche breadth and overlap | Biology Toolkit |
+| Dispersion pattern ✓ | Random, clumped or regular pattern from quadrat counts | Biology Toolkit |
+| Vegetation: IVI & PCQ ✓ | Importance value index and point-centred quarter method | Biology Toolkit |
+| Dose–response (LC50) ✓ | LC50/LD50 by probit or logit, Abbott’s correction, heterogeneity, fiducial limits, comparison of groups | Biology Toolkit |
+| Survival & development ✓ | Kaplan–Meier curves, log-rank and Peto–Peto tests, median times | Biology Toolkit |
+| Activity times & directions ✓ | Activity times and directions: circular mean and mean resultant length, Rayleigh and Watson–Williams tests, rose diagrams | Biology Toolkit |
+| Distance decay (Mantel) ✓ | Distance decay: Mantel test with community and geographic distances | Biology Toolkit |
+| Lab & genetics ✓ | Hardy–Weinberg, laboratory calculators, growing degree-days | Biology Toolkit |
+| Units & coordinates ✓ | Scientific unit converter and coordinates | Biology Toolkit |
+
+
+### Research, data and teaching      
+
+| Area | What it does | Chapter |
+|---|---|---|
+| Research Hub | Research projects and tasks, literature library, title/abstract screening, data extraction, manuscripts, PRISMA 2020 flow diagrams | Research Hub |
+| Data Laboratory | Datasets with CSV and Excel import/export; data-sheet designer for 16 study types (Excel sheets with drop-downs, range checks, data dictionary, randomised layouts) that suggests the analyses for the design | Data Laboratory |
+| Data Quality | Validation rules, quality reports, Excel round-trip | Data Quality & Excel |
+| Teaching Studio | Courses and syllabus with coverage, study materials, schedule, question bank with Bloom’s levels and AI-assisted questions, exam papers (Bengali/bilingual, Word export), offline student quizzes with item analysis | Teaching Studio |
+| Document Studio | Merge, split, reorder, rotate and compress PDFs; images ↔ PDF; watermarks and page numbers; offline OCR | Document Studio |
+
+
+### Working with FieldClass     
+
+| Feature | What it does | Chapter |
+|---|---|---|
+| Reproducibility | ⤓ R script and 📝 Methods text for every analysis; Statistical Validation page with R reference values | Reproducibility, R scripts and citing |
+| Example data | **Use example data** in every tool (plants, birds, fish, insects, amphibians and mammals; land, fresh water and sea; all invented); **⤓ Example data (Excel)**: every example in one workbook with the results you should get | Statistics Lab |
+| Privacy and safety | Runs offline from one file; data stay on your computer; Recently deleted (30 days) with Undo; backups with preview and merge, automatic safety copies and backups to a folder | Getting started |
+| Convenience | Workspace search (Ctrl+K), Help with “Try it” examples, dark mode, collapsible sidebar, phone-friendly layout | Getting started |
+
+
+
+## 3. Home Dashboard
 
 *Overview of your workspace, tasks and deadlines.* 
 
 The dashboard counts your research projects, datasets and saved questions, and lists **Tasks and deadlines**: your own tasks (**＋ Add task**) plus what is coming up elsewhere in the workspace: manuscript and assignment deadlines in the next 14 days and classes in the next 7 days. **Quick access** tiles open each module; **Active research projects** and **Recent datasets** take you straight back to your work.
 
 
-## 3. Data Laboratory (Scientific Data Manager)
+## 4. Data Laboratory (Scientific Data Manager)
 
 *Design data sheets for your study, enter and check data, export documented Excel and CSV files.* 
 
@@ -136,7 +201,7 @@ The Excel workbook contains a **README** (how to fill it in), the **data sheet**
 When the design is ready, **📈 Analyse this design** (step 4 of the designer) lists the analyses that fit it — for example LC50 analysis for a bioassay, a two-way ANOVA or count GLM for a factorial experiment, a mixed model when there are blocks or repeated measurements, survival analysis for development time — and opens the chosen one with your dataset filled in. **How many replicates do I need?** opens the power calculator with your number of treatment groups.
 
 
-## 4. Data Quality & Excel
+## 5. Data Quality & Excel
 
 *Excel import/export, data dictionary, safe cleaning with undo, outliers and validation rules.* 
 
@@ -158,7 +223,7 @@ When the design is ready, **📈 Analyse this design** (step 4 of the designer) 
 Every change can be reversed with **Undo**/**Redo** and is recorded in the **audit log**, which you can export to document data handling.
 
 
-## 5. Statistics Lab
+## 6. Statistics Lab
 
 *Choosing a test, running it, reading and reporting the result.* 
 
@@ -248,7 +313,7 @@ Checks built in: for ANCOVA the page tests whether the slopes differ between gro
 For yes/no data measured twice on the same individuals (before/after, or two methods on the same samples), use the McNemar card in the Statistics Lab: enter the 2 × 2 table of first × second classification, or paste the two columns. With fewer than 25 individuals that changed, the exact (binomial) version is reported.
 
 
-## 6. Meta-Analysis Studio
+## 7. Meta-Analysis Studio
 
 *Effect sizes, random-effects models, forest plots, bias and moderators.* 
 
@@ -265,7 +330,7 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 
 
 
-## 7. Research Hub
+## 8. Research Hub
 
 *Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.* 
 
@@ -278,7 +343,7 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 
 
 
-## 8. Teaching Studio
+## 9. Teaching Studio
 
 *Courses and syllabus, materials, schedule, question bank, exam papers and student quizzes.* 
 
@@ -306,7 +371,7 @@ Add questions — MCQ, true/false, fill in the blank, short answer, long answer,
 In the question bank select MCQ or true/false questions and click **📱 Student quiz**. The quiz is one HTML file that works offline on students’ phones; share it by any messenger. Students’ results come back as small files or codes that you import in **Student quizzes** to see scores and averages.
 
 
-## 9. Biology Toolkit
+## 10. Biology Toolkit
 
 *Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.* 
 
@@ -386,7 +451,7 @@ After fitting survival models (Cormack–Jolly–Seber), the **Goodness of fit (
 The **Open population: size and arrivals** card in Mark–recapture uses the same capture histories (one per animal, optional group) to estimate the **superpopulation N** — all animals present at some time during the study, caught or not — together with the number present at each occasion, N(t), and the number arriving (births and immigrants) between occasions (Schwarz & Arnason 1996). Models with constant or time-varying survival φ and capture probability p, and time-varying entry pent, are compared by AICc; each group (such as sex) is analysed separately. Typical uses: amphibians at a breeding pond, butterflies or dragonflies over a flight season, turtles on a nesting beach, bats at a roost. Click **Use the histories from the survival box** to analyse the same animals. Try the common toad example.
 
 
-## 10. Document Studio
+## 11. Document Studio
 
 *Private PDF tools that never upload your files.* 
 
@@ -395,7 +460,7 @@ Merge PDFs (and images as pages), organise pages (reorder, rotate, delete), spli
 **🔎 Read scanned pages (OCR)** turns scans and photos of pages into searchable text with the Tesseract engine. It needs a one-time download of the engine and language models (English and Bengali); after that it works offline, and during recognition the engine has no network access.
 
 
-## 11. Reproducibility, R scripts and citing
+## 12. Reproducibility, R scripts and citing
 
 *R scripts that re-run each analysis, methods paragraphs, validation and citation.* 
 
@@ -418,7 +483,7 @@ The **Statistical Validation** page compares FieldClass with values computed in 
 Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* [software]. Zenodo. [https://doi.org/10.5281/zenodo.24728987](https://doi.org/10.5281/zenodo.24728987). Add the version you used (shown at the bottom of the sidebar) and cite the methods and R packages named in the methods text.
 
 
-## 12. Troubleshooting & FAQ
+## 13. Troubleshooting & FAQ
 
 *Common problems and their solutions.* 
 
