@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.40)
+# FieldClass — User guide (version 1.41)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -162,6 +162,15 @@ Every change can be reversed with **Undo**/**Redo** and is recorded in the **aud
 
 *Choosing a test, running it, reading and reporting the result.* 
 
+### Practise with example data 
+
+Every test card has a **Use example data** button that fills in a small biology dataset; a note under the button says what the data are. Click it, then the test button, to see what the result looks like before using your own data. 
+
+**⤓ Example data (Excel)** at the top of this page (also in the Biology Toolkit, the Meta-Analysis Studio and this guide) downloads one workbook with the same example data for every tool, one sheet per tool. The *Read me* sheet says which cells to copy into which box, and the *Expected results* sheet gives the main numbers you should get — each one reproduced in R. It is a convenient set of practice exercises for a class: students copy the data from Excel, run the test in FieldClass and check their answer. 
+
+> **Pasting from Excel.** Select the cells in Excel, copy, and paste into the box. The ANOVA, chi-square and group-chart boxes also accept a table straight from a spreadsheet — groups in columns with their names in the first row (or a group column and a value column), or a contingency table with row and column labels — and convert it for you.
+
+
 ### Not sure which test? Use the guide 
 
 The **🧭 Which test should I use?** card at the top of the Statistics Lab asks what you want to find out and about your design, then checks your data and recommends a test. 
@@ -239,7 +248,7 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 
 *Effect sizes, random-effects models, forest plots, bias and moderators.* 
 
-1. **Effect-size calculator** — choose the measure: log odds ratio or log risk ratio (events/totals), mean difference, Hedges’ g, log response ratio (ratio of means) or log choice ratio (counts). Enter each study’s summary data and click **Calculate and add study**. A moderator (e.g. habitat, region) can be recorded for subgroup analysis. You can also import effect sizes from CSV, or create mean-difference effects from a Data Laboratory dataset. 
+1. **Effect-size calculator** — choose the measure: log odds ratio or log risk ratio (events/totals), mean difference, Hedges’ g, log response ratio (ratio of means) or log choice ratio (counts). Enter each study’s summary data and click **Calculate and add study**. A moderator (e.g. habitat, region) can be recorded for subgroup analysis. You can also import effect sizes from CSV, or create mean-difference effects from a Data Laboratory dataset. To practise, **Load example studies** (above the effect-size dataset) adds eight invented studies on aquatic vegetation and damselfly larval density. 
 2. **Meta-analysis model** — fixed-effect, or random-effects with DerSimonian–Laird or REML. The **Knapp–Hartung** adjustment (recommended with random effects) gives more honest confidence intervals when there are few studies. **Run meta-analysis** reports the pooled effect, its CI, the prediction interval and heterogeneity (Q, τ², I²). 
 3. **Forest plot** — options for order, subgroups, labels, axis and size; export as SVG. 
 4. **Sensitivity** — leave-one-out, DL vs REML comparison, subgroup analysis. 
@@ -297,7 +306,7 @@ In the question bank select MCQ or true/false questions and click **📱 Student
 
 *Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.* 
 
-Most tools accept pasted data (**Use example data** shows the format) or **Load from a Data Laboratory dataset**, and give an R script and methods text.             
+Most tools accept pasted data (**Use example data** fills in an example and shows the format) or **Load from a Data Laboratory dataset**, and give an R script and methods text. **⤓ Example data (Excel)** downloads all the examples as one workbook, with the results you should get (see the Statistics Lab chapter).             
 
 | Tab | What it does |
 |---|---|

@@ -27,6 +27,22 @@ for (const p of pages) { await page.evaluate(pg => go(pg), p); await page.waitFo
 const tabs = await page.evaluate(() => BIO_TABS.map(t => t[0]));
 for (const t of tabs) { await page.evaluate(tb => { go('biology'); bioSetTab(tb); }, t); await page.waitForTimeout(100); }
 console.log(`Opened ${pages.length} pages and ${tabs.length} Biology Toolkit tabs`);
+
+// Example data (v1.41): the workbook's sheets build, and the Statistics Lab examples still give the results listed on its "Expected results" sheet
+const ex = await page.evaluate(() => {
+  const sheets = exwbSheets(), bad = sheets.filter(x => !x.d || x.d.length < 2).map(x => x.n);
+  go('stats');
+  const want = { statvals: ['calcStats', 'statout', ['28.8000', '0.7952']], tt1: ['runTtest', 'ttout', ['4.9752', '16.5228']], pr1: ['runPaired', 'prout', ['-6.1279']],
+    corrx: ['runCorr', 'corrout', ['0.9664']], anovaGroups: ['runAnova', 'anovaout', ['34.9177']], chiTable: ['runChi', 'chiout', ['10.5452']],
+    gofText: ['runGof', 'gofout', ['12.1917']], frTable: ['runFriedman', 'frout', ['15.5484']] };
+  const miss = [];
+  for (const [k, [fn, out, vals]] of Object.entries(want)) { exStats(k); window[fn](); const t = (document.getElementById(out) || {}).innerText || '';
+    vals.forEach(v => { if (!t.includes(v)) miss.push(`${k}: ${v}`) }) }
+  return { n: sheets.length, expected: EXWB_EXPECTED.length, bad, miss };
+});
+console.log(`Example data: ${ex.n} workbook sheets, ${ex.expected} expected results; Statistics Lab examples checked`);
+ex.bad.forEach(b => errors.push('Empty example sheet: ' + b));
+ex.miss.forEach(m => errors.push('Example result changed: ' + m));
 errors.forEach(e => console.log('  ERROR ' + e));
 await browser.close();
 process.exit(v.passed === v.checks && errors.length === 0 ? 0 : 1);

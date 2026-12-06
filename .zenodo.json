@@ -1,7 +1,7 @@
 {
   "title": "FieldClass: an offline workspace for biology research and teaching",
   "upload_type": "software",
-  "version": "1.40",
+  "version": "1.41",
   "description": "<p>A single-file, offline web application for biology research and teaching: statistics (t-tests, ANOVA and GLMs to generalised linear mixed models, power analysis) with a guided test choice, meta-analysis, community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA), field-ecology methods, dose–response (LC50), survival curves, circular statistics, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (1065 checks in 208 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers.</p>",
   "creators": [
     {

@@ -4,7 +4,7 @@
 
 *FieldClass* (formerly *Biology Research & Teaching Desktop*) is named for the two places it serves: research in the field and teaching in class.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.40-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) [![validation](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml/badge.svg)](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml) ![validated](https://img.shields.io/badge/validated%20against%20R-1065%2F1065%20checks-brightgreen)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.41-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) [![validation](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml/badge.svg)](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml) ![validated](https://img.shields.io/badge/validated%20against%20R-1065%2F1065%20checks-brightgreen)
 
 A single-file, offline web application for biology research and teaching: statistics (t-tests, ANOVA and GLMs to generalised linear mixed models, power analysis) with a guided test choice, meta-analysis, community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA), field-ecology methods, dose–response (LC50), survival curves, circular statistics, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (1065 checks in 208 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers.
 
@@ -18,7 +18,7 @@ The guide is built into the app (**📖 Help** in the top bar) and is also avail
 
 ## How to get FieldClass
 
-1. **Download:** click **[Download FieldClass (latest version)](https://github.com/shripkj-stack/fieldclass/releases/latest/download/fieldclass.html)**. The file (about 3.5 MB) is saved to your Downloads folder.
+1. **Download:** click **[Download FieldClass (latest version)](https://github.com/shripkj-stack/fieldclass/releases/latest/download/fieldclass.html)**. The file (about 4 MB) is saved to your Downloads folder.
    *Or* open the [Releases page](https://github.com/shripkj-stack/fieldclass/releases), choose a version and click `fieldclass.html` under **Assets**.
 2. **Move it** somewhere permanent, e.g. Documents. Always open it from the same place: your work is stored in the browser for that file location.
 3. **Open it** by double-clicking. It opens in your browser (Chrome or Edge recommended; Firefox also works). No installation, no account and no internet needed.
@@ -49,6 +49,7 @@ Everything runs in your browser. Workspaces are stored in the browser on your co
 - **Data Laboratory and Data Quality** — datasets, validation rules, CSV and Excel import/export.
 - **Teaching Studio** — courses and syllabus (topics with content), syllabus coverage, study materials, schedule, a question bank with Bloom's levels, usage history and AI-assisted question creation, exam paper builder with Bengali/bilingual printing and Word export, and offline student quizzes with item analysis.
 - **Document Studio** — merge, split, compress and edit PDFs; offline OCR.
+- **Example data** — every tool has a *Use example data* button, and **⤓ Example data (Excel)** downloads all the examples as one workbook with the expected results ([`examples/FieldClass_example_data.xlsx`](examples/FieldClass_example_data.xlsx)) — ready-made practice exercises for students.
 - **Reproducibility** — every analysis has **⤓ R script** (re-runs it in R and checks the numbers) and **📝 Methods text** (a methods paragraph with references).
 - **Workspace search** (Ctrl+K) across everything.
 - **Safe by design** — Recently deleted bin with Undo, backup restore with preview and merge, automatic safety copies, automatic backups to a folder; dark mode.
@@ -61,7 +62,7 @@ The calculations are checked against R (R version 4.3.3 (2024-02-29); metafor, v
 
 Please cite FieldClass with its all-versions DOI (see [`CITATION.cff`](CITATION.cff); GitHub's *Cite this repository* button gives APA and BibTeX) and state the version you used. Each version also has its own DOI, listed on the [Zenodo record](https://doi.org/10.5281/zenodo.24728987).
 
-> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 1.40) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
+> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 1.41) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
 
 Source code: https://github.com/shripkj-stack/fieldclass
 
