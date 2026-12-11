@@ -4,7 +4,7 @@
 
 *FieldClass* (formerly *Biology Research & Teaching Desktop*) is named for the two places it serves: research in the field and teaching in class.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.45-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) [![validation](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml/badge.svg)](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml) ![validated](https://img.shields.io/badge/validated%20against%20R-1223%2F1223%20checks-brightgreen)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.45-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) [![validation](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml/badge.svg)](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml) ![validated](https://img.shields.io/badge/validated%20against%20R-1223%2F1223%20checks-brightgreen) [![video tutorials](https://img.shields.io/badge/YouTube-video%20tutorials-red?logo=youtube)](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE)
 
 A single-file, offline web application for biology research and teaching: statistics (t-tests, ANOVA and GLMs, including zero-inflated and hurdle count models, to generalised linear mixed models with random slopes, power analysis) with a guided test choice, meta-analysis, community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA, indicator species, CCA and RDA, beta-diversity partitioning), field-ecology methods including occupancy with imperfect detection, Cormack–Jolly–Seber survival with goodness-of-fit tests and Jolly–Seber population size, dose–response (LC50), survival curves, circular statistics, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (1223 checks in 244 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers.
 
@@ -16,6 +16,18 @@ Author: **Pathik Kr Jana** ([ORCID 0000-0002-8721-3249](https://orcid.org/0000-0
 
 The guide is built into the app (**📖 Help** in the top bar) and is also available here: [**User guide (PDF)**](docs/FieldClass_user_guide.pdf) · [online version](docs/USER_GUIDE.md).
 
+## Video tutorials
+
+Short narrated tutorials on the [**FieldClass YouTube channel**](https://www.youtube.com/@FieldClass), all in one playlist: [**FieldClass tutorials**](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
+
+| # | Video | Length |
+|---|---|---|
+| 1 | [FieldClass in 3 minutes: an overview of the whole app](https://youtu.be/DXxtDwFjAFc) | 2:50 |
+| 2 | [Getting started: download, open and back up your work](https://youtu.be/XGPOJJsRXnU) | 2:53 |
+| 3 | [Which statistical test should I use? The step-by-step test guide](https://youtu.be/Uin0JPhuasY) | 3:08 |
+
+More are on the way (diversity indices, mark–recapture, LC50, GLMs, exam papers and quizzes). The videos are screen recordings of FieldClass with its built-in example data; the narration uses an AI-generated voice.
+
 ## How to get FieldClass
 
 1. **Download:** click **[Download FieldClass (latest version)](https://github.com/shripkj-stack/fieldclass/releases/latest/download/fieldclass.html)**. The file (about 4 MB) is saved to your Downloads folder.
@@ -25,6 +37,8 @@ The guide is built into the app (**📖 Help** in the top bar) and is also avail
 4. **Back up your work:** use *Settings & Backup → Download backup* regularly, or set up automatic backups (optionally to a second folder on another drive).
 5. **On a phone:** download the file, then open it from the Files app in Chrome.
 6. **To update:** download the new version and replace the old file in the same place. Your workspace stays.
+
+**Prefer to watch?** The [Getting started video](https://youtu.be/XGPOJJsRXnU) (3 minutes) shows these steps.
 
 **Archived, citable copy:** open [doi.org/10.5281/zenodo.24728987](https://doi.org/10.5281/zenodo.24728987), download the zip under **Files**, unzip it and open `fieldclass.html`.
 
