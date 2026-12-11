@@ -26,8 +26,9 @@ Short narrated tutorials on the [**FieldClass YouTube channel**](https://www.you
 | 2 | [Getting started: download, open and back up your work](https://youtu.be/XGPOJJsRXnU) | 2:53 |
 | 3 | [Which statistical test should I use? The step-by-step test guide](https://youtu.be/Uin0JPhuasY) | 3:08 |
 | 4 | [Species diversity indices and comparing communities (Shannon, Simpson, Hutcheson's t, similarity)](https://youtu.be/RmQq1QQqL3A) | 3:10 |
+| 5 | [Mark–recapture: population size and survival (Lincoln–Petersen, Schnabel, Cormack–Jolly–Seber, POPAN)](https://youtu.be/XBDlxNWAxBw) | 3:22 |
 
-More are on the way (mark–recapture, LC50, GLMs, exam papers and quizzes). The videos are screen recordings of FieldClass with its built-in example data; the narration uses an AI-generated voice.
+More are on the way (LC50, GLMs, exam papers and quizzes). The videos are screen recordings of FieldClass with its built-in example data; the narration uses an AI-generated voice.
 
 ## How to get FieldClass
 
