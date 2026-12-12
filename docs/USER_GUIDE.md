@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.45)
+# FieldClass — User guide (version 1.46)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -7,18 +7,19 @@
 ## Contents
 
 1. [Getting started](#1-getting-started) — What FieldClass is, opening it, where your work is kept, backups and privacy.
-2. [What FieldClass can do](#2-what-fieldclass-can-do) — Every module and analysis on one page, with the chapter that explains it.
-3. [Home Dashboard](#3-home-dashboard) — Overview of your workspace, tasks and deadlines.
-4. [Data Laboratory (Scientific Data Manager)](#4-data-laboratory-scientific-data-manager) — Design data sheets for your study, enter and check data, export documented Excel and CSV files.
-5. [Data Quality & Excel](#5-data-quality--excel) — Excel import/export, data dictionary, safe cleaning with undo, outliers and validation rules.
-6. [Statistics Lab](#6-statistics-lab) — Choosing a test, running it, reading and reporting the result.
-7. [Meta-Analysis Studio](#7-meta-analysis-studio) — Effect sizes, random-effects models, forest plots, bias and moderators.
-8. [Research Hub](#8-research-hub) — Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.
-9. [Teaching Studio](#9-teaching-studio) — Courses and syllabus, materials, schedule, question bank, exam papers and student quizzes.
-10. [Biology Toolkit](#10-biology-toolkit) — Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.
-11. [Document Studio](#11-document-studio) — Private PDF tools that never upload your files.
-12. [Reproducibility, R scripts and citing](#12-reproducibility-r-scripts-and-citing) — R scripts that re-run each analysis, methods paragraphs, validation and citation.
-13. [Troubleshooting & FAQ](#13-troubleshooting--faq) — Common problems and their solutions.
+2. [Video tutorials](#2-video-tutorials) — Nine short narrated videos (2–4 minutes each) that show FieldClass step by step.
+3. [What FieldClass can do](#3-what-fieldclass-can-do) — Every module and analysis on one page, with the chapter that explains it.
+4. [Home Dashboard](#4-home-dashboard) — Overview of your workspace, tasks and deadlines.
+5. [Data Laboratory (Scientific Data Manager)](#5-data-laboratory-scientific-data-manager) — Design data sheets for your study, enter and check data, export documented Excel and CSV files.
+6. [Data Quality & Excel](#6-data-quality--excel) — Excel import/export, data dictionary, safe cleaning with undo, outliers and validation rules.
+7. [Statistics Lab](#7-statistics-lab) — Choosing a test, running it, reading and reporting the result.
+8. [Meta-Analysis Studio](#8-meta-analysis-studio) — Effect sizes, random-effects models, forest plots, bias and moderators.
+9. [Research Hub](#9-research-hub) — Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.
+10. [Teaching Studio](#10-teaching-studio) — Courses and syllabus, materials, schedule, question bank, exam papers and student quizzes.
+11. [Biology Toolkit](#11-biology-toolkit) — Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.
+12. [Document Studio](#12-document-studio) — Private PDF tools that never upload your files.
+13. [Reproducibility, R scripts and citing](#13-reproducibility-r-scripts-and-citing) — R scripts that re-run each analysis, methods paragraphs, validation and citation.
+14. [Troubleshooting & FAQ](#14-troubleshooting--faq) — Common problems and their solutions.
 
 
 ## 1. Getting started
@@ -89,7 +90,30 @@ Download the new `fieldclass.html` and replace the old file *in the same place* 
 Download the file to the phone and open it from the Files app in Chrome. For a phone or tablet installation from a web address, see **Settings & Backup → Install & offline use**.
 
 
-## 2. What FieldClass can do
+## 2. Video tutorials
+
+*Nine short narrated videos (2–4 minutes each) that show FieldClass step by step.* 
+
+The videos are on YouTube, so watching them needs an internet connection; FieldClass itself keeps working offline. On pages that have a video, a **▶ Video** button appears in the top bar next to **📖 Help**.
+
+| # | Video | Length |
+|---|---|---|
+| 1 | [FieldClass in 3 minutes](https://youtu.be/DXxtDwFjAFc) — A tour of the whole app<br>*In FieldClass: Home Dashboard* | 2:50 |
+| 2 | [Getting started: download, open and back up your work](https://youtu.be/XGPOJJsRXnU) — Where to keep the file, where your work is stored, backups and updating<br>*In FieldClass: Settings & Backup* | 2:53 |
+| 3 | [Which statistical test should I use?](https://youtu.be/Uin0JPhuasY) — The step-by-step test guide, from question to result<br>*In FieldClass: Statistics Lab → Which test should I use?* | 3:08 |
+| 4 | [Species diversity indices and comparing communities](https://youtu.be/RmQq1QQqL3A) — Shannon, Simpson, evenness, the Hutcheson t-test and similarity<br>*In FieldClass: Biology Toolkit → Diversity indices, Compare communities* | 3:10 |
+| 5 | [Mark–recapture: population size and survival](https://youtu.be/XBDlxNWAxBw) — Lincoln–Petersen, Schnabel, Cormack–Jolly–Seber and POPAN<br>*In FieldClass: Biology Toolkit → Mark–recapture & removal* | 3:22 |
+| 6 | [LC50 from a dose–response bioassay](https://youtu.be/MmTU1iuHHrU) — Probit analysis, Abbott’s correction and fiducial limits<br>*In FieldClass: Biology Toolkit → Dose–response (LC50)* | 2:26 |
+| 7 | [GLMs and zero-inflated counts](https://youtu.be/0Ca5d099gpc) — Poisson, negative binomial, zero-inflated and hurdle models<br>*In FieldClass: Statistics Lab → Linear models & GLMs* | 3:02 |
+| 8 | [From result to paper](https://youtu.be/EellQ23JNqk) — R script, Methods text and validation against R<br>*In FieldClass: Statistical Validation; R script and Methods text buttons* | 2:13 |
+| 9 | [Exam papers and offline student quizzes](https://youtu.be/HABzwpMZ6tY) — Question bank, bilingual (English / বাংলা) papers, phone quizzes and item analysis<br>*In FieldClass: Teaching Studio* | 3:38 |
+
+All nine in order: [FieldClass tutorials playlist](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
+
+The videos are screen recordings of FieldClass with its example data (video 9 uses a demo course, question bank and simulated class results). The narration uses an AI-generated voice. They were recorded with version 1.45; later versions may look slightly different.
+
+
+## 3. What FieldClass can do
 
 *Every module and analysis on one page, with the chapter that explains it.* 
 
@@ -153,14 +177,14 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 
 
 
-## 3. Home Dashboard
+## 4. Home Dashboard
 
 *Overview of your workspace, tasks and deadlines.* 
 
 The dashboard counts your research projects, datasets and saved questions, and lists **Tasks and deadlines**: your own tasks (**＋ Add task**) plus what is coming up elsewhere in the workspace: manuscript and assignment deadlines in the next 14 days and classes in the next 7 days. **Quick access** tiles open each module; **Active research projects** and **Recent datasets** take you straight back to your work.
 
 
-## 4. Data Laboratory (Scientific Data Manager)
+## 5. Data Laboratory (Scientific Data Manager)
 
 *Design data sheets for your study, enter and check data, export documented Excel and CSV files.* 
 
@@ -202,7 +226,7 @@ The Excel workbook contains a **README** (how to fill it in), the **data sheet**
 When the design is ready, **📈 Analyse this design** (step 4 of the designer) lists the analyses that fit it — for example LC50 analysis for a bioassay, a two-way ANOVA or count GLM for a factorial experiment, a mixed model when there are blocks or repeated measurements, survival analysis for development time — and opens the chosen one with your dataset filled in. **How many replicates do I need?** opens the power calculator with your number of treatment groups.
 
 
-## 5. Data Quality & Excel
+## 6. Data Quality & Excel
 
 *Excel import/export, data dictionary, safe cleaning with undo, outliers and validation rules.* 
 
@@ -224,7 +248,7 @@ When the design is ready, **📈 Analyse this design** (step 4 of the designer) 
 Every change can be reversed with **Undo**/**Redo** and is recorded in the **audit log**, which you can export to document data handling.
 
 
-## 6. Statistics Lab
+## 7. Statistics Lab
 
 *Choosing a test, running it, reading and reporting the result.* 
 
@@ -314,7 +338,7 @@ Checks built in: for ANCOVA the page tests whether the slopes differ between gro
 For yes/no data measured twice on the same individuals (before/after, or two methods on the same samples), use the McNemar card in the Statistics Lab: enter the 2 × 2 table of first × second classification, or paste the two columns. With fewer than 25 individuals that changed, the exact (binomial) version is reported.
 
 
-## 7. Meta-Analysis Studio
+## 8. Meta-Analysis Studio
 
 *Effect sizes, random-effects models, forest plots, bias and moderators.* 
 
@@ -331,7 +355,7 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 
 
 
-## 8. Research Hub
+## 9. Research Hub
 
 *Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.* 
 
@@ -344,7 +368,7 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 
 
 
-## 9. Teaching Studio
+## 10. Teaching Studio
 
 *Courses and syllabus, materials, schedule, question bank, exam papers and student quizzes.* 
 
@@ -372,7 +396,7 @@ Add questions — MCQ, true/false, fill in the blank, short answer, long answer,
 In the question bank select MCQ or true/false questions and click **📱 Student quiz**. The quiz is one HTML file that works offline on students’ phones; share it by any messenger. Students’ results come back as small files or codes that you import in **Student quizzes** to see scores and averages.
 
 
-## 10. Biology Toolkit
+## 11. Biology Toolkit
 
 *Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.* 
 
@@ -452,7 +476,7 @@ After fitting survival models (Cormack–Jolly–Seber), the **Goodness of fit (
 The **Open population: size and arrivals** card in Mark–recapture uses the same capture histories (one per animal, optional group) to estimate the **superpopulation N** — all animals present at some time during the study, caught or not — together with the number present at each occasion, N(t), and the number arriving (births and immigrants) between occasions (Schwarz & Arnason 1996). Models with constant or time-varying survival φ and capture probability p, and time-varying entry pent, are compared by AICc; each group (such as sex) is analysed separately. Typical uses: amphibians at a breeding pond, butterflies or dragonflies over a flight season, turtles on a nesting beach, bats at a roost. Click **Use the histories from the survival box** to analyse the same animals. Try the common toad example.
 
 
-## 11. Document Studio
+## 12. Document Studio
 
 *Private PDF tools that never upload your files.* 
 
@@ -461,7 +485,7 @@ Merge PDFs (and images as pages), organise pages (reorder, rotate, delete), spli
 **🔎 Read scanned pages (OCR)** turns scans and photos of pages into searchable text with the Tesseract engine. It needs a one-time download of the engine and language models (English and Bengali); after that it works offline, and during recognition the engine has no network access.
 
 
-## 12. Reproducibility, R scripts and citing
+## 13. Reproducibility, R scripts and citing
 
 *R scripts that re-run each analysis, methods paragraphs, validation and citation.* 
 
@@ -484,7 +508,7 @@ The **Statistical Validation** page compares FieldClass with values computed in 
 Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* [software]. Zenodo. [https://doi.org/10.5281/zenodo.24728987](https://doi.org/10.5281/zenodo.24728987). Add the version you used (shown at the bottom of the sidebar) and cite the methods and R packages named in the methods text.
 
 
-## 13. Troubleshooting & FAQ
+## 14. Troubleshooting & FAQ
 
 *Common problems and their solutions.* 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.46 — 2026-12-12
+Video tutorials inside the app; no calculation changed (all 1223 validation checks still agree with R).
+- **▶ Video button**: on pages that have a tutorial, a **▶ Video** button appears in the top bar next to **📖 Help** and opens that video on YouTube — Home (overview), Settings & Backup (getting started), Statistics Lab and *Which test should I use?*, Linear models & GLMs, the Biology Toolkit's Diversity indices, Compare communities, Mark–recapture and Dose–response (LC50) tabs, Statistical Validation and the Teaching Studio. In Help it opens the whole playlist. Watching needs an internet connection; nothing is loaded until the button is clicked, and FieldClass itself still works offline.
+- **New user-guide chapter "Video tutorials"** (Help, the printed guide, `docs/USER_GUIDE.md` and the PDF): all nine videos with their length and where each topic is in FieldClass, and the playlist link.
+- **Home**: the welcome line points to the video tutorials; new users also see a link to the 3-minute overview.
+- **Statistical Validation**: the "Largest relative difference" figure no longer counts values whose R reference is practically zero (for example an eigenvalue of 2 × 10⁻¹⁶ that the app returns as 0). Those values are compared on the absolute scale, as before; the figure had shown 1.0e+0 although every check passed. It now shows the largest genuine relative difference (6.2 × 10⁻⁴, a GLMM R², within its tolerance of 2 × 10⁻³). Which checks pass is unchanged.
+
 ## 1.45 — 2026-12-07
 Easier to use; no calculation changed (all 1223 validation checks still agree with R).
 - **A welcome for new users**: "Where would you like to start?" with four starting points (analyse my data, ecology and field methods, teaching, see an example).
