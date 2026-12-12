@@ -29,8 +29,9 @@ Short narrated tutorials on the [**FieldClass YouTube channel**](https://www.you
 | 5 | [Mark–recapture: population size and survival (Lincoln–Petersen, Schnabel, Cormack–Jolly–Seber, POPAN)](https://youtu.be/XBDlxNWAxBw) | 3:22 |
 | 6 | [LC50 from a dose–response bioassay (probit analysis, Abbott's correction, fiducial limits)](https://youtu.be/MmTU1iuHHrU) | 2:26 |
 | 7 | [GLMs and zero-inflated counts (Poisson, negative binomial, zero-inflated and hurdle models)](https://youtu.be/0Ca5d099gpc) | 3:02 |
+| 8 | [From result to paper: R script, Methods text and validation against R](https://youtu.be/EellQ23JNqk) | 2:13 |
 
-More are on the way (R script and Methods text, exam papers and quizzes). The videos are screen recordings of FieldClass with its built-in example data; the narration uses an AI-generated voice.
+More are on the way (exam papers and quizzes). The videos are screen recordings of FieldClass with its built-in example data; the narration uses an AI-generated voice.
 
 ## How to get FieldClass
 
