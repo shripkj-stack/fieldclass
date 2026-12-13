@@ -8198,7 +8198,7 @@ function abRenderBar(){abRenderBarV144();const bar=document.getElementById('bkBa
 function fcWelcomeDone(){state.welcomeDone=true;save();home()}
 function home(){homeV144();const w=content.querySelector('.welcome');if(!w)return;const h=w.querySelector('h2'),p=w.querySelector('p'),first=!state.welcomeDone;
  if(h)h.textContent=first?'Welcome to FieldClass 👋':'Welcome back! 👋';
- if(p)p.innerHTML=`Your workspace for biology research and teaching. Everything runs on this computer — no internet or account needed.<br><span style="font-size:13px">New: <a href="#" onclick="helpOpen('videos');return false">video tutorials</a> — nine short videos that show FieldClass step by step.</span>`;
+ if(p)p.innerHTML=`Your workspace for biology research and teaching. Everything runs on this computer — no internet or account needed.<br><span style="font-size:13px">New: <a href="#" onclick="helpOpen('videos');return false">video tutorials</a> — ten short videos that show FieldClass step by step.</span>`;
  if(!first)return;
  w.insertAdjacentHTML('afterend',`<div class="card fcstart" id="fcStart"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap"><div><h3 class="paneltitle" style="margin:0">Where would you like to start?</h3><p class="muted" style="margin:4px 0 0;font-size:13px">Every tool has a <b>Use example data</b> button, so you can see how it works before using your own data.</p></div><button class="secondary small" onclick="fcWelcomeDone()">Hide this</button></div>
  <div class="fctiles"><button class="fctile" onclick="go('testguide')"><b>🧭 Analyse my data</b><span>Not sure which test to use? Answer a few questions and FieldClass suggests one and checks your data.</span></button>
