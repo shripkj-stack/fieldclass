@@ -2788,6 +2788,11 @@ ml_add <- function(id, label, dat, cl, mods = NULL, test = "z") {
     rb_se = num(rb$se), rb_p = num(rb$pval), rb_lo = num(rb$ci.lb), rb_hi = num(rb$ci.ub), rb_df = num(rb$dfs[1]),
     rb2_se = num(rb2$se), rb2_df = num(rb2$dfs), rb2_p = num(rb2$pval), rb2_lo = num(rb2$ci.lb), rb2_hi = num(rb2$ci.ub))
   if (!is.null(mods)) { ref$QM <- res$QM; ref$QMp <- res$QMp } else { pr <- predict(res); ref$pi_lo <- pr$pi.lb; ref$pi_hi <- pr$pi.ub }
+  if (length(mods) == 1 && is.character(dat[[mods]])) {   # v1.50: group means for the orchard plot, as predict(res, newmods = ...)
+    lv <- sort(unique(dat[[mods]])); nd <- setNames(data.frame(factor(lv, levels = lv)), mods); nm <- model.matrix(as.formula(paste("~", mods)), nd)[, -1, drop = FALSE]
+    pr <- predict(res, newmods = nm)
+    ref$lv_est <- num(pr$pred); ref$lv_se <- num(pr$se); ref$lv_lo <- num(pr$ci.lb); ref$lv_hi <- num(pr$ci.ub); ref$lv_pilo <- num(pr$pi.lb); ref$lv_pihi <- num(pr$pi.ub)
+  }
   modv <- if (is.null(mods)) setNames(list(), character(0)) else setNames(lapply(mods, function(m) dat[[m]]), mods)
   add(id, MML, label, list(yi = num(dat$yi), vi = num(dat$vi), cluster = dat$cl, mods = modv, test = test), ref,
       paste0("metafor::rma.mv(random = ~ 1 | ", cl, "/effect), robust(adjust = TRUE) and robust(clubSandwich = TRUE); metafor ", packageVersion("metafor"), ", clubSandwich ", packageVersion("clubSandwich")))
@@ -2799,7 +2804,6 @@ dA <- dat.assink2016; dA$deltype <- as.character(dA$deltype)
 ml_add("ml_assink_deltype", "Three-level meta-regression on delinquency type (Assink & Wibbelink 2016)", dA, "study", mods = "deltype")
 dK <- dat.konstantopoulos2011; set.seed(1); dK$grp <- sample(rep(1:10, length.out = nrow(dK)))
 ml_add("ml_boundary", "Three-level model with a between-cluster variance of zero (Konstantopoulos 2011 schools in 10 arbitrary groups)", dK, "grp")
-
 ## ---------------- Research Hub: agreement between two screening reviewers (v1.48) ----------------
 # Cohen's kappa, its standard error and CI from psych::cohen.kappa (Fleiss, Cohen & Everitt 1969);
 # PABAK (Byrt et al. 1993) and Gwet's AC1 (Gwet 2008) from their formulas in base R.
