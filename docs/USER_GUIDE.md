@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.46)
+# FieldClass — User guide (version 1.47)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -282,12 +282,14 @@ Each test card also has a **🧭 Which test?** button that sends its data to the
 |---|---|---|
 | Descriptive statistics | n, mean, SD, SE, 95% CI, median, quartiles | values separated by commas, spaces or lines |
 | Independent samples t-test | Welch or Student t-test; Mann–Whitney U | two boxes of values |
-| Paired comparison | paired t-test; Wilcoxon signed-rank | two boxes in the same order |
-| Correlation | Pearson, Spearman; simple linear regression | X and Y in the same order |
+| Paired comparison | paired t-test; Wilcoxon signed-rank | two boxes in the same order; NA for a missing value |
+| Correlation | Pearson, Spearman; simple linear regression | X and Y in the same order; NA for a missing value |
 | One-way ANOVA | ANOVA + Tukey HSD; Kruskal–Wallis | one group per line: `Pond: 31.2, 30.8, …` |
 | Chi-square | test of independence; Fisher’s exact (2 × 2) | `20, 15; 10, 25` (rows separated by ;) |
 | Goodness of fit | chi-square goodness of fit; exact binomial for two categories | `Yellow round, 315, 9` (category, observed, expected ratio) |
 | Friedman test | three or more conditions on the same subjects | one row per subject, one column per condition |
+
+Entries that are not numbers are left out, and the result says which. In the paired boxes and in X and Y, give every pair one entry in each box and write **NA** where a value is missing: that pair is then left out of both boxes. Write decimals with a point (12.4); a comma always separates two values.
 
 
 ### Reading and reporting a result 
@@ -501,7 +503,7 @@ Writes a methods paragraph describing the analysis, its settings and the referen
 
 ### Statistical validation
 
-The **Statistical Validation** page compares FieldClass with values computed in R for more than 160 reference cases (all modules). The checks run as soon as you open the page (**▶ Run validation again** repeats them), on your own computer; the reference R script and results are also on GitHub. 
+The **Statistical Validation** page compares FieldClass with values computed in R for more than 160 reference cases (all modules). Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
 
 ### Citing FieldClass
 
@@ -535,6 +537,12 @@ Run `options(timeout = 600)`, choose a nearby mirror, and install with `type = "
 
 **A test result looks wrong.**
 Check that values are in the right boxes and order (paired tests), that decimal commas were converted, and look at the data checks in the test-choice guide. 
+
+**A page says “This page could not be shown”.**
+Part of the saved workspace is damaged. Your work is not deleted: click **Download the workspace as a backup file** first, then **Go back to the latest safety copy**. If the problem stays, send the downloaded file with a GitHub issue. 
+
+**A CSV file came in as a single column.**
+FieldClass recognises files separated by commas, semicolons or tabs. If a file still arrives as one column, open it in Excel and save it again as “CSV UTF-8 (comma delimited)”, or import the Excel file itself. 
 
 **Where do I report a problem or suggest a feature?**
 On the [GitHub Issues page](https://github.com/shripkj-stack/fieldclass/issues).

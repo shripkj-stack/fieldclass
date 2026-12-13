@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.47 — 2026-12-13
+Fixes from an audit of version 1.46. No calculation changed: all 1223 validation checks still agree with R.
+- **Paired data stay paired.** In the paired t-test, Wilcoxon signed-rank test, correlation and linear regression, an entry that is not a number (NA, -, a typo) used to be dropped silently, which shifted every later value to the wrong partner. Now a pair with a missing entry is left out of both boxes and the result says how many pairs were dropped. If the two boxes have different numbers of entries and contain non-numbers, FieldClass explains that the pairs cannot be matched instead of running the test. The same applies to typed-in data in *Which test should I use?*.
+- **Ignored entries are named.** Descriptive statistics, the t-test, Mann–Whitney, ANOVA and Kruskal–Wallis list any entries that were not numbers, and ANOVA names groups left out for having fewer than two values.
+- **Decimal commas**: when a box contains semicolons and commas between digits (12,4; 13,1), a note explains that commas separate values and asks for decimal points.
+- **CSV files with semicolons or tabs**: the Data Laboratory, literature, meta-analysis and question-bank imports recognise comma-, semicolon- and tab-separated files. In semicolon files, decimal commas (12,5) become decimal points; the import message says how the file was read.
+- **Damaged backups can no longer lock you out.** Empty or invalid entries in a backup are left out (the restore preview says how many), and if a page cannot be drawn, FieldClass shows a recovery screen with *Download the workspace as a backup file* and *Go back to the latest safety copy* instead of a blank page.
+- **Phones**: the top bar fits 360-pixel screens with the ▶ Video button (the page used to scroll sideways), and the McNemar table fits 320-pixel screens.
+- **Accessibility**: secondary grey text is darker (contrast 5.4:1, was 4.42:1), the workspace search box tells screen readers whether its result list is open, wide tables in Help can be scrolled with the keyboard, heading levels and empty table-header cells are fixed, and a *Skip to content* link appears on the first Tab.
+- **Statistical Validation** no longer starts the 1223 checks by itself on the first visit (up to a minute on an older phone): click **▶ Run all checks**; the result is kept as before.
+- User guide: data-entry notes for missing values and decimals, two new FAQ entries, and the validation page.
+
 ## 1.46 — 2026-12-12
 Video tutorials inside the app; no calculation changed (all 1223 validation checks still agree with R).
 - **▶ Video button**: on pages that have a tutorial, a **▶ Video** button appears in the top bar next to **📖 Help** and opens that video on YouTube — Home (overview), Settings & Backup (getting started), Statistics Lab and *Which test should I use?*, Linear models & GLMs, the Biology Toolkit's Diversity indices, Compare communities, Mark–recapture and Dose–response (LC50) tabs, Statistical Validation and the Teaching Studio. In Help it opens the whole playlist. Watching needs an internet connection; nothing is loaded until the button is clicked, and FieldClass itself still works offline.
