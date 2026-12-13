@@ -1,8 +1,8 @@
 # FieldClass - statistical benchmark reference values
 # Reproduces every reference value used by the app's Validation page.
 # Requires: R >= 4.0, metafor, vegan, jsonlite, lme4, lmerTest, glmmTMB, performance, rstatix, multcompView,
-#   car, emmeans, pwr, circular, pscl, clubSandwich (MASS and survival come with R)
-#   install.packages(c("metafor", "metadat", "vegan", "jsonlite", "car", "emmeans", "pwr", "circular", "clubSandwich"))
+#   car, emmeans, pwr, circular, pscl, clubSandwich, psych (MASS and survival come with R)
+#   install.packages(c("metafor", "metadat", "vegan", "jsonlite", "car", "emmeans", "pwr", "circular", "clubSandwich", "psych"))
 # Run:  Rscript fieldclass_validation_reference.R   (writes fieldclass_reference.json)
 
 suppressPackageStartupMessages({ library(metafor); library(metadat); library(vegan); library(jsonlite) })
@@ -2799,6 +2799,26 @@ dA <- dat.assink2016; dA$deltype <- as.character(dA$deltype)
 ml_add("ml_assink_deltype", "Three-level meta-regression on delinquency type (Assink & Wibbelink 2016)", dA, "study", mods = "deltype")
 dK <- dat.konstantopoulos2011; set.seed(1); dK$grp <- sample(rep(1:10, length.out = nrow(dK)))
 ml_add("ml_boundary", "Three-level model with a between-cluster variance of zero (Konstantopoulos 2011 schools in 10 arbitrary groups)", dK, "grp")
+
+## ---------------- Research Hub: agreement between two screening reviewers (v1.48) ----------------
+# Cohen's kappa, its standard error and CI from psych::cohen.kappa (Fleiss, Cohen & Everitt 1969);
+# PABAK (Byrt et al. 1993) and Gwet's AC1 (Gwet 2008) from their formulas in base R.
+suppressPackageStartupMessages(library(psych))
+KAM <- "Research Hub: screening agreement"
+ka_add <- function(id, label, lv, M) {
+  a <- unlist(lapply(seq_along(lv), function(i) rep(lv[i], sum(M[i, ]))))
+  b <- unlist(lapply(seq_along(lv), function(i) rep(lv, M[i, ])))
+  ck <- cohen.kappa(cbind(a, b))
+  q <- length(unique(c(a, b))); p <- table(factor(a, sort(unique(c(a, b)))), factor(b, sort(unique(c(a, b))))) / length(a)
+  po <- sum(diag(p)); pk <- (rowSums(p) + colSums(p)) / 2; pe <- sum(pk * (1 - pk)) / (q - 1)
+  ref <- list(n = length(a), po = po, kappa = ck$kappa, se = sqrt(ck$var.kappa), lo = ck$confid[1, 1], hi = ck$confid[1, 3],
+              pabak = (q * po - 1) / (q - 1), ac1 = (po - pe) / (1 - pe))
+  add(id, KAM, label, list(a = a, b = b), ref, paste0("psych::cohen.kappa (psych ", packageVersion("psych"), "); PABAK and AC1 in base R"))
+}
+ka_add("ka_ta_binary", "Title/abstract screening, Include/Exclude (200 records)", c("Exclude", "Include"), matrix(c(170, 7, 9, 14), 2, byrow = TRUE))
+ka_add("ka_ta_three", "Title/abstract screening with Maybe (180 records)", c("Exclude", "Include", "Maybe"), matrix(c(140, 1, 6, 2, 12, 3, 5, 2, 9), 3, byrow = TRUE))
+ka_add("ka_ft_binary", "Full-text screening, Include/Exclude (40 reports)", c("Exclude", "Include"), matrix(c(17, 2, 3, 18), 2, byrow = TRUE))
+ka_add("ka_paradox", "High agreement, low kappa: one decision dominates (100 records)", c("Exclude", "Include"), matrix(c(92, 3, 4, 1), 2, byrow = TRUE))
 
 out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
             metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)
