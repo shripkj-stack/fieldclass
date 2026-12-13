@@ -1,0 +1,164 @@
+
+Multivariate Meta-Analysis Model (k = 100; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed        factor 
+sigma^2.1  0.1899  0.4358     17     no         study 
+sigma^2.2  0.0847  0.2910    100     no  study/effect 
+
+Test for Residual Heterogeneity:
+QE(df = 97) = 761.8270, p-val < .0001
+
+Test of Moderators (coefficients 2:3):
+QM(df = 2) = 14.9760, p-val = 0.0006
+
+Model Results:
+
+                         estimate      se     zval    pval    ci.lb   ci.ub 
+intrcpt                   -0.2594  0.2169  -1.1962  0.2316  -0.6844  0.1656 
+Delinquency.typegeneral    0.7297  0.1923   3.7941  0.0001   0.3527  1.1066 
+Delinquency.typeovert      0.5078  0.2106   2.4110  0.0159   0.0950  0.9205 
+                             
+intrcpt                      
+Delinquency.typegeneral  *** 
+Delinquency.typeovert      * 
+
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+
+        df      AIC      BIC     AICc   logLik     LRT   pval       QE 
+Full     5 142.5840 155.4576 143.2434 -66.2920                761.8270 
+Reduced  4 204.5889 214.8878 205.0237 -98.2945 64.0049 <.0001 761.8270 
+
+
+        df      AIC      BIC     AICc   logLik     LRT   pval       QE 
+Full     5 142.5840 155.4576 143.2434 -66.2920                761.8270 
+Reduced  4 194.5801 204.8789 195.0149 -93.2900 53.9960 <.0001 761.8270 
+
+[1] 63.79789 28.45273
+
+Multivariate Meta-Analysis Model (k = 100; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed        factor 
+sigma^2.1  0.1899  0.4358     17     no         study 
+sigma^2.2  0.0847  0.2910    100     no  study/effect 
+
+Test for Residual Heterogeneity:
+QE(df = 97) = 761.8270, p-val < .0001
+
+Number of estimates:   100
+Number of clusters:    17
+Estimates per cluster: 1-22 (mean: 5.88, median: 5)
+
+Test of Moderators (coefficients 2:3):<U+00B9>
+F(df1 = 2, df2 = 0.8) = 47.7593, p-val = 0.1480
+
+Model Results:
+
+                         estimate  se<U+00B9>  tval<U+00B9>  df<U+00B9> 
+intrcpt                   -0.2594     0.1148       -2.2600        6.78  
+Delinquency.typegeneral    0.7297     0.0539       13.5481        2.28  
+Delinquency.typeovert      0.5078     0.0827        6.1417        1.99  
+                         pval<U+00B9>  ci.lb<U+00B9>  ci.ub<U+00B9>     
+intrcpt                       0.0596        -0.5327         0.0138    . 
+Delinquency.typegeneral       0.0032         0.5229         0.9364   ** 
+Delinquency.typeovert         0.0259         0.1498         0.8657    * 
+
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR2,
+   approx t/F-tests and confidence intervals, df: Satterthwaite approx)
+
+Warning messages:
+1: In do.call(data.frame, c(x, alis)) :
+  unable to translate 'se<U+00B9>' to native encoding
+2: In do.call(data.frame, c(x, alis)) :
+  unable to translate 'tval<U+00B9>' to native encoding
+3: In do.call(data.frame, c(x, alis)) :
+  unable to translate 'df<U+00B9>' to native encoding
+4: In do.call(data.frame, c(x, alis)) :
+  unable to translate 'pval<U+00B9>' to native encoding
+5: In do.call(data.frame, c(x, alis)) :
+  unable to translate 'ci.lb<U+00B9>' to native encoding
+6: In do.call(data.frame, c(x, alis)) :
+  unable to translate 'ci.ub<U+00B9>' to native encoding
+
+Multivariate Meta-Analysis Model (k = 100; method: REML)
+
+Variance Components:
+
+            estim    sqrt  nlvls  fixed        factor 
+sigma^2.1  0.1899  0.4358     17     no         study 
+sigma^2.2  0.0847  0.2910    100     no  study/effect 
+
+Test for Residual Heterogeneity:
+QE(df = 97) = 761.8270, p-val < .0001
+
+Number of estimates:   100
+Number of clusters:    17
+Estimates per cluster: 1-22 (mean: 5.88, median: 5)
+
+Test of Moderators (coefficients 2:3):<U+00B9>
+F(df1 = 2, df2 = 14) = 1625.9732, p-val < .0001
+
+Model Results:
+
+                         estimate  se<U+00B9>  tval<U+00B9>  df<U+00B9> 
+intrcpt                   -0.2594     0.1079       -2.4041          14  
+Delinquency.typegeneral    0.7297     0.0246       29.6893          14  
+Delinquency.typeovert      0.5078     0.0328       15.4756          14  
+                         pval<U+00B9>  ci.lb<U+00B9>  ci.ub<U+00B9>      
+intrcpt                       0.0306        -0.4908        -0.0280     * 
+Delinquency.typegeneral       <.0001         0.6769         0.7824   *** 
+Delinquency.typeovert         <.0001         0.4374         0.5781   *** 
+
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+1) results based on cluster-robust inference (var-cov estimator: CR1,
+   approx t/F-tests and confidence intervals, df: residual method)
+
+Warning messages:
+1: In do.call(data.frame, c(x, alis)) :
+  unable to translate 'se<U+00B9>' to native encoding
+2: In do.call(data.frame, c(x, alis)) :
+  unable to translate 'tval<U+00B9>' to native encoding
+3: In do.call(data.frame, c(x, alis)) :
+  unable to translate 'df<U+00B9>' to native encoding
+4: In do.call(data.frame, c(x, alis)) :
+  unable to translate 'pval<U+00B9>' to native encoding
+5: In do.call(data.frame, c(x, alis)) :
+  unable to translate 'ci.lb<U+00B9>' to native encoding
+6: In do.call(data.frame, c(x, alis)) :
+  unable to translate 'ci.ub<U+00B9>' to native encoding
+
+Comparison with FieldClass:
+  Intercept: estimate                          R: -0.259407      app: -0.259407      MATCH
+  Intercept: SE                                R: 0.2168521      app: 0.2168521      MATCH
+  Intercept: robust SE (CR2)                   R: 0.114783       app: 0.114783       MATCH
+  Intercept: Satterthwaite df                  R: 6.775437       app: 6.775437       MATCH
+  Intercept: robust SE (CR1)                   R: 0.107904       app: 0.107904       MATCH
+  Delinquency type: general: estimate          R: 0.7296559      app: 0.7296559      MATCH
+  Delinquency type: general: SE                R: 0.1923139      app: 0.1923139      MATCH
+  Delinquency type: general: robust SE (CR2)   R: 0.05385682     app: 0.05385683     MATCH
+  Delinquency type: general: Satterthwaite df  R: 2.276481       app: 2.276481       MATCH
+  Delinquency type: general: robust SE (CR1)   R: 0.02457638     app: 0.02457638     MATCH
+  Delinquency type: overt: estimate            R: 0.5077643      app: 0.5077643      MATCH
+  Delinquency type: overt: SE                  R: 0.210603       app: 0.210603       MATCH
+  Delinquency type: overt: robust SE (CR2)     R: 0.08267427     app: 0.08267427     MATCH
+  Delinquency type: overt: Satterthwaite df    R: 1.987049       app: 1.987049       MATCH
+  Delinquency type: overt: robust SE (CR1)     R: 0.03281062     app: 0.03281062     MATCH
+  sigma^2 between studies                      R: 0.1898906      app: 0.1898906      MATCH
+  sigma^2 within studies                       R: 0.08468782     app: 0.08468782     MATCH
+  QE                                           R: 761.827        app: 761.827        MATCH
+  LRT without between-study variance           R: 64.00491       app: 64.00491       MATCH
+  LRT without within-study variance            R: 53.99605       app: 53.99605       MATCH
+  Test of moderators                           R: 14.97597       app: 14.97597       MATCH
+All 21 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024) with metafor 4.4.0, clubSandwich 0.5.10.

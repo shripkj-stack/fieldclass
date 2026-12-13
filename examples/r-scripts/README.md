@@ -14,6 +14,8 @@ Each folder holds a script exported with the **⤓ R script** button, the data f
 | [meta_reml_kh](meta_reml_kh/analysis.R) | Random-effects meta-analysis, REML + Knapp–Hartung (metafor) | 9 / 9 |
 | [meta_reg](meta_reg/analysis.R) | Meta-regression (metafor) | 13 / 13 |
 | [meta_bias](meta_bias/analysis.R) | Egger tests and trim-and-fill (metafor) | 7 / 7 |
+| [meta_multilevel](meta_multilevel/analysis.R) | Three-level meta-analysis with a moderator, LRTs, I² per level, CR2 and CR1 robust tests (metafor, clubSandwich; Assink & Wibbelink 2016 data) | 21 / 21 |
+| [screening_kappa](screening_kappa/analysis.R) | Two-reviewer screening agreement: Cohen’s kappa with CI, PABAK, Gwet’s AC1 (psych; invented records) | 7 / 7 |
 | [ms_median](ms_median/analysis.R) | Cluster analysis, NMDS, PERMANOVA, ANOSIM, PERMDISP, envfit (vegan) | 25 / 25 |
 | [div](div/analysis.R) | Diversity indices, Chao1, ACE, rarefaction (vegan) | 12 / 12 |
 | [incidence](incidence/analysis.R) | Chao2, jackknife, bootstrap, species accumulation (vegan) | 11 / 11 |

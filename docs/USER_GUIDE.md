@@ -49,7 +49,7 @@ The sidebar on the left opens each module. The **Search workspace** box at the t
 | Data Laboratory | Design data sheets (Excel with drop-downs and checks), datasets: enter, validate, import, export, archive |
 | Data Quality & Excel | Excel import/export, data dictionary, cleaning with undo, outliers, validation rules |
 | Statistics Lab | Test-choice guide, tests, mixed models, publication-quality group charts |
-| Meta-Analysis Studio | Effect sizes, random-effects models, forest plots, publication bias, meta-regression |
+| Meta-Analysis Studio | Effect sizes, random-effects models, forest plots, publication bias, meta-regression, multilevel models |
 | Teaching Studio | Courses and syllabus, materials, schedule, question bank, exam papers, student quizzes |
 | Biology Toolkit | Diversity, rarefaction (iNEXT), multivariate community analysis, population and field methods, lab calculators |
 | Document Studio | Private PDF tools: merge, split, compress, convert, OCR |
@@ -129,7 +129,7 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 | Linear models & GLMs ✓ | Two-way and factorial ANOVA, ANCOVA, multiple regression; Poisson, negative binomial (with an effort offset) and binomial GLMs; Type II/III tests, rate and odds ratios, estimated marginal means with Tukey comparisons, interaction and residual plots, overdispersion check; zero-inflated and hurdle Poisson and negative binomial models compared by AIC with the zeros each expects | Statistics Lab |
 | Mixed models ✓ | Linear and generalised linear mixed models (Gaussian, Poisson, negative binomial, binomial): crossed or nested random intercepts, random slopes, offsets, interactions; REML/ML with Satterthwaite df, Nakagawa R², likelihood-ratio tests, simulated-residual checks, AICc model selection | Statistics Lab |
 | Power & sample size ✓ | t-tests, one-way ANOVA, two proportions and correlation: sample size, power or smallest detectable effect, with a power curve | Statistics Lab |
-| Meta-analysis ✓ | Effect sizes (log odds and risk ratios, mean difference, Hedges’ g, log response ratio, log choice ratio); fixed-effect, DerSimonian–Laird and REML models with Knapp–Hartung; heterogeneity, subgroups, meta-regression, leave-one-out, Egger’s test, trim-and-fill, forest and funnel plots | Meta-Analysis Studio |
+| Meta-analysis ✓ | Effect sizes (log odds and risk ratios, mean difference, Hedges’ g, log response ratio, log choice ratio); fixed-effect, DerSimonian–Laird and REML models with Knapp–Hartung; heterogeneity, subgroups, meta-regression, three-level models for several effects per study (with CR2 cluster-robust tests), leave-one-out, Egger’s test, trim-and-fill, forest and funnel plots | Meta-Analysis Studio |
 
 
 ### Ecology and field biology (Biology Toolkit)  
@@ -159,7 +159,7 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 
 | Area | What it does | Chapter |
 |---|---|---|
-| Research Hub | Research projects and tasks, literature library, title/abstract screening, data extraction, manuscripts, PRISMA 2020 flow diagrams | Research Hub |
+| Research Hub | Research projects and tasks, literature library, title/abstract screening (one or two reviewers, with Cohen’s kappa ✓), data extraction, manuscripts, PRISMA 2020 flow diagrams | Research Hub |
 | Data Laboratory | Datasets with CSV and Excel import/export; data-sheet designer for 16 study types (Excel sheets with drop-downs, range checks, data dictionary, randomised layouts) that suggests the analyses for the design | Data Laboratory |
 | Data Quality | Validation rules, quality reports, Excel round-trip | Data Quality & Excel |
 | Teaching Studio | Courses and syllabus with coverage, study materials, schedule, question bank with Bloom’s levels and AI-assisted questions, exam papers (Bengali/bilingual, Word export), offline student quizzes with item analysis | Teaching Studio |
@@ -350,10 +350,11 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 4. **Sensitivity** — leave-one-out, DL vs REML comparison, subgroup analysis. 
 5. **Publication bias** — funnel plot, Egger’s regression test and Duval & Tweedie trim-and-fill. 
 6. **Meta-regression** — moderators (numeric or categorical) explaining heterogeneity. 
-7. **Reporting** — **Generate Results paragraph**, HTML report, model summary CSV; the **analysis history** records every model run.
+7. **Multilevel model** — when a study gives several effect sizes (several species, outcomes, doses or time points), **Run multilevel model** fits a three-level model (effects nested in studies, as `metafor::rma.mv`) with a between-study and a within-study variance. It reports the estimates, the variance at each level with I², likelihood-ratio tests of whether each level is needed and cluster-robust results (CR2 with Satterthwaite degrees of freedom, as clubSandwich), which stay valid when effects from the same study are correlated. Effects can be grouped by study name or by a categorical column (for example a paper or a research group), and the moderators chosen for meta-regression can be added. 
+8. **Reporting** — **Generate Results paragraph**, HTML report, model summary CSV; the **analysis history** records every model run.
 
 
-> Check that every effect points in the same direction (record it in *Effect direction note*), that effects are independent (one per study, or handle dependence), and report τ² and the prediction interval, not only the pooled mean. If several effect sizes share a study name, the results show a warning: the models here treat every effect as independent, so combine them within each study or fit a multilevel model in R (`metafor::rma.mv`).
+> Check that every effect points in the same direction (record it in *Effect direction note*), that effects are independent (one per study, or handle dependence), and report τ² and the prediction interval, not only the pooled mean. If several effect sizes share a study name, the results show a warning: the models here treat every effect as independent, so use the **Multilevel model** (or combine them within each study).
 
 
 
@@ -364,6 +365,7 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 - **Projects** — title, description, type and status; references can be assigned to a project. 
 - **Literature Library** — add references by hand (title, authors, year, source, DOI, abstract, keywords, tags, the database where you found it) or **Import CSV / RIS / BibTeX** (CSV exports from Scopus or Web of Science; RIS files from Scopus, Web of Science, EndNote, Zotero, Mendeley or Rayyan; BibTeX from Google Scholar, Zotero or JabRef). References already in the library (same DOI, or same title and year) are skipped. Search, tag and export as **CSV**, **RIS** or **BibTeX**. Possible duplicates are detected from DOIs and titles. CSV exports put an apostrophe before text that starts with =, +, - or @, so a spreadsheet does not run it as a formula. 
 - **Screening** — record a decision for each record and stage (title/abstract, full text): include, exclude (with a reason) or maybe. 
+- **Two-reviewer screening** — **Set up two-reviewer screening** names the two reviewers. Each decision is then recorded for a reviewer, so both can screen the same records independently, on one computer or on two: each imports the same literature file, screens, and one reviewer **exports** their decisions for the other to **import** (references are matched by DOI, or by title and year). The panel lists the disagreements, each with a **Resolve** button for the consensus decision, and reports the agreement at each stage: percentage agreement, Cohen’s kappa with its 95% CI, PABAK and Gwet’s AC1 (kappa is low when nearly all records are excluded; PABAK and AC1 are less affected). The PRISMA diagram uses the consensus decision, or the decision both reviewers share; disagreements count as awaiting until resolved. The ⤓ R script repeats the agreement statistics with psych::cohen.kappa, and 📝 Methods text writes the screening paragraph. 
 - **Evidence extraction** — study characteristics and findings in a consistent form, ready for synthesis or meta-analysis. 
 - **Manuscripts** — track stage, target journal and deadlines. 
 - **PRISMA 2020 diagram** — built automatically from your library and screening decisions; numbers can be adjusted (databases, registers, duplicates, other methods) and the diagram checks that each box equals the previous box minus its exclusions. Export SVG or PNG (300 dpi), the counts as CSV, or a ready-written Results sentence.
@@ -503,7 +505,7 @@ Writes a methods paragraph describing the analysis, its settings and the referen
 
 ### Statistical validation
 
-The **Statistical Validation** page compares FieldClass with values computed in R for more than 160 reference cases (all modules). Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
+The **Statistical Validation** page compares FieldClass with values computed in R for 253 reference cases (1385 values, all modules). Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
 
 ### Citing FieldClass
 

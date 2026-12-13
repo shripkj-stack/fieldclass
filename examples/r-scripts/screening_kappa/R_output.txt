@@ -1,0 +1,41 @@
+$n
+[1] 40
+
+$agreement
+[1] 0.825
+
+$kappa
+[1] 0.6963124
+
+$se
+[1] 0.1027453
+
+$ci
+    lower     upper 
+0.4949353 0.8976894 
+
+$PABAK
+[1] 0.7375
+
+$AC1
+[1] 0.7550306
+
+$table
+          reviewer_b
+reviewer_a Exclude Include Maybe
+   Exclude      20       4     1
+   Include       1       8     0
+   Maybe         0       1     5
+
+
+Comparison with FieldClass:
+  Title/Abstract: observed agreement           R: 0.825          app: 0.825          MATCH
+  Title/Abstract: Cohen's kappa                R: 0.6963124      app: 0.6963124      MATCH
+  Title/Abstract: SE of kappa                  R: 0.1027453      app: 0.1027453      MATCH
+  Title/Abstract: kappa lower 95% limit        R: 0.4949353      app: 0.4949353      MATCH
+  Title/Abstract: kappa upper 95% limit        R: 0.8976894      app: 0.8976894      MATCH
+  Title/Abstract: PABAK                        R: 0.7375         app: 0.7375         MATCH
+  Title/Abstract: Gwet's AC1                   R: 0.7550306      app: 0.7550306      MATCH
+All 7 values match the app.
+
+Software sentence (versions on this computer): Results were reproduced in R 4.3.3 (R Core Team 2024) with psych 2.4.1.
