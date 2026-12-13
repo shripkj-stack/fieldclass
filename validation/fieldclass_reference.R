@@ -1,8 +1,8 @@
 # FieldClass - statistical benchmark reference values
 # Reproduces every reference value used by the app's Validation page.
 # Requires: R >= 4.0, metafor, vegan, jsonlite, lme4, lmerTest, glmmTMB, performance, rstatix, multcompView,
-#   car, emmeans, pwr, circular, pscl (MASS and survival come with R)
-#   install.packages(c("metafor", "metadat", "vegan", "jsonlite", "car", "emmeans", "pwr", "circular"))
+#   car, emmeans, pwr, circular, pscl, clubSandwich (MASS and survival come with R)
+#   install.packages(c("metafor", "metadat", "vegan", "jsonlite", "car", "emmeans", "pwr", "circular", "clubSandwich"))
 # Run:  Rscript fieldclass_validation_reference.R   (writes fieldclass_reference.json)
 
 suppressPackageStartupMessages({ library(metafor); library(metadat); library(vegan); library(jsonlite) })
@@ -2764,6 +2764,41 @@ for (k in c("zip", "zinb", "hp", "hnb")) {
       list(kind = "zi", model = k, y = zd$Juveniles, substrate = as.character(zd$Substrate), depth = zd$Depth_m, zeroDepth = zf != "Substrate"), ref, paste0("pscl::", if (k %in% c("zip", "zinb")) "zeroinfl" else "hurdle", " (reltol = 1e-14)"))
   }
 }
+
+## ---------------- Meta-analysis: multilevel (three-level) models (v1.48) ----------------
+# rma.mv(yi, vi, random = ~ 1 | cluster/effect), REML; likelihood-ratio tests for each level; I^2 per level
+# (typical sampling variance); cluster-robust CR1 inference with robust(adjust = TRUE).
+suppressPackageStartupMessages(library(clubSandwich))
+MML <- "Meta-analysis: multilevel models"
+MLCTRL <- list(rel.tol = 1e-10, iter.max = 10000, eval.max = 10000)
+data(dat.konstantopoulos2011, package = "metadat"); data(dat.assink2016, package = "metadat")
+ml_add <- function(id, label, dat, cl, mods = NULL, test = "z") {
+  dat$cl <- as.character(dat[[cl]]); dat$eff <- seq_len(nrow(dat))
+  f <- if (is.null(mods)) ~ 1 else as.formula(paste("~", paste(mods, collapse = " + ")))
+  res <- rma.mv(yi, vi, mods = f, random = ~ 1 | cl/eff, data = dat, test = test, control = MLCTRL)
+  r3 <- rma.mv(yi, vi, mods = f, random = ~ 1 | cl/eff, data = dat, test = test, sigma2 = c(0, NA), control = MLCTRL)
+  r2 <- rma.mv(yi, vi, mods = f, random = ~ 1 | cl/eff, data = dat, test = test, sigma2 = c(NA, 0), control = MLCTRL)
+  rb <- robust(res, cluster = dat$cl, adjust = TRUE)
+  rb2 <- robust(res, cluster = dat$cl, clubSandwich = TRUE)
+  W <- diag(1 / res$vi); X <- model.matrix(res); P <- W - W %*% X %*% solve(t(X) %*% W %*% X) %*% t(X) %*% W
+  I2 <- 100 * res$sigma2 / (sum(res$sigma2) + (res$k - res$p) / sum(diag(P)))
+  ref <- list(b = num(res$b), se = num(res$se), pval = num(res$pval), lo = num(res$ci.lb), hi = num(res$ci.ub),
+    sigma2 = num(res$sigma2), ll = num(logLik(res)), QE = res$QE, QEp = res$QEp, I2 = num(I2),
+    lrt3 = num(anova(res, r3)$LRT), lrt3p = num(anova(res, r3)$pval), lrt2 = num(anova(res, r2)$LRT), lrt2p = num(anova(res, r2)$pval),
+    rb_se = num(rb$se), rb_p = num(rb$pval), rb_lo = num(rb$ci.lb), rb_hi = num(rb$ci.ub), rb_df = num(rb$dfs[1]),
+    rb2_se = num(rb2$se), rb2_df = num(rb2$dfs), rb2_p = num(rb2$pval), rb2_lo = num(rb2$ci.lb), rb2_hi = num(rb2$ci.ub))
+  if (!is.null(mods)) { ref$QM <- res$QM; ref$QMp <- res$QMp } else { pr <- predict(res); ref$pi_lo <- pr$pi.lb; ref$pi_hi <- pr$pi.ub }
+  modv <- if (is.null(mods)) setNames(list(), character(0)) else setNames(lapply(mods, function(m) dat[[m]]), mods)
+  add(id, MML, label, list(yi = num(dat$yi), vi = num(dat$vi), cluster = dat$cl, mods = modv, test = test), ref,
+      paste0("metafor::rma.mv(random = ~ 1 | ", cl, "/effect), robust(adjust = TRUE) and robust(clubSandwich = TRUE); metafor ", packageVersion("metafor"), ", clubSandwich ", packageVersion("clubSandwich")))
+}
+ml_add("ml_konst_z", "Three-level model, school-calendar effects (Konstantopoulos 2011; 56 schools in 11 districts)", dat.konstantopoulos2011, "district")
+ml_add("ml_konst_t_year", "Three-level meta-regression on year, t-tests (Konstantopoulos 2011)", dat.konstantopoulos2011, "district", mods = "year", test = "t")
+ml_add("ml_assink_z", "Three-level model, delinquency effects (Assink & Wibbelink 2016; 100 effects in 17 studies)", dat.assink2016, "study")
+dA <- dat.assink2016; dA$deltype <- as.character(dA$deltype)
+ml_add("ml_assink_deltype", "Three-level meta-regression on delinquency type (Assink & Wibbelink 2016)", dA, "study", mods = "deltype")
+dK <- dat.konstantopoulos2011; set.seed(1); dK$grp <- sample(rep(1:10, length.out = nrow(dK)))
+ml_add("ml_boundary", "Three-level model with a between-cluster variance of zero (Konstantopoulos 2011 schools in 10 arbitrary groups)", dK, "grp")
 
 out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
             metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)
