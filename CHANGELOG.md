@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.49 — 2026-12-13
+- **⚡ Fast screening** (Research Hub → Screening records). Screens one record at a time on a full screen — title, authors, journal, DOI link, keywords and abstract — with one key or tap per decision: I/1 include, E/2 exclude, M/3 maybe, S skip, B undo, N note, Esc close. Lists only the records you have not screened yet (or all of them, to review decisions). Highlights words you choose in green or red in the title, keywords and abstract. At full text it shows only records that passed title/abstract and asks for an exclusion reason (numbered common reasons, or your own), as PRISMA 2020 requires. Each decision is saved immediately; undo goes back one record at a time. In two-reviewer mode it records decisions for this computer's reviewer and hides the other reviewer's decisions. Works with keyboard only, on phones (large buttons kept on screen) and in dark mode; checked with axe-core.
+- No calculation changed: all 1385 validation checks still agree with R.
+
 ## 1.48 — 2026-12-13
 Two new analyses for systematic reviews, plus fixes and additions from a second review. The earlier calculations are unchanged; the Validation page now has 1385 checks in 253 cases, all agreeing with R.
 - **Statements corrected.** The Meta-Analysis Studio notice and the Validation page still said that multilevel models and meta-regression were not implemented; they now name the validation cases that cover them.
