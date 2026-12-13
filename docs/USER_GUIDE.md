@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.49)
+# FieldClass — User guide (version 1.50)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -19,7 +19,8 @@
 11. [Biology Toolkit](#11-biology-toolkit) — Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.
 12. [Document Studio](#12-document-studio) — Private PDF tools that never upload your files.
 13. [Reproducibility, R scripts and citing](#13-reproducibility-r-scripts-and-citing) — R scripts that re-run each analysis, methods paragraphs, validation and citation.
-14. [Troubleshooting & FAQ](#14-troubleshooting--faq) — Common problems and their solutions.
+14. [Limitations](#14-limitations) — What FieldClass cannot do for you, and what you should check yourself.
+15. [Troubleshooting & FAQ](#15-troubleshooting--faq) — Common problems and their solutions.
 
 
 ## 1. Getting started
@@ -351,7 +352,7 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 4. **Sensitivity** — leave-one-out, DL vs REML comparison, subgroup analysis. 
 5. **Publication bias** — funnel plot, Egger’s regression test and Duval & Tweedie trim-and-fill. 
 6. **Meta-regression** — moderators (numeric or categorical) explaining heterogeneity. 
-7. **Multilevel model** — when a study gives several effect sizes (several species, outcomes, doses or time points), **Run multilevel model** fits a three-level model (effects nested in studies, as `metafor::rma.mv`) with a between-study and a within-study variance. It reports the estimates, the variance at each level with I², likelihood-ratio tests of whether each level is needed and cluster-robust results (CR2 with Satterthwaite degrees of freedom, as clubSandwich), which stay valid when effects from the same study are correlated. Effects can be grouped by study name or by a categorical column (for example a paper or a research group), and the moderators chosen for meta-regression can be added. 
+7. **Multilevel model** — when a study gives several effect sizes (several species, outcomes, doses or time points), **Run multilevel model** fits a three-level model (effects nested in studies, as `metafor::rma.mv`) with a between-study and a within-study variance. It reports the estimates, the variance at each level with I², likelihood-ratio tests of whether each level is needed and cluster-robust results (CR2 with Satterthwaite degrees of freedom, as clubSandwich), which stay valid when effects from the same study are correlated. Effects can be grouped by study name or by a categorical column (for example a paper or a research group), and the moderators chosen for meta-regression can be added. An **orchard plot** shows every effect size (larger points are more precise), the mean with its confidence interval and the prediction interval, overall or for each group of one categorical moderator; download it as SVG or PNG (300 dpi). 
 8. **Reporting** — **Generate Results paragraph**, HTML report, model summary CSV; the **analysis history** records every model run.
 
 
@@ -507,14 +508,61 @@ Writes a methods paragraph describing the analysis, its settings and the referen
 
 ### Statistical validation
 
-The **Statistical Validation** page compares FieldClass with values computed in R for 253 reference cases (1385 values, all modules). Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
+The **Statistical Validation** page compares FieldClass with values computed in R for 253 reference cases (1391 values, all modules). Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
 
 ### Citing FieldClass
 
 Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* [software]. Zenodo. [https://doi.org/10.5281/zenodo.24728987](https://doi.org/10.5281/zenodo.24728987). Add the version you used (shown at the bottom of the sidebar) and cite the methods and R packages named in the methods text.
 
 
-## 14. Troubleshooting & FAQ
+## 14. Limitations
+
+*What FieldClass cannot do for you, and what you should check yourself.* 
+
+FieldClass is a single file that runs offline in your browser. That keeps your work private and the app free, but it also sets limits. Knowing them helps you use the results with confidence.
+
+### Your data and storage
+
+- Your work is kept in this browser on this computer. Another browser, another computer or a copy of the file in another folder opens with an empty workspace; move work with **Settings & Backup** (backup file, then restore).
+- Clearing the browser's data (history, cookies and site data) can delete the workspace. Keep backups: download a backup file regularly, or use automatic folder backups (Chrome and Edge only).
+- There is no cloud copy and no sync between computers. The workspace and backup files are not encrypted, so protect the computer and the backup files as you would any research data.
+
+### Working together
+
+- There are no shared accounts or live editing. Two people can work on the same review by exchanging files (for example two-reviewer screening, or a backup file), but not on the same dataset at the same time.
+
+### Statistics
+
+- FieldClass calculates what you ask for. It cannot check how the data were collected: the study design, whether observations are independent, what the experimental unit is, or whether the test you chose answers your question. The test guide helps with the choice, but the decision is yours.
+- Assumption checks (normality, equal variances, residual plots, overdispersion) are guides, not proof that a model is right. A significant result is not necessarily a biologically important one; report effect sizes and confidence intervals.
+- The Statistical Validation page shows that FieldClass agrees with R on published benchmark datasets. That is strong evidence the calculations are implemented correctly, but it is not a guarantee for every possible dataset. Plots and the simple lab calculators are not part of the numerical benchmarks.
+- Methods text is a draft. Check that it describes what you actually did before using it in a paper.
+
+### Meta-analysis
+
+- The standard fixed- and random-effects models assume that every effect size is independent. When a study gives several effect sizes, use the **multilevel model**, and choose the grouping (study, paper or research group) that matches how the effects are related.
+- The multilevel model needs at least two groups and more effect sizes than coefficients. Cluster-robust tests become unreliable with few studies; FieldClass warns when their degrees of freedom fall below 4.
+- Funnel plots, Egger's test and trim-and-fill can suggest publication bias but cannot prove that it is absent. Making all effects point in the same direction, and choosing the right effect size for each study, are your decisions.
+- Not included: phylogenetic meta-analysis, network meta-analysis, Bayesian models, and multivariate models for several correlated outcomes with known covariances. For these, export the R script and continue in R (metafor, brms).
+
+### Systematic reviews
+
+- FieldClass does not search databases. Run your searches in Scopus, Web of Science, PubMed or Google Scholar and import the results as RIS, BibTeX or CSV.
+- It records the name or location of each PDF but does not store the files. Duplicate detection uses the DOI and the title and year; check the suggested duplicates before removing them.
+- Screening decisions, exclusion reasons and data extraction are made by people. The PRISMA diagram is only as accurate as the records and decisions entered.
+
+### Excel, PDF and OCR
+
+- Excel import reads the data in a sheet, not its formulas, charts, macros or formatting. Check dates and decimal commas after importing.
+- PDF tools work in the browser's memory, so very large files can be slow. OCR needs a one-time download of the engine (or an OCR pack from another computer), and its accuracy depends on the scan: proofread the text before using it, especially for tables, symbols and handwriting.
+
+### Teaching
+
+- Student quizzes are offline files, not supervised exams: they cannot stop students from looking things up or sharing answers. Only multiple-choice and true/false questions are marked automatically.
+- Questions written with an AI assistant must be checked for accuracy, ambiguity and the answer key before use.
+
+
+## 15. Troubleshooting & FAQ
 
 *Common problems and their solutions.* 
 
