@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.47)
+# FieldClass — User guide (version 1.48)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -239,7 +239,7 @@ When the design is ready, **📈 Analyse this design** (step 4 of the designer) 
 
 1. Choose the dataset (and a variable where needed).
 2. **Run quality report** to see problems.
-3. **Preview cleaning** shows what would change — cells with extra spaces and exact duplicate rows — before anything is applied.
+3. **Preview cleaning** shows what would change and lets you choose: removing extra spaces (on by default) and removing exact duplicate rows (off by default, because identical rows can be genuine replicates). A safety copy is kept before cleaning, so it can be undone even after closing FieldClass.
 4. **Convert selected column to numeric** turns number-like text into numbers and reports values it could not convert (write decimals with a point, e.g. 12.5).
 5. **Flag IQR outliers** marks values beyond 1.5 × the interquartile range for you to check — nothing is deleted.
 6. **Add validation rule** / **Run validation** check conditions such as “Temperature between 5 and 45”.
@@ -353,7 +353,7 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 7. **Reporting** — **Generate Results paragraph**, HTML report, model summary CSV; the **analysis history** records every model run.
 
 
-> Check that every effect points in the same direction (record it in *Effect direction note*), that effects are independent (one per study, or handle dependence), and report τ² and the prediction interval, not only the pooled mean.
+> Check that every effect points in the same direction (record it in *Effect direction note*), that effects are independent (one per study, or handle dependence), and report τ² and the prediction interval, not only the pooled mean. If several effect sizes share a study name, the results show a warning: the models here treat every effect as independent, so combine them within each study or fit a multilevel model in R (`metafor::rma.mv`).
 
 
 
@@ -362,7 +362,7 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 *Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.* 
 
 - **Projects** — title, description, type and status; references can be assigned to a project. 
-- **Literature Library** — add references by hand (title, authors, year, source, DOI, abstract, keywords, tags, the database where you found it) or **Import CSV** (exports from Scopus or Web of Science work: author, year, title, source title, DOI, abstract). Search, tag and **Export references CSV**. Possible duplicates are detected from DOIs and titles. 
+- **Literature Library** — add references by hand (title, authors, year, source, DOI, abstract, keywords, tags, the database where you found it) or **Import CSV / RIS / BibTeX** (CSV exports from Scopus or Web of Science; RIS files from Scopus, Web of Science, EndNote, Zotero, Mendeley or Rayyan; BibTeX from Google Scholar, Zotero or JabRef). References already in the library (same DOI, or same title and year) are skipped. Search, tag and export as **CSV**, **RIS** or **BibTeX**. Possible duplicates are detected from DOIs and titles. CSV exports put an apostrophe before text that starts with =, +, - or @, so a spreadsheet does not run it as a formula. 
 - **Screening** — record a decision for each record and stage (title/abstract, full text): include, exclude (with a reason) or maybe. 
 - **Evidence extraction** — study characteristics and findings in a consistent form, ready for synthesis or meta-analysis. 
 - **Manuscripts** — track stage, target journal and deadlines. 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.48 — 2026-12-13
+Fixes and additions from a second review. No calculation changed: all 1223 validation checks still agree with R.
+- **Safe CSV exports.** A text cell that starts with =, +, - or @ is now written with a leading apostrophe, so Excel or LibreOffice shows it as text instead of running it as a formula (a title or note imported from elsewhere could otherwise contain a harmful formula). Numbers such as -5 are not changed, and FieldClass removes the apostrophe again when it imports its own CSV. Applies to every CSV export: datasets, the literature library, the question bank, meta-analysis, quiz marks and all result tables.
+- **Data cleaning asks before removing duplicates.** *Preview cleaning* now has two choices: removing extra spaces (on) and removing exact duplicate rows (off by default, because identical rows can be genuine replicates). A safety copy is kept before any cleaning, so it can be undone after FieldClass is closed (Settings & Backup → Safety copies). The separate duplicate-removal action also asks first.
+- **Meta-analysis warns about dependent effect sizes.** When two or more effect sizes share a study name, the results say so and explain the options: combine them within each study, keep one per study, or fit a multilevel model in R with metafor::rma.mv (the exported R script contains the data). The validation report no longer lists meta-regression as untested.
+- **RIS and BibTeX.** The Literature Library imports RIS (Scopus, Web of Science, EndNote, Zotero, Mendeley, Rayyan) and BibTeX (Google Scholar, Zotero, JabRef) files, skipping references already in the library, and exports the library as RIS or BibTeX as well as CSV.
+- **WebKit (the engine behind Safari) tested**: every page and tab opens, all 1223 validation checks pass, the Excel and PDF engines work, and the workspace survives a reload. Automatic folder backups remain Chrome and Edge only, as the Settings page says.
+
 ## 1.47 — 2026-12-13
 Fixes from an audit of version 1.46. No calculation changed: all 1223 validation checks still agree with R.
 - **Paired data stay paired.** In the paired t-test, Wilcoxon signed-rank test, correlation and linear regression, an entry that is not a number (NA, -, a typo) used to be dropped silently, which shifted every later value to the wrong partner. Now a pair with a missing entry is left out of both boxes and the result says how many pairs were dropped. If the two boxes have different numbers of entries and contain non-numbers, FieldClass explains that the pairs cannot be matched instead of running the test. The same applies to typed-in data in *Which test should I use?*.
