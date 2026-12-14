@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.50 — 2026-12-13
+## 1.50 — 2026-12-14
 - **Orchard plot for the multilevel model** (Meta-Analysis Studio → Multilevel model). Shows every effect size (point size by precision), the mean with its confidence interval (thick bar) and its prediction interval (thin bar), with *k* and the number of studies — overall, or for each group of one categorical moderator (Nakagawa et al. 2021). Table of the group means and intervals; download as SVG or PNG (300 dpi). The group means and prediction intervals match `metafor::predict()`: six new values on the Validation page (now 1391, all agreeing with R), and the exported R script checks them too. The Methods text mentions the plot and cites it.
 - **Limitations chapter** in the user guide (chapter 14): what FieldClass does not do — storage and backups, no live collaboration, what the statistics and the validation can and cannot show, meta-analysis models not included, systematic-review steps that stay with people, Excel/PDF/OCR, and quizzes. Troubleshooting is now chapter 15.
 - **Video tutorial 10** (systematic reviews: fast screening, two reviewers and kappa, multilevel meta-analysis) is linked from the ▶ Video button on the Research Hub and Meta-Analysis Studio pages, the guide and the README.

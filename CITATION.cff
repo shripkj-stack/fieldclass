@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 type: software
 title: "FieldClass: an offline workspace for biology research and teaching"
 version: "1.50"
-date-released: "2026-12-13"
+date-released: "2026-12-14"
 license: MIT
 doi: "10.5281/zenodo.24728987"
 repository-code: "https://github.com/shripkj-stack/fieldclass"
