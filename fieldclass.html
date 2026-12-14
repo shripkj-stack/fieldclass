@@ -8387,6 +8387,51 @@ try{const _ts=window.tgScrollTo;window.tgScrollTo=function(id){const r=_ts.apply
 try{document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.welcome p');if(p&&innerWidth<=700)p.classList.toggle('fcopen')})}catch(e){}
 try{window.fcExNormalize=function(root){(root||document).querySelectorAll('button:not(.fcex)').forEach(b=>{const t=b.textContent.trim();if(/^(Use example data|Load example studies)/.test(t)){b.classList.add('fcex');b.style.padding='';b.style.fontSize=''}});(root||document).querySelectorAll('h3:not([data-fcstep]),h4:not([data-fcstep])').forEach(h=>{h.dataset.fcstep='1';const n=h.firstChild;if(!n||n.nodeType!==3)return;const m=n.textContent.match(/^\s*(?:Step\s+)?(\d{1,2})\s*[·.)]\s+/);if(!m)return;n.textContent=n.textContent.slice(m[0].length);const sp=document.createElement('span');sp.className='fcstep';sp.textContent=m[1];sp.setAttribute('aria-label','Step '+m[1]+':');h.insertBefore(sp,n)})};let _exq=0;const _exo=new MutationObserver(()=>{if(_exq)return;_exq=requestAnimationFrame(()=>{_exq=0;fcExNormalize(document.getElementById('content')||document)})});const _c=document.getElementById('content');if(_c)_exo.observe(_c,{childList:true,subtree:true});fcExNormalize()}catch(e){console.warn('v1.51 ex',e)}
 window.fcErr=function(msg,e,title){const d=e&&(e.message||String(e));try{window.appMessages&&window.appMessages.push(msg)}catch(_){}return appDialog({title:title||'Something went wrong',html:`<p style="margin:0 0 10px">${esc(msg)}</p>${d?`<details class="fcerrdet"><summary>Details</summary><code>${esc(d)}</code></details>`:''}`})}
+try{(function(){
+const P=(d)=>d; /* path data on a 24-unit grid; stroke drawn with currentColor */
+const IC={
+ home:'<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5"/>',
+ research:'<path d="M3 5.5c3-1 6-1 9 1v13c-3-2-6-2-9-1z"/><path d="M21 5.5c-3-1-6-1-9 1v13c3-2 6-2 9-1z"/>',
+ prisma:'<rect x="4" y="3" width="7" height="4" rx="1"/><rect x="13" y="10" width="7" height="4" rx="1"/><rect x="4" y="17" width="7" height="4" rx="1"/><path d="M7.5 7v10M11 12h2"/>',
+ data:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/>',
+ sheetdesign:'<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/>',
+ dataquality:'<path d="M4 4.5h16l-6 7.5v6l-4 2v-8z"/>',
+ stats:'<path d="M3 20.5h18"/><rect x="5" y="14" width="3" height="6.5"/><rect x="10.5" y="9" width="3" height="11.5"/><rect x="16" y="13" width="3" height="7.5"/><path d="M3.5 15C7 15 8 5 12 5s5 10 8.5 10"/>',
+ testguide:'<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+ models:'<path d="M3.5 20.5h17M3.5 20.5v-17"/><path d="M6 17 19 6"/><circle cx="8" cy="13" r="1.2"/><circle cx="12" cy="12.5" r="1.2"/><circle cx="15" cy="8" r="1.2"/><circle cx="17" cy="11" r="1.2"/>',
+ mixed:'<circle cx="12" cy="5.5" r="2.3"/><circle cx="6" cy="17.5" r="2.3"/><circle cx="18" cy="17.5" r="2.3"/><path d="M10.6 7.4 7.3 15.5M13.4 7.4l3.3 8.1"/>',
+ power:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+ groupchart:'<path d="M3.5 20.5h17"/><rect x="5" y="11" width="3.5" height="9.5"/><rect x="10.3" y="7" width="3.5" height="13.5"/><rect x="15.6" y="13" width="3.5" height="7.5"/><path d="M6.75 8v3M12 4v3M17.35 10.5v2.5"/>',
+ meta:'<path d="M12 2.5v19" stroke-width="1.2" opacity=".6"/><path d="M4 5h11M8 10h12M5 15h10"/><rect x="8" y="3.5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="13" y="8.5" width="3" height="3" fill="currentColor" stroke="none"/><rect x="8.5" y="13.5" width="3" height="3" fill="currentColor" stroke="none"/><path d="M7.5 20 11 18l3.5 2-3.5 2z" fill="currentColor" stroke-width="1.2"/>',
+ teaching:'<path d="m2.5 9.5 9.5-4.5 9.5 4.5-9.5 4.5z"/><path d="M6.5 11.5v4.5c3 2.4 8 2.4 11 0v-4.5M21.5 9.5v5"/>',
+ biology:'<path d="M7 3c0 4.5 10 4.5 10 9s-10 4.5-10 9"/><path d="M17 3c0 4.5-10 4.5-10 9s10 4.5 10 9"/><path d="M8.5 6h7M8.5 18h7M10 12h4"/>',
+ documents:'<path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h5"/>',
+ help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.7"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/>',
+ validation:'<path d="M12 3.2 19 6v5.5c0 4.3-3 7.6-7 9.3-4-1.7-7-5-7-9.3V6z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9"/><circle cx="12" cy="12" r="6.6"/>',
+ tasks:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 2.7 2.7L16.5 9"/>',
+ projects:'<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${IC[k]}</svg>`;
+const GROUP={home:'core',research:'res',prisma:'res',data:'res',sheetdesign:'res',dataquality:'res',stats:'ana',testguide:'ana',models:'ana',mixed:'ana',power:'ana',groupchart:'ana',meta:'ana',biology:'ana',teaching:'tch',documents:'tch',help:'sys',validation:'sys',settings:'sys',tasks:'core',projects:'res'};
+const LABEL={res:'Research & data',ana:'Analysis',tch:'Teaching & documents'};
+const HELIX='<svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4c0 6 12 6 12 12s-12 6-12 12"/><path d="M22 4c0 6-12 6-12 12s12 6 12 12" opacity=".75"/><path d="M12 8.5h8M12.5 23.5h7M14 16h4" stroke-width="1.6" opacity=".9"/></svg>';
+window.fcSidebar=function(){const side=document.querySelector('.sidebar');if(!side||side.dataset.fcsb)return;if(!side.dataset.sb)return setTimeout(fcSidebar,50);side.dataset.fcsb='1';side.classList.add('fcsb');
+ const bi=side.querySelector('.brandicon');if(bi)bi.innerHTML=HELIX;
+ const sm=side.querySelector('.brand small');if(sm)sm.textContent='Research · Teaching';
+ side.querySelectorAll('button[data-page]').forEach(b=>{const k=b.dataset.page,ico=b.querySelector('.ico');if(IC[k]&&ico){ico.innerHTML=svg(k);ico.classList.add('fcico')}b.dataset.g=GROUP[k]||'core'});
+ const nav=document.getElementById('nav');
+ if(nav){const btn=p=>nav.querySelector(`:scope > button[data-page="${p}"]`),sub=p=>nav.querySelector(`:scope > .navsub[data-parent="${p}"]`);
+  /* order by workflow: research → analysis → teaching */
+  const order=['home','research','data','dataquality','stats','meta','biology','teaching','documents'];
+  const frag=[];order.forEach(p=>{const b=btn(p);if(b){frag.push(b);const s=sub(p);if(s)frag.push(s)}});
+  [...nav.children].forEach(c=>{if(!frag.includes(c))frag.push(c)});
+  let last=null;frag.forEach(el=>{const g=el.dataset&&el.dataset.g;if(el.tagName==='BUTTON'&&g&&g!==last&&LABEL[g]){const h=document.createElement('div');h.className='fcgroup';h.dataset.g=g;h.innerHTML=`<span>${LABEL[g]}</span>`;nav.appendChild(h)}if(el.tagName==='BUTTON'&&g)last=g;nav.appendChild(el)});
+  const top=side.querySelector('.navlabel');if(top&&/workspace/i.test(top.textContent))top.classList.add('fcnavtop')}
+ const bot=document.getElementById('sidebarVersion');if(bot&&!bot.dataset.fc){bot.dataset.fc='1';const draw=()=>{bot.innerHTML=`<div class="fcstat"><span class="fcdot"></span>Saved in this browser</div><div class="fcver">FieldClass ${typeof APP_VERSION!=='undefined'?APP_VERSION:''} · offline · private</div>`};draw();new MutationObserver(()=>{if(!bot.querySelector('.fcstat'))draw()}).observe(bot,{childList:true,characterData:true,subtree:true})}
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(fcSidebar,0));else setTimeout(fcSidebar,0);
+})()}catch(e){console.warn('v1.51 sidebar',e)}
 /*v151js*/
 
 try{Object.assign(RXC,{vdn13:'Van den Noortgate et al. 2013',cheung14:'Cheung 2014',nakagawa12:'Nakagawa & Santos 2012',pt18:'Pustejovsky & Tipton 2018',tipton15:'Tipton 2015',nakagawa21:'Nakagawa et al. 2021'});
@@ -8427,6 +8472,47 @@ try{Object.assign(RXC,{vdn13:'Van den Noortgate et al. 2013',cheung14:'Cheung 20
  .tggoal .tgsub{font-size:12.5px!important;line-height:1.35}.ttab .tcount{font-size:12px!important}.welcome h2 .tag,h2 .tag{font-size:12px!important}
  .welcome>.toolbar>button{font-size:14px!important}
  .fccaution details{display:inline}.fccaution details[open]{display:block}.fccaution summary{display:inline;cursor:pointer;color:#2456c7;font-weight:600}html[data-theme=dark] .fccaution summary{color:#8db4ff}
+ html .sidebar.fcsb{background-color:#0f1c2f;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1'%3E%3Cpath d='M28 0 56 16.2v32.3L28 64.7 0 48.5V16.2z'/%3E%3Cpath d='M28 64.7V97'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.07'%3E%3Ccircle cx='28' cy='0' r='1.6'/%3E%3Ccircle cx='56' cy='16.2' r='1.6'/%3E%3Ccircle cx='0' cy='16.2' r='1.6'/%3E%3Ccircle cx='28' cy='64.7' r='1.6'/%3E%3Ccircle cx='0' cy='48.5' r='1.6'/%3E%3Ccircle cx='56' cy='48.5' r='1.6'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#0f1c2f 0%,#12233a 45%,#0c1828 100%);background-size:56px 97px,100% 100%;background-attachment:local,local;border-right:1px solid rgba(255,255,255,.06);gap:10px}
+.sidebar.fcsb button[data-g=core]{--g:#8fd0ff;--gs:rgba(143,208,255,.16)}
+.sidebar.fcsb button[data-g=res]{--g:#3fd6c2;--gs:rgba(63,214,194,.16)}
+.sidebar.fcsb button[data-g=ana]{--g:#86a9ff;--gs:rgba(134,169,255,.17)}
+.sidebar.fcsb button[data-g=tch]{--g:#f6bd55;--gs:rgba(246,189,85,.15)}
+.sidebar.fcsb button[data-g=sys]{--g:#b4c3d6;--gs:rgba(180,195,214,.13)}
+.sidebar.fcsb .fcgroup[data-g=res]{--g:#3fd6c2}.sidebar.fcsb .fcgroup[data-g=ana]{--g:#86a9ff}.sidebar.fcsb .fcgroup[data-g=tch]{--g:#f6bd55}
+.sidebar.fcsb .brand{border-bottom:1px solid rgba(255,255,255,.08);padding:6px 8px 16px}
+.sidebar.fcsb .brandicon{background:linear-gradient(140deg,#16b3a3 0%,#3568d4 55%,#6a58d6 100%)!important;box-shadow:0 6px 16px -4px rgba(53,104,212,.6),inset 0 1px 0 rgba(255,255,255,.25);border-radius:12px;width:40px;height:40px}
+.sidebar.fcsb .brand h1{font-size:16px;letter-spacing:-.01em;font-weight:700}
+.sidebar.fcsb .brand small{color:#91a7c2;font-size:11.5px;letter-spacing:.01em}
+.sidebar.fcsb .navlabel{display:flex;align-items:center;gap:8px;margin:10px 10px 2px;padding:0;font-size:10.5px;letter-spacing:.12em;font-weight:650;color:#8197b3}
+.sidebar.fcsb .navlabel::after,.sidebar.fcsb .fcgroup::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.1),transparent)}
+.sidebar.fcsb .navlabel.fcnavtop{display:none}
+.sidebar.fcsb .fcgroup{display:flex;align-items:center;gap:8px;margin:12px 10px 3px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:650;color:#8197b3;white-space:nowrap}
+.sidebar.fcsb .fcgroup span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:2px;background:var(--g);margin-right:8px;vertical-align:1px;box-shadow:0 0 8px var(--g)}
+.sidebar.fcsb .nav{gap:2px}
+.sidebar.fcsb button.ghost{position:relative;border-radius:10px;padding:6px 10px 6px 7px;color:#c5d3e4;font-size:13.5px;transition:background .15s,color .15s}
+.sidebar.fcsb button.ghost .fcico{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.035);color:var(--g);flex-shrink:0;transition:background .15s}
+.sidebar.fcsb button.ghost:hover{background:rgba(255,255,255,.055);color:#fff}
+.sidebar.fcsb button.ghost:hover .fcico{background:var(--gs)}
+.sidebar.fcsb button.ghost.active{background:linear-gradient(90deg,var(--gs),rgba(255,255,255,.02) 85%);color:#fff;font-weight:600}
+.sidebar.fcsb button.ghost.active .fcico{background:var(--gs);box-shadow:inset 0 0 0 1px var(--g)}
+.sidebar.fcsb .nav>button.ghost.active::before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--g);box-shadow:0 0 10px var(--g)}
+.sidebar.fcsb button.ghost:focus-visible{outline:2px solid var(--g);outline-offset:1px}
+.sidebar.fcsb .navsub{margin:1px 0 6px 22px;padding-left:10px;border-left:1px solid rgba(255,255,255,.1)}
+.sidebar.fcsb .navsub button.ghost{font-size:12.5px;padding:3px 8px 3px 4px;color:#aebfd3}
+.sidebar.fcsb .navsub button.ghost .fcico{width:24px;height:24px;background:none}
+.sidebar.fcsb .navsub button.ghost .fcico svg{width:16px;height:16px}
+.sidebar.fcsb .navsub button.ghost.active{box-shadow:inset 2px 0 0 var(--g)}
+.sidebar.fcsb .navsub button.ghost.active .fcico{box-shadow:none;background:none}
+.sidebar.fcsb .sidebarbottom{border-top:1px solid rgba(255,255,255,.08);padding:12px 8px 2px;font-size:11.5px;color:#8ea3bd}
+.sidebar.fcsb .fcstat{display:flex;align-items:center;gap:8px;color:#cfe0f2;font-weight:600;font-size:12px;margin-bottom:3px}
+.sidebar.fcsb .fcdot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+.sidebar.fcsb .fcver{color:#7f95b0;font-size:11.5px}
+@media (prefers-reduced-motion:no-preference){.sidebar.fcsb .fcdot{animation:fcpulse 3s ease-in-out infinite}@keyframes fcpulse{50%{box-shadow:0 0 0 5px rgba(52,211,153,.05)}}}
+@media(min-width:721px){html.sb-collapsed .sidebar.fcsb .fcgroup{margin:8px 8px 4px;justify-content:center}html.sb-collapsed .sidebar.fcsb .fcgroup span{display:none}html.sb-collapsed .sidebar.fcsb .fcgroup::after{background:var(--g);opacity:.35;flex:0 0 26px;height:2px;border-radius:2px}html.sb-collapsed .sidebar.fcsb button.ghost{padding:5px;justify-content:center}html.sb-collapsed .sidebar.fcsb .nav>button.ghost.active::before{left:-8px}html.sb-collapsed .sidebar.fcsb .navlabel{display:flex;justify-content:center;margin:8px 8px 4px}}
+@media(max-width:720px){.sidebar.fcsb{padding:12px 6px}.sidebar.fcsb .fcgroup{display:flex;margin:6px 8px 3px;justify-content:center}.sidebar.fcsb .fcgroup span{display:none}.sidebar.fcsb .fcgroup::after{background:var(--g);opacity:.35;flex:0 0 24px;height:2px;border-radius:2px}.sidebar.fcsb button.ghost{padding:5px;justify-content:center}.sidebar.fcsb .nav>button.ghost.active::before{left:-6px}.sidebar.fcsb .brandicon{width:36px;height:36px}}
+ @media(min-width:721px){html.sb-collapsed .sidebar.fcsb .navlabel{font-size:0;letter-spacing:0;margin:8px 8px 4px;justify-content:center}html.sb-collapsed .sidebar.fcsb .navlabel::after{flex:0 0 26px;height:2px;border-radius:2px;background:#b4c3d6;opacity:.3}html.sb-collapsed .sidebar.fcsb .navlabel.fcnavtop{display:none}}
+@media(max-width:720px){.sidebar.fcsb .navlabel{display:flex!important;font-size:0;letter-spacing:0;margin:6px 8px 3px;justify-content:center}.sidebar.fcsb .navlabel::after{flex:0 0 24px;height:2px;border-radius:2px;background:#b4c3d6;opacity:.3}.sidebar.fcsb .navlabel.fcnavtop{display:none!important}}
+.sidebar.fcsb .brand small{white-space:nowrap}
  /*v151css*/
  /* v1.49: file-import labels look and behave like secondary buttons (they were plain text), and can be reached with the keyboard */
  label.secondary{position:relative;display:inline-flex;align-items:center;gap:6px;cursor:pointer;border-radius:9px;padding:7px 10px;background:#eef2f7;color:#26364e;border:1px solid var(--line);font-weight:600;font-size:13px;line-height:1.2}
