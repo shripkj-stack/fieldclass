@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.51)
+# FieldClass — User guide (version 1.52)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -15,7 +15,7 @@
 7. [Statistics Lab](#7-statistics-lab) — Choosing a test, running it, reading and reporting the result.
 8. [Meta-Analysis Studio](#8-meta-analysis-studio) — Effect sizes, random-effects models, forest plots, bias and moderators.
 9. [Research Hub](#9-research-hub) — Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.
-10. [Teaching Studio](#10-teaching-studio) — Courses and syllabus, materials, schedule, question bank, exam papers and student quizzes.
+10. [Teaching Studio](#10-teaching-studio) — Syllabus manager, lecture planner, resource library, schedule, question bank, exam papers and student quizzes.
 11. [Biology Toolkit](#11-biology-toolkit) — Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.
 12. [Document Studio](#12-document-studio) — Private PDF tools that never upload your files.
 13. [Reproducibility, R scripts and citing](#13-reproducibility-r-scripts-and-citing) — R scripts that re-run each analysis, methods paragraphs, validation and citation.
@@ -51,7 +51,7 @@ The sidebar on the left opens each module, grouped in the order of a study, each
 | Data Quality & Excel | Excel import/export, data dictionary, cleaning with undo, outliers, validation rules |
 | Statistics Lab | Test-choice guide, tests, mixed models, publication-quality group charts |
 | Meta-Analysis Studio | Effect sizes, random-effects models, forest plots, publication bias, meta-regression, multilevel models |
-| Teaching Studio | Courses and syllabus, materials, schedule, question bank, exam papers, student quizzes |
+| Teaching Studio | Programmes and syllabus (units, topics, subtopics, outcomes, versions, import from PDF/Word/Excel), lecture planner with progress reports, resource library, schedule, question bank, exam papers, student quizzes |
 | Biology Toolkit | Diversity, rarefaction (iNEXT), multivariate community analysis, population and field methods, lab calculators |
 | Document Studio | Private PDF tools: merge, split, compress, convert, OCR |
 | Statistical Validation | Re-run the comparison of FieldClass’s calculations with R |
@@ -84,7 +84,7 @@ The 🌙 button in the top bar switches to dark mode; **Settings → Appearance*
 
 ### Privacy 
 
-All calculations, documents and data stay on your computer. FieldClass never uploads anything. The only optional internet actions are ones you start yourself: downloading the OCR engine once (Document Studio), checking for component updates (Settings), and copying a prompt to an AI assistant of your choice when creating questions (Teaching Studio) — in that case you decide what to paste. 
+All calculations, documents and data stay on your computer. FieldClass never uploads anything. The only optional internet actions are ones you start yourself: downloading the OCR engine once (Document Studio), checking for component updates (Settings), and copying a prompt to an AI assistant of your choice when creating questions, tidying an imported syllabus or drafting lecture objectives (Teaching Studio) — in that case you decide what to paste. 
 
 ### Updating to a new version 
 
@@ -168,7 +168,7 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 | Research Hub | Research projects and tasks, literature library, title/abstract screening (one or two reviewers, with Cohen’s kappa ✓), data extraction, manuscripts, PRISMA 2020 flow diagrams | Research Hub |
 | Data Laboratory | Datasets with CSV and Excel import/export; data-sheet designer for 16 study types (Excel sheets with drop-downs, range checks, data dictionary, randomised layouts) that suggests the analyses for the design | Data Laboratory |
 | Data Quality | Validation rules, quality reports, Excel round-trip | Data Quality & Excel |
-| Teaching Studio | Courses and syllabus with coverage, study materials, schedule, question bank with Bloom’s levels and AI-assisted questions, exam papers (Bengali/bilingual, Word export), offline student quizzes with item analysis | Teaching Studio |
+| Teaching Studio | Programmes and syllabus (units, topics, subtopics, course and programme outcomes, versions, import from PDF/Word/Excel), lecture planner with lesson plans and progress reports, resource library linked to topics, schedule, question bank with Bloom’s levels and AI-assisted questions, exam papers (Bengali/bilingual, Word export), offline student quizzes with item analysis | Teaching Studio |
 | Document Studio | Merge, split, reorder, rotate and compress PDFs; images ↔ PDF; watermarks and page numbers; offline OCR | Document Studio |
 
 
@@ -381,31 +381,58 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 
 ## 10. Teaching Studio
 
-*Courses and syllabus, materials, schedule, question bank, exam papers and student quizzes.* 
+*Syllabus manager, lecture planner, resource library, schedule, question bank, exam papers and student quizzes.* 
 
-- **Courses & syllabus** — add courses and their topics, each with a title and topic content. **📋 Paste syllabus** turns a syllabus you copy from a document into topics in one step. **Syllabus coverage** shows which topics have been taught and how many questions each has. 
-- **Materials** — a searchable library of notes, slides, links and readings with course, topic, type and file location. 
-- **Schedule & assignments** — classes and deadlines; upcoming ones also appear on the Home Dashboard. Export as CSV.
+### Syllabus manager
 
+The syllabus is kept as **Programme → Semester → Course → Unit → Topic → Subtopic**.
 
-### Question bank 
+- **＋ Programme** — for example *B.Sc. (Hons) Zoology*: level, number of semesters, department, scheme (CBCS, NEP) and, optionally, the programme outcomes (PO1, PO2, …).
+- **＋ Course** — title, code, programme, semester number, type (theory, practical…) and credits. Courses are listed under their programme, semester by semester, each with a bar showing how much of it has been taught.
+- Open a course with ▸. **Units & topics** lists every unit with its topics and subtopics; tick a topic or a subtopic when it has been taught (or let the Lecture planner tick it). ↑ ↓ change the order within a unit, **Rename** renames a unit. Each topic shows its lectures, resources and questions.
+- **Outcomes** — the course outcomes (CO1, CO2, …, with Bloom’s level), a grid to tick which topics serve which outcome, and the **CO–PO mapping** (3 = strong, 2 = moderate, 1 = slight). The table shows how much of each outcome has been taught; **⤓ Mapping (CSV)** exports the grids, for example for an OBE or accreditation file.
+- **Versions** — **💾 Save current syllabus as a version** keeps a copy of the units, topics, subtopics and outcomes, for example for each academic session or regulation. **Compare** lists what was added, removed or changed since; **Go back to this** restores it (the current syllabus is saved first, and topics with the same title keep their lectures, resources and ticks); **Word** exports that version.
 
-Add questions — MCQ, true/false, fill in the blank, short answer, long answer, diagram, practical and case-based — with course, topic, marks, difficulty (easy, moderate, difficult), Bloom’s level and an answer or key. Filter by course, topic (drop-down) or type. Import many at once with the **CSV template**, or exchange questions as JSON. 
+#### Importing a syllabus
 
-**🤖 Create questions with AI** builds a prompt from the course’s syllabus topics and their content, which you copy into an AI assistant of your choice; paste its reply (JSON) back with **📥 Import JSON**. Imported questions are selected for review — check every question before using it. The **usage report** shows when and where each question was used. 
+**⤓ Import syllabus** reads a **PDF**, **Word (.docx)**, **Excel**, CSV or text file on your computer — nothing is uploaded — or pasted text. FieldClass turns it into an outline that you can correct before importing: a line starting with `#` is a unit, every other line a topic, lines starting with `-` are subtopics; hours go in brackets, `(4 h)`, and outcome codes in square brackets, `[CO1, CO2]`. The preview updates as you type. If the file is messy, **🤖 Copy a prompt for an AI chat** copies the text with instructions for any AI chat (ChatGPT, Gemini, Claude…); paste its reply with **📥 Paste the AI’s outline**. FieldClass itself never connects to an AI or the internet. Import into an existing course (topics already there are skipped, new subtopics added) or replace its syllabus (the old one is saved as a version first), or create a new course. Scanned PDFs have no text: run OCR on them in Document Studio first.
 
-### Exam papers 
+### Lecture planner
+
+- Choose a course. **⚡ Plan automatically** spreads the topics over lectures in syllabus order: each topic gets as many lectures as its hours need (at least one). Give the first date, the days you teach, the length of a lecture, lectures per day and the holidays to skip; optionally the total number of lectures. It can plan only the topics without a lecture, or re-plan everything not yet taught.
+- Each lecture records its number, date and time, duration, topics, **teaching objectives**, **expected learning outcomes** and the course outcomes served, **teaching methodology**, **teaching aids**, activities or homework, status (planned, taught, postponed, cancelled) and remarks.
+- Set the status in the table. When every lecture on a topic is **Taught**, the topic and its subtopics are ticked in the syllabus; if a lecture goes back to planned, the tick is removed again.
+- The cards at the top show lectures and contact hours taught, the share of the syllabus taught and the **pace** — on schedule, or ahead or behind by how many lectures, with the expected end date. Dated lectures also appear in *Schedule & assignments* and on the Overview.
+- **Plan** opens the **lesson plan** of one lecture (with up to three questions from the question bank on its topics) to print or save as Word. **⤓ Teaching plan (Word)**, **🖨️ Print / PDF** and **CSV** export all lectures.
+- **📊 Progress report** — lectures and hours taught, pace, syllabus and subtopics taught, progress by unit, each course outcome, the topics still to teach and postponed lectures, with a chart of lectures planned and taught over time. Print, save as PDF or Word, or export as CSV.
+- **🤖 Draft objectives with AI** copies a prompt listing the lectures; paste the AI chat’s reply to fill in objectives, outcomes, method and aids, then check them.
+
+### Resource library
+
+Study materials, presentations, infographics, question papers, videos, websites, practical manuals, reference documents and worksheets — **each linked to its course and to one or more topics** (or to the whole course). A resource can be a **web link**, a **file attached** to FieldClass (up to 10 MB; kept in this browser and included in backup files), or the **location** of a file on your computer or a drive. Search by title, topic, notes or tags; filter by course, topic and type; view by course and topic or as one list. Saved exam papers and student quizzes appear automatically as question papers. Each topic in the syllabus links to its resources.
+
+**Attached files and backups.** *Download backup* includes attached files. Automatic folder backups write them once to a separate file, `fieldclass_attachments.json`, in the backup folder; restore that file (Settings & Backup → Restore) to bring the attachments back on another computer.
+
+### Schedule & assignments
+
+Classes and deadlines; upcoming ones also appear on the Home Dashboard. Planned lectures with a date are listed too. Export as CSV.
+
+### Question bank
+
+Add questions — MCQ, true/false, fill in the blank, short answer, long answer, diagram, practical and case-based — with course, topic, marks, difficulty (easy, moderate, difficult), Bloom’s level and an answer or key. Filter by course, topic (drop-down) or type. Import many at once with the **CSV template**, or exchange questions with colleagues as a FieldClass question file.
+
+**🤖 Create questions with AI** builds a prompt from the course’s syllabus topics and their content, which you copy into an AI assistant of your choice; paste its reply (JSON) back with **📥 Import JSON**. Imported questions are selected for review — check every question before using it. The **usage report** shows when and where each question was used.
+
+### Exam papers
 
 1. **Paper details** — title, course, institution, time, full marks, instructions and language: English, Bengali or bilingual.
 2. **Blueprint** — one row per section (question type, number of questions, marks each, difficulty, words the topic should contain). **🎲 Generate paper from blueprint** draws matching questions from the bank.
 3. **Draft** — swap, reorder or shuffle questions.
 4. **Output** — save to *Saved papers*, print or save as PDF (question paper and answer key separately), or export to Word or text.
 
-
-### Student quizzes 
+### Student quizzes
 
 In the question bank select MCQ or true/false questions and click **📱 Student quiz**. The quiz is one HTML file that works offline on students’ phones; share it by any messenger. Students’ results come back as small files or codes that you import in **Student quizzes** to see scores and averages.
-
 
 ## 11. Biology Toolkit
 
