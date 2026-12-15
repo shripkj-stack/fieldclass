@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.52)
+# FieldClass — User guide (version 1.53)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -15,7 +15,7 @@
 7. [Statistics Lab](#7-statistics-lab) — Choosing a test, running it, reading and reporting the result.
 8. [Meta-Analysis Studio](#8-meta-analysis-studio) — Effect sizes, random-effects models, forest plots, bias and moderators.
 9. [Research Hub](#9-research-hub) — Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.
-10. [Teaching Studio](#10-teaching-studio) — Syllabus manager, lecture planner, resource library, schedule, question bank, exam papers and student quizzes.
+10. [Teaching Studio](#10-teaching-studio) — Syllabus manager, lecture planner, study materials, presentations, resource library, schedule, question bank, exam papers and student quizzes.
 11. [Biology Toolkit](#11-biology-toolkit) — Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.
 12. [Document Studio](#12-document-studio) — Private PDF tools that never upload your files.
 13. [Reproducibility, R scripts and citing](#13-reproducibility-r-scripts-and-citing) — R scripts that re-run each analysis, methods paragraphs, validation and citation.
@@ -51,7 +51,7 @@ The sidebar on the left opens each module, grouped in the order of a study, each
 | Data Quality & Excel | Excel import/export, data dictionary, cleaning with undo, outliers, validation rules |
 | Statistics Lab | Test-choice guide, tests, mixed models, publication-quality group charts |
 | Meta-Analysis Studio | Effect sizes, random-effects models, forest plots, publication bias, meta-regression, multilevel models |
-| Teaching Studio | Programmes and syllabus (units, topics, subtopics, outcomes, versions, import from PDF/Word/Excel), lecture planner with progress reports, resource library, schedule, question bank, exam papers, student quizzes |
+| Teaching Studio | Programmes and syllabus (units, topics, subtopics, outcomes, versions, import from PDF/Word/Excel), lecture planner with progress reports, study material generator (school to research level), presentations (PowerPoint and PDF), resource library, schedule, question bank, exam papers, student quizzes |
 | Biology Toolkit | Diversity, rarefaction (iNEXT), multivariate community analysis, population and field methods, lab calculators |
 | Document Studio | Private PDF tools: merge, split, compress, convert, OCR |
 | Statistical Validation | Re-run the comparison of FieldClass’s calculations with R |
@@ -84,7 +84,7 @@ The 🌙 button in the top bar switches to dark mode; **Settings → Appearance*
 
 ### Privacy 
 
-All calculations, documents and data stay on your computer. FieldClass never uploads anything. The only optional internet actions are ones you start yourself: downloading the OCR engine once (Document Studio), checking for component updates (Settings), and copying a prompt to an AI assistant of your choice when creating questions, tidying an imported syllabus or drafting lecture objectives (Teaching Studio) — in that case you decide what to paste. 
+All calculations, documents and data stay on your computer. FieldClass never uploads anything. The only optional internet actions are ones you start yourself: downloading the OCR engine once (Document Studio), checking for component updates (Settings), and copying a prompt to an AI assistant of your choice when creating questions, tidying an imported syllabus, drafting lecture objectives, or writing study materials and slides (Teaching Studio) — in that case you decide what to paste. 
 
 ### Updating to a new version 
 
@@ -168,7 +168,7 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 | Research Hub | Research projects and tasks, literature library, title/abstract screening (one or two reviewers, with Cohen’s kappa ✓), data extraction, manuscripts, PRISMA 2020 flow diagrams | Research Hub |
 | Data Laboratory | Datasets with CSV and Excel import/export; data-sheet designer for 16 study types (Excel sheets with drop-downs, range checks, data dictionary, randomised layouts) that suggests the analyses for the design | Data Laboratory |
 | Data Quality | Validation rules, quality reports, Excel round-trip | Data Quality & Excel |
-| Teaching Studio | Programmes and syllabus (units, topics, subtopics, course and programme outcomes, versions, import from PDF/Word/Excel), lecture planner with lesson plans and progress reports, resource library linked to topics, schedule, question bank with Bloom’s levels and AI-assisted questions, exam papers (Bengali/bilingual, Word export), offline student quizzes with item analysis | Teaching Studio |
+| Teaching Studio | Programmes and syllabus (units, topics, subtopics, course and programme outcomes, versions, import from PDF/Word/Excel), lecture planner with lesson plans and progress reports, study materials at four academic levels (Word, PDF), lecture presentations with diagrams (PowerPoint, PDF, present mode), resource library linked to topics, schedule, question bank with Bloom’s levels and AI-assisted questions, exam papers (Bengali/bilingual, Word export), offline student quizzes with item analysis | Teaching Studio |
 | Document Studio | Merge, split, reorder, rotate and compress PDFs; images ↔ PDF; watermarks and page numbers; offline OCR | Document Studio |
 
 
@@ -381,7 +381,7 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 
 ## 10. Teaching Studio
 
-*Syllabus manager, lecture planner, resource library, schedule, question bank, exam papers and student quizzes.* 
+*Syllabus manager, lecture planner, study materials, presentations, resource library, schedule, question bank, exam papers and student quizzes.* 
 
 ### Syllabus manager
 
@@ -406,6 +406,34 @@ The syllabus is kept as **Programme → Semester → Course → Unit → Topic �
 - **Plan** opens the **lesson plan** of one lecture (with up to three questions from the question bank on its topics) to print or save as Word. **⤓ Teaching plan (Word)**, **🖨️ Print / PDF** and **CSV** export all lectures.
 - **📊 Progress report** — lectures and hours taught, pace, syllabus and subtopics taught, progress by unit, each course outcome, the topics still to teach and postponed lectures, with a chart of lectures planned and taught over time. Print, save as PDF or Word, or export as CSV.
 - **🤖 Draft objectives with AI** copies a prompt listing the lectures; paste the AI chat’s reply to fill in objectives, outcomes, method and aids, then check them.
+
+### Study materials
+
+**＋ New study material** writes topic-wise notes in four steps: choose the course and topics (their subtopics and linked course outcomes are included); choose the **academic depth**; tick what to include; then write it.
+
+| Level | Content style |
+| --- | --- |
+| School | Basic explanations — simple language, everyday examples, every term explained |
+| Undergraduate | Conceptual and examination-oriented — definitions, mechanisms step by step, diagrams to draw, points examiners expect |
+| Postgraduate | Advanced theoretical explanations — mechanisms in depth, models, experimental evidence, debates |
+| Research scholar | Critical, methodological and research-oriented — methods and their limits, conflicting evidence, open questions and research gaps |
+
+What to include: notes and explanations, a concise exam-oriented summary, a detailed research-level discussion, key definitions, comparison tables, examples from biology, short-answer questions with answers, long-answer questions with outlines, and references. Choose the length and add your own instructions. References can be picked from your **literature library**; the prompt then tells the AI to cite only those.
+
+- **🤖 With an AI chat** — **Copy the prompt**, paste it into any AI chat (ChatGPT, Gemini, Claude…), paste the whole reply back and click **Create study material**. FieldClass never connects to an AI itself. Check every fact and reference: AI chats can be wrong and can invent references.
+- **📝 Draft from the syllabus (no AI)** — an outline to write in: an introduction, a section for each subtopic, key terms, questions with answers from your question bank on these topics, and the chosen references.
+
+The editor shows the text on the left and a live preview on the right. Formatting buttons add bold, italic, headings, bullets, numbered points, sub- and superscripts (CO~2~, 10^3^), tables and question–answer pairs; **＋ Questions from the bank** and **＋ References from the library** add those at the end. Export to **Word** or **PDF**, or **🖥️ Make slides**. Study materials appear in the resource library under their topics, and each topic in the syllabus has **📝 Notes** and **🖥️ Slides** links.
+
+### Presentations
+
+**＋ New presentation**: **from a study material** (each section becomes slides, tables stay tables, questions become discussion slides — no AI needed), **from the syllabus** (title, objectives from the course outcomes, a slide per subtopic to fill in, questions from your bank), **with an AI chat** (copy the prompt, paste the reply: bullets, flowcharts, tables and discussion questions are recognised), or **blank**.
+
+- Slide layouts: title, section divider, bullet points (two levels), two columns or comparison, table, **diagram**, picture with caption, and discussion question. Diagrams are drawn from a few lines of text: a **flowchart** (steps in order, or "A -> B -> C"), a **cycle** (e.g. a life cycle), a **hierarchy** (indented lines, e.g. a classification) or a **comparison** (A vs B).
+- Pictures: add your own photographs or drawings (or pictures you may reuse, with credit in the caption) to picture or bullet slides. They are kept in the browser and included in backup files.
+- Four themes, speaker notes, reorder, duplicate and delete slides; the preview updates as you type.
+- **▶ Present** shows the slides full screen: → or click for the next slide, ← back, **N** shows the speaker notes, **Esc** ends.
+- **⤓ PowerPoint** saves a .pptx file in which every text box, shape, arrow, table and picture is a normal PowerPoint object you can edit, with the speaker notes. **🖨️ PDF** prints one slide per page.
 
 ### Resource library
 
