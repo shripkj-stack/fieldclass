@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.54)
+# FieldClass — User guide (version 1.54.1)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -383,6 +383,8 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 
 *Syllabus manager, lecture planner, study materials, presentations, diagrams and infographics, resource library, schedule, question bank, exam papers and student quizzes.* 
 
+The Teaching Studio has four sections: **Overview** (next classes, deadlines, syllabus progress and the question bank at a glance), **Plan** (Syllabus, Lecture planner, Schedule & assignments), **Create** (Study materials, Presentations, Diagrams & infographics, Resource library) and **Assess** (Question bank, Question coverage, Exam builder, Saved papers, Student quizzes). Each section remembers the page you last opened in it.
+
 ### Syllabus manager
 
 The syllabus is kept as **Programme → Semester → Course → Unit → Topic → Subtopic**.
@@ -437,7 +439,7 @@ The editor shows the text on the left and a live preview on the right. Formattin
 
 ### Diagrams and infographics
 
-Teaching Studio → **🖼️ Diagrams & infographics** draws teaching graphics on a page you can edit freely. **＋ New diagram or infographic** opens a gallery of templates; each is filled with a worked example that you replace with your own words:
+Teaching Studio → Create → **🖼️ Diagrams & infographics** draws teaching graphics on a page you can edit freely. **＋ New diagram or infographic** opens a gallery of templates; each is filled with a worked example that you replace with your own words:
 
 - **Biological process** — numbered steps in a row or column, with icons (protein synthesis, digestion, ecological succession).
 - **Cycle** — a life cycle or any repeating process, with an optional label in the centre.
@@ -475,7 +477,7 @@ Add questions — MCQ, true/false, fill in the blank, short answer, long answer,
 ### Exam papers
 
 1. **Paper details** — title, course, institution, time, full marks, instructions and language: English, Bengali or bilingual.
-2. **Blueprint** — one row per section (question type, number of questions, marks each, difficulty, words the topic should contain). **🎲 Generate paper from blueprint** draws matching questions from the bank.
+2. **Blueprint** — one row per section (question type, number of questions, marks each, difficulty, words the topic should contain). **🎲 Generate paper from blueprint** draws matching questions from the bank. A new blueprint starts from the question types and marks already in your bank, so it can be generated straight away.
 3. **Draft** — swap, reorder or shuffle questions.
 4. **Output** — save to *Saved papers*, print or save as PDF (question paper and answer key separately), or export to Word or text.
 
