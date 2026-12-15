@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.53)
+# FieldClass — User guide (version 1.54)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -15,7 +15,7 @@
 7. [Statistics Lab](#7-statistics-lab) — Choosing a test, running it, reading and reporting the result.
 8. [Meta-Analysis Studio](#8-meta-analysis-studio) — Effect sizes, random-effects models, forest plots, bias and moderators.
 9. [Research Hub](#9-research-hub) — Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.
-10. [Teaching Studio](#10-teaching-studio) — Syllabus manager, lecture planner, study materials, presentations, resource library, schedule, question bank, exam papers and student quizzes.
+10. [Teaching Studio](#10-teaching-studio) — Syllabus manager, lecture planner, study materials, presentations, diagrams and infographics, resource library, schedule, question bank, exam papers and student quizzes.
 11. [Biology Toolkit](#11-biology-toolkit) — Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.
 12. [Document Studio](#12-document-studio) — Private PDF tools that never upload your files.
 13. [Reproducibility, R scripts and citing](#13-reproducibility-r-scripts-and-citing) — R scripts that re-run each analysis, methods paragraphs, validation and citation.
@@ -51,7 +51,7 @@ The sidebar on the left opens each module, grouped in the order of a study, each
 | Data Quality & Excel | Excel import/export, data dictionary, cleaning with undo, outliers, validation rules |
 | Statistics Lab | Test-choice guide, tests, mixed models, publication-quality group charts |
 | Meta-Analysis Studio | Effect sizes, random-effects models, forest plots, publication bias, meta-regression, multilevel models |
-| Teaching Studio | Programmes and syllabus (units, topics, subtopics, outcomes, versions, import from PDF/Word/Excel), lecture planner with progress reports, study material generator (school to research level), presentations (PowerPoint and PDF), resource library, schedule, question bank, exam papers, student quizzes |
+| Teaching Studio | Programmes and syllabus (units, topics, subtopics, outcomes, versions, import from PDF/Word/Excel), lecture planner with progress reports, study material generator (school to research level), presentations (PowerPoint and PDF), diagrams and infographics (PNG, SVG, PDF), resource library, schedule, question bank, exam papers, student quizzes |
 | Biology Toolkit | Diversity, rarefaction (iNEXT), multivariate community analysis, population and field methods, lab calculators |
 | Document Studio | Private PDF tools: merge, split, compress, convert, OCR |
 | Statistical Validation | Re-run the comparison of FieldClass’s calculations with R |
@@ -168,7 +168,7 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 | Research Hub | Research projects and tasks, literature library, title/abstract screening (one or two reviewers, with Cohen’s kappa ✓), data extraction, manuscripts, PRISMA 2020 flow diagrams | Research Hub |
 | Data Laboratory | Datasets with CSV and Excel import/export; data-sheet designer for 16 study types (Excel sheets with drop-downs, range checks, data dictionary, randomised layouts) that suggests the analyses for the design | Data Laboratory |
 | Data Quality | Validation rules, quality reports, Excel round-trip | Data Quality & Excel |
-| Teaching Studio | Programmes and syllabus (units, topics, subtopics, course and programme outcomes, versions, import from PDF/Word/Excel), lecture planner with lesson plans and progress reports, study materials at four academic levels (Word, PDF), lecture presentations with diagrams (PowerPoint, PDF, present mode), resource library linked to topics, schedule, question bank with Bloom’s levels and AI-assisted questions, exam papers (Bengali/bilingual, Word export), offline student quizzes with item analysis | Teaching Studio |
+| Teaching Studio | Programmes and syllabus (units, topics, subtopics, course and programme outcomes, versions, import from PDF/Word/Excel), lecture planner with lesson plans and progress reports, study materials at four academic levels (Word, PDF), lecture presentations with diagrams (PowerPoint, PDF, present mode), diagram and infographic studio with templates (PNG 300 dpi, SVG, PDF), resource library linked to topics, schedule, question bank with Bloom’s levels and AI-assisted questions, exam papers (Bengali/bilingual, Word export), offline student quizzes with item analysis | Teaching Studio |
 | Document Studio | Merge, split, reorder, rotate and compress PDFs; images ↔ PDF; watermarks and page numbers; offline OCR | Document Studio |
 
 
@@ -381,7 +381,7 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 
 ## 10. Teaching Studio
 
-*Syllabus manager, lecture planner, study materials, presentations, resource library, schedule, question bank, exam papers and student quizzes.* 
+*Syllabus manager, lecture planner, study materials, presentations, diagrams and infographics, resource library, schedule, question bank, exam papers and student quizzes.* 
 
 ### Syllabus manager
 
@@ -434,6 +434,27 @@ The editor shows the text on the left and a live preview on the right. Formattin
 - Four themes, speaker notes, reorder, duplicate and delete slides; the preview updates as you type.
 - **▶ Present** shows the slides full screen: → or click for the next slide, ← back, **N** shows the speaker notes, **Esc** ends.
 - **⤓ PowerPoint** saves a .pptx file in which every text box, shape, arrow, table and picture is a normal PowerPoint object you can edit, with the speaker notes. **🖨️ PDF** prints one slide per page.
+
+### Diagrams and infographics
+
+Teaching Studio → **🖼️ Diagrams & infographics** draws teaching graphics on a page you can edit freely. **＋ New diagram or infographic** opens a gallery of templates; each is filled with a worked example that you replace with your own words:
+
+- **Biological process** — numbered steps in a row or column, with icons (protein synthesis, digestion, ecological succession).
+- **Cycle** — a life cycle or any repeating process, with an optional label in the centre.
+- **Scientific flowchart** — steps and yes/no decisions, written as indented lines: `? Is the data normal?` then `Yes:` and `No:` branches (choosing a statistical test, an identification key).
+- **Labelled illustration** — your own photograph or drawing with labels and leader lines (anatomy, morphology, apparatus). Drag each dot onto the right part of the picture.
+- **Experimental procedure** — materials, numbered steps with laboratory icons, and precautions.
+- **Comparative chart** — a comparison table of two or more groups, or a column, bar or pie chart from your numbers (`label, value` per line).
+- **Concept map / classification** — a hierarchy from indented lines, drawn as a tree or a mind map.
+- **Educational poster** (A3) — a title banner, key facts as large numbers, sections in cards and a footer.
+- **Practical class infographic** (A4) — aim, requirements, procedure, an observation table, result and precautions on one page.
+- **Blank canvas**.
+
+Each template also has **📋 Copy prompt for an AI chat**: paste the reply back and the fields are filled in. FieldClass itself never connects to an AI.
+
+**The editor.** Tools on the left add boxes (rectangle, rounded, pill, ellipse, diamond, hexagon, parallelogram), text, arrows (click two boxes to connect them — the arrow follows when a box moves; straight or right-angled), labels with leader lines, 27 scientific icons (cell, DNA, microscope, flask, leaf, insect …), pictures, numbered badges, tables and charts. Drag to move, use the corner handles to resize, drag across the page to select several. The panel on the right changes the text, colours (a colour-blind-safe palette), outline, font size, alignment and layering, and aligns or spreads several elements. **Keys:** Delete, arrow keys (Shift ×10), Ctrl+Z / Ctrl+Y, Ctrl+D duplicates, Ctrl+C / Ctrl+V. Page sizes: slide (16 : 9), A4 portrait or landscape, A3 poster and square.
+
+**Exports:** **PNG at 300 dpi** (for print, Word or a slide), **SVG** (editable in Inkscape or Illustrator), **PDF** at the page size, and **🖥️ Put on a slide**, which adds the graphic to a new or existing presentation. On a picture slide, **🖼️ Use a diagram** does the same from the presentation side. Diagrams are listed in the resource library as *Infographic* under their course and topics, each syllabus topic links to them, pictures used in them are included in backups, and *Export teaching data* includes them. The sample workspace has three: a life cycle, a comparison table and a practical procedure.
 
 ### Resource library
 
