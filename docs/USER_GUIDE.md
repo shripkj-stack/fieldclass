@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.50)
+# FieldClass — User guide (version 1.51)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -41,7 +41,7 @@
 
 ### Finding your way 
 
-The sidebar on the left opens each module. The **Search workspace** box at the top (shortcut `Ctrl`+`K`) searches all your projects, references, datasets, questions and tools at once. Every page has a breadcrumb showing where you are.      
+The sidebar on the left opens each module, grouped in the order of a study, each group with its own colour: **Research & data** (Research Hub, Data Laboratory, Data Quality & Excel), **Analysis** (Statistics Lab, Meta-Analysis Studio, Biology Toolkit) and **Teaching & documents** (Teaching Studio, Document Studio); Help, Validation and Settings are under **System**. The « button folds the sidebar to icons, and the line at its foot confirms that your work is saved in this browser. The **Search workspace** box at the top (shortcut `Ctrl`+`K`) searches all your projects, references, datasets, questions and tools at once. Every page has a breadcrumb showing where you are.      
 
 | Module | Use it for |
 |---|---|
@@ -57,6 +57,10 @@ The sidebar on the left opens each module. The **Search workspace** box at the t
 | Statistical Validation | Re-run the comparison of FieldClass’s calculations with R |
 | Settings & Backup | Backups, storage, offline use, component updates |
 
+
+### Try the sample workspace
+
+To see FieldClass with data in it before entering your own, click **🧪 Explore a sample workspace** on the Home Dashboard (or **Load sample workspace** in Settings & Backup). It adds a small invented review — 40 references with two reviewers’ screening decisions and 29 effect sizes — a simulated dataset, a course with questions, and two tasks, all marked “Sample”. Your own records are not touched, and **Remove sample data** takes out only the sample records.
 
 ### Back up your work 
 
@@ -365,7 +369,7 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 *Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.* 
 
 - **Projects** — title, description, type and status; references can be assigned to a project. 
-- **Literature Library** — add references by hand (title, authors, year, source, DOI, abstract, keywords, tags, the database where you found it) or **Import CSV / RIS / BibTeX** (CSV exports from Scopus or Web of Science; RIS files from Scopus, Web of Science, EndNote, Zotero, Mendeley or Rayyan; BibTeX from Google Scholar, Zotero or JabRef). References already in the library (same DOI, or same title and year) are skipped. Search, tag and export as **CSV**, **RIS** or **BibTeX**. Possible duplicates are detected from DOIs and titles. CSV exports put an apostrophe before text that starts with =, +, - or @ (also after leading spaces), so a spreadsheet does not run it as a formula. 
+- **Literature Library** — add references by hand (title, authors, year, source, DOI, abstract, keywords, tags, the database where you found it) or **Import CSV / RIS / BibTeX** (CSV exports from Scopus or Web of Science; RIS files from Scopus, Web of Science, EndNote, Zotero, Mendeley or Rayyan; BibTeX from Google Scholar, Zotero or JabRef). References already in the library (same DOI, or same title and year) are skipped. Search, tag and export as **CSV**, **RIS** or **BibTeX**. Possible duplicates are detected from DOIs and titles. Long libraries are shown 100 references at a time, with page buttons above and below the list; searching and filtering always cover the whole library. CSV exports put an apostrophe before text that starts with =, +, - or @ (also after leading spaces), so a spreadsheet does not run it as a formula. 
 - **Screening** — record a decision for each record and stage (title/abstract, full text): include, exclude (with a reason) or maybe. 
 - **⚡ Fast screening** — screens one record at a time on a full screen: title, authors, journal, DOI link, keywords and abstract, with one key per decision — **I** (or 1) include, **E** (or 2) exclude, **M** (or 3) maybe, **S** skip, **B** back (undo), **N** type a note, **Esc** close. Choose the stage and whether to see only records you have not screened yet. Words you list are highlighted in green (suggesting inclusion) or red (suggesting exclusion); “larva” also marks “larvae”. At full text, only records that passed title/abstract are shown, and **Exclude** asks for a reason (press its number or type one), as PRISMA 2020 requires. Every decision is saved at once, so you can stop at any time and continue later. With two-reviewer screening on, decisions are saved for the reviewer set for this computer, and the other reviewer’s decisions are not shown, so screening stays independent. 
 - **Two-reviewer screening** — **Set up two-reviewer screening** names the two reviewers. Each decision is then recorded for a reviewer, so both can screen the same records independently, on one computer or on two: each imports the same literature file, screens, and one reviewer **exports** their decisions for the other to **import** (references are matched by DOI, or by title and year). The panel lists the disagreements, each with a **Resolve** button for the consensus decision, and reports the agreement at each stage: percentage agreement, Cohen’s kappa with its 95% CI, PABAK and Gwet’s AC1 (kappa is low when nearly all records are excluded; PABAK and AC1 are less affected). The PRISMA diagram uses the consensus decision, or the decision both reviewers share; disagreements count as awaiting until resolved. The ⤓ R script repeats the agreement statistics with psych::cohen.kappa, and 📝 Methods text writes the screening paragraph. 
