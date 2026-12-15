@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.55 — 2026-12-16
+FieldClass becomes your own workspace: a profile with your name and photo. No calculation changed: all 1391 validation checks still agree with R.
+- **Your profile.** Click the avatar at the top right, or *Settings & Backup → Your profile*, to add your name, a title (Dr., Prof., Mr., Ms., Mrs., Mx.) and optionally a photo, designation, department and institution. The photo is cropped to a square and reduced to 256 × 256 pixels.
+- **A personal greeting.** The Home Dashboard greets you by name with the time of day — *Good morning, Dr. Jana 👋* — and shows your designation and institution under it. *Greet me as* sets the name used; without a profile, Home offers a link to add one.
+- **Your avatar** at the top right shows your photo or initials and opens the profile; it is now a button that works with the keyboard and screen readers.
+- **On your teaching outputs** (optional, on by default): new presentation title slides list your name, designation and institution, and new exam papers and student quizzes start with your institution filled in.
+- The profile stays in this browser with the rest of the workspace and is included in backup files; nothing is sent anywhere. *Clear* removes it.
+
 ## 1.54.1 — 2026-12-16
 A polish release for the Teaching Studio, from a review of every page empty, with the sample, in dark mode, on a phone and with a large workload. No calculation changed: all 1391 validation checks still agree with R.
 - **Four sections instead of thirteen tabs.** The Teaching Studio opens on *Overview*; the other pages are grouped under **Plan** (Syllabus, Lecture planner, Schedule & assignments), **Create** (Study materials, Presentations, Diagrams & infographics, Resource library) and **Assess** (Question bank, Question coverage, Exam builder, Saved papers, Student quizzes). Each section remembers the page last opened in it. On phones the sections fit one row and the pages scroll sideways, instead of the tabs filling the first screen.

@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.54.1)
+# FieldClass — User guide (version 1.55)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -9,7 +9,7 @@
 1. [Getting started](#1-getting-started) — What FieldClass is, opening it, where your work is kept, backups and privacy.
 2. [Video tutorials](#2-video-tutorials) — Ten short narrated videos (2–4 minutes each) that show FieldClass step by step.
 3. [What FieldClass can do](#3-what-fieldclass-can-do) — Every module and analysis on one page, with the chapter that explains it.
-4. [Home Dashboard](#4-home-dashboard) — Overview of your workspace, tasks and deadlines.
+4. [Home Dashboard](#4-home-dashboard) — Overview of your workspace, tasks and deadlines, and your profile.
 5. [Data Laboratory (Scientific Data Manager)](#5-data-laboratory-scientific-data-manager) — Design data sheets for your study, enter and check data, export documented Excel and CSV files.
 6. [Data Quality & Excel](#6-data-quality--excel) — Excel import/export, data dictionary, safe cleaning with undo, outliers and validation rules.
 7. [Statistics Lab](#7-statistics-lab) — Choosing a test, running it, reading and reporting the result.
@@ -185,10 +185,15 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 
 ## 4. Home Dashboard
 
-*Overview of your workspace, tasks and deadlines.* 
+*Overview of your workspace, tasks and deadlines, and your profile.* 
 
 The dashboard counts your research projects, datasets and saved questions, and lists **Tasks and deadlines**: your own tasks (**＋ Add task**) plus what is coming up elsewhere in the workspace: manuscript and assignment deadlines in the next 14 days and classes in the next 7 days. **Quick access** tiles open each module; **Active research projects** and **Recent datasets** take you straight back to your work.
 
+### Your profile
+
+Click the round avatar at the top right (or **Settings & Backup → Your profile**) to add your **name**, a **title** such as Dr. or Prof., and optionally a **photo**, your **designation**, **department** and **institution**. The Home Dashboard then greets you by name with the time of day (*Good morning, Dr. Jana*), shows your designation and institution under the greeting, and the avatar shows your photo or initials. **Greet me as** changes the name used in the greeting. With **Put my name and institution on new title slides, exam papers and student quizzes** ticked, new presentation title slides list your name and institution, and new exam papers and quizzes start with your institution filled in.
+
+The profile is kept in this browser with the rest of your workspace and is included in backup files; nothing is sent anywhere. The photo is cropped to a square and reduced to 256 × 256 pixels. **Clear** removes the whole profile.
 
 ## 5. Data Laboratory (Scientific Data Manager)
 
