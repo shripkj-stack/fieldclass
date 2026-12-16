@@ -1,6 +1,6 @@
 # FieldClass - statistical benchmark reference values
 # Reproduces every reference value used by the app's Validation page.
-# Requires: R >= 4.0, metafor, vegan, jsonlite, lme4, lmerTest, glmmTMB, performance, rstatix, multcompView,
+# Requires: R >= 4.0 (data visualisation cases use only base R and the datasets package), metafor, vegan, jsonlite, lme4, lmerTest, glmmTMB, performance, rstatix, multcompView,
 #   car, emmeans, pwr, circular, pscl, clubSandwich, psych (MASS and survival come with R)
 #   install.packages(c("metafor", "metadat", "vegan", "jsonlite", "car", "emmeans", "pwr", "circular", "clubSandwich", "psych"))
 # Run:  Rscript fieldclass_validation_reference.R   (writes fieldclass_reference.json)
@@ -2823,6 +2823,60 @@ ka_add("ka_ta_binary", "Title/abstract screening, Include/Exclude (200 records)"
 ka_add("ka_ta_three", "Title/abstract screening with Maybe (180 records)", c("Exclude", "Include", "Maybe"), matrix(c(140, 1, 6, 2, 12, 3, 5, 2, 9), 3, byrow = TRUE))
 ka_add("ka_ft_binary", "Full-text screening, Include/Exclude (40 reports)", c("Exclude", "Include"), matrix(c(17, 2, 3, 18), 2, byrow = TRUE))
 ka_add("ka_paradox", "High agreement, low kappa: one decision dominates (100 records)", c("Exclude", "Include"), matrix(c(92, 3, 4, 1), 2, byrow = TRUE))
+
+## ---------------- Statistics Lab: data visualisation (v1.56) ----------------
+# Histogram breaks and counts: hist(plot = FALSE) with Sturges, Scott, Freedman-Diaconis or n requested bins (pretty());
+# kernel density: bw.nrd0() and the Gaussian kernel sum mean(dnorm((x0 - x)/bw))/bw evaluated exactly;
+# Q-Q plot: qnorm(ppoints(n)) and qqline(); fitted line: lm() with predict(interval = "confidence");
+# correlation matrix: cor.test() for every pair (Spearman with exact = FALSE), p.adjust(); line-graph summaries;
+# heatmap: scale() and hclust(dist()) leaf order and heights.
+DVM <- "Statistics Lab: data visualisation"
+set.seed(42); xl <- round(rlnorm(80, 2, 0.6), 2)
+sl <- iris$Sepal.Length
+for (cs in list(list("dv_hist_sturges_iris", "Histogram, Sturges rule - iris sepal length (n = 150, values on bin edges)", sl, "sturges", NULL),
+                list("dv_hist_scott_ln", "Histogram, Scott rule - skewed sample (n = 80)", xl, "scott", NULL),
+                list("dv_hist_fd_ln", "Histogram, Freedman-Diaconis rule - skewed sample (n = 80)", xl, "fd", NULL),
+                list("dv_hist_fd_iris", "Histogram, Freedman-Diaconis rule - iris sepal length", sl, "fd", NULL),
+                list("dv_hist_n12", "Histogram, 12 requested bins - skewed sample", xl, "n", 12))) {
+  br <- switch(cs[[4]], sturges = "Sturges", scott = "Scott", fd = "FD", n = cs[[5]])
+  h <- hist(cs[[3]], breaks = br, plot = FALSE)
+  add(cs[[1]], DVM, cs[[2]], list(x = cs[[3]], rule = cs[[4]], n = cs[[5]]),
+      list(breaks = h$breaks, counts = h$counts, density = h$density), "graphics::hist(plot = FALSE)")
+}
+pl <- iris$Petal.Length; at <- seq(1, 7, by = 0.75); bw <- bw.nrd0(pl)
+add("dv_kde_iris", DVM, "Kernel density, bandwidth nrd0 - iris petal length", list(x = pl, at = at),
+    list(bw = bw, dens = sapply(at, function(a) mean(dnorm((a - pl) / bw)) / bw)), "stats::bw.nrd0; Gaussian kernel sum")
+qq_case <- function(id, label, y) { q <- qqnorm(y, plot.it = FALSE); yq <- quantile(y, c(0.25, 0.75)); xq <- qnorm(c(0.25, 0.75))
+  sl <- diff(yq) / diff(xq); add(id, DVM, label, list(y = y), list(theo = sort(q$x), int = unname(yq[1] - sl * xq[1]), slope = unname(sl)), "stats::qqnorm, qqline") }
+qq_case("dv_qq_n8", "Normal Q-Q plot, n = 8 (ppoints a = 3/8)", c(3.1, 2.4, 5.6, 4.4, 3.9, 6.1, 2.9, 4.8))
+qq_case("dv_qq_n30", "Normal Q-Q plot, n = 30 (ppoints a = 1/2)", xl[1:30])
+fit <- lm(dist ~ speed, data = cars); at2 <- c(4, 10, 15, 20, 25); pr <- predict(fit, data.frame(speed = at2), interval = "confidence")
+add("dv_lm_cars", DVM, "Scatter plot fitted line with 95% confidence band - cars", list(x = cars$speed, y = cars$dist, at = at2),
+    list(a = unname(coef(fit)[1]), b = unname(coef(fit)[2]), r2 = summary(fit)$r.squared, p = summary(fit)$coefficients[2, 4],
+         fit = unname(pr[, 1]), lwr = unname(pr[, 2]), upr = unname(pr[, 3])), "stats::lm, predict(interval = \"confidence\")")
+cor_case <- function(id, label, D, method, adjust) { k <- ncol(D); r <- p <- c()
+  for (i in 1:(k - 1)) for (j in (i + 1):k) { ok <- complete.cases(D[, i], D[, j])
+    tt <- suppressWarnings(cor.test(D[ok, i], D[ok, j], method = method, exact = FALSE)); r <- c(r, unname(tt$estimate)); p <- c(p, tt$p.value) }
+  add(id, DVM, label, list(cols = lapply(seq_len(k), function(i) D[, i]), method = method, adjust = adjust),
+      list(r = r, p = p, padj = p.adjust(p, if (adjust == "bh") "BH" else adjust)), sprintf("stats::cor.test(method = \"%s\", exact = FALSE), p.adjust(\"%s\")", method, adjust)) }
+cor_case("dv_cor_pearson_mtcars", "Correlation matrix, Pearson - mtcars (5 variables)", mtcars[, c("mpg", "disp", "hp", "wt", "qsec")], "pearson", "none")
+cor_case("dv_cor_spearman_holm", "Correlation matrix, Spearman with Holm adjustment - mtcars (ties)", mtcars[, c("mpg", "disp", "hp", "wt", "qsec")], "spearman", "holm")
+cor_case("dv_cor_pearson_na_bh", "Correlation matrix, Pearson, pairwise complete, BH adjustment - airquality (missing values)", airquality[, c("Ozone", "Solar.R", "Wind", "Temp")], "pearson", "bh")
+cw <- split(ChickWeight$weight[ChickWeight$Time == 21], ChickWeight$Diet[ChickWeight$Time == 21])
+add("dv_sum_chick", DVM, "Line graph summaries: mean, SD, SE, 95% CI - chick weight at day 21 by diet", list(groups = unname(lapply(cw, as.numeric))),
+    list(mean = unname(sapply(cw, mean)), sd = unname(sapply(cw, sd)), se = unname(sapply(cw, function(v) sd(v) / sqrt(length(v)))),
+         lo = unname(sapply(cw, function(v) mean(v) - qt(0.975, length(v) - 1) * sd(v) / sqrt(length(v)))),
+         hi = unname(sapply(cw, function(v) mean(v) + qt(0.975, length(v) - 1) * sd(v) / sqrt(length(v))))), "base R: mean, sd, qt")
+M <- as.matrix(USArrests[1:6, ]); Ml <- lapply(seq_len(nrow(M)), function(i) unname(M[i, ]))
+add("dv_scale_rows", DVM, "Heatmap scaling by rows (z-scores) - USArrests", list(M = Ml, by = "row"), list(z = as.vector(t(t(scale(t(M)))))), "base::scale (rows)")
+add("dv_scale_cols", DVM, "Heatmap scaling by columns (z-scores) - USArrests", list(M = Ml, by = "col"), list(z = as.vector(t(scale(M)))), "base::scale (columns)")
+Z <- scale(as.matrix(USArrests[1:12, ])); Zl <- lapply(seq_len(nrow(Z)), function(i) unname(Z[i, ]))
+for (m in c("complete", "average")) { hc <- hclust(dist(Z), method = m)
+  add(paste0("dv_hclust_", m), DVM, sprintf("Heatmap row clustering, %s linkage - USArrests (12 states, scaled)", m),
+      list(M = Zl, method = m), list(order = hc$order, height = hc$height), sprintf("stats::hclust(dist(), method = \"%s\")", m)) }
+for (cs in list(list("dv_pretty_a", 0.137, 9.86, 5), list("dv_pretty_b", -3.2, 47, 7), list("dv_pretty_c", 1001, 1009, 5)))
+  add(cs[[1]], DVM, sprintf("Axis ticks: pretty(c(%s, %s), n = %s)", cs[[2]], cs[[3]], cs[[4]]), list(lo = cs[[2]], hi = cs[[3]], n = cs[[4]]),
+      list(at = pretty(c(cs[[2]], cs[[3]]), cs[[4]])), "base::pretty")
 
 out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
             metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)

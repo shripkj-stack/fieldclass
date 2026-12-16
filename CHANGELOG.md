@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.56 — 2026-12-16
+**Data visualisation**: a new Statistics Lab page for the charts biologists use most, each validated against R where it computes anything. Validation now covers 1444 values in 273 reference cases, all agreeing with R (20 new cases).
+- **Eight chart types** from a Data Laboratory dataset, a pasted table (tab-, comma- or semicolon-separated, decimal commas accepted) or example damselfly field records:
+  - **Histogram** — bins exactly as R's `hist()` chooses them (Sturges, Scott or Freedman–Diaconis rule, a number of bins or a bin width; right-closed bins), counts or density, optional normal or kernel-density curve, one panel per group.
+  - **Violin & density** — Gaussian-kernel violins (bandwidth nrd0, equal-area scaling) with median and interquartile box, optionally every value; or overlaid density curves.
+  - **Scatter plot** — colour by group; least-squares line overall or per group with a 95% confidence band, R² and p; log scales.
+  - **Line graph** — means by time, sequence or category (dates recognised) for each group, with ± SE, ± SD or 95% CI error bars, groups slightly offset.
+  - **Bar chart of counts** — side by side, stacked or stacked to 100%, counts or percentages, sortable.
+  - **Normal Q–Q plot** — with the quartile line and Shapiro–Wilk test, one panel per group.
+  - **Correlation matrix** — Pearson or Spearman, pairwise complete observations, colour from −1 to +1, significance stars after Holm or Benjamini–Hochberg adjustment.
+  - **Heatmap** — numeric columns of a table, or count/mean/sum/median for two categories (e.g. species × site); z-scores by row or column or log₁₀(x + 1); rows and columns ordered by hierarchical clustering (average or complete linkage) with dendrograms.
+- **For publication:** journal widths (85, 114, 174 mm or custom), font size in points, Okabe–Ito colour-blind-safe colours or greyscale; SVG, or PNG and TIFF at 300 or 600 dpi; a suggested **figure legend** to copy; **the numbers behind the chart** as a table and CSV; and an **R script** with the data that redraws the chart with ggplot2 (corrplot for the correlation matrix). Every script was run in R during testing.
+- **Validated against R** (new module *Statistics Lab: data visualisation*): `hist()` breaks, counts and densities for all bin rules, including values exactly on bin edges; `bw.nrd0()` and kernel densities; `qqnorm()`/`ppoints()` and `qqline()`; `lm()` with `predict(interval = "confidence")`; `cor.test()` for Pearson and Spearman (with `exact = FALSE`) with pairwise missing values and `p.adjust()`; group means, SD, SE and t-based CIs; `scale()`; `hclust(dist())` leaf order and heights for average and complete linkage; and `pretty()` axis ticks.
+- **📈 Chart** in an open Data Laboratory dataset opens it in Data visualisation; the page is also in the Statistics Lab, the sidebar and workspace search.
+- The validation badge and citation abstract now show the current count (they still said 1223).
+
 ## 1.55.1 — 2026-12-16
 A safeguards release, from a review against ten recommended safeguards for apps that hold academic and student data. No calculation changed: all 1391 validation checks still agree with R.
 - **Attached files cannot run code inside FieldClass.** Resource-library attachments that can contain scripts — web pages (HTML), SVG and XML — are now always downloaded instead of opened in a tab. When FieldClass was served from a web address, such a file could previously read the workspace; opened from a file on disk, as usual, the browser already kept it apart. PDFs, pictures, plain text, audio and video still open in a tab.

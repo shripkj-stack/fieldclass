@@ -4,9 +4,9 @@ The app's calculations are checked against R in two independent ways.
 
 ## 1. Reference cases (built into the app)
 
-`fieldclass_reference.R` computes 253 reference cases with R and established packages; `fieldclass_reference.json` holds the results (R version 4.3.3 (2024-02-29), metafor 4.4.0, vegan 2.6.4, generated 2026-11-26). The same reference values are embedded in the app, so anyone can re-run the comparison offline: **Statistical Validation** page → *Run all checks*.
+`fieldclass_reference.R` computes 273 reference cases with R and established packages; `fieldclass_reference.json` holds the results (R version 4.3.3 (2024-02-29), metafor 4.4.0, vegan 2.6.4, generated 2026-11-26; data visualisation cases added 2026-12-16). The same reference values are embedded in the app, so anyone can re-run the comparison offline: **Statistical Validation** page → *Run all checks*.
 
-Result for version 1.55.1: **all 1391 compared values agree** with R within the stated tolerances.
+Result for version 1.56: **all 1444 compared values agree** with R within the stated tolerances.
 
 | Module | Cases |
 |---|---|
@@ -37,6 +37,7 @@ Result for version 1.55.1: **all 1391 compared values agree** with R within the 
 | Statistics Lab | 12 |
 | Statistics Lab: McNemar test | 3 |
 | Statistics Lab: assumption checks & added tests | 28 |
+| Statistics Lab: data visualisation | 20 |
 | Statistics Lab: linear models & GLMs | 11 |
 | Statistics Lab: mixed models | 6 |
 | Statistics Lab: mixed models with random slopes | 3 |

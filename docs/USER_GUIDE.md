@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.55.1)
+# FieldClass — User guide (version 1.56)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -146,6 +146,7 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 | Basic tests ✓ | Descriptive statistics; Student’s and Welch’s t-tests, Mann–Whitney, paired t-test, Wilcoxon signed-rank; one-way ANOVA with Tukey HSD, Welch ANOVA with Games–Howell, Kruskal–Wallis with Dunn (Holm), Friedman; Pearson and Spearman correlation, simple linear regression; chi-square, Fisher’s exact test, goodness of fit, exact binomial test, McNemar’s test | Statistics Lab |
 | Which test? | A guide that asks about the design, checks normality (Shapiro–Wilk), equal variances (Brown–Forsythe), outliers and expected counts, recommends a test with reasons and opens it with the data | Statistics Lab |
 | Group charts | Bar and box charts with significance letters (Tukey, Games–Howell, Dunn), exported as SVG, PNG or TIFF at 300–600 dpi | Statistics Lab |
+| Data visualisation | Histograms, violin and density plots, scatter plots with fitted lines, line graphs with error bars, bar charts of counts, Q–Q plots, correlation matrices and clustered heatmaps; journal sizes, SVG, PNG or TIFF at 300–600 dpi, with an R script for each | Statistics Lab |
 | Linear models & GLMs ✓ | Two-way and factorial ANOVA, ANCOVA, multiple regression; Poisson, negative binomial (with an effort offset) and binomial GLMs; Type II/III tests, rate and odds ratios, estimated marginal means with Tukey comparisons, interaction and residual plots, overdispersion check; zero-inflated and hurdle Poisson and negative binomial models compared by AIC with the zeros each expects | Statistics Lab |
 | Mixed models ✓ | Linear and generalised linear mixed models (Gaussian, Poisson, negative binomial, binomial): crossed or nested random intercepts, random slopes, offsets, interactions; REML/ML with Satterthwaite df, Nakagawa R², likelihood-ratio tests, simulated-residual checks, AICc model selection | Statistics Lab |
 | Power & sample size ✓ | t-tests, one-way ANOVA, two proportions and correlation: sample size, power or smallest detectable effect, with a power curve | Statistics Lab |
@@ -329,6 +330,21 @@ Example: *“Females at ponds were larger than those in paddy fields (31.1 vs 29
 ### Group comparison chart 
 
 **📊 Group comparison chart** draws box, bar or dot plots with significance letters (compact letter display) or brackets from Tukey, Games–Howell or Dunn tests, sized for journal columns (85, 114 or 174 mm), in Arial or Times, with print-safe greys or colour-blind-safe colours. Export as SVG, PNG or TIFF at 300 or 600 dpi. From the ANOVA card, **📊 Chart with letters** sends your groups to the chart. 
+
+### Data visualisation
+
+**📈 Data visualisation** (Statistics Lab, or **📈 Chart** in an open Data Laboratory dataset) draws eight kinds of chart from a dataset, a pasted table or the example damselfly field records. Pick the chart at the top, then the columns:
+
+- **Histogram** — bins chosen as R does (Sturges’ rule by default, or Scott, Freedman–Diaconis, a number of bins or a bin width; each bin includes its upper edge), as counts or density, with an optional normal or kernel-density curve, and one panel per group.
+- **Violin & density** — the shape of a distribution by group: violins (Gaussian kernel, bandwidth nrd0, all to the same area scale) with the median, interquartile box and optionally every value, or overlaid density curves.
+- **Scatter plot** — two numeric variables, coloured by group, with a least-squares line (one overall or one per group), its 95% confidence band, R² and p, and optional log scales.
+- **Line graph** — means over time, a sequence or categories (dates are recognised), for each group, with ± SE, ± SD or 95% confidence-interval error bars; groups are offset slightly so error bars do not overlap.
+- **Bar chart of counts** — how often each category occurs, side by side, stacked or stacked to 100% by a second category, as counts or percentages, sorted as you choose.
+- **Normal Q–Q plot** — sample against normal quantiles with the quartile line and the Shapiro–Wilk test, one panel per group: a visual check of normality before a t-test or ANOVA.
+- **Correlation matrix** — Pearson or Spearman coefficients for every pair of variables (pairwise complete observations) as a coloured grid from −1 (red) to +1 (blue), with significance stars after Holm or Benjamini–Hochberg adjustment.
+- **Heatmap** — a table of values as colours: the numeric columns of a table, or a summary (count, mean, sum, median) for two categories such as species × site; optional z-scores by row or column or log₁₀(x + 1), and rows and columns ordered by hierarchical clustering with dendrograms.
+
+Charts are sized for journal columns (85, 114 or 174 mm, or your own width and height) with a font size in points, in colour-blind-safe Okabe–Ito colours or greyscale, and export as SVG, or PNG or TIFF at 300 or 600 dpi. Each chart comes with a suggested **figure legend** (**Copy legend**), **the numbers behind the chart** (bins and counts, group summaries, fitted lines, correlations; **⤓ Numbers (CSV)**), and **⤓ R script**, which contains the data and redraws the chart with ggplot2 (corrplot for the correlation matrix). Histogram bins, kernel densities, Q–Q quantiles, fitted lines and their bands, correlations and adjusted p-values, summaries, scaling and clustering order are part of the validation against R. Box and bar plots of group means with significance letters are drawn by the Group comparison chart.
 
 ### Mixed models 
 
@@ -609,7 +625,7 @@ Writes a methods paragraph describing the analysis, its settings and the referen
 
 ### Statistical validation
 
-The **Statistical Validation** page compares FieldClass with values computed in R for 253 reference cases (1391 values, all modules). Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
+The **Statistical Validation** page compares FieldClass with values computed in R for 273 reference cases (1444 values, all modules). Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
 
 ### Citing FieldClass
 
