@@ -1,5 +1,5 @@
 
-const APP_VERSION='1.56.1';
+const APP_VERSION='1.57';
 /* v1.46: video tutorials (defined early: the Home page uses them on first render) */
 const FC_PLAYLIST='https://www.youtube.com/playlist?list=PLO2b0mnKBkYE';
 const FC_VIDEOS=[

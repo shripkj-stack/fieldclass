@@ -133,4 +133,7 @@ src/js/later/08-v1-56-data-visualisation/001-v1-56-data-visualisation-statistics
 src/js/later/08-v1-56-data-visualisation/002-v1-56-data-visualisation-drawing-units-are-points-1-72-i.js
 src/js/later/08-v1-56-data-visualisation/003-v1-56-data-visualisation-the-chart-types.js
 src/js/later/08-v1-56-data-visualisation/004-v1-56-data-visualisation-the-page.js
+src/page/18b.html
+src/js/later/09-v1-57-data-safety/001-password-protected-backups.js
+src/js/later/09-v1-57-data-safety/002-backup-status-recovery.js
 src/page/19.html

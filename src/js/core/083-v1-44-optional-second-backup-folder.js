@@ -7,7 +7,7 @@ async function abLoadCfg(){await abLoadCfgV143();abCfg={...AB2_DEFAULT,...abCfg}
 async function ab2Perm(ask){if(!abDir2)return 'off';let p='prompt';try{p=await abDir2.queryPermission({mode:'readwrite'});if(p!=='granted'&&ask)p=await abDir2.requestPermission({mode:'readwrite'})}catch(e){if(e&&e.name==='NotFoundError')return 'missing';p='prompt'}return p==='granted'?'on':'paused'}
 async function autoBackupInit(){await autoBackupInitV143();if(abDir2&&abSupported()){ab2State=await ab2Perm(false);abRenderBar();if(current==='settings')settings()}}
 /* write one backup file into a folder and keep only the most recent abCfg.keep files */
-async function abWriteTo(dir,name,payload){const fh=await dir.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(payload);await w.close();
+async function abWriteTo(dir,name,payload){const fh=await dir.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(await fcSeal(payload));await w.close();
  const names=[];for await(const [n,h] of dir.entries())if(h.kind==='file'&&/^(brtd|fieldclass)_autobackup_.*\.json$/.test(n))names.push(n);names.sort();
  for(const n of names.slice(0,Math.max(0,names.length-abCfg.keep)))try{await dir.removeEntry(n)}catch(e){}}
 async function ab2Backup(manual,name0){if(!abDir2)return null;let st=await ab2Perm(manual);if(st!=='on'){ab2State=st;return false}

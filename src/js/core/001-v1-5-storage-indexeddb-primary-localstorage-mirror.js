@@ -36,7 +36,7 @@ function abFileName(d=new Date()){const p=n=>String(n).padStart(2,'0');return `f
 async function abBackupNowV143(manual){if(!abDir){appAlert('Choose a backup folder first.');return false}if(abRunning)return false;abRunning=true;
  try{let p=await abDir.queryPermission({mode:'readwrite'});if(p!=='granted'&&manual)p=await abDir.requestPermission({mode:'readwrite'});if(p!=='granted'){abState='paused';abRenderBar();return false}
   const name=abFileName(),payload=JSON.stringify({app:'FieldClass',version:APP_VERSION,exported:new Date().toISOString(),automatic:true,state},null,1);
-  const fh=await abDir.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(payload);await w.close();
+  const fh=await abDir.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(await fcSeal(payload));await w.close();
   const names=[];for await(const [n,h] of abDir.entries())if(h.kind==='file'&&/^(brtd|fieldclass)_autobackup_.*\.json$/.test(n))names.push(n);names.sort();
   for(const n of names.slice(0,Math.max(0,names.length-abCfg.keep)))try{await abDir.removeEntry(n)}catch(e){}
   abCfg.lastBackupAt=new Date().toISOString();abCfg.lastFile=name;abCfg.lastError=null;backupDirty=false;abState='on';await abSaveCfg();abRenderBar();if(manual)tToast('Backup written: '+name);if(current==='settings')settings();return true}

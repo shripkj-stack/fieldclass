@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.56.1)
+# FieldClass — User guide (version 1.57)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -69,10 +69,12 @@ Browsers can clear stored data (for example when you “clear browsing data”).
 - **Download backup** saves the whole workspace as one `.json` file. **Restore backup** first shows what the file contains (how many datasets, projects, questions… are new or different) and lets you **replace** the workspace with it or **merge** it in — useful for combining work from a laptop and a college computer. Before any restore, merge or reset, a **safety copy** of the current workspace is kept in the browser (the last 3, under Settings → Safety copies), and the message that appears has an **Undo** button. 
 - **Automatic backups to a folder** (Chrome and Edge): choose a folder, for example in OneDrive or Google Drive, and FieldClass writes a backup there every few minutes while you work, keeping the most recent files. 
 - **Second backup folder (optional)**: FieldClass can write the same backup to a second folder as well, so a copy survives if one disk fails or is lost. Choose a folder on a different drive, a USB stick, or a folder synced by Google Drive for desktop or OneDrive — the cloud program then keeps an off-site copy, while FieldClass itself only writes to your computer. If the second drive is unplugged, backups continue in the first folder and a note at the top of the window says so; click **Try again** when the drive is back. The browser does not reveal which drive a folder is on, so make sure the two folders really are on different drives. 
-- **Ask the browser to keep this data** makes the browser treat your workspace as persistent storage.
+- **Ask the browser to keep this data** makes the browser treat your workspace as persistent storage. In Chrome and Edge FieldClass now asks for this by itself once you have entered your own work.
+- **🔒 Backup protection** (optional): set a password and every backup file you download, and every automatic backup, is encrypted (AES-256), so a copy on a USB stick, shared drive or cloud folder cannot be read by anyone else. Restoring asks for the password, here or on another computer; an optional hint is shown then. **If the password is forgotten, protected backups cannot be opened by anyone** — write it down. **Check the password**, **Change password** and **Turn off** are in the same card. The workspace in the browser is not encrypted.
 
+**Backup status.** A small indicator in the top bar shows when you last backed up — green (recent), amber (more than a day ago, many changes since, or automatic backups paused) or red (never, or more than a week ago); click it to go to the backup settings. A yellow bar at the top of the window also reminds you when the workspace has never been backed up or a lot of work has been added since the last backup.
 
-A yellow bar at the top of the window reminds you when the workspace has never been backed up. 
+**Opened FieldClass and found it empty?** The Home Dashboard then offers to bring your work back: **Find the newest backup in a folder…** (Chrome and Edge) looks through a backup folder you choose and restores the most recent backup, then its attached files; **Restore a backup file…** opens any backup file. 
 
 ### Deleted something by mistake?
 
@@ -94,7 +96,7 @@ This is enforced by the browser, not only by how FieldClass is written: the file
 - **Safety copies** can be deleted one by one or all at once (Settings & Backup → Safety copies). Attached files are removed when nothing — the workspace, Recently deleted or a safety copy — needs them any more.
 - **Erase everything…** removes all FieldClass data kept in this browser for this copy of the file: the workspace, attached files, safety copies, Recently deleted, your profile and photo, the automatic backup folder link, installed engine updates and layout preferences. It asks once, listing what will be lost, and offers to download a backup first. Backup files already saved in folders, downloads or USB drives are not touched; delete them yourself if they should go too.
 
-Backup files are ordinary readable files: keep those that contain student names or marks somewhere private.
+Erase everything also removes the backup password, so new backups are no longer protected. Unless backup protection is on, backup files are ordinary readable files: keep those that contain student names or marks somewhere private, or turn on 🔒 Backup protection.
 
 ### Using FieldClass from a web address
 
@@ -193,7 +195,7 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 |---|---|---|
 | Reproducibility | ⤓ R script and 📝 Methods text for every analysis; Statistical Validation page with R reference values | Reproducibility, R scripts and citing |
 | Example data | **Use example data** in every tool (plants, birds, fish, insects, amphibians and mammals; land, fresh water and sea; all invented); **⤓ Example data (Excel)**: every example in one workbook with the results you should get | Statistics Lab |
-| Privacy and safety | Runs offline from one file; data stay on your computer; Recently deleted (30 days) with Undo; backups with preview and merge, automatic safety copies and automatic backups to one or two folders (for example a second drive, USB stick or cloud-synced folder) | Getting started |
+| Privacy and safety | Runs offline from one file; data stay on your computer; Recently deleted (30 days) with Undo; backups with preview and merge, optional password-protected (AES-256) backups, a backup status indicator, recovery of an empty workspace from the newest backup, automatic safety copies and automatic backups to one or two folders (for example a second drive, USB stick or cloud-synced folder) | Getting started |
 | Convenience | Workspace search (Ctrl+K), Help with “Try it” examples, dark mode, collapsible sidebar, phone-friendly layout | Getting started |
 
 
@@ -642,7 +644,7 @@ FieldClass is a single file that runs offline in your browser. That keeps your w
 
 - Your work is kept in this browser on this computer. Another browser, another computer or a copy of the file in another folder opens with an empty workspace; move work with **Settings & Backup** (backup file, then restore).
 - Clearing the browser's data (history, cookies and site data) can delete the workspace. Keep backups: download a backup file regularly, or use automatic folder backups (Chrome and Edge only).
-- There is no cloud copy and no sync between computers. The workspace and backup files are not encrypted, so protect the computer and the backup files as you would any research data.
+- There is no cloud copy and no sync between computers. The workspace in the browser is not encrypted, so protect the computer as you would any research data. Backup files are encrypted only when 🔒 Backup protection is on.
 
 ### Working together
 
