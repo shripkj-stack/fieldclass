@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.55)
+# FieldClass — User guide (version 1.55.1)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -6,7 +6,7 @@
 
 ## Contents
 
-1. [Getting started](#1-getting-started) — What FieldClass is, opening it, where your work is kept, backups and privacy.
+1. [Getting started](#1-getting-started) — What FieldClass is, opening it, where your work is kept, backups, privacy and removing your data.
 2. [Video tutorials](#2-video-tutorials) — Ten short narrated videos (2–4 minutes each) that show FieldClass step by step.
 3. [What FieldClass can do](#3-what-fieldclass-can-do) — Every module and analysis on one page, with the chapter that explains it.
 4. [Home Dashboard](#4-home-dashboard) — Overview of your workspace, tasks and deadlines, and your profile.
@@ -25,7 +25,7 @@
 
 ## 1. Getting started
 
-*What FieldClass is, opening it, where your work is kept, backups and privacy.* 
+*What FieldClass is, opening it, where your work is kept, backups, privacy and removing your data.* 
 
 **FieldClass** is a workspace for biology research and teaching that runs entirely in your web browser from a single file, `fieldclass.html`. There is nothing to install, no account and no server: your data stay on your computer. 
 
@@ -85,6 +85,20 @@ The 🌙 button in the top bar switches to dark mode; **Settings → Appearance*
 ### Privacy 
 
 All calculations, documents and data stay on your computer. FieldClass never uploads anything. The only optional internet actions are ones you start yourself: downloading the OCR engine once (Document Studio), checking for component updates (Settings), and copying a prompt to an AI assistant of your choice when creating questions, tidying an imported syllabus, drafting lecture objectives, or writing study materials and slides (Teaching Studio) — in that case you decide what to paste. 
+
+This is enforced by the browser, not only by how FieldClass is written: the file carries a **Content Security Policy** that lets the page connect to nothing except the npm registry used for the optional engine downloads and updates. Pictures, forms and data cannot be sent anywhere else, even by a damaged or tampered page. Student quizzes return their results only as a code the student gives you.
+
+### Removing your data
+
+- **Reset workspace** (Settings & Backup) empties the workspace but keeps a **safety copy** first, so it can be undone.
+- **Safety copies** can be deleted one by one or all at once (Settings & Backup → Safety copies). Attached files are removed when nothing — the workspace, Recently deleted or a safety copy — needs them any more.
+- **Erase everything…** removes all FieldClass data kept in this browser for this copy of the file: the workspace, attached files, safety copies, Recently deleted, your profile and photo, the automatic backup folder link, installed engine updates and layout preferences. It asks once, listing what will be lost, and offers to download a backup first. Backup files already saved in folders, downloads or USB drives are not touched; delete them yourself if they should go too.
+
+Backup files are ordinary readable files: keep those that contain student names or marks somewhere private.
+
+### Using FieldClass from a web address
+
+FieldClass is normally opened from the file on your computer. If someone puts it on a server, it should be served over `https://`; served over plain `http://` from another computer, FieldClass shows a red warning, because the page could be altered on the way.
 
 ### Updating to a new version 
 
@@ -465,7 +479,7 @@ Each template also has **📋 Copy prompt for an AI chat**: paste the reply back
 
 ### Resource library
 
-Study materials, presentations, infographics, question papers, videos, websites, practical manuals, reference documents and worksheets — **each linked to its course and to one or more topics** (or to the whole course). A resource can be a **web link**, a **file attached** to FieldClass (up to 10 MB; kept in this browser and included in backup files), or the **location** of a file on your computer or a drive. Search by title, topic, notes or tags; filter by course, topic and type; view by course and topic or as one list. Saved exam papers and student quizzes appear automatically as question papers. Each topic in the syllabus links to its resources.
+Study materials, presentations, infographics, question papers, videos, websites, practical manuals, reference documents and worksheets — **each linked to its course and to one or more topics** (or to the whole course). A resource can be a **web link**, a **file attached** to FieldClass (up to 10 MB; kept in this browser and included in backup files), or the **location** of a file on your computer or a drive. PDFs, pictures, plain text, audio and video open in a new tab; web pages (HTML), SVG and XML files are always downloaded instead, because they can contain code that would otherwise run inside FieldClass. Search by title, topic, notes or tags; filter by course, topic and type; view by course and topic or as one list. Saved exam papers and student quizzes appear automatically as question papers. Each topic in the syllabus links to its resources.
 
 **Attached files and backups.** *Download backup* includes attached files. Automatic folder backups write them once to a separate file, `fieldclass_attachments.json`, in the backup folder; restore that file (Settings & Backup → Restore) to bring the attachments back on another computer.
 

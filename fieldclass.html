@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#14243b">
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline' blob: data:; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob: data: https://registry.npmjs.org; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; manifest-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#14243b">
 <title>FieldClass</title>
 <script>try{var t=localStorage.getItem("fieldclass_theme");if(t==="dark"||(t==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <style>
@@ -505,7 +505,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 -->
 <!-- Bundled PDF engines, unpacked only when Document Studio is used. pdf.js 6.5.438 (Apache-2.0, Mozilla Foundation; legacy build + openjpeg/qcms/jbig2 WebAssembly decoders) and pdf-lib 1.17.1 (MIT, Andrew Dillon). Each block is the unmodified npm file, gzip-compressed and base64-encoded; data-sha256 is the SHA-256 of the original file and is verified before use. -->
 <script>
-const APP_VERSION='1.55';
+const APP_VERSION='1.55.1';
 /* v1.46: video tutorials (defined early: the Home page uses them on first render) */
 const FC_PLAYLIST='https://www.youtube.com/playlist?list=PLO2b0mnKBkYE';
 const FC_VIDEOS=[
@@ -5514,7 +5514,7 @@ function tgValCompute(I){const ar=v=>Array.isArray(v)?v:[v];switch(I.kind){
 
 /* ===================== v1.37 User guide: one source for the in-app Help page, the PDF and USER_GUIDE.md ===================== */
 const UG=[
-{id:'start',icon:'🚀',title:'Getting started',sum:'What FieldClass is, opening it, where your work is kept, backups and privacy.',body:`
+{id:'start',icon:'🚀',title:'Getting started',sum:'What FieldClass is, opening it, where your work is kept, backups, privacy and removing your data.',body:`
 <p><b>FieldClass</b> is a workspace for biology research and teaching that runs entirely in your web browser from a single file, <code>fieldclass.html</code>. There is nothing to install, no account and no server: your data stay on your computer.</p>
 <h3>Opening FieldClass</h3>
 <ol><li>Download <code>fieldclass.html</code> (from the <a href="https://github.com/shripkj-stack/fieldclass/releases/latest/download/fieldclass.html" target="_blank" rel="noopener">latest release</a>).</li>
@@ -5541,6 +5541,14 @@ const UG=[
 <h3>Dark mode</h3><p>The 🌙 button in the top bar switches to dark mode; <b>Settings → Appearance</b> also offers “Match this computer”. The choice is saved in this browser. Charts keep a white background, so they look as they will when exported or printed, and printouts are always light.</p>
 <h3>Privacy</h3>
 <p>All calculations, documents and data stay on your computer. FieldClass never uploads anything. The only optional internet actions are ones you start yourself: downloading the OCR engine once (Document Studio), checking for component updates (Settings), and copying a prompt to an AI assistant of your choice when creating questions, tidying an imported syllabus, drafting lecture objectives, or writing study materials and slides (Teaching Studio) — in that case you decide what to paste.</p>
+<p>This is enforced by the browser, not only by how FieldClass is written: the file carries a <b>Content Security Policy</b> that lets the page connect to nothing except the npm registry used for the optional engine downloads and updates. Pictures, forms and data cannot be sent anywhere else, even by a damaged or tampered page. Student quizzes return their results only as a code the student gives you.</p>
+<h3>Removing your data</h3>
+<ul><li><b>Reset workspace</b> (Settings &amp; Backup) empties the workspace but keeps a <b>safety copy</b> first, so it can be undone.</li>
+<li><b>Safety copies</b> can be deleted one by one or all at once (Settings &amp; Backup → Safety copies). Attached files are removed when nothing — the workspace, Recently deleted or a safety copy — needs them any more.</li>
+<li><b>Erase everything…</b> removes all FieldClass data kept in this browser for this copy of the file: the workspace, attached files, safety copies, Recently deleted, your profile and photo, the automatic backup folder link, installed engine updates and layout preferences. It asks once, listing what will be lost, and offers to download a backup first. Backup files already saved in folders, downloads or USB drives are not touched; delete them yourself if they should go too.</li></ul>
+<p>Backup files are ordinary readable files: keep those that contain student names or marks somewhere private.</p>
+<h3>Using FieldClass from a web address</h3>
+<p>FieldClass is normally opened from the file on your computer. If someone puts it on a server, it should be served over <code>https://</code>; served over plain <code>http://</code> from another computer, FieldClass shows a red warning, because the page could be altered on the way.</p>
 <h3>Updating to a new version</h3>
 <p>Download the new <code>fieldclass.html</code> and replace the old file <i>in the same place</i> with the same name. Your workspace stays. If the name or folder changes, restore a backup.</p>
 <h3>On a phone</h3>
@@ -5706,7 +5714,7 @@ ${BIO_TABS.map(([k,l])=>`<tr><td style="white-space:normal">${l} ✓</td><td sty
 <p><b>The editor.</b> Tools on the left add boxes (rectangle, rounded, pill, ellipse, diamond, hexagon, parallelogram), text, arrows (click two boxes to connect them — the arrow follows when a box moves; straight or right-angled), labels with leader lines, 27 scientific icons (cell, DNA, microscope, flask, leaf, insect …), pictures, numbered badges, tables and charts. Drag to move, use the corner handles to resize, drag across the page to select several. The panel on the right changes the text, colours (a colour-blind-safe palette), outline, font size, alignment and layering, and aligns or spreads several elements. <b>Keys:</b> Delete, arrow keys (Shift ×10), Ctrl+Z / Ctrl+Y, Ctrl+D duplicates, Ctrl+C / Ctrl+V. Page sizes: slide (16 : 9), A4 portrait or landscape, A3 poster and square.</p>
 <p><b>Exports:</b> <b>PNG at 300 dpi</b> (for print, Word or a slide), <b>SVG</b> (editable in Inkscape or Illustrator), <b>PDF</b> at the page size, and <b>🖥️ Put on a slide</b>, which adds the graphic to a new or existing presentation. On a picture slide, <b>🖼️ Use a diagram</b> does the same from the presentation side. Diagrams are listed in the resource library as <i>Infographic</i> under their course and topics, each syllabus topic links to them, pictures used in them are included in backups, and <i>Export teaching data</i> includes them. The sample workspace has three: a life cycle, a comparison table and a practical procedure.</p>
 <h3>Resource library</h3>
-<p>Study materials, presentations, infographics, question papers, videos, websites, practical manuals, reference documents and worksheets — <b>each linked to its course and to one or more topics</b> (or to the whole course). A resource can be a <b>web link</b>, a <b>file attached</b> to FieldClass (up to 10 MB; kept in this browser and included in backup files), or the <b>location</b> of a file on your computer or a drive. Search by title, topic, notes or tags; filter by course, topic and type; view by course and topic or as one list. Saved exam papers and student quizzes appear automatically as question papers. Each topic in the syllabus links to its resources.</p>
+<p>Study materials, presentations, infographics, question papers, videos, websites, practical manuals, reference documents and worksheets — <b>each linked to its course and to one or more topics</b> (or to the whole course). A resource can be a <b>web link</b>, a <b>file attached</b> to FieldClass (up to 10 MB; kept in this browser and included in backup files), or the <b>location</b> of a file on your computer or a drive. PDFs, pictures, plain text, audio and video open in a new tab; web pages (HTML), SVG and XML files are always downloaded instead, because they can contain code that would otherwise run inside FieldClass. Search by title, topic, notes or tags; filter by course, topic and type; view by course and topic or as one list. Saved exam papers and student quizzes appear automatically as question papers. Each topic in the syllabus links to its resources.</p>
 <div class="ugnote"><b>Attached files and backups.</b> <i>Download backup</i> includes attached files. Automatic folder backups write them once to a separate file, <code>fieldclass_attachments.json</code>, in the backup folder; restore that file (Settings &amp; Backup → Restore) to bring the attachments back on another computer.</div>
 <h3>Schedule &amp; assignments</h3><p>Classes and deadlines; upcoming ones also appear on the Home Dashboard. Planned lectures with a date are listed too. Export as CSV.</p>
 <h3>Question bank</h3>
@@ -8789,6 +8797,14 @@ button.avatar:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 html[data-theme=dark] .pfav{background:#242f45;color:#9cb6e5}html[data-theme=dark] .pfpick{background:#1c222b;border-color:#2c3644;color:#d5dde8}
 @media (max-width:560px){.pfedit{flex-direction:column;align-items:stretch}.pfphoto{flex-direction:row;flex-basis:auto}.pfav{width:64px;height:64px;font-size:22px}.pfrow{flex-direction:column;gap:0}.pfrow .field{flex:1 1 auto!important}}
 
+/* v1.55.1 safeguards */
+.fchttpbar{background:#fff1f0;border-bottom:1px solid #f3c4c4;color:#8f1d1d;padding:9px 28px;font-size:13px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.fchttpbar code{background:#ffe1de;padding:0 4px;border-radius:4px}
+html[data-theme=dark] .fchttpbar{background:#3a1d1d;border-bottom-color:#5c2b2b;color:#ffd0cc}html[data-theme=dark] .fchttpbar code{background:#4d2626}
+button.fedanger{color:#b42318;border-color:#f3c4c4}button.fedanger:hover{background:#fff0f0}
+html[data-theme=dark] button.fedanger{color:#ff9b91;border-color:#5c2b2b}
+#tModal [data-ok].danger{background:#b42318;border-color:#b42318}#tModal [data-ok].danger:disabled{opacity:.45;cursor:not-allowed}
+
 /*v151css*/
  /* v1.49: file-import labels look and behave like secondary buttons (they were plain text), and can be reached with the keyboard */
  label.secondary{position:relative;display:inline-flex;align-items:center;gap:6px;cursor:pointer;border-radius:9px;padding:7px 10px;background:#eef2f7;color:#26364e;border:1px solid var(--line);font-weight:600;font-size:13px;line-height:1.2}
@@ -10251,6 +10267,54 @@ try{const _qn=quizNew;window.quizNew=function(){const r=_qn.apply(this,arguments
 /* draw the avatar now and after every restore */
 try{pf();pfRenderAvatar()}catch(e){}
 try{const _go=window.go;window.go=function(){const r=_go.apply(this,arguments);try{pfRenderAvatar()}catch(e){}return r}}catch(e){}
+
+</script>
+<script>
+/* v1.55.1: safeguards — attachments that could run code are downloaded, Erase everything, safety copies can be deleted, warning over plain http */
+/* 1. Resource-library attachments: open only types that cannot run code; anything that can (HTML, SVG, XML, scripts) is downloaded */
+const FC_RUNNABLE=/^(text\/(html|xml|xsl|javascript|ecmascript|x-javascript)|application\/(xhtml\+xml|xml|xslt\+xml|javascript|ecmascript|x-javascript|wasm)|image\/svg)/i;
+const FC_RUNNABLE_EXT=/\.(html?|xhtml?|xht|svgz?|xml|xsl|xslt|m?js|mhtml?|shtml)$/i;
+function fcCanOpenInTab(type,name){type=String(type||'').toLowerCase();if(FC_RUNNABLE.test(type)||FC_RUNNABLE_EXT.test(String(name||'')))return false;return /^(application\/pdf|image\/(png|jpe?g|gif|webp|bmp|avif)|text\/(plain|csv|tab-separated-values|markdown)|video\/|audio\/)/.test(type)}
+async function t152OpenFile(id,dl){const m=tById(state.teachingMaterials,id);if(!m||!m.fileId)return;const f=await t152FileGet(m.fileId);if(!f){appAlert('The attached file is not in this browser. Restore it from a backup file that includes attachments (Settings & Backup → Restore).');return}
+ const name=f.name||m.fileName||'file',type=String(f.type||'').toLowerCase(),blob=new Blob([f.data],{type:type||'application/octet-stream'});
+ if(dl||!fcCanOpenInTab(type,name)){download(blob,name,type||'application/octet-stream');if(!dl&&(FC_RUNNABLE.test(type)||FC_RUNNABLE_EXT.test(name)))tToast('Web pages and SVG files are downloaded rather than opened inside FieldClass, so they cannot reach your workspace.');return}
+ const url=URL.createObjectURL(blob),w=window.open(url,'_blank');if(!w)download(blob,name,type);setTimeout(()=>URL.revokeObjectURL(url),60000)}
+/* 3a. attached files: kept while the workspace, Recently deleted or a safety copy refers to them */
+async function fcSafetyFileRefs(){const ids=new Set();try{for(const e of await safetyList()){const j=await idbGet('safety:'+e.id).catch(()=>null);if(typeof j==='string')for(const m of j.matchAll(/"fileId":(?:"([^"\\]{1,80})"|(-?\d{1,20}))/g))ids.add(m[1]||m[2])}}catch(e){}return ids}
+async function t152FileSweep(){try{const refs=new Set([...t152FileRefs()].map(String)),keep=await fcSafetyFileRefs();for(const k of await t152FileKeys()){const id=String(k).slice(7);if(!refs.has(id)&&!keep.has(id))await idbDel(k)}}catch(e){console.warn('file sweep',e)}}
+try{const _cd=clearData;window.clearData=async function(){const r=await _cd.apply(this,arguments);setTimeout(t152FileSweep,800);return r}}catch(e){}
+/* 3b. safety copies can be deleted, one by one or all */
+async function safetyCardFill(){const box=document.getElementById('safetyList');if(!box)return;const L=await safetyList();
+ box.innerHTML=L.length?L.map(e=>`<div class="listrow" style="gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:0">${esc(e.label)}<span class="muted" style="display:block;font-size:11.5px">${esc(new Date(e.at).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}))} · ${(e.bytes/1048576).toFixed(e.bytes<1048576?2:1)} MB · v${esc(e.ver||'')}</span></span><button class="small" onclick="safetyRestore('${esc(e.id)}')">Restore</button><button class="secondary small" onclick="safetyDownload('${esc(e.id)}')">Download</button><button class="secondary small" onclick="safetyDelete('${esc(e.id)}')" aria-label="Delete safety copy: ${esc(e.label)}">Delete</button></div>`).join('')+(L.length>1?`<div class="toolbar" style="margin:10px 0 0"><button class="secondary small" onclick="safetyDelete('*')">Delete all safety copies</button></div>`:''):'<div class="muted" style="font-size:13px">None yet. A copy of the workspace is kept here automatically before every restore, merge or reset (the last '+SAFETY_KEEP+').</div>'}
+async function safetyDelete(id){const L=await safetyList(),all=id==='*',e=all?null:L.find(x=>x.id===id);if(!all&&!e)return;
+ if(!await appConfirm(all?`Delete all ${fcPl(L.length,'safety copy','safety copies')}? They are full copies of earlier versions of your workspace; deleted copies cannot be restored.`:`Delete the safety copy “${e.label}” (${new Date(e.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})})? It cannot be restored afterwards.`,{title:all?'Delete safety copies':'Delete safety copy',ok:'Delete',danger:true}))return;
+ const drop=all?L:[e];for(const x of drop)await idbDel('safety:'+x.id);await idbPut('safety:list',L.filter(x=>!drop.includes(x)));await t152FileSweep();safetyCardFill();tToast(all?'Safety copies deleted.':'Safety copy deleted.')}
+/* 3c. Erase everything: workspace, files, safety copies, settings kept in this browser */
+async function fcEraseAll(){const n=k=>(state[k]||[]).length,L=await safetyList().catch(()=>[]),files=(await t152FileKeys().catch(()=>[])).length;
+ const lines=[['Research projects, literature and manuscripts',n('projects')+n('literature')+n('manuscripts')],['Datasets',n('datasets')],['Meta-analysis effect sizes',n('metaStudies')],['Courses, lectures, study materials, presentations and diagrams',n('courses')+n('lectures')+n('studyMaterials')+n('decks')+n('graphics')],['Questions, exam papers, quizzes and student results',n('questions')+n('paperDrafts')+n('quizzes')+n('quizResults')],['Attached files (resource library, pictures)',files],['Safety copies',L.length],['Recently deleted',n('trash')]].filter(x=>x[1]>0);
+ t152Modal({title:'Erase everything in this browser',width:620,ok:'Erase everything',html:`<p style="margin-top:0">This removes <b>all FieldClass data kept in this browser</b>, for this copy of the file, and cannot be undone:</p>
+ <ul style="margin:0 0 10px;padding-left:20px;font-size:14px">${lines.map(x=>`<li>${esc(x[0])} <span class="muted">(${x[1]})</span></li>`).join('')}<li>Your profile and photo${pf().name?` <span class="muted">(${esc(pfFull())})</span>`:''}</li><li>Settings: the automatic backup folder link, installed PDF and OCR engine updates, layout preferences</li></ul>
+ <div class="notice" style="margin:0 0 10px;background:#fff7e6;border-color:#f3d9a4;color:#7a5200">No safety copy is kept. <b>Backup files you have already saved</b> (downloads, backup folders, USB drives) are <b>not</b> touched — delete those yourself if they should go too.</div>
+ <p class="muted" style="font-size:13px;margin:0">To keep a copy, download a backup first. Close FieldClass in any other tab before erasing. The page reloads afterwards with an empty workspace.</p>
+ <label class="pfcheck" style="margin-top:12px"><input type="checkbox" id="fe_ok"> I understand that everything listed above will be permanently erased</label>`,
+ extra:`<button type="button" class="secondary" onclick="v10ExportBackup&&v10ExportBackup()">⤓ Download backup first</button>`,
+ onOpen:r=>{const ok=r.closest('.tmodal')?.querySelector('[data-ok]')||document.querySelector('#tModal [data-ok]');if(ok){ok.disabled=true;ok.classList.add('danger');r.querySelector('#fe_ok').addEventListener('change',e=>ok.disabled=!e.target.checked)}},
+ onOk:async r=>{if(!r.querySelector('#fe_ok').checked)return 'Tick the box to confirm.';return await fcEraseNow()}})}
+async function fcEraseNow(){storageReady=false;window.__fcErasing=true;
+ try{[KEY,SB_KEY,FC_THEME_KEY].forEach(k=>localStorage.removeItem(k));Object.keys(localStorage).filter(k=>k.startsWith(KEY+'_corrupt_')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+ try{sessionStorage.clear()}catch(e){}
+ try{if(idbDB){idbDB.close();idbDB=null}}catch(e){}
+ const res=await new Promise(res=>{try{const q=indexedDB.deleteDatabase(IDB_NAME);q.onsuccess=()=>res('ok');q.onerror=()=>res('error');q.onblocked=()=>setTimeout(()=>res('blocked'),4000)}catch(e){res('error')}});
+ if(res==='blocked'){storageReady=false;appAlert('Part of the data is still in use by FieldClass open in another tab or window. Close every other FieldClass tab, then reload this page: the erase finishes on its own.','Close other FieldClass tabs');return false}
+ if(res==='error'){appAlert('The browser would not delete its FieldClass storage. Clear this site’s data in the browser settings instead.','Erase incomplete');return false}
+ location.reload();return false}
+try{const _s3=window.settings;window.settings=function(){const r=_s3.apply(this,arguments);try{const b=content.querySelector('button[onclick="clearData()"]');if(b&&!document.getElementById('feBtn')){b.insertAdjacentHTML('afterend',` <button class="secondary fedanger" id="feBtn" style="margin-top:12px" onclick="fcEraseAll()">Erase everything…</button><p class="muted" style="font-size:12px;margin:8px 0 0"><b>Reset workspace</b> empties the workspace but keeps a safety copy you can restore. <b>Erase everything</b> also removes safety copies, attached files, your profile and settings, leaving nothing in this browser.</p>`)}}catch(e){console.warn('v1.55.1 settings',e)}return r}}catch(e){}
+/* 4. warn when served over plain http from another computer */
+function fcHttpWarn(){try{if(location.protocol!=='http:'||/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname)||document.getElementById('fcHttpBar'))return;if(sessionStorage.getItem('fcHttpBarHidden'))return;
+ const main=document.querySelector('main')||document.body,bar=document.createElement('div');bar.id='fcHttpBar';bar.className='fchttpbar';bar.setAttribute('role','alert');
+ bar.innerHTML=`<span><b>⚠ Unencrypted connection.</b> This copy of FieldClass comes from <b>${esc(location.host)}</b> over <code>http://</code>, so the page could be altered on the way to you. Ask whoever hosts it to use <code>https://</code>, or download <code>fieldclass.html</code> and open it from your computer.</span><button class="secondary small" onclick="try{sessionStorage.setItem('fcHttpBarHidden','1')}catch(e){};this.parentElement.remove()">Hide</button>`;
+ main.insertBefore(bar,main.firstChild)}catch(e){}}
+fcHttpWarn();
 
 </script>
 </body></html>

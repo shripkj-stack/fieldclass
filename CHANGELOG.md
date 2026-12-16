@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.55.1 — 2026-12-16
+A safeguards release, from a review against ten recommended safeguards for apps that hold academic and student data. No calculation changed: all 1391 validation checks still agree with R.
+- **Attached files cannot run code inside FieldClass.** Resource-library attachments that can contain scripts — web pages (HTML), SVG and XML — are now always downloaded instead of opened in a tab. When FieldClass was served from a web address, such a file could previously read the workspace; opened from a file on disk, as usual, the browser already kept it apart. PDFs, pictures, plain text, audio and video still open in a tab.
+- **"Local only" is enforced by the browser.** `fieldclass.html` now carries a Content Security Policy: the page may connect only to the npm registry (for the optional OCR engine and component updates, both started by you), and forms, remote images, embedded pages and plug-ins are blocked. Even a damaged or tampered page cannot send data anywhere else.
+- **Erase everything.** Settings & Backup has a new *Erase everything…* beside *Reset workspace*. It removes all FieldClass data kept in this browser — workspace, attached files, safety copies, Recently deleted, your profile and photo, the backup folder link, installed engine updates and preferences — after one confirmation that lists what will be lost and offers to download a backup first. *Reset workspace* still keeps a safety copy so it can be undone.
+- **Safety copies can be deleted**, one at a time or all at once. Attached files are kept while the workspace, Recently deleted or a safety copy refers to them, and removed once nothing does (after a reset they used to linger).
+- **Warning over plain http.** If FieldClass is served over `http://` from another computer, a red bar explains that the page could be altered on the way and suggests `https://` or opening the downloaded file.
+
 ## 1.55 — 2026-12-16
 FieldClass becomes your own workspace: a profile with your name and photo. No calculation changed: all 1391 validation checks still agree with R.
 - **Your profile.** Click the avatar at the top right, or *Settings & Backup → Your profile*, to add your name, a title (Dr., Prof., Mr., Ms., Mrs., Mx.) and optionally a photo, designation, department and institution. The photo is cropped to a square and reduced to 256 × 256 pixels.

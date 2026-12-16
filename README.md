@@ -4,7 +4,7 @@
 
 *FieldClass* (formerly *Biology Research & Teaching Desktop*) is named for the two places it serves: research in the field and teaching in class.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.55-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) [![validation](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml/badge.svg)](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml) ![validated](https://img.shields.io/badge/validated%20against%20R-1223%2F1223%20checks-brightgreen) [![video tutorials](https://img.shields.io/badge/YouTube-video%20tutorials-red?logo=youtube)](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-1.55.1-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) [![validation](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml/badge.svg)](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml) ![validated](https://img.shields.io/badge/validated%20against%20R-1223%2F1223%20checks-brightgreen) [![video tutorials](https://img.shields.io/badge/YouTube-video%20tutorials-red?logo=youtube)](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE)
 
 A single-file, offline web application for biology research and teaching: statistics (t-tests, ANOVA and GLMs, including zero-inflated and hurdle count models, to generalised linear mixed models with random slopes, power analysis) with a guided test choice, meta-analysis (including multilevel models for several effect sizes per study), community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA, indicator species, CCA and RDA, beta-diversity partitioning), field-ecology methods including occupancy with imperfect detection, Cormack–Jolly–Seber survival with goodness-of-fit tests and Jolly–Seber population size, dose–response (LC50), survival curves, circular statistics, systematic-review tools, a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (1223 checks in 244 reference cases), and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers.
 
@@ -55,6 +55,8 @@ The videos are screen recordings of FieldClass with its built-in example data (v
 
 Everything runs in your browser. Workspaces are stored in the browser on your computer (IndexedDB, with a local backup option) and are **never uploaded**. The app makes no network requests, except two optional ones you start yourself: installing the OCR engine and checking for component updates, both from the public npm registry with integrity checks. The AI question tool only builds instructions for you to copy into an assistant of your choice; the app itself sends nothing.
 
+The browser enforces this: `fieldclass.html` carries a **Content Security Policy** that allows network connections only to the npm registry, and blocks forms, remote images and embedded pages. Attached web pages and SVG files are downloaded rather than opened inside the app. **Erase everything** (Settings & Backup) removes every trace of FieldClass from the browser, including safety copies, attached files and your profile; a warning appears if the app is ever served over plain `http://`.
+
 ## What it does
 
 - **Statistics Lab** — descriptive statistics, t-tests, Mann–Whitney, paired tests, Wilcoxon signed-rank, Pearson/Spearman correlation, simple linear regression, one-way ANOVA with Tukey HSD, Kruskal–Wallis, Friedman, chi-square, Fisher’s exact test, goodness of fit and exact binomial test, Shapiro–Wilk and Brown–Forsythe checks; journal-ready group comparison charts with significance letters (Tukey, Games–Howell, Dunn) exported as SVG, PNG or TIFF at 300–600 dpi.
@@ -86,7 +88,7 @@ The calculations are checked against R (R version 4.3.3 (2024-02-29); metafor, v
 
 Please cite FieldClass with its all-versions DOI (see [`CITATION.cff`](CITATION.cff); GitHub's *Cite this repository* button gives APA and BibTeX) and state the version you used. Each version also has its own DOI, listed on the [Zenodo record](https://doi.org/10.5281/zenodo.24728987).
 
-> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 1.55) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
+> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 1.55.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
 
 Source code: https://github.com/shripkj-stack/fieldclass
 
