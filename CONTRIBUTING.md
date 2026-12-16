@@ -14,30 +14,31 @@ Please say which version you use (bottom of the sidebar) and which browser. Do n
 
 ## Changing the code
 
-FieldClass is one self-contained file, `fieldclass.html`, written in plain JavaScript, HTML and CSS with no build step.
+FieldClass is delivered as one self-contained file, `fieldclass.html`, but the code lives in `src/` as ordinary files (one per feature) and `fieldclass.html` is built from them with `python tools/build.py`. See **[docs/DEVELOPING.md](docs/DEVELOPING.md)** for how the code is organised, how later releases replace or wrap earlier functions, and the `tools/where.py` helper that finds them.
 
 1. Fork the repository and create a branch.
-2. Edit `fieldclass.html`. Keep the app working offline: no external scripts, fonts or network requests.
-3. Run the checks (below) and open a pull request describing what changed and why.
+2. Edit the files in `src/` (not `fieldclass.html`), then run `python tools/build.py`. Keep the app working offline: no external scripts, fonts or network requests.
+3. Run the checks (below) and open a pull request with both the source change and the rebuilt `fieldclass.html`.
 
 ### New or changed calculations
 
 Every statistical result must agree with an established R implementation:
 
-1. Add reference cases to `validation/fieldclass_reference.R` (the same script is embedded in the app as `BRTD_R_SCRIPT`) and regenerate `validation/fieldclass_reference.json` with R in a UTF-8 locale.
-2. Embed the new reference values in the app (`BRTD_REFERENCE`) and add the computation to the validation hook (`valCompute`).
+1. Add reference cases to `validation/fieldclass_reference.R` and regenerate `validation/fieldclass_reference.json` with R in a UTF-8 locale.
+2. Run `python tools/build.py --sync` to copy both into the app (`src/data/`), and add the computation to the validation hook (`valCompute`).
 3. Where the tool has an **R script** export, include checks that compare the app's values with R.
 
 ### Running the checks
 
 ```bash
+python tools/build.py --check
 cd tests
 npm install
 npx playwright install chromium
 npm test
 ```
 
-This runs the full validation suite (all reference values computed with R) and opens every page in a headless browser. The same check runs automatically on every push and pull request (GitHub Actions).
+The first command checks that `fieldclass.html` is exactly what `src/` builds; `npm test` runs the full validation suite (all reference values computed with R) and opens every page in a headless browser. The same check runs automatically on every push and pull request (GitHub Actions).
 
 ## Ground rules
 

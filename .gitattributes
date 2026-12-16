@@ -1,2 +1,8 @@
 *.html linguist-detectable=false
 *.R linguist-language=R
+# Source files keep LF line endings on every platform, so tools/build.py reproduces fieldclass.html exactly.
+src/** text eol=lf
+tools/** text eol=lf
+fieldclass.html -text linguist-generated=true
+src/vendor/*.b64 -text -diff linguist-vendored=true
+src/data/*.json -diff

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.56.1 — 2026-12-16
+A maintenance release: the code is reorganised so that it can be read, changed and reviewed. **Nothing changes for users** — every calculation, page and file export works exactly as in 1.56 (all 1444 validation values still agree with R, and all earlier feature tests pass).
+- **Source files instead of one 5 MB file.** The code now lives in `src/` as 135 readable files — one per feature, named after the release that added it (for example `src/js/core/064-v1-40-biology-toolkit-dose-response-lc50-ld50.js` or `src/js/later/08-v1-56-data-visualisation/`), plus the styles, page shell, R reference data and bundled engines. `python tools/build.py` joins them, byte for byte and in the order of `tools/manifest.txt`, into `fieldclass.html`, which is still the single file users download. The split was checked to rebuild version 1.56 exactly (identical SHA-256) before any change was made.
+- **Superseded code removed.** 43 function definitions that could never run (40 replaced later in the same script, 3 replaced by a later script before anything could reach them) were removed after a parser-based analysis; the app ends up with exactly the same 2125 functions, each with identical source, as before.
+- **Embedded R reference kept in step.** The R script that the Validation page offers for download now includes the data-visualisation cases added in 1.56 (the copy in `validation/` already did). The reference values and script live in `src/data/` and `python tools/build.py --sync` copies them from `validation/`; `--check` fails if they drift.
+- **Developer tools and guide.** `tools/where.py NAME` shows where a function is defined and which later layer replaces or wraps it; `docs/DEVELOPING.md` explains the layout, the layering and how to add a feature. GitHub Actions now also checks that `fieldclass.html` is exactly what `src/` builds. `.gitattributes` keeps line endings stable on every platform.
+
 ## 1.56 — 2026-12-16
 **Data visualisation**: a new Statistics Lab page for the charts biologists use most, each validated against R where it computes anything. Validation now covers 1444 values in 273 reference cases, all agreeing with R (20 new cases).
 - **Eight chart types** from a Data Laboratory dataset, a pasted table (tab-, comma- or semicolon-separated, decimal commas accepted) or example damselfly field records:

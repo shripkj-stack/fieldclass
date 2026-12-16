@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.56)
+# FieldClass — User guide (version 1.56.1)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 

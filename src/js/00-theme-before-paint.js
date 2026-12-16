@@ -1,0 +1,1 @@
+try{var t=localStorage.getItem("fieldclass_theme");if(t==="dark"||(t==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}
