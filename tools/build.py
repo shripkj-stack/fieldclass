@@ -4,7 +4,7 @@
   python tools/build.py            write fieldclass.html
   python tools/build.py --check    fail if fieldclass.html differs from what src/ builds,
                                    or if the embedded R reference files differ from validation/
-  python tools/build.py --sync     copy validation/fieldclass_reference.{R,json} into src/data/ first
+  python tools/build.py --sync     copy validation/fieldclass_reference{,_edge}.{R,json} into src/data/ first
 
 The pieces are concatenated byte for byte: nothing is minified or transformed, so the
 built file is exactly the sum of the sources and every line can be traced to its file.
@@ -23,27 +23,32 @@ def build():
     for p in paths:
         with open(os.path.join(ROOT, p), encoding='utf-8', newline='') as f: out.append(f.read())
     return ''.join(out).encode('utf-8'), len(paths)
-REF_PAIRS = (('validation/fieldclass_reference.json', 'src/data/r-reference.json'),
-             ('validation/fieldclass_reference.R', 'src/data/r-reference-script.json'))
-def ref_problems():
-    """The app embeds the R reference values and the R script that computes them; both must equal validation/."""
+# The app embeds the R reference values and the R scripts that compute them. The main cases and the edge cases
+# (v1.61) are kept in separate files in validation/ and joined here, in that order.
+REF_JSON = ('validation/fieldclass_reference.json', 'validation/fieldclass_reference_edge.json')
+REF_R = ('validation/fieldclass_reference.R', 'validation/fieldclass_reference_edge.R')
+EMB_JSON, EMB_R = 'src/data/r-reference.json', 'src/data/r-reference-script.json'
+def _joined():
     import json
-    out = []
-    a = json.load(open(os.path.join(ROOT, REF_PAIRS[0][0]), encoding='utf-8'))
-    b = json.load(open(os.path.join(ROOT, REF_PAIRS[0][1]), encoding='utf-8'))
-    if a != b: out.append('src/data/r-reference.json differs from validation/fieldclass_reference.json')
-    r = open(os.path.join(ROOT, REF_PAIRS[1][0]), encoding='utf-8', newline='').read()
-    if json.load(open(os.path.join(ROOT, REF_PAIRS[1][1]), encoding='utf-8')) != r:
-        out.append('src/data/r-reference-script.json differs from validation/fieldclass_reference.R')
+    parts = [json.load(open(os.path.join(ROOT, p), encoding='utf-8')) for p in REF_JSON]
+    a = dict(parts[0]); a['cases'] = [c for part in parts for c in part['cases']]
+    a['edge_generated'] = parts[1].get('generated')
+    r = ''.join(open(os.path.join(ROOT, p), encoding='utf-8', newline='').read() + '\n' for p in REF_R)
+    return a, r
+def ref_problems():
+    """The embedded reference values and R scripts must equal validation/."""
+    import json
+    out = []; a, r = _joined()
+    if json.load(open(os.path.join(ROOT, EMB_JSON), encoding='utf-8')) != a: out.append(EMB_JSON + ' differs from validation/')
+    if json.load(open(os.path.join(ROOT, EMB_R), encoding='utf-8')) != r: out.append(EMB_R + ' differs from validation/')
+    ids = [c['id'] for c in a['cases']]
+    if len(ids) != len(set(ids)): out.append('duplicate case ids: ' + ', '.join(sorted({i for i in ids if ids.count(i) > 1})))
     return out
 def sync():
     import json
-    a = json.load(open(os.path.join(ROOT, REF_PAIRS[0][0]), encoding='utf-8'))
-    with open(os.path.join(ROOT, REF_PAIRS[0][1]), 'w', encoding='utf-8', newline='') as f:
-        f.write(json.dumps(a, ensure_ascii=False, separators=(',', ':')))
-    r = open(os.path.join(ROOT, REF_PAIRS[1][0]), encoding='utf-8', newline='').read()
-    with open(os.path.join(ROOT, REF_PAIRS[1][1]), 'w', encoding='utf-8', newline='') as f:
-        f.write(json.dumps(r, ensure_ascii=False))
+    a, r = _joined()
+    with open(os.path.join(ROOT, EMB_JSON), 'w', encoding='utf-8', newline='') as f: f.write(json.dumps(a, ensure_ascii=False, separators=(',', ':')))
+    with open(os.path.join(ROOT, EMB_R), 'w', encoding='utf-8', newline='') as f: f.write(json.dumps(r, ensure_ascii=False))
     print(f"Synced src/data/ from validation/ ({len(a['cases'])} reference cases)")
 if __name__ == '__main__':
     if '--sync' in sys.argv: sync()

@@ -43,7 +43,7 @@ function valCompute(c){const I=c.inputs,id=c.id;
  if(id==='bt_assoc_dune'){const r=speciesAssoc(I.x,I.y);return {chi:r.chi,p:r.p,chiY:r.chiY,pY:r.pY,ochiai:r.ochiai}}
  if(id==='bt_pcq'){const r=pcqAnalysis(I.dist.map((d,i)=>({point:I.points[i],species:'x',dist:d})));return {dens:r.dens,pollard:r.pollard,lo:r.ciLo,hi:r.ciHi}}
  if(id.startsWith('bt_dom_')){const items=I.counts.map((n,i)=>({name:'sp'+i,count:n})),occ=new Map((I.occ||[]).map((o,i)=>['sp'+i,o])),run=sc=>divDominanceHTML(items,sc,occ,I.nOcc||0,'e'),a=run('engelmann6'),b=run('engelmann5'),c5=run('five10'),sd=a.sd;const o={pct:a.rows.map(r=>r.pct),cum:a.rows.map(r=>r.cum),H:sd.H,H2:sd.H/Math.LN2,varH:sd.varH,lo:sd.lo,hi:sd.hi,J:sd.J,contrib:sd.contrib,eng6:a.rows.map(r=>r.cls.code),eng5:b.rows.map(r=>r.cls.code),five10:c5.rows.map(r=>r.cls.code)};if(I.occ)o.freq=a.rows.map(r=>r.freq);return o}
- if(id==='np_paired_sleep'){const r=statPairedT(I.a,I.b);return {t:r.t,df:r.df,p:r.p,lo:r.lo,hi:r.hi,meanDiff:r.meanDiff}}
+ if(id.startsWith('np_paired_')){const r=statPairedT(I.a,I.b);return {t:r.t,df:r.df,p:r.p,lo:r.lo,hi:r.hi,meanDiff:r.meanDiff}}
  if(id.startsWith('np_sr_')){const r=statSignedRank(I.a,I.b);return {V:r.V,p:r.p}}
  if(id.startsWith('np_mw_')){const r=statMannWhitney(I.x,I.y);return {W:r.W,p:r.p}}
  if(id.startsWith('np_kw_')){const r=statKruskal(Object.values(I.groups));return {H:r.H,df:r.df,p:r.p}}
@@ -75,6 +75,8 @@ function valCompute(c){const I=c.inputs,id=c.id;
  }
  if(id==='ks_uniform'){const a=mmKSunif(I.u1),b=mmKSunif(I.u2);return {D:[a.D,b.D],p:[a.p,b.p]}}
  if(id.startsWith('mm_')){const fe=M=>({est:M.beta,se:M.beta.map((_,j)=>Math.sqrt(M.vcov[j][j]))});
+  /* v1.61 edge cases: any model given by its outcome, predictors and groups */
+  if(id.startsWith('mm_x_')){const D=mmDesign({y:I.y,trials:I.trials,preds:I.preds||[],groups:I.groups}),gauss=I.family==='gaussian',M=gauss?mmFitLMM(D,true):mmFitGLMM(D,I.family);if(M.error)throw new Error(M.error);const o={...fe(M),sd:gauss?[...M.tau,M.sigma]:M.tau,singular:!!M.singular};if(gauss){o.df=mmSatterthwaite(M);o.p=mmCoefTable(M,o.df).map(r=>r.p)}return o}
   if(id==='mm_select_grouse'){const pv={YEAR:{name:'YEAR',values:I.YEAR,type:'fac'},cHEIGHT:{name:'cHEIGHT',values:I.cHEIGHT,type:'num'}},B={name:'BROOD',values:I.BROOD},L={name:'LOCATION',values:I.LOCATION},P=[[],['YEAR'],['cHEIGHT'],['YEAR','cHEIGHT']];
    const all=[...P.map(ps=>({M:mmFitGLMM(mmDesign({y:I.y,preds:ps.map(k=>pv[k]),groups:[B,L]}),'poisson')})),...P.map(ps=>({M:mmFitGLMM(mmDesign({y:I.y,preds:ps.map(k=>pv[k]),groups:[L]}),'nbinom')}))],t=mmICTable(all,I.y.length);return {aic:t.map(r=>r.aic),aicc:t.map(r=>r.aicc),k:t.map(r=>r.k),weight:t.map(r=>r.weight)}}
   if(id==='mm_select_sleep'){const G={name:'Subject',values:I.Subject},t=mmICTable([[],[{name:'Days',values:I.Days,type:'num'}]].map(ps=>({M:mmFitLMM(mmDesign({y:I.y,preds:ps,groups:[G]}),false)})),I.y.length);return {aic:t.map(r=>r.aic),aicc:t.map(r=>r.aicc),k:t.map(r=>r.k)}}
@@ -88,7 +90,18 @@ function valCompute(c){const I=c.inputs,id=c.id;
  if(id.startsWith('ph_')){const G=I.groups,lv=I.labels,w=gcWelch(G),gh=gcGamesHowell(G,lv),tk=gcTukey(G,lv),means=G.map(g=>g.reduce((a,b)=>a+b,0)/g.length),ord=means.map((m,i)=>i).sort((a,b)=>means[b]-means[a]);
   return {welchF:w.F,welchDf2:w.df2,welchP:w.p,ghDiff:gh.map(r=>r.diff),ghP:gh.map(r=>r.p),dunnZ:gcDunn(G,lv,'holm').map(r=>r.stat),dunnPholm:gcDunn(G,lv,'holm').map(r=>r.p),dunnPbh:gcDunn(G,lv,'BH').map(r=>r.p),tukeyLetters:gcCLD(lv.length,tk,0.05,ord).join('|'),quartiles:G.flatMap(g=>{const s=gcStats(g);return [s.q1,s.median,s.q3]})}}
  throw new Error('No calculator mapped for '+id)}
-function valRun(reference){const rows=[];reference.cases.forEach(c=>{let app;try{app=valCompute(c)}catch(e){rows.push({case:c,key:'—',pass:false,note:'Error: '+e.message});return}
- if(app._groups){c.ref.groups.forEach((g,gi)=>{['mu','lo','hi','tau2'].forEach(k=>{const tol=valTolFor(k,c.id,c),r=valCmp(app._groups[gi][k],g[k],tol);rows.push({case:c,key:`${g.group}: ${k}`,label:`${g.group} (k = ${g.k}) — ${VAL_LABELS[k]}`,app:app._groups[gi][k],ref:g[k],tol,...r})})});return}
- Object.keys(c.ref).forEach(k=>{if(k==='k'&&!Array.isArray(c.ref[k])&&app[k]===c.ref[k]){rows.push({case:c,key:k,label:VAL_LABELS[k]||k,app:app[k],ref:c.ref[k],tol:VAL_TOL.value,pass:true,maxAbs:0,maxRel:0});return}const tol=valTolFor(k,c.id,c),r=valCmp(app[k],c.ref[k],tol);rows.push({case:c,key:k,label:VAL_LABELS[k]||k,app:app[k],ref:c.ref[k],tol,...r})})});
+/* v1.61: inputs typed as text (with NA or blanks) go through the same parser as the pages, so missing values are tested
+   the way users enter them; paired inputs drop incomplete pairs, as the pages do */
+function valPrep(c){const I={...c.inputs},tk=Object.keys(I).filter(k=>k.endsWith('_text'));
+ if(I.paired&&tk.length===2){const r=pairAlign(I[tk[0]],I[tk[1]]);if(!r.err){I[tk[0].slice(0,-5)]=r.x;I[tk[1].slice(0,-5)]=r.y}}
+ else tk.forEach(k=>{I[k.slice(0,-5)]=parseNumList(I[k])});
+ if(I.groups_text)I.groups=Object.fromEntries(Object.entries(I.groups_text).map(([g,t])=>[g,parseNumList(t)]));
+ return {...c,inputs:I}}
+function valRun(reference){const rows=[];reference.cases.forEach(c0=>{const c=valPrep(c0);let app,err=null;try{app=valCompute(c);if(app&&app.error)err=app.error}catch(e){err=e.message}
+ /* a case where R gives no result: FieldClass must refuse too, not show numbers */
+ if(c.expect==='error'){rows.push({case:c0,key:'refuses',label:'Refuses (no result, as R)',app:err?'refused: '+err:'gave a result',ref:'refused',pass:!!err,note:err?'':'FieldClass gave a result where R gives none'});return}
+ if(err!==null&&!app){rows.push({case:c0,key:'—',pass:false,note:'Error: '+err});return}
+ if(err){rows.push({case:c0,key:'—',pass:false,note:'Error: '+err});return}
+ if(app._groups){c.ref.groups.forEach((g,gi)=>{['mu','lo','hi','tau2'].forEach(k=>{const tol=valTolFor(k,c.id,c),r=valCmp(app._groups[gi][k],g[k],tol);rows.push({case:c0,key:`${g.group}: ${k}`,label:`${g.group} (k = ${g.k}) — ${VAL_LABELS[k]}`,app:app._groups[gi][k],ref:g[k],tol,...r})})});return}
+ Object.keys(c.ref).forEach(k=>{if(typeof c.ref[k]==='boolean'){rows.push({case:c0,key:k,label:VAL_LABELS[k]||k,app:app[k],ref:c.ref[k],tol:VAL_TOL.value,pass:app[k]===c.ref[k],maxAbs:0,maxRel:0});return}if(k==='k'&&!Array.isArray(c.ref[k])&&app[k]===c.ref[k]){rows.push({case:c0,key:k,label:VAL_LABELS[k]||k,app:app[k],ref:c.ref[k],tol:VAL_TOL.value,pass:true,maxAbs:0,maxRel:0});return}const tol=valTolFor(k,c.id,c),r=valCmp(app[k],c.ref[k],tol);rows.push({case:c0,key:k,label:VAL_LABELS[k]||k,app:app[k],ref:c.ref[k],tol,...r})})});
  return rows}
