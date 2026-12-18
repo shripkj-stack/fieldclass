@@ -28,6 +28,12 @@ jobs:
       - name: R validation and page check in the browser
         working-directory: tests
         run: npm run validate
+      - name: "Method registry: every method has a specification, R cases, hard cases, scenarios and checks; cards up to date"
+        run: python3 tools/methods.py --check
+      - name: "Plausibility checks and test datasets"
+        run: |
+          node tests/plausibility.mjs
+          python3 tools/datasets.py --check
 
   features:
     name: Feature tests (Chromium)
@@ -77,4 +83,56 @@ jobs:
         with:
           name: feature-test-report-firefox-webkit
           path: tests/playwright-report/
+          retention-days: 14
+
+  r:
+    name: Exported R scripts and reference values, run in R
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - name: Install the R packages used by the app's scripts and by the reference scripts
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libgmp-dev libglpk-dev libudunits2-dev libcurl4-openssl-dev
+          Rscript -e '
+            pk <- c("jsonlite", "metafor", "metadat", "vegan", "lme4", "lmerTest", "glmmTMB", "performance", "rstatix", "multcompView",
+                    "car", "emmeans", "pwr", "circular", "pscl", "clubSandwich", "psych", "e1071", "FSA", "indicspecies", "betapart", "iNEXT", "ggplot2")
+            install.packages(pk)
+            miss <- pk[!vapply(pk, requireNamespace, logical(1), quietly = TRUE)]
+            if (length(miss)) stop("not installed: ", paste(miss, collapse = ", "))
+            for (p in pk) cat(p, as.character(packageVersion(p)), "\n")'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright and Chromium
+        working-directory: tests
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Export the R script of every example
+        working-directory: tests
+        env:
+          FC_RSCRIPTS: ${{ runner.temp }}/rscripts
+        run: npx playwright test features/examples.spec.mjs --project=chromium
+      - name: Run every exported R script; each must end with all values matching the app
+        run: Rscript tools/run_rscripts.R "$RUNNER_TEMP/rscripts" --require-all
+      - name: Regenerate the reference values in R and compare them with the committed ones
+        run: |
+          mkdir -p "$RUNNER_TEMP/ref" && cp validation/*.R "$RUNNER_TEMP/ref/"
+          (cd "$RUNNER_TEMP/ref" && Rscript fieldclass_reference.R && Rscript fieldclass_reference_edge.R)
+          python3 tools/compare_refs.py validation "$RUNNER_TEMP/ref"
+      - name: The published test datasets are reproduced exactly
+        run: |
+          (cd validation/datasets && Rscript make_r_datasets.R)
+          git diff --exit-code -- validation/datasets/r
+      - name: Keep the scripts, their R output and the regenerated references
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: r-scripts-and-references
+          path: |
+            ${{ runner.temp }}/rscripts/
+            ${{ runner.temp }}/ref/*.json
           retention-days: 14

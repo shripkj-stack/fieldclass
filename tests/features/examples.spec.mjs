@@ -1,0 +1,85 @@
+// Permanent regression collection (v1.61). Every "Use example" button is pressed with its Run button, and the numbers
+// in the result areas are compared with the frozen results in tests/golden/examples.json. A change in any number
+// fails the test: either a bug, or an intended change, which is then frozen again with FC_UPDATE_GOLDEN=1.
+// With FC_RSCRIPTS=<folder>, every R script the app offers after these runs is also written there, for CI to run in R.
+import { test, expect, PAGES } from './_app.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+const GOLD = new URL('../golden/examples.json', import.meta.url);
+const UPDATE = !!process.env.FC_UPDATE_GOLDEN, RDIR = process.env.FC_RSCRIPTS;
+const TABBED = ['teaching', 'biology', 'documents'];
+const EX = /Use example|Load example|See an example/;
+const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
+// numbers shown in the result areas; dates and times are left out
+const READ = () => {
+  const els = [...document.querySelectorAll('#content [id$="Out"], #content [id$="Output"], #content [id$="out"]')].filter(e => !e.parentElement.closest('[id$="Out"],[id$="Output"],[id$="out"]'));
+  return els.map(e => { const c = e.cloneNode(true); c.querySelectorAll('textarea,input,select,.rxbar,script,style,svg title').forEach(x => x.remove()); return c.innerText; }).join('\n');
+};
+const numbers = t => (t.replace(/\b\d{4}-\d{2}-\d{2}\b/g, '').replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, '').replace(/\b\d+(\.\d+)?\s?(ms|s|seconds?)\b/g, '').match(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi) || []);
+
+test('every example gives its frozen result', async ({ app, browserName }) => {
+  test.skip(browserName !== 'chromium', 'frozen on Chromium: other engines may differ in the last digit of some functions');
+  test.setTimeout(20 * 60 * 1000);
+  const { page } = app;
+  const got = {}, scripts = new Map();
+  const snap = async key => {
+    const nums = numbers(await page.evaluate(READ));
+    if (process.env.FC_DEBUG) console.log("SNAP", key, nums.length, await page.evaluate(() => [...document.querySelectorAll("#content [id]")].filter(e=>e.innerText && e.innerText.length>40 && !e.querySelector("[id]")).map(e=>e.id).slice(0,8).join(",")));
+    if (nums.length) { let k = key, i = 2; while (got[k]) k = `${key} (${i++})`; got[k] = { n: nums.length, sha: sha(nums.join(' ')), first: nums.slice(0, 12).join(' ') }; }
+    if (RDIR) for (const s of await page.evaluate(() => Object.values(RX_LAST).map(s => ({ kind: s.kind, slug: s.slug || s.title, script: rxScript(s),
+      files: (s.files || []).map(f => ({ name: f.name, content: f.content })), packages: [...new Set([...(s.packages || []), ...(s.optPackages || [])])] }))))
+      scripts.set(s.kind + ':' + sha(s.script.replace(/ on \d{4}-\d{2}-\d{2}\./, '')), s);
+  };
+  for (const P of PAGES) {
+    await page.evaluate(p => go(p), P); await page.waitForTimeout(250);
+    const ntabs = TABBED.includes(P) ? await page.locator('#content .ttab').count() : 0;
+    for (let ti = 0; ti < Math.max(1, ntabs); ti++) {
+      let name = '';
+      const open = async () => { await page.evaluate(p => go(p), P); if (ntabs) { const tb = page.locator('#content .ttab').nth(ti); name = (await tb.innerText()).trim().replace(/\s+\d+$/, '').slice(0, 30); await tb.click(); await page.waitForTimeout(250); } };
+      await open();
+      const n = await page.locator('#content button', { hasText: EX }).count();
+      for (let k = 0; k < n; k++) {
+        if (k) await open();
+        // the same random numbers on every run (bootstrap and simulation results are then reproducible)
+        await page.evaluate(() => { let x = 20261218; Math.random = () => ((x = (Math.imul(x, 1664525) + 1013904223) >>> 0) / 4294967296); });
+        const bt = page.locator('#content button', { hasText: EX }).nth(k);
+        const lab = (await bt.innerText()).trim().slice(0, 40);
+        await bt.scrollIntoViewIfNeeded(); await bt.click({ timeout: 5000 }); await page.waitForTimeout(500);
+        // the Run button of the same card (or the page's main one)
+        const card = bt.locator('xpath=ancestor::div[contains(concat(" ",normalize-space(@class)," ")," card ")][1]');
+        const RUN = /^\W*(Run|Calculate|Compute|Analy[sz]e|Fit|Estimate|Test|Check|Compare|Draw|Plot|Build|Accumulate|Project)\b/;
+        let r = (await card.count()) ? card.locator('button', { hasText: RUN }).first() : null;
+        if (!r || !(await r.count()) || !(await r.isVisible())) r = page.locator('#content button.primary', { hasText: RUN }).first();
+        if (!(await r.count()) || !(await r.isVisible())) r = page.locator('#content button:visible', { hasText: RUN }).first();
+        if (await r.count() && await r.isVisible()) { await r.click({ timeout: 5000 }); await page.waitForTimeout(700); }
+        await snap([P, name, lab].filter(Boolean).join(' > '));
+        // the Statistics Lab example fills every test on the page: run each of them
+        if (P === 'stats') {
+          const all = page.locator('#content button:visible', { hasText: RUN }), m = await all.count();
+          for (let j = 0; j < m; j++) { const b = all.nth(j), bl = (await b.innerText()).trim().slice(0, 30); await b.click({ timeout: 5000 }).catch(() => {}); await page.waitForTimeout(400); await snap(`${P} > ${lab} > ${bl}`); }
+        }
+      }
+    }
+  }
+  if (RDIR) {
+    fs.mkdirSync(RDIR, { recursive: true }); const counts = {}, index = [];
+    for (const s of scripts.values()) {
+      const base = s.kind + (counts[s.kind] = (counts[s.kind] || 0) + 1), dir = path.join(RDIR, base);
+      fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'analysis.R'), s.script);
+      for (const f of s.files) fs.writeFileSync(path.join(dir, f.name), f.content);
+      index.push({ dir: base, kind: s.kind, title: s.slug, packages: s.packages });
+    }
+    fs.writeFileSync(path.join(RDIR, 'index.json'), JSON.stringify(index, null, 1));
+  }
+  if (UPDATE) { fs.writeFileSync(GOLD, JSON.stringify({ about: 'Frozen results of every example (tests/features/examples.spec.mjs). Refresh with FC_UPDATE_GOLDEN=1 only after checking that a change is intended.', examples: got }, null, 1) + '\n'); return; }
+  const gold = JSON.parse(fs.readFileSync(GOLD, 'utf8')).examples, problems = [];
+  for (const [k, g] of Object.entries(gold)) {
+    const r = got[k];
+    if (!r) problems.push(`${k}: no longer gives a result`);
+    else if (r.sha !== g.sha) problems.push(`${k}: the numbers changed\n    frozen: ${g.first}${g.n > 12 ? ' …' : ''} (${g.n})\n    now:    ${r.first}${r.n > 12 ? ' …' : ''} (${r.n})`);
+  }
+  for (const k of Object.keys(got)) if (!gold[k]) problems.push(`${k}: new example, not frozen yet (run with FC_UPDATE_GOLDEN=1)`);
+  expect(problems.join('\n')).toBe('');
+});

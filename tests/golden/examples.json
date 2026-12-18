@@ -1,0 +1,215 @@
+{
+ "about": "Frozen results of every example (tests/features/examples.spec.mjs). Refresh with FC_UPDATE_GOLDEN=1 only after checking that a change is intended.",
+ "examples": {
+  "home > ▶ See an example\nOpen a t-test with exam": {
+   "n": 27,
+   "sha": "69b8c00b53bc5e95",
+   "first": "1 10 31.1 0.843 2 10 29.2 0.838 5.1368 17.9994 0.0001 1"
+  },
+  "stats > Use example data": {
+   "n": 18,
+   "sha": "ee2362596bcc0805",
+   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+  },
+  "stats > Use example data > Calculate": {
+   "n": 18,
+   "sha": "ee2362596bcc0805",
+   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+  },
+  "stats > Use example data > Run t-test": {
+   "n": 18,
+   "sha": "ee2362596bcc0805",
+   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+  },
+  "stats > Use example data > Calculate (2)": {
+   "n": 20,
+   "sha": "974ecf7a2406e969",
+   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+  },
+  "stats > Use example data > Run ANOVA": {
+   "n": 20,
+   "sha": "974ecf7a2406e969",
+   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+  },
+  "stats > Use example data > Run test": {
+   "n": 26,
+   "sha": "c1b47f09606cdc7d",
+   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+  },
+  "stats > Use example data > Run test (2)": {
+   "n": 27,
+   "sha": "0cc8e740e59ab1e3",
+   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+  },
+  "stats > Use example data > Run test (3)": {
+   "n": 27,
+   "sha": "0cc8e740e59ab1e3",
+   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+  },
+  "stats > Use example data > Run Friedman test": {
+   "n": 27,
+   "sha": "0cc8e740e59ab1e3",
+   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+  },
+  "models > Use example data": {
+   "n": 97,
+   "sha": "47d6d9b9492cea26",
+   "first": "3 18 42.8 154.73 2.149 0.824 210.4220 0055 15.6770 0172 20.5510 7592"
+  },
+  "models > Use example data: many zeros (reef fish)": {
+   "n": 78,
+   "sha": "6fbdd19ef168c2dc",
+   "first": "3 120 74 61.7 347.77 2.429 0.554 73.5 74 8 -165.887347 77073.5"
+  },
+  "mixed > Use example data: damselfly oviposition": {
+   "n": 50,
+   "sha": "31d21e9deb9c842f",
+   "first": "1 240 8 60 95 95 -4.81520 5439 -8.853 0.001 -5.881 -3.749"
+  },
+  "mixed > Use example data: fish growth in 10 lake": {
+   "n": 28,
+   "sha": "da5ee44ae5f6cfd3",
+   "first": "1 120 10 95 10.05870 610412.116 479 0.0018 730 11.387 -0.94000 3417105.1"
+  },
+  "groupchart > Use example data": {
+   "n": 60,
+   "sha": "7bedb401936c0cc1",
+   "first": "0102030405060 10 10 10 10 300 600 300 600 1.5 0.05 3"
+  },
+  "biology > 🌿 Diversity indices > Use example data": {
+   "n": 136,
+   "sha": "77fa6aee5daad6e8",
+   "first": "1.2471 0.6337 1 0.6960 6 76 6 76 1 1 1.2471 1.7918"
+  },
+  "biology > ⚖️ Compare communities > Use example data": {
+   "n": 50,
+   "sha": "7d97d805620da553",
+   "first": "55 7559 1.19281 3227 0.0089370 009437 1 0.62380 6803 0.74110 8218 3.29613"
+  },
+  "biology > 🌱 Rarefaction & extrapolation > Use example data": {
+   "n": 128,
+   "sha": "be83c1322bbecdf3",
+   "first": "26 168 92.9 7.1 43.9 95 26 80.8 18 37 252 94.5"
+  },
+  "biology > 📋 Richness & accumulation > Use example data": {
+   "n": 33,
+   "sha": "603c9b095845adfa",
+   "first": "6 6.8 1.9 2 87.8 2 6 6 2 6.831 885 7.671"
+  },
+  "biology > 📏 Distance decay (Mantel) > Use example data": {
+   "n": 1,
+   "sha": "d4735e3a265e16ee",
+   "first": "2"
+  },
+  "biology > 📏 Distance decay (Mantel) > Use example data (2)": {
+   "n": 12,
+   "sha": "cd0f110abe07855e",
+   "first": "0.9633 0.0010 999 8 28 2 1 0.20 40.60 81020304050 1 -0.0157"
+  },
+  "biology > 🏷️ Mark–recapture & removal > Use example data": {
+   "n": 28,
+   "sha": "83bd2d808d431916",
+   "first": "610 393 99595 112.4 633.3 1 1 1 1610.4 7 1982 112.41"
+  },
+  "biology > 🏷️ Mark–recapture & removal > Use example data (2)": {
+   "n": 28,
+   "sha": "c167e0f7dd46e499",
+   "first": "433 295 66195 428 1 432.895 294.8 660.7 450.9 428.295 12 302.6"
+  },
+  "biology > 🏷️ Mark–recapture & removal > Use example data (3)": {
+   "n": 18,
+   "sha": "e5ef01ddd57f6c54",
+   "first": "91 1978 76 110.095 0.444 0.085 3 76 91 9.6995 72.01 109.99"
+  },
+  "biology > 🏷️ Mark–recapture & removal > Use example data (4)": {
+   "n": 91,
+   "sha": "9869a54290a2165f",
+   "first": "142 96 67.6 7 0.35 81.5 65.8 8 -268.436552 87553.9500 353 3"
+  },
+  "biology > 🏷️ Mark–recapture & removal > Use example data (5)": {
+   "n": 269,
+   "sha": "09892ccf575736c1",
+   "first": "142 96 67.6 7 0.35 81.5 65.8 8 -268.436552 87553.9500 353 3"
+  },
+  "biology > 👀 Occupancy & detection > Use example data": {
+   "n": 60,
+   "sha": "ba9e6c6657a800a7",
+   "first": "58.5 95 37.8 76.6 50.0 20 40 41.8 95 28.5 56.3 57.9"
+  },
+  "biology > 📈 Population dynamics > Use example data": {
+   "n": 5,
+   "sha": "5748efa3c4f600cd",
+   "first": "0.40956 1.50615 50.61 2 1.692"
+  },
+  "biology > 📈 Population dynamics > Use example data (2)": {
+   "n": 12,
+   "sha": "e9c507931a69f5b1",
+   "first": "0.38221 0.00456 95 0.36955 0.39486 0 0.0001 1.4655 1.814 0.9994 6012345101001000 2009"
+  },
+  "biology > 📈 Population dynamics > Use example data (3)": {
+   "n": 19,
+   "sha": "9b5e4068e1a01570",
+   "first": "15 796.17 2 4 120 6.106 95 11.01303 757.511 3150200400600800 020135.71262 763107.434176"
+  },
+  "biology > 📈 Population dynamics > Use example data (4)": {
+   "n": 28,
+   "sha": "8646366e7e412a62",
+   "first": "28.1 36.2 1.5 2006 1.4127e-6 2.9933 -5.84996 2.9933 0.0708 95 2.7967 3.1899"
+  },
+  "biology > 📈 Population dynamics > Use example data (5)": {
+   "n": 33,
+   "sha": "b229121eaf167948",
+   "first": "0.9300 3.148 -0.02299 0.9773 0100014000.400080017261 7260.22180016000 60002600.43334709261 5430.24670023400 34001600.47062604561 3410.27620 6000.204031800 18001000.55561301961"
+  },
+  "biology > 📈 Population dynamics > Use example data (6)": {
+   "n": 23,
+   "sha": "cdcd1aac16aa628a",
+   "first": "47.58 5 202.4 12345011.8923 7935.6847 58 1 14.229 812122 1531.113 0525.053 13.127"
+  },
+  "biology > 🎯 Resource selection & niche > Use example data": {
+   "n": 74,
+   "sha": "51988be36870a9bc",
+   "first": "100 88.997 4 0.0001 74.340 0.0001 95 460.4600 1500.332 0.588 310.3100 2500.191"
+  },
+  "biology > 🎯 Resource selection & niche > Use example data (2)": {
+   "n": 32,
+   "sha": "77a65f07ff51eee1",
+   "first": "1 3.04142 8394 0.51030 4598 1.28501 2142 0.79840 7544 0.52910 6473 0.44600"
+  },
+  "biology > ⏳ Survival & development > Use example data": {
+   "n": 22,
+   "sha": "51ad66653274fe85",
+   "first": "95 0 106428.527 1 1 1 108223.521 1 1 1 4.232 1"
+  },
+  "biology > 🕐 Activity times & directions > Use example data": {
+   "n": 19,
+   "sha": "aeeaa683554c2cdf",
+   "first": "95 1908 2507 18 09 320.8851 54 4.62814 865 0.0001 0 1"
+  },
+  "biology > 🔲 Dispersion pattern > Use example data": {
+   "n": 38,
+   "sha": "fc4f26b2c9f590b8",
+   "first": "3.670 0.525 20 41 2.0500 7.5237 3.6701 1 1 1 1 69.7317"
+  },
+  "biology > 🌳 Vegetation: IVI & PCQ > Use example data": {
+   "n": 45,
+   "sha": "b2972e2f37e81ba6",
+   "first": "10 5 300 1 4894.800480905 330.0593 46.6033 3353.69133 622 30633006050.0833 29.1322 220.6351"
+  },
+  "biology > 🌳 Vegetation: IVI & PCQ > Use example data (2)": {
+   "n": 32,
+   "sha": "a0ffed5db5531c49",
+   "first": "20 20 1018.6 1082.4 610.1 1936.6 95 6509.35010033 33476.67242756 963.84147 17 2169.816"
+  },
+  "biology > ☠️ Dose–response (LC50) > Use example data": {
+   "n": 50,
+   "sha": "6fedb3591c1d0915",
+   "first": "4.8837 50 95 3.7747 6.2842 2.364 0.315 10 1.01 4 0.9086 3"
+  },
+  "biology > 🧪 Lab & genetics > Use example data": {
+   "n": 18,
+   "sha": "5ad1d6cb233e9307",
+   "first": "298294.31 489496.39 213209.31 1000 0.5425 0.4575 0.4890 2 0.4964 1 0.0149 1"
+  }
+ }
+}
