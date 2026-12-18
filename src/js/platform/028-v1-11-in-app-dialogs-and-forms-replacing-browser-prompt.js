@@ -7,7 +7,22 @@ function appDialog({title='Message',html='',buttons=[{label:'OK',value:true,prim
  wrap.innerHTML=`<div class="tmodal" role="alertdialog" aria-modal="true" aria-labelledby="appMsgTitle" style="max-width:${wide?'720px':'520px'}"><div class="tmodal-head"><h3 id="appMsgTitle">${esc(title)}</h3></div><div style="font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word">${html}</div><div class="toolbar" style="justify-content:flex-end;margin-top:16px">${buttons.map((b,i)=>`<button type="button" class="${b.primary?'':'secondary'}" ${b.danger?'style="background:#b91c1c;color:#fff;border-color:#b91c1c"':''} data-i="${i}" ${b.primary?'data-ok':''} ${b.cancel?'data-cancel':''}>${esc(b.label)}</button>`).join('')}</div></div>`;
  wrap.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){appDialogClose();res(buttons[+b.dataset.i].value)}});document.body.appendChild(wrap);document.addEventListener('keydown',appDialogKey,true);(wrap.querySelector('[data-ok]')||wrap.querySelector('button'))?.focus()})}
 
-function appNotice(msg){window.appMessages.push(String(msg));let box=document.getElementById('appToasts');if(!box){box=document.createElement('div');box.id='appToasts';box.setAttribute('role','status');box.setAttribute('aria-live','polite');box.style.cssText='position:fixed;right:18px;bottom:18px;z-index:10060;pointer-events:none;display:flex;flex-direction:column;gap:8px;max-width:min(420px,calc(100vw - 36px))';document.body.appendChild(box)}const t=document.createElement('div');t.style.cssText='background:#0f5132;color:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:13.5px;line-height:1.4;display:flex;gap:10px;align-items:flex-start';t.innerHTML=`<span>✅</span><span style="flex:1">${esc(String(msg))}</span><button type="button" aria-label="Dismiss" style="background:none;border:0;color:#fff;cursor:pointer;padding:0 2px;font-size:15px">✕</button>`;const xb=t.querySelector('button');xb.style.pointerEvents='auto';xb.onclick=()=>t.remove();t.style.opacity='.97';box.appendChild(t);setTimeout(()=>t.remove(),Math.min(12000,3500+String(msg).length*45));return Promise.resolve(true)}
+/* ===== Messages (v1.60: one set for the whole app) =====
+   appAlert(msg, title)        a message the user must read (a dialog with OK)
+   appConfirm(msg, {ok, danger}) → Promise<true|false>
+   appChoice(msg, buttons, title), appCopyBox(title, text), appDialog({title, html, buttons}) → Promise<value>
+   fcToast(msg, {kind, actions, timeout}) a short note in the corner; kind = ok | info | warn | error | deleted
+     appNotice(msg) = fcToast(msg, {kind:'ok'}); tToast(msg) = fcToast(msg, {kind:'info'}); trashToast(item) adds Undo
+   fcErr(msg, error, title)     an error the user should know about, with the technical details folded away
+   Forms and other dialogs: openForm(cfg) and t152Modal(cfg), both drawn by fcModalShell(). */
+function fcToastBox(){let box=document.getElementById('appToasts');if(!box){box=document.createElement('div');box.id='appToasts';box.className='fctoasts';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box)}return box}
+const FC_TOAST_ICON={ok:'✅',info:'ℹ️',warn:'⚠️',error:'⛔',deleted:'🗑️'};
+function fcToast(msg,o={}){const kind=o.kind||'info',text=String(msg);try{window.appMessages&&window.appMessages.push(text)}catch(e){}
+ const el=document.createElement('div');el.className='fctoast';el.dataset.kind=kind;
+ el.innerHTML=`<span class="fctoast-icon" aria-hidden="true">${o.icon||FC_TOAST_ICON[kind]||''}</span><span class="fctoast-msg">${esc(text)}</span>${(o.actions||[]).map((a,i)=>`<button type="button" class="${i?'fctoast-link':'fctoast-act'}" data-act="${i}">${esc(a.label)}</button>`).join('')}<button type="button" class="fctoast-x" aria-label="Dismiss">✕</button>`;
+ const close=()=>el.remove();el.querySelector('.fctoast-x').onclick=close;(o.actions||[]).forEach((a,i)=>{el.querySelector(`[data-act="${i}"]`).onclick=()=>{close();a.onClick()}});
+ fcToastBox().appendChild(el);setTimeout(close,o.timeout||Math.min(12000,3500+text.length*45));return el}
+function appNotice(msg){fcToast(msg,{kind:'ok'});return Promise.resolve(true)}
 function appAlert(msg,title){msg=String(msg);if(!title&&APP_NOTICE_RE.test(msg))return appNotice(msg);window.appMessages.push(msg);return appDialog({title:title||'Please note',html:esc(msg)})}
 function appChoice(msg,buttons,title='Please choose'){return appDialog({title,html:esc(msg),buttons})}
 function appCopyBox(title,text,intro=''){return appDialog({title,wide:true,html:`${intro?`<p style="margin-top:0">${esc(intro)}</p>`:''}<textarea id="appCopyText" readonly style="width:100%;min-height:180px;font-size:13px">${esc(text)}</textarea><p class="muted" style="font-size:12px">The text is selected — press Ctrl+C (⌘C on Mac) to copy it.</p>`,buttons:[{label:'Close',value:true,primary:true}]}).then(()=>{})}
@@ -30,3 +45,20 @@ function addScreening(id,preset){if(!state.literature.length){appAlert('Add lite
  {key:'reason',label:'Exclusion reason or rationale',full:true,type:'datalist',options:[...new Set(state.screening.map(x=>x.reason).filter(Boolean))],showIf:v=>true},{key:'note',label:'Reviewer note',type:'textarea',full:true,rows:2}],
  validate:v=>v.decision==='Exclude'&&v.stage==='Full text'&&!v.reason?'Give a reason for full-text exclusions (PRISMA 2020 requires it).':'',
  onSave:v=>{const lit=state.literature.find(x=>String(x.id)===String(v.litId));const rec={litId:lit.id,referenceTitle:lit.title,stage:v.stage,decision:v.decision,reason:v.reason,note:v.note};if(v.reviewer&&v.reviewer!=='final')rec.reviewer=v.reviewer;if(r){Object.assign(r,rec);if(!rec.reviewer)delete r.reviewer}else{if(rec.reviewer==='a'||rec.reviewer==='b'){const ex=state.screening.find(x=>String(x.litId)===String(lit.id)&&x.stage===v.stage&&x.reviewer===rec.reviewer);if(ex){Object.assign(ex,rec);save();research();return}}state.screening.push({id:Date.now(),...rec})}save();research()}})}
+
+/* The frame of every form and custom dialog (openForm, t152Modal): title, close button, body, error line, buttons */
+function fcModalShell(cfg,inner){tCloseModal();const wrap=document.createElement('div');wrap.id='tModal';wrap.className='tmodal-back';
+ wrap.innerHTML=`<div class="tmodal" role="dialog" aria-modal="true" aria-labelledby="tModalTitle"${cfg.width?` style="max-width:${Number(cfg.width)||760}px"`:''}><div class="tmodal-head"><h3 id="tModalTitle">${esc(cfg.title)}</h3><button type="button" class="secondary small" data-x aria-label="Close">✕</button></div>${inner}</div>`;
+ document.body.appendChild(wrap);wrap.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>tCloseModal());document.addEventListener('keydown',tModalKey);return wrap}
+const FC_MODAL_ERR='<div id="tModalErr" class="notice hidden fcmodalerr" role="alert"></div>';
+
+/* Errors: fcErr for errors the app expects (a file that cannot be read…); the safety net below for the rest */
+function fcErr(msg,e,title){const d=e&&(e.message||String(e));try{window.appMessages&&window.appMessages.push(msg)}catch(_){}fcErrorLog(e||msg);return appDialog({title:title||'Something went wrong',html:`<p style="margin:0 0 10px">${esc(msg)}</p>${d?`<details class="fcerrdet"><summary>Details</summary><code>${esc(d)}</code></details>`:''}`})}
+const FC_ERRORS=[];let fcErrorShownAt=0;
+function fcErrorLog(err){const m=String(err&&err.message||err||'');FC_ERRORS.push({at:new Date().toISOString(),page:typeof current==='undefined'?'':current,msg:m.slice(0,500),stack:String(err&&err.stack||'').slice(0,1500)});if(FC_ERRORS.length>20)FC_ERRORS.shift()}
+function fcUncaught(err,file){if(file&&!/^(file|https?|blob):/.test(file))return;if(file&&file.split('#')[0]!==location.href.split('#')[0]&&!/^blob:/.test(file))return;
+ const m=String(err&&err.message||err||'');if(!m||/ResizeObserver loop/.test(m))return;fcErrorLog(err);const now=Date.now();if(now-fcErrorShownAt<15000)return;fcErrorShownAt=now;
+ try{fcToast('Something went wrong on this page. Your saved work is not affected — try again, or reload the page.',{kind:'error',timeout:12000,actions:[{label:'Details',onClick:fcErrorReport}]})}catch(_){}}
+function fcErrorReport(){appCopyBox('Error details',FC_ERRORS.map(x=>`${x.at} · page: ${x.page||'—'} · FieldClass ${APP_VERSION}\n${x.msg}\n${x.stack}`).join('\n\n')||'No errors recorded in this session.','To report a problem, copy this text into an e-mail or a GitHub issue. It contains no workspace data.')}
+window.addEventListener('error',e=>fcUncaught(e.error||e.message,e.filename));
+window.addEventListener('unhandledrejection',e=>fcUncaught(e.reason,''));

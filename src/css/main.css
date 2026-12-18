@@ -39,3 +39,13 @@ html[data-theme=dark] .fcfilebtn{background:#1c222b;border-color:#2c3644;color:#
 /* v1.58 accessibility */
 .fcoktxt{color:#0d7a55}
 [data-theme=dark] .fcoktxt{color:#4ade80}
+/* v1.60 messages: one toast style for the whole app */
+.fctoasts{position:fixed;right:18px;bottom:18px;z-index:10060;pointer-events:none;display:flex;flex-direction:column;gap:8px;max-width:min(440px,calc(100vw - 36px))}
+.fctoast{pointer-events:auto;display:flex;gap:10px;align-items:center;padding:10px 12px 10px 14px;border-radius:10px;font-size:13.5px;line-height:1.4;color:#fff;background:#1e2b40;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.fctoast[data-kind=ok]{background:#0f5132}.fctoast[data-kind=warn]{background:#7a4b00}.fctoast[data-kind=error]{background:#8a1c1c}
+.fctoast-msg{flex:1}.fctoast button{border:0;cursor:pointer;font:inherit}
+.fctoast .fctoast-act{background:#fff;color:#1e2b40;padding:5px 10px;font-size:12.5px;border-radius:7px}
+.fctoast .fctoast-link{background:none;color:#dbe5f3;padding:5px 4px;font-size:12px;font-weight:500;text-decoration:underline}
+.fctoast .fctoast-x{background:none;color:#fff;padding:0 2px;font-size:15px}
+.fcmodalerr{margin-top:12px;background:#fff0f0;border-color:#f3c4c4;color:#9b2c2c}
+html[data-theme=dark] .fcmodalerr{background:#3a1d1f;border-color:#6b2f33;color:#ffc9c9}
