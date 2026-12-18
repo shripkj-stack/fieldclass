@@ -33,7 +33,7 @@ function gcAnalyse(c){const G=gcGroupsFrom(c).filter(g=>g.vals.length>=1);if(G.l
  const sds=st.filter(s=>s.n>1).map(s=>s.sd),ratio=Math.max(...sds)/Math.min(...sds);if(c.test==='tukey'&&ratio>2)note=`The largest SD is ${ratio.toFixed(1)} × the smallest — variances look unequal; Welch ANOVA + Games–Howell is safer.`;if(st.some(s=>s.n<3))note+=(note?' ':'')+'Some groups have fewer than 3 values; box plots and tests are unreliable with so few data.';
  return {G,labels,vals,st,omni,rows,letters,order,alpha,note}}
 
-function gcUpdate(){const out=document.getElementById('gcOut');if(!out)return;const c=gcCfg(),A=gcAnalyse(c);GC.res=A;const adv=document.getElementById('gcAdvice');if(adv)adv.innerHTML=A.note?`<div class="notice" style="background:#fff7e6;border-color:#f3d9a4;color:#7a4b00;margin:6px 0 0">${esc(A.note)}</div>`:'';
+function gcUpdate(){const out=document.getElementById('gcOut');if(!out)return;const c=gcCfg(),A=gcAnalyse(c);GC.res=A;const adv=document.getElementById('gcAdvice');if(adv)adv.innerHTML=A.note?`<div class="notice" style="background:var(--warn-soft);border-color:var(--warn-line);color:var(--warn-text);margin:6px 0 0">${esc(A.note)}</div>`:'';
  if(A.err){out.innerHTML=`<div class="card"><div class="empty">${esc(A.err)}</div></div>`;return}
  const sig=A.rows.filter(r=>r.p<A.alpha).length;
  out.innerHTML=`<div class="card"><h3 class="paneltitle">Chart</h3><div id="gcFig" style="background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px">${gcSVG(c,A)}</div>

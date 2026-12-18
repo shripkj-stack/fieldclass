@@ -289,5 +289,5 @@ dt{font-weight:700;font-family:Arial,sans-serif;margin-top:10px}dd{margin-left:0
 @page{size:A4;margin:18mm 16mm}@media print{body{padding:0}}`;
 function ugDocHTML(ver,date){const v=ver||APP_VERSION;return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>FieldClass ${v} — User guide</title><style>${UG_CSS}</style></head><body>
 <div class="cover"><h1>FieldClass</h1><p style="font-size:15pt;color:#1e293b">User guide — version ${v}</p><p>An offline workspace for biology research and teaching</p><p>Pathik Kr Jana · Department of Zoology, Debra Thana Sahid Kshudiram Smriti Mahavidyalaya</p><p>${date||''}</p><p style="margin-top:40px;font-size:10pt">Cite: Jana, P.K. (2026) FieldClass [software]. Zenodo. https://doi.org/10.5281/zenodo.24728987<br>Download: https://github.com/shripkj-stack/fieldclass · Licence: MIT</p></div>
-<h2 style="page-break-before:avoid">Contents</h2><ol class="toc">${UG.map(c=>`<li>${esc(c.title)} — <span style="color:#64748b">${esc(c.sum)}</span></li>`).join('')}</ol>
+<h2 style="page-break-before:avoid">Contents</h2><ol class="toc">${UG.map(c=>`<li>${esc(c.title)} — <span style="color:var(--muted)">${esc(c.sum)}</span></li>`).join('')}</ol>
 ${UG.map((c,i)=>`<h2>${i+1}. ${esc(c.title)}</h2><p class="sum">${esc(c.sum)}</p>${c.body}`).join('\n')}</body></html>`}

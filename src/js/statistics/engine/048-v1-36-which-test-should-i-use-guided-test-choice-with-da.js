@@ -68,7 +68,7 @@ function tgQQ(v,title,W=200,H=170){const s=v.slice().sort((a,b)=>a-b),n=s.length
 function tgScatter(x,y,lr,W=320,H=230){const m={l:46,r:12,t:12,b:36},x0=Math.min(...x),x1=Math.max(...x),y0=Math.min(...y),y1=Math.max(...y),X=v=>m.l+(v-x0)/((x1-x0)||1)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/((y1-y0)||1)*(H-m.t-m.b);
  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto" xmlns="http://www.w3.org/2000/svg">${bioSvgAxes(W,H,m,'X','Y',inxTicks(x0,x1,5).filter(v=>v>=x0&&v<=x1).map(v=>[X(v),String(v)]),inxTicks(y0,y1,5).filter(v=>v>=y0&&v<=y1).map(v=>[Y(v),String(v)]))}${x.map((v,i)=>`<circle cx="${X(v).toFixed(1)}" cy="${Y(y[i]).toFixed(1)}" r="3.2" fill="#2563eb" fill-opacity=".7"/>`).join('')}${lr&&!lr.error?`<line x1="${X(x0)}" y1="${Y(lr.a+lr.b*x0)}" x2="${X(x1)}" y2="${Y(lr.a+lr.b*x1)}" stroke="#16956c" stroke-width="1.6" stroke-dasharray="5,3"/>`:''}</svg>`}
 /* ---------- results ---------- */
-function tgOkMark(ok){return ok===true?'<span style="color:#16956c">✓ roughly normal</span>':ok===false?'<span style="color:#b45309">✗ not normal</span>':'<span class="muted">? too few</span>'}
+function tgOkMark(ok){return ok===true?'<span style="color:#16956c">✓ roughly normal</span>':ok===false?'<span style="color:var(--warn-strong)">✗ not normal</span>':'<span class="muted">? too few</span>'}
 function tgGroupLines(G){return G.map(g=>`${g.label}: ${g.vals.join(', ')}`).join('\n')}
 function tgValCompute(I){const ar=v=>Array.isArray(v)?v:[v];switch(I.kind){
  case 'sw':{const r=tgSW(ar(I.x));return {sw_W:r.W,sw_p:r.p}}

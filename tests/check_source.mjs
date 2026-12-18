@@ -4,7 +4,10 @@
 // 2. Calculations are separate from the interface (v1.60): files in src/js/*/engine/ may use only JavaScript itself and
 //    other engine files — not the page (document, window, dialogs…), the workspace (state, save…), the browser's
 //    storage or network, or anything defined outside engine/.
-// Exit code 1 if either rule is broken.
+// 3. Colours come from the design tokens (v1.60): a colour typed into a style="…" attribute in the interface code must
+//    use var(--token) from src/css/main.css. The count left (export templates and charts, whose files need fixed
+//    colours) may only go down: lower MAX_TYPED_COLOURS when you remove some.
+// Exit code 1 if a rule is broken.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import * as acorn from 'acorn'; import * as walk from 'acorn-walk';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,6 +51,12 @@ for (const a of all) walk.ancestor(a.ast, {
     defs[name].push(a.f + ' (' + name + ' = …)');
   } });
 for (const [n, where] of Object.entries(defs)) if (where.length > 1) problems.push(`${n} is defined or replaced ${where.length} times: ${where.join(', ')}`);
+// ---- rule 3: typed-in colours ----
+const MAX_TYPED_COLOURS = 58;
+let typed = 0;
+for (const f of files) { const src = fs.readFileSync(path.join(ROOT, f), 'utf8'); for (const m of src.matchAll(/style="([^"]*)"/g)) typed += (m[1].match(/#[0-9a-fA-F]{3,6}\b/g) || []).length; }
+if (typed > MAX_TYPED_COLOURS) problems.push(`${typed} colours are typed into style="…" attributes (at most ${MAX_TYPED_COLOURS}): use var(--…) tokens from src/css/main.css`);
 if (problems.length) { problems.forEach(p => console.log(p)); console.log(`\n${problems.length} problem(s). Fold a second definition into a step (fcStep); move engine code that needs the page into the file beside engine/, or pass what it needs as arguments.`); process.exit(1); }
 console.log(`Every function is defined once (${Object.keys(defs).length} functions).`);
+console.log(`Colours typed into style attributes: ${typed} (limit ${MAX_TYPED_COLOURS}).`);
 console.log(`Engines are separate: ${engines.length} files, ${engineNames.size} functions and constants use nothing outside engine/.`);

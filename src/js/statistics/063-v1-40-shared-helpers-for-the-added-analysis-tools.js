@@ -6,7 +6,7 @@ function xaDsLoad(target){const sel=document.getElementById('xads_'+target),d=st
 
 function xaSelVal(id){const e=document.getElementById(id);return e?Number(e.value):-1}
 
-function xaErr(id,msg){const o=document.getElementById(id);if(o)o.innerHTML=`<div class="notice" style="background:#fff0f0;border-color:#f3c4c4;color:#9b2c2c">${esc(msg)}</div>`}
+function xaErr(id,msg){const o=document.getElementById(id);if(o)o.innerHTML=`<div class="notice" style="background:var(--danger-soft);border-color:var(--danger-line);color:var(--danger-text)">${esc(msg)}</div>`}
 
 function xaSvgDl(id,name){const s=document.querySelector('#'+id+' svg');if(!s)return;download('<?xml version="1.0" encoding="UTF-8"?>\n'+s.outerHTML,(name||'figure')+'.svg','image/svg+xml')}
 
