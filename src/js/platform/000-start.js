@@ -12,5 +12,14 @@ let state=loadStoredState();
 /* v1.47: records that are not objects (for example null in a damaged backup) are removed, so one bad entry cannot stop FieldClass */
 var FC_NORM_DROPPED=0;
 
-function normalizeState(firstRun){if(!state||typeof state!=='object')state={};state.projects=state.projects||[];state.datasets=state.datasets||[];state.questions=state.questions||[];state.courses=state.courses||[];state.courseTopics=state.courseTopics||[];state.teachingMaterials=state.teachingMaterials||[];state.teachingSchedule=state.teachingSchedule||[];state.assignments=state.assignments||[];state.paperDrafts=state.paperDrafts||[];state.tasks=state.tasks||[];state.literature=state.literature||[];state.screening=state.screening||[];state.extractions=state.extractions||[];state.manuscripts=state.manuscripts||[];state.metaStudies=state.metaStudies||[];state.metaAnalysis=state.metaAnalysis||null;['projects','datasets','questions','courses','courseTopics','teachingMaterials','teachingSchedule','assignments','paperDrafts','programmes','lectures','syllabusVersions','studyMaterials','decks','graphics','tasks','literature','screening','extractions','manuscripts','metaStudies','metaHistory','dataQualityLogs','dataValidationRules','auditLog'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[]});FC_NORM_DROPPED=fcDropDamaged(state);if(state.metaAnalysis===undefined)state.metaAnalysis=null;if(typeof state.metaAnalysisProject!=='string')state.metaAnalysisProject=String(state.metaAnalysisProject||'');state.datasets.forEach(d=>{if(!Array.isArray(d.columns))d.columns=[];if(!Array.isArray(d.rows))d.rows=[]});state.appVersion=APP_VERSION;return state}
+/* v1.60: the shape of every kind of record comes from FC_WORKSPACE (platform/engine/000a-workspace-schema.js) */
+let FC_WS_REPAIRED=[];
+function normalizeState(firstRun){if(!state||typeof state!=='object'||Array.isArray(state))state={};FC_WS_REPAIRED=fcWsRepair(state);FC_NORM_DROPPED=fcDropDamaged(state);if(state.metaAnalysis===undefined)state.metaAnalysis=null;state.datasets.forEach(d=>{if(!Array.isArray(d.columns))d.columns=[];if(!Array.isArray(d.rows))d.rows=[]});state.appVersion=APP_VERSION;
+ if(FC_WS_REPAIRED.length)setTimeout(()=>fcStep('fcToast','Parts of the workspace had the wrong shape and were repaired: '+FC_WS_REPAIRED.join(', ')+'. Nothing else was changed.',{kind:'warn',timeout:15000}),400);
+ return state}
+/* Change one kind of record and save, for new code: fcUpdate('tasks', list => { list.push(task) }).
+   For settings, the function may change the object or return a new one. */
+function fcUpdate(key,fn){const d=FC_WS[key];if(!d)throw new Error('Unknown kind of record: '+key+' (add it to FC_WORKSPACE)');
+ if(d.kind==='list'&&!Array.isArray(state[key]))state[key]=[];if(d.kind==='settings'&&(!state[key]||typeof state[key]!=='object'))state[key]={};
+ const r=fn(state[key]);if(r!==undefined&&d.kind!=='list')state[key]=r;save();return state[key]}
 normalizeState(true);

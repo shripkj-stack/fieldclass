@@ -6,6 +6,7 @@ src/css/main.css
 src/page/02.html
 src/css/dark.css
 src/page/03.html
+src/js/platform/engine/000a-workspace-schema.js
 src/js/platform/engine/000-start.js
 src/js/platform/000-start.js
 src/js/platform/engine/001-v1-5-storage-indexeddb-primary-localstorage-mirror.js
