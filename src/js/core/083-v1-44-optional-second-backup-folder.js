@@ -14,10 +14,13 @@ async function ab2Backup(manual,name0){if(!abDir2)return null;let st=await ab2Pe
  const name=name0||abFileName(),payload=JSON.stringify({app:'FieldClass',version:APP_VERSION,exported:new Date().toISOString(),automatic:true,state},null,1);
  try{await abWriteTo(abDir2,name,payload);abCfg.last2At=new Date().toISOString();abCfg.last2File=name;abCfg.last2Error=null;ab2State='on';ab2Hidden=false;return true}
  catch(e){abCfg.last2Error=(e&&e.message)||String(e);ab2State=e&&(e.name==='NotFoundError'||e.name==='NotReadableError'||e.name==='InvalidStateError')?'missing':e&&e.name==='NotAllowedError'?'paused':'missing';return false}}
-async function abBackupNow(manual){const ok=await abBackupNowV143(manual);if(!abDir2||!abDir)return ok;const before=ab2State,ok2=await ab2Backup(manual,ok?abCfg.lastFile:null);await abSaveCfg();abRenderBar();
+async function abBackupNowV144(manual){const ok=await abBackupNowV143(manual);if(!abDir2||!abDir)return ok;const before=ab2State,ok2=await ab2Backup(manual,ok?abCfg.lastFile:null);await abSaveCfg();abRenderBar();
  if(manual&&ok2===false)tToast(ab2State==='paused'?'Second backup folder: permission needed':'Second backup folder not available — the backup was written to the first folder only');
  else if(!manual&&ok2===false&&before==='on'&&ab2State==='missing')tToast('Second backup folder not available (drive unplugged?). Backups continue in the first folder.');
  if(current==='settings')settings();return ok}
+/* Automatic backup: the workspace to one or two folders (v1.43, v1.44), then the attached files (v1.52), then the
+   backup status (v1.57). */
+async function abBackupNow(manual){const ok=await abBackupNowV144(manual);await fcStep('t152BackupAttachments',ok);await fcStep('fcAfterBackup',ok);return ok}
 async function ab2Choose(){if(!abSupported()){appAlert('This browser cannot write to folders. Use Chrome or Edge on a computer.');return}if(!abDir){appAlert('Choose the first backup folder first.');return}
  let d;try{d=await window.showDirectoryPicker({id:'fieldclass-backups-2',mode:'readwrite',startIn:'desktop'})}catch(e){if(e&&e.name!=='AbortError')fcErr('FieldClass could not use that folder. Choose a folder you can save files in, such as Documents, and try again.',e);return}
  try{if(await abDir.isSameEntry(d)){appAlert('That is the first backup folder. Choose a folder on a different drive, a USB stick or a cloud-synced folder.');return}

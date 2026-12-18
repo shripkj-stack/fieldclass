@@ -71,9 +71,10 @@ function dvCopyCaption(){const R=DV.res;if(!R)return;const t=R.caption;(navigato
 
 /* v1.56: register the Data visualisation page and its validation cases */
 try{pages.dataviz='Statistics Lab / Data visualisation'}catch(e){}
-try{const _vc=valCompute;window.valCompute=function(c){if(String(c.id).startsWith('dv_'))return dvValCompute(c.inputs,c.id);return _vc.apply(this,arguments)}}catch(e){console.warn('v1.56 validation hook',e)}
+
 try{if(!VAL_MODULE_ORDER.includes('Statistics Lab: data visualisation'))VAL_MODULE_ORDER.splice(VAL_MODULE_ORDER.indexOf('Statistics Lab: post-hoc tests & letters')+1,0,'Statistics Lab: data visualisation')}catch(e){}
 /* Data Laboratory: chart the open dataset */
 function dvOpenDataset(id){const c=dvCfg();c.src='dataset';c.ds=id;save();go('dataviz')}
-try{const _de=datasetEditor;window.datasetEditor=function(){const r=_de.apply(this,arguments);try{const tb=content.querySelector('.welcome .toolbar'),d=state.datasets.find(x=>x.id===currentDataset);if(tb&&d&&!tb.querySelector('[data-dvopen]'))tb.insertAdjacentHTML('beforeend',`<button class="secondary" data-dvopen onclick="dvOpenDataset(${JSON.stringify(d.id)})">📈 Chart</button>`)}catch(e){}return r}}catch(e){console.warn('v1.56 dataset button',e)}
+/* Dataset editor (a step of datasetEditor): the 📈 Chart button */
+function dvDatasetButton(){try{const tb=content.querySelector('.welcome .toolbar'),d=state.datasets.find(x=>x.id===currentDataset);if(tb&&d&&!tb.querySelector('[data-dvopen]'))tb.insertAdjacentHTML('beforeend',`<button class="secondary" data-dvopen onclick="dvOpenDataset(${JSON.stringify(d.id)})">📈 Chart</button>`)}catch(e){}}
 

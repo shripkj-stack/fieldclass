@@ -5,6 +5,7 @@ function valTolFor(key,caseId,c){if(caseId&&caseId.startsWith('ka_'))return {rel
 function valCmp(app,ref,tol){if(typeof ref==='string')return {pass:app===ref,maxAbs:app===ref?0:NaN,maxRel:app===ref?0:NaN,note:app===ref?'':`app: ${app}`};const a=Array.isArray(app)?app:[app],r=Array.isArray(ref)?ref:[ref];if(a.length!==r.length)return {pass:false,maxAbs:NaN,maxRel:NaN,note:`length ${a.length} vs ${r.length}`};let maxAbs=0,maxRel=0,pass=true;a.forEach((x,i)=>{const y=r[i];if(y===null||y==='NA'||y===undefined){return}if(!Number.isFinite(x)&&!Number.isFinite(y)&&x===y)return;const d=Math.abs(x-y),rel=y!==0?d/Math.abs(y):d;if(!(d<=tol.abs||rel<=tol.rel))pass=false;if(!(d<=maxAbs))maxAbs=Number.isFinite(d)?Math.max(maxAbs,d):Infinity;if(!(Math.abs(y)<=tol.abs&&d<=tol.abs)&&!(rel<=maxRel))maxRel=Number.isFinite(rel)?Math.max(maxRel,rel):Infinity});return {pass,maxAbs,maxRel}}
 function valZ(level){return {90:1.6448536269514722,95:1.959963984540054,99:2.5758293035489004}[level]||1.959963984540054}
 function valCompute(c){const I=c.inputs,id=c.id;
+ if(String(id).startsWith('dv_'))return dvValCompute(I,id);/* data visualisation (v1.56) */
  if(id.startsWith('inext_'))return inxValCompute(I);
  if(id.startsWith('tg_'))return tgValCompute(I);
  if(id.startsWith('c40_'))return c40ValCompute(I);

@@ -30,10 +30,13 @@ function fcAskPassword(o,name,again){return new Promise(res=>{let done=false;t15
  <label class="field">Password<input type="password" id="fcPw" autocomplete="current-password"></label>${o.hint?`<p class="muted" style="font-size:12.5px;margin:6px 0 0">Hint: ${esc(o.hint)}</p>`:''}`,
  onOpen:r=>{const i=r.querySelector('#fcPw');setTimeout(()=>i.focus(),30);i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();r.closest('#tModal')?.querySelector('[data-ok]')?.click()}})},
  onOk:r=>{const v=r.querySelector('#fcPw').value;if(!v)return 'Enter the password.';done=true;res(v)}});const m=document.getElementById('tModal');if(m)new MutationObserver((_,obs)=>{if(!document.body.contains(m)){obs.disconnect();if(!done)res(null)}}).observe(document.body,{childList:true})})}
-try{const _rf=fcRestoreFile;window.fcRestoreFile=async function(f,input){if(!f)return _rf.apply(this,arguments);let o=null;
+/* Restore (a step of fcRestoreFile): a password-protected backup asks for the password and returns the unlocked
+   file; any other file is returned as it is; null means cancelled. */
+async function fcUnsealForRestore(f,input){let o=null;
  if(f.size<600*1024*1024){try{const t=await f.text();if(t.trimStart().startsWith('{')&&t.includes('"encrypted"')){const p=JSON.parse(t);if(fcIsSealed(p))o=p}}catch(e){}}
- if(!o)return _rf.apply(this,arguments);if(input)input.value='';
- for(let tries=0;tries<10;tries++){const pw=await fcAskPassword(o,f.name,tries>0);if(pw===null)return;try{const text=await fcOpenSealed(o,pw);tToast('Backup unlocked.');return _rf.call(this,new File([text],f.name,{type:'application/json'}),null)}catch(e){if(!e.wrongPassword){appAlert(e.message,'Protected backup');return}}}}}catch(e){console.warn('v1.57 restore hook',e)}
+ if(!o)return f;if(input)input.value='';
+ for(let tries=0;tries<10;tries++){const pw=await fcAskPassword(o,f.name,tries>0);if(pw===null)return null;try{const text=await fcOpenSealed(o,pw);tToast('Backup unlocked.');return new File([text],f.name,{type:'application/json'})}catch(e){if(!e.wrongPassword){appAlert(e.message,'Protected backup');return null}}}
+ return null}
 /* manual download goes through the same seal */
 async function v10ExportBackup(){setTimeout(abMarkManual,0);let files={};try{files=await t152FilesExport()}catch(e){console.warn(e)}const payload={app:'FieldClass',version:APP_VERSION,exported:new Date().toISOString(),state};if(Object.keys(files).length)payload.files=files;
  const text=await fcSeal(JSON.stringify(payload,null,2));download(text,'fieldclass_backup_v'+APP_VERSION+'_'+tToday()+(fcProtOn()?'_protected':'')+'.json','application/json');if(fcProtOn())tToast('Backup downloaded, protected with your password.')}

@@ -20,6 +20,9 @@ async function bootStorage(){
   if(typeof raw==='string'){try{idbState=JSON.parse(raw)}catch(e){try{await idbPut('state_corrupt_'+Date.now(),raw)}catch(_){}alert('The IndexedDB copy of your workspace could not be read. A copy was kept, and the browser-storage copy is loaded instead.')}}
   const lsTime=Number(state._savedAt)||0,idbTime=Number(idbState&&idbState._savedAt)||0;
   if(idbState&&idbTime>=lsTime){state=idbState;normalizeState(false)}}
+ // v1.59: draw the workspace only once every part of this file has loaded (a slow computer could otherwise
+ // show a page drawn by an older version of its function)
+ if(document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));
  storageReady=true;render();
  setTimeout(()=>{save();autoBackupInit();(async()=>{try{if(navigator.storage&&navigator.storage.persisted&&!(await navigator.storage.persisted()))await navigator.storage.persist()}catch(e){}})()},0)}
 
@@ -47,7 +50,7 @@ async function abChooseFolderV143(){if(!abSupported()){appAlert('This browser ca
 async function abResumeV143(){if(!abDir)return;try{const p=await abDir.requestPermission({mode:'readwrite'});abState=p==='granted'?'on':'paused';abRenderBar();if(abState==='on')await abBackupNow(true)}catch(e){fcErr('The browser did not give permission to use the backup folder. Click Resume and choose “Allow” when asked.',e)}}
 async function abStopV143(){if(!await appConfirm('Stop automatic backups? Files already written stay in the folder.',{title:'Automatic backups',ok:'Stop backups'}))return;abDir=null;abState='off';await idbDel('backupDir');await abSaveCfg();abRenderBar();settings()}
 async function abSetOpt(k,v){abCfg[k]=Number(v);await abSaveCfg();settings()}
-function abMarkManual(){abCfg.lastManualAt=new Date().toISOString();abSaveCfg();abRenderBar()}
+function abMarkManual(){abCfg.itemsAt=fcStep('fcUserItems')??abCfg.itemsAt;/* for the backup status (v1.57) */abCfg.lastManualAt=new Date().toISOString();abSaveCfg();abRenderBar()}
 function abDaysSince(iso){return iso?Math.floor((Date.now()-Date.parse(iso))/86400000):Infinity}
 function abRenderBarV143(){let bar=document.getElementById('bkBar');if(!bar){bar=document.createElement('div');bar.id='bkBar';document.querySelector('.main').insertBefore(bar,document.getElementById('content'))}
  const hasData=['projects','datasets','literature','metaStudies','questions','courses'].some(k=>(state[k]||[]).some(x=>!(x&&x.sample===true))),last=[abCfg.lastBackupAt,abCfg.lastManualAt].filter(Boolean).sort().at(-1),days=abDaysSince(last);let h='';
@@ -58,7 +61,8 @@ function storageSize(){try{return new Blob([JSON.stringify(state)]).size}catch(e
 function fcPl(n,w,mid){const k=Number(String(n).replace(/,/g,'')),pl=/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ies':/(s|x|ch|sh)$/.test(w)?w+'es':w+'s';return n+' '+(mid||'')+(k===1?w:pl)}
 function fmtBytes(b){if(!Number.isFinite(b))return '—';const r=(x,d)=>String(+x.toFixed(d));return b<1024?b+' B':b<1048576?r(b/1024,b<10240?1:0)+' KB':b<1073741824?r(b/1048576,b<10485760?1:0)+' MB':r(b/1073741824,1)+' GB'}
 async function storageInfoFill(){const el=document.getElementById('storageInfo');if(!el)return;let est=null,pers=null;try{est=navigator.storage&&await navigator.storage.estimate()}catch(e){}try{pers=navigator.storage&&await navigator.storage.persisted()}catch(e){}
- el.innerHTML=`<div class="listrow">Where your work is saved <b>${esc(/^IndexedDB$/.test(storageEngine)?'This browser’s database (recommended)':/IndexedDB/.test(storageEngine)?'Basic browser storage (the main database is not available)':storageEngine)}</b></div><div class="listrow">Workspace size <b>${fmtBytes(storageSize())}</b></div><div class="listrow">Second copy in basic browser storage <b>${lsMirrorOK?'Up to date':'Workspace too large — main database only'}</b></div>${est?`<div class="listrow">Space used <b>${fmtBytes(est.usage)} of about ${fmtBytes(est.quota)}</b></div>`:''}<div class="listrow">Protected from automatic clean-up <b>${pers===true?'Yes':pers===false?'No':'Unknown'}</b></div>${pers===false?'<button class="secondary small" style="margin-top:8px" onclick="navigator.storage.persist().then(()=>storageInfoFill())">Ask the browser to keep this data</button>':''}`}
+ el.innerHTML=`<div class="listrow">Where your work is saved <b>${esc(/^IndexedDB$/.test(storageEngine)?'This browser’s database (recommended)':/IndexedDB/.test(storageEngine)?'Basic browser storage (the main database is not available)':storageEngine)}</b></div><div class="listrow">Workspace size <b>${fmtBytes(storageSize())}</b></div><div class="listrow">Second copy in basic browser storage <b>${lsMirrorOK?'Up to date':'Workspace too large — main database only'}</b></div>${est?`<div class="listrow">Space used <b>${fmtBytes(est.usage)} of about ${fmtBytes(est.quota)}</b></div>`:''}<div class="listrow">Protected from automatic clean-up <b>${pers===true?'Yes':pers===false?'No':'Unknown'}</b></div>${pers===false?'<button class="secondary small" style="margin-top:8px" onclick="navigator.storage.persist().then(()=>storageInfoFill())">Ask the browser to keep this data</button>':''}`;
+ await fcStep('t152StorageInfo')/* attached files (v1.52) */}
 function settingsBaseV143(){const last=abCfg.lastBackupAt,stateTxt={on:'✅ On',paused:'⏸️ Paused — permission needed',off:'Off',unsupported:'Not available in this browser',starting:'Starting…'}[abState]||abState;
  content.innerHTML=`<div class="welcome"><div><h2>Settings & Backup <span class="tag">v${APP_VERSION}</span></h2><p>Storage, automatic backups, manual backup and restore.</p></div></div>
  <div class="grid grid2" style="align-items:start"><div class="card"><h3 class="paneltitle">Automatic backups to a folder</h3>

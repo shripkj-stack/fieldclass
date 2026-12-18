@@ -11,4 +11,4 @@ function fcThemeCardHTML(){const p=fcThemePref(),o=[['light','☀️ Light'],['d
 (function fcThemeInit(){fcThemeApply();try{const mq=matchMedia('(prefers-color-scheme: dark)');const f=()=>{if(fcThemePref()==='system')fcThemeApply()};mq.addEventListener?mq.addEventListener('change',f):mq.addListener(f)}catch(e){}})();
 
 
-function settings(){settingsBase();safetyCardFill()}
+function settings(){settingsBase();safetyCardFill();fcStep('fcSampleSettingsCard');fcStep('pfSettingsCard');fcStep('fcEraseSettingsButton');fcStep('fcProtSettingsCard')}

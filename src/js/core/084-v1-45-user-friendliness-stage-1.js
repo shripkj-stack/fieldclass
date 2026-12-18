@@ -17,9 +17,9 @@ function fcMarkPlaceholders(root){(root||document).querySelectorAll('textarea[pl
 function fcIsSampleProject(p){return /^Example: /.test(p.title||'')&&/Sample project/.test(p.description||'')}
 function fcIsSampleDataset(d){return /^Demo: /.test(d.name||'')}
 function fcHasUserData(){const S=state||{};return (S.projects||[]).some(p=>!fcIsSampleProject(p))||(S.datasets||[]).some(d=>!fcIsSampleDataset(d))||['literature','metaStudies','questions','courses'].some(k=>(S[k]||[]).length>0)}
-function abRenderBar(){abRenderBarV144();const bar=document.getElementById('bkBar');if(bar&&abState!=='on'&&abState!=='paused'&&/^💾/.test(bar.textContent.trim())&&!fcHasUserData()){bar.className='';bar.innerHTML=''}}
+function abRenderBar(){abRenderBarV144();const bar=document.getElementById('bkBar');if(bar&&abState!=='on'&&abState!=='paused'&&/^💾/.test(bar.textContent.trim())&&!fcHasUserData()){bar.className='';bar.innerHTML=''};fcStep('fcFirmerBackupBar')/* v1.57 */}
 function fcWelcomeDone(){state.welcomeDone=true;save();home()}
-function home(){homeV144();const w=content.querySelector('.welcome');if(!w)return;const h=w.querySelector('h2'),p=w.querySelector('p'),first=!state.welcomeDone;
+function homeV145(){homeV144();const w=content.querySelector('.welcome');if(!w)return;const h=w.querySelector('h2'),p=w.querySelector('p'),first=!state.welcomeDone;
  if(h)h.textContent=first?'Welcome to FieldClass 👋':'Welcome back! 👋';
  if(p)p.innerHTML=`Your workspace for biology research and teaching. Everything runs on this computer — no internet or account needed.<br><span style="font-size:13px">New: <a href="#" onclick="helpOpen('videos');return false">video tutorials</a> — ten short videos that show FieldClass step by step.</span>`;
  if(!first)return;
@@ -30,3 +30,4 @@ function home(){homeV144();const w=content.querySelector('.welcome');if(!w)retur
  <button class="fctile" onclick="UG_TRY.ttest()"><b>▶ See an example</b><span>Open a t-test with example data and read the result.</span></button>
  <button class="fctile" onclick="fcLoadSample()"><b>🧪 Explore a sample workspace</b><span>Fill every module with a demo review, dataset, course and questions. Remove it in one click.</span></button></div>
  <p class="muted" style="font-size:12px;margin:10px 0 0">Help is always one click away (<b>📖 Help</b>, top right). New to FieldClass? <a href="${FC_VIDEOS[0].url}" target="_blank" rel="noopener">▶ Watch the 3-minute overview</a> (YouTube; needs internet).</p></div>`)}
+function home(){homeV145();fcStep('fcSampleHomeNotice');fcStep('pfHomeGreeting');fcStep('fcRecoverEnsure')}

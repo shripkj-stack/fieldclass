@@ -27,36 +27,58 @@ the browser runs the scripts in manifest order. Python 3 is all that is needed.
 | `src/data/` | `r-reference.json` (the R reference values for the Validation page) and `r-reference-script.json` (the R script that computes them, as a JSON string). Both are copies of `validation/`; update them with `python tools/build.py --sync`. |
 | `src/vendor/` | Bundled third-party engines (PDF.js, pdf-lib, SheetJS, OpenJPEG, Little CMS, JBIG2) as base64 — not edited by hand; see `THIRD_PARTY_NOTICES.md` and the component updater in Settings. |
 
-## Layers: replacing and wrapping functions
+## One definition per function
 
-FieldClass grew release by release, and a later file can change an earlier function in two ways:
+Until version 1.58 FieldClass grew in layers: a later file replaced an earlier function, or wrapped it
+(`window.name = function () { … old.apply(…) … }`), so one function could have up to five versions in different files.
+Version 1.59 folded all of them: **every function is now defined exactly once**, and `python tools/where.py --check`
+(run by GitHub Actions) fails if a second definition or a wrapper appears.
 
-- **Replace:** declare `function name(…)` again in a later script. The later declaration is used from then on.
-- **Wrap:** keep the earlier version and add to it:
-  ```js
-  try { const _old = name; window.name = function () { const r = _old.apply(this, arguments); /* extra work */ return r } } catch (e) {}
-  ```
+### Adding to an existing function
 
-Before changing a function, find every layer:
+When a new feature needs to add something to an earlier function — a card in Settings, a step when the sample
+workspace loads, a button in the dataset editor — write the addition as its own function in the feature's file and
+add one line that calls it to the earlier function:
 
-```bash
-python tools/where.py datasetEditor     # each definition and wrapper, the one in use marked →
-python tools/where.py --redefined       # all names defined or wrapped more than once
+```js
+// src/js/core/061-…js — the function lists its steps, in the order they run
+function settings(){settingsBase();safetyCardFill();fcStep('fcSampleSettingsCard');fcStep('pfSettingsCard');
+  fcStep('fcEraseSettingsButton');fcStep('fcProtSettingsCard')}
+
+// src/js/later/09-v1-57-data-safety/002-…js — the step lives with its feature
+async function fcProtSettingsCard(){ … }
 ```
 
-When you change behaviour, prefer editing the definition that is in use, or add a wrapper in the newest layer;
-do not edit a definition that a later layer replaces (your change would never run).
+`fcStep(name, ...args)` (in `src/js/core/000-start.js`) calls the named function if it exists, logs any error without
+stopping the page, and returns the step's result, so a step can also return a value
+(`return [...own, ...(fcStep('t153Resources') || [])]`) or change one (`h = fcStep('grResRowTools', m, h) ?? h`).
+Where a function returns early, its main part is kept under a versioned name (`homeV145`, `abBackupNowV144`,
+`fcRestoreFileV139`…) and the function itself is a short list: main part, then steps.
+
+To find a function and see which steps it runs:
+
+```bash
+python tools/where.py datasetEditor     # where it is defined
+grep -rn "fcStep('dvDatasetButton'" src  # which function runs a step
+```
+
+### Start-up
+
+The page is drawn only when every part of `fieldclass.html` has loaded (`bootStorage` waits for `DOMContentLoaded`),
+so no page is ever drawn by a half-loaded app. `tests/features/startup.spec.mjs` checks this on a computer slowed down
+eightfold.
 
 ## Adding a feature
 
 1. Create a folder `src/js/later/NN-vX-YY-short-name/` with your script file(s), and add them to `tools/manifest.txt`
-   together with the `<script>` and `</script>` page pieces (copy the pattern of the previous release).
+   together with the `<script>` and `</script>` page pieces (copy the pattern of the previous release). To add to an
+   existing function, use a step (above) — never a second definition or a wrapper.
 2. Register a new page as the existing pages do (the `pages` breadcrumbs, the sidebar groups, `go()`), keep it offline
    (the Content Security Policy blocks network access anyway), escape every user-supplied text with `esc()`,
    and give dialogs and charts accessible names.
 3. New calculations need R reference cases: add them to `validation/fieldclass_reference.R`, regenerate
    `validation/fieldclass_reference.json` in R, run `python tools/build.py --sync`, and route the case ids to your
-   code in `valCompute` (see the data-visualisation layer for an example with the `dv_` prefix).
+   code in `valCompute` (see its first lines, for example the `dv_` prefix of data visualisation).
 4. Add a feature test in `tests/features/` (see below) that would fail if the feature broke.
 5. Update the user guide (`UG` chapters in `src/js/core/049-…` and `docs/USER_GUIDE.md`) and `CHANGELOG.md`.
 
@@ -64,6 +86,7 @@ do not edit a definition that a later layer replaces (your change would never ru
 
 ```bash
 python tools/build.py --check
+python tools/where.py --check
 cd tests && npm install && npx playwright install chromium && npm test
 ```
 
@@ -87,6 +110,8 @@ download on the workflow run.
 | `data-visualisation.spec.mjs` | every chart type, awkward data, HTML in names |
 | `teaching-studio.spec.mjs` | every Teaching Studio tab on a desktop and a phone; diagram export |
 | `pages.spec.mjs` | every page and tab on a desktop, a phone and in dark mode — no "NaN"/"undefined", nothing wider than the window — pressing every *Use example* button and the main Run button after it |
+| `extension-steps.spec.mjs` | every step that a feature adds to an earlier function (Settings cards, Home, sample workspace, resource library, lectures in the schedule, profile in outputs, storage information…) still runs |
+| `startup.spec.mjs` | on a computer slowed eightfold, Home is complete after opening and nothing fails while loading |
 | `html-injection.spec.mjs` | a workspace with HTML in every field runs none of it, on any page, tab, quiz code or dialog |
 | `accessibility.spec.mjs` | axe-core WCAG 2.1 A/AA on every page, tab, chart type and the main dialogs, light and dark |
 

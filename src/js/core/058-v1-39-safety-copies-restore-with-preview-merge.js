@@ -9,14 +9,13 @@ async function safetyGet(id){try{const j=await idbGet('safety:'+id);return j?JSO
 async function safetyRestore(id,ask=true){const L=await safetyList(),e=L.find(x=>x.id===id);if(!e)return;if(ask&&!await appConfirm(`Put the workspace back to the safety copy made ${new Date(e.at).toLocaleString()} (${e.label})?\nThe current workspace is kept as a new safety copy first.`,{title:'Restore safety copy',ok:'Restore'}))return;
  const s=await safetyGet(id);if(!s){appAlert('This safety copy could not be read.');return}await safetySave('Before going back to the copy of '+new Date(e.at).toLocaleString());state=s;normalizeState(false);save();currentDataset=null;go(current==='settings'?'settings':'home');appNotice('Workspace put back to the safety copy.')}
 async function safetyDownload(id){const s=await safetyGet(id);if(!s){appAlert('This safety copy could not be read.');return}const e=(await safetyList()).find(x=>x.id===id)||{at:Date.now()};download(JSON.stringify({app:'FieldClass',version:s.appVersion||APP_VERSION,exported:new Date(e.at).toISOString(),note:'Safety copy: '+(e.label||''),state:s},null,2),'fieldclass_safety_copy_'+fcDay(e.at)+'.json','application/json')}
-async function safetyCardFill(){const box=document.getElementById('safetyList');if(!box)return;const L=await safetyList();
- box.innerHTML=L.length?L.map(e=>`<div class="listrow" style="gap:10px;align-items:center"><span style="flex:1;min-width:0">${esc(e.label)}<span class="muted" style="display:block;font-size:11.5px">${esc(new Date(e.at).toLocaleString())} · ${(e.bytes/1048576).toFixed(e.bytes<1048576?2:1)} MB · v${esc(e.ver||'')}</span></span><button class="small" onclick="safetyRestore('${e.id}')">Restore</button><button class="secondary small" onclick="safetyDownload('${e.id}')">Download</button></div>`).join(''):'<div class="muted" style="font-size:13px">None yet. A copy of the workspace is kept here automatically before every restore, merge or reset (the last '+SAFETY_KEEP+').</div>'}
+/* safetyCardFill() is defined in src/js/later/07-v1-55-1-safeguards (v1.59 removed an older version that was replaced there) */
 /* ---- compare a backup with the current workspace ---- */
 function stItemKey(x){return x&&typeof x==='object'&&x.id!==undefined&&x.id!==null?'id:'+String(x.id):'json:'+JSON.stringify(x)}
 function stCompare(inc){const keys=[...new Set([...Object.keys(inc),...Object.keys(state)])].filter(k=>Array.isArray(inc[k])&&!k.startsWith('_'));
  return keys.map(k=>{const cur=Array.isArray(state[k])?state[k]:[],map=new Map(cur.map(x=>[stItemKey(x),x]));let add=0,same=0,diff=0;inc[k].forEach(x=>{const y=map.get(stItemKey(x));if(y===undefined)add++;else if(JSON.stringify(y)===JSON.stringify(x))same++;else diff++});return {k,inc:inc[k].length,cur:cur.length,add,same,diff}}).filter(r=>r.inc||r.cur)}
 let FC_MERGE=null;
-async function fcRestoreFile(f,input){if(!f)return;let text;try{text=await f.text()}catch(e){fcErr('The file could not be read.',e);return}finally{if(input)input.value=''}
+async function fcRestoreFileV139(f,input){if(!f)return;let text;try{text=await f.text()}catch(e){fcErr('The file could not be read.',e);return}finally{if(input)input.value=''}
  let parsed;try{parsed=JSON.parse(text)}catch(e){appAlert('This is not a FieldClass backup (the file is not valid JSON).','Restore backup');return}
  const inc=parsed&&parsed.state?parsed.state:parsed;if(!inc||typeof inc!=='object'||!Array.isArray(inc.datasets)){appAlert('This file is not a FieldClass workspace backup.','Restore backup');return}
  const dmg=fcDamagedCount(inc);if(dmg)fcDropDamaged(inc);
@@ -25,6 +24,11 @@ async function fcRestoreFile(f,input){if(!f)return;let text;try{text=await f.tex
  const choice=await appDialog({title:'Restore backup',wide:true,html:`<div style="white-space:normal"><p style="margin:0 0 8px"><b>${esc(f.name)}</b> · FieldClass v${esc(ver)} · saved ${esc(when)}</p><div class="tablewrap" style="max-height:300px"><table class="fccmp"><thead><tr><th>Contents</th><th>Now</th><th>In backup</th><th>New</th><th>Different</th></tr></thead><tbody>${rows}</tbody></table></div>
  ${dmg?`<div class="notice warn" style="margin:10px 0 0">${dmg===1?'1 entry in this backup is':dmg+' entries in this backup are'} damaged (empty or not a record) and will be left out.</div>`:''}<p style="margin:10px 0 0;font-size:13px"><b>Replace</b> makes the workspace exactly the backup. <b>Merge</b> adds what is new in the backup and keeps your current work. Either way a safety copy of the current workspace is kept first (Settings → Safety copies), so you can go back.</p></div>`,buttons:[{label:'Cancel',value:null,cancel:true},{label:'Merge…',value:'merge'},{label:'Replace everything',value:'replace',primary:true}]});
  if(choice==='replace')return fcRestoreReplace(inc,f.name);if(choice==='merge')return fcMergeDialog(inc,cmp,f.name)}
+/* Restore a backup file: a password-protected backup is unlocked first (v1.57), a file of attached files only is
+   imported by the resource library (v1.52), and everything else is a workspace backup (v1.39). */
+async function fcRestoreFile(f,input){if(f){const u=await fcStep('fcUnsealForRestore',f,input);if(u===null)return;if(u&&u!==f){f=u;input=null}
+ if(await fcStep('t152RestoreAttachmentsFile',f,input))return}
+ return fcRestoreFileV139(f,input)}
 async function fcRestoreReplace(inc,name){const sc=await safetySave('Before restoring '+name);if(!sc&&!await appConfirm('A safety copy could not be kept in this browser. Replace the workspace anyway?\n(Choose Cancel, then “Download backup”, to keep a copy first.)',{title:'No safety copy',ok:'Replace anyway',danger:true}))return;
  state=JSON.parse(JSON.stringify(inc));normalizeState(false);save();currentDataset=null;go('home');fcUndoToast(sc,'Backup restored')}
 async function fcMergeDialog(inc,cmp,name){const cand=cmp.filter(r=>r.add||r.diff);if(!cand.length){appAlert('Everything in this backup is already in the workspace — nothing to merge.','Merge backup');return}
@@ -42,5 +46,6 @@ function restore(e){fcRestoreFile(e.target.files&&e.target.files[0],e.target)}
 function v10ImportBackup(e){fcRestoreFile(e.target.files&&e.target.files[0],e.target)}
 async function clearData(){if(!await appConfirm('Reset all workspace data?\nEverything in this browser is cleared. A safety copy is kept first (Settings → Safety copies), but downloading a backup is still recommended.',{title:'Reset workspace',ok:'Reset everything',danger:true}))return;
  const sc=await safetySave('Before resetting the workspace');if(!sc&&!await appConfirm('A safety copy could not be kept in this browser. Reset anyway? This cannot be undone.',{title:'No safety copy',ok:'Reset anyway',danger:true}))return;
- state={};normalizeState(false);save();currentDataset=null;go('home');fcUndoToast(sc,'Workspace reset')}
+ state={};normalizeState(false);save();currentDataset=null;go('home');fcUndoToast(sc,'Workspace reset');
+ setTimeout(()=>fcStep('t152FileSweep'),800)/* attached files no longer needed (v1.55.1) */}
 

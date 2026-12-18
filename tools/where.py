@@ -3,11 +3,13 @@
 
   python tools/where.py datasetEditor
   python tools/where.py --redefined        list every name defined or wrapped more than once
+  python tools/where.py --check            fail if any name is (used by GitHub Actions)
 
-FieldClass grew in layers: a later file may replace a function (a new `function name(...)`)
-or wrap it (`const _x = name; window.name = function(...) { ... _x(...) ... }`). The browser
-runs the files in the order of tools/manifest.txt, so the LAST entry printed is the one in use,
-and wrappers call the entry before them.
+Until v1.58 FieldClass grew in layers: a later file could replace a function (a new
+`function name(...)`) or wrap it (`window.name = function(...) { ... }`). Version 1.59 folded
+every such layer into one definition. When a later feature needs to add to an earlier function,
+write the addition as its own function in the feature's file and call it from the earlier
+function with fcStep('name', ...args) — see docs/DEVELOPING.md. --check keeps it that way.
 """
 import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,7 +27,17 @@ def entries(name=None):
             yield nm, p, line, 'replaces' if m.group(1) else 'wraps or replaces (window.' + nm + ' = …)'
 if __name__ == '__main__':
     if len(sys.argv) < 2: sys.exit(__doc__)
-    if sys.argv[1] == '--redefined':
+    if sys.argv[1] == '--check':
+        from collections import Counter
+        c = Counter(n for n, *_ in entries())
+        bad = sorted(n for n, k in c.items() if k > 1)
+        if bad:
+            for n in bad:
+                print(f'{n} is defined or wrapped more than once:')
+                for _, p, line, kind in entries(n): print(f'    {p}:{line}')
+            sys.exit('Fold these into one definition (see docs/DEVELOPING.md, "Adding to an existing function").')
+        print('Every function is defined once.')
+    elif sys.argv[1] == '--redefined':
         from collections import Counter
         c = Counter(n for n, *_ in entries())
         for n, k in sorted(c.items(), key=lambda x: (-x[1], x[0])):

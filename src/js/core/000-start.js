@@ -1,5 +1,10 @@
 
-const APP_VERSION='1.58';
+const APP_VERSION='1.59';
+/* v1.59: fcStep(name, ...args) runs a step that a later part of this file adds to a function — for example the
+   profile card that settings() shows. Each function now lists its steps in one place; a step that has not been
+   loaded yet is skipped, and an error in one step is logged without stopping the page. Returns the step's result
+   (for an async step, a promise that never rejects). */
+function fcStep(name,...args){const f=window[name];if(typeof f!=='function')return undefined;try{const r=f(...args);return r&&typeof r.then==='function'?r.catch(e=>{console.warn('FieldClass step '+name,e)}):r}catch(e){console.warn('FieldClass step '+name,e);return undefined}}
 /* v1.46: video tutorials (defined early: the Home page uses them on first render) */
 const FC_PLAYLIST='https://www.youtube.com/playlist?list=PLO2b0mnKBkYE';
 const FC_VIDEOS=[
