@@ -8,28 +8,29 @@ on:
 
 jobs:
   validate:
-    name: Build check and R validation
+    name: Source checks and R validation
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Check that fieldclass.html is built from src/
         run: python3 tools/build.py --check
-      - name: Check that every function is defined once
-        run: python3 tools/where.py --check
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install Playwright and Chromium
+      - name: Install test tools and Chromium
         working-directory: tests
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
-      - name: Run validation suite and page check
+      - name: "Source rules: one definition per function, separate engines, colour tokens, third-party records; R validation in Node"
+        working-directory: tests
+        run: npm run checks
+      - name: R validation and page check in the browser
         working-directory: tests
         run: npm run validate
 
   features:
-    name: Feature tests (browser)
+    name: Feature tests (Chromium)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -43,11 +44,37 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Run feature tests
         working-directory: tests
-        run: npm run features
+        run: npx playwright test --project=chromium
       - name: Keep the test report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: feature-test-report
+          name: feature-test-report-chromium
+          path: tests/playwright-report/
+          retention-days: 14
+
+  other-browsers:
+    name: Feature tests (Firefox and Safari's WebKit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright, Firefox and WebKit
+        working-directory: tests
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps firefox webkit
+      - name: Run the tests that do not need Chromium
+        working-directory: tests
+        env:
+          FC_BROWSERS: all
+        run: npx playwright test --project=firefox --project=webkit
+      - name: Keep the test report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: feature-test-report-firefox-webkit
           path: tests/playwright-report/
           retention-days: 14

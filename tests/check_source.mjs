@@ -7,8 +7,11 @@
 // 3. Colours come from the design tokens (v1.60): a colour typed into a style="…" attribute in the interface code must
 //    use var(--token) from src/css/main.css. The count left (export templates and charts, whose files need fixed
 //    colours) may only go down: lower MAX_TYPED_COLOURS when you remove some.
+// 4. Embedded third-party code is recorded (v1.60): every file in src/vendor/ must match its version and SHA-256 in
+//    tools/vendor.json, so a library cannot change without its record (see src/vendor/README.md).
 // Exit code 1 if a rule is broken.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import crypto from 'node:crypto';
 import * as acorn from 'acorn'; import * as walk from 'acorn-walk';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const files = fs.readFileSync(path.join(ROOT, 'tools/manifest.txt'), 'utf8').split('\n').map(s => s.trim()).filter(s => s.endsWith('.js'));
@@ -56,7 +59,15 @@ const MAX_TYPED_COLOURS = 58;
 let typed = 0;
 for (const f of files) { const src = fs.readFileSync(path.join(ROOT, f), 'utf8'); for (const m of src.matchAll(/style="([^"]*)"/g)) typed += (m[1].match(/#[0-9a-fA-F]{3,6}\b/g) || []).length; }
 if (typed > MAX_TYPED_COLOURS) problems.push(`${typed} colours are typed into style="…" attributes (at most ${MAX_TYPED_COLOURS}): use var(--…) tokens from src/css/main.css`);
+// ---- rule 4: vendor records ----
+const vendor = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/vendor.json'), 'utf8'));
+for (const f of fs.readdirSync(path.join(ROOT, 'src/vendor')).filter(f => f !== 'README.md')) {
+  const rec = vendor.find(v => v.file === 'src/vendor/' + f), buf = fs.readFileSync(path.join(ROOT, 'src/vendor', f));
+  if (!rec) problems.push(`src/vendor/${f} has no record in tools/vendor.json`);
+  else if (crypto.createHash('sha256').update(buf).digest('hex') !== rec.sha256) problems.push(`src/vendor/${f} changed: update its version, bytes and sha256 in tools/vendor.json`);
+}
 if (problems.length) { problems.forEach(p => console.log(p)); console.log(`\n${problems.length} problem(s). Fold a second definition into a step (fcStep); move engine code that needs the page into the file beside engine/, or pass what it needs as arguments.`); process.exit(1); }
 console.log(`Every function is defined once (${Object.keys(defs).length} functions).`);
 console.log(`Colours typed into style attributes: ${typed} (limit ${MAX_TYPED_COLOURS}).`);
+console.log(`Third-party files match their records: ${vendor.length} in tools/vendor.json.`);
 console.log(`Engines are separate: ${engines.length} files, ${engineNames.size} functions and constants use nothing outside engine/.`);

@@ -1,0 +1,72 @@
+[
+ {
+  "file": "src/vendor/blob-pdfjs.b64",
+  "name": "pdf.js (Mozilla) — display library",
+  "npm": "pdfjs-dist",
+  "version": "6.5.438",
+  "licence": "Apache-2.0",
+  "used_for": "Reads and shows PDFs (Document Studio)",
+  "bytes": 208032,
+  "sha256": "297910d117777fed6e368c02b3fc0d6758431496e880f38a236c222eeaffee08"
+ },
+ {
+  "file": "src/vendor/blob-pdfworker.b64",
+  "name": "pdf.js (Mozilla) — worker",
+  "npm": "pdfjs-dist",
+  "version": "6.5.438",
+  "licence": "Apache-2.0",
+  "used_for": "Parses PDFs in the background",
+  "bytes": 527548,
+  "sha256": "03adcb8bca12c4758d1e634d08caaafc56817711a648ebe3ea02ce7a563061c2"
+ },
+ {
+  "file": "src/vendor/blob-openjpeg.b64",
+  "name": "OpenJPEG decoder (WebAssembly)",
+  "npm": "pdfjs-dist (wasm/)",
+  "version": "6.5.438",
+  "licence": "see the pdfjs-dist package",
+  "used_for": "JPEG 2000 images inside PDFs",
+  "bytes": 94324,
+  "sha256": "92a0fedbf3ab246fa564ea666d830c8d4899f32399bf52a94c515daf45ca41d0"
+ },
+ {
+  "file": "src/vendor/blob-qcms.b64",
+  "name": "qcms colour management (WebAssembly)",
+  "npm": "pdfjs-dist (wasm/)",
+  "version": "6.5.438",
+  "licence": "see the pdfjs-dist package",
+  "used_for": "ICC colour profiles inside PDFs",
+  "bytes": 47444,
+  "sha256": "6d5b5776d36bd5004a67b822d1bdb9692cb8a3a2c74e45d0be8d5eb87e7396db"
+ },
+ {
+  "file": "src/vendor/blob-jbig2.b64",
+  "name": "JBIG2 decoder (WebAssembly)",
+  "npm": "pdfjs-dist (wasm/)",
+  "version": "6.5.438",
+  "licence": "see the pdfjs-dist package",
+  "used_for": "JBIG2 scanned images inside PDFs",
+  "bytes": 54900,
+  "sha256": "dfd32cfc9737c4c562c7005215488b70179d4129c2eccaa10748f4c8e14393e3"
+ },
+ {
+  "file": "src/vendor/blob-pdflib.b64",
+  "name": "pdf-lib",
+  "npm": "pdf-lib",
+  "version": "1.17.1",
+  "licence": "MIT",
+  "used_for": "Creates and edits PDFs (Document Studio)",
+  "bytes": 277796,
+  "sha256": "4985be1994185de436054fddf8beecdde64603c649063aef5b2f09566895e4f2"
+ },
+ {
+  "file": "src/vendor/blob-sheetjs.b64",
+  "name": "SheetJS Community Edition",
+  "npm": "@e965/xlsx",
+  "version": "0.20.3",
+  "licence": "Apache-2.0",
+  "used_for": "Excel import and export",
+  "bytes": 450584,
+  "sha256": "2bc3fa0e90fd5e7244216418a585b7b25df8a5ef8b744a34b87251303c9472d4"
+ }
+]

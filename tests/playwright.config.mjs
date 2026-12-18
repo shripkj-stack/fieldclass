@@ -29,5 +29,9 @@ export default defineConfig({
     stdout: 'ignore',
     stderr: 'ignore',
   },
-  projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
+  // Chromium runs every test. With FC_BROWSERS=all, Firefox and WebKit (Safari's engine) also run the tests that do not
+  // need Chromium-only features (folder access, the CPU slow-down, host mapping); GitHub Actions does this in its own job.
+  projects: [{ name: 'chromium', use: { browserName: 'chromium' } },
+    ...(process.env.FC_BROWSERS === 'all' ? ['firefox', 'webkit'].map(b => ({ name: b, use: { browserName: b, launchOptions: {} },
+      testMatch: /(workspace|workspace-schema|backup-protection|messages|data-visualisation|teaching-studio|html-injection|profile|safeguards|extension-steps)\.spec\.mjs$/ })) : [])],
 });

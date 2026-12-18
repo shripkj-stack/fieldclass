@@ -14,7 +14,9 @@ const EVIL = async () => {
 for (const [label, url, args] of [['opened as a file', FILE_URL, []],
   ['served from another computer over http', 'http://college.example:8771/fieldclass.html', ['--host-resolver-rules=MAP college.example 127.0.0.1']]]) {
   test(`attached HTML and SVG are downloaded, not opened (${label})`, async ({ browserName, playwright }) => {
-    const browser = await playwright[browserName].launch({ ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}), args });
+    test.skip(args.length > 0 && browserName !== 'chromium', 'host mapping needs Chromium');
+    const exe = browserName === 'chromium' && process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {};
+    const browser = await playwright[browserName].launch({ ...exe, args });
     const ctx = await browser.newContext({ acceptDownloads: true }), page = await ctx.newPage();
     const errors = watch(page).filter(() => false); // network to college.example is the app itself
     page.on('pageerror', e => errors.push(String(e)));
