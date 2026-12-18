@@ -21,18 +21,17 @@ the browser runs the scripts in manifest order. Python 3 is all that is needed.
 |---|---|
 | `src/page/` | The HTML around the scripts and styles: `<head>`, the app shell (sidebar, top bar), and the tags that open and close each script. |
 | `src/css/` | `main.css` (layout and components) and `dark.css` (dark mode). Later features add their own CSS from JavaScript. |
-| `src/js/00-theme-before-paint.js` | Applies dark mode before the page is drawn. |
-| `src/js/core/` | The main script, one file per feature, numbered in load order (`064-v1-40-biology-toolkit-dose-response-lc50-ld50.js`). The version in the name is the release that added it. |
-| `src/js/later/` | Later scripts, one folder per release (`08-v1-56-data-visualisation/`). They run after the core and may replace or wrap earlier functions. |
+| `src/js/<topic>/` | The scripts, in ten topic folders (`platform`, `research`, `meta-analysis`, `statistics`, `biology`, `data`, `dataviz`, `teaching`, `documents`, `validation`; see `src/js/README.md`). File names start with their place in the build order. |
+| `src/js/<topic>/engine/` | Calculations only: functions and constants that use neither the page nor the workspace (v1.60). |
 | `src/data/` | `r-reference.json` (the R reference values for the Validation page) and `r-reference-script.json` (the R script that computes them, as a JSON string). Both are copies of `validation/`; update them with `python tools/build.py --sync`. |
-| `src/vendor/` | Bundled third-party engines (PDF.js, pdf-lib, SheetJS, OpenJPEG, Little CMS, JBIG2) as base64 — not edited by hand; see `THIRD_PARTY_NOTICES.md` and the component updater in Settings. |
+| `src/vendor/` | Bundled third-party engines (PDF.js, pdf-lib, SheetJS, OpenJPEG, Little CMS, JBIG2) as base64 — not edited by hand; each is recorded (version, licence, SHA-256) in `tools/vendor.json`, see `src/vendor/README.md`. |
 
 ## One definition per function
 
 Until version 1.58 FieldClass grew in layers: a later file replaced an earlier function, or wrapped it
 (`window.name = function () { … old.apply(…) … }`), so one function could have up to five versions in different files.
-Version 1.59 folded all of them: **every function is now defined exactly once**, and `python tools/where.py --check`
-(run by GitHub Actions) fails if a second definition or a wrapper appears.
+Versions 1.59 and 1.60 folded all of them: **every function is now defined exactly once**, and `cd tests && npm run checks`
+(run by GitHub Actions) fails if a second definition, a wrapper or a reassignment (`name = function…`) appears.
 
 ### Adding to an existing function
 
@@ -41,15 +40,15 @@ workspace loads, a button in the dataset editor — write the addition as its ow
 add one line that calls it to the earlier function:
 
 ```js
-// src/js/core/061-…js — the function lists its steps, in the order they run
-function settings(){settingsBase();safetyCardFill();fcStep('fcSampleSettingsCard');fcStep('pfSettingsCard');
-  fcStep('fcEraseSettingsButton');fcStep('fcProtSettingsCard')}
+// src/js/platform/061-…js — the function lists its steps, in the order they run
+function settings(){settingsBase();safetyCardFill();compSettingsPanel();installSettingsCard();fcStep('fcSampleSettingsCard');
+  fcStep('pfSettingsCard');fcStep('fcEraseSettingsButton');fcStep('fcProtSettingsCard')}
 
-// src/js/later/09-v1-57-data-safety/002-…js — the step lives with its feature
+// src/js/platform/1092-backup-status-recovery.js — the step lives with its feature
 async function fcProtSettingsCard(){ … }
 ```
 
-`fcStep(name, ...args)` (in `src/js/core/000-start.js`) calls the named function if it exists, logs any error without
+`fcStep(name, ...args)` (in `src/js/platform/000-start.js`) calls the named function if it exists, logs any error without
 stopping the page, and returns the step's result, so a step can also return a value
 (`return [...own, ...(fcStep('t153Resources') || [])]`) or change one (`h = fcStep('grResRowTools', m, h) ?? h`).
 Where a function returns early, its main part is kept under a versioned name (`homeV145`, `abBackupNowV144`,
@@ -62,6 +61,42 @@ python tools/where.py datasetEditor     # where it is defined
 grep -rn "fcStep('dvDatasetButton'" src  # which function runs a step
 ```
 
+## Calculations are separate from the page
+
+Each topic folder has an `engine/` subfolder holding its calculations: functions and constants that use neither the
+page (`document`, dialogs, `content`…) nor the workspace (`state`, `save`…), only JavaScript and other engine files.
+`npm run checks` fails if an engine file reaches outside, and then runs the whole R validation in Node from the engine
+files alone (`tests/validate_node.mjs`) — so a calculation can be tested without a browser. When a calculation needs
+something from the page, pass it in as an argument.
+
+## The workspace
+
+`src/js/platform/engine/000a-workspace-schema.js` lists **every kind of record** FieldClass keeps (`FC_WORKSPACE`): its
+shape (list, record, settings or value), its label, and whether it counts as the user's own work. Loading, restoring and
+merging repair anything of the wrong shape (`fcWsRepair`) and say so; the restore preview's labels and the backup
+status both come from this list. **A new kind of record must be added there** — a test fails if the app writes a key that
+is not listed. New code can change a kind of record and save in one step with `fcUpdate('tasks', list => { … })`.
+
+## Messages, dialogs and errors
+
+Use the shared helpers in `src/js/platform/028-v1-11-in-app-dialogs-and-forms-replacing-browser-prompt.js`:
+`appAlert`, `appConfirm`, `appChoice`, `appCopyBox`, `appDialog` for messages that need an answer; `fcToast(msg, {kind,
+actions})` for short notes (`appNotice`, `tToast` and `trashToast` are shorthands); `openForm` and `t152Modal` for forms
+and custom dialogs, both drawn by `fcModalShell` with one announced error line; `fcErr(msg, error)` for errors the code
+expects. Any other error is caught by a safety net that shows a short note with copyable details instead of a broken page.
+
+## Colours and sizes
+
+Use the design tokens at the top of `src/css/main.css` — `var(--warn-text)`, `var(--surface-2)`, `var(--radius)`… — or
+the classes `notice ok | warn | err` and `tone-ok | tone-warn | tone-danger | tone-muted`; each token has its dark-mode
+value in `dark.css`. `npm run checks` fails if colours typed into `style="…"` attributes increase (the few left are in
+exported files and charts, which need fixed colours).
+
+## Third-party code
+
+The libraries embedded in `src/vendor/` are listed with version, licence and SHA-256 in `tools/vendor.json`
+(`src/vendor/README.md`); `npm run checks` fails if one changes without its record.
+
 ### Start-up
 
 The page is drawn only when every part of `fieldclass.html` has loaded (`bootStorage` waits for `DOMContentLoaded`),
@@ -70,8 +105,8 @@ eightfold.
 
 ## Adding a feature
 
-1. Create a folder `src/js/later/NN-vX-YY-short-name/` with your script file(s), and add them to `tools/manifest.txt`
-   together with the `<script>` and `</script>` page pieces (copy the pattern of the previous release). To add to an
+1. Put your script file(s) in the topic folder they belong to — calculations in its `engine/` subfolder — and add them
+   to `tools/manifest.txt` (a new release's files go in a new `<script>` block at the end; copy the previous release). To add to an
    existing function, use a step (above) — never a second definition or a wrapper.
 2. Register a new page as the existing pages do (the `pages` breadcrumbs, the sidebar groups, `go()`), keep it offline
    (the Content Security Policy blocks network access anyway), escape every user-supplied text with `esc()`,
@@ -80,20 +115,23 @@ eightfold.
    `validation/fieldclass_reference.json` in R, run `python tools/build.py --sync`, and route the case ids to your
    code in `valCompute` (see its first lines, for example the `dv_` prefix of data visualisation).
 4. Add a feature test in `tests/features/` (see below) that would fail if the feature broke.
-5. Update the user guide (`UG` chapters in `src/js/core/049-…` and `docs/USER_GUIDE.md`) and `CHANGELOG.md`.
+5. Update the user guide (`UG` chapters in `src/js/platform/049-…` and `docs/USER_GUIDE.md`) and `CHANGELOG.md`.
 
 ## Checks before a pull request
 
 ```bash
 python tools/build.py --check
-python tools/where.py --check
 cd tests && npm install && npx playwright install chromium && npm test
 ```
 
-`npm test` runs both sets of checks below. GitHub Actions runs them on every push to `main` and every pull
-request, as two jobs; the feature tests' report (with a screenshot and a trace of any failure) is kept as a
-download on the workflow run.
+`npm test` runs the three sets of checks below. GitHub Actions runs them on every push to `main` and every pull
+request, as three jobs — source checks and validation, the feature tests in Chromium, and the portable feature tests in
+Firefox and WebKit (Safari's engine); the feature tests' reports (with a screenshot and a trace of any failure) are kept
+as downloads on the workflow run.
 
+- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`) checks the source rules — one definition
+  per function, separate engines, colour tokens, third-party records — and runs the R validation in Node from the
+  engine files alone.
 - **`npm run validate`** (`tests/run_validation.mjs`) runs every R reference case inside the app, opens every page
   and checks the example data.
 - **`npm run features`** runs the browser tests in `tests/features/` with Playwright Test (about 3 minutes on two
@@ -114,6 +152,13 @@ download on the workflow run.
 | `startup.spec.mjs` | on a computer slowed eightfold, Home is complete after opening and nothing fails while loading |
 | `html-injection.spec.mjs` | a workspace with HTML in every field runs none of it, on any page, tab, quiz code or dialog |
 | `accessibility.spec.mjs` | axe-core WCAG 2.1 A/AA on every page, tab, chart type and the main dialogs, light and dark |
+| `messages.spec.mjs` | toasts with Undo after a delete and a reset, form errors announced, the safety net for unexpected errors |
+| `workspace-schema.spec.mjs` | every key the app writes is in `FC_WORKSPACE`; a damaged backup is repaired on restore; `fcUpdate` |
+
+Set `FC_BROWSERS=all` to run the portable tests in Firefox and WebKit as well (`npx playwright install firefox webkit` first).
+
+**Release gate.** In the repository's settings, protect the `main` branch so that changes are accepted only when the
+three jobs pass (Settings → Branches → Add rule → *Require status checks to pass*).
 
 Each test opens FieldClass in a fresh browser profile through the `app` fixture in `tests/features/_app.mjs`, which
 fails the test on any page error or any request that would leave the computer. Tests use the app's own functions

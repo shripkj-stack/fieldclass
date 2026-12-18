@@ -40,7 +40,9 @@ test('forms show what is missing in an announced error line', async ({ app }) =>
 
 test('an unexpected error shows a note with details, not a broken page', async ({ app }) => {
   const { page, errors } = app;
-  await page.evaluate(() => { setTimeout(() => { throw new Error('test failure XYZ'); }, 0); });
+  // a button whose own code fails, as a real bug in the page would (errors from test code are not the app's)
+  await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<button id="boom" onclick="throw new Error(\'test failure XYZ\')">x</button>'));
+  await page.click('#boom');
   const t = page.locator('#appToasts .fctoast[data-kind=error]');
   await expect(t).toContainText('Something went wrong');
   await t.getByRole('button', { name: 'Details' }).click();

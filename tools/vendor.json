@@ -24,7 +24,7 @@
   "name": "OpenJPEG decoder (WebAssembly)",
   "npm": "pdfjs-dist (wasm/)",
   "version": "6.5.438",
-  "licence": "see the pdfjs-dist package",
+  "licence": "Apache-2.0 (part of pdfjs-dist)",
   "used_for": "JPEG 2000 images inside PDFs",
   "bytes": 94324,
   "sha256": "92a0fedbf3ab246fa564ea666d830c8d4899f32399bf52a94c515daf45ca41d0"
@@ -34,7 +34,7 @@
   "name": "qcms colour management (WebAssembly)",
   "npm": "pdfjs-dist (wasm/)",
   "version": "6.5.438",
-  "licence": "see the pdfjs-dist package",
+  "licence": "Apache-2.0 (part of pdfjs-dist)",
   "used_for": "ICC colour profiles inside PDFs",
   "bytes": 47444,
   "sha256": "6d5b5776d36bd5004a67b822d1bdb9692cb8a3a2c74e45d0be8d5eb87e7396db"
@@ -44,7 +44,7 @@
   "name": "JBIG2 decoder (WebAssembly)",
   "npm": "pdfjs-dist (wasm/)",
   "version": "6.5.438",
-  "licence": "see the pdfjs-dist package",
+  "licence": "Apache-2.0 (part of pdfjs-dist)",
   "used_for": "JBIG2 scanned images inside PDFs",
   "bytes": 54900,
   "sha256": "dfd32cfc9737c4c562c7005215488b70179d4129c2eccaa10748f4c8e14393e3"
