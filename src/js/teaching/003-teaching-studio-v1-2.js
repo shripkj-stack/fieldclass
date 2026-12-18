@@ -98,7 +98,7 @@ function teachSetAssignStatus(id,s){let a=tById(state.assignments,id);if(a){a.st
 /* ---------- question bank ---------- */
 function tFilteredQuestions(){let f=teachQBFilter,q=f.q.toLowerCase();return quApply(state.questions.filter(x=>(!f.course||x.subject===f.course)&&(!f.topic||String(x.topic||'').trim().toLowerCase()===String(f.topic).trim().toLowerCase())&&(!f.type||x.type===f.type)&&(!f.difficulty||x.difficulty===f.difficulty)&&(!f.bloom||x.bloom===f.bloom)&&(!q||[x.question,x.answer,x.topic,...tOptions(x)].join(' ').toLowerCase().includes(q))))}
 function tQBTopics(course){const m=new Map();state.questions.forEach(q=>{if(course&&q.subject!==course)return;const t=String(q.topic||'').trim();if(t&&!m.has(t.toLowerCase()))m.set(t.toLowerCase(),t)});return [...m.values()].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}))}
-function teachQuestions(){
+function teachQuestionsV114(){
  const qbTopics=tQBTopics(teachQBFilter.course);if(teachQBFilter.topic){const k=String(teachQBFilter.topic).trim().toLowerCase();teachQBFilter.topic=qbTopics.find(t=>t.toLowerCase()===k)||''}
  const f=teachQBFilter,list=tFilteredQuestions(),subjects=[...new Set(state.questions.map(q=>q.subject).filter(Boolean))],sel=[...teachSel].filter(id=>tById(state.questions,id));teachSel=new Set(sel);
  const allSel=list.length&&list.every(q=>teachSel.has(String(q.id)));

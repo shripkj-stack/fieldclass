@@ -57,4 +57,4 @@ function qjTemplate(){const c=qjCfg().course||'Animal Behaviour',ex={format:'brt
  {course:c,topic:'Oviposition',type:'Case-based',difficulty:'Difficult',bloom:'Analyse',marks:3,question:'At a pond, 46 oviposition events were on floating leaves, which cover 15% of the water surface, and 31 on emergent stems, which cover 25%.\nDoes the damselfly prefer floating leaves? Explain using the data.',options:[],correct:'',answer:'Use on floating leaves (46/77 = 60%) far exceeds availability (15%) (1); stems used 40% vs 25% available (1); floating leaves are preferred — selection ratio about 4 (1)'}]};
  pdftSave(new Blob([JSON.stringify(ex,null,2)],{type:'application/json'}),'question_import_example.json','application/json')}
 
-const teachQuestionsV114=teachQuestions;teachQuestions=function(){teachQuestionsV114();if(QJ.open&&QJ.tab==='prompt')qjRefreshPrompt()};
+function teachQuestions(){teachQuestionsV114();if(QJ.open&&QJ.tab==='prompt')qjRefreshPrompt()};

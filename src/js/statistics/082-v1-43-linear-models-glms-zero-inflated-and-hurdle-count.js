@@ -8,11 +8,13 @@ function glmModelCard(){glmModelCardV142();const box=document.getElementById('gl
  if(!document.getElementById('glmZeroBox')){const tb=box.querySelector('table.glmroles');const host=tb?tb.closest('.tablewrap'):null;if(host)host.insertAdjacentHTML('afterend','<div id="glmZeroBox"></div>')}
  glmZeroBox();box.querySelectorAll('table.glmroles select[data-col]').forEach(e=>e.addEventListener('change',()=>glmZeroBox()));
  if(glmIsZi(GLM.cfg.fam)){const t=document.getElementById('glmType');if(t)t.closest('label').style.display='none'}}
-function glmCfgSave(){glmCfgSaveV142();const C=GLM.cfg;if(document.getElementById('glmZeroBox')&&glmIsZi(C.fam)){const off=[];document.querySelectorAll('#glmZeroBox input[data-zero]').forEach(e=>{if(!e.checked)off.push(e.dataset.zero)});C.zeroOff=off}}
+/* while a zero-inflated or hurdle model fits its count part, the form's family is read as Poisson */
+let GLM_FAM_OVERRIDE=null;
+function glmCfgSave(){glmCfgSaveV142();if(GLM_FAM_OVERRIDE)GLM.cfg.fam=GLM_FAM_OVERRIDE;const C=GLM.cfg;if(document.getElementById('glmZeroBox')&&glmIsZi(C.fam)){const off=[];document.querySelectorAll('#glmZeroBox input[data-zero]').forEach(e=>{if(!e.checked)off.push(e.dataset.zero)});C.zeroOff=off}}
 function glmFormulaPreview(){const C=GLM.cfg;if(!glmIsZi(C.fam))return glmFormulaPreviewV142();const T=glmT();if(!C.y)return '';const rn=s=>/^[A-Za-z.][A-Za-z0-9._]*$/.test(s)?s:'`'+s+'`';const s=glmFormulaPreviewV142(),k=s.lastIndexOf('  ·  ');const z=glmZeroVars(C,T.cols);
  return `${s.slice(0,k)} | ${z.length?z.map(rn).join(' + '):'1'}${s.slice(k)}`}
 function glmRun(){glmCfgSave();const C=GLM.cfg,z=C.fam;if(!glmIsZi(z)){glmRunV142();return}
- const save=glmCfgSave;GLM.res=null;glmCfgSave=function(){save();GLM.cfg.fam='poisson'};try{glmRunV142()}finally{glmCfgSave=save;GLM.cfg.fam=z}
+ GLM.res=null;GLM_FAM_OVERRIDE='poisson';try{glmRunV142()}finally{GLM_FAM_OVERRIDE=null;GLM.cfg.fam=z}
  const R=GLM.res;if(!R)return;if(R.fit.y.every(v=>v>0)){xaErr('glmOut','There are no zeros in the response, so zero-inflated and hurdle models do not apply. Use the Poisson or negative binomial model.');GLM.res=null;return}
  R.C.fam=z;R.fam=z;R.C.zeroOff=(C.zeroOff||[]).slice();try{R.zi=glmZiFitAll(R)}catch(e){console.warn(e);xaErr('glmOut','The zero-inflated / hurdle models could not be fitted: '+e.message);GLM.res=null;return}glmRender()}
 

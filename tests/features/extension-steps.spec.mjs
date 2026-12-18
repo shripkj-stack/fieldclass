@@ -12,6 +12,16 @@ test('every step of the folded functions still runs', async ({ app }) => {
   await expect(page.locator('.pfcard')).toHaveCount(1);
   await expect(page.locator('#feBtn')).toHaveCount(1);
   await expect(page.locator('#fcProtCard')).toHaveCount(1);
+  await expect(page.locator('#compPanel')).toHaveCount(1);
+  await expect(page.locator('#installCard')).toHaveCount(1);
+  // pages that earlier releases extended by reassignment (folded in v1.60)
+  await page.evaluate(() => { go('biology'); bioSetTab('markrecap'); });
+  for (const t of ['Schnabel', 'Cormack–Jolly–Seber', 'Jolly–Seber, POPAN']) await expect(page.locator('#bioBody')).toContainText(t);
+  await page.evaluate(() => { go('biology'); bioSetTab('ivi'); });
+  await expect(page.locator('#bioBody')).toContainText('Point-centred quarter');
+  await page.evaluate(() => go('meta'));
+  await expect(page.locator('#content')).toContainText('Data Laboratory integration');
+  await page.evaluate(() => go('settings'));
   // home(): sample notice, greeting, (recovery card only when empty)
   await page.evaluate(() => go('home'));
   await expect(page.locator('.notice.fcsample')).toHaveCount(1);

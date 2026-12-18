@@ -94,4 +94,5 @@ async function compBoot(){try{await compLoadState();
  if(msgs.length)tToast(msgs.join(' · ')+(COMP.needsReload?' — reload to use':' — see Settings'));compRender()}catch(e){console.warn('Component update check:',e)}}
 window.addEventListener('load',()=>setTimeout(compBoot,2500));
 
-const settingsV19=settings;settings=function(){settingsV19();content.insertAdjacentHTML('beforeend',compPanelHTML());compLoadState().then(()=>compRender())};
+/* Settings: the component updates panel (a step of settings()) */
+function compSettingsPanel(){content.insertAdjacentHTML('beforeend',compPanelHTML());compLoadState().then(()=>compRender())};

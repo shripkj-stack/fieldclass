@@ -1,12 +1,16 @@
-// Keeps calculations separate from the interface. Files in src/js/*/engine/ may use only JavaScript itself
-// and other engine files: not the page (document, window, dialogs…), not the workspace (state, save…),
-// not the browser's storage or network, and not anything defined outside engine/. Exit code 1 if one does.
+// Two rules for the source in src/js, checked on every change:
+// 1. Every function is defined once (v1.59): no second `function name`, no `window.name = …` and no `name = function…`
+//    for a function defined elsewhere. To add to an earlier function, use a step: fcStep('name') (docs/DEVELOPING.md).
+// 2. Calculations are separate from the interface (v1.60): files in src/js/*/engine/ may use only JavaScript itself and
+//    other engine files — not the page (document, window, dialogs…), the workspace (state, save…), the browser's
+//    storage or network, or anything defined outside engine/.
+// Exit code 1 if either rule is broken.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import * as acorn from 'acorn'; import * as walk from 'acorn-walk';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const files = fs.readFileSync(path.join(ROOT, 'tools/manifest.txt'), 'utf8').split('\n').map(s => s.trim()).filter(s => s.endsWith('.js'));
 const BUILTIN = new Set('Math Number String Array Object JSON Set Map WeakMap WeakSet Date RegExp Infinity NaN undefined isFinite isNaN parseFloat parseInt Float64Array Float32Array Int32Array Uint8Array Uint8ClampedArray Uint16Array Uint32Array Int8Array Int16Array ArrayBuffer DataView Error TypeError RangeError SyntaxError Symbol BigInt Boolean Promise console encodeURIComponent decodeURIComponent escape unescape TextEncoder TextDecoder btoa atob Intl Reflect Proxy arguments structuredClone'.split(' '));
-const parse = src => acorn.parse(src, { ecmaVersion: 'latest', allowReturnOutsideFunction: true });
+const parse = src => acorn.parse(src, { ecmaVersion: 'latest', allowReturnOutsideFunction: true, locations: true });
 const engineNames = new Set(), problems = [];
 const topNames = ast => ast.body.flatMap(st => st.type === 'FunctionDeclaration' ? [st.id.name] : st.type === 'VariableDeclaration' ? st.declarations.filter(d => d.id.type === 'Identifier').map(d => d.id.name) : []);
 const engines = files.filter(f => /\/engine\/[^/]+\.js$/.test(f)).map(f => ({ f, ast: parse(fs.readFileSync(path.join(ROOT, f), 'utf8')) }));
@@ -24,5 +28,26 @@ for (const e of engines) for (const st of e.ast.body) {
   if (st.type !== 'FunctionDeclaration' && st.type !== 'VariableDeclaration') { problems.push(`${e.f}: only functions and constants belong in an engine file (found ${st.type})`); continue; }
   const bad = free(st); if (bad.length) problems.push(`${e.f}: ${topNames({ body: [st] }).join(', ')} uses ${bad.slice(0, 6).join(', ')}`);
 }
-if (problems.length) { problems.forEach(p => console.log(p)); console.log(`\n${problems.length} engine item(s) reach outside the engines. Move them to the file beside engine/, or pass what they need as arguments.`); process.exit(1); }
+// ---- rule 1: one definition per function ----
+const all = files.filter(f => !/\/05(1|2|2b)-/.test(f)).map(f => ({ f, ast: parse(fs.readFileSync(path.join(ROOT, f), 'utf8')) }));
+const defs = {};
+for (const a of all) for (const st of a.ast.body) if (st.type === 'FunctionDeclaration') (defs[st.id.name] ||= []).push(a.f + ':' + st.loc?.start?.line);
+const declaredIn = (scope, name) => { // does this function or block declare `name` itself?
+  const own = []; if (/Function/.test(scope.type)) { scope.params.forEach(p => walk.simple({ type: 'Program', body: [{ type: 'ExpressionStatement', expression: p }] }, { Identifier(n) { own.push(n.name) } })); if (scope.id) own.push(scope.id.name); }
+  const body = scope.type === 'BlockStatement' ? scope.body : scope.body && scope.body.type === 'BlockStatement' ? scope.body.body : [];
+  for (const st of body || []) { if (st.type === 'FunctionDeclaration') own.push(st.id.name); if (st.type === 'VariableDeclaration') st.declarations.forEach(d => d.id.type === 'Identifier' && own.push(d.id.name)); }
+  return own.includes(name); };
+for (const a of all) walk.ancestor(a.ast, {
+  AssignmentExpression(n, anc) {
+    let name = null;
+    if (n.left.type === 'Identifier') name = n.left.name;
+    else if (n.left.type === 'MemberExpression' && !n.left.computed && n.left.object.type === 'Identifier' && n.left.object.name === 'window' && /Function/.test(n.right.type)) {
+      (defs[n.left.property.name] ||= []).push(a.f + ' (window.' + n.left.property.name + ' = …)'); return; }
+    if (!name || !defs[name]) return;
+    if (anc.slice(0, -1).some(s => s !== a.ast && (/Function/.test(s.type) || s.type === 'BlockStatement') && declaredIn(s, name))) return;
+    defs[name].push(a.f + ' (' + name + ' = …)');
+  } });
+for (const [n, where] of Object.entries(defs)) if (where.length > 1) problems.push(`${n} is defined or replaced ${where.length} times: ${where.join(', ')}`);
+if (problems.length) { problems.forEach(p => console.log(p)); console.log(`\n${problems.length} problem(s). Fold a second definition into a step (fcStep); move engine code that needs the page into the file beside engine/, or pass what it needs as arguments.`); process.exit(1); }
+console.log(`Every function is defined once (${Object.keys(defs).length} functions).`);
 console.log(`Engines are separate: ${engines.length} files, ${engineNames.size} functions and constants use nothing outside engine/.`);

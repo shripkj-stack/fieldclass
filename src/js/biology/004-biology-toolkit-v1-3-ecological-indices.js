@@ -69,7 +69,7 @@ function bioRunCompare(){
 }
 
 /* ---------- 3. mark–recapture ---------- */
-function bioMarkRecapPage(){
+function bioMarkRecapPageV16(){
  bioBody(`<div class="card"><h3 class="paneltitle">Lincoln–Petersen / Chapman estimator (single recapture)</h3><p class="paneldesc">For closed populations sampled twice, e.g. damselflies marked on the wing and resighted on a later visit.</p><div class="formgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><label class="field">M — marked and released in first sample${bioIn('mrM','e.g. '+EXN.mrM,'number','min="0" step="1"')}</label><label class="field">C — total caught in second sample${bioIn('mrC','e.g. '+EXN.mrC,'number','min="0" step="1"')}</label><label class="field">R — marked animals in second sample${bioIn('mrR','e.g. '+EXN.mrR,'number','min="0" step="1"')}</label></div><div class="toolbar"><button onclick="bioRunMR()">Estimate population</button>${bioExportBtn('markrecap')}</div></div><div id="mrOut"></div>`);
 }
 function bioRunMR(){
@@ -100,7 +100,7 @@ function bioRunDisp(){
 }
 
 /* ---------- 5. IVI ---------- */
-function bioIVIPage(){
+function bioIVIPageV16(){
  bioBody(`<div class="card"><h3 class="paneltitle">Importance Value Index (Curtis & McIntosh 1951)</h3><p class="paneldesc">One species per line: <code>name, individuals, quadrats where present, basal area</code>. Basal area (or cover) is optional and can be in any unit. Leave it out for every species to get IVI out of 200.</p><div class="formgrid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="field">Total number of quadrats studied${bioIn('iviQ','e.g. '+EXN.iviQ,'number','min="1" step="1"')}</label><label class="field">Quadrat size in m² (optional, for density per hectare)${bioIn('iviArea','e.g. '+EXN.iviArea,'number','min="0" step="any"')}</label></div>${bioTA('iviText',EXD.iviText,7)}<div class="toolbar"><button onclick="bioRunIVI()">Calculate IVI</button>${bioExportBtn('ivi')}</div><p class="muted" style="font-size:11px;margin:0">Basal area from girth at breast height (GBH): BA = GBH² / 4π. Sum it over all individuals of the species.</p></div><div id="iviOut"></div>`);
 }
 function bioRunIVI(){
