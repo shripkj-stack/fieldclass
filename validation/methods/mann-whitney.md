@@ -49,7 +49,8 @@ Missing values are left out.
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `two-groups-outlier`: Two independent groups of 8 with an extreme outlier in one group → **Mann–Whitney U test**. With small samples and an extreme value, a mean-based test is distorted; a rank test is not.
+- `two-groups-scores`: Two independent groups, a damage score from 1 to 5 → **Mann–Whitney U test**. Scores are ordinal: differences between steps are not equal, so means are not meaningful.
 
 ## Scientific validation (plausibility checks)
 

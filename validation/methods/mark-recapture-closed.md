@@ -48,7 +48,8 @@ None yet.
 
 ## Scientific validation (plausibility checks)
 
-None yet.
+- `mr-few-recaptures` (warns when R < 7 recaptures): Lincoln–Petersen and Chapman estimates are biased and imprecise with few recaptures. *Robson DS, Regier HA (1964) Trans Am Fish Soc 93: 215–226*
+- `mr-impossible` (refuses when R > M or R > C): More recaptures than marked or caught animals is impossible. *—*
 
 ## Review
 

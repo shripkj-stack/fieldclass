@@ -47,7 +47,7 @@ With a zero cell the odds ratio is 0 or ∞ and one limit is 0 or ∞, as R.
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `table-sparse-2x2`: A 2 × 2 table with expected counts below 5 → **Fisher’s exact test**. Small expected counts make the χ² approximation unreliable; Fisher’s test is exact.
 
 ## Scientific validation (plausibility checks)
 

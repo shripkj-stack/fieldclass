@@ -49,11 +49,12 @@ A variance at its boundary (0) or a correlation at ±1 is reported as a singular
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `repeated-three-conditions`: The same 8 females measured on 3 days, measurements roughly normal → **Linear mixed model (subject as random effect)**. Repeated measures on the same individuals are not independent; a mixed model with subject as a random effect accounts for this and copes with missing values.
+- `nested-design`: Several animals measured in each pond, ponds compared between habitats → **Mixed model (pond as random effect)**. Animals in the same pond are not independent; treating them as independent replicates is pseudoreplication (Hurlbert 1984). The pond is the unit of replication.
 
 ## Scientific validation (plausibility checks)
 
-None yet.
+- `lmm-singular` (warns when a variance component estimated at 0): A singular fit means the data cannot support the random-effects structure. *Bates D et al. (2015) J Stat Softw 67(1)*
 
 ## Review
 

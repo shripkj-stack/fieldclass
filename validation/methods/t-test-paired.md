@@ -44,7 +44,7 @@ Pairs with a missing value in either column are left out, as R's complete-case p
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `paired-normal`: The same 12 individuals measured before and after, differences roughly normal → **Paired t-test**. Pairing removes between-individual variation; the paired t-test needs only the differences to be roughly normal.
 
 ## Scientific validation (plausibility checks)
 

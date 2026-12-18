@@ -50,11 +50,12 @@ Complete separation in a binomial model has no finite estimate: refused with an 
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `counts-two-groups`: Counts with many zeros (eggs per female) in two groups → **Count model advised (Poisson or negative binomial GLM); rank test as fallback**. Counts are discrete and their variance grows with the mean; a Poisson or negative binomial GLM models this directly (O’Hara & Kotze 2010). The guide must say so.
 
 ## Scientific validation (plausibility checks)
 
-None yet.
+- `glm-overdispersion` (warns when Pearson χ²/df well above 1 in a Poisson or binomial GLM): Overdispersion makes p-values too small; use a negative binomial or quasi model. *O’Hara RB, Kotze DJ (2010) Methods Ecol Evol 1: 118–122*
+- `tg-count-model` (warns when counts compared between groups): Counts are discrete with variance rising with the mean; a count model is the natural analysis. *O’Hara RB, Kotze DJ (2010) Methods Ecol Evol 1: 118–122*
 
 ## Review
 

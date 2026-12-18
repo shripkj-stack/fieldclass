@@ -1,0 +1,579 @@
+{
+ "version": 1,
+ "about": "Design scenarios for the methodological validation (v1.61): for each study design, the method a statistician would choose and why. tests/features/scenarios.spec.mjs runs every scenario through the test guide.",
+ "scenarios": [
+  {
+   "id": "two-groups-normal",
+   "design": "Two independent groups, a measurement, both roughly normal (n = 15 each)",
+   "answers": {
+    "goal": "groups",
+    "outcome": "meas",
+    "ng": "2",
+    "design": "ind"
+   },
+   "inputs": {
+    "groups": "Pond: 27.8, 28.46, 28.84, 29.13, 29.37, 29.59, 29.8, 30, 30.2, 30.41, 30.63, 30.87, 31.16, 31.54, 32.2\nPaddy: 26.12, 26.83, 27.24, 27.55, 27.82, 28.06, 28.28, 28.5, 28.72, 28.94, 29.18, 29.45, 29.76, 30.17, 30.88"
+   },
+   "expect": "welch_t",
+   "expect_label": "Welch’s t-test",
+   "method": "t-test-two-sample",
+   "rationale": "Welch’s test keeps its error rate whether or not variances are equal and loses almost nothing when they are equal (Ruxton 2006; Delacre et al. 2017).",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "two-groups-outlier",
+   "design": "Two independent groups of 8 with an extreme outlier in one group",
+   "answers": {
+    "goal": "groups",
+    "outcome": "meas",
+    "ng": "2",
+    "design": "ind"
+   },
+   "inputs": {
+    "groups": "Treated: 2.1, 2.3, 2.2, 2.6, 2.4, 2.5, 2.2, 9.8\nControl: 3.1, 3.4, 3, 3.6, 3.3, 3.2, 3.5, 3.4"
+   },
+   "expect": "mwu",
+   "expect_label": "Mann–Whitney U test",
+   "method": "mann-whitney",
+   "rationale": "With small samples and an extreme value, a mean-based test is distorted; a rank test is not.",
+   "why_contains": [
+    "extreme outlier"
+   ],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "two-groups-scores",
+   "design": "Two independent groups, a damage score from 1 to 5",
+   "answers": {
+    "goal": "groups",
+    "outcome": "ord",
+    "ng": "2",
+    "design": "ind"
+   },
+   "inputs": {
+    "groups": "A: 1, 2, 2, 3, 3, 3, 4, 2, 1, 2\nB: 3, 4, 4, 5, 3, 4, 5, 4, 3, 5"
+   },
+   "expect": "mwu",
+   "expect_label": "Mann–Whitney U test",
+   "method": "mann-whitney",
+   "rationale": "Scores are ordinal: differences between steps are not equal, so means are not meaningful.",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "three-groups-normal",
+   "design": "Three independent groups, roughly normal with similar spread (n = 12 each)",
+   "answers": {
+    "goal": "groups",
+    "outcome": "meas",
+    "ng": "3",
+    "design": "ind"
+   },
+   "inputs": {
+    "groups": "A: 16.54, 17.7, 18.38, 18.9, 19.36, 19.79, 20.21, 20.64, 21.1, 21.62, 22.3, 23.46\nB: 18.36, 19.58, 20.29, 20.85, 21.33, 21.78, 22.22, 22.67, 23.15, 23.71, 24.42, 25.64\nC: 17.71, 18.81, 19.46, 19.96, 20.39, 20.8, 21.2, 21.61, 22.04, 22.54, 23.19, 24.29"
+   },
+   "expect": "anova_tukey",
+   "expect_label": "One-way ANOVA + Tukey HSD",
+   "method": "anova-one-way",
+   "rationale": "Classical ANOVA is optimal when its assumptions hold; Tukey HSD controls the family-wise error rate for all pairs.",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "three-groups-unequal-spread",
+   "design": "Three independent groups, roughly normal, one group about 7 times as variable",
+   "answers": {
+    "goal": "groups",
+    "outcome": "meas",
+    "ng": "3",
+    "design": "ind"
+   },
+   "inputs": {
+    "groups": "A: 18.96, 19.31, 19.51, 19.67, 19.81, 19.94, 20.06, 20.19, 20.33, 20.49, 20.69, 21.04\nB: 20.79, 21.19, 21.43, 21.62, 21.78, 21.93, 22.07, 22.22, 22.38, 22.57, 22.81, 23.21\nC: 13.21, 15.82, 17.35, 18.53, 19.57, 20.53, 21.47, 22.43, 23.47, 24.65, 26.18, 28.79"
+   },
+   "expect": "welch_gh",
+   "expect_label": "Welch’s ANOVA + Games–Howell",
+   "method": "welch-anova-posthoc",
+   "rationale": "Unequal variances inflate the error rate of classical ANOVA, most when group sizes differ; Welch’s ANOVA and Games–Howell do not assume equal variances.",
+   "why_contains": [
+    "Spread differs"
+   ],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "three-groups-skewed",
+   "design": "Three independent groups of 8, two with extreme outliers",
+   "answers": {
+    "goal": "groups",
+    "outcome": "meas",
+    "ng": "3",
+    "design": "ind"
+   },
+   "inputs": {
+    "groups": "A: 1.1, 1.3, 1.2, 1.5, 1.4, 1.2, 1.3, 7.9\nB: 2.1, 2.2, 2.4, 2.3, 2.2, 2.6, 2.5, 2.4\nC: 1.8, 1.9, 2, 2.1, 1.7, 2.2, 1.9, 9.5"
+   },
+   "expect": "kw_dunn",
+   "expect_label": "Kruskal–Wallis + Dunn test (Holm)",
+   "method": "kruskal-wallis",
+   "rationale": "Outliers in small groups make means unreliable; rank-based tests are robust to them.",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "three-groups-scores",
+   "design": "Three independent groups, scores",
+   "answers": {
+    "goal": "groups",
+    "outcome": "ord",
+    "ng": "3",
+    "design": "ind"
+   },
+   "inputs": {
+    "groups": "A: 1, 2, 2, 3, 3, 3, 4, 2, 1, 2\nB: 3, 4, 4, 5, 3, 4, 5, 4, 3, 5\nC: 1, 2, 2, 3, 3, 3, 4, 2, 1, 2"
+   },
+   "expect": "kw_dunn",
+   "expect_label": "Kruskal–Wallis + Dunn test (Holm)",
+   "method": "kruskal-wallis",
+   "rationale": "Ordinal outcome.",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "paired-normal",
+   "design": "The same 12 individuals measured before and after, differences roughly normal",
+   "answers": {
+    "goal": "groups",
+    "outcome": "meas",
+    "ng": "2",
+    "design": "paired"
+   },
+   "inputs": {
+    "p1": "11.54, 12.7, 13.38, 13.9, 14.36, 14.79, 15.21, 15.64, 16.1, 16.62, 17.3, 18.46",
+    "p2": "10.96, 11.85, 11.23, 11.96, 13.11, 12.37, 13.63, 15.53, 13.21, 14.87, 15.88, 17.4"
+   },
+   "expect": "paired_t",
+   "expect_label": "Paired t-test",
+   "method": "t-test-paired",
+   "rationale": "Pairing removes between-individual variation; the paired t-test needs only the differences to be roughly normal.",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "paired-outlier",
+   "design": "The same 10 individuals twice, one difference far from the rest",
+   "answers": {
+    "goal": "groups",
+    "outcome": "meas",
+    "ng": "2",
+    "design": "paired"
+   },
+   "inputs": {
+    "p1": "5.1, 5.3, 5, 5.4, 5.2, 5.5, 5.1, 5.3, 5.2, 5.4",
+    "p2": "5, 5.2, 4.9, 5.3, 5.1, 5.4, 5, 5.2, 5.1, 9.9"
+   },
+   "expect": "wsr",
+   "expect_label": "Wilcoxon signed-rank test",
+   "method": "wilcoxon-signed-rank",
+   "rationale": "An extreme paired difference distorts the mean difference; the signed-rank test is robust to it.",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "repeated-three-conditions",
+   "design": "The same 8 females measured on 3 days, measurements roughly normal",
+   "answers": {
+    "goal": "groups",
+    "outcome": "meas",
+    "ng": "3",
+    "design": "paired"
+   },
+   "inputs": {
+    "wide": "Female, Day 1, Day 2, Day 3\nF1, 12, 14, 15\nF2, 10, 13, 13\nF3, 11, 12, 16\nF4, 14, 15, 17\nF5, 9, 12, 12\nF6, 13, 13, 16\nF7, 12, 15, 14\nF8, 10, 11, 14"
+   },
+   "expect": "lmm_rm",
+   "expect_label": "Linear mixed model (subject as random effect)",
+   "method": "lmm",
+   "rationale": "Repeated measures on the same individuals are not independent; a mixed model with subject as a random effect accounts for this and copes with missing values.",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "repeated-scores",
+   "design": "The same 8 individuals scored under 3 conditions",
+   "answers": {
+    "goal": "groups",
+    "outcome": "ord",
+    "ng": "3",
+    "design": "paired"
+   },
+   "inputs": {
+    "wide": "Subject, A, B, C\nS1, 1, 3, 4\nS2, 2, 3, 3\nS3, 1, 2, 4\nS4, 2, 4, 5\nS5, 1, 2, 3\nS6, 3, 3, 5\nS7, 2, 4, 4\nS8, 1, 3, 5"
+   },
+   "expect": "friedman",
+   "expect_label": "Friedman test",
+   "method": "friedman",
+   "rationale": "Ordinal repeated measures: the Friedman test ranks within each subject.",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "nested-design",
+   "design": "Several animals measured in each pond, ponds compared between habitats",
+   "answers": {
+    "goal": "groups",
+    "outcome": "meas",
+    "ng": "2",
+    "design": "nested"
+   },
+   "inputs": {},
+   "expect": "mixed",
+   "expect_label": "Mixed model (pond as random effect)",
+   "method": "lmm",
+   "rationale": "Animals in the same pond are not independent; treating them as independent replicates is pseudoreplication (Hurlbert 1984). The pond is the unit of replication.",
+   "why_contains": [],
+   "plan_contains": [
+    "Mixed model"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "paired-yes-no",
+   "design": "The same individuals scored yes/no before and after",
+   "answers": {
+    "goal": "groups",
+    "outcome": "bin",
+    "ng": "2",
+    "design": "paired"
+   },
+   "inputs": {},
+   "expect": "mcnemar",
+   "expect_label": "McNemar test",
+   "method": "mcnemar",
+   "rationale": "Paired yes/no outcomes: only the discordant pairs carry information about change.",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "association-normal",
+   "design": "Two measurements on the same 20 animals, both roughly normal: how strongly related?",
+   "answers": {
+    "goal": "relation",
+    "aim": "assoc",
+    "rtype": "meas"
+   },
+   "inputs": {
+    "x": "34.32, 38.48, 40.8, 42.52, 43.96, 45.22, 46.37, 47.45, 48.49, 49.5, 50.5, 51.51, 52.55, 53.63, 54.78, 56.04, 57.48, 59.2, 61.52, 65.68",
+    "y": "24.28, 27.37, 29.2, 31.39, 31.34, 32.99, 29.26, 35.59, 37.13, 34.37, 32.95, 34.24, 37.78, 37.72, 38.03, 40.32, 38.61, 38.69, 41.96, 46.76"
+   },
+   "expect": "pearson",
+   "expect_label": "Pearson correlation",
+   "method": "correlation-pearson",
+   "rationale": "Linear association between two roughly normal measurements.",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "association-scores",
+   "design": "A measurement and a score on the same animals",
+   "answers": {
+    "goal": "relation",
+    "aim": "assoc",
+    "rtype": "ord"
+   },
+   "inputs": {
+    "x": "34.32, 38.48, 40.8, 42.52, 43.96, 45.22, 46.37, 47.45, 48.49, 49.5, 50.5, 51.51, 52.55, 53.63, 54.78, 56.04, 57.48, 59.2, 61.52, 65.68",
+    "y": "24.28, 27.37, 29.2, 31.39, 31.34, 32.99, 29.26, 35.59, 37.13, 34.37, 32.95, 34.24, 37.78, 37.72, 38.03, 40.32, 38.61, 38.69, 41.96, 46.76"
+   },
+   "expect": "spearman",
+   "expect_label": "Spearman rank correlation",
+   "method": "spearman",
+   "rationale": "With an ordinal variable only ranks are meaningful.",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "prediction",
+   "design": "How does mass change with length? (20 animals)",
+   "answers": {
+    "goal": "relation",
+    "aim": "predict",
+    "rtype": "meas"
+   },
+   "inputs": {
+    "x": "34.32, 38.48, 40.8, 42.52, 43.96, 45.22, 46.37, 47.45, 48.49, 49.5, 50.5, 51.51, 52.55, 53.63, 54.78, 56.04, 57.48, 59.2, 61.52, 65.68",
+    "y": "24.28, 27.37, 29.2, 31.39, 31.34, 32.99, 29.26, 35.59, 37.13, 34.37, 32.95, 34.24, 37.78, 37.72, 38.03, 40.32, 38.61, 38.69, 41.96, 46.76"
+   },
+   "expect": "linreg",
+   "expect_label": "Simple linear regression",
+   "method": "linear-regression-simple",
+   "rationale": "Prediction of Y from X is regression, not correlation.",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "table-large",
+   "design": "A 2 × 2 table of counts, all expected counts at least 5",
+   "answers": {
+    "goal": "assoc",
+    "tdesign": "ind"
+   },
+   "inputs": {
+    "tab": "18, 7; 6, 14"
+   },
+   "expect": "chisq",
+   "expect_label": "Chi-square test of independence",
+   "method": "chi-square-independence",
+   "rationale": "The χ² approximation is good when expected counts are ≥ 5.",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "table-sparse-2x2",
+   "design": "A 2 × 2 table with expected counts below 5",
+   "answers": {
+    "goal": "assoc",
+    "tdesign": "ind"
+   },
+   "inputs": {
+    "tab": "3, 1; 1, 4"
+   },
+   "expect": "fisher",
+   "expect_label": "Fisher’s exact test",
+   "method": "fisher-exact",
+   "rationale": "Small expected counts make the χ² approximation unreliable; Fisher’s test is exact.",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "table-sparse-large",
+   "design": "A 3 × 3 table with many expected counts below 5",
+   "answers": {
+    "goal": "assoc",
+    "tdesign": "ind"
+   },
+   "inputs": {
+    "tab": "2, 0, 1; 0, 3, 1; 1, 1, 9"
+   },
+   "expect": "chisq",
+   "expect_label": "Chi-square test, with a warning to combine categories",
+   "method": "chi-square-independence",
+   "rationale": "With more than 20% of expected counts below 5, the χ² test is unreliable: combine sparse categories or use an exact test (Cochran 1954).",
+   "why_contains": [
+    "below 5"
+   ],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "fit-large",
+   "design": "Counts in 4 categories against expected ratios, all expected counts ≥ 5",
+   "answers": {
+    "goal": "gof"
+   },
+   "inputs": {
+    "gof": "Yellow round, 315, 9\nYellow wrinkled, 101, 3\nGreen round, 108, 3\nGreen wrinkled, 32, 1"
+   },
+   "expect": "gof",
+   "expect_label": "Chi-square goodness-of-fit test",
+   "method": "goodness-of-fit",
+   "rationale": "Goodness of fit with adequate expected counts.",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "fit-two-small",
+   "design": "Counts in 2 categories with an expected count below 5",
+   "answers": {
+    "goal": "gof"
+   },
+   "inputs": {
+    "gof": "Left, 7, 1\nRight, 1, 1"
+   },
+   "expect": "binom",
+   "expect_label": "Exact binomial test",
+   "method": "goodness-of-fit",
+   "rationale": "Two categories with small counts: the exact binomial test.",
+   "why_contains": [],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "counts-two-groups",
+   "design": "Counts with many zeros (eggs per female) in two groups",
+   "answers": {
+    "goal": "groups",
+    "outcome": "count",
+    "ng": "2",
+    "design": "ind"
+   },
+   "inputs": {
+    "groups": "Pond: 0, 0, 3, 0, 1, 0, 0, 7, 0, 2, 0, 0\nPaddy: 0, 4, 0, 9, 0, 0, 2, 11, 0, 0, 6, 0"
+   },
+   "expect": "mwu",
+   "expect_label": "Count model advised (Poisson or negative binomial GLM); rank test as fallback",
+   "method": "glm",
+   "rationale": "Counts are discrete and their variance grows with the mean; a Poisson or negative binomial GLM models this directly (O’Hara & Kotze 2010). The guide must say so.",
+   "why_contains": [],
+   "plan_contains": [
+    "negative binomial"
+   ],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "tiny-groups",
+   "design": "Two independent groups of 3",
+   "answers": {
+    "goal": "groups",
+    "outcome": "meas",
+    "ng": "2",
+    "design": "ind"
+   },
+   "inputs": {
+    "groups": "A: 4.1, 5.2, 4.7\nB: 6, 6.8, 6.3"
+   },
+   "expect": "welch_t",
+   "expect_label": "Welch’s t-test, with a warning that the groups are very small",
+   "method": "t-test-two-sample",
+   "rationale": "With 3 values per group a normality test has almost no power and any test has little power; the user must be told the groups are very small.",
+   "why_contains": [
+    "Very small groups"
+   ],
+   "plan_contains": [],
+   "check": "test",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  }
+ ]
+}

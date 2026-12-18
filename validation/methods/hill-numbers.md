@@ -52,7 +52,7 @@ None yet.
 
 ## Scientific validation (plausibility checks)
 
-None yet.
+- `inext-extrapolation` (warns when extrapolation beyond twice the reference sample): Extrapolation beyond double the reference sample is unreliable (iNEXT). *Chao A et al. (2014) Ecol Monogr 84: 45–67*
 
 ## Review
 

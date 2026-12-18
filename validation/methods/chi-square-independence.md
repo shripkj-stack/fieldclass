@@ -47,7 +47,8 @@ A row or column with no observations makes E = 0 and the test undefined: it is r
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `table-large`: A 2 × 2 table of counts, all expected counts at least 5 → **Chi-square test of independence**. The χ² approximation is good when expected counts are ≥ 5.
+- `table-sparse-large`: A 3 × 3 table with many expected counts below 5 → **Chi-square test, with a warning to combine categories**. With more than 20% of expected counts below 5, the χ² test is unreliable: combine sparse categories or use an exact test (Cochran 1954).
 
 ## Scientific validation (plausibility checks)
 

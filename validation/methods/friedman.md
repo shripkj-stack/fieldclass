@@ -41,7 +41,7 @@ Ranks within each block; χ²_F = 12/(nk(k + 1))·ΣRⱼ² − 3n(k + 1) with ti
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `repeated-scores`: The same 8 individuals scored under 3 conditions → **Friedman test**. Ordinal repeated measures: the Friedman test ranks within each subject.
 
 ## Scientific validation (plausibility checks)
 

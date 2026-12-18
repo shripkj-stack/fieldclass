@@ -1,0 +1,303 @@
+{
+ "version": 1,
+ "about": "Scientific validation (v1.61): checks that a correctly computed result is biologically plausible and that its assumptions hold. \"engine\" rules live in src/js/validation/engine/1100-plausibility.js and are run on their examples by tests/plausibility.mjs; \"page\" rules are checks written into the pages, and the test makes sure their message is still in the app.",
+ "rules": [
+  {
+   "id": "lw-b-range",
+   "method": "length-weight",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "b < 2.5 or b > 3.5",
+   "rationale": "Almost all fish species have b between 2.5 and 3.5; values outside usually come from unit errors, mixed life stages, a narrow length range or outliers, not from real allometry.",
+   "reference": "Froese R (2006) J Appl Ichthyol 22: 241–253",
+   "examples": {
+    "trigger": [
+     {
+      "b": 4.2
+     },
+     {
+      "b": 2.1
+     }
+    ],
+    "ok": [
+     {
+      "b": 3.05
+     },
+     {
+      "b": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "lw-narrow-range",
+   "method": "length-weight",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "largest length < 1.5 × smallest",
+   "rationale": "Over a narrow length range the slope of log W on log L is poorly determined and easily biased by measurement error.",
+   "reference": "Froese R (2006) J Appl Ichthyol 22: 241–253",
+   "examples": {
+    "trigger": [
+     {
+      "Lmin": 10,
+      "Lmax": 13
+     }
+    ],
+    "ok": [
+     {
+      "Lmin": 10,
+      "Lmax": 25
+     }
+    ]
+   }
+  },
+  {
+   "id": "meta-tau-zero",
+   "method": "meta-random-effects",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "random-effects model and τ² estimated at 0",
+   "rationale": "An estimate on the boundary does not show homogeneity; with few studies the test for heterogeneity has little power.",
+   "reference": "Viechtbauer W (2007) Stat Med 26: 37–52",
+   "examples": {
+    "trigger": [
+     {
+      "model": "reml",
+      "k": 5,
+      "tau2": 0
+     },
+     {
+      "model": "random",
+      "k": 12,
+      "tau2": 0
+     }
+    ],
+    "ok": [
+     {
+      "model": "fixed",
+      "k": 5,
+      "tau2": 0
+     },
+     {
+      "model": "reml",
+      "k": 5,
+      "tau2": 0.04
+     }
+    ]
+   }
+  },
+  {
+   "id": "meta-few-studies",
+   "method": "meta-random-effects",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "random-effects model, fewer than 5 studies, no Knapp–Hartung adjustment",
+   "rationale": "With few studies, normal-based random-effects intervals are too narrow; the Knapp–Hartung adjustment keeps the error rate.",
+   "reference": "IntHout J, Ioannidis JPA, Borm GF (2014) BMC Med Res Methodol 14: 25",
+   "examples": {
+    "trigger": [
+     {
+      "model": "reml",
+      "k": 3,
+      "kh": false
+     }
+    ],
+    "ok": [
+     {
+      "model": "reml",
+      "k": 3,
+      "kh": true
+     },
+     {
+      "model": "reml",
+      "k": 8,
+      "kh": false
+     },
+     {
+      "model": "fixed",
+      "k": 3,
+      "kh": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "meta-ratio-large",
+   "method": "meta-random-effects",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "ratio measure with pooled ratio above 20 or below 1/20",
+   "rationale": "Such a large pooled ratio usually means effect sizes were entered on the wrong scale.",
+   "reference": "—",
+   "examples": {
+    "trigger": [
+     {
+      "ratio": true,
+      "mu": 3.4
+     }
+    ],
+    "ok": [
+     {
+      "ratio": true,
+      "mu": 0.7
+     },
+     {
+      "ratio": false,
+      "mu": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "dr-extrapolation",
+   "method": "dose-response",
+   "where": "page",
+   "kind": "warning",
+   "condition": "an LCp lies outside the tested dose range",
+   "source_contains": "lies outside the tested range",
+   "rationale": "A lethal concentration outside the tested doses is an extrapolation from the fitted curve.",
+   "reference": "Finney DJ (1971) Probit Analysis"
+  },
+  {
+   "id": "dr-control-mortality",
+   "method": "dose-response",
+   "where": "page",
+   "kind": "warning",
+   "condition": "control mortality above 20 %",
+   "source_contains": "above 20%, results are usually considered invalid",
+   "rationale": "High control mortality means the test animals were stressed or diseased; WHO guidelines reject such tests.",
+   "reference": "WHO (2016) Test procedures for insecticide resistance monitoring"
+  },
+  {
+   "id": "dr-g",
+   "method": "dose-response",
+   "where": "page",
+   "kind": "warning",
+   "condition": "g ≥ 1 (slope too uncertain)",
+   "source_contains": "fiducial limits cannot be calculated",
+   "rationale": "When g ≥ 1 the fiducial interval is unbounded.",
+   "reference": "Finney DJ (1971) Probit Analysis"
+  },
+  {
+   "id": "mr-few-recaptures",
+   "method": "mark-recapture-closed",
+   "where": "page",
+   "kind": "warning",
+   "condition": "R < 7 recaptures",
+   "source_contains": "is below 7: the estimate is likely biased",
+   "rationale": "Lincoln–Petersen and Chapman estimates are biased and imprecise with few recaptures.",
+   "reference": "Robson DS, Regier HA (1964) Trans Am Fish Soc 93: 215–226"
+  },
+  {
+   "id": "mr-impossible",
+   "method": "mark-recapture-closed",
+   "where": "page",
+   "kind": "refusal",
+   "condition": "R > M or R > C",
+   "source_contains": "cannot exceed M or C",
+   "rationale": "More recaptures than marked or caught animals is impossible.",
+   "reference": "—"
+  },
+  {
+   "id": "removal-low-p",
+   "method": "removal",
+   "where": "page",
+   "kind": "warning",
+   "condition": "capture probability below 0.2",
+   "source_contains": "Capture probability below 0.2",
+   "rationale": "Removal estimates are unstable when few animals are caught on each pass.",
+   "reference": "Carle FL, Strub MR (1978) Biometrics 34: 621–630"
+  },
+  {
+   "id": "removal-no-decline",
+   "method": "removal",
+   "where": "page",
+   "kind": "warning",
+   "condition": "catch does not decline",
+   "source_contains": "The catch did not decline",
+   "rationale": "A catch that does not fall suggests unequal effort or an open population, breaking the method’s assumptions.",
+   "reference": "Zippin C (1958) J Wildl Manage 22: 82–90"
+  },
+  {
+   "id": "cjs-boundary",
+   "method": "cjs",
+   "where": "page",
+   "kind": "warning",
+   "condition": "an estimate at 0 or 1",
+   "source_contains": "Some estimates are at 0 or 1",
+   "rationale": "Estimates on the boundary have unreliable standard errors and may not be identifiable.",
+   "reference": "Lebreton J-D et al. (1992) Ecol Monogr 62: 67–118"
+  },
+  {
+   "id": "cjs-overdispersion",
+   "method": "cjs",
+   "where": "page",
+   "kind": "warning",
+   "condition": "ĉ > 1",
+   "source_contains": "some overdispersion",
+   "rationale": "Overdispersion makes standard errors too small; QAICc and SE × √ĉ correct for it.",
+   "reference": "Burnham KP, Anderson DR (2002) Model Selection and Multimodel Inference"
+  },
+  {
+   "id": "lmm-singular",
+   "method": "lmm",
+   "where": "page",
+   "kind": "warning",
+   "condition": "a variance component estimated at 0",
+   "source_contains": "Singular fit",
+   "rationale": "A singular fit means the data cannot support the random-effects structure.",
+   "reference": "Bates D et al. (2015) J Stat Softw 67(1)"
+  },
+  {
+   "id": "glm-overdispersion",
+   "method": "glm",
+   "where": "page",
+   "kind": "warning",
+   "condition": "Pearson χ²/df well above 1 in a Poisson or binomial GLM",
+   "source_contains": "Overdispersion:",
+   "rationale": "Overdispersion makes p-values too small; use a negative binomial or quasi model.",
+   "reference": "O’Hara RB, Kotze DJ (2010) Methods Ecol Evol 1: 118–122"
+  },
+  {
+   "id": "life-table-increase",
+   "method": "population-growth",
+   "where": "page",
+   "kind": "refusal",
+   "condition": "numbers alive increase with age",
+   "source_contains": "must not increase",
+   "rationale": "In a cohort life table the number alive cannot increase with age.",
+   "reference": "Krebs CJ (1999) Ecological Methodology"
+  },
+  {
+   "id": "inext-extrapolation",
+   "method": "hill-numbers",
+   "where": "page",
+   "kind": "warning",
+   "condition": "extrapolation beyond twice the reference sample",
+   "source_contains": "needs more than double the sample",
+   "rationale": "Extrapolation beyond double the reference sample is unreliable (iNEXT).",
+   "reference": "Chao A et al. (2014) Ecol Monogr 84: 45–67"
+  },
+  {
+   "id": "tg-count-model",
+   "method": "glm",
+   "where": "page",
+   "kind": "warning",
+   "condition": "counts compared between groups",
+   "source_contains": "negative binomial",
+   "rationale": "Counts are discrete with variance rising with the mean; a count model is the natural analysis.",
+   "reference": "O’Hara RB, Kotze DJ (2010) Methods Ecol Evol 1: 118–122"
+  },
+  {
+   "id": "dilution-impossible",
+   "method": "lab-calculators",
+   "where": "page",
+   "kind": "refusal",
+   "condition": "final concentration above stock",
+   "source_contains": "a dilution cannot increase concentration",
+   "rationale": "A dilution cannot raise concentration.",
+   "reference": "—"
+  }
+ ]
+}

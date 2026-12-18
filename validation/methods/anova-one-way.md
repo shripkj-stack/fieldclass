@@ -48,7 +48,7 @@ Missing values are left out within each group.
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `three-groups-normal`: Three independent groups, roughly normal with similar spread (n = 12 each) → **One-way ANOVA + Tukey HSD**. Classical ANOVA is optimal when its assumptions hold; Tukey HSD controls the family-wise error rate for all pairs.
 
 ## Scientific validation (plausibility checks)
 

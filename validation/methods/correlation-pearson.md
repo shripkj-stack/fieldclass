@@ -46,7 +46,7 @@ Pairs with a missing value are left out.
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `association-normal`: Two measurements on the same 20 animals, both roughly normal: how strongly related? → **Pearson correlation**. Linear association between two roughly normal measurements.
 
 ## Scientific validation (plausibility checks)
 

@@ -44,7 +44,8 @@ X² = Σ(O − E)²/E on k − 1 df against expected proportions; binomial test 
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `fit-large`: Counts in 4 categories against expected ratios, all expected counts ≥ 5 → **Chi-square goodness-of-fit test**. Goodness of fit with adequate expected counts.
+- `fit-two-small`: Counts in 2 categories with an expected count below 5 → **Exact binomial test**. Two categories with small counts: the exact binomial test.
 
 ## Scientific validation (plausibility checks)
 

@@ -45,7 +45,7 @@ Zero differences are dropped before ranking, as R does.
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `paired-outlier`: The same 10 individuals twice, one difference far from the rest → **Wilcoxon signed-rank test**. An extreme paired difference distorts the mean difference; the signed-rank test is robust to it.
 
 ## Scientific validation (plausibility checks)
 

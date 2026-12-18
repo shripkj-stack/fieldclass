@@ -49,7 +49,9 @@ None yet.
 
 ## Scientific validation (plausibility checks)
 
-None yet.
+- `dr-extrapolation` (warns when an LCp lies outside the tested dose range): A lethal concentration outside the tested doses is an extrapolation from the fitted curve. *Finney DJ (1971) Probit Analysis*
+- `dr-control-mortality` (warns when control mortality above 20 %): High control mortality means the test animals were stressed or diseased; WHO guidelines reject such tests. *WHO (2016) Test procedures for insecticide resistance monitoring*
+- `dr-g` (warns when g ≥ 1 (slope too uncertain)): When g ≥ 1 the fiducial interval is unbounded. *Finney DJ (1971) Probit Analysis*
 
 ## Review
 

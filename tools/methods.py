@@ -92,10 +92,10 @@ def card(m, reg, scen, plaus):
         L.append(f"| {reg['edge_kinds'][k]} | {SYM[st]} {st} | {', '.join('`'+i+'`' for i in v) if st == 'covered' else v} |")
     sc = [s for s in scen['scenarios'] if s.get('method') == m['id']]
     L += ['', '## Methodological validation (design scenarios)', '']
-    L += [f"- `{s['id']}`: {s['design']} → **{s['expect_label']}**" for s in sc] or ['None yet.']
+    L += [f"- `{s['id']}`: {s['design']} → **{s['expect_label']}**. {s['rationale']}" for s in sc] or ['None yet.']
     pr = [r for r in plaus['rules'] if r['id'] in (m.get('plausibility') or [])]
     L += ['', '## Scientific validation (plausibility checks)', '']
-    L += [f"- `{r['id']}`: {r['text']}" for r in pr] or ['None yet.']
+    L += [f"- `{r['id']}` ({'refuses' if r.get('kind') == 'refusal' else 'warns'} when {r['condition']}): {r['rationale']} *{r['reference']}*" for r in pr] or ['None yet.']
     rv = m['review']; L += ['', '## Review', '', f"Status: **{rv['status']}**" + (f" — by {rv['by']}, {rv['date']}, FieldClass {rv['version']}" if rv.get('by') else '') + '.', '']
     if m.get('notes'): L += ['## Notes', '', m['notes'], '']
     return '\n'.join(L)

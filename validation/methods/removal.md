@@ -52,7 +52,8 @@ None yet.
 
 ## Scientific validation (plausibility checks)
 
-None yet.
+- `removal-low-p` (warns when capture probability below 0.2): Removal estimates are unstable when few animals are caught on each pass. *Carle FL, Strub MR (1978) Biometrics 34: 621–630*
+- `removal-no-decline` (warns when catch does not decline): A catch that does not fall suggests unequal effort or an open population, breaking the method’s assumptions. *Zippin C (1958) J Wildl Manage 22: 82–90*
 
 ## Review
 

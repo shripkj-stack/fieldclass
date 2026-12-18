@@ -41,7 +41,7 @@ Welch's F with Welch–Satterthwaite denominator df; Games–Howell pairwise tes
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `three-groups-unequal-spread`: Three independent groups, roughly normal, one group about 7 times as variable → **Welch’s ANOVA + Games–Howell**. Unequal variances inflate the error rate of classical ANOVA, most when group sizes differ; Welch’s ANOVA and Games–Howell do not assume equal variances.
 
 ## Scientific validation (plausibility checks)
 

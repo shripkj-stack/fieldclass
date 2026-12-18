@@ -62,7 +62,9 @@ None yet.
 
 ## Scientific validation (plausibility checks)
 
-None yet.
+- `meta-tau-zero` (warns when random-effects model and τ² estimated at 0): An estimate on the boundary does not show homogeneity; with few studies the test for heterogeneity has little power. *Viechtbauer W (2007) Stat Med 26: 37–52*
+- `meta-few-studies` (warns when random-effects model, fewer than 5 studies, no Knapp–Hartung adjustment): With few studies, normal-based random-effects intervals are too narrow; the Knapp–Hartung adjustment keeps the error rate. *IntHout J, Ioannidis JPA, Borm GF (2014) BMC Med Res Methodol 14: 25*
+- `meta-ratio-large` (warns when ratio measure with pooled ratio above 20 or below 1/20): Such a large pooled ratio usually means effect sizes were entered on the wrong scale. *—*
 
 ## Review
 

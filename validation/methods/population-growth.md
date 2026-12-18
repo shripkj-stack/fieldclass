@@ -45,7 +45,7 @@ None yet.
 
 ## Scientific validation (plausibility checks)
 
-None yet.
+- `life-table-increase` (refuses when numbers alive increase with age): In a cohort life table the number alive cannot increase with age. *Krebs CJ (1999) Ecological Methodology*
 
 ## Review
 

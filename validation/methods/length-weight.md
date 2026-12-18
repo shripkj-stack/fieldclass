@@ -43,7 +43,8 @@ None yet.
 
 ## Scientific validation (plausibility checks)
 
-None yet.
+- `lw-b-range` (warns when b < 2.5 or b > 3.5): Almost all fish species have b between 2.5 and 3.5; values outside usually come from unit errors, mixed life stages, a narrow length range or outliers, not from real allometry. *Froese R (2006) J Appl Ichthyol 22: 241–253*
+- `lw-narrow-range` (warns when largest length < 1.5 × smallest): Over a narrow length range the slope of log W on log L is poorly determined and easily biased by measurement error. *Froese R (2006) J Appl Ichthyol 22: 241–253*
 
 ## Review
 

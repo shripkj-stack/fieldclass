@@ -44,7 +44,7 @@ Least squares a, b with standard errors from the residual variance on n − 2 df
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `prediction`: How does mass change with length? (20 animals) → **Simple linear regression**. Prediction of Y from X is regression, not correlation.
 
 ## Scientific validation (plausibility checks)
 

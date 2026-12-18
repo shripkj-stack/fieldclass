@@ -45,7 +45,7 @@ None yet.
 
 ## Scientific validation (plausibility checks)
 
-None yet.
+- `dilution-impossible` (refuses when final concentration above stock): A dilution cannot raise concentration. *—*
 
 ## Review
 

@@ -50,7 +50,8 @@ None yet.
 
 ## Scientific validation (plausibility checks)
 
-None yet.
+- `cjs-boundary` (warns when an estimate at 0 or 1): Estimates on the boundary have unreliable standard errors and may not be identifiable. *Lebreton J-D et al. (1992) Ecol Monogr 62: 67–118*
+- `cjs-overdispersion` (warns when ĉ > 1): Overdispersion makes standard errors too small; QAICc and SE × √ĉ correct for it. *Burnham KP, Anderson DR (2002) Model Selection and Multimodel Inference*
 
 ## Review
 

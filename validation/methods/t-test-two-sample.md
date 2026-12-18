@@ -52,7 +52,8 @@ Values typed as NA or left blank are dropped before the test; each group needs t
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `two-groups-normal`: Two independent groups, a measurement, both roughly normal (n = 15 each) → **Welch’s t-test**. Welch’s test keeps its error rate whether or not variances are equal and loses almost nothing when they are equal (Ruxton 2006; Delacre et al. 2017).
+- `tiny-groups`: Two independent groups of 3 → **Welch’s t-test, with a warning that the groups are very small**. With 3 values per group a normality test has almost no power and any test has little power; the user must be told the groups are very small.
 
 ## Scientific validation (plausibility checks)
 

@@ -41,7 +41,7 @@
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `paired-yes-no`: The same individuals scored yes/no before and after → **McNemar test**. Paired yes/no outcomes: only the discordant pairs carry information about change.
 
 ## Scientific validation (plausibility checks)
 

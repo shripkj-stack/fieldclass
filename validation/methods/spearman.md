@@ -45,7 +45,7 @@ Ties get average ranks and use the t approximation.
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `association-scores`: A measurement and a score on the same animals → **Spearman rank correlation**. With an ordinal variable only ranks are meaningful.
 
 ## Scientific validation (plausibility checks)
 

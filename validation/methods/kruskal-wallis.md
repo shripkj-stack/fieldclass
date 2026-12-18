@@ -43,7 +43,8 @@ H = 12/(N(N + 1))·Σ Rᵢ²/nᵢ − 3(N + 1), divided by the tie correction 1 
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `three-groups-skewed`: Three independent groups of 8, two with extreme outliers → **Kruskal–Wallis + Dunn test (Holm)**. Outliers in small groups make means unreliable; rank-based tests are robust to them.
+- `three-groups-scores`: Three independent groups, scores → **Kruskal–Wallis + Dunn test (Holm)**. Ordinal outcome.
 
 ## Scientific validation (plausibility checks)
 
