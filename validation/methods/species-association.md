@@ -1,0 +1,51 @@
+# Species association (2 × 2 presence–absence)
+
+*Method card `species-association` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
+
+**In FieldClass:** Biology Toolkit → Species association  
+**Computed by:** `speciesAssoc`  
+**Reference implementation:** chisq.test() on the 2 × 2 table
+
+## Specification
+
+χ² and association coefficients from the co-occurrence table.
+
+**References:** Ludwig & Reynolds (1988)
+
+## Assumptions
+
+| Assumption | How FieldClass handles it |
+|---|---|
+| Expected counts ≥ 5 | smallest expected count shown |
+
+## Numerical validation (reference cases)
+
+| Case | What it tests | Values | Source |
+|---|---|---|---|
+| `bt_assoc_dune` | Species association 2 x 2 - dune: Agrostis stolonifera vs Alopecurus geniculatus | 5 | chisq.test() on the 2 x 2 presence table |
+
+## Hard cases
+
+| Kind | Status | Case or reason |
+|---|---|---|
+| Missing values: blanks and NA are left out the way the page does it | — n/a | The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing. |
+| Tied values | — n/a | Counts have no ranks. |
+| Zeros, empty categories or constant data | ⬜ open | no case yet |
+| The smallest sample the method allows | ⬜ open | no case yet |
+| Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
+| A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
+| Confidence intervals and their degrees of freedom | ⬜ open | no case yet |
+
+## Methodological validation (design scenarios)
+
+None yet.
+
+## Scientific validation (plausibility checks)
+
+None yet.
+
+## Review
+
+Status: **awaiting review**.
+

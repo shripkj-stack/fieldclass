@@ -1,0 +1,56 @@
+# Paired t-test
+
+*Method card `t-test-paired` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
+
+**In FieldClass:** Statistics Lab → t-test (paired)  
+**Computed by:** `statPairedT`  
+**Reference implementation:** t.test(paired = TRUE)
+
+## Specification
+
+t = d̄/(s_d/√n) on the paired differences with n − 1 df; 95% CI of the mean difference.
+
+Pairs with a missing value in either column are left out, as R's complete-case pairing.
+
+**References:** Zar (2010) Biostatistical Analysis, ch. 9
+
+## Assumptions
+
+| Assumption | How FieldClass handles it |
+|---|---|
+| Differences roughly normal | Shapiro–Wilk on differences offered |
+| Pairs are independent of each other | not checked |
+
+## Numerical validation (reference cases)
+
+| Case | What it tests | Values | Source |
+|---|---|---|---|
+| `np_paired_sleep` | Paired t-test - sleep data (10 pairs) | 6 | t.test(paired = TRUE) |
+| `np_paired_missing` | Paired t-test, pairs with a missing value are left out | 5 | t.test(paired = TRUE) on complete pairs |
+| `np_paired_small` | Paired t-test, 3 pairs (df = 2) | 5 | t.test(paired = TRUE) |
+
+## Hard cases
+
+| Kind | Status | Case or reason |
+|---|---|---|
+| Missing values: blanks and NA are left out the way the page does it | ✅ covered | `np_paired_missing` |
+| Tied values | ⬜ open | tied differences do not change the t statistic. |
+| Zeros, empty categories or constant data | ⬜ open | all differences equal makes the test undefined. |
+| The smallest sample the method allows | ✅ covered | `np_paired_small` |
+| Very unequal group sizes | — n/a | Paired data have equal numbers by definition. |
+| A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
+| Confidence intervals and their degrees of freedom | ✅ covered | `np_paired_missing`, `np_paired_small` |
+
+## Methodological validation (design scenarios)
+
+None yet.
+
+## Scientific validation (plausibility checks)
+
+None yet.
+
+## Review
+
+Status: **awaiting review**.
+

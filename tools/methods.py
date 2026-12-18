@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""The statistical method registry (validation/methods.json): one card per method.
+
+  python tools/methods.py           write validation/methods/<id>.md and validation/METHODS.md from the registry
+  python tools/methods.py --check   fail if the registry is incomplete or the cards are out of date (GitHub Actions)
+
+Each method has a mathematical specification, its R reference implementation, the FieldClass functions that compute it,
+its assumptions, its reference cases (numerical validation), its coverage of the hard cases (edge kinds), the design
+scenarios that should lead to it (methodological validation), the plausibility checks on its results (scientific
+validation) and a review record. The check fails if any of these is missing, if a reference case belongs to no method,
+or if an edge kind is neither covered by a case, declared not applicable (with a reason) nor declared open.
+"""
+import json, os, re, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: os.path.join(ROOT, *a)
+
+def load():
+    reg = json.load(open(P('validation/methods.json'), encoding='utf-8'))
+    cases = json.load(open(P('src/data/r-reference.json'), encoding='utf-8'))['cases']
+    scen = json.load(open(P('validation/scenarios.json'), encoding='utf-8')) if os.path.exists(P('validation/scenarios.json')) else {'scenarios': []}
+    plaus = json.load(open(P('validation/plausibility.json'), encoding='utf-8')) if os.path.exists(P('validation/plausibility.json')) else {'rules': []}
+    src = ''
+    for line in open(P('tools/manifest.txt'), encoding='utf-8'):
+        f = line.strip()
+        if f.endswith('.js'): src += open(P(f), encoding='utf-8').read() + '\n'
+    fns = set(re.findall(r'(?:^|[;}\s])(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(', src)) | set(re.findall(r'window\.([A-Za-z_$][\w$]*)\s*=\s*(?:async\s+)?function', src))
+    return reg, cases, scen, plaus, fns
+
+CI_KEY = re.compile(r'(^|_)(lo|hi|df\d?|lower|upper)($|_)|[a-z0-9](Lo|Hi)$|^(lo|hi)[A-Z]|^(conf|ci)($|_)')
+
+def analyse(reg, cases, scen, plaus, fns):
+    problems, kinds = [], list(reg['edge_kinds'])
+    owner = {}
+    for m in reg['methods']:
+        m['_cases'] = [c for c in cases if any(re.search(p, c['id']) for p in m['cases'])]
+        for c in m['_cases']: owner.setdefault(c['id'], []).append(m['id'])
+    for c in cases:
+        o = owner.get(c['id'], [])
+        if len(o) == 0: problems.append(f"reference case {c['id']} belongs to no method in validation/methods.json")
+        if len(o) > 1: problems.append(f"reference case {c['id']} belongs to more than one method: {', '.join(o)}")
+    sids = {s['id']: s for s in scen['scenarios']}; rids = {r['id']: r for r in plaus['rules']}
+    for m in reg['methods']:
+        tag = f"method {m['id']}"
+        for k in ('name', 'page', 'reference'):
+            if not m.get(k): problems.append(f'{tag}: no {k}')
+        sp = m.get('specification') or {}
+        if not sp.get('summary') or not sp.get('references'): problems.append(f'{tag}: the specification needs a summary and references')
+        if not m.get('assumptions'): problems.append(f'{tag}: no assumptions listed')
+        miss = [f for f in m.get('app', []) if f not in fns]
+        if not m.get('app'): problems.append(f'{tag}: no FieldClass functions named')
+        if miss: problems.append(f"{tag}: functions not found in the source: {', '.join(miss)}")
+        if not m['_cases'] and not m.get('no_reference'): problems.append(f'{tag}: no reference case (give the reason in no_reference if none is possible)')
+        rv = m.get('review') or {}
+        if rv.get('status') not in ('awaiting review', 'reviewed', 'changes requested'): problems.append(f'{tag}: review status must be awaiting review, reviewed or changes requested')
+        if rv.get('status') == 'reviewed' and not (rv.get('by') and rv.get('date') and rv.get('version')): problems.append(f'{tag}: a review needs by, date and version')
+        for s in m.get('scenarios') or []:
+            if s not in sids: problems.append(f'{tag}: unknown scenario {s}')
+        for r in m.get('plausibility') or []:
+            if r not in rids: problems.append(f'{tag}: unknown plausibility rule {r}')
+        cov = {}
+        for k in kinds:
+            ids = [c['id'] for c in m['_cases'] if k in (c.get('edge') or []) or k in reg.get('case_edges', {}).get(c['id'], [])]
+            if k == 'ci_df' and not ids: ids = [c['id'] for c in m['_cases'] if any(CI_KEY.search(x) for x in c['ref'])]
+            na, op = m['edges_not_applicable'].get(k), m['edges_open'].get(k)
+            if ids and (na or op): problems.append(f"{tag}: {k} is covered by {ids[0]} but also declared {'not applicable' if na else 'open'}")
+            if not ids and not na and op is None: problems.append(f'{tag}: edge kind {k} has no case and is not declared not applicable or open')
+            cov[k] = ('covered', ids) if ids else ('n/a', na) if na else ('open', op)
+        m['_cov'] = cov
+    for s in scen['scenarios']:
+        if s.get('method') not in {m['id'] for m in reg['methods']}: problems.append(f"scenario {s['id']}: unknown method {s.get('method')}")
+    for r in plaus['rules']:
+        if not any(r['id'] in (m.get('plausibility') or []) for m in reg['methods']): problems.append(f"plausibility rule {r['id']} is not attached to a method")
+    return problems
+
+SYM = {'covered': '✅', 'n/a': '—', 'open': '⬜'}
+def card(m, reg, scen, plaus):
+    sp = m['specification']; L = [f"# {m['name']}", '', f"*Method card `{m['id']}` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*", '',
+         f"**In FieldClass:** {m['page']}  ", f"**Computed by:** {', '.join('`'+f+'`' for f in m['app'])}  ", f"**Reference implementation:** {m['reference']}", '',
+         '## Specification', '', sp['summary'], '']
+    if sp.get('details'): L += [sp['details'], '']
+    L += ['**References:** ' + '; '.join(sp['references']), '', '## Assumptions', '', '| Assumption | How FieldClass handles it |', '|---|---|']
+    L += [f"| {a[0]} | {a[1] if len(a) > 1 else 'see the specification'} |" for a in m['assumptions']]
+    L += ['', '## Numerical validation (reference cases)', '']
+    if m['_cases']:
+        L += ['| Case | What it tests | Values | Source |', '|---|---|---|---|']
+        for c in m['_cases']:
+            nval = 'refuses (no result)' if c.get('expect') == 'error' else sum(len(v) if isinstance(v, list) else 1 for v in c['ref'].values())
+            L.append(f"| `{c['id']}` | {c['label']} | {nval} | {c['source']} |")
+    else: L.append('No R reference: ' + (m.get('no_reference') or ''))
+    L += ['', '## Hard cases', '', '| Kind | Status | Case or reason |', '|---|---|---|']
+    for k, (st, v) in m['_cov'].items():
+        L.append(f"| {reg['edge_kinds'][k]} | {SYM[st]} {st} | {', '.join('`'+i+'`' for i in v) if st == 'covered' else v} |")
+    sc = [s for s in scen['scenarios'] if s.get('method') == m['id']]
+    L += ['', '## Methodological validation (design scenarios)', '']
+    L += [f"- `{s['id']}`: {s['design']} → **{s['expect_label']}**" for s in sc] or ['None yet.']
+    pr = [r for r in plaus['rules'] if r['id'] in (m.get('plausibility') or [])]
+    L += ['', '## Scientific validation (plausibility checks)', '']
+    L += [f"- `{r['id']}`: {r['text']}" for r in pr] or ['None yet.']
+    rv = m['review']; L += ['', '## Review', '', f"Status: **{rv['status']}**" + (f" — by {rv['by']}, {rv['date']}, FieldClass {rv['version']}" if rv.get('by') else '') + '.', '']
+    if m.get('notes'): L += ['## Notes', '', m['notes'], '']
+    return '\n'.join(L)
+
+def index(reg, cases):
+    ms = reg['methods']; kinds = list(reg['edge_kinds'])
+    nc = sum(len(m['_cases']) for m in ms); cov = sum(1 for m in ms for k in kinds if m['_cov'][k][0] == 'covered'); opn = sum(1 for m in ms for k in kinds if m['_cov'][k][0] == 'open')
+    rev = sum(1 for m in ms if m['review']['status'] == 'reviewed')
+    L = ['# Statistical methods in FieldClass', '', '*Generated from `validation/methods.json` by `python tools/methods.py`; checked on every change.*', '',
+         f"{len(ms)} methods · {nc} R reference cases · hard cases: {cov} covered, {opn} open · {rev} of {len(ms)} reviewed.", '',
+         'Each method has a card with its mathematical specification, R reference implementation, assumptions, reference cases, hard cases, design scenarios, plausibility checks and review status.', '',
+         'Hard cases: ' + ' · '.join(f"{i+1} = {reg['edge_kinds'][k]}" for i, k in enumerate(kinds)) + '. ✅ covered by a case, — not applicable, ⬜ open.', '',
+         '| Method | Cases | ' + ' | '.join(str(i+1) for i in range(len(kinds))) + ' | Review |', '|---|---|' + '---|' * len(kinds) + '---|']
+    for m in ms:
+        L.append(f"| [{m['name']}](methods/{m['id']}.md) | {len(m['_cases'])} | " + ' | '.join(SYM[m['_cov'][k][0]] for k in kinds) + f" | {m['review']['status']} |")
+    return '\n'.join(L) + '\n'
+
+if __name__ == '__main__':
+    reg, cases, scen, plaus, fns = load()
+    problems = analyse(reg, cases, scen, plaus, fns)
+    files = {P('validation/methods', m['id'] + '.md'): card(m, reg, scen, plaus) + '\n' for m in reg['methods']}
+    files[P('validation/METHODS.md')] = index(reg, cases)
+    if '--check' in sys.argv:
+        for f, t in files.items():
+            if not os.path.exists(f) or open(f, encoding='utf-8').read() != t: problems.append(f'{os.path.relpath(f, ROOT)} is out of date: run python tools/methods.py')
+        known = {os.path.basename(f) for f in files}; extra = [f for f in os.listdir(P('validation/methods')) if f not in known] if os.path.isdir(P('validation/methods')) else []
+        problems += [f'validation/methods/{f} belongs to no method' for f in extra]
+        if problems: print('\n'.join(problems)); sys.exit(f'\n{len(problems)} problem(s) in the method registry.')
+        print(f"Method registry complete: {len(reg['methods'])} methods, every reference case assigned, every hard case covered or declared, cards up to date.")
+    else:
+        if problems: print('\n'.join(problems)); print(f'\n{len(problems)} problem(s); the cards are written anyway.')
+        os.makedirs(P('validation/methods'), exist_ok=True)
+        for f, t in files.items(): open(f, 'w', encoding='utf-8').write(t)
+        print(f"Wrote {len(files)} files.")

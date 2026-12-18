@@ -1,12 +1,12 @@
 # FieldClass - edge-case reference values (v1.61)
 # The hard cases every method should meet: missing values, ties, zeros and constant data, the smallest possible samples,
 # very unbalanced groups, singular fits and convergence failures, and confidence intervals with their degrees of freedom.
-# Requires: R >= 4.0, jsonlite, metafor, lme4, lmerTest, car (all on CRAN).
+# Requires: R >= 4.0, jsonlite, metafor, lme4, lmerTest, car (all on CRAN); survival comes with R.
 # Run:  Rscript fieldclass_reference_edge.R   (writes fieldclass_reference_edge.json; run fieldclass_reference.R too)
 # Each case states which edge it tests ("edge") and, where FieldClass must refuse or warn rather than give numbers,
 # what it must do ("expect": "error" = no result, or a flag such as singular = TRUE in "ref").
 
-suppressPackageStartupMessages({ library(jsonlite); library(metafor); library(lme4); library(lmerTest); library(car) })
+suppressPackageStartupMessages({ library(jsonlite); library(metafor); library(lme4); library(lmerTest); library(car); library(survival) })
 cases <- list()
 add <- function(id, module, label, inputs, ref, source, edge, expect = NULL) {
   cs <- list(id = id, module = module, label = label, inputs = inputs, ref = ref, source = source, edge = I(edge))
@@ -181,6 +181,60 @@ sx <- 1:10; sy <- c(0, 0, 0, 0, 0, 1, 1, 1, 1, 1)
 add("c40_glm_sep", GL, "Binomial GLM with complete separation: no finite estimate exists",
     list(kind = "glm", y = sy, fam = "binomial", link = "logit", type = 2, terms = list("x"), emm = "", factors = setNames(list(), character(0)), nums = list(x = sx)),
     setNames(list(), character(0)), "R glm warns 'fitted probabilities numerically 0 or 1 occurred' and gives meaningless estimates", c("convergence"), expect = "error")
+
+## ---------------- More hard cases for the everyday tests ----------------
+dx <- c(12.5, NA, 14.1, 13.3, NA, 15.8, 12.9, 14.4); dc <- na.omit(dx)
+add("st_desc_missing", M, "Descriptive statistics with NA and blanks typed in (left out)", list(x_text = "12.5 NA 14.1 13.3  , NA 15.8 12.9 14.4"),
+    list(mean = mean(dc), sd = sd(dc), median = median(dc), q1 = num(quantile(dc, .25)), q3 = num(quantile(dc, .75)), lo = t.test(dc)$conf.int[1], hi = t.test(dc)$conf.int[2]), "mean(), sd(), quantile(type = 7), t.test()$conf.int on complete values", c("missing", "ci_df"))
+d2 <- c(4.2, 5.9)
+add("st_desc_n2", M, "Descriptive statistics with 2 values (CI with 1 df)", list(x = d2),
+    list(mean = mean(d2), sd = sd(d2), median = median(d2), lo = t.test(d2)$conf.int[1], hi = t.test(d2)$conf.int[2]), "mean(), sd(), t.test()$conf.int", c("small", "ci_df"))
+d3 <- c(3, 3, 3, 4, 4, 5, 5, 5, 5, 6)
+add("st_desc_ties", M, "Descriptive statistics with many tied values (quantiles by interpolation)", list(x = d3),
+    list(mean = mean(d3), sd = sd(d3), median = median(d3), q1 = num(quantile(d3, .25)), q3 = num(quantile(d3, .75))), "quantile(type = 7)", c("ties"))
+add("st_cor_constant", M, "Pearson correlation when one variable is constant: no correlation exists", list(x = c(1, 2, 3, 4, 5), y = c(7, 7, 7, 7, 7)),
+    setNames(list(), character(0)), "R: cor.test gives NA ('the standard deviation is zero')", c("zeros_constant"), expect = "error")
+add("st_anova_constant", M, "One-way ANOVA when every value is the same: no test is possible", list(groups = list(a = c(5, 5, 5), b = c(5, 5), c = c(5, 5, 5))),
+    setNames(list(), character(0)), "R: aov gives F = NaN (all sums of squares 0)", c("zeros_constant"), expect = "error")
+r <- suppressWarnings(wilcox.test(c(3.4, 5.1, 2.2, 4.8, 3.9), c(6.2, 5.5, 7.1, 6.6)))
+add("np_mw_missing", R2, "Mann-Whitney U with NA typed in (left out)", list(x_text = "3.4 NA 5.1 2.2 4.8 3.9", y_text = "6.2 5.5 NA 7.1 6.6"),
+    list(W = num(r$statistic), p = r$p.value), "wilcox.test() on complete values", c("missing"))
+kw("np_kw_small", "Kruskal-Wallis with 2 values per group", list(a = c(1.1, 2.3), b = c(3.4, 4.0), c = c(2.0, 5.1)), c("small"))
+sx2 <- c(2.1, NA, 3.5, 4.4, 5.0, 6.8, 7.7); sy2 <- c(1.0, 2.2, 2.9, NA, 4.6, 4.1, 6.3); oks <- complete.cases(sx2, sy2)
+r <- suppressWarnings(cor.test(sx2[oks], sy2[oks], method = "spearman"))
+add("np_sp_missing", R2, "Spearman, pairs with a missing value are left out", list(x_text = txt(sx2), y_text = txt(sy2), paired = TRUE),
+    list(rho = num(r$estimate), S = num(r$statistic), p = r$p.value), "cor.test(method = 'spearman') on complete pairs", c("missing"))
+tk("np_tukey_small_ties", "Tukey HSD with 2 tied values per group", list(a = c(4, 4), b = c(6, 7), c = c(5, 5)), c("small", "ties", "ci_df"))
+rx <- c(1, 1, 2, 2, 3, 3, 4, 4); ry <- c(2.0, 2.4, 3.9, 4.1, 6.2, 5.8, 8.1, 7.7); r <- lm(ry ~ rx); s <- summary(r); ci <- confint(r)
+add("tg_linreg_ties", A, "Simple linear regression with repeated x values", list(kind = "linreg", x = rx, y = ry),
+    list(lr_a = coef(r)[[1]], lr_b = coef(r)[[2]], lr_seA = s$coefficients[1, 2], lr_seB = s$coefficients[2, 2], lr_pB = s$coefficients[2, 4],
+         lr_r2 = s$r.squared, lr_adj = s$adj.r.squared, lr_loB = ci[2, 1], lr_hiB = ci[2, 2]), "lm(y ~ x), confint()", c("ties", "ci_df"))
+add("tg_linreg_constant_x", A, "Simple linear regression when x never changes: no slope exists", list(kind = "linreg", x = c(3, 3, 3, 3), y = c(1, 2, 4, 3)),
+    setNames(list(), character(0)), "R: lm gives NA for the slope (singular fit)", c("zeros_constant"), expect = "error")
+add("tg_lev_small", A, "Brown-Forsythe and Levene tests with 2 values per group: no test is possible", list(kind = "lev", g = list(c(4.1, 5.2), c(6.3, 6.9), c(5.0, 7.7))),
+    setNames(list(), character(0)), "R gives F of about 1e30 from rounding: with 2 values the deviations are identical within each group", c("small"), expect = "error")
+fm <- matrix(c(3.1, 4.2, 5.0, 2.8, 4.9, 4.4), 2, byrow = TRUE); r <- friedman.test(fm)
+add("tg_friedman_small", A, "Friedman test with 2 blocks x 3 conditions", list(kind = "friedman", m = lapply(1:2, function(i) fm[i, ])),
+    list(fr_chi = num(r$statistic), fr_p = r$p.value), "friedman.test()", c("small"))
+## ---------------- Meta-analysis: small k and boundary in meta-regression and Egger ----------------
+yk <- c(0.12, 0.35, 0.28, 0.51); vk <- c(0.020, 0.030, 0.025, 0.040); mk <- c(1.0, 2.0, 3.0, 4.0)
+f <- rma(yk, vk, mods = ~ mk, method = "REML", control = CT)
+add("mr_k4_reml", "Meta-analysis: regression", "Meta-regression with only 4 studies (REML; tau^2 at 0)",
+    list(yi = yk, vi = vk, mods = list(mk = mk), types = list(mk = "continuous"), model = "reml", kh = FALSE, level = 95),
+    list(b = num(f$b), se = num(f$se), lo = num(f$ci.lb), hi = num(f$ci.ub), tau2 = f$tau2, QE = f$QE, QEp = f$QEp, QM = f$QM, QMp = f$QMp),
+    'metafor::rma(mods = ~mk, method = "REML")', c("small", "singular", "ci_df"))
+ye <- c(0.10, 0.31, 0.25, 0.48, 0.40); ve <- c(0.010, 0.040, 0.020, 0.090, 0.060)
+f <- rma(ye, ve, method = "EE"); e <- regtest(f, model = "rma")
+add("eg_k5_fe", "Meta-analysis: publication bias", "Egger's test with 5 studies (fixed effect)", list(yi = ye, vi = ve, model = "fixed", eggerModel = "rma"),
+    list(stat = num(e$zval), p = e$pval), 'metafor::regtest(rma(method = "EE"), model = "rma")', c("small"))
+## ---------------- Survival and dose-response ----------------
+SV <- "Biology Toolkit: survival (Kaplan-Meier, log-rank)"
+kt <- c(2, 3, 3, 5, 8); ks <- c(1, 1, 0, 1, 0); sf <- summary(survfit(Surv(kt, ks) ~ 1, conf.type = "log"), times = c(2.5, 4))
+add("c40_km_n5", SV, "Kaplan-Meier with 5 animals, a tie between an event and a censoring", list(kind = "km", time = kt, status = ks, at = c(2.5, 4)),
+    list(km_surv = sf$surv, km_lo = sf$lower, km_hi = sf$upper), "survival::survfit(conf.type = 'log')", c("small", "ties", "ci_df"))
+add("c40_dr_nodeaths", "Biology Toolkit: dose-response (LC50)", "Dose-response with no deaths at any dose: no LC50 can be estimated",
+    list(kind = "dr", dose = c(1, 2, 4, 8), n = c(20, 20, 20, 20), dead = c(0, 0, 0, 0), link = "probit", log = "log10", abbott = "none", het = "auto", ps = c(0.5)),
+    setNames(list(), character(0)), "R glm: no information on the slope", c("zeros_constant", "convergence"), expect = "error")
 
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)

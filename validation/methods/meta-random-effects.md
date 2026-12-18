@@ -1,0 +1,70 @@
+# Fixed- and random-effects meta-analysis (inverse variance, DerSimonian–Laird, REML, Knapp–Hartung, prediction interval)
+
+*Method card `meta-random-effects` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
+
+**In FieldClass:** Meta-Analysis Studio → Model  
+**Computed by:** `metaFit`, `metaReg`, `metaPredict`, `metaTauREML`, `metaTauDL`  
+**Reference implementation:** metafor::rma(method = "EE" | "DL" | "REML"); predict()
+
+## Specification
+
+μ̂ = Σwᵢyᵢ/Σwᵢ with wᵢ = 1/(vᵢ + τ̂²); τ̂² by DerSimonian–Laird, max(0, (Q − (k − 1))/(Σw − Σw²/Σw)), or by REML (Fisher scoring to 1e-12). Q, I² = (Q − (k − 1))/Q and H² follow Higgins & Thompson. Knapp–Hartung (modified, "ad hoc") scales the variance by max(1, q/(k − 1)) and uses t with k − 1 df. Prediction interval: μ̂ ± t_{k−2}… as metafor (normal unless Knapp–Hartung).
+
+τ² is truncated at 0; with Knapp–Hartung the variance never falls below the fixed-effect one ("ad hoc" correction, Röver et al. 2015).
+
+**References:** DerSimonian & Laird (1986); Viechtbauer (2005) J Educ Behav Stat 30:261; Knapp & Hartung (2003); IntHout et al. (2016) BMJ Open
+
+## Assumptions
+
+| Assumption | How FieldClass handles it |
+|---|---|
+| Studies are independent | not checked; use the multilevel model for nested effects |
+| Sampling variances are known | built into the method |
+| At least 2 studies | checked |
+
+## Numerical validation (reference cases)
+
+| Case | What it tests | Values | Source |
+|---|---|---|---|
+| `ma_bcg_fe` | BCG log RR - fixed effect (inverse variance) | 10 | metafor::rma(method = "EE") |
+| `ma_bcg_dl` | BCG log RR - random effects, DerSimonian-Laird | 10 | metafor::rma(method = "DL") |
+| `ma_bcg_reml` | BCG log RR - random effects, REML | 10 | metafor::rma(method = "REML") |
+| `ma_bcg_kh` | BCG log RR - REML + modified Knapp-Hartung | 10 | metafor::rma(method = "REML", test = "adhoc") |
+| `ma_bcg_dl90` | BCG log RR - DL, 90% CI | 10 | metafor::rma(method = "DL", level = 90) |
+| `ma_bcg_or_reml` | BCG log OR - REML, 99% CI | 10 | metafor::rma(method = "REML", level = 99) |
+| `ma_norm_smd_reml` | Normand Hedges' g - REML | 10 | metafor::rma(method = "REML") |
+| `ma_norm_md_dlkh` | Normand MD - DL + modified Knapp-Hartung | 10 | metafor::rma(method = "DL", test = "adhoc") |
+| `ma_zero_or_dl` | Zero-cell log OR - DL | 10 | metafor::rma(method = "DL") |
+| `pi_bcg_reml` | 95% prediction interval, REML - BCG log RR | 3 | metafor::predict(rma(method = "REML")) |
+| `pi_bcg_reml_kh` | 95% prediction interval, REML + modified Knapp-Hartung - BCG log RR | 3 | metafor::predict(rma(method = "REML", test = "adhoc")) |
+| `pi_norm_dl` | 95% prediction interval, DL - Normand Hedges' g | 3 | metafor::predict(rma(method = "DL")) |
+| `ma_k2_reml` | Random effects with only 2 studies (REML) | 10 | metafor::rma(method = "REML") |
+| `ma_k3_dl_kh` | Random effects, 3 studies, DL + modified Knapp-Hartung (t with 2 df) | 10 | metafor::rma(method = "DL", test = "adhoc") |
+| `ma_tau0_reml` | Homogeneous studies: tau^2 estimated as 0 (REML at the boundary) | 10 | metafor::rma(method = "REML") |
+| `ma_tau0_kh` | Homogeneous studies with modified Knapp-Hartung (variance never below the fixed-effect one) | 10 | metafor::rma(method = "REML", test = "adhoc") |
+
+## Hard cases
+
+| Kind | Status | Case or reason |
+|---|---|---|
+| Missing values: blanks and NA are left out the way the page does it | — n/a | Studies without an effect size or variance are not included before the fit (see effect sizes). |
+| Tied values | — n/a | Estimates have no ranks. |
+| Zeros, empty categories or constant data | ✅ covered | `ma_zero_or_dl` |
+| The smallest sample the method allows | ✅ covered | `ma_k2_reml`, `ma_k3_dl_kh` |
+| Very unequal group sizes | — n/a | Weights are part of the method; there are no groups. |
+| A parameter at its boundary (singular fit, variance 0) | ✅ covered | `ma_tau0_reml`, `ma_tau0_kh` |
+| An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
+| Confidence intervals and their degrees of freedom | ✅ covered | `ma_k2_reml`, `ma_k3_dl_kh`, `ma_tau0_kh` |
+
+## Methodological validation (design scenarios)
+
+None yet.
+
+## Scientific validation (plausibility checks)
+
+None yet.
+
+## Review
+
+Status: **awaiting review**.
+

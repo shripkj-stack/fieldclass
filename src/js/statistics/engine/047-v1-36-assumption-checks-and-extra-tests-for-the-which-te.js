@@ -14,7 +14,7 @@ function tgSW(x0){const x=x0.filter(Number.isFinite).slice().sort((a,b)=>a-b),n=
   else{m=tgPoly([-1.5861,-0.31082,-0.083751,0.0038915],xx);s=Math.exp(tgPoly([-0.4803,-0.082676,0.0030302],xx))}p=pnormAcc(y,m,s,false)}
  return {n,W,p:Math.min(1,p)}}
 /* Levene-type test of equal variances: centre = median (Brown–Forsythe; R car::leveneTest default) or mean (Levene 1960) */
-function tgLevene(groups,center='median'){const G=groups.filter(g=>g.length>0);if(G.length<2)return {error:'Needs at least two groups.'};const z=G.map(g=>{const s=g.slice().sort((a,b)=>a-b),c=center==='median'?statQuantile(s,.5):statMean(g);return g.map(v=>Math.abs(v-c))});
+function tgLevene(groups,center='median'){const G=groups.filter(g=>g.length>0);if(G.length<2)return {error:'Needs at least two groups.'};if(G.every(g=>g.length<=2))return {error:'With two values in a group, both lie the same distance from its centre, so the test has no within-group spread to compare (R gives an infinite or meaningless F). Each group needs at least 3 values.'};const z=G.map(g=>{const s=g.slice().sort((a,b)=>a-b),c=center==='median'?statQuantile(s,.5):statMean(g);return g.map(v=>Math.abs(v-c))});
  const r=statAnova(z);if(r.error){const allZero=z.every(g=>g.every(v=>v===0));return allZero?{error:'All groups have zero spread.'}:{F:Infinity,df1:G.length-1,df2:z.flat().length-G.length,p:0}}return {F:r.F,df1:r.df1,df2:r.df2,p:r.p,center}}
 /* sample skewness G1 (adjusted Fisher–Pearson; SPSS/Excel SKEW) and outliers by Tukey fences (R quantile type 7) */
 function tgSkew(x){const n=x.length;if(n<3)return NaN;const m=statMean(x);let m2=0,m3=0;x.forEach(v=>{const d=v-m;m2+=d*d;m3+=d*d*d});m2/=n;m3/=n;if(!(m2>0))return 0;return m3/Math.pow(m2,1.5)*Math.sqrt(n*(n-1))/(n-2)}

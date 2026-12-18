@@ -1,0 +1,3525 @@
+{
+ "version": 1,
+ "edge_kinds": {
+  "missing": "Missing values: blanks and NA are left out the way the page does it",
+  "ties": "Tied values",
+  "zeros_constant": "Zeros, empty categories or constant data",
+  "small": "The smallest sample the method allows",
+  "unbalanced": "Very unequal group sizes",
+  "singular": "A parameter at its boundary (singular fit, variance 0)",
+  "convergence": "An iterative fit that cannot converge or has no finite estimate",
+  "ci_df": "Confidence intervals and their degrees of freedom"
+ },
+ "case_edges": {
+  "es_zero_or": [
+   "zeros_constant"
+  ],
+  "es_zero_rr": [
+   "zeros_constant"
+  ],
+  "ma_zero_or_dl": [
+   "zeros_constant"
+  ],
+  "eco_div_small": [
+   "small"
+  ],
+  "eco_div_extra_small": [
+   "small"
+  ],
+  "np_mw_ties": [
+   "ties"
+  ],
+  "np_sp_ties": [
+   "ties"
+  ],
+  "np_kw_airq": [
+   "ties"
+  ],
+  "np_sr_sleep": [
+   "ties",
+   "zeros_constant"
+  ],
+  "np_mw_exact": [
+   "small"
+  ],
+  "np_sp_exact": [
+   "small"
+  ],
+  "np_sr_exact": [
+   "small"
+  ],
+  "np_tukey_chick": [
+   "unbalanced"
+  ],
+  "ph_chick": [
+   "unbalanced"
+  ],
+  "c40_glm_anova2": [
+   "unbalanced"
+  ],
+  "c40_glm_anova3": [
+   "unbalanced"
+  ],
+  "tg_sw_n3": [
+   "small"
+  ],
+  "tg_sw_n20_ties": [
+   "ties"
+  ],
+  "tg_fisher_c": [
+   "zeros_constant"
+  ],
+  "tg_binom_0_9": [
+   "zeros_constant"
+  ],
+  "tg_binom_7_7": [
+   "zeros_constant"
+  ],
+  "bt_hwe_14_2_0": [
+   "zeros_constant"
+  ],
+  "bt_hwe_0_21_0": [
+   "zeros_constant"
+  ],
+  "inext_ref_edge": [
+   "small",
+   "zeros_constant"
+  ],
+  "inext_ref_edge_inc": [
+   "small",
+   "zeros_constant"
+  ],
+  "dv_cor_pearson_na_bh": [
+   "missing"
+  ],
+  "dv_hist_n12": [
+   "small"
+  ],
+  "dq_iqr": [
+   "missing"
+  ],
+  "ml_boundary": [
+   "singular"
+  ],
+  "c40_km_half": [
+   "ties"
+  ],
+  "c40_dr_d": [
+   "unbalanced"
+  ],
+  "c40_mc_10_9_2_4": [
+   "small"
+  ],
+  "ka_paradox": [
+   "zeros_constant"
+  ],
+  "c43_zi_zip_z1": [
+   "zeros_constant"
+  ],
+  "c40_pw_t_n": [
+   "small"
+  ],
+  "bt_removal_Seber2_2": [
+   "small"
+  ],
+  "c40_lr_0": [
+   "ties",
+   "unbalanced"
+  ],
+  "c40_mt_bray_spearman": [
+   "ties"
+  ],
+  "tg_friedman_a": [
+   "ties"
+  ],
+  "tg_lev_c": [
+   "unbalanced",
+   "ties"
+  ],
+  "c40_ci_wide": [
+   "small"
+  ],
+  "tg_gof_two": [
+   "small"
+  ],
+  "c43_zi_hp_z1": [
+   "zeros_constant"
+  ],
+  "mm_lmm_nested": [
+   "unbalanced"
+  ],
+  "ms_nmds_dune": [
+   "convergence"
+  ],
+  "ms_nmds_vare": [
+   "convergence"
+  ],
+  "c42_occ_frogs_null": [
+   "small"
+  ],
+  "c43_gof_mice_sex": [
+   "small"
+  ],
+  "c42_rs_bird_bin": [
+   "zeros_constant"
+  ],
+  "eco_mr": [
+   "ci_df"
+  ]
+ },
+ "methods": [
+  {
+   "id": "effect-sizes-binary",
+   "name": "Effect sizes from 2 × 2 tables (log odds ratio, log risk ratio)",
+   "page": "Meta-Analysis Studio → Effect sizes",
+   "app": [
+    "metaEffect"
+   ],
+   "cases": [
+    "^es_(bcg|zero|double_zero)_"
+   ],
+   "reference": "metafor::escalc(measure = \"OR\" | \"RR\")",
+   "specification": {
+    "summary": "yi = log[(a·d)/(b·c)] (OR) or log[(a/n1)/(c/n0)] (RR), with sampling variance vi = 1/a + 1/b + 1/c + 1/d (OR) or 1/a − 1/n1 + 1/c − 1/n0 (RR).",
+    "details": "When any cell of a study's table is 0, 0.5 is added to every cell of that table (metafor's default add = 1/2, to = \"only0\"); studies with no events in either group are kept (drop00 = FALSE), as escalc does.",
+    "references": [
+     "Viechtbauer (2010) J Stat Softw 36(3)",
+     "Borenstein et al. (2009) Introduction to Meta-Analysis, ch. 5"
+    ]
+   },
+   "assumptions": [
+    [
+     "Each study contributes one independent 2 × 2 table",
+     "not checked (study design)"
+    ],
+    [
+     "Counts are whole numbers with events ≤ group size",
+     "checked on entry"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Each study is one row of four counts; an incomplete row is not a study.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Counts have no ranks; ties do not arise.",
+    "small": "One study gives one effect size; the number of studies is tested in the models.",
+    "ci_df": "An effect size and its variance; intervals come from the models."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "effect-sizes-continuous",
+   "name": "Effect sizes from means (mean difference, Hedges' g, log response ratio)",
+   "page": "Meta-Analysis Studio → Effect sizes",
+   "app": [
+    "metaEffect",
+    "metaMDFromRaw"
+   ],
+   "cases": [
+    "^es_(norm|md_raw)"
+   ],
+   "reference": "metafor::escalc(measure = \"MD\" | \"SMD\" | \"ROM\")",
+   "specification": {
+    "summary": "MD = m1 − m2, vi = s1²/n1 + s2²/n2; Hedges' g = J·(m1 − m2)/sp with J = 1 − 3/(4(n1 + n2) − 9), vi = 1/n1 + 1/n2 + g²/(2(n1 + n2)); ROM = log(m1/m2), vi = s1²/(n1 m1²) + s2²/(n2 m2²).",
+    "details": "The SMD uses the exact small-sample correction factor, as escalc; the raw-data route computes means and SDs (n − 1 denominator) first.",
+    "references": [
+     "Hedges & Olkin (1985)",
+     "Hedges, Gurevitch & Curtis (1999) Ecology 80:1150"
+    ]
+   },
+   "assumptions": [
+    [
+     "Means are positive for the log response ratio",
+     "checked on entry"
+    ],
+    [
+     "Outcomes roughly normal within groups",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Means and SDs have no ranks.",
+    "zeros_constant": "A zero SD is accepted by the formulas; a zero mean is refused for the log response ratio.",
+    "ci_df": "An effect size and its variance; intervals come from the models."
+   },
+   "edges_open": {
+    "missing": "no case yet",
+    "small": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "effect-size-choice",
+   "name": "Log choice ratio (choice experiments)",
+   "page": "Meta-Analysis Studio → Effect sizes",
+   "app": [
+    "metaEffect"
+   ],
+   "cases": [
+    "^es_choice"
+   ],
+   "reference": "formula in base R",
+   "specification": {
+    "summary": "yi = log(n1/n0), vi = 1/n1 + 1/n0 for n1 animals choosing option 1 and n0 choosing option 0.",
+    "details": "Counts must be positive.",
+    "references": [
+     "Lajeunesse (2010) in Handbook of Meta-analysis in Ecology and Evolution"
+    ]
+   },
+   "assumptions": [
+    [
+     "Each animal chooses once",
+     "not checked (study design)"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Counts have no ranks.",
+    "small": "A formula per study; tested through the models.",
+    "zeros_constant": "A zero count is refused (the logarithm is undefined).",
+    "ci_df": "Gives an effect and its variance; intervals come from the models."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "meta-random-effects",
+   "name": "Fixed- and random-effects meta-analysis (inverse variance, DerSimonian–Laird, REML, Knapp–Hartung, prediction interval)",
+   "page": "Meta-Analysis Studio → Model",
+   "app": [
+    "metaFit",
+    "metaReg",
+    "metaPredict",
+    "metaTauREML",
+    "metaTauDL"
+   ],
+   "cases": [
+    "^ma_(?!.*(loo|subgroup))",
+    "^pi_"
+   ],
+   "reference": "metafor::rma(method = \"EE\" | \"DL\" | \"REML\"); predict()",
+   "specification": {
+    "summary": "μ̂ = Σwᵢyᵢ/Σwᵢ with wᵢ = 1/(vᵢ + τ̂²); τ̂² by DerSimonian–Laird, max(0, (Q − (k − 1))/(Σw − Σw²/Σw)), or by REML (Fisher scoring to 1e-12). Q, I² = (Q − (k − 1))/Q and H² follow Higgins & Thompson. Knapp–Hartung (modified, \"ad hoc\") scales the variance by max(1, q/(k − 1)) and uses t with k − 1 df. Prediction interval: μ̂ ± t_{k−2}… as metafor (normal unless Knapp–Hartung).",
+    "details": "τ² is truncated at 0; with Knapp–Hartung the variance never falls below the fixed-effect one (\"ad hoc\" correction, Röver et al. 2015).",
+    "references": [
+     "DerSimonian & Laird (1986)",
+     "Viechtbauer (2005) J Educ Behav Stat 30:261",
+     "Knapp & Hartung (2003)",
+     "IntHout et al. (2016) BMJ Open"
+    ]
+   },
+   "assumptions": [
+    [
+     "Studies are independent",
+     "not checked; use the multilevel model for nested effects"
+    ],
+    [
+     "Sampling variances are known",
+     "built into the method"
+    ],
+    [
+     "At least 2 studies",
+     "checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Studies without an effect size or variance are not included before the fit (see effect sizes).",
+    "ties": "Estimates have no ranks.",
+    "unbalanced": "Weights are part of the method; there are no groups."
+   },
+   "edges_open": {
+    "convergence": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "meta-sensitivity",
+   "name": "Leave-one-out and subgroup analysis",
+   "page": "Meta-Analysis Studio → Sensitivity",
+   "app": [
+    "metaFit"
+   ],
+   "cases": [
+    "_loo",
+    "^ma_bcg_subgroup"
+   ],
+   "reference": "metafor::leave1out(); rma(subset = )",
+   "specification": {
+    "summary": "Refits the model k times, each time without one study; subgroups are fitted separately with their own τ².",
+    "details": "Uses the same estimator and test settings as the main model.",
+    "references": [
+     "Viechtbauer & Cheung (2010) Res Synth Methods 1:112"
+    ]
+   },
+   "assumptions": [
+    [
+     "As for the model"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "As for the model.",
+    "ties": "As for the model.",
+    "unbalanced": "Subgroup sizes may differ; each is fitted on its own.",
+    "zeros_constant": "As for the model.",
+    "singular": "As for the model (τ² may reach 0 in a subgroup).",
+    "convergence": "As for the model.",
+    "small": "As for the model."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "meta-regression",
+   "name": "Meta-regression (continuous and categorical moderators)",
+   "page": "Meta-Analysis Studio → Meta-regression",
+   "app": [
+    "metaReg",
+    "metaDesign"
+   ],
+   "cases": [
+    "^mr_"
+   ],
+   "reference": "metafor::rma(mods = , method = \"EE\" | \"DL\" | \"REML\", test = \"z\" | \"adhoc\")",
+   "specification": {
+    "summary": "Weighted least squares with weights 1/(vᵢ + τ̂²); τ̂² by the method of moments (DL) or REML; omnibus QM test of the moderators (χ², or F with Knapp–Hartung); residual heterogeneity QE; pseudo-R² = (τ̂²₀ − τ̂²)/τ̂²₀.",
+    "details": "Categorical moderators use treatment coding with the first level as reference, as model.matrix().",
+    "references": [
+     "Thompson & Higgins (2002) Stat Med 21:1559",
+     "Viechtbauer (2010)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Moderators are study-level, not chosen after looking at the data",
+     "not checked"
+    ],
+    [
+     "Enough studies per moderator (rule of thumb ≥ 10)",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Studies with a missing moderator are left out of the fit.",
+    "ties": "Moderator ties are ordinary data.",
+    "unbalanced": "Categories may have different numbers of studies; this is ordinary data."
+   },
+   "edges_open": {
+    "zeros_constant": "no case yet",
+    "convergence": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "publication-bias-egger",
+   "name": "Egger's regression test",
+   "page": "Meta-Analysis Studio → Publication bias",
+   "app": [
+    "eggerTest"
+   ],
+   "cases": [
+    "^eg_"
+   ],
+   "reference": "metafor::regtest(model = \"rma\" | \"lm\")",
+   "specification": {
+    "summary": "Regresses the effect sizes on their standard errors (meta-regression, or the classical weighted linear regression of yᵢ/SEᵢ on 1/SEᵢ); the test of the slope (or intercept) is the test of funnel asymmetry.",
+    "details": "Uses the same τ² method as the main model.",
+    "references": [
+     "Egger et al. (1997) BMJ 315:629",
+     "Sterne & Egger (2005)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Ten or more studies for useful power",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "As for the model.",
+    "ties": "Ordinary data.",
+    "unbalanced": "There are no groups whose sizes could differ."
+   },
+   "edges_open": {
+    "zeros_constant": "equal standard errors in every study make the test undefined.",
+    "singular": "no case yet",
+    "convergence": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "publication-bias-trimfill",
+   "name": "Trim-and-fill",
+   "page": "Meta-Analysis Studio → Publication bias",
+   "app": [
+    "trimFill"
+   ],
+   "cases": [
+    "^tf_"
+   ],
+   "reference": "metafor::trimfill(estimator = \"L0\" | \"R0\")",
+   "specification": {
+    "summary": "Iteratively estimates the number of missing studies k0 on one side of the funnel (L0 or R0 estimator), fills their mirror images and refits.",
+    "details": "The side is chosen from the sign of Egger's slope as metafor does, or set by the user.",
+    "references": [
+     "Duval & Tweedie (2000) Biometrics 56:455"
+    ]
+   },
+   "assumptions": [
+    [
+     "Asymmetry is caused by publication bias",
+     "not checkable; shown as a caution"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "As for the model.",
+    "unbalanced": "There are no groups whose sizes could differ."
+   },
+   "edges_open": {
+    "ties": "no case yet",
+    "zeros_constant": "no case yet",
+    "small": "no case yet",
+    "singular": "no case yet",
+    "convergence": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "meta-multilevel",
+   "name": "Three-level (multilevel) meta-analysis",
+   "page": "Meta-Analysis Studio → Multilevel model",
+   "app": [
+    "mlFit",
+    "mlPredict"
+   ],
+   "cases": [
+    "^ml_"
+   ],
+   "reference": "metafor::rma.mv(random = ~ 1 | study/es_id); robust() with clubSandwich",
+   "specification": {
+    "summary": "Effects nested in studies: y = Xβ + u_study + u_effect + e, fitted by REML; likelihood-ratio tests of each variance component; cluster-robust (CR2) standard errors.",
+    "details": "Variance components may be estimated at 0 (boundary); the likelihood-ratio test then uses the boundary mixture as metafor.",
+    "references": [
+     "Konstantopoulos (2011) Res Synth Methods 2:61",
+     "Assink & Wibbelink (2016)",
+     "Pustejovsky & Tipton (2018)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Effects within a study are exchangeable",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Effects without a study or variance are left out.",
+    "ties": "Ordinary data."
+   },
+   "edges_open": {
+    "zeros_constant": "no case yet",
+    "small": "no case yet",
+    "unbalanced": "no case yet",
+    "convergence": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "screening-agreement",
+   "name": "Agreement between two screeners (Cohen's κ, PABAK, Gwet's AC1)",
+   "page": "Research Hub → Two-reviewer screening",
+   "app": [
+    "scAgreement"
+   ],
+   "cases": [
+    "^ka_"
+   ],
+   "reference": "irr / formulas in base R",
+   "specification": {
+    "summary": "κ = (p_o − p_e)/(1 − p_e) with its large-sample SE and 95% CI; PABAK = 2p_o − 1 (two categories) or (q·p_o − 1)/(q − 1); AC1 = (p_o − p_e*)/(1 − p_e*).",
+    "details": "Records screened by only one reviewer are left out.",
+    "references": [
+     "Cohen (1960)",
+     "Byrt et al. (1993)",
+     "Gwet (2008) Br J Math Stat Psychol 61:29"
+    ]
+   },
+   "assumptions": [
+    [
+     "Both reviewers screen the same records independently",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Decisions are categories; ties do not arise."
+   },
+   "edges_open": {
+    "missing": "no case yet",
+    "small": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "descriptive",
+   "name": "Descriptive statistics (mean, SD, quantiles, CI of the mean, CV, IQR, skewness)",
+   "page": "Statistics Lab → Descriptive",
+   "app": [
+    "statDescribe",
+    "tgSkew"
+   ],
+   "cases": [
+    "^st_desc",
+    "^tg_skew"
+   ],
+   "reference": "mean(), sd(), quantile(type = 7), t.test()$conf.int, IQR()",
+   "specification": {
+    "summary": "Sample SD with n − 1; quantiles by R's type 7 (linear interpolation); CI of the mean = x̄ ± t_{n−1}·s/√n; CV = s/x̄; G1 = g1·√(n(n − 1))/(n − 2).",
+    "details": "Non-numeric entries and blanks are left out before any calculation.",
+    "references": [
+     "Hyndman & Fan (1996) Am Stat 50:361"
+    ]
+   },
+   "assumptions": [
+    [
+     "Data are a sample from the population of interest",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
+   },
+   "edges_open": {
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "t-test-two-sample",
+   "name": "Two-sample t-test (Student and Welch) with effect sizes",
+   "page": "Statistics Lab → t-test",
+   "app": [
+    "statTTest"
+   ],
+   "cases": [
+    "^st_t_"
+   ],
+   "reference": "t.test(var.equal = TRUE | FALSE)",
+   "specification": {
+    "summary": "Student: t = (x̄₁ − x̄₂)/(s_p√(1/n₁ + 1/n₂)) with n₁ + n₂ − 2 df; Welch: t = (x̄₁ − x̄₂)/√(s₁²/n₁ + s₂²/n₂) with Welch–Satterthwaite df; two-sided p and 95% CI of the difference; Cohen's d with pooled SD and Hedges' g.",
+    "details": "Values typed as NA or left blank are dropped before the test; each group needs two values; when both groups are constant the test is refused (R: \"data are essentially constant\").",
+    "references": [
+     "Welch (1947) Biometrika 34:28",
+     "Ruxton (2006) Behav Ecol 17:688"
+    ]
+   },
+   "assumptions": [
+    [
+     "Independent observations",
+     "not checked (study design)"
+    ],
+    [
+     "Roughly normal data or large samples",
+     "Shapiro–Wilk offered in the test guide"
+    ],
+    [
+     "Equal variances (Student only)",
+     "Brown–Forsythe test offered; Welch is the default"
+    ]
+   ],
+   "edges_not_applicable": {
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "t-test-paired",
+   "name": "Paired t-test",
+   "page": "Statistics Lab → t-test (paired)",
+   "app": [
+    "statPairedT"
+   ],
+   "cases": [
+    "^np_paired_"
+   ],
+   "reference": "t.test(paired = TRUE)",
+   "specification": {
+    "summary": "t = d̄/(s_d/√n) on the paired differences with n − 1 df; 95% CI of the mean difference.",
+    "details": "Pairs with a missing value in either column are left out, as R's complete-case pairing.",
+    "references": [
+     "Zar (2010) Biostatistical Analysis, ch. 9"
+    ]
+   },
+   "assumptions": [
+    [
+     "Differences roughly normal",
+     "Shapiro–Wilk on differences offered"
+    ],
+    [
+     "Pairs are independent of each other",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "Paired data have equal numbers by definition.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
+   },
+   "edges_open": {
+    "ties": "tied differences do not change the t statistic.",
+    "zeros_constant": "all differences equal makes the test undefined."
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "correlation-pearson",
+   "name": "Pearson correlation",
+   "page": "Statistics Lab → Correlation",
+   "app": [
+    "statCorr"
+   ],
+   "cases": [
+    "^st_cor"
+   ],
+   "reference": "cor.test()",
+   "specification": {
+    "summary": "r with t = r√((n − 2)/(1 − r²)) on n − 2 df; 95% CI by Fisher's z = atanh(r) ± 1.96/√(n − 3).",
+    "details": "Pairs with a missing value are left out.",
+    "references": [
+     "Zar (2010) ch. 19"
+    ]
+   },
+   "assumptions": [
+    [
+     "Linear relationship",
+     "scatter plot shown"
+    ],
+    [
+     "Bivariate normality for the test",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "Paired data.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Ties do not affect Pearson's r."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "anova-one-way",
+   "name": "One-way ANOVA with effect sizes",
+   "page": "Statistics Lab → ANOVA",
+   "app": [
+    "statAnova"
+   ],
+   "cases": [
+    "^st_anova"
+   ],
+   "reference": "aov(); summary()",
+   "specification": {
+    "summary": "F = MS_between/MS_within on (k − 1, N − k) df; η² = SS_between/SS_total; ω² = (SS_b − (k − 1)MS_w)/(SS_t + MS_w).",
+    "details": "Missing values are left out within each group.",
+    "references": [
+     "Zar (2010) ch. 10"
+    ]
+   },
+   "assumptions": [
+    [
+     "Independent observations",
+     "not checked"
+    ],
+    [
+     "Normal residuals",
+     "Shapiro–Wilk offered"
+    ],
+    [
+     "Equal variances",
+     "Brown–Forsythe offered; Welch ANOVA available"
+    ]
+   ],
+   "edges_not_applicable": {
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Ties do not affect F."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "chi-square-independence",
+   "name": "Chi-square test of independence with Cramér's V",
+   "page": "Statistics Lab → Chi-square",
+   "app": [
+    "statChi"
+   ],
+   "cases": [
+    "^st_chi"
+   ],
+   "reference": "chisq.test(correct = FALSE)",
+   "specification": {
+    "summary": "X² = Σ(O − E)²/E with E = row total × column total / N on (r − 1)(c − 1) df; Cramér's V = √(X²/(N(min(r, c) − 1))); smallest expected count reported.",
+    "details": "A row or column with no observations makes E = 0 and the test undefined: it is refused. Expected counts below 5 are reported so the user can choose Fisher's exact test.",
+    "references": [
+     "Agresti (2007) An Introduction to Categorical Data Analysis"
+    ]
+   },
+   "assumptions": [
+    [
+     "Expected counts ≥ 5 (or at most 20% below 5)",
+     "smallest expected count shown with a warning"
+    ],
+    [
+     "Independent observations",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "Row and column totals may differ; this is ordinary data.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Counts have no ranks."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "wilcoxon-signed-rank",
+   "name": "Wilcoxon signed-rank test",
+   "page": "Statistics Lab → Rank tests",
+   "app": [
+    "statSignedRank"
+   ],
+   "cases": [
+    "^np_sr_"
+   ],
+   "reference": "wilcox.test(paired = TRUE)",
+   "specification": {
+    "summary": "V = sum of the ranks of the positive differences; exact distribution for n < 50 without ties or zeros, otherwise the normal approximation with tie correction and continuity correction, as R.",
+    "details": "Zero differences are dropped before ranking, as R does.",
+    "references": [
+     "Hollander, Wolfe & Chicken (2014)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Differences symmetric around the median",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "Paired data.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ci_df": "R's default output has no interval for this test."
+   },
+   "edges_open": {
+    "missing": "incomplete pairs follow the paired t-test route."
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "mann-whitney",
+   "name": "Mann–Whitney U (Wilcoxon rank-sum) test",
+   "page": "Statistics Lab → Rank tests",
+   "app": [
+    "statMannWhitney"
+   ],
+   "cases": [
+    "^np_mw_"
+   ],
+   "reference": "wilcox.test()",
+   "specification": {
+    "summary": "W = sum of the ranks of group 1 minus n₁(n₁ + 1)/2; exact distribution when both n < 50 and there are no ties, otherwise normal approximation with tie and continuity corrections.",
+    "details": "Missing values are left out.",
+    "references": [
+     "Hollander, Wolfe & Chicken (2014)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Independent samples",
+     "not checked"
+    ],
+    [
+     "Similar shapes if read as a test of medians",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ci_df": "R's default output has no interval for this test."
+   },
+   "edges_open": {
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "kruskal-wallis",
+   "name": "Kruskal–Wallis test",
+   "page": "Statistics Lab → Rank tests",
+   "app": [
+    "statKruskal"
+   ],
+   "cases": [
+    "^np_kw_"
+   ],
+   "reference": "kruskal.test()",
+   "specification": {
+    "summary": "H = 12/(N(N + 1))·Σ Rᵢ²/nᵢ − 3(N + 1), divided by the tie correction 1 − Σ(t³ − t)/(N³ − N); χ² with k − 1 df.",
+    "details": "",
+    "references": [
+     "Hollander, Wolfe & Chicken (2014)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Independent samples",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
+   },
+   "edges_open": {
+    "missing": "no case yet",
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "spearman",
+   "name": "Spearman rank correlation",
+   "page": "Statistics Lab → Correlation",
+   "app": [
+    "statSpearman"
+   ],
+   "cases": [
+    "^np_sp_"
+   ],
+   "reference": "cor.test(method = \"spearman\")",
+   "specification": {
+    "summary": "ρ = Pearson correlation of the ranks; S = (n³ − n)(1 − ρ)/6; exact p for n ≤ 9 without ties, the Edgeworth series (AS 89) for n < 1290, otherwise the t approximation, as R.",
+    "details": "Ties get average ranks and use the t approximation.",
+    "references": [
+     "Best & Roberts (1975) Applied Statistics AS 89"
+    ]
+   },
+   "assumptions": [
+    [
+     "Monotonic relationship",
+     "scatter plot shown"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "Paired data.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ci_df": "R gives no interval for Spearman's ρ."
+   },
+   "edges_open": {
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "tukey-hsd",
+   "name": "Tukey HSD and Tukey–Kramer comparisons",
+   "page": "Statistics Lab → Post-hoc tests",
+   "app": [
+    "statTukeyHSD",
+    "ptukeyR",
+    "qtukeyR"
+   ],
+   "cases": [
+    "^np_tukey_",
+    "^np_ptukey"
+   ],
+   "reference": "TukeyHSD(aov()); ptukey(); qtukey()",
+   "specification": {
+    "summary": "Differences of means with the studentized range distribution on N − k df; Tukey–Kramer standard error √(MS_w/2·(1/nᵢ + 1/nⱼ)) for unequal groups.",
+    "details": "ptukey/qtukey follow R's algorithms (Copenhaver & Holland 1988).",
+    "references": [
+     "Tukey (1953)",
+     "Kramer (1956)"
+    ]
+   },
+   "assumptions": [
+    [
+     "As for one-way ANOVA"
+    ]
+   ],
+   "edges_not_applicable": {
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
+   },
+   "edges_open": {
+    "missing": "no case yet",
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "welch-anova-posthoc",
+   "name": "Welch ANOVA, Games–Howell, Dunn tests and compact letters",
+   "page": "Statistics Lab → Group comparison chart",
+   "app": [
+    "gcWelch",
+    "gcGamesHowell",
+    "gcDunn",
+    "gcTukey",
+    "gcCLD"
+   ],
+   "cases": [
+    "^ph_"
+   ],
+   "reference": "oneway.test(var.equal = FALSE); Games–Howell via ptukey(); Dunn with Holm; multcompView letters",
+   "specification": {
+    "summary": "Welch's F with Welch–Satterthwaite denominator df; Games–Howell pairwise tests with separate variances; Dunn's z tests on mean ranks with tie correction, p adjusted by Holm; letters by the insert-absorb algorithm.",
+    "details": "",
+    "references": [
+     "Welch (1951)",
+     "Games & Howell (1976)",
+     "Dunn (1964)",
+     "Piepho (2004) J Comput Graph Stat 13:456"
+    ]
+   },
+   "assumptions": [
+    [
+     "As for each test"
+    ]
+   ],
+   "edges_not_applicable": {
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
+   },
+   "edges_open": {
+    "missing": "no case yet",
+    "ties": "no case yet",
+    "zeros_constant": "no case yet",
+    "small": "no case yet",
+    "ci_df": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "shapiro-wilk",
+   "name": "Shapiro–Wilk normality test",
+   "page": "Statistics Lab → Test guide (assumption checks)",
+   "app": [
+    "tgSW"
+   ],
+   "cases": [
+    "^tg_sw_"
+   ],
+   "reference": "shapiro.test()",
+   "specification": {
+    "summary": "W statistic with Royston's (1995) algorithm AS R94 coefficients and p-value approximation, for 3 ≤ n ≤ 5000.",
+    "details": "Identical values make the test undefined: refused, as R.",
+    "references": [
+     "Royston (1995) Applied Statistics AS R94"
+    ]
+   },
+   "assumptions": [
+    [
+     "Independent observations",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ci_df": "A test without an interval."
+   },
+   "edges_open": {
+    "missing": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "levene-brown-forsythe",
+   "name": "Brown–Forsythe and Levene tests of equal variances",
+   "page": "Statistics Lab → Test guide (assumption checks)",
+   "app": [
+    "tgLevene"
+   ],
+   "cases": [
+    "^tg_lev_"
+   ],
+   "reference": "car::leveneTest(center = median | mean)",
+   "specification": {
+    "summary": "One-way ANOVA on |yᵢⱼ − median_j| (Brown–Forsythe) or |yᵢⱼ − mean_j| (Levene).",
+    "details": "",
+    "references": [
+     "Brown & Forsythe (1974)"
+    ]
+   },
+   "assumptions": [
+    [
+     "As for ANOVA on the deviations"
+    ]
+   ],
+   "edges_not_applicable": {
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
+   },
+   "edges_open": {
+    "missing": "no case yet",
+    "zeros_constant": "no case yet",
+    "ci_df": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "fisher-exact",
+   "name": "Fisher's exact test (2 × 2) with conditional odds ratio",
+   "page": "Statistics Lab → Test guide",
+   "app": [
+    "tgFisher2"
+   ],
+   "cases": [
+    "^tg_fisher_"
+   ],
+   "reference": "fisher.test()",
+   "specification": {
+    "summary": "Hypergeometric probabilities; two-sided p sums tables no more probable than the observed (relative tolerance 1e-7, as R); conditional MLE of the odds ratio and its exact interval.",
+    "details": "With a zero cell the odds ratio is 0 or ∞ and one limit is 0 or ∞, as R.",
+    "references": [
+     "Agresti (2007)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Margins fixed by design or conditioned on",
+     "built into the method"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "Margins may differ; ordinary data.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "Interval limits solved by bisection on the log scale (200 steps).",
+    "ties": "Counts have no ranks."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "goodness-of-fit",
+   "name": "Chi-square goodness of fit and exact binomial test",
+   "page": "Statistics Lab → Test guide",
+   "app": [
+    "tgGof",
+    "tgBinom"
+   ],
+   "cases": [
+    "^tg_(gof|binom)_"
+   ],
+   "reference": "chisq.test(x, p = ); binom.test()",
+   "specification": {
+    "summary": "X² = Σ(O − E)²/E on k − 1 df against expected proportions; binomial test with Clopper–Pearson interval and R's two-sided p (sum of outcomes no more probable than observed).",
+    "details": "",
+    "references": [
+     "Clopper & Pearson (1934)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Expected counts ≥ 5 for χ²",
+     "smallest expected count shown"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Counts have no ranks."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "friedman",
+   "name": "Friedman test",
+   "page": "Statistics Lab → Test guide",
+   "app": [
+    "tgFriedman"
+   ],
+   "cases": [
+    "^tg_friedman_"
+   ],
+   "reference": "friedman.test()",
+   "specification": {
+    "summary": "Ranks within each block; χ²_F = 12/(nk(k + 1))·ΣRⱼ² − 3n(k + 1) with tie correction; k − 1 df.",
+    "details": "",
+    "references": [
+     "Hollander, Wolfe & Chicken (2014)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Blocks are independent",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "A complete block design has equal numbers by definition.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ci_df": "A test without an interval."
+   },
+   "edges_open": {
+    "missing": "no case yet",
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "linear-regression-simple",
+   "name": "Simple linear regression",
+   "page": "Statistics Lab → Test guide / Regression",
+   "app": [
+    "tgLinReg"
+   ],
+   "cases": [
+    "^tg_linreg_"
+   ],
+   "reference": "lm(y ~ x); confint()",
+   "specification": {
+    "summary": "Least squares a, b with standard errors from the residual variance on n − 2 df; t tests, R², adjusted R², 95% CI of the slope.",
+    "details": "",
+    "references": [
+     "Zar (2010) ch. 17"
+    ]
+   },
+   "assumptions": [
+    [
+     "Linearity, constant variance, normal residuals",
+     "residual plots offered"
+    ],
+    [
+     "Independent observations",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
+   },
+   "edges_open": {
+    "missing": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "mcnemar",
+   "name": "McNemar test",
+   "page": "Statistics Lab → McNemar",
+   "app": [
+    "mcNemar"
+   ],
+   "cases": [
+    "^c40_mc_"
+   ],
+   "reference": "mcnemar.test(); binom.test()",
+   "specification": {
+    "summary": "χ² = (|b − c| − 1)²/(b + c) with continuity correction, the uncorrected version, and the exact binomial test on the discordant pairs.",
+    "details": "",
+    "references": [
+     "Agresti (2007)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Paired binary outcomes",
+     "built into the method"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "Paired data.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Counts have no ranks.",
+    "ci_df": "R gives no interval for this test."
+   },
+   "edges_open": {
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "ks-uniform",
+   "name": "Kolmogorov–Smirnov test against the uniform distribution",
+   "page": "Statistics Lab → Mixed models (residual checks)",
+   "app": [
+    "mmKSunif"
+   ],
+   "cases": [
+    "^ks_"
+   ],
+   "reference": "ks.test(x, \"punif\")",
+   "specification": {
+    "summary": "D = max|Fₙ(x) − x|; exact p (Marsaglia, Tsang & Wang 2003) for small n, as R.",
+    "details": "Used on simulated (DHARMa-style) residuals.",
+    "references": [
+     "Marsaglia, Tsang & Wang (2003) J Stat Softw 8(18)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Continuous values",
+     "built into the use"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Applied to computed residuals, which are complete.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ci_df": "A test without an interval."
+   },
+   "edges_open": {
+    "ties": "residuals are continuous, so ties are unlikely.",
+    "zeros_constant": "no case yet",
+    "small": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "linear-models",
+   "name": "Linear models: two-way ANOVA, ANCOVA, Type II and III tests, estimated marginal means",
+   "page": "Statistics Lab → Linear models & GLMs",
+   "app": [
+    "xaFitModel",
+    "xaTests",
+    "xaEMM"
+   ],
+   "cases": [
+    "^c40_glm_(anova|ancova|slopes)"
+   ],
+   "reference": "lm() + car::Anova(type = 2 | 3) + emmeans (Tukey)",
+   "specification": {
+    "summary": "Least squares with R's treatment coding (sum-to-zero coding for Type III); F tests by comparison of nested models (Type II) or marginal tests (Type III); estimated marginal means over a balanced reference grid; Tukey-adjusted pairwise comparisons.",
+    "details": "Unbalanced designs are the normal case and are tested.",
+    "references": [
+     "Fox & Weisberg (2019) An R Companion to Applied Regression",
+     "Searle, Speed & Milliken (1980)"
+    ]
+   },
+   "assumptions": [
+    [
+     "As for regression; independent observations",
+     "residual plots offered"
+    ]
+   ],
+   "edges_not_applicable": {
+    "singular": "Aliased terms (an empty factor combination) are refused with a message.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
+   },
+   "edges_open": {
+    "missing": "no case yet",
+    "ties": "no case yet",
+    "zeros_constant": "no case yet",
+    "small": "no case yet",
+    "ci_df": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "glm",
+   "name": "Generalised linear models (Poisson, negative binomial, binomial; offsets)",
+   "page": "Statistics Lab → Linear models & GLMs",
+   "app": [
+    "xaFitModel",
+    "xaIRLS",
+    "xaTests",
+    "xaEMM"
+   ],
+   "cases": [
+    "^c40_glm_(pois|nb|bin|zeroheavy|sep)"
+   ],
+   "reference": "glm(); MASS::glm.nb(); car::Anova(); emmeans",
+   "specification": {
+    "summary": "Iteratively reweighted least squares to a deviance change of 1e-14; Wald standard errors from the inverse Fisher information; likelihood-ratio tests (Type II/III); negative-binomial θ by maximum likelihood alternated with IRLS, as glm.nb.",
+    "details": "Complete separation in a binomial model has no finite estimate: refused with an explanation (R gives huge estimates and a warning).",
+    "references": [
+     "McCullagh & Nelder (1989)",
+     "Venables & Ripley (2002) MASS"
+    ]
+   },
+   "assumptions": [
+    [
+     "Correct family and link",
+     "dispersion and residual checks offered"
+    ],
+    [
+     "No overdispersion (Poisson)",
+     "dispersion ratio reported"
+    ]
+   ],
+   "edges_not_applicable": {},
+   "edges_open": {
+    "missing": "no case yet",
+    "ties": "no case yet",
+    "small": "no case yet",
+    "unbalanced": "no case yet",
+    "singular": "no case yet",
+    "ci_df": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "zero-inflated-hurdle",
+   "name": "Zero-inflated and hurdle count models (ZIP, ZINB, hurdle Poisson and NB)",
+   "page": "Statistics Lab → Linear models & GLMs",
+   "app": [
+    "glmZiFit"
+   ],
+   "cases": [
+    "^c43_zi_"
+   ],
+   "reference": "pscl::zeroinfl(); pscl::hurdle() (reltol = 1e-14)",
+   "specification": {
+    "summary": "Maximum likelihood of the two-part models (BFGS on the joint likelihood, starting from separate fits); standard errors from the numerical Hessian.",
+    "details": "",
+    "references": [
+     "Zeileis, Kleiber & Jackman (2008) J Stat Softw 27(8)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Excess zeros come from a separate process",
+     "compare AIC with the ordinary GLM"
+    ]
+   ],
+   "edges_not_applicable": {},
+   "edges_open": {
+    "missing": "no case yet",
+    "unbalanced": "no case yet",
+    "singular": "no case yet",
+    "convergence": "no case yet",
+    "small": "no case yet",
+    "ties": "no case yet",
+    "ci_df": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "power",
+   "name": "Power and sample size (t-tests, one-way ANOVA, proportions, correlation)",
+   "page": "Statistics Lab → Power & sample size",
+   "app": [
+    "pwT",
+    "pwAnova",
+    "pwProp",
+    "pwR"
+   ],
+   "cases": [
+    "^c40_pw_"
+   ],
+   "reference": "pwr / power.t.test(), power.anova.test(), power.prop.test()",
+   "specification": {
+    "summary": "Non-central t, F and normal distributions; solving for n, power or effect by root finding.",
+    "details": "",
+    "references": [
+     "Cohen (1988)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Assumptions of the planned test",
+     "not applicable"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Inputs are planning values.",
+    "ties": "No data.",
+    "unbalanced": "Equal group sizes are assumed, as the R functions.",
+    "zeros_constant": "No data.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "Root finding on a bracketed interval.",
+    "ci_df": "Power and sample size have no interval."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "lmm",
+   "name": "Linear mixed models (REML/ML, Satterthwaite df, R², crossed and nested random effects, random slopes)",
+   "page": "Statistics Lab → Mixed models",
+   "app": [
+    "mmFitLMM",
+    "mmSatterthwaite",
+    "mmR2",
+    "mmCoefTable"
+   ],
+   "cases": [
+    "^mm_lmm_",
+    "^mm_x_(singular|unbal|threegroups)",
+    "^c42_rs_fish"
+   ],
+   "reference": "lme4::lmer(); lmerTest (Satterthwaite); performance::r2_nakagawa()",
+   "specification": {
+    "summary": "Profiled REML or ML deviance minimised over the relative covariance parameters; fixed effects by generalised least squares; Satterthwaite df from the numerical derivatives of the variance of each estimate; Nakagawa R².",
+    "details": "A variance at its boundary (0) or a correlation at ±1 is reported as a singular fit, as lme4's isSingular().",
+    "references": [
+     "Bates et al. (2015) J Stat Softw 67(1)",
+     "Kuznetsova et al. (2017)",
+     "Nakagawa & Schielzeth (2013)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Normal random effects and residuals",
+     "residual checks offered"
+    ],
+    [
+     "Enough groups for a variance (≥ 5 is often advised)",
+     "not checked yet"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Rows with a missing value are left out and counted.",
+    "ties": "Ordinary data."
+   },
+   "edges_open": {
+    "zeros_constant": "no case yet",
+    "convergence": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "glmm",
+   "name": "Generalised linear mixed models (binomial, Poisson, negative binomial; Laplace and adaptive quadrature)",
+   "page": "Statistics Lab → Mixed models",
+   "app": [
+    "mmFitGLMM",
+    "mmOverdisp",
+    "mmR2"
+   ],
+   "cases": [
+    "^mm_glmm_",
+    "^c42_rs_bird"
+   ],
+   "reference": "glmmTMB::glmmTMB() (Laplace); lme4::glmer(nAGQ = 10)",
+   "specification": {
+    "summary": "Laplace approximation (exact, as glmmTMB) or adaptive Gauss–Hermite quadrature for one random intercept; Poisson overdispersion ratio; likelihood-ratio tests of terms.",
+    "details": "",
+    "references": [
+     "Bolker et al. (2009) TREE 24:127",
+     "Brooks et al. (2017) R Journal 9:378"
+    ]
+   },
+   "assumptions": [
+    [
+     "Correct family",
+     "overdispersion ratio reported"
+    ],
+    [
+     "Enough groups",
+     "not checked yet"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Rows with a missing value are left out.",
+    "ties": "Ordinary data."
+   },
+   "edges_open": {
+    "unbalanced": "no case yet",
+    "singular": "no case yet",
+    "convergence": "no case yet",
+    "small": "no case yet",
+    "ci_df": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "model-selection",
+   "name": "Model selection by AIC and AICc",
+   "page": "Statistics Lab → Model selection",
+   "app": [
+    "mmICTable"
+   ],
+   "cases": [
+    "^mm_select_"
+   ],
+   "reference": "AIC(); AICc = AIC + 2k(k + 1)/(n − k − 1)",
+   "specification": {
+    "summary": "Akaike weights exp(−Δ/2)/Σexp(−Δ/2).",
+    "details": "Models compared must be fitted to the same rows and by ML.",
+    "references": [
+     "Burnham & Anderson (2002)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Same data for every model",
+     "checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Rows are the same for every model by construction.",
+    "ties": "Ties in AIC are reported as equal.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "zeros_constant": "No data of its own.",
+    "singular": "Inherits from the models.",
+    "convergence": "Inherits from the models.",
+    "small": "AICc is the small-sample version.",
+    "ci_df": "No interval."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "mm-residual-simulation",
+   "name": "Simulated (DHARMa-style) residual checks for mixed models",
+   "page": "Statistics Lab → Mixed models (model checking)",
+   "app": [
+    "mmSimulate",
+    "mmSimCheck"
+   ],
+   "cases": [],
+   "reference": "DHARMa::simulateResiduals()",
+   "specification": {
+    "summary": "Simulates new responses from the fitted model, computes randomised quantile residuals and tests uniformity, dispersion and zero inflation.",
+    "details": "The result depends on the random simulations; the uniformity test (Kolmogorov–Smirnov) is validated separately.",
+    "references": [
+     "Hartig (2022) DHARMa"
+    ]
+   },
+   "assumptions": [
+    [
+     "The model is the one being checked",
+     "built into the method"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Simulation-based: compared by the method checks of the KS test.",
+    "ties": "Simulation-based: compared by the method checks of the KS test.",
+    "zeros_constant": "Simulation-based: compared by the method checks of the KS test.",
+    "small": "Simulation-based: compared by the method checks of the KS test.",
+    "unbalanced": "Simulation-based: compared by the method checks of the KS test.",
+    "singular": "Simulation-based: compared by the method checks of the KS test.",
+    "convergence": "Simulation-based: compared by the method checks of the KS test.",
+    "ci_df": "Simulation-based: compared by the method checks of the KS test."
+   },
+   "edges_open": {},
+   "no_reference": "Results depend on random simulations, so they cannot match R value for value; the Kolmogorov–Smirnov test they use is validated against R (ks-uniform).",
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "dataviz",
+   "name": "Statistics behind the charts (histogram bins, kernel density, Q–Q, regression band, correlation matrix, summaries, scaling, clustering, axis ticks)",
+   "page": "Statistics Lab → Data visualisation",
+   "app": [
+    "dvHist",
+    "dvKde",
+    "dvQQ",
+    "dvLm",
+    "dvCorMatrix",
+    "dvSummary",
+    "dvScale",
+    "dvHclust",
+    "dvPretty"
+   ],
+   "cases": [
+    "^dv_"
+   ],
+   "reference": "hist(); bw.nrd0(); density(); qqnorm(); qqline(); lm() + predict(interval = \"confidence\"); cor.test(); p.adjust(); scale(); hclust(dist()); pretty()",
+   "specification": {
+    "summary": "Each chart computes what R computes for the same chart, so the drawn values equal R's.",
+    "details": "Missing values use pairwise complete observations in the correlation matrix.",
+    "references": [
+     "R Core Team (2024) R: A Language and Environment for Statistical Computing"
+    ]
+   },
+   "assumptions": [
+    [
+     "Per chart, as the underlying method",
+     "captions state the method"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "Groups are summarised separately.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
+   },
+   "edges_open": {
+    "ties": "no case yet",
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "data-quality-iqr",
+   "name": "Outlier fences (1.5 × IQR)",
+   "page": "Data Quality & Excel",
+   "app": [
+    "dqIQRFences"
+   ],
+   "cases": [
+    "^dq_"
+   ],
+   "reference": "quantile(type = 7, na.rm = TRUE)",
+   "specification": {
+    "summary": "Fences Q1 − 1.5·IQR and Q3 + 1.5·IQR with type-7 quartiles.",
+    "details": "Missing values are ignored.",
+    "references": [
+     "Tukey (1977) Exploratory Data Analysis"
+    ]
+   },
+   "assumptions": [
+    [
+     "A flag, not a rule to delete data",
+     "stated in the page"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
+   },
+   "edges_open": {
+    "ties": "no case yet",
+    "zeros_constant": "no case yet",
+    "small": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "diversity-indices",
+   "name": "Diversity, richness, evenness and dominance indices",
+   "page": "Biology Toolkit → Diversity",
+   "app": [
+    "bioDiversity",
+    "bioRarefy",
+    "divDominanceHTML"
+   ],
+   "cases": [
+    "^eco_div",
+    "^bt_dom_"
+   ],
+   "reference": "vegan::diversity(), fisher.alpha(), estimateR(), rarefy(); formulas in base R",
+   "specification": {
+    "summary": "Shannon H' = −Σpᵢ ln pᵢ; Simpson 1 − Σpᵢ² and its inverse; Hill numbers; Chao1 (bias-corrected) and ACE; rarefaction; Fisher's α; Margalef, Menhinick, Brillouin, Pielou, Berger–Parker; Engelmann dominance classes.",
+    "details": "Species with 0 individuals are ignored; a single species gives H' = 0.",
+    "references": [
+     "Magurran (2004) Measuring Biological Diversity",
+     "Chao (1987)",
+     "Oksanen et al. vegan"
+    ]
+   },
+   "assumptions": [
+    [
+     "Individuals sampled at random from the community",
+     "not checked"
+    ],
+    [
+     "Equal sampling effort when comparing sites",
+     "rarefaction offered"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "Fisher's α is solved by root finding; not yet tested at its limits."
+   },
+   "edges_open": {
+    "missing": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "similarity-indices",
+   "name": "Similarity between two samples (Bray–Curtis, Morisita–Horn, Jaccard, Sørensen)",
+   "page": "Biology Toolkit → Diversity",
+   "app": [
+    "bioSimilarity"
+   ],
+   "cases": [
+    "^eco_beta"
+   ],
+   "reference": "vegan::vegdist(method = \"bray\" | \"horn\" | \"jaccard\", binary = TRUE)",
+   "specification": {
+    "summary": "Bray–Curtis = 1 − 2Σmin(a,b)/Σ(a + b); Morisita–Horn; Jaccard and Sørensen on presence–absence.",
+    "details": "",
+    "references": [
+     "Legendre & Legendre (2012)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Comparable sampling effort",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ci_df": "No interval.",
+    "ties": "Ordinary data."
+   },
+   "edges_open": {
+    "small": "no case yet",
+    "zeros_constant": "two empty samples."
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "hutcheson",
+   "name": "Hutcheson t-test comparing Shannon diversity",
+   "page": "Biology Toolkit → Diversity",
+   "app": [
+    "bioHutcheson"
+   ],
+   "cases": [
+    "^eco_hutcheson"
+   ],
+   "reference": "Hutcheson (1970) formulas in base R",
+   "specification": {
+    "summary": "t = (H₁ − H₂)/√(var H₁ + var H₂) with Hutcheson's variance and df.",
+    "details": "",
+    "references": [
+     "Hutcheson (1970) J Theor Biol 29:151"
+    ]
+   },
+   "assumptions": [
+    [
+     "Random sampling of individuals",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Ordinary data."
+   },
+   "edges_open": {
+    "small": "no case yet",
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "mark-recapture-closed",
+   "name": "Lincoln–Petersen and Chapman estimates",
+   "page": "Biology Toolkit → Mark–recapture",
+   "app": [
+    "bioChapman"
+   ],
+   "cases": [
+    "^eco_mr"
+   ],
+   "reference": "formulas (Chapman 1951; Seber 1982); Poisson CI via qchisq",
+   "specification": {
+    "summary": "Chapman N̂ = (M + 1)(C + 1)/(R + 1) − 1 with Seber's variance; Lincoln–Petersen N̂ = MC/R with a normal-approximation CI; Poisson CI on R for small R.",
+    "details": "With R = 0 only Chapman's estimate exists (Lincoln–Petersen is infinite).",
+    "references": [
+     "Chapman (1951)",
+     "Seber (1982)",
+     "Krebs (1999) Ecological Methodology"
+    ]
+   },
+   "assumptions": [
+    [
+     "Closed population",
+     "not checkable from the numbers; stated"
+    ],
+    [
+     "Marks not lost, equal catchability",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Counts have no ranks."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "dispersion-indices",
+   "name": "Dispersion indices (variance/mean, Morisita, standardised Morisita, Green, Lloyd)",
+   "page": "Biology Toolkit → Spatial pattern",
+   "app": [
+    "bioDispersion"
+   ],
+   "cases": [
+    "^eco_disp"
+   ],
+   "reference": "formulas (Morisita 1962; Smith-Gill 1975; Green 1966; Lloyd 1967)",
+   "specification": {
+    "summary": "Variance-to-mean ratio with χ² test; Morisita's Iδ and standardised Ip; Green's index; Lloyd's mean crowding and patchiness.",
+    "details": "",
+    "references": [
+     "Krebs (1999) ch. 6"
+    ]
+   },
+   "assumptions": [
+    [
+     "Quadrats of equal size",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
+   },
+   "edges_open": {
+    "missing": "no case yet",
+    "small": "no case yet",
+    "zeros_constant": "all-zero quadrats.",
+    "ties": "no case yet",
+    "ci_df": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "importance-value",
+   "name": "Importance Value Index and point-centred quarter method",
+   "page": "Biology Toolkit → Vegetation",
+   "app": [
+    "bioIVI",
+    "pcqAnalysis"
+   ],
+   "cases": [
+    "^eco_ivi",
+    "^bt_pcq"
+   ],
+   "reference": "formulas (Curtis & McIntosh 1951; Cottam & Curtis 1956; Pollard 1971)",
+   "specification": {
+    "summary": "IVI = relative density + relative frequency + relative dominance; PCQ density from mean point-to-plant distance, with Pollard's estimator.",
+    "details": "",
+    "references": [
+     "Mueller-Dombois & Ellenberg (1974)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Random points, nearest plant per quarter",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
+   },
+   "edges_open": {
+    "missing": "no case yet",
+    "small": "no case yet",
+    "zeros_constant": "no case yet",
+    "ties": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "schnabel",
+   "name": "Schnabel and Schumacher–Eschmeyer estimates (multiple census)",
+   "page": "Biology Toolkit → Mark–recapture",
+   "app": [
+    "markSchnabel"
+   ],
+   "cases": [
+    "^bt_schnabel"
+   ],
+   "reference": "FSA::mrClosed formulas",
+   "specification": {
+    "summary": "Chapman-modified Schnabel N̂ = ΣCₜMₜ/(ΣRₜ + 1); Schumacher–Eschmeyer by regression; Poisson or normal CI by the size of ΣR.",
+    "details": "",
+    "references": [
+     "Schnabel (1938)",
+     "Ogle FSA"
+    ]
+   },
+   "assumptions": [
+    [
+     "Closed population over all occasions",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Counts have no ranks."
+   },
+   "edges_open": {
+    "small": "no case yet",
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "removal",
+   "name": "Removal (depletion) estimates (Carle–Strub, Zippin, Seber)",
+   "page": "Biology Toolkit → Removal",
+   "app": [
+    "removalEst"
+   ],
+   "cases": [
+    "^bt_removal_"
+   ],
+   "reference": "FSA::removal formulas",
+   "specification": {
+    "summary": "Maximum-likelihood population size from declining catches; Carle–Strub weighted ML; Seber two- and three-pass closed forms; SEs and normal CIs.",
+    "details": "When catches do not decline no estimate exists: refused.",
+    "references": [
+     "Carle & Strub (1978)",
+     "Zippin (1958)",
+     "Seber (1982)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Equal catchability on every pass",
+     "not checked"
+    ],
+    [
+     "Closed population",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "No boundary parameters.",
+    "ties": "Counts have no ranks."
+   },
+   "edges_open": {
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "population-growth",
+   "name": "Population growth rate, logistic projection and life tables",
+   "page": "Biology Toolkit → Population dynamics",
+   "app": [
+    "growthSeries",
+    "logisticN",
+    "logisticTimeTo",
+    "lifeTable"
+   ],
+   "cases": [
+    "^bt_(growth|logistic|lifetable)"
+   ],
+   "reference": "lm(log(N) ~ t); logistic formula; life-table identities with uniroot()",
+   "specification": {
+    "summary": "r from the slope of ln N on t with its CI; N(t) = K/(1 + ((K − N₀)/N₀)e^{−rt}); R₀ = Σlₓmₓ, generation time and r from the Euler–Lotka equation.",
+    "details": "",
+    "references": [
+     "Gotelli (2008) A Primer of Ecology"
+    ]
+   },
+   "assumptions": [
+    [
+     "Exponential or logistic growth",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "Euler–Lotka root bracketed.",
+    "ties": "Ordinary data."
+   },
+   "edges_open": {
+    "missing": "no case yet",
+    "small": "no case yet",
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "degree-days",
+   "name": "Degree-days (single sine method)",
+   "page": "Biology Toolkit → Insect development",
+   "app": [
+    "degreeDays"
+   ],
+   "cases": [
+    "^bt_degreedays"
+   ],
+   "reference": "Baskerville & Emin (1969) closed form",
+   "specification": {
+    "summary": "Area under a sine curve between daily minimum and maximum above a lower threshold, with an optional horizontal upper cutoff.",
+    "details": "",
+    "references": [
+     "Baskerville & Emin (1969) Ecology 50:514"
+    ]
+   },
+   "assumptions": [
+    [
+     "Daily temperature follows a sine curve",
+     "method choice"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "No ranks.",
+    "ci_df": "No interval.",
+    "small": "One day is a valid input."
+   },
+   "edges_open": {
+    "zeros_constant": "maximum below the threshold."
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "length-weight",
+   "name": "Length–weight relationship and test of isometry",
+   "page": "Biology Toolkit → Fisheries & growth",
+   "app": [
+    "lengthWeight"
+   ],
+   "cases": [
+    "^bt_lengthweight"
+   ],
+   "reference": "lm(log10(W) ~ log10(L))",
+   "specification": {
+    "summary": "W = aL^b fitted on log10 scale; t test of b = 3.",
+    "details": "",
+    "references": [
+     "Froese (2006) J Appl Ichthyol 22:241"
+    ]
+   },
+   "assumptions": [
+    [
+     "Log-linear relationship",
+     "plot shown"
+    ]
+   ],
+   "edges_not_applicable": {
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Ordinary data.",
+    "zeros_constant": "Zero length or weight is refused (logarithm)."
+   },
+   "edges_open": {
+    "missing": "no case yet",
+    "small": "no case yet",
+    "ci_df": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "resource-selection",
+   "name": "Resource selection (Ivlev, Jacobs, Manly α, Neu test)",
+   "page": "Biology Toolkit → Habitat use",
+   "app": [
+    "resourceSelection"
+   ],
+   "cases": [
+    "^bt_selection"
+   ],
+   "reference": "chisq.test(p = availability); Manly et al. (2002) formulas",
+   "specification": {
+    "summary": "Use versus availability: Ivlev's E, Jacobs' D, Manly's standardised α with Bonferroni intervals; χ² goodness of fit.",
+    "details": "",
+    "references": [
+     "Manly et al. (2002) Resource Selection by Animals"
+    ]
+   },
+   "assumptions": [
+    [
+     "Independent observations of use",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Counts have no ranks."
+   },
+   "edges_open": {
+    "small": "no case yet",
+    "zeros_constant": "a resource never used."
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "niche",
+   "name": "Niche breadth and overlap",
+   "page": "Biology Toolkit → Niche",
+   "app": [
+    "nicheBreadth",
+    "nicheOverlap"
+   ],
+   "cases": [
+    "^bt_niche"
+   ],
+   "reference": "Krebs (1999) ch. 14 formulas",
+   "specification": {
+    "summary": "Levins' B and standardised B_A, Hurlbert, Smith; Pianka, Schoener and Morisita overlap.",
+    "details": "",
+    "references": [
+     "Krebs (1999)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Resource states defined by the user",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ci_df": "No interval in the cases.",
+    "ties": "Counts have no ranks."
+   },
+   "edges_open": {
+    "small": "no case yet",
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "incidence-richness",
+   "name": "Incidence-based richness estimators and species accumulation",
+   "page": "Biology Toolkit → Species richness",
+   "app": [
+    "specPool",
+    "specAccumExact"
+   ],
+   "cases": [
+    "^bt_specpool_"
+   ],
+   "reference": "vegan::specpool(); specaccum(method = \"exact\")",
+   "specification": {
+    "summary": "Chao2, first- and second-order jackknife and bootstrap estimators; exact (Kindt) accumulation curve and its SD.",
+    "details": "",
+    "references": [
+     "Colwell & Coddington (1994)",
+     "Oksanen et al. vegan"
+    ]
+   },
+   "assumptions": [
+    [
+     "Sampling units are a random sample",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Ordinary data."
+   },
+   "edges_open": {
+    "zeros_constant": "no case yet",
+    "small": "no case yet",
+    "ci_df": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "species-association",
+   "name": "Species association (2 × 2 presence–absence)",
+   "page": "Biology Toolkit → Species association",
+   "app": [
+    "speciesAssoc"
+   ],
+   "cases": [
+    "^bt_assoc"
+   ],
+   "reference": "chisq.test() on the 2 × 2 table",
+   "specification": {
+    "summary": "χ² and association coefficients from the co-occurrence table.",
+    "details": "",
+    "references": [
+     "Ludwig & Reynolds (1988)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Expected counts ≥ 5",
+     "smallest expected count shown"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Counts have no ranks."
+   },
+   "edges_open": {
+    "small": "no case yet",
+    "zeros_constant": "no case yet",
+    "ci_df": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "hardy-weinberg",
+   "name": "Hardy–Weinberg test (exact and χ²)",
+   "page": "Biology Toolkit → Genetics",
+   "app": [
+    "hweTest"
+   ],
+   "cases": [
+    "^bt_hwe_"
+   ],
+   "reference": "full enumeration of the heterozygote distribution (Levene 1949; Wigginton et al. 2005); chisq",
+   "specification": {
+    "summary": "Exact p by enumerating heterozygote counts given the allele counts; χ² on 1 df; inbreeding coefficient F.",
+    "details": "",
+    "references": [
+     "Wigginton, Cutler & Abecasis (2005) Am J Hum Genet 76:887"
+    ]
+   },
+   "assumptions": [
+    [
+     "Random mating, no selection",
+     "not checkable"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Counts have no ranks.",
+    "ci_df": "A test without an interval."
+   },
+   "edges_open": {
+    "small": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "lab-calculators",
+   "name": "Units, coordinates and laboratory formulas",
+   "page": "Biology Toolkit → Units & lab",
+   "app": [
+    "unitConvert",
+    "coordParse",
+    "haversineKm",
+    "bearingDeg",
+    "solveMolar",
+    "solveC1V1",
+    "rcfFromRpm"
+   ],
+   "cases": [
+    "^bt_(units|geo|molar)"
+   ],
+   "reference": "SI / NIST SP 811 exact factors; haversine formula; textbook formulas",
+   "specification": {
+    "summary": "Exact conversion factors; great-circle distance with R = 6371.0088 km; mass = MVW, C₁V₁ = C₂V₂, RCF = 1.118×10⁻⁵ r RPM².",
+    "details": "",
+    "references": [
+     "NIST SP 811 (2008)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Inputs in the stated units",
+     "labelled"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Deterministic formulas on single values.",
+    "ties": "Deterministic formulas on single values.",
+    "zeros_constant": "Deterministic formulas on single values.",
+    "small": "Deterministic formulas on single values.",
+    "unbalanced": "Deterministic formulas on single values.",
+    "singular": "Deterministic formulas on single values.",
+    "convergence": "Deterministic formulas on single values.",
+    "ci_df": "Deterministic formulas on single values."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "hill-numbers",
+   "name": "Hill numbers: rarefaction and extrapolation (iNEXT)",
+   "page": "Biology Toolkit → Rarefaction & extrapolation",
+   "app": [
+    "inxValCompute"
+   ],
+   "cases": [
+    "^inext_"
+   ],
+   "reference": "iNEXT 3.0.2 (published vignette output and a base-R transcription)",
+   "specification": {
+    "summary": "Chao et al. (2014) estimators of Hill numbers q = 0, 1, 2 for abundance and incidence data; sample coverage; bootstrap CIs (compared by their point values).",
+    "details": "Edge cases with no doubletons, one singleton, no singletons and tiny samples are included.",
+    "references": [
+     "Chao et al. (2014) Ecol Monogr 84:45",
+     "Hsieh, Ma & Chao (2016) MEE 7:1451"
+    ]
+   },
+   "assumptions": [
+    [
+     "Random sampling",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ci_df": "Bootstrap intervals are random; their point values are compared."
+   },
+   "edges_open": {
+    "ties": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "multivariate-ordination",
+   "name": "Dissimilarities, clustering and ordination (PCoA, PCA, NMDS, envfit)",
+   "page": "Biology Toolkit → Many sites",
+   "app": [
+    "msDistance",
+    "msTransform",
+    "msHclust",
+    "msCophenetic",
+    "msCutree",
+    "msPCoA",
+    "msPCA",
+    "msNMDS",
+    "msEnvfit"
+   ],
+   "cases": [
+    "^ms_(dist|hclust|pcoa|pca|nmds|envfit)"
+   ],
+   "reference": "vegan::vegdist(), decostand(), wisconsin(), metaMDS(), envfit(); stats::hclust(), cmdscale(), prcomp()",
+   "specification": {
+    "summary": "Each as in R; NMDS must reach at least the global minimum stress that metaMDS finds with 200 tries.",
+    "details": "Permutation-based p-values of envfit are not compared (random).",
+    "references": [
+     "Legendre & Legendre (2012) Numerical Ecology"
+    ]
+   },
+   "assumptions": [
+    [
+     "Choice of dissimilarity suits the data",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "ties": "Ties in dissimilarities are ordinary.",
+    "ci_df": "No intervals."
+   },
+   "edges_open": {
+    "small": "no case yet",
+    "zeros_constant": "empty sites.",
+    "singular": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "multivariate-groups",
+   "name": "PERMANOVA, ANOSIM and PERMDISP",
+   "page": "Biology Toolkit → Many sites",
+   "app": [
+    "msPermanova",
+    "msAnosim",
+    "msBetadisper"
+   ],
+   "cases": [
+    "^ms_(groups|disp)"
+   ],
+   "reference": "vegan::adonis2(), anosim(), betadisper()",
+   "specification": {
+    "summary": "Pseudo-F from sums of squared distances; ANOSIM R from ranked distances; PERMDISP distances to centroids or spatial medians with an ANOVA; statistics compared, permutation p-values within tolerance.",
+    "details": "",
+    "references": [
+     "Anderson (2001) Austral Ecol 26:32",
+     "Clarke (1993)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Exchangeable units under the null",
+     "not checked"
+    ],
+    [
+     "Similar dispersions for PERMANOVA",
+     "PERMDISP offered"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "ties": "Ties in distances are ordinary.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ci_df": "No intervals."
+   },
+   "edges_open": {
+    "small": "no case yet",
+    "unbalanced": "no case yet",
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "mantel",
+   "name": "Mantel test",
+   "page": "Biology Toolkit → Distance decay",
+   "app": [
+    "mtDist",
+    "mtTest"
+   ],
+   "cases": [
+    "^c40_mt_"
+   ],
+   "reference": "vegan::mantel()",
+   "specification": {
+    "summary": "Correlation (Pearson or Spearman) between two distance matrices; the statistic is compared (the permutation p-value is random).",
+    "details": "",
+    "references": [
+     "Mantel (1967)",
+     "Legendre & Legendre (2012)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Linear (or monotonic) relationship of distances",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ci_df": "No interval."
+   },
+   "edges_open": {
+    "small": "no case yet",
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "indicator-species",
+   "name": "Indicator species (IndVal) and SIMPER",
+   "page": "Biology Toolkit → Many sites",
+   "app": [
+    "msIndStat",
+    "msSimper"
+   ],
+   "cases": [
+    "^c42_iv_"
+   ],
+   "reference": "indicspecies::multipatt(); vegan::simper()",
+   "specification": {
+    "summary": "Dufrêne–Legendre IndVal (specificity × fidelity) for groups and combinations; SIMPER contributions to Bray–Curtis.",
+    "details": "",
+    "references": [
+     "De Cáceres & Legendre (2009) Ecology 90:3566",
+     "Clarke (1993)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Groups defined before the analysis",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ci_df": "No intervals."
+   },
+   "edges_open": {
+    "small": "no case yet",
+    "unbalanced": "no case yet",
+    "ties": "no case yet",
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "constrained-ordination",
+   "name": "Constrained ordination (CCA, RDA)",
+   "page": "Biology Toolkit → Many sites",
+   "app": [
+    "msConstrained"
+   ],
+   "cases": [
+    "^c42_(cca|rda)_"
+   ],
+   "reference": "vegan::cca(); vegan::rda()",
+   "specification": {
+    "summary": "Eigen-analysis of fitted values from the regression of the (transformed) community on the environment; inertia partitions and axes.",
+    "details": "",
+    "references": [
+     "ter Braak (1986)",
+     "Legendre & Legendre (2012)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Unimodal (CCA) or linear (RDA) responses",
+     "method choice"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "ties": "Ordinary data.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ci_df": "No intervals.",
+    "unbalanced": "There are no groups whose sizes could differ."
+   },
+   "edges_open": {
+    "singular": "collinear environmental variables.",
+    "small": "no case yet",
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "beta-partitioning",
+   "name": "Beta-diversity partitioning (turnover and nestedness)",
+   "page": "Biology Toolkit → Many sites",
+   "app": [
+    "bpCore",
+    "bpMulti"
+   ],
+   "cases": [
+    "^c43_beta_"
+   ],
+   "reference": "betapart::beta.pair(), beta.multi()",
+   "specification": {
+    "summary": "Baselga's partition of Sørensen and Jaccard dissimilarity into turnover and nestedness; abundance-based (Bray–Curtis) partition.",
+    "details": "",
+    "references": [
+     "Baselga (2010) Glob Ecol Biogeogr 19:134"
+    ]
+   },
+   "assumptions": [
+    [
+     "Complete species lists",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ci_df": "No intervals.",
+    "ties": "Ordinary data."
+   },
+   "edges_open": {
+    "small": "no case yet",
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "dose-response",
+   "name": "Dose–response (probit/logit, LC/LD values, Abbott correction, Finney heterogeneity)",
+   "page": "Biology Toolkit → Dose–response",
+   "app": [
+    "drFit"
+   ],
+   "cases": [
+    "^c40_dr_"
+   ],
+   "reference": "glm(binomial(link = \"probit\" | \"logit\"), weights = n) on Abbott-corrected proportions",
+   "specification": {
+    "summary": "Probit or logit regression on log dose; LCp with fiducial (Fieller) limits; Abbott's correction for control mortality; heterogeneity factor applied when the χ² is significant (Finney).",
+    "details": "",
+    "references": [
+     "Finney (1971) Probit Analysis",
+     "Abbott (1925)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Response increases with log dose",
+     "plot shown"
+    ],
+    [
+     "Independent subjects",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ties": "Ordinary data."
+   },
+   "edges_open": {
+    "missing": "no case yet",
+    "small": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "survival",
+   "name": "Kaplan–Meier survival and log-rank tests",
+   "page": "Biology Toolkit → Survival",
+   "app": [
+    "kmFit",
+    "kmAt",
+    "survDiff"
+   ],
+   "cases": [
+    "^c40_(km|lr)_"
+   ],
+   "reference": "survival::survfit(conf.type = \"log\"); survdiff(rho = 0 | 1)",
+   "specification": {
+    "summary": "Product-limit estimate with Greenwood variance and log-transformed CI; median and its lower limit; log-rank (ρ = 0) and Peto–Peto (ρ = 1) tests.",
+    "details": "Tied event times are handled as R (events before censorings at the same time).",
+    "references": [
+     "Kaplan & Meier (1958)",
+     "Harrington & Fleming (1982)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Censoring independent of survival",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
+   },
+   "edges_open": {
+    "missing": "no case yet",
+    "zeros_constant": "no events."
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "circular",
+   "name": "Circular statistics (mean direction, Rayleigh test, Watson–Williams)",
+   "page": "Biology Toolkit → Activity & directions",
+   "app": [
+    "ciDesc",
+    "ciWatsonWilliams"
+   ],
+   "cases": [
+    "^c40_ci_"
+   ],
+   "reference": "circular package formulas",
+   "specification": {
+    "summary": "Mean direction and resultant length; Rayleigh test; circular SD; Watson–Williams test of equal mean directions.",
+    "details": "Times of day are converted to angles.",
+    "references": [
+     "Zar (2010) ch. 26",
+     "Batschelet (1981)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Unimodal distribution",
+     "not checked"
+    ],
+    [
+     "Equal concentration (Watson–Williams)",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
+   },
+   "edges_open": {
+    "missing": "no case yet",
+    "zeros_constant": "no case yet",
+    "ties": "no case yet",
+    "unbalanced": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "occupancy",
+   "name": "Single-season occupancy (MacKenzie)",
+   "page": "Biology Toolkit → Occupancy",
+   "app": [
+    "occFit"
+   ],
+   "cases": [
+    "^c42_occ_"
+   ],
+   "reference": "unmarked::occu()",
+   "specification": {
+    "summary": "Maximum likelihood of ψ (occupancy) and p (detection) from detection histories, with covariates on the logit scale; SEs from the Hessian.",
+    "details": "",
+    "references": [
+     "MacKenzie et al. (2002) Ecology 83:2248"
+    ]
+   },
+   "assumptions": [
+    [
+     "Closure within the season",
+     "not checked"
+    ],
+    [
+     "No false positives",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Missing visits are part of the method (not yet tested as a separate case).",
+    "ties": "Ordinary data."
+   },
+   "edges_open": {
+    "singular": "ψ or p at 0 or 1.",
+    "convergence": "no case yet",
+    "unbalanced": "no case yet",
+    "zeros_constant": "species never detected.",
+    "ci_df": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "cjs",
+   "name": "Cormack–Jolly–Seber survival and its goodness of fit (U-CARE tests)",
+   "page": "Biology Toolkit → Open population survival",
+   "app": [
+    "cjsFit",
+    "cjsGof"
+   ],
+   "cases": [
+    "^c42_cjs_",
+    "^c43_gof_"
+   ],
+   "reference": "marked / RMark (CJS); R2ucare (Test 2 and Test 3)",
+   "specification": {
+    "summary": "Maximum likelihood of apparent survival φ and recapture p (constant, time or group effects); U-CARE χ² components and ĉ.",
+    "details": "",
+    "references": [
+     "Lebreton et al. (1992) Ecol Monogr 62:67",
+     "Choquet et al. (2009)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Homogeneous survival and capture (tested by U-CARE)",
+     "goodness-of-fit tests offered"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "ties": "Ordinary data."
+   },
+   "edges_open": {
+    "singular": "φ at 1.",
+    "convergence": "no case yet",
+    "unbalanced": "no case yet",
+    "zeros_constant": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "popan",
+   "name": "Jolly–Seber (POPAN) population size",
+   "page": "Biology Toolkit → Open population size",
+   "app": [
+    "popFitGroup"
+   ],
+   "cases": [
+    "^c43_popan_"
+   ],
+   "reference": "marked / RMark (POPAN)",
+   "specification": {
+    "summary": "Superpopulation N, entry probabilities, φ and p by maximum likelihood; derived N(t) at each occasion.",
+    "details": "",
+    "references": [
+     "Schwarz & Arnason (1996) Biometrics 52:860"
+    ]
+   },
+   "assumptions": [
+    [
+     "Equal catchability and survival",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
+    "ties": "Ordinary data."
+   },
+   "edges_open": {
+    "singular": "no case yet",
+    "convergence": "no case yet",
+    "small": "no case yet",
+    "unbalanced": "no case yet",
+    "zeros_constant": "no case yet",
+    "ci_df": "no case yet"
+   },
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  }
+ ]
+}

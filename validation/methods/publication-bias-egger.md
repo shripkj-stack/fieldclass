@@ -1,0 +1,57 @@
+# Egger's regression test
+
+*Method card `publication-bias-egger` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
+
+**In FieldClass:** Meta-Analysis Studio → Publication bias  
+**Computed by:** `eggerTest`  
+**Reference implementation:** metafor::regtest(model = "rma" | "lm")
+
+## Specification
+
+Regresses the effect sizes on their standard errors (meta-regression, or the classical weighted linear regression of yᵢ/SEᵢ on 1/SEᵢ); the test of the slope (or intercept) is the test of funnel asymmetry.
+
+Uses the same τ² method as the main model.
+
+**References:** Egger et al. (1997) BMJ 315:629; Sterne & Egger (2005)
+
+## Assumptions
+
+| Assumption | How FieldClass handles it |
+|---|---|
+| Ten or more studies for useful power | not checked |
+
+## Numerical validation (reference cases)
+
+| Case | What it tests | Values | Source |
+|---|---|---|---|
+| `eg_bcg_rma` | Egger's test, meta-regression on SE (REML) - BCG log RR | 5 | metafor::regtest(rma(method = "REML"), model = "rma") |
+| `eg_bcg_lm` | Egger's test, classic weighted regression - BCG log RR | 5 | metafor::regtest(rma(method = "REML"), model = "lm") |
+| `eg_hack_rma` | Egger's test, meta-regression on SE (fixed effect) - Hackshaw 1998 | 5 | metafor::regtest(rma(method = "EE"), model = "rma") |
+| `eg_hack_lm` | Egger's test, classic weighted regression - Hackshaw 1998 | 5 | metafor::regtest(rma(method = "EE"), model = "lm") |
+| `eg_k5_fe` | Egger's test with 5 studies (fixed effect) | 2 | metafor::regtest(rma(method = "EE"), model = "rma") |
+
+## Hard cases
+
+| Kind | Status | Case or reason |
+|---|---|---|
+| Missing values: blanks and NA are left out the way the page does it | — n/a | As for the model. |
+| Tied values | — n/a | Ordinary data. |
+| Zeros, empty categories or constant data | ⬜ open | equal standard errors in every study make the test undefined. |
+| The smallest sample the method allows | ✅ covered | `eg_k5_fe` |
+| Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
+| A parameter at its boundary (singular fit, variance 0) | ⬜ open | no case yet |
+| An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
+| Confidence intervals and their degrees of freedom | ✅ covered | `eg_bcg_rma`, `eg_bcg_lm`, `eg_hack_rma`, `eg_hack_lm` |
+
+## Methodological validation (design scenarios)
+
+None yet.
+
+## Scientific validation (plausibility checks)
+
+None yet.
+
+## Review
+
+Status: **awaiting review**.
+

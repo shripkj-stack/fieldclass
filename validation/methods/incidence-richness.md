@@ -1,0 +1,52 @@
+# Incidence-based richness estimators and species accumulation
+
+*Method card `incidence-richness` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
+
+**In FieldClass:** Biology Toolkit → Species richness  
+**Computed by:** `specPool`, `specAccumExact`  
+**Reference implementation:** vegan::specpool(); specaccum(method = "exact")
+
+## Specification
+
+Chao2, first- and second-order jackknife and bootstrap estimators; exact (Kindt) accumulation curve and its SD.
+
+**References:** Colwell & Coddington (1994); Oksanen et al. vegan
+
+## Assumptions
+
+| Assumption | How FieldClass handles it |
+|---|---|
+| Sampling units are a random sample | not checked |
+
+## Numerical validation (reference cases)
+
+| Case | What it tests | Values | Source |
+|---|---|---|---|
+| `bt_specpool_dune` | Incidence richness estimators and exact accumulation - dune meadows (20 sites x 30 species, vegan) | 48 | vegan::specpool(); vegan::specaccum(method = 'exact') |
+| `bt_specpool_odonata` | Incidence richness estimators and exact accumulation - 6 transects x 6 damselfly species | 20 | vegan::specpool(); vegan::specaccum(method = 'exact') |
+
+## Hard cases
+
+| Kind | Status | Case or reason |
+|---|---|---|
+| Missing values: blanks and NA are left out the way the page does it | — n/a | The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing. |
+| Tied values | — n/a | Ordinary data. |
+| Zeros, empty categories or constant data | ⬜ open | no case yet |
+| The smallest sample the method allows | ⬜ open | no case yet |
+| Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
+| A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
+| Confidence intervals and their degrees of freedom | ⬜ open | no case yet |
+
+## Methodological validation (design scenarios)
+
+None yet.
+
+## Scientific validation (plausibility checks)
+
+None yet.
+
+## Review
+
+Status: **awaiting review**.
+

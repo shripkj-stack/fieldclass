@@ -1,0 +1,57 @@
+# Three-level (multilevel) meta-analysis
+
+*Method card `meta-multilevel` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
+
+**In FieldClass:** Meta-Analysis Studio → Multilevel model  
+**Computed by:** `mlFit`, `mlPredict`  
+**Reference implementation:** metafor::rma.mv(random = ~ 1 | study/es_id); robust() with clubSandwich
+
+## Specification
+
+Effects nested in studies: y = Xβ + u_study + u_effect + e, fitted by REML; likelihood-ratio tests of each variance component; cluster-robust (CR2) standard errors.
+
+Variance components may be estimated at 0 (boundary); the likelihood-ratio test then uses the boundary mixture as metafor.
+
+**References:** Konstantopoulos (2011) Res Synth Methods 2:61; Assink & Wibbelink (2016); Pustejovsky & Tipton (2018)
+
+## Assumptions
+
+| Assumption | How FieldClass handles it |
+|---|---|
+| Effects within a study are exchangeable | not checked |
+
+## Numerical validation (reference cases)
+
+| Case | What it tests | Values | Source |
+|---|---|---|---|
+| `ml_konst_z` | Three-level model, school-calendar effects (Konstantopoulos 2011; 56 schools in 11 districts) | 28 | metafor::rma.mv(random = ~ 1 | district/effect), robust(adjust = TRUE) and robust(clubSandwich = TRUE); metafor 4.4.0, clubSandwich 0.5.10 |
+| `ml_konst_t_year` | Three-level meta-regression on year, t-tests (Konstantopoulos 2011) | 42 | metafor::rma.mv(random = ~ 1 | district/effect), robust(adjust = TRUE) and robust(clubSandwich = TRUE); metafor 4.4.0, clubSandwich 0.5.10 |
+| `ml_assink_z` | Three-level model, delinquency effects (Assink & Wibbelink 2016; 100 effects in 17 studies) | 28 | metafor::rma.mv(random = ~ 1 | study/effect), robust(adjust = TRUE) and robust(clubSandwich = TRUE); metafor 4.4.0, clubSandwich 0.5.10 |
+| `ml_assink_deltype` | Three-level meta-regression on delinquency type (Assink & Wibbelink 2016) | 74 | metafor::rma.mv(random = ~ 1 | study/effect), robust(adjust = TRUE) and robust(clubSandwich = TRUE); metafor 4.4.0, clubSandwich 0.5.10 |
+| `ml_boundary` | Three-level model with a between-cluster variance of zero (Konstantopoulos 2011 schools in 10 arbitrary groups) | 28 | metafor::rma.mv(random = ~ 1 | grp/effect), robust(adjust = TRUE) and robust(clubSandwich = TRUE); metafor 4.4.0, clubSandwich 0.5.10 |
+
+## Hard cases
+
+| Kind | Status | Case or reason |
+|---|---|---|
+| Missing values: blanks and NA are left out the way the page does it | — n/a | Effects without a study or variance are left out. |
+| Tied values | — n/a | Ordinary data. |
+| Zeros, empty categories or constant data | ⬜ open | no case yet |
+| The smallest sample the method allows | ⬜ open | no case yet |
+| Very unequal group sizes | ⬜ open | no case yet |
+| A parameter at its boundary (singular fit, variance 0) | ✅ covered | `ml_boundary` |
+| An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
+| Confidence intervals and their degrees of freedom | ✅ covered | `ml_konst_z`, `ml_konst_t_year`, `ml_assink_z`, `ml_assink_deltype`, `ml_boundary` |
+
+## Methodological validation (design scenarios)
+
+None yet.
+
+## Scientific validation (plausibility checks)
+
+None yet.
+
+## Review
+
+Status: **awaiting review**.
+

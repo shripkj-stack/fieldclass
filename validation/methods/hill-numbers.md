@@ -1,0 +1,60 @@
+# Hill numbers: rarefaction and extrapolation (iNEXT)
+
+*Method card `hill-numbers` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
+
+**In FieldClass:** Biology Toolkit → Rarefaction & extrapolation  
+**Computed by:** `inxValCompute`  
+**Reference implementation:** iNEXT 3.0.2 (published vignette output and a base-R transcription)
+
+## Specification
+
+Chao et al. (2014) estimators of Hill numbers q = 0, 1, 2 for abundance and incidence data; sample coverage; bootstrap CIs (compared by their point values).
+
+Edge cases with no doubletons, one singleton, no singletons and tiny samples are included.
+
+**References:** Chao et al. (2014) Ecol Monogr 84:45; Hsieh, Ma & Chao (2016) MEE 7:1451
+
+## Assumptions
+
+| Assumption | How FieldClass handles it |
+|---|---|
+| Random sampling | not checked |
+
+## Numerical validation (reference cases)
+
+| Case | What it tests | Values | Source |
+|---|---|---|---|
+| `inext_pub_spider` | Published iNEXT output, abundance data (spider): coverage, asymptotes, richness curve | 30 | Published output in the iNEXT 3.0.2 package vignette (Hsieh, Ma & Chao); values printed to 3-4 decimals |
+| `inext_pub_ciliates` | Published iNEXT output, incidence data (ciliates): coverage, asymptotes, richness curve | 51 | Published output in the iNEXT 3.0.2 package vignette (Hsieh, Ma & Chao); values printed to 3-4 decimals |
+| `inext_pub_ant` | Published iNEXT output, incidence data (ants): diversity at 98.5% coverage | 20 | Published output in the iNEXT 3.0.2 package vignette (Hsieh, Ma & Chao); values printed to 3-4 decimals |
+| `inext_ref_spider` | Abundance curves q = 0, 1, 2 at iNEXT's 40 knots, asymptotes, default size and coverage comparisons (spider) | 430 | Base-R transcription of iNEXT 3.0.2 (Chao et al. 2014; Hsieh, Ma & Chao 2016) |
+| `inext_ref_ant` | Incidence curves at 40 knots, asymptotes, default comparisons (ants, 5 elevations) | 1072 | Base-R transcription of iNEXT 3.0.2 (Chao et al. 2014; Hsieh, Ma & Chao 2016) |
+| `inext_ref_ciliates` | Incidence curves to endpoint 150, comparison at 300 units and 99% coverage (ciliates) | 597 | Base-R transcription of iNEXT 3.0.2 (Chao et al. 2014; Hsieh, Ma & Chao 2016) |
+| `inext_ref_edge` | Edge cases: no doubletons, one singleton, no singletons, tiny samples; fractional sizes | 230 | Base-R transcription of iNEXT 3.0.2 (Chao et al. 2014; Hsieh, Ma & Chao 2016) |
+| `inext_ref_edge_inc` | Edge cases for incidence data: no duplicates, only uniques, two sampling units | 114 | Base-R transcription of iNEXT 3.0.2 (Chao et al. 2014; Hsieh, Ma & Chao 2016) |
+
+## Hard cases
+
+| Kind | Status | Case or reason |
+|---|---|---|
+| Missing values: blanks and NA are left out the way the page does it | — n/a | The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing. |
+| Tied values | ⬜ open | no case yet |
+| Zeros, empty categories or constant data | ✅ covered | `inext_ref_edge`, `inext_ref_edge_inc` |
+| The smallest sample the method allows | ✅ covered | `inext_ref_edge`, `inext_ref_edge_inc` |
+| Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
+| A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
+| Confidence intervals and their degrees of freedom | — n/a | Bootstrap intervals are random; their point values are compared. |
+
+## Methodological validation (design scenarios)
+
+None yet.
+
+## Scientific validation (plausibility checks)
+
+None yet.
+
+## Review
+
+Status: **awaiting review**.
+

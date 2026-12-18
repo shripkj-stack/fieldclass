@@ -1,0 +1,53 @@
+# PERMANOVA, ANOSIM and PERMDISP
+
+*Method card `multivariate-groups` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
+
+**In FieldClass:** Biology Toolkit → Many sites  
+**Computed by:** `msPermanova`, `msAnosim`, `msBetadisper`  
+**Reference implementation:** vegan::adonis2(), anosim(), betadisper()
+
+## Specification
+
+Pseudo-F from sums of squared distances; ANOSIM R from ranked distances; PERMDISP distances to centroids or spatial medians with an ANOVA; statistics compared, permutation p-values within tolerance.
+
+**References:** Anderson (2001) Austral Ecol 26:32; Clarke (1993)
+
+## Assumptions
+
+| Assumption | How FieldClass handles it |
+|---|---|
+| Exchangeable units under the null | not checked |
+| Similar dispersions for PERMANOVA | PERMDISP offered |
+
+## Numerical validation (reference cases)
+
+| Case | What it tests | Values | Source |
+|---|---|---|---|
+| `ms_groups_dune` | PERMANOVA, ANOSIM and PERMDISP by management - dune | 25 | vegan::adonis2(), anosim(), betadisper(type = "centroid") + anova() |
+| `ms_disp_median_dune` | PERMDISP around spatial medians (vegan default) - dune | 22 | vegan::betadisper() (type = "median") + anova() |
+
+## Hard cases
+
+| Kind | Status | Case or reason |
+|---|---|---|
+| Missing values: blanks and NA are left out the way the page does it | — n/a | The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing. |
+| Tied values | — n/a | Ties in distances are ordinary. |
+| Zeros, empty categories or constant data | ⬜ open | no case yet |
+| The smallest sample the method allows | ⬜ open | no case yet |
+| Very unequal group sizes | ⬜ open | no case yet |
+| A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
+| Confidence intervals and their degrees of freedom | — n/a | No intervals. |
+
+## Methodological validation (design scenarios)
+
+None yet.
+
+## Scientific validation (plausibility checks)
+
+None yet.
+
+## Review
+
+Status: **awaiting review**.
+

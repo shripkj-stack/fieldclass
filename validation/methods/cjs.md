@@ -1,0 +1,58 @@
+# Cormack–Jolly–Seber survival and its goodness of fit (U-CARE tests)
+
+*Method card `cjs` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
+
+**In FieldClass:** Biology Toolkit → Open population survival  
+**Computed by:** `cjsFit`, `cjsGof`  
+**Reference implementation:** marked / RMark (CJS); R2ucare (Test 2 and Test 3)
+
+## Specification
+
+Maximum likelihood of apparent survival φ and recapture p (constant, time or group effects); U-CARE χ² components and ĉ.
+
+**References:** Lebreton et al. (1992) Ecol Monogr 62:67; Choquet et al. (2009)
+
+## Assumptions
+
+| Assumption | How FieldClass handles it |
+|---|---|
+| Homogeneous survival and capture (tested by U-CARE) | goodness-of-fit tests offered |
+
+## Numerical validation (reference cases)
+
+| Case | What it tests | Values | Source |
+|---|---|---|---|
+| `c42_cjs_dipper_dot` | CJS: European dipper (Lebreton et al. 1992), phi(.) p(.) | 5 | CJS likelihood (Lebreton et al. 1992) in base R, optim BFGS; dipper phi(.)p(.) agrees with the published 0.5602 / 0.9026 |
+| `c42_cjs_dipper_t` | CJS: European dipper, phi(t) p(.) | 15 | CJS likelihood (Lebreton et al. 1992) in base R, optim BFGS; dipper phi(.)p(.) agrees with the published 0.5602 / 0.9026 |
+| `c42_cjs_dipper_sex` | CJS: European dipper, phi(sex) p(.) | 7 | CJS likelihood (Lebreton et al. 1992) in base R, optim BFGS; dipper phi(.)p(.) agrees with the published 0.5602 / 0.9026 |
+| `c42_cjs_mice_gt` | CJS: wood mice by sex, phi(sex) p(t) | 17 | CJS likelihood (Lebreton et al. 1992) in base R, optim BFGS; dipper phi(.)p(.) agrees with the published 0.5602 / 0.9026 |
+| `c43_gof_dipper_sex` | U-CARE tests, European dipper (Lebreton et al. 1992) by sex, summed | 10 | Independent base-R implementation following R2ucare (Gimenez et al. 2018): Pearson chi-square, Fisher's exact test when an expected value < 2 |
+| `c43_gof_dipper_pooled` | U-CARE tests, European dipper (Lebreton et al. 1992) pooled | 10 | Independent base-R implementation following R2ucare (Gimenez et al. 2018): Pearson chi-square, Fisher's exact test when an expected value < 2 |
+| `c43_gof_mice_sex` | U-CARE tests, wood mice example by sex, summed | 10 | Independent base-R implementation following R2ucare (Gimenez et al. 2018): Pearson chi-square, Fisher's exact test when an expected value < 2 |
+| `c43_gof_mice_pooled` | U-CARE tests, wood mice example pooled | 10 | Independent base-R implementation following R2ucare (Gimenez et al. 2018): Pearson chi-square, Fisher's exact test when an expected value < 2 |
+
+## Hard cases
+
+| Kind | Status | Case or reason |
+|---|---|---|
+| Missing values: blanks and NA are left out the way the page does it | — n/a | The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing. |
+| Tied values | — n/a | Ordinary data. |
+| Zeros, empty categories or constant data | ⬜ open | no case yet |
+| The smallest sample the method allows | ✅ covered | `c43_gof_mice_sex` |
+| Very unequal group sizes | ⬜ open | no case yet |
+| A parameter at its boundary (singular fit, variance 0) | ⬜ open | φ at 1. |
+| An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
+| Confidence intervals and their degrees of freedom | ✅ covered | `c43_gof_dipper_sex`, `c43_gof_dipper_pooled`, `c43_gof_mice_sex`, `c43_gof_mice_pooled` |
+
+## Methodological validation (design scenarios)
+
+None yet.
+
+## Scientific validation (plausibility checks)
+
+None yet.
+
+## Review
+
+Status: **awaiting review**.
+
