@@ -2,9 +2,10 @@
   "name": "fieldclass-tests",
   "private": true,
   "type": "module",
-  "description": "Headless checks of fieldclass.html: the R validation suite, and browser tests of each feature",
+  "description": "Checks of fieldclass.html: engine separation, the R validation suite (in Node and in the browser) and browser tests of each feature",
   "scripts": {
-    "test": "npm run validate && npm run features",
+    "test": "npm run checks && npm run validate && npm run features",
+    "checks": "node check_engines.mjs && node validate_node.mjs",
     "validate": "node run_validation.mjs ../fieldclass.html",
     "features": "playwright test",
     "report": "playwright show-report"
@@ -12,6 +13,8 @@
   "devDependencies": {
     "@playwright/test": "^1.48.0",
     "axe-core": "^4.10.0",
-    "playwright": "^1.48.0"
+    "playwright": "^1.48.0",
+    "acorn": "^8.14.0",
+    "acorn-walk": "^8.3.4"
   }
 }

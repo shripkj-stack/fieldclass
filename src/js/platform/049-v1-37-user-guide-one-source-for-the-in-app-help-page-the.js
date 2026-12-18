@@ -1,0 +1,32 @@
+
+const UG_TRY={designer:()=>{state.sheetDesigner={f:Object.assign(dsDefaults('labexp'),{title:'Effect of diet on larval growth',purpose:'Does larval mass at day 14 differ between three diets?',factors:'Diet: Standard, Low protein, High protein',reps:6,resp:'Larval_mass, mg, 0, 2000\nDevelopment_time, d, 5, 60',times:'',prefill:true,randomize:true,seed:7}),spec:null};go('sheetdesign');dsBuild()},settings:()=>go('settings'),home:()=>go('home'),data:()=>go('data'),dq:()=>go('dataquality'),meta:()=>go('meta'),research:()=>go('research'),prisma:()=>go('prisma'),documents:()=>go('documents'),validation:()=>go('validation'),
+ guide:()=>{state.testGuide=null;const c=tgCfg();Object.assign(c,{goal:'groups',outcome:'meas',ng:'3',design:'ind'});TG.res=null;save();go('testguide');tgExample();tgCheck()},
+ ttest:()=>{go('stats');tgSetVal('tt1','31.2, 30.8, 32.5, 29.9, 31.0, 30.4, 31.8, 30.1, 32.0, 31.4');tgSetVal('tt2','29.4, 28.8, 30.1, 29.0, 28.2, 30.6, 28.9, 29.7, 27.8, 29.3');tgSetVal('ttmethod','welch');runTtest();tgScrollTo('ttout')},
+ gchart:()=>{const g=gcCfg();g.src='paste';g.text=GC_EXAMPLE;g.ylab=g.ylab||'Eggs per clutch';g.xlab=g.xlab||'Oviposition substrate';save();go('groupchart')},
+ mixed:()=>{go('mixed');mmExampleDataset()},teachq:()=>{teachTab='questions';go('teaching')},exam:()=>{teachTab='exam';go('teaching')},
+ inext:()=>{go('biology');bioInputs.inxType='abundance';bioInputs.inxText=INX_EX.abundance;bioSetTab('inext');inxRun()},diversity:()=>{go('biology');bioSetTab('diversity')},multisite:()=>{go('biology');bioSetTab('multisite')}};
+
+/* ---------- Help & user guide page ---------- */
+let UGS={ch:'start',q:''};
+
+function helpOpen(ch){UGS.ch=ch||UG_PAGEMAP[current]||'start';UGS.q='';go('help')}
+
+function helpPage(){const ch=UG.find(c=>c.id===UGS.ch)||UG[0];
+ content.innerHTML=`<div class="welcome"><div><h2>Help &amp; user guide</h2><p>How to use each module, with worked examples you can open in one click. FieldClass v${APP_VERSION}.</p></div><div class="toolbar" style="margin:0"><button class="secondary" onclick="helpPrint()">🖨️ Print / save as PDF</button></div></div>
+ <div class="uglayout"><nav class="ugtoc" aria-label="Guide contents"><input type="search" id="ugSearch" placeholder="Search the guide…" value="${esc(UGS.q)}" oninput="helpSearch(this.value)" aria-label="Search the guide"><div id="ugToc"></div></nav><article class="card ugbody" id="ugBody"></article></div>`;
+ helpRenderToc();UGS.q?helpSearch(UGS.q,true):helpShow(ch.id,true)}
+function helpRenderToc(hits){const el=document.getElementById('ugToc');if(!el)return;el.innerHTML=UG.map(c=>{const n=hits?hits[c.id]||0:null;if(hits&&!n)return '';return `<button class="ugtocbtn ${!hits&&c.id===UGS.ch?'active':''}" onclick="helpShow('${c.id}')"><span>${c.icon}</span><span>${esc(c.title)}${hits?` <span class="tcount">${n}</span>`:''}</span></button>`}).join('')||'<p class="muted" style="font-size:12px;padding:6px">No matches.</p>'}
+function helpShow(id,noScroll){const i=UG.findIndex(c=>c.id===id),c=UG[i];if(!c)return;UGS.ch=id;const q=UGS.q;const el=document.getElementById('ugBody');if(!el)return;
+ const prev=UG[i-1],next=UG[i+1];el.innerHTML=`<h2 class="ugh2">${c.icon} ${esc(c.title)}</h2><p class="muted" style="margin-top:-4px">${esc(c.sum)}</p>${c.body}
+ ${c.tr.length?`<div class="ugtry"><b>Try it</b><div class="toolbar" style="margin:6px 0 0">${c.tr.map(([l,k])=>`<button class="${k===c.tr[0][1]?'':'secondary'}" onclick="UG_TRY['${k}']()">▶ ${esc(l)}</button>`).join('')}</div></div>`:''}
+ <div class="ugnav">${prev?`<button class="secondary small" onclick="helpShow('${prev.id}')">← ${esc(prev.title)}</button>`:'<span></span>'}${next?`<button class="secondary small" onclick="helpShow('${next.id}')">${esc(next.title)} →</button>`:''}</div>`;
+ el.querySelectorAll('table').forEach(t=>{const w=document.createElement('div');w.style.cssText='overflow-x:auto;margin:8px 0 14px';t.parentNode.insertBefore(w,t);w.appendChild(t)});el.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});if(q)ugMark(el,q);if(!q)helpRenderToc();else document.querySelectorAll('.ugtocbtn').forEach(b=>b.classList.toggle('active',b.getAttribute('onclick')===`helpShow('${id}')`));if(!noScroll)el.scrollIntoView({block:'start',behavior:'smooth'})}
+function helpSearch(q,init){UGS.q=q;const terms=ugFold(q).split(/\s+/).filter(t=>t.length>1);if(!terms.length){UGS.q='';helpRenderToc();helpShow(UGS.ch,true);return}
+ const hits={},res=[];UG.forEach(c=>{const t=ugFold(c.title+' '+c.sum+' '+ugText(c.body));if(terms.every(x=>t.includes(x))){let n=0;terms.forEach(x=>{n+=t.split(x).length-1});hits[c.id]=n;const raw=ugText(c.body),f=ugFold(raw),k=f.indexOf(terms[0]);res.push({c,n,snip:k>=0?(k>60?'…':'')+raw.slice(Math.max(0,k-60),k+140)+'…':esc(c.sum)})}});
+ helpRenderToc(hits);const el=document.getElementById('ugBody');if(!el)return;res.sort((a,b)=>b.n-a.n);
+ el.innerHTML=`<h2 class="ugh2">Search: “${esc(q)}”</h2>${res.length?res.map(r=>`<div class="ugres" onclick="helpShow('${r.c.id}')"><b>${r.c.icon} ${esc(r.c.title)}</b> <span class="muted" style="font-size:12px">${r.n} match${r.n>1?'es':''}</span><div class="muted" style="font-size:13px;margin-top:3px">${esc(r.snip)}</div></div>`).join(''):'<p class="muted">Nothing found. Try another word, or the workspace search at the top (Ctrl+K).</p>'}`;ugMark(el,q)}
+function ugMark(root,q){const terms=ugFold(q).split(/\s+/).filter(t=>t.length>1);if(!terms.length)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(n=>{if(n.parentNode.closest('button,mark,script'))return;const t=n.nodeValue,f=ugFold(t);let idx=-1,len=0;for(const x of terms){const k=f.indexOf(x);if(k>=0&&(idx<0||k<idx)){idx=k;len=x.length}}if(idx<0)return;const m=document.createElement('mark');m.textContent=t.slice(idx,idx+len);const after=n.splitText(idx);after.nodeValue=after.nodeValue.slice(len);n.parentNode.insertBefore(m,after)})}
+
+function helpPrint(){const fr=document.createElement('iframe');fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr);const doc=fr.contentWindow.document;doc.open();doc.write(ugDocHTML(APP_VERSION,tToday()));doc.close();
+ setTimeout(()=>{try{fr.contentWindow.focus();fr.contentWindow.print()}catch(e){download(ugDocHTML(APP_VERSION,tToday()),'FieldClass_user_guide.html','text/html')}setTimeout(()=>fr.remove(),2000)},300)}

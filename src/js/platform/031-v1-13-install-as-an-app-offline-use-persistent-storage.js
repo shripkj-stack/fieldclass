@@ -1,0 +1,96 @@
+/* ===================== v1.13 — install as an app, offline use, persistent storage ===================== */
+var BRTD_APP_NAME='FieldClass',BRTD_SHORT='FieldClass';
+
+function brtdIconCanvas(S,maskable){const c=document.createElement('canvas');c.width=c.height=S;brtdDrawIcon(c.getContext('2d'),S,maskable);return c}
+async function brtdIconPNG(S,maskable){const b=await new Promise(r=>brtdIconCanvas(S,maskable).toBlob(r,'image/png'));return new Uint8Array(await b.arrayBuffer())}
+async function brtdICO(sizes=[16,24,32,48,64,128,256]){const pngs=[];for(const s of sizes)pngs.push(await brtdIconPNG(s));const head=6+16*sizes.length,total=head+pngs.reduce((a,p)=>a+p.length,0),buf=new Uint8Array(total),dv=new DataView(buf.buffer);dv.setUint16(2,1,true);dv.setUint16(4,sizes.length,true);let off=head;
+ sizes.forEach((s,i)=>{const e=6+16*i;buf[e]=s>=256?0:s;buf[e+1]=s>=256?0:s;dv.setUint16(e+4,1,true);dv.setUint16(e+6,32,true);dv.setUint32(e+8,pngs[i].length,true);dv.setUint32(e+12,off,true);buf.set(pngs[i],off);off+=pngs[i].length});return buf}
+function brtdSetFavicon(){try{const l=document.querySelector('link[rel=icon]')||document.head.appendChild(Object.assign(document.createElement('link'),{rel:'icon'}));l.href=brtdIconCanvas(64).toDataURL('image/png')}catch(e){}}
+
+/* ---------- where and how the app is running ---------- */
+function brtdContext(){const p=location.protocol,localHost=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname),standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true,
+ brands=(navigator.userAgentData&&navigator.userAgentData.brands||[]).map(b=>b.brand).join(' '),ua=navigator.userAgent,browser=/Edg\//.test(ua)||/Microsoft Edge/.test(brands)?'Edge':/OPR\//.test(ua)?'Opera':/Firefox\//.test(ua)?'Firefox':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'browser',
+ os=/Windows/.test(ua)?'Windows':/Mac OS X/.test(ua)&&!/iPhone|iPad/.test(ua)?'macOS':/Android/.test(ua)?'Android':/iPhone|iPad|iPod/.test(ua)?'iOS':/Linux/.test(ua)?'Linux':'other',
+ appWindow=standalone||(window.outerHeight>0&&window.outerHeight-window.innerHeight<60);
+ return {file:p==='file:',web:p==='https:'||(p==='http:'&&localHost),insecureWeb:p==='http:'&&!localHost,standalone,appWindow,browser,os,url:location.href.split('#')[0]}}
+var BRTD_PWA={deferred:null,sw:null,swState:'none',installed:false};
+function brtdPwaBoot(){brtdSetFavicon();const c=brtdContext();if(!c.web)return;
+ if(!document.querySelector('link[rel=manifest]')){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l)}
+ if(!document.querySelector('meta[name=theme-color]')){const m=document.createElement('meta');m.name='theme-color';m.content='#1d4ed8';document.head.appendChild(m)}
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();BRTD_PWA.deferred=e;brtdInstallRefresh()});window.addEventListener('appinstalled',()=>{BRTD_PWA.installed=true;BRTD_PWA.deferred=null;tToast('Installed. Open it from the Start menu, desktop or home screen.');brtdInstallRefresh()});
+ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(reg=>{BRTD_PWA.sw=reg;BRTD_PWA.swState=navigator.serviceWorker.controller?'active':'installing';reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller){BRTD_PWA.swState='update';brtdInstallRefresh()}})});navigator.serviceWorker.ready.then(()=>{if(BRTD_PWA.swState!=='update')BRTD_PWA.swState='active';brtdInstallRefresh()})}).catch(e=>{BRTD_PWA.swState='error: '+e.message;brtdInstallRefresh()})}}
+async function brtdInstallPrompt(){const d=BRTD_PWA.deferred;if(!d)return;d.prompt();const r=await d.userChoice.catch(()=>null);BRTD_PWA.deferred=null;if(r&&r.outcome==='accepted')BRTD_PWA.installed=true;brtdInstallRefresh()}
+async function brtdPersist(){if(!(navigator.storage&&navigator.storage.persist)){appAlert('This browser does not support permanent storage requests.');return}const ok=await navigator.storage.persist();ok?appNotice('The browser will now keep your workspace data permanently (it will not clear it to free space).'):appAlert('The browser declined for now. Browsers grant this more readily for installed apps, bookmarked sites or frequently used pages — try again after installing the app. Regular backups remain the best protection.');brtdInstallRefresh()}
+
+/* ---------- Windows desktop/Start-menu shortcut (app window, no tabs or address bar) ---------- */
+function brtdShortcutScript(c,iconB64){const exe=c.browser==='Chrome'?'chrome.exe':'msedge.exe',bname=c.browser==='Chrome'?'Google Chrome':'Microsoft Edge',q=v=>String(v).replace(/'/g,"''"),path=decodeURIComponent(c.url.replace(/^file:\/\/\//,'')).replace(/\//g,'\\');
+ /* A .cmd file that hands the rest of itself to PowerShell (no command-line length limit, no separate .ps1 to unblock). */
+ const ps=`$ErrorActionPreference='Stop'
+$exeName='${exe}'
+$exe=$null
+foreach($k in 'HKCU:','HKLM:'){ $p="$k\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\$exeName"; if(-not $exe -and (Test-Path $p)){ $v=(Get-ItemProperty $p).'(default)'; if($v -and (Test-Path $v)){ $exe=$v } } }
+if(-not $exe){ foreach($d in @($env:ProgramFiles, \${env:ProgramFiles(x86)}, $env:LOCALAPPDATA)){ foreach($s in @('Microsoft\\Edge\\Application\\msedge.exe','Google\\Chrome\\Application\\chrome.exe')){ $f=Join-Path $d $s; if(-not $exe -and $s.EndsWith($exeName) -and (Test-Path $f)){ $exe=$f } } } }
+if(-not $exe){ throw '${bname} was not found on this computer.' }
+$appFile='${q(path)}'
+if(-not (Test-Path -LiteralPath $appFile)){ Write-Host "Warning: the app file was not found at $appFile" -ForegroundColor Yellow }
+$dir=Join-Path $env:LOCALAPPDATA 'BiologyDesktop'
+New-Item -ItemType Directory -Force -Path $dir | Out-Null
+$ico=Join-Path $dir 'BiologyDesktop.ico'
+[IO.File]::WriteAllBytes($ico,[Convert]::FromBase64String('${iconB64}'))
+$url='${q(c.url)}'
+$sh=New-Object -ComObject WScript.Shell
+$made=@()
+foreach($folder in @([Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs'))){
+  $lnk=$sh.CreateShortcut((Join-Path $folder '${BRTD_SHORT}.lnk'))
+  $lnk.TargetPath=$exe
+  $lnk.Arguments='--app="'+$url+'"'
+  $lnk.IconLocation="$ico,0"
+  $lnk.Description='${q(BRTD_APP_NAME)} - opens in its own window'
+  $lnk.WorkingDirectory=Split-Path $exe
+  $lnk.Save()
+  $made+=$lnk.FullName
+}
+Write-Host ''
+Write-Host 'Shortcuts created:' -ForegroundColor Green
+$made | ForEach-Object { Write-Host ('  '+$_) }
+Write-Host ''
+Write-Host 'Open "${BRTD_SHORT}" from the desktop or Start menu. To pin it, right-click its taskbar icon and choose Pin to taskbar.'
+`;
+ const esc2=t=>t.replace(/\^/g,'^^').replace(/&/g,'^&').replace(/\|/g,'^|').replace(/</g,'^<').replace(/>/g,'^>').replace(/%/g,'%%');
+ return ['@echo off','title Create shortcuts for '+BRTD_SHORT,'echo.','echo This creates "'+BRTD_SHORT+'" shortcuts on your desktop and in the Start menu.','echo They open the app in its own '+bname+' window. Nothing is downloaded or installed.','echo App file: '+esc2(path),'echo.',
+  `powershell -NoProfile -ExecutionPolicy Bypass -Command "$t=[IO.File]::ReadAllText($env:BRTD_SELF);$i=$t.LastIndexOf('#'+'PS-START');Invoke-Expression $t.Substring($i)"`,
+  'if errorlevel 1 (echo. & echo Something went wrong - see the message above.) else (echo Done.)','echo.','pause','exit /b','#PS-START',ps].join('\r\n').replace('@echo off','@echo off\r\nset "BRTD_SELF=%~f0"')}
+async function brtdMakeShortcut(){const c=brtdContext();if(c.os!=='Windows'){appAlert('The shortcut maker is for Windows. On a Mac, use Chrome’s menu → Cast, save and share → Create shortcut… and tick “Open as window”.');return}if(!c.file){appAlert('Open the app from its .html file on this computer first; the shortcut points to that file.');return}if(!['Edge','Chrome'].includes(c.browser)){appAlert('App windows need Microsoft Edge or Google Chrome. Open the app file in one of them and try again.');return}
+ const ico=await brtdICO();let b64='';for(let i=0;i<ico.length;i+=32768)b64+=String.fromCharCode.apply(null,ico.subarray(i,i+32768));b64=btoa(b64);const cmd=brtdShortcutScript(c,b64);pdftSave(new Blob([cmd],{type:'application/octet-stream'}),'Create '+BRTD_SHORT+' shortcut.cmd','application/octet-stream');
+ appDialog({title:'Almost done',html:`<div style="white-space:normal"><ol style="margin:0 0 0 18px;padding:0;line-height:1.6"><li>Open your <b>Downloads</b> folder and double-click <b>Create ${esc(BRTD_SHORT)} shortcut.cmd</b>.</li><li>If Windows shows “Windows protected your PC”, click <b>More info → Run anyway</b> (the script only creates two shortcuts; you can open it in Notepad to read it first).</li><li>Open <b>${esc(BRTD_SHORT)}</b> from the desktop or Start menu. Right-click its taskbar icon → <b>Pin to taskbar</b>.</li></ol><p class="muted" style="font-size:12.5px">The shortcuts open <b>this file</b> in ${esc(c.browser)}: <code style="word-break:break-all">${esc(decodeURIComponent(c.url))}</code>. Your data stays exactly where it is. When you get a new version, save it over this same file (same name) so the shortcut keeps working.</p></div>`,buttons:[{label:'OK',value:true,primary:true}]})}
+
+/* ---------- web package (for hosting on GitHub Pages, a college server, or localhost) ---------- */
+function brtdManifest(){return JSON.stringify({name:BRTD_APP_NAME,short_name:BRTD_SHORT,description:'Personal research and teaching workspace for biologists: data, statistics, meta-analysis, ecology tools, teaching studio and a private PDF toolkit. Works offline; data stays on the device.',id:'./',start_url:'./index.html',scope:'./',display:'standalone',display_override:['window-controls-overlay','standalone'],background_color:'#f5f7fb',theme_color:'#1d4ed8',orientation:'any',categories:['education','productivity','utilities'],
+ icons:[{src:'icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},{src:'icon-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]},null,2)}
+function brtdServiceWorker(ver){return `/* ${BRTD_APP_NAME} — offline cache (service worker). Version ${ver}. Serves the app from the cache first, so it opens without a connection. */
+const CACHE='brtd-${ver}';const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('brtd-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+ e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(res=>{if(res.ok&&res.type==='basic'){const cp=res.clone();caches.open(CACHE).then(c=>c.put(r,cp))}return res}).catch(()=>r.mode==='navigate'?caches.match('./index.html'):Response.error())))});
+`}
+async function brtdWebPackage(file){const html=await file.text();if(!html.includes('const APP_VERSION=')||!html.includes('brtdPwaBoot'))throw new Error('Choose this app’s .html file (version 1.13 or later).');const ver=(html.match(/const APP_VERSION='([^']+)'/)||[])[1]||'x',enc=new TextEncoder();
+ const files=[{name:'index.html',data:enc.encode(html)},{name:'manifest.webmanifest',data:enc.encode(brtdManifest())},{name:'sw.js',data:enc.encode(brtdServiceWorker(ver+'-'+Date.now().toString(36)))},{name:'icon-192.png',data:await brtdIconPNG(192)},{name:'icon-512.png',data:await brtdIconPNG(512)},{name:'icon-maskable-512.png',data:await brtdIconPNG(512,true)},{name:'icon.ico',data:await brtdICO()},
+ {name:'README.txt',data:enc.encode(`${BRTD_APP_NAME} ${ver} — web package\r\n\r\nPut these files together in one folder on any web host that uses HTTPS (for example GitHub Pages, Netlify, or your college web server). Open index.html there once while online; the browser then offers "Install" (address bar icon in Chrome/Edge; Share > Add to Home Screen on iPhone; menu > Install app on Android). After that it opens and works offline.\r\n\r\nPrivacy: hosting only serves the app's code. Your data is stored in the browser on each device and is never sent to the host.\r\n\r\nImportant: browsers keep data separately for each web address. A copy opened from a web address does not see the data of the copy you open as a local file. Move your work with Settings > Backup (export) and Restore (import).\r\n\r\nTo update: replace index.html with the new version and also replace sw.js (so devices fetch the new version).\r\n`)}];
+ pdftSave(pdftZip(files),`biology-desktop-web-v${ver}.zip`,'application/zip');return files.length}
+async function brtdWebPackageUI(input){const f=input.files[0];input.value='';if(!f)return;try{const n=await brtdWebPackage(f);appNotice(`Web package saved (${n} files) — see README.txt inside the ZIP.`)}catch(e){appAlert(e.message)}}
+
+/* ---------- Settings card ---------- */
+async function brtdInstallCardHTML(){const c=brtdContext();let pers=null,est=null;try{pers=navigator.storage&&navigator.storage.persisted?await navigator.storage.persisted():null;est=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null}catch(e){}
+ const yes='<span style="color:#15803d;font-weight:600">✓',no='<span style="color:#b45309;font-weight:600">!',row=(k,v)=>`<tr><td style="white-space:nowrap;color:#475569">${k}</td><td style="white-space:normal">${v}</td></tr>`;
+ const running=c.file?(c.appWindow?`${yes} Desktop app window</span> (local file in ${esc(c.browser)})`:`Local file in ${/^[AEIOU]/.test(c.browser)?'an':'a'} ${esc(c.browser)} tab`):c.web?(c.standalone?`${yes} Installed app</span> (${esc(location.host)})`:`Web page at ${esc(location.host)}`):esc(location.protocol);
+ const offline=c.file?`${yes} Yes</span> — everything, including the PDF and Excel engines, is inside this one file; no internet connection is needed.`:c.web?(BRTD_PWA.swState==='active'?`${yes} Yes</span> — cached for offline use.`:BRTD_PWA.swState==='update'?`${yes} Yes</span> — a newer version is ready; it is used after you close all app windows.`:`${no} Not yet</span> — ${BRTD_PWA.swState==='none'?'the offline cache needs sw.js next to index.html (use the web package below).':esc(BRTD_PWA.swState)}`):`${no} Unknown</span>`;
+ const stor=pers===null?'Not reported by this browser':pers?`${yes} Permanent</span> — the browser will not clear your workspace to free space.`:`${no} Best-effort</span> — under severe disk pressure the browser may clear site data. <button class="secondary small" onclick="brtdPersist()">Ask to keep data permanently</button>`;
+ const used=est&&est.usage?` · ${pdftSize(est.usage)} used`:'';
+ const winBox=c.os==='Windows'&&c.file&&['Edge','Chrome'].includes(c.browser)?`<div class="card" style="background:#f8fafc;margin-top:12px"><h4 style="margin:0 0 6px;display:flex;align-items:center;gap:10px"><img src="${brtdIconCanvas(64).toDataURL()}" alt="" width="32" height="32" style="border-radius:7px"> Desktop app on this Windows computer</h4><p class="muted" style="font-size:13px;margin:0 0 10px">Creates <b>${BRTD_SHORT}</b> shortcuts on the desktop and in the Start menu. They open this file in its own ${esc(c.browser)} window — no tabs or address bar, with its own taskbar icon — and use the same saved data you see now. Works fully offline.</p><button onclick="brtdMakeShortcut()">Create desktop app shortcut…</button>${c.appWindow?' <span class="muted" style="font-size:12px">You are already in an app window.</span>':''}</div>`:'';
+ const pwaBox=c.web?`<div class="card" style="background:#f8fafc;margin-top:12px"><h4 style="margin:0 0 6px">📲 Install</h4>${c.standalone||BRTD_PWA.installed?'<p style="margin:0">Installed — open it from the Start menu, dock or home screen.</p>':BRTD_PWA.deferred?`<button onclick="brtdInstallPrompt()">Install ${BRTD_SHORT}</button>`:`<p class="muted" style="font-size:13px;margin:0">${c.os==='iOS'?'In Safari, tap <b>Share → Add to Home Screen</b>.':'Use the install icon at the right of the address bar, or the browser menu → <b>Install app</b> / <b>Apps → Install this site as an app</b>.'}</p>`}</div>`:'';
+ return `<div class="card" id="installCard" style="margin-top:15px"><h3 class="paneltitle">💻 Install & offline use</h3><div class="tablewrap"><table><tbody>${row('Running as',running)}${row('Works offline',offline)}${row('Workspace storage',stor+used)}</tbody></table></div>${winBox}${pwaBox}
+ <details style="margin-top:12px"><summary style="cursor:pointer;font-size:13px"><b>Use it on a phone or another computer (web package)</b></summary><p class="muted" style="font-size:12.5px">To install it on Android or iPhone, it must be opened from a web address. Make a web package from your app file and put it on any HTTPS host (GitHub Pages, Netlify or a college server). The host only serves the app’s code — your data stays in each device’s browser. Each device and address keeps its own data; move work between them with Backup and Restore.</p><label class="secondary" style="display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:#eef2f7">Choose app file and make web package…<input type="file" accept=".html,.htm,text/html" style="display:none" onchange="brtdWebPackageUI(this)"></label> <button class="secondary small" onclick="brtdICO().then(b=>pdftSave(new Blob([b],{type:'image/x-icon'}),'BiologyDesktop.ico','image/x-icon'))">Download app icon (.ico)</button></details></div>`}
+async function brtdInstallRefresh(){const el=document.getElementById('installCard');if(!el)return;const t=document.createElement('div');t.innerHTML=await brtdInstallCardHTML();el.replaceWith(t.firstElementChild)}
+const settingsV112=settings;settings=function(){settingsV112();const ph=document.createElement('div');ph.id='installCard';const anchor=document.getElementById('compPanel');if(anchor)anchor.before(ph);else content.appendChild(ph);brtdInstallRefresh()};
+brtdPwaBoot();

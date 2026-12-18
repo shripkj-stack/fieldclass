@@ -1,0 +1,53 @@
+/* Computation from 082-v1-43-linear-models-glms-zero-inflated-and-hurdle-count.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
+/* ===================== v1.43: Linear models & GLMs — zero-inflated and hurdle count models ===================== */
+const GLM_ZI_FAMS=['zip','zinb','hp','hnb'];
+const GLM_ZI_EX="Quadrat\tSubstrate\tDepth_m\tJuveniles\nQ001\tLive coral\t5.6\t12\nQ002\tLive coral\t2\t7\nQ003\tLive coral\t8.6\t1\nQ004\tLive coral\t2.2\t12\nQ005\tLive coral\t2.8\t7\nQ006\tLive coral\t14.4\t0\nQ007\tLive coral\t3.1\t0\nQ008\tLive coral\t5.8\t0\nQ009\tLive coral\t13.4\t2\nQ010\tLive coral\t3.6\t8\nQ011\tLive coral\t4.3\t6\nQ012\tLive coral\t7.7\t4\nQ013\tLive coral\t13.8\t0\nQ014\tLive coral\t13.1\t0\nQ015\tLive coral\t11.5\t0\nQ016\tLive coral\t9.5\t0\nQ017\tLive coral\t8.3\t5\nQ018\tLive coral\t6.3\t1\nQ019\tLive coral\t4\t0\nQ020\tLive coral\t8.2\t1\nQ021\tLive coral\t4.6\t0\nQ022\tLive coral\t10.8\t0\nQ023\tLive coral\t6.7\t9\nQ024\tLive coral\t6.6\t3\nQ025\tLive coral\t2.8\t9\nQ026\tLive coral\t8.3\t5\nQ027\tLive coral\t7.2\t4\nQ028\tLive coral\t2.2\t2\nQ029\tLive coral\t3.6\t0\nQ030\tLive coral\t7.2\t8\nQ031\tLive coral\t8.6\t1\nQ032\tLive coral\t6.3\t2\nQ033\tLive coral\t7.4\t4\nQ034\tLive coral\t4.6\t1\nQ035\tLive coral\t12.6\t2\nQ036\tLive coral\t10.3\t4\nQ037\tLive coral\t5.6\t0\nQ038\tLive coral\t3.3\t9\nQ039\tLive coral\t5.3\t1\nQ040\tLive coral\t2.8\t10\nQ041\tRubble\t5.2\t2\nQ042\tRubble\t4.8\t0\nQ043\tRubble\t8.4\t2\nQ044\tRubble\t10.5\t0\nQ045\tRubble\t6.3\t0\nQ046\tRubble\t13.2\t2\nQ047\tRubble\t10.3\t0\nQ048\tRubble\t2.2\t0\nQ049\tRubble\t8.9\t0\nQ050\tRubble\t12.8\t0\nQ051\tRubble\t8.5\t0\nQ052\tRubble\t9.8\t0\nQ053\tRubble\t7.5\t0\nQ054\tRubble\t6.1\t0\nQ055\tRubble\t4.9\t4\nQ056\tRubble\t7.8\t3\nQ057\tRubble\t7.4\t0\nQ058\tRubble\t12.6\t0\nQ059\tRubble\t4.1\t0\nQ060\tRubble\t9.8\t0\nQ061\tRubble\t3.8\t2\nQ062\tRubble\t11.8\t0\nQ063\tRubble\t4.3\t0\nQ064\tRubble\t9.5\t0\nQ065\tRubble\t11.8\t5\nQ066\tRubble\t4.4\t0\nQ067\tRubble\t2.7\t0\nQ068\tRubble\t8.5\t0\nQ069\tRubble\t4.5\t0\nQ070\tRubble\t10.1\t0\nQ071\tRubble\t10.9\t0\nQ072\tRubble\t7.5\t0\nQ073\tRubble\t7.5\t0\nQ074\tRubble\t4.7\t1\nQ075\tRubble\t14.2\t0\nQ076\tRubble\t9\t0\nQ077\tRubble\t5.5\t1\nQ078\tRubble\t6.3\t6\nQ079\tRubble\t6.7\t0\nQ080\tRubble\t4.9\t11\nQ081\tSand\t2.7\t0\nQ082\tSand\t8.5\t0\nQ083\tSand\t8.6\t0\nQ084\tSand\t5.1\t0\nQ085\tSand\t12.6\t0\nQ086\tSand\t7.4\t0\nQ087\tSand\t4.5\t0\nQ088\tSand\t10.4\t0\nQ089\tSand\t12.6\t0\nQ090\tSand\t4.9\t0\nQ091\tSand\t6.8\t0\nQ092\tSand\t11.9\t0\nQ093\tSand\t2.2\t0\nQ094\tSand\t8.2\t0\nQ095\tSand\t12.5\t0\nQ096\tSand\t5.1\t1\nQ097\tSand\t12\t1\nQ098\tSand\t4.5\t0\nQ099\tSand\t9.6\t0\nQ100\tSand\t4.9\t1\nQ101\tSand\t12.2\t0\nQ102\tSand\t10.8\t4\nQ103\tSand\t7.3\t2\nQ104\tSand\t7.3\t0\nQ105\tSand\t4.7\t0\nQ106\tSand\t5.4\t4\nQ107\tSand\t11\t0\nQ108\tSand\t11.6\t0\nQ109\tSand\t9.3\t0\nQ110\tSand\t3.9\t0\nQ111\tSand\t11.2\t0\nQ112\tSand\t3.2\t0\nQ113\tSand\t7.7\t0\nQ114\tSand\t12.7\t0\nQ115\tSand\t10.7\t0\nQ116\tSand\t5.9\t0\nQ117\tSand\t14.1\t0\nQ118\tSand\t7.8\t3\nQ119\tSand\t8.8\t0\nQ120\tSand\t5.2\t0";
+const glmIsZi=f=>GLM_ZI_FAMS.includes(f);
+const glmZiName={pois:'Poisson',nb:'Negative binomial',zip:'Zero-inflated Poisson',zinb:'Zero-inflated negative binomial',hp:'Hurdle Poisson',hnb:'Hurdle negative binomial'};
+/* variables of the zero part: the count part's variables (main effects) minus those switched off */
+function glmZeroVars(C,cols){const {facs,covs}=glmTerms(C,cols);const off=C.zeroOff||[];return [...facs,...covs].filter(v=>!off.includes(v))}
+/* log-likelihood pieces */
+function glmZiLf(y,mu,th){return th===null?y*Math.log(mu)-mu-logGamma(y+1):logGamma(y+th)-logGamma(th)-logGamma(y+1)+th*Math.log(th/(th+mu))+(y>0?y*Math.log(mu/(th+mu)):0)}
+function glmZiLf0(mu,th){return th===null?-mu:th*Math.log(th/(th+mu))}
+function glmZiNll(kind,y,X,Z,off){const p=X[0].length,r=Z[0].length,nb=kind==='zinb'||kind==='hnb',zi=kind==='zip'||kind==='zinb';
+ return par=>{const th=nb?Math.exp(par[p+r]):null;let ll=0;for(let i=0;i<y.length;i++){let eta=off?off[i]:0;for(let j=0;j<p;j++)eta+=X[i][j]*par[j];let g=0;for(let j=0;j<r;j++)g+=Z[i][j]*par[p+j];const mu=Math.exp(eta),l0=glmZiLf0(mu,th);
+  if(zi){const lp=-Math.log1p(Math.exp(-g)),lq=-Math.log1p(Math.exp(g));/* log pi, log(1-pi) */ll+=y[i]===0?mmLogSumExp2(lp,lq+l0):lq+glmZiLf(y[i],mu,th)}
+  else{const lq=-Math.log1p(Math.exp(-g)),l1=-Math.log1p(Math.exp(g));/* log P(y>0), log P(y=0) */ll+=y[i]===0?l1:lq+glmZiLf(y[i],mu,th)-Math.log(-Math.expm1(l0))}}
+  return Number.isFinite(ll)?-ll:1e300}}
+function mmLogSumExp2(a,b){const m=Math.max(a,b);return m+Math.log(Math.exp(a-m)+Math.exp(b-m))}
+function glmZiFit(kind,y,X,Z,off,start){const nll=glmZiNll(kind,y,X,Z,off);let best=mmBFGS(nll,start,{maxit:2000});best=mmBFGS(nll,best.x,{maxit:2000});const nm=mmNelderMead(nll,best.x);if(nm.f<best.f-1e-9)best=mmBFGS(nll,nm.x,{maxit:2000});
+ const H=mmNumHess(nll,best.x,1e-4),V=mmInvGen(H),se=best.x.map((_,i)=>V&&V[i][i]>0?Math.sqrt(V[i][i]):NaN),p=X[0].length,r=Z[0].length,nb=kind==='zinb'||kind==='hnb',K=p+r+(nb?1:0);
+ const ll=-best.f;return {kind,par:best.x,se,V,ll,K,aic:-2*ll+2*K,beta:best.x.slice(0,p),seB:se.slice(0,p),gam:best.x.slice(p,p+r),seG:se.slice(p,p+r),logth:nb?best.x[p+r]:null,seLogth:nb?se[p+r]:null,th:nb?Math.exp(best.x[p+r]):null,thInf:nb&&best.x[p+r]>12}}
+function glmZiP0(kind,F,X,Z,off){/* P(y = 0) for each row */return X.map((x,i)=>{let eta=off?off[i]:0;x.forEach((v,j)=>eta+=v*F.beta[j]);let g=0;Z[i].forEach((v,j)=>g+=v*F.gam[j]);const mu=Math.exp(eta),f0=Math.exp(glmZiLf0(mu,F.th)),q=1/(1+Math.exp(-g));return kind==='zip'||kind==='zinb'?q+(1-q)*f0:1-q})}
+function glmZiFitAll(R){const M=R.M,y=R.fit.y,n=y.length,off=M.o.offset||null,D=xaDesignFast(M.vars,M.terms,n,'treatment'),X=D.X,zv=glmZeroVars(R.C,R.cols),Dz=xaDesignFast(M.vars,zv.map(v=>[v]),n,'treatment'),Z=Dz.X;
+ const p=X[0].length,r=Z.length?Z[0].length:1,b0=R.fit.beta.slice(),obs0=y.filter(v=>v===0).length,expP0=R.fit.mu.reduce((s,m)=>s+Math.exp(-m),0);
+ const nbFit=xaFitModel({...M,o:{...M.o,fam:'nbinom'}});const lg=v=>Math.log(v/(1-v)),cl=v=>Math.min(0.95,Math.max(0.05,v));
+ const zStart=Array(r).fill(0),hStart=Array(r).fill(0);zStart[0]=lg(cl((obs0-expP0)/n));hStart[0]=lg(cl(1-obs0/n));
+ const fits={pois:{kind:'pois',ll:R.fit.ll,K:p,aic:R.fit.aic,beta:R.fit.beta,mu:R.fit.mu},nb:nbFit.error?null:{kind:'nb',ll:nbFit.ll,K:p+1,aic:nbFit.aic,beta:nbFit.beta,th:nbFit.th,mu:nbFit.mu,thInf:nbFit.thInf}};
+ fits.zip=glmZiFit('zip',y,X,Z,off,[...b0,...zStart]);fits.zinb=glmZiFit('zinb',y,X,Z,off,[...fits.zip.beta,...fits.zip.gam,Math.log(nbFit.th&&Number.isFinite(nbFit.th)?Math.min(nbFit.th,50):1)]);
+ fits.hp=glmZiFit('hp',y,X,Z,off,[...b0,...hStart]);fits.hnb=glmZiFit('hnb',y,X,Z,off,[...fits.hp.beta,...fits.hp.gam,Math.log(nbFit.th&&Number.isFinite(nbFit.th)?Math.min(nbFit.th,50):1)]);
+ /* expected zeros under each model */
+ fits.pois.e0=expP0;if(fits.nb)fits.nb.e0=fits.nb.mu.reduce((s,m)=>s+Math.exp(glmZiLf0(m,fits.nb.th)),0);['zip','zinb','hp','hnb'].forEach(k=>fits[k].e0=glmZiP0(k,fits[k],X,Z,off).reduce((s,v)=>s+v,0));
+ const list=Object.values(fits).filter(Boolean),best=Math.min(...list.map(f=>f.aic));list.forEach(f=>f.d=f.aic-best);
+ return {fits,X,Z,names:D.names,znames:Dz.names,zv,obs0,n,off,best:list.slice().sort((a,b)=>a.aic-b.aic)[0].kind}}
+/* predicted mean count and P(0) at each level of a factor: covariates at their mean, other factors averaged over their levels */
+function glmZiPred(R,fac){const M=R.M,Z=R.zi,F=Z.fits[R.fam],facs=R.facs,covs=R.covs,lev=k=>M.vars[k].levels;let grid=[{}];facs.forEach(k=>{const g=[];grid.forEach(c=>lev(k).forEach((l,i)=>g.push({...c,[k]:i})));grid=g});
+ const ng=grid.length,vars={};facs.forEach(k=>vars[k]={type:'factor',levels:lev(k),idx:grid.map(c=>c[k])});covs.forEach(k=>{const m=M.vars[k].x.reduce((s,v)=>s+v,0)/M.vars[k].x.length;vars[k]={type:'num',x:Array(ng).fill(m)}});
+ const X=xaDesignFast(vars,M.terms,ng,'treatment').X,Zd=xaDesignFast(vars,Z.zv.map(v=>[v]),ng,'treatment').X,zi=R.fam==='zip'||R.fam==='zinb';
+ return lev(fac).map((l,li)=>{const rows=grid.map((c,i)=>c[fac]===li?i:-1).filter(i=>i>=0);let mean=0,p0=0;rows.forEach(i=>{let eta=0;X[i].forEach((v,j)=>eta+=v*F.beta[j]);let g=0;Zd[i].forEach((v,j)=>g+=v*F.gam[j]);const mu=Math.exp(eta),f0=Math.exp(glmZiLf0(mu,F.th)),q=1/(1+Math.exp(-g));
+  if(zi){mean+=(1-q)*mu;p0+=q+(1-q)*f0}else{mean+=q*mu/(1-f0);p0+=1-q}});return {level:l,mean:mean/rows.length,p0:p0/rows.length}})}
+/* ---- v1.43 validation cases: compute the app's values for the reference cases ---- */
+function c43ValCompute(I){
+ if(I.kind==='beta'){const b=bpMulti(bpCore(I.X));return {bp:['sor','sim','sne','jac','jtu','jne','bray','bal','gra'].map(k=>b[k])}}
+ if(I.kind==='gof'){const gl=[...new Set(I.group)],useG=gl.length>1,P={ind:I.ch.map((h,i)=>({h,g:I.group[i]})),groups:useG?gl:[''],useG,T:I.ch[0].length},G=cjsGof(P),T=G.comp;
+  return {gf_stat:['sr','sm','ct','cl'].map(k=>T[k].stat),gf_df:['sr','sm','ct','cl'].map(k=>T[k].df),gf_total:T.total.stat,gf_chat:G.chat}}
+ if(I.kind==='popan'){const gl=[...new Set(I.group)],T=I.ch[0].length,fits=gl.map(g=>popFitGroup(I.ch.filter((_,i)=>I.group[i]===g),T,I.phi,I.p));
+  return {po_ll:fits.reduce((s,f)=>s+f.ll,0),po_N:fits.map(f=>f.der.N),po_Nt:fits.flatMap(f=>f.der.Nt),po_phi:fits.flatMap(f=>f.s.phi),po_p:fits.map(f=>f.s.p[1])}}
+ if(I.kind==='zi'){const n=I.y.length,lev=['Live coral','Rubble','Sand'],vars={Substrate:{type:'factor',levels:lev,idx:I.substrate.map(s=>lev.indexOf(s))},Depth_m:{type:'num',x:I.depth}},terms=[['Substrate'],['Depth_m']];
+  const X=xaDesignFast(vars,terms,n,'treatment').X,Z=xaDesignFast(vars,I.zeroDepth?terms:[['Substrate']],n,'treatment').X,y=I.y,r=Z[0].length;
+  const pf=xaFitModel({y,o:{fam:'poisson'},vars,terms,n}),nf=xaFitModel({y,o:{fam:'nbinom'},vars,terms,n}),obs0=y.filter(v=>v===0).length,e0=pf.mu.reduce((s,m)=>s+Math.exp(-m),0),lg=v=>Math.log(v/(1-v)),cl=v=>Math.min(0.95,Math.max(0.05,v));
+  const zs=Array(r).fill(0),hs=Array(r).fill(0);zs[0]=lg(cl((obs0-e0)/n));hs[0]=lg(cl(1-obs0/n));const lth=Math.log(Math.min(nf.th,50));
+  let F;if(I.model==='zip'||I.model==='zinb'){const a=glmZiFit('zip',y,X,Z,null,[...pf.beta,...zs]);F=I.model==='zip'?a:glmZiFit('zinb',y,X,Z,null,[...a.beta,...a.gam,lth])}
+  else{const a=glmZiFit('hp',y,X,Z,null,[...pf.beta,...hs]);F=I.model==='hp'?a:glmZiFit('hnb',y,X,Z,null,[...a.beta,...a.gam,lth])}
+  const o={zi_count:F.beta,zi_zero:F.gam,zi_se:[...F.seB,...F.seG],zi_ll:F.ll};if(F.th!==null)o.zi_theta=F.th;return o}
+ throw new Error('Unknown v1.43 case')}
