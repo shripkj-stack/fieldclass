@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.60 — 2026-12-18
+A maintenance release that reorganises the code for the long run — modules, separate calculations, one workspace description, one set of messages, a design system and wider automatic testing. All 1444 validation values still agree with R, and every earlier test passes.
+
+**For users**
+- **Messages look and behave the same everywhere.** Every short note (saved, deleted, restored…) now appears in the same place, is read out by screen readers, and keeps its **Undo** button where there is one. Warning boxes are now amber everywhere (some were plain blue).
+- **A safety net for unexpected errors.** If something fails, a note says so and that your saved work is not affected; **Details** gives text you can copy into a bug report (it contains no workspace data). Before, such an error could leave a button silently doing nothing.
+- **Damaged workspaces are repaired, not refused.** When a stored workspace or a backup has records of the wrong shape, FieldClass replaces only those parts and names them in a note, instead of failing later on a page.
+- Forms announce what is missing to screen readers. Dark mode uses the same colours as light mode for every status (ok, warning, error).
+
+**For the code** (see `docs/DEVELOPING.md`)
+- **Modules by topic.** The source is now in ten topic folders — platform, research, meta-analysis, statistics, biology, data, data visualisation, teaching, documents, validation — instead of folders by release (`src/js/README.md`).
+- **Calculations separate from the interface.** 1,091 functions and constants that use neither the page nor the workspace moved, unchanged, into `engine/` files beside their pages (same script, so behaviour cannot change). A check keeps them separate, and the whole R validation now also runs in Node from the engine files alone, without a browser.
+- **One definition per function, really.** 1.59 missed seven functions that were still being replaced by plain reassignment (`settings`, `metaPage`, `runMetaModel`, `bioMarkRecapPage`, `bioIVIPage`, `teachQuestions`, and a temporary swap of `glmCfgSave`); they are folded now, and the check reads the code itself instead of searching text, so this pattern is caught too.
+- **One description of the workspace** (`FC_WORKSPACE`): every kind of record FieldClass keeps, with its shape, label and whether it is your own work. Loading, restoring and merging check against it; the restore preview labels and the backup status come from it; a test fails if the app writes a record that is not listed. New code can use `fcUpdate()`.
+- **Shared helpers** for messages (`fcToast`), forms and dialogs (one frame, `fcModalShell`) and errors (`fcErr` and the safety net).
+- **Design tokens**: colours (including ok, warning and error), spacing, radii and type sizes in one place, each with its dark-mode value. 191 colours typed into the interface code were replaced by tokens, and the dark-mode overrides they needed were removed; a check stops typed colours from increasing (the 58 left are in exported files and charts, which need fixed colours).
+- **Third-party code recorded**: each embedded library is listed with version, licence and SHA-256 (`tools/vendor.json`, `src/vendor/README.md`), and a check fails if one changes without its record.
+- **Testing**: GitHub Actions now runs three jobs — source checks and validation (in Node and in the browser), 35 feature tests in Chromium, and the portable tests in Firefox and Safari's WebKit. Six new tests cover the messages, the error safety net and the workspace description. `docs/DEVELOPING.md` shows how to make the three jobs a required gate for `main`.
+
 ## 1.59 — 2026-12-18
 A maintenance release: **every function in FieldClass is now defined once.** Nothing changes for users, except that the app no longer draws a page before it has finished loading. All 1444 validation values still agree with R, and all feature tests pass — the same new test of every folded step passes on 1.58 and 1.59.
 - **Layers folded.** Up to 1.58, a later release changed an earlier function by replacing it or wrapping it in a new version, so 35 functions had two to five versions in different files (`settings`, `fcLoadSample` and `fcRemoveSample` had five). Each now has one definition: what later releases added is written as a named step in that release's file (for example `pfSettingsCard` for the profile card in Settings) and called from the function with `fcStep()`, in the order the old layers ran. Nine older versions that a later release had replaced outright were removed.

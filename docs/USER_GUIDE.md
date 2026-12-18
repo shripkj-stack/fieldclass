@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.59)
+# FieldClass — User guide (version 1.60)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -696,6 +696,12 @@ Open **Settings & Backup → Recently deleted** and click **Restore**. Items are
 
 **A restore replaced work I wanted to keep.**
 Open **Settings & Backup → Safety copies** and restore the copy made “Before restoring …”. Next time choose **Merge**, which keeps your current work. 
+
+**A note says “Something went wrong on this page”.**
+Something in FieldClass failed while you worked. Your saved work is not affected: try the action again, or reload the page. To report it, click **Details** in the note and copy the text into an e-mail or a GitHub issue — it contains no workspace data. 
+
+**A note says parts of the workspace were repaired.**
+A workspace or backup had records of the wrong shape (for example after a damaged file or a very old version). FieldClass replaced only those parts with empty ones and kept everything else; the note names them. If something you expected is missing, restore an earlier backup or a safety copy. 
 
 **Automatic backups are not available.**
 They need Chrome or Edge (folder access). In Firefox use **Download backup** regularly. 

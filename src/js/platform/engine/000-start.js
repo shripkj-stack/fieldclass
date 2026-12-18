@@ -1,5 +1,5 @@
 /* Computation from 000-start.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
-const APP_VERSION='1.59';
+const APP_VERSION='1.60';
 /* v1.46: video tutorials (defined early: the Home page uses them on first render) */
 const FC_PLAYLIST='https://www.youtube.com/playlist?list=PLO2b0mnKBkYE';
 const FC_VIDEOS=[

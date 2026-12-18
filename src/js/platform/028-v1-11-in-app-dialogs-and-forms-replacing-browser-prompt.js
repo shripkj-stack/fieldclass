@@ -55,7 +55,7 @@ const FC_MODAL_ERR='<div id="tModalErr" class="notice hidden fcmodalerr" role="a
 /* Errors: fcErr for errors the app expects (a file that cannot be read…); the safety net below for the rest */
 function fcErr(msg,e,title){const d=e&&(e.message||String(e));try{window.appMessages&&window.appMessages.push(msg)}catch(_){}fcErrorLog(e||msg);return appDialog({title:title||'Something went wrong',html:`<p style="margin:0 0 10px">${esc(msg)}</p>${d?`<details class="fcerrdet"><summary>Details</summary><code>${esc(d)}</code></details>`:''}`})}
 const FC_ERRORS=[];let fcErrorShownAt=0;
-function fcErrorLog(err){const m=String(err&&err.message||err||'');FC_ERRORS.push({at:new Date().toISOString(),page:typeof current==='undefined'?'':current,msg:m.slice(0,500),stack:String(err&&err.stack||'').slice(0,1500)});if(FC_ERRORS.length>20)FC_ERRORS.shift()}
+function fcErrorLog(err){let m=String(err&&err.message||err||'');if(m==='Script error.')m+=' (the browser did not share the details)';FC_ERRORS.push({at:new Date().toISOString(),page:typeof current==='undefined'?'':current,msg:m.slice(0,500),stack:String(err&&err.stack||'').slice(0,1500)});if(FC_ERRORS.length>20)FC_ERRORS.shift()}
 function fcUncaught(err,file){if(file&&!/^(file|https?|blob):/.test(file))return;if(file&&file.split('#')[0]!==location.href.split('#')[0]&&!/^blob:/.test(file))return;
  const m=String(err&&err.message||err||'');if(!m||/ResizeObserver loop/.test(m))return;fcErrorLog(err);const now=Date.now();if(now-fcErrorShownAt<15000)return;fcErrorShownAt=now;
  try{fcToast('Something went wrong on this page. Your saved work is not affected — try again, or reload the page.',{kind:'error',timeout:12000,actions:[{label:'Details',onClick:fcErrorReport}]})}catch(_){}}
