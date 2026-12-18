@@ -2,7 +2,16 @@
   "name": "fieldclass-tests",
   "private": true,
   "type": "module",
-  "description": "Headless check of fieldclass.html: runs the R validation suite and opens every page",
-  "scripts": { "test": "node run_validation.mjs ../fieldclass.html" },
-  "devDependencies": { "playwright": "^1.48.0" }
+  "description": "Headless checks of fieldclass.html: the R validation suite, and browser tests of each feature",
+  "scripts": {
+    "test": "npm run validate && npm run features",
+    "validate": "node run_validation.mjs ../fieldclass.html",
+    "features": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "axe-core": "^4.10.0",
+    "playwright": "^1.48.0"
+  }
 }

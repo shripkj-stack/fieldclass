@@ -57,7 +57,8 @@ do not edit a definition that a later layer replaces (your change would never ru
 3. New calculations need R reference cases: add them to `validation/fieldclass_reference.R`, regenerate
    `validation/fieldclass_reference.json` in R, run `python tools/build.py --sync`, and route the case ids to your
    code in `valCompute` (see the data-visualisation layer for an example with the `dv_` prefix).
-4. Update the user guide (`UG` chapters in `src/js/core/049-…` and `docs/USER_GUIDE.md`) and `CHANGELOG.md`.
+4. Add a feature test in `tests/features/` (see below) that would fail if the feature broke.
+5. Update the user guide (`UG` chapters in `src/js/core/049-…` and `docs/USER_GUIDE.md`) and `CHANGELOG.md`.
 
 ## Checks before a pull request
 
@@ -66,5 +67,33 @@ python tools/build.py --check
 cd tests && npm install && npx playwright install chromium && npm test
 ```
 
-`npm test` runs every R reference case inside the app, opens every page in a headless browser and checks the
-example data.
+`npm test` runs both sets of checks below. GitHub Actions runs them on every push to `main` and every pull
+request, as two jobs; the feature tests' report (with a screenshot and a trace of any failure) is kept as a
+download on the workflow run.
+
+- **`npm run validate`** (`tests/run_validation.mjs`) runs every R reference case inside the app, opens every page
+  and checks the example data.
+- **`npm run features`** runs the browser tests in `tests/features/` with Playwright Test (about 3 minutes on two
+  cores). `npx playwright test backup` runs only the files whose names contain "backup";
+  `npx playwright test --ui` opens them in an interactive window; `npm run report` shows the last report.
+
+| File | What it checks |
+|---|---|
+| `workspace.spec.mjs` | work survives a reload; backup restore (replace and merge, with a safety copy); Recently deleted |
+| `backup-protection.spec.mjs` | password-protected backups: encrypted, wrong password and tampered file refused, check / change / turn off, Erase everything removes the key |
+| `backup-status-recovery.spec.mjs` | the backup status indicator and reminder; encrypted automatic folder backups; recovering an empty workspace from the newest backup in a folder |
+| `safeguards.spec.mjs` | attached HTML/SVG are downloaded (from a file and from a web address), the Content Security Policy blocks other sites, reset / safety copies / Erase everything |
+| `profile.spec.mjs` | the profile, its photo and greeting, its use in outputs and backups, no HTML injection, clearing it |
+| `data-visualisation.spec.mjs` | every chart type, awkward data, HTML in names |
+| `teaching-studio.spec.mjs` | every Teaching Studio tab on a desktop and a phone; diagram export |
+| `pages.spec.mjs` | every page and tab on a desktop, a phone and in dark mode — no "NaN"/"undefined", nothing wider than the window — pressing every *Use example* button and the main Run button after it |
+| `html-injection.spec.mjs` | a workspace with HTML in every field runs none of it, on any page, tab, quiz code or dialog |
+| `accessibility.spec.mjs` | axe-core WCAG 2.1 A/AA on every page, tab, chart type and the main dialogs, light and dark |
+
+Each test opens FieldClass in a fresh browser profile through the `app` fixture in `tests/features/_app.mjs`, which
+fails the test on any page error or any request that would leave the computer. Tests use the app's own functions
+(`go()`, `state`, `save()`…) to set up data quickly and the real buttons and dialogs for what they check. Folder
+backups need a web address (the browser's private file system is not available to `file://` pages), so
+`backup-status-recovery` runs against a small local server that the test runner starts by itself.
+
+To run the tests with a Chromium you already have, set `CHROMIUM_PATH` to its executable.

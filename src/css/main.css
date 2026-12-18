@@ -35,3 +35,7 @@ html[data-theme=dark] .fcbkstat{background:#1c222b;border-color:#2c3644;color:#d
 .fcpwbar{height:5px;background:#e5e7eb;border-radius:3px;overflow:hidden;margin:4px 0 0}.fcpwbar i{display:block;height:100%;width:0;transition:width .2s}
 .fcrecover{border-left:4px solid #3568d4}.fcfilebtn{cursor:pointer;display:inline-flex;align-items:center;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#eef2f7;font-weight:600;font-size:14px}
 html[data-theme=dark] .fcfilebtn{background:#1c222b;border-color:#2c3644;color:#d5dde8}
+
+/* v1.58 accessibility */
+.fcoktxt{color:#0d7a55}
+[data-theme=dark] .fcoktxt{color:#4ade80}

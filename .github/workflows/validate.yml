@@ -1,4 +1,4 @@
-name: Validate against R reference values
+name: Validate and test
 
 on:
   push:
@@ -8,6 +8,7 @@ on:
 
 jobs:
   validate:
+    name: Build check and R validation
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,4 +24,28 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Run validation suite and page check
         working-directory: tests
-        run: npm test
+        run: npm run validate
+
+  features:
+    name: Feature tests (browser)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright and Chromium
+        working-directory: tests
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Run feature tests
+        working-directory: tests
+        run: npm run features
+      - name: Keep the test report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: feature-test-report
+          path: tests/playwright-report/
+          retention-days: 14
