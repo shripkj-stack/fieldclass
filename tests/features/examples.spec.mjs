@@ -25,8 +25,10 @@ test('every example gives its frozen result', async ({ app, browserName }) => {
   const { page } = app;
   const got = {}, scripts = new Map();
   const snap = async key => {
-    const nums = numbers(await page.evaluate(READ));
-    if (process.env.FC_DEBUG) console.log("SNAP", key, nums.length, await page.evaluate(() => [...document.querySelectorAll("#content [id]")].filter(e=>e.innerText && e.innerText.length>40 && !e.querySelector("[id]")).map(e=>e.id).slice(0,8).join(",")));
+    // wait until the results stop changing (slow fits on a busy computer)
+    let txt = await page.evaluate(READ);
+    for (let i = 0; i < 20; i++) { await page.waitForTimeout(300); const t2 = await page.evaluate(READ); if (t2 === txt && !/(Running|Fitting|Computing|Calculating|Working)…/.test(t2)) break; txt = t2; }
+    const nums = numbers(txt);
     if (nums.length) { let k = key, i = 2; while (got[k]) k = `${key} (${i++})`; got[k] = { n: nums.length, sha: sha(nums.join(' ')), first: nums.slice(0, 12).join(' ') }; }
     if (RDIR) for (const s of await page.evaluate(() => Object.values(RX_LAST).map(s => ({ kind: s.kind, slug: s.slug || s.title, script: rxScript(s),
       files: (s.files || []).map(f => ({ name: f.name, content: f.content })), packages: [...new Set([...(s.packages || []), ...(s.optPackages || [])])] }))))

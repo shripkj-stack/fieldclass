@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.61 — 2026-12-19
+A validation release. FieldClass is now validated in three layers — **numerical** (the same numbers as R), **methodological** (the right method for the design) and **scientific** (results that are biologically implausible are flagged) — and every method is documented in one registry. All 1705 validation values agree with R.
+
+**For users**
+- **Hard cases checked against R.** 62 new reference cases cover the situations where statistics software most often goes wrong: missing values, ties, zeros and constant data, the smallest possible samples, very unequal groups, singular fits, convergence failures, and confidence intervals and degrees of freedom at their limits (1705 values in 335 cases, from 1444 in 273).
+- **Clear refusals instead of meaningless numbers.** A t-test on two groups with no variation, a Shapiro–Wilk test on constant data, Levene's and the Brown–Forsythe test with only two values per group (R returns an F of about 10³⁰), and a logistic model with complete separation now explain why no result is possible.
+- **Plausibility warnings.** The length–weight relationship warns when the exponent b lies outside 2.5–3.5 or the lengths span less than 1.5-fold (Froese 2006); the meta-analysis warns when τ² is estimated at 0, when fewer than five studies are pooled without the Knapp–Hartung adjustment, and when a pooled ratio beyond 20 suggests effect sizes on the wrong scale. These join the checks already in the pages (doses outside the tested range, control mortality, few recaptures, estimates at 0 or 1, overdispersion, singular fits…), now listed with their rationale and references.
+- **Method registry on the Statistical Validation page.** For each of the 70 methods: what it computes, its R reference, its assumptions and how FieldClass handles each, which hard cases are checked, which study designs should lead to it and which plausibility checks it has. The downloadable validation report includes the registry.
+
+**For validation and the code** (see `validation/README.md`, `docs/DEVELOPING.md`)
+- **Method cards.** `validation/methods.json` holds a mathematical specification, R reference implementation, functions, assumptions, cases, hard-case coverage, scenarios, plausibility checks and a review record for every method; `tools/methods.py` writes a card per method (`validation/methods/`) and an overview (`validation/METHODS.md`), and fails if anything is missing or a case belongs to no method. Gaps are declared, not hidden; each method awaits independent review, which the registry can record.
+- **Methodological validation.** 23 design scenarios (normal, skewed, outliers, unequal spread, scores, paired, repeated, nested, yes/no, correlation versus prediction, sparse tables, goodness of fit, counts with many zeros, tiny groups) are run through *Which test should I use?*, which must recommend the expected method and give the expected warnings.
+- **Exported R scripts run in R on every change.** A new GitHub Actions job saves the R script of every example and runs each in R with all packages installed (every value must match the app), regenerates both reference files in R and compares them with the committed ones, and reproduces the test datasets.
+- **Permanent regression tests.** The numbers of every example are frozen (`tests/golden/examples.json`) and compared on every change; every fixed calculation bug must get a case.
+- **Test datasets** in `validation/datasets/`: the published datasets used by the reference cases, the data of every scenario and the inputs of every hard case, as CSV with source, citation and licence.
+- 40 feature tests (from 35).
+
 ## 1.60 — 2026-12-18
 A maintenance release that reorganises the code for the long run — modules, separate calculations, one workspace description, one set of messages, a design system and wider automatic testing. All 1444 validation values still agree with R, and every earlier test passes.
 

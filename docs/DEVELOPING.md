@@ -113,9 +113,19 @@ eightfold.
    and give dialogs and charts accessible names.
 3. New calculations need R reference cases: add them to `validation/fieldclass_reference.R`, regenerate
    `validation/fieldclass_reference.json` in R, run `python tools/build.py --sync`, and route the case ids to your
-   code in `valCompute` (see its first lines, for example the `dv_` prefix of data visualisation).
-4. Add a feature test in `tests/features/` (see below) that would fail if the feature broke.
-5. Update the user guide (`UG` chapters in `src/js/platform/049-…` and `docs/USER_GUIDE.md`) and `CHANGELOG.md`.
+   code in `valCompute` (see its first lines, for example the `dv_` prefix of data visualisation). Add the hard cases
+   (missing values, ties, zeros, smallest sample, unbalanced groups, singular fits, CIs and df) to
+   `validation/fieldclass_reference_edge.R` — `expect = "error"` for a case the app must refuse.
+4. Describe the method in `validation/methods.json` (specification, R reference, functions, assumptions, the regular
+   expressions of its case ids, hard cases not applicable or still open) and run `python tools/methods.py`. Add a design
+   scenario to `validation/scenarios.json` if the test guide should lead to it, and a plausibility rule to
+   `validation/plausibility.json` (with the rule in `src/js/validation/engine/1100-plausibility.js` and `fcPlausHTML()`
+   on the page) for results that can be computed correctly yet be biologically impossible. See `validation/README.md`.
+5. A new *Use example* changes the frozen results: check them, then `FC_UPDATE_GOLDEN=1 npx playwright test examples`
+   and commit `tests/golden/examples.json`. The same applies to any intended change of a result.
+6. **Every fixed calculation bug gets a case** (reference, hard case or feature test) that fails before the fix.
+7. Add a feature test in `tests/features/` (see below) that would fail if the feature broke.
+8. Update the user guide (`UG` chapters in `src/js/platform/049-…` and `docs/USER_GUIDE.md`) and `CHANGELOG.md`.
 
 ## Checks before a pull request
 
@@ -129,9 +139,11 @@ request, as three jobs — source checks and validation, the feature tests in Ch
 Firefox and WebKit (Safari's engine); the feature tests' reports (with a screenshot and a trace of any failure) are kept
 as downloads on the workflow run.
 
-- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`) checks the source rules — one definition
-  per function, separate engines, colour tokens, third-party records — and runs the R validation in Node from the
-  engine files alone.
+- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`) checks the source
+  rules — one definition per function, separate engines, colour tokens, third-party records — runs the R validation in
+  Node from the engine files alone (main and hard cases), and runs the plausibility rules on their examples.
+- **`python tools/methods.py --check`** and **`python tools/datasets.py --check`**: the method registry is complete and
+  its cards, the app's copy and the test datasets are up to date.
 - **`npm run validate`** (`tests/run_validation.mjs`) runs every R reference case inside the app, opens every page
   and checks the example data.
 - **`npm run features`** runs the browser tests in `tests/features/` with Playwright Test (about 3 minutes on two
@@ -154,8 +166,17 @@ as downloads on the workflow run.
 | `accessibility.spec.mjs` | axe-core WCAG 2.1 A/AA on every page, tab, chart type and the main dialogs, light and dark |
 | `messages.spec.mjs` | toasts with Undo after a delete and a reset, form errors announced, the safety net for unexpected errors |
 | `workspace-schema.spec.mjs` | every key the app writes is in `FC_WORKSPACE`; a damaged backup is repaired on restore; `fcUpdate` |
+| `scenarios.spec.mjs` | the test guide recommends the right method, with the right warnings, for each design in `validation/scenarios.json`; the method registry on the Validation page |
+| `plausibility.spec.mjs` | implausible results are flagged on the page (length–weight exponent, τ² at 0 with few studies) |
+| `examples.spec.mjs` | every *Use example* gives its frozen result (`tests/golden/examples.json`, Chromium only); with `FC_RSCRIPTS=<folder>` it also saves every R script offered |
 
 Set `FC_BROWSERS=all` to run the portable tests in Firefox and WebKit as well (`npx playwright install firefox webkit` first).
+
+**R in CI.** A fourth job, *Exported R scripts and reference values, run in R*, installs R and every package, saves
+the R script of every example and runs each one (`tools/run_rscripts.R --require-all`: all values must match the app),
+regenerates both reference files and compares them with the committed ones (`tools/compare_refs.py`), and checks that
+`validation/datasets/make_r_datasets.R` reproduces the test datasets. It is not a required check, because a new R package
+version can legitimately move a last digit; read its summary before a release.
 
 **Release gate.** In the repository's settings, protect the `main` branch so that changes are accepted only when the
 three jobs pass (Settings → Branches → Add rule → *Require status checks to pass*).
