@@ -97,7 +97,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq libgmp-dev libglpk-dev libudunits2-dev libcurl4-openssl-dev
           Rscript -e '
             pk <- c("jsonlite", "metafor", "metadat", "vegan", "lme4", "lmerTest", "glmmTMB", "performance", "rstatix", "multcompView",
-                    "car", "emmeans", "pwr", "circular", "pscl", "clubSandwich", "psych", "e1071", "FSA", "indicspecies", "betapart", "iNEXT", "ggplot2")
+                    "car", "emmeans", "pwr", "circular", "pscl", "clubSandwich", "psych", "e1071", "FSA", "indicspecies", "betapart", "iNEXT", "ggplot2", "robvis")
             install.packages(pk)
             miss <- pk[!vapply(pk, requireNamespace, logical(1), quietly = TRUE)]
             if (length(miss)) stop("not installed: ", paste(miss, collapse = ", "))
@@ -110,11 +110,11 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
-      - name: Export the R script of every example
+      - name: Export the R script of every example and the scripts of a review reproducibility package
         working-directory: tests
         env:
           FC_RSCRIPTS: ${{ runner.temp }}/rscripts
-        run: npx playwright test features/examples.spec.mjs --project=chromium
+        run: npx playwright test features/examples.spec.mjs features/review.spec.mjs --project=chromium
       - name: Run every exported R script; each must end with all values matching the app
         run: Rscript tools/run_rscripts.R "$RUNNER_TEMP/rscripts" --require-all
       - name: Regenerate the reference values in R and compare them with the committed ones

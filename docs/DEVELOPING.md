@@ -141,7 +141,7 @@ as downloads on the workflow run.
 
 - **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`) checks the source
   rules — one definition per function, separate engines, colour tokens, third-party records — runs the R validation in
-  Node from the engine files alone (main and hard cases), and runs the plausibility rules on their examples.
+  Node from the engine files alone (main and hard cases), and runs the plausibility rules on their examples, and checks the review-reproducibility calculations (`tests/review.mjs`).
 - **`python tools/methods.py --check`** and **`python tools/datasets.py --check`**: the method registry is complete and
   its cards, the app's copy and the test datasets are up to date.
 - **`npm run validate`** (`tests/run_validation.mjs`) runs every R reference case inside the app, opens every page
@@ -168,6 +168,7 @@ as downloads on the workflow run.
 | `workspace-schema.spec.mjs` | every key the app writes is in `FC_WORKSPACE`; a damaged backup is repaired on restore; `fcUpdate` |
 | `scenarios.spec.mjs` | the test guide recommends the right method, with the right warnings, for each design in `validation/scenarios.json`; the method registry on the Validation page |
 | `plausibility.spec.mjs` | implausible results are flagged on the page (length–weight exponent, τ² at 0 with few studies) |
+| `review.spec.mjs` | review reproducibility: provenance of imports, likely duplicates and PRISMA counts, the change log, conflict resolution, versioned extraction, risk of bias, GRADE, the reproducibility package (checksums, restore) and HTML injection on every tab |
 | `examples.spec.mjs` | every *Use example* gives its frozen result (`tests/golden/examples.json`, Chromium only); with `FC_RSCRIPTS=<folder>` it also saves every R script offered |
 
 Set `FC_BROWSERS=all` to run the portable tests in Firefox and WebKit as well (`npx playwright install firefox webkit` first).

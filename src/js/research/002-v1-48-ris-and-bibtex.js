@@ -5,9 +5,13 @@ function importReferences(e){const f=e.target.files[0];if(!f)return;const name=f
  const rd=new FileReader();rd.onload=()=>{const t=String(rd.result);let recs,kind;
   if(name.endsWith('.bib')||(/^\s*@\s*[A-Za-z]+\s*[({]/m.test(t)&&!/^TY  - /m.test(t))){recs=refParseBib(t);kind='BibTeX'}else{recs=refParseRIS(t);kind='RIS'}
   if(!recs.length){appAlert(`No references were found in this ${kind} file.`);return}
-  const have=new Set(state.literature.map(refKey).filter(Boolean)),seen=new Set();let added=0,dup=0;
-  recs.forEach(r=>{const k=refKey(r);if(k&&(have.has(k)||seen.has(k))){dup++;return}if(k)seen.add(k);
-   state.literature.push({id:Date.now()+Math.random(),author:r.author,year:r.year,title:r.title||'(untitled)',journal:r.journal,source:r.source||kind+' import',doi:r.doi||r.url||'',abstract:r.abstract,keywords:r.keywords,tags:'',project:''});added++});
+  const have=new Map(state.literature.map(l=>[refKey(l),l.id]).filter(x=>x[0])),seen=new Map();let added=0,dup=0;
+  // v1.62: each reference keeps the file and record number it came from; skipped duplicates are kept for the PRISMA audit trail
+  const B=fcStep('rvNewBatch',f,kind,t,recs.length);
+  recs.forEach((r,i)=>{const k=refKey(r);if(k&&(have.has(k)||seen.has(k))){dup++;if(B)B.skipped.push({rec:i+1,title:r.title||'',doi:r.doi||'',matches:have.get(k)||seen.get(k)});return}
+   const id=Date.now()+Math.random();if(k)seen.set(k,id);
+   state.literature.push({id,author:r.author,year:r.year,title:r.title||'(untitled)',journal:r.journal,source:r.source||kind+' import',doi:r.doi||r.url||'',abstract:r.abstract,keywords:r.keywords,tags:'',project:'',...(B?{prov:rvProv(B,i)}:{})});added++});
+  if(B){B.added=added;B.dup=dup;const dbs=[...new Set(recs.map(r=>r.source).filter(Boolean))];if(dbs.length===1)B.database=dbs[0]}
   save();research();appAlert(`Imported ${added} reference${added===1?'':'s'} from the ${kind} file.${dup?` ${dup} duplicate${dup===1?' was':'s were'} skipped (same DOI, or same title and year, as a reference already in the library or earlier in the file).`:''}`)};
  rd.readAsText(f);e.target.value=''}
 

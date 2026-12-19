@@ -45,7 +45,7 @@ const P=(d)=>d; /* path data on a 24-unit grid; stroke drawn with currentColor *
 const IC={
  home:'<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5"/>',
  research:'<path d="M3 5.5c3-1 6-1 9 1v13c-3-2-6-2-9-1z"/><path d="M21 5.5c-3-1-6-1-9 1v13c3-2 6-2 9-1z"/>',
- prisma:'<rect x="4" y="3" width="7" height="4" rx="1"/><rect x="13" y="10" width="7" height="4" rx="1"/><rect x="4" y="17" width="7" height="4" rx="1"/><path d="M7.5 7v10M11 12h2"/>',
+ prisma:'<rect x="4" y="3" width="7" height="4" rx="1"/><rect x="13" y="10" width="7" height="4" rx="1"/><rect x="4" y="17" width="7" height="4" rx="1"/><path d="M7.5 7v10M11 12h2"/>',review:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/><path d="M15 3v3h3"/>',
  data:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/>',
  sheetdesign:'<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/>',
  dataquality:'<path d="M4 4.5h16l-6 7.5v6l-4 2v-8z"/>',
@@ -66,7 +66,7 @@ const IC={
  projects:'<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>'
 };
 const svg=k=>`<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${IC[k]}</svg>`;
-const GROUP={home:'core',research:'res',prisma:'res',data:'res',sheetdesign:'res',dataquality:'res',stats:'ana',testguide:'ana',models:'ana',mixed:'ana',power:'ana',groupchart:'ana',dataviz:'ana',meta:'ana',biology:'ana',teaching:'tch',documents:'tch',help:'sys',validation:'sys',settings:'sys',tasks:'core',projects:'res'};
+const GROUP={home:'core',research:'res',prisma:'res',review:'res',data:'res',sheetdesign:'res',dataquality:'res',stats:'ana',testguide:'ana',models:'ana',mixed:'ana',power:'ana',groupchart:'ana',dataviz:'ana',meta:'ana',biology:'ana',teaching:'tch',documents:'tch',help:'sys',validation:'sys',settings:'sys',tasks:'core',projects:'res'};
 const LABEL={res:'Research & data',ana:'Analysis',tch:'Teaching & documents'};
 const HELIX='<svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4c0 6 12 6 12 12s-12 6-12 12"/><path d="M22 4c0 6-12 6-12 12s12 6 12 12" opacity=".75"/><path d="M12 8.5h8M12.5 23.5h7M14 16h4" stroke-width="1.6" opacity=".9"/></svg>';
 window.fcSidebar=function(){const side=document.querySelector('.sidebar');if(!side||side.dataset.fcsb)return;if(!side.dataset.sb)return setTimeout(fcSidebar,50);side.dataset.fcsb='1';side.classList.add('fcsb');

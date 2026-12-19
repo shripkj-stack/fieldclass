@@ -66,7 +66,10 @@ function prismaCounts(){const c=prismaCfg(),lit=state.literature,srcType=r=>{con
  const ta=litLatestDecisions('Title/Abstract'),ft=litLatestDecisions('Full text'),known=new Set(lit.map(r=>String(r.id)));
  const dupGroups=litDuplicateGroups(lit),dupAuto=dupGroups.reduce((s,g)=>s+g.length-1,0);
  const sources={};lit.forEach(r=>{const s=String(r.source||'').trim()||'(source not recorded)';sources[s]=(sources[s]||0)+1});
- const auto={databases:lit.filter(r=>srcType(r)==='database').length,registers:lit.filter(r=>srcType(r)==='register').length,duplicates:dupAuto,automation:Number(c.automation)||0,otherRemoved:Number(c.otherRemoved)||0};
+ // v1.62: duplicates merged on the Review page and duplicates skipped when files were imported were identified too
+ const gone=[...lit.flatMap(r=>(r.mergedFrom||[]).map(m=>({source:m.source}))),...(Array.isArray(state.importBatches)?state.importBatches:[]).flatMap(b=>(b.skipped||[]).map(()=>({source:b.database||(b.format?b.format+' import':'')})))];
+ gone.forEach(r=>{const s=String(r.source||'').trim()||'(source not recorded)';sources[s]=(sources[s]||0)+1});
+ const auto={databases:lit.filter(r=>srcType(r)==='database').length+gone.filter(r=>srcType(r)==='database').length,registers:lit.filter(r=>srcType(r)==='register').length+gone.filter(r=>srcType(r)==='register').length,duplicates:dupAuto+gone.length,automation:Number(c.automation)||0,otherRemoved:Number(c.otherRemoved)||0};
  const taKnown=[...ta.entries()].filter(([id])=>known.has(id)),ftKnown=[...ft.entries()].filter(([id])=>known.has(id));
  auto.screened=taKnown.length;auto.excludedTA=taKnown.filter(([,s])=>s.decision==='Exclude').length;
  const passed=taKnown.filter(([,s])=>s.decision==='Include'||s.decision==='Maybe').map(([id])=>id);auto.sought=passed.length;auto.notRetrieved=Number(c.notRetrieved)||0;

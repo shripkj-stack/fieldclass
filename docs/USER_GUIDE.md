@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.61)
+# FieldClass — User guide (version 1.62)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -46,7 +46,7 @@ The sidebar on the left opens each module, grouped in the order of a study, each
 | Module | Use it for |
 |---|---|
 | Home Dashboard | Overview, tasks and deadlines, quick access |
-| Research Hub | Projects, literature, screening, evidence extraction, manuscripts, PRISMA 2020 diagram |
+| Research Hub | Projects, literature, screening, evidence extraction, manuscripts, PRISMA 2020 diagram, review reproducibility |
 | Data Laboratory | Design data sheets (Excel with drop-downs and checks), datasets: enter, validate, import, export, archive |
 | Data Quality & Excel | Excel import/export, data dictionary, cleaning with undo, outliers, validation rules |
 | Statistics Lab | Test-choice guide, tests, mixed models, publication-quality group charts |
@@ -182,7 +182,7 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 
 | Area | What it does | Chapter |
 |---|---|---|
-| Research Hub | Research projects and tasks, literature library, title/abstract screening (one or two reviewers, with Cohen’s kappa ✓), data extraction, manuscripts, PRISMA 2020 flow diagrams | Research Hub |
+| Research Hub | Research projects and tasks, literature library, title/abstract screening (one or two reviewers, with Cohen’s kappa ✓), data extraction, manuscripts, PRISMA 2020 flow diagrams; review reproducibility (search documentation, provenance, likely duplicates, screening history and conflict resolution, versioned extraction, RoB 2 / ROBINS-I / SYRCLE / CEE risk of bias, GRADE, audit trail, reproducibility package) | Research Hub |
 | Data Laboratory | Datasets with CSV and Excel import/export; data-sheet designer for 16 study types (Excel sheets with drop-downs, range checks, data dictionary, randomised layouts) that suggests the analyses for the design | Data Laboratory |
 | Data Quality | Validation rules, quality reports, Excel round-trip | Data Quality & Excel |
 | Teaching Studio | Programmes and syllabus (units, topics, subtopics, course and programme outcomes, versions, import from PDF/Word/Excel), lecture planner with lesson plans and progress reports, study materials at four academic levels (Word, PDF), lecture presentations with diagrams (PowerPoint, PDF, present mode), diagram and infographic studio with templates (PNG 300 dpi, SVG, PDF), resource library linked to topics, schedule, question bank with Bloom’s levels and AI-assisted questions, exam papers (Bengali/bilingual, Word export), offline student quizzes with item analysis | Teaching Studio |
@@ -413,6 +413,16 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 - **Evidence extraction** — study characteristics and findings in a consistent form, ready for synthesis or meta-analysis. 
 - **Manuscripts** — track stage, target journal and deadlines. 
 - **PRISMA 2020 diagram** — built automatically from your library and screening decisions; numbers can be adjusted (databases, registers, duplicates, other methods) and the diagram checks that each box equals the previous box minus its exclusions. Export SVG or PNG (300 dpi), the counts as CSV, or a ready-written Results sentence.
+- **Review reproducibility** (Research Hub → *Review reproducibility*) documents a systematic review so that others can check and repeat it:
+  - **Searches** — the search of each database: date, interface, years covered, the full query exactly as run, limits and number of results (PRISMA-S). Every imported file is recorded with its name, format, date, reviewer, counts and SHA-256 checksum, and each reference keeps the file and record number it came from. Exact duplicates skipped at import are counted in the PRISMA diagram as identified records and duplicates removed.
+  - **Duplicates** — likely duplicates that exact matching misses (titles that differ in spelling, punctuation or accents, with the same year and first author, or the same DOI). **Keep this one** merges a group: the others go to Recently deleted, their screening decisions move to the kept record, and they count as duplicates removed. **Not duplicates** hides a group for good.
+  - **Screening & conflicts** — every screening decision and every change of decision is logged with the time and the reviewer. Conflicts between two reviewers are listed side by side and resolved with the final decision, who resolved it (discussion, a third reviewer or the review lead) and a rationale. The full history of any reference can be looked up.
+  - **Extraction versions** — each edit of an extraction record keeps the previous version with date and reviewer; versions can be compared and restored.
+  - **Risk of bias** — RoB 2 (randomised trials), ROBINS-I (non-randomised studies of interventions), SYRCLE (animal studies) and the CEE Critical Appraisal Tool (environmental studies): a judgement and its support for each domain, an overall judgement suggested by the tool’s rule, traffic-light and summary plots (SVG), a table (CSV) and an R script for the same plots with robvis.
+  - **Certainty (GRADE)** — rate each outcome high, moderate, low or very low over the five domains and the three reasons to rate up. **Rate the current meta-analysis** suggests ratings from I², the prediction interval, the confidence interval, Egger’s test and the risk-of-bias assessments, with the reason for each; you decide. The result is a Summary of findings table.
+  - **PRISMA audit trail** — every reference with its source, import file, duplicate status, decisions and the box of the PRISMA 2020 diagram it ends in.
+  - **Change log** — every change to references, screening decisions, extraction records, searches and assessments, with the time and the reviewer.
+  - **⤓ Reproducibility package** — one ZIP file with the original reference files, the library with provenance, search strategies, screening decisions and exclusion reasons, extracted data and its earlier versions, risk of bias and GRADE, effect sizes with their inputs, the meta-analysis as an R script with its data, the PRISMA counts, diagram and audit trail, software versions, the change log, a README and SHA-256 checksums. Its `review_project.json` can be merged into another FieldClass workspace (Settings & Backup → Restore → Merge).
 
 
 

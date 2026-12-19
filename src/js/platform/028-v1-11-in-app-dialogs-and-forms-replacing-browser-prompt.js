@@ -37,7 +37,7 @@ function addLiterature(id){const r=id?state.literature.find(x=>x.id===id):null;o
  {key:'doi',label:'DOI or URL',full:true,placeholder:'10.xxxx/… or https://…'},{key:'abstract',label:'Abstract',type:'textarea',full:true,rows:4},{key:'keywords',label:'Keywords'},{key:'tags',label:'Tags',placeholder:'comma-separated'},
  {key:'project',label:'Project',type:'datalist',options:rhProjectOptions(),full:true}],
  validate:v=>v.year!==''&&(!Number.isInteger(v.year)||v.year>new Date().getFullYear()+1)?'Enter a valid year (or leave it blank).':'',
- onSave:v=>{v.year=v.year===''?'':String(v.year);if(r)Object.assign(r,v);else state.literature.push({id:Date.now(),...v,added:new Date().toISOString()});save();research()}})}
+ onSave:v=>{v.year=v.year===''?'':String(v.year);if(r)Object.assign(r,v);else state.literature.push({id:Date.now(),...v,added:new Date().toISOString(),prov:{manual:true,at:new Date().toISOString(),by:fcStep('fcWho')||''}});save();research()}})}
 function editLiterature(id){addLiterature(id)}
 function addScreening(id,preset){if(!state.literature.length){appAlert('Add literature records first.');return}const r=id?state.screening.find(x=>x.id===id):null,dc=scCfg(),dual=dc.on||!!(r&&r.reviewer);openForm({title:r?'Edit screening decision':preset&&preset.reviewer==='consensus'?'Resolve a disagreement (consensus decision)':'Add screening decision',values:r?{...r,reviewer:r.reviewer||'final'}:{stage:'Title/Abstract',decision:'Maybe',reviewer:dc.on?dc.me:'final',...(preset||{})},fields:[
  {key:'litId',label:'Reference',type:'select',required:true,full:true,blank:'— choose a reference —',options:state.literature.map(x=>[x.id,`${x.author||'Unknown'} (${x.year||'n.d.'}) — ${x.title}`.slice(0,140)])},

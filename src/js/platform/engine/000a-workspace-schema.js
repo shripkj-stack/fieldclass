@@ -9,6 +9,10 @@ const FC_WORKSPACE=[
  ['projects','list','Projects',{mine:1}],['literature','list','Literature records',{mine:1}],['screening','list','Screening records'],
  ['extractions','list','Extraction records'],['manuscripts','list','Manuscripts',{mine:1}],['tasks','list','Tasks',{mine:1}],
  ['prisma','settings','PRISMA flow counts'],['screenHL','settings','Screening highlights'],['screenDual','settings','Two-reviewer screening'],
+ // Review reproducibility (v1.62)
+ ['searchStrategies','list','Search strategies',{mine:1,lazy:1}],['importBatches','list','Imported reference files',{lazy:1}],['reviewLog','list','Review change log',{lazy:1}],
+ ['extractionVersions','list','Earlier versions of extraction records',{lazy:1}],['robAssessments','list','Risk-of-bias assessments',{mine:1,lazy:1}],
+ ['gradeAssessments','list','Certainty (GRADE) ratings',{mine:1,lazy:1}],['reviewCfg','settings','Review settings'],
  // Meta-Analysis Studio
  ['metaStudies','list','Meta-analysis effects',{mine:1}],['metaHistory','list','Saved meta-analyses'],['metaAnalysis','record','Last meta-analysis'],
  ['metaAnalysisProject','value','Meta-analysis project',{type:'string',def:'',fill:1}],['metaML','settings','Multilevel model settings'],

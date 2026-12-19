@@ -229,4 +229,6 @@ src/js/platform/1092-backup-status-recovery.js
 src/js/validation/engine/1100-plausibility.js
 src/js/validation/1101-method-registry-data.js
 src/js/validation/1102-method-registry-page.js
+src/js/research/engine/1110-review-reproducibility.js
+src/js/research/1111-review-reproducibility.js
 src/page/19.html

@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.62 — 2026-12-19
+**Review reproducibility**: a new page (Research Hub → *Review reproducibility*) that documents a systematic review so that others can check and repeat it, and exports it as one package. All 1705 validation values still agree with R.
+
+**For users**
+- **Search documentation (PRISMA-S).** Record the search of each database: date, interface, years covered, the full query exactly as run, limits and number of results.
+- **Provenance of every reference.** Each imported file is recorded with its name, format, date, reviewer, counts and SHA-256 checksum (and kept, up to 5 MB). Each reference remembers the file and record number it came from, or that it was added by hand.
+- **Likely duplicates.** Records that exact matching misses — titles that differ in spelling, punctuation or accents, with the same year and first author, or the same DOI — are grouped for a person to decide. *Keep this one* merges a group; *Not duplicates* hides it for good.
+- **PRISMA counts corrected.** Duplicates skipped when files are imported, and duplicates merged on the new page, now count in the PRISMA 2020 diagram as identified records and duplicates removed. Before, duplicates skipped at import were left out of both boxes.
+- **Reviewer-wise screening history.** Every screening decision and every change of decision is logged with the time and the reviewer, and the full history of any reference can be looked up.
+- **Conflict resolution.** Disagreements between two reviewers are listed side by side and resolved with the final decision, who resolved it (discussion, a third reviewer or the review lead) and a rationale, all kept with the decision.
+- **Versioned data extraction.** Each edit of an extraction record keeps the previous version with date and reviewer; versions can be compared and restored.
+- **Risk of bias.** Templates for RoB 2 (randomised trials), ROBINS-I (non-randomised studies of interventions), SYRCLE (animal studies) and the CEE Critical Appraisal Tool (environmental studies): domain judgements with their support, an overall judgement suggested by each tool's rule, traffic-light and summary plots, a table and an R script for robvis.
+- **Certainty of evidence (GRADE).** Rate each outcome over the five domains and the three reasons to rate up. For the current meta-analysis, FieldClass suggests the ratings from I², the prediction interval, the confidence interval, Egger's test and the risk-of-bias assessments weighted by study weight, with the reason for each. The result is a Summary of findings table.
+- **PRISMA 2020 audit trail.** Every reference with its source, import file, duplicate status and decisions, and the box of the diagram it ends in.
+- **Change log** of every change to references, screening decisions, extraction records, searches and assessments.
+- **Review Reproducibility Package.** One ZIP file with: the original reference files and the library with provenance; search strategies; screening decisions and exclusion reasons; extracted data and its earlier versions, risk of bias and GRADE; effect sizes with the numbers they were calculated from; the meta-analysis as an R script with its data, and an R script for the risk-of-bias plots; the PRISMA counts, diagram and audit trail; software and package versions and the change log; a README and SHA-256 checksums of every file. Its `review_project.json` can be merged into another FieldClass workspace.
+
+**For the code and testing**
+- Calculations in `src/js/research/engine/1110-review-reproducibility.js` (likely duplicates, the four tools' rules, GRADE, the change log), checked in Node by `tests/review.mjs`. Four new browser tests (`tests/features/review.spec.mjs`), one of which checks that no text in review records is ever run as HTML.
+- The R job in GitHub Actions also runs the R scripts of a reproducibility package (meta-analysis with metafor, risk-of-bias plots with robvis).
+- Seven new kinds of record in the workspace description (`FC_WORKSPACE`), restored and merged like the others.
+
 ## 1.61 — 2026-12-19
 A validation release. FieldClass is now validated in three layers — **numerical** (the same numbers as R), **methodological** (the right method for the design) and **scientific** (results that are biologically implausible are flagged) — and every method is documented in one registry. All 1705 validation values agree with R.
 
