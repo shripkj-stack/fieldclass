@@ -507,6 +507,12 @@ add("mm_lmm_crossed", M17, "LMM, crossed random intercepts: Penicillin", list(y 
 pa <- lme4::Pastes; m <- lme4::lmer(strength ~ 1 + (1 | batch/cask), pa)
 add("mm_lmm_nested", M17, "LMM, nested random intercepts: Pastes (cask within batch)", list(y = pa$strength, batch = as.character(pa$batch), cask = as.character(pa$cask)),
     c(fe_(m), list(sd = sd_(m)[c(2, 1, 3)], remlcrit = unname(lme4::REMLcrit(m)))), "lme4::lmer(strength ~ 1 + (1|batch/cask))")
+# Nakagawa & Schielzeth (2013) R² on the latent (logit) scale, observation-level variance π²/3, as FieldClass computes it.
+# Written out because performance 0.12 changed r2_nakagawa() for binomial models with several trials per observation.
+r2_logit <- function(g) {
+  sf <- var(as.vector(model.matrix(g) %*% lme4::fixef(g))); sa <- sum(sapply(lme4::VarCorr(g), function(v) v[1, 1])); se <- pi^2 / 3
+  c(sf / (sf + sa + se), (sf + sa) / (sf + sa + se))
+}
 # lme4 before 1.1-36 left the binomial constant out of the log-likelihood with nAGQ > 1; later versions include it.
 # Restore it only where it is missing (the Laplace fit, which always includes it, is within a few units of the AGQ fit).
 agq_ll <- function(mq, d) {
@@ -518,7 +524,7 @@ agq_ll <- function(mq, d) {
 cb <- lme4::cbpp; m <- glmmTMB::glmmTMB(cbind(incidence, size - incidence) ~ period + (1 | herd), cb, family = binomial)
 mq <- lme4::glmer(cbind(incidence, size - incidence) ~ period + (1 | herd), cb, binomial, nAGQ = 10)
 add("mm_glmm_binomial", M17, "Binomial GLMM (successes/trials), Laplace and 10-point AGQ: cbpp", list(y = cb$incidence, size = cb$size, period = as.character(cb$period), herd = as.character(cb$herd)),
-    c(fe_(m), list(sd = sd_(m), loglik = as.numeric(logLik(m)), r2 = rev(unname(unlist(performance::r2_nakagawa(lme4::glmer(cbind(incidence, size - incidence) ~ period + (1 | herd), cb, binomial))))),
+    c(fe_(m), list(sd = sd_(m), loglik = as.numeric(logLik(m)), r2 = r2_logit(lme4::glmer(cbind(incidence, size - incidence) ~ period + (1 | herd), cb, binomial)),
       agq_est = unname(lme4::fixef(mq)), agq_sd = sd_(mq), agq_loglik = agq_ll(mq, cb))),
     "glmmTMB::glmmTMB(family = binomial) (exact Laplace); lme4::glmer(nAGQ = 10), log-likelihood with the binomial constant restored")
 gt <- lme4::grouseticks; gt$YEAR <- as.character(gt$YEAR)
