@@ -21,6 +21,7 @@ for (s in idx) {
   ok <- status == 0 && nd == 0 && (nm > 0 || !compare)
   why <- if (status != 0) paste("R stopped:", tail(out[nzchar(out)], 1)) else if (nd) paste(nd, "of", nm + nd, "values differ") else if (!nm && compare) "no comparison values" else if (!nm) "ran without errors" else paste(nm, "values match")
   res[nrow(res) + 1, ] <- list(lab, if (ok) "pass" else "FAIL", why)
+  if (!ok) { cat("\n----- ", lab, ": last lines of R output -----\n", sep = ""); writeLines(tail(out, 25)); cat("-----\n") }
 }
 print(res, row.names = FALSE)
 md <- c("### R scripts exported by FieldClass, run in R", "", "| Script | Result | Values |", "|---|---|---|", sprintf("| %s | %s | %s |", res$script, res$result, res$values))
