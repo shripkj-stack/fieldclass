@@ -227,4 +227,6 @@ src/js/platform/1091-password-protected-backups.js
 src/js/platform/engine/1092-backup-status-recovery.js
 src/js/platform/1092-backup-status-recovery.js
 src/js/validation/engine/1100-plausibility.js
+src/js/validation/1101-method-registry-data.js
+src/js/validation/1102-method-registry-page.js
 src/page/19.html

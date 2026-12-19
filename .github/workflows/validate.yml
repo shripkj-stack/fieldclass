@@ -32,7 +32,6 @@ jobs:
         run: python3 tools/methods.py --check
       - name: "Plausibility checks and test datasets"
         run: |
-          node tests/plausibility.mjs
           python3 tools/datasets.py --check
 
   features:

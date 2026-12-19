@@ -113,15 +113,30 @@ def index(reg, cases):
         L.append(f"| [{m['name']}](methods/{m['id']}.md) | {len(m['_cases'])} | " + ' | '.join(SYM[m['_cov'][k][0]] for k in kinds) + f" | {m['review']['status']} |")
     return '\n'.join(L) + '\n'
 
+def appdata(reg, scen, plaus):
+    """The registry as the app shows it on its Validation page (src/js/validation/1101-method-registry-data.js)."""
+    S = {x['id']: x for x in scen['scenarios']}; R = {x['id']: x for x in plaus['rules']}
+    ms = [{'id': m['id'], 'name': m['name'], 'page': m['page'], 'ref': m['reference'], 'summary': m['specification']['summary'],
+           'refs': m['specification']['references'], 'assume': m['assumptions'], 'cases': [c['id'] for c in m['_cases']],
+           'noref': m.get('no_reference') or '',
+           'edges': {k: [st[0], v if st != 'covered' else v[:3]] for k, (st, v) in m['_cov'].items()},
+           'scen': [[S[i]['design'], S[i]['expect_label']] for i in m.get('scenarios') or []],
+           'plaus': [[R[i]['condition'], R[i].get('kind', 'warning')] for i in m.get('plausibility') or []],
+           'review': m['review']['status']} for m in reg['methods']]
+    data = {'kinds': reg['edge_kinds'], 'methods': ms}
+    return ('/* v1.61 — the method registry, generated from validation/methods.json by tools/methods.py: do not edit by hand. */\n'
+            'const FC_METHODS=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
+
 if __name__ == '__main__':
     reg, cases, scen, plaus, fns = load()
     problems = analyse(reg, cases, scen, plaus, fns)
     files = {P('validation/methods', m['id'] + '.md'): card(m, reg, scen, plaus) + '\n' for m in reg['methods']}
     files[P('validation/METHODS.md')] = index(reg, cases)
+    files[P('src/js/validation/1101-method-registry-data.js')] = appdata(reg, scen, plaus)
     if '--check' in sys.argv:
         for f, t in files.items():
             if not os.path.exists(f) or open(f, encoding='utf-8').read() != t: problems.append(f'{os.path.relpath(f, ROOT)} is out of date: run python tools/methods.py')
-        known = {os.path.basename(f) for f in files}; extra = [f for f in os.listdir(P('validation/methods')) if f not in known] if os.path.isdir(P('validation/methods')) else []
+        known = {os.path.basename(f) for f in files}; extra = [f for f in os.listdir(P('validation/methods')) if f not in known and f.endswith('.md')] if os.path.isdir(P('validation/methods')) else []
         problems += [f'validation/methods/{f} belongs to no method' for f in extra]
         if problems: print('\n'.join(problems)); sys.exit(f'\n{len(problems)} problem(s) in the method registry.')
         print(f"Method registry complete: {len(reg['methods'])} methods, every reference case assigned, every hard case covered or declared, cards up to date.")
