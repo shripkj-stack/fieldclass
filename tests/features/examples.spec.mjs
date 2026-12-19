@@ -24,16 +24,21 @@ test('every example gives its frozen result', async ({ app, browserName }) => {
   test.setTimeout(20 * 60 * 1000);
   const { page } = app;
   const got = {}, scripts = new Map();
+  let out = [];
+  const gold0 = UPDATE ? {} : JSON.parse(fs.readFileSync(GOLD, 'utf8')).examples;
+  const keep = recs => { for (const [key, r] of recs) { let k = key, i = 2; while (got[k]) k = `${key} (${i++})`; got[k] = r; } };
   const snap = async key => {
     // wait until the results stop changing (slow fits on a busy computer)
     let txt = await page.evaluate(READ);
     for (let i = 0; i < 20; i++) { await page.waitForTimeout(300); const t2 = await page.evaluate(READ); if (t2 === txt && !/(Running|Fitting|Computing|Calculating|Working)…/.test(t2)) break; txt = t2; }
     const nums = numbers(txt);
-    if (nums.length) { let k = key, i = 2; while (got[k]) k = `${key} (${i++})`; got[k] = { n: nums.length, sha: sha(nums.join(' ')), first: nums.slice(0, 12).join(' ') }; }
+    if (nums.length) out.push([key, { n: nums.length, sha: sha(nums.join(' ')), first: nums.slice(0, 12).join(' ') }]);
     if (RDIR) for (const s of await page.evaluate(() => Object.values(RX_LAST).map(s => ({ kind: s.kind, slug: s.slug || s.title, script: rxScript(s),
       files: (s.files || []).map(f => ({ name: f.name, content: f.content })), packages: [...new Set([...(s.packages || []), ...(s.optPackages || [])])] }))))
       scripts.set(s.kind + ':' + sha(s.script.replace(/ on \d{4}-\d{2}-\d{2}\./, '')), s);
   };
+  // let the app finish starting before the first example (a fresh profile on a slow runner)
+  await page.waitForFunction(() => typeof go === 'function' && !!document.getElementById('content')); await page.waitForTimeout(1500);
   for (const P of PAGES) {
     await page.evaluate(p => go(p), P); await page.waitForTimeout(250);
     const ntabs = TABBED.includes(P) ? await page.locator('#content .ttab').count() : 0;
@@ -42,26 +47,36 @@ test('every example gives its frozen result', async ({ app, browserName }) => {
       const open = async () => { await page.evaluate(p => go(p), P); if (ntabs) { const tb = page.locator('#content .ttab').nth(ti); name = (await tb.innerText()).trim().replace(/\s+\d+$/, '').slice(0, 30); await tb.click(); await page.waitForTimeout(250); } };
       await open();
       const n = await page.locator('#content button', { hasText: EX }).count();
-      for (let k = 0; k < n; k++) {
-        if (k) await open();
+      const one = async (k, slow) => {
+        out = [];
         // the same random numbers on every run (bootstrap and simulation results are then reproducible)
         await page.evaluate(() => { let x = 20261218; Math.random = () => ((x = (Math.imul(x, 1664525) + 1013904223) >>> 0) / 4294967296); });
         const bt = page.locator('#content button', { hasText: EX }).nth(k);
         const lab = (await bt.innerText()).trim().slice(0, 40);
-        await bt.scrollIntoViewIfNeeded(); await bt.click({ timeout: 5000 }); await page.waitForTimeout(500);
+        await bt.scrollIntoViewIfNeeded(); await bt.click({ timeout: 5000 }); await page.waitForTimeout(500 * slow);
         // the Run button of the same card (or the page's main one)
         const card = bt.locator('xpath=ancestor::div[contains(concat(" ",normalize-space(@class)," ")," card ")][1]');
         const RUN = /^\W*(Run|Calculate|Compute|Analy[sz]e|Fit|Estimate|Test|Check|Compare|Draw|Plot|Build|Accumulate|Project)\b/;
         let r = (await card.count()) ? card.locator('button', { hasText: RUN }).first() : null;
         if (!r || !(await r.count()) || !(await r.isVisible())) r = page.locator('#content button.primary', { hasText: RUN }).first();
         if (!(await r.count()) || !(await r.isVisible())) r = page.locator('#content button:visible', { hasText: RUN }).first();
-        if (await r.count() && await r.isVisible()) { await r.click({ timeout: 5000 }); await page.waitForTimeout(700); }
+        if (await r.count() && await r.isVisible()) { await r.click({ timeout: 5000 }); await page.waitForTimeout(700 * slow); }
         await snap([P, name, lab].filter(Boolean).join(' > '));
         // the Statistics Lab example fills every test on the page: run each of them
         if (P === 'stats') {
           const all = page.locator('#content button:visible', { hasText: RUN }), m = await all.count();
-          for (let j = 0; j < m; j++) { const b = all.nth(j), bl = (await b.innerText()).trim().slice(0, 30); await b.click({ timeout: 5000 }).catch(() => {}); await page.waitForTimeout(400); await snap(`${P} > ${lab} > ${bl}`); }
+          for (let j = 0; j < m; j++) { const b = all.nth(j), bl = (await b.innerText()).trim().slice(0, 30); await b.click({ timeout: 5000 }).catch(() => {}); await page.waitForTimeout(400 * slow); await snap(`${P} > ${lab} > ${bl}`); }
         }
+        return out;
+      };
+      for (let k = 0; k < n; k++) {
+        if (k) await open();
+        let recs = await one(k, 1);
+        // a result that differs from the frozen one is taken again, slowly, before it counts (a busy computer can be late)
+        const taken = new Set(Object.keys(got));
+        const differs = recs.some(([key, r]) => { let kk = key, i = 2; while (taken.has(kk)) kk = `${key} (${i++})`; taken.add(kk); return gold0[kk] && gold0[kk].sha !== r.sha; });
+        if (differs) { await open(); recs = await one(k, 4); }
+        keep(recs);
       }
     }
   }
@@ -76,7 +91,7 @@ test('every example gives its frozen result', async ({ app, browserName }) => {
     fs.writeFileSync(path.join(RDIR, 'index.json'), JSON.stringify(index, null, 1));
   }
   if (UPDATE) { fs.writeFileSync(GOLD, JSON.stringify({ about: 'Frozen results of every example (tests/features/examples.spec.mjs). Refresh with FC_UPDATE_GOLDEN=1 only after checking that a change is intended.', examples: got }, null, 1) + '\n'); return; }
-  const gold = JSON.parse(fs.readFileSync(GOLD, 'utf8')).examples, problems = [];
+  const gold = gold0, problems = [];
   for (const [k, g] of Object.entries(gold)) {
     const r = got[k];
     if (!r) problems.push(`${k}: no longer gives a result`);
