@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.64 — 2026-12-19
+**Analysis records and dataset versions.** Every analysis is now kept with the methods it ran, the data and dataset version it used, its key results and its R script, in one **Analysis history**. And every statistical method — all 70 — now runs through the engine contract, so each record can be traced to validated methods. The results shown do not change: every frozen example result and all 1705 R reference values are identical.
+
+**For users**
+- **Analysis history** (Statistics Lab → *Analysis history*): every analysis from any module — Statistics Lab, models, mixed models, the test guide, group charts, the Meta-Analysis Studio, the Biology Toolkit, Many sites — with its time, the methods it ran, the data it used and its key results. **⤓ R script** and **📝 Methods** give the script and methods text again. Search, filter by analysis or by the state of the data, and download the history as CSV or JSON. It is kept in your backups.
+- **Dataset versions.** An analysis on a Data Laboratory dataset — through a page's dataset setting or *Load from a Data Laboratory dataset* — records the dataset's version. A new version is made only when an analysis uses the dataset after its values have changed; the last 3 versions of each dataset keep a copy of the data.
+- **Is the result still current?** Each record says whether its data are unchanged, have changed since, were edited in the page after loading, or were deleted. For changed data, **📂 Data as used** opens the data exactly as the analysis used them as a new dataset. Meta-analyses are checked against the effects in the Meta-Analysis Studio in the same way.
+- **All methods on the engine contract.** The method registry marks all 70 methods as running through `fcRun` (11 in 1.63).
+
+**For the code and testing**
+- The other 59 methods are in `FC_ENGINES`. Methods made of several engine functions are reached as operations: `fcRun('<id>', {op: '<function>', …})`. Every page call and every validation router (`valCompute`, `tgValCompute`, `c40ValCompute`, `c42ValCompute`, `c43ValCompute`, `dvValCompute`) calls them through `fcRun`; the source rule (`tests/check_source.mjs`) now holds for all methods, including wrapper functions such as `mmFitAny`, `inxAnalyse`, `glmZiFitAll` and `popFit` that call validated functions.
+- `fcRun` accepts results that are numbers or arrays, and tells `FC_RUN_OBSERVERS` of each finished call.
+- `src/js/platform/engine/1121-analysis-records.js` (fingerprints, dataset versions, records, status; pure) and `src/js/platform/1122-analysis-history.js` (recording when a page reports a result, dataset links, the page). Two new kinds of record in `FC_WORKSPACE`: `analyses` and `datasetVersions`.
+- New checks: `tests/analysis_records.mjs`; `tests/engine_contract.mjs` now also runs the 271 reference cases of methods with operations and checks that each reaches its method through `fcRun`; `tests/features/analysis-history.spec.mjs` (3 tests); the example test checks that every example run is in the history with the methods it ran and an R script. 49 browser tests (from 46).
+
 ## 1.63 — 2026-12-19
 **One engine contract.** Every Statistics Lab calculation now runs through one entry point, `fcRun`, which the page, the R-script export and the R validation all call. What is checked against R is therefore exactly what users run. The results shown do not change: every frozen example result and all 1705 R reference values are identical.
 

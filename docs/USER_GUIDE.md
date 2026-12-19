@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.63)
+# FieldClass — User guide (version 1.64)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -634,6 +634,12 @@ If R reports that a package is missing, install it once, e.g. `install.packages(
 ### 📝 Methods text
 
 Writes a methods paragraph describing the analysis, its settings and the references to cite. Edit it to fit your paper; check the R and package versions printed by the script. 
+
+### 🕘 Analysis history
+
+Every analysis you run is kept in **Statistics Lab → Analysis history**: when it ran, the methods it ran (the names of the validated methods, as on the Statistical Validation page), the data it used and its key results. **⤓ R script** and **📝 Methods** give the script and methods text again, as the page gave them when you ran it. Running the same analysis again on the same data only updates its record.
+
+When the data came from a Data Laboratory dataset — through the dataset setting of a page, or **📊 Load from a Data Laboratory dataset** — the record names the dataset and its **version**. A dataset gets a new version when an analysis uses it after its values have changed. Each record says where its data stand now: **✅ unchanged**, **⚠️ changed since** (the numbers would differ if you ran it again), **✏️ edited in the page** after loading, or deleted. For changed data, **📂 Data as used** opens the data exactly as the analysis used them as a new dataset (the last 3 versions of each dataset keep a copy). Meta-analyses are linked to the effects in the Meta-Analysis Studio in the same way. The history can be searched, filtered and downloaded as CSV or JSON, and it is part of your backups.
 
 ### Statistical validation
 

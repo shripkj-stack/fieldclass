@@ -81,11 +81,30 @@ Pages, the R-script export and the R validation (`valCompute`) all call `fcRun`,
 from the path users run. Three checks hold this together: `tests/check_source.mjs` fails if code outside `engine/`
 calls a contract method's engine functions directly; `tools/methods.py` fails if an engine's `cases` do not match its
 method's reference cases exactly; and `tests/engine_contract.mjs` runs every engine on each of its reference cases and
-checks the standard result. v1.63 moves the 11 Statistics Lab methods; the other modules follow.
+checks the standard result. v1.63 moved the 11 Statistics Lab methods; v1.64 moved all the others, so all 70 are on it.
 
-To move a method: add its entry to `FC_ENGINES` with the id it has in `validation/methods.json`, replace each page call
-of its engine functions with `fcRun('<id>', …).raw`, delete its route in `valCompute`, and run `npm run checks` and
-`python tools/methods.py`.
+A method made of several engine functions has `ops` instead of `run`: one operation per function, chosen by
+`input.op`, with the function's parameters as named fields or, for any call, `args` — e.g.
+`fcRun('meta-random-effects', {op: 'metaFit', arr, model, kh, z}).raw`. For such methods the validation routers in
+`valCompute` (and `tgValCompute`, `c40ValCompute` …) call `fcRun` the same way, and `tests/engine_contract.mjs`
+checks that every reference case reaches its method through `fcRun`. Small helpers choose the method where one engine
+function serves several (`fcEffectMethod`, `fcXaMethod`, `fcMmMethod`, `fcMmFamMethod`).
+
+To add a method: add its entry to `FC_ENGINES` with the id it has in `validation/methods.json`, call it from pages only
+through `fcRun('<id>', …)`, and run `npm run checks` and `python tools/methods.py`.
+
+### Analysis records and dataset versions (v1.64)
+
+`FC_RUN_OBSERVERS` (in the contract file) are told of every finished `fcRun` call. `src/js/platform/1122-analysis-history.js`
+notes the method ids, and when a page reports a result (`rxSet`, where its R script and methods text are made) it saves
+a record in `state.analyses`: kind, title, time, methods, key results, the R-script spec, and the data — a dataset id,
+version and fingerprint, or `null` for typed data. A dataset is linked through a page's dataset setting (mixed models,
+test guide, group charts) or through the loaders `xaDsLoad`, `bioLoadInto` and `msLoadDataset`. The pure part
+(fingerprints, `fcDsVersionStep`, `fcAnalysisMake`, `fcAnalysisAdd`, `fcAnalysisStatus`) is in
+`engine/1121-analysis-records.js` and tested by `tests/analysis_records.mjs`. Versions are kept in
+`state.datasetVersions`; the newest 3 per dataset keep a copy of the data. Both are kinds of record in `FC_WORKSPACE`.
+A new analysis page needs nothing more than its existing `rxAttach` call; if it takes data from a dataset in a new
+way, add its loader with `fcDsLoaderHook` or its setting to `fcAnCfgDs`.
 
 ## The workspace
 
@@ -189,6 +208,7 @@ as downloads on the workflow run.
 | `workspace-schema.spec.mjs` | every key the app writes is in `FC_WORKSPACE`; a damaged backup is repaired on restore; `fcUpdate` |
 | `scenarios.spec.mjs` | the test guide recommends the right method, with the right warnings, for each design in `validation/scenarios.json`; the method registry on the Validation page |
 | `plausibility.spec.mjs` | implausible results are flagged on the page (length–weight exponent, τ² at 0 with few studies) |
+| `analysis-history.spec.mjs` | an analysis is kept with its methods, data, dataset version and R script; a change to the data is shown, the data as used can be opened again, and the history survives a reload |
 | `engine-contract.spec.mjs` | the Statistics Lab page, its R script and the R validation reach a method through the same `fcRun` call; the method registry marks exactly the methods on the contract |
 | `review.spec.mjs` | review reproducibility: provenance of imports, likely duplicates and PRISMA counts, the change log, conflict resolution, versioned extraction, risk of bias, GRADE, the reproducibility package (checksums, restore) and HTML injection on every tab |
 | `examples.spec.mjs` | every *Use example* gives its frozen result (`tests/golden/examples.json`, Chromium only); with `FC_RSCRIPTS=<folder>` it also saves every R script offered |

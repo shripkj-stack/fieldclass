@@ -12,7 +12,7 @@ Every method is described in one place, the method registry (section 4), and eve
 
 `fieldclass_reference.R` computes 273 reference cases with R and established packages; `fieldclass_reference.json` holds the results (R version 4.3.3 (2024-02-29), metafor 4.4.0, vegan 2.6.4, generated 2026-11-26; data visualisation cases added 2026-12-16). The same reference values are embedded in the app, so anyone can re-run the comparison offline: **Statistical Validation** page → *Run all checks*.
 
-Result for version 1.63: **all 1705 compared values agree** with R within the stated tolerances (1444 in the main cases, 261 in the hard cases of section 2).
+Result for version 1.64: **all 1705 compared values agree** with R within the stated tolerances (1444 in the main cases, 261 in the hard cases of section 2).
 
 | Module | Cases |
 |---|---|
@@ -77,9 +77,11 @@ The same job regenerates both reference files in R and compares them with the co
 For a method on the engine contract, the R validation does not call the engine its own way: it calls `fcRun` with the
 reference case's inputs, exactly as the page and the R-script export do. A check in `tests/check_source.mjs` stops any
 page from calling those engine functions directly, so agreement with R certifies the calculation users actually run.
-In 1.63 the 11 Statistics Lab methods are on the contract (descriptive statistics, the two-sample and paired t-tests,
-the Wilcoxon signed-rank, Mann–Whitney and Kruskal–Wallis tests, Pearson and Spearman correlation, one-way ANOVA, the
-chi-square test of independence and Tukey HSD); the registry and its cards show which methods are.
+Since 1.64 all 70 methods are on the contract (1.63 moved the 11 Statistics Lab methods; 1.64 the Meta-Analysis
+Studio, the Biology Toolkit, models, mixed models and the rest). Methods built from several engine functions are
+reached as operations (`fcRun('<id>', {op: …})`), and a check runs every reference case and confirms it reaches its
+method through `fcRun`. Since 1.64 each analysis a user runs is also kept with the method ids it ran, so a result in
+the Analysis history can be traced to the validated methods and their reference cases.
 
 ## 4. The method registry (`methods.json`)
 
