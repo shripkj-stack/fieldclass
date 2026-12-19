@@ -4,7 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Mixed models  
 **Computed by:** `mmFitGLMM`, `mmOverdisp`, `mmR2`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('glmm', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** glmmTMB::glmmTMB() (Laplace); lme4::glmer(nAGQ = 10)
 
 ## Specification

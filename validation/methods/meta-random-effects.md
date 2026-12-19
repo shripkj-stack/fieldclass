@@ -4,7 +4,7 @@
 
 **In FieldClass:** Meta-Analysis Studio → Model  
 **Computed by:** `metaFit`, `metaReg`, `metaPredict`, `metaTauREML`, `metaTauDL`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('meta-random-effects', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** metafor::rma(method = "EE" | "DL" | "REML"); predict()
 
 ## Specification

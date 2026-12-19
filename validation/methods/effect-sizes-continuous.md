@@ -4,7 +4,7 @@
 
 **In FieldClass:** Meta-Analysis Studio → Effect sizes  
 **Computed by:** `metaEffect`, `metaMDFromRaw`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('effect-sizes-continuous', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** metafor::escalc(measure = "MD" | "SMD" | "ROM")
 
 ## Specification

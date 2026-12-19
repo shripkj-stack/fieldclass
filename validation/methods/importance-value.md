@@ -4,7 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Vegetation  
 **Computed by:** `bioIVI`, `pcqAnalysis`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('importance-value', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** formulas (Curtis & McIntosh 1951; Cottam & Curtis 1956; Pollard 1971)
 
 ## Specification

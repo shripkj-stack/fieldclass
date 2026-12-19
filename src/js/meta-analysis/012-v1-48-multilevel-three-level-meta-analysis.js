@@ -14,10 +14,10 @@ function mlRefresh(){const e=document.getElementById('metaMLSetup');if(e)e.inner
 var mlLast=null;
 function mlRun(){const out=document.getElementById('metaMLOut');if(!out)return;const c=mlCfg(),S=metaCurrentSettings();if(!metaCheckMeasures())return;
  const all=state.metaStudies||[],withCl=all.filter(r=>mlClusterOf(r,c.cluster)!=='');
- const sel=c.useMods?metaRegCfg().selected.filter(x=>metaModColumns().includes(x)&&x!==c.cluster):[],mods=sel.map(col=>({col,type:metaModType(col)})),d=metaDesign(withCl,mods,metaRegCfg().refs);
+ const sel=c.useMods?metaRegCfg().selected.filter(x=>metaModColumns().includes(x)&&x!==c.cluster):[],mods=sel.map(col=>({col,type:metaModType(col)})),d=fcRun('meta-regression',{op:'metaDesign',studies:withCl,mods:mods,refs:metaRegCfg().refs}).raw;
  if(d.bad.length){out.innerHTML=`<div class="notice warn">Non-numeric values in a continuous moderator for: ${d.bad.map(r=>esc(r.study)).join(', ')}. Fix the values or set the column type to Categorical.</div>`;return}
  const use=d.use,cl=use.map(r=>mlClusterOf(r,c.cluster));
- const f=mlFit(use.map(r=>r.yi),use.map(r=>r.vi),d.X,cl,{test:c.test,level:S.level});
+ const f=fcRun('meta-multilevel',{op:'mlFit',y:use.map(r=>r.yi),v:use.map(r=>r.vi),X:d.X,cl:cl,opt:{test:c.test,level:S.level}}).raw;
  if(f.error){out.innerHTML=`<div class="notice warn">${esc(f.error)}</div>`;mlLast=null;return}
  const exp=metaIsRatio(),sn=f.test==='t'?'t':'z',dropped=all.length-use.length;mlLast={f,d,mods,c,S,exp,use};
  const coefRows=d.names.map((n,i)=>[esc(n),fmt(f.b[i]),fmt(f.se[i]),fmt(f.stat[i]),fmtP(f.pval[i]),`${fmt(f.lo[i])} to ${fmt(f.hi[i])}`,...(exp?[`${fmtMeta(Math.exp(f.b[i]))} [${fmtMeta(Math.exp(f.lo[i]))}, ${fmtMeta(Math.exp(f.hi[i]))}]`]:[])]);
@@ -57,5 +57,5 @@ function rxMetaML(){const L=mlLast;if(!L)return null;const {f,d,mods,c,S}=L,D=rx
   if(!om)body.push('pr <- predict(res); print(pr)');
   else body.push(`lv <- c(${orows.map(r=>rxStr(r.level)).join(', ')})`,`nd <- data.frame(${N[om.col]} = factor(lv, levels = levels(dat$${N[om.col]})))`,`nm <- model.matrix(~ ${N[om.col]}, nd)[, -1, drop = FALSE]`,'pr <- predict(res, newmods = nm); print(data.frame(level = lv, pr))');
   body.push('# the same figure with the orchaRd package (optional): remotes::install_github("daniel1noble/orchaRd")',`# orchaRd::orchard_plot(res, mod = "${om?N[om.col]:'1'}", group = "${clv}", xlab = "Effect size")`);
-  orows.forEach((r,i)=>{const q=mlPredict(f,r.x),lab=om?`${r.label}: `:'';checks.push([`${lab}mean (orchard plot)`,`pr$pred[${i+1}]`,q.est,t],[`${lab}prediction interval, lower`,`pr$pi.lb[${i+1}]`,q.pilo,1e-3],[`${lab}prediction interval, upper`,`pr$pi.ub[${i+1}]`,q.pihi,1e-3])})}
+  orows.forEach((r,i)=>{const q=fcRun('meta-multilevel',{op:'mlPredict',f:f,x:r.x}).raw,lab=om?`${r.label}: `:'';checks.push([`${lab}mean (orchard plot)`,`pr$pred[${i+1}]`,q.est,t],[`${lab}prediction interval, lower`,`pr$pi.lb[${i+1}]`,q.pilo,1e-3],[`${lab}prediction interval, upper`,`pr$pi.ub[${i+1}]`,q.pihi,1e-3])})}
  return {title:'Multilevel (three-level) meta-analysis',slug:'meta_multilevel',packages:['metafor','clubSandwich'],files:D.files,body,checks,notes:['Variance components are estimated by REML with a tight convergence tolerance, so R reaches the same optimum as the app.']}}

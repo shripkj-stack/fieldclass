@@ -4,7 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Fisheries & growth  
 **Computed by:** `lengthWeight`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('length-weight', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** lm(log10(W) ~ log10(L))
 
 ## Specification

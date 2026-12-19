@@ -4,7 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Many sites  
 **Computed by:** `msConstrained`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('constrained-ordination', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** vegan::cca(); vegan::rda()
 
 ## Specification

@@ -4,7 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Units & lab  
 **Computed by:** `unitConvert`, `coordParse`, `haversineKm`, `bearingDeg`, `solveMolar`, `solveC1V1`, `rcfFromRpm`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('lab-calculators', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** SI / NIST SP 811 exact factors; haversine formula; textbook formulas
 
 ## Specification

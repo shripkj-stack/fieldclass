@@ -4,7 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Test guide (assumption checks)  
 **Computed by:** `tgSW`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('shapiro-wilk', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** shapiro.test()
 
 ## Specification

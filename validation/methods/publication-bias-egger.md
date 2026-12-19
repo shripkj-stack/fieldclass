@@ -4,7 +4,7 @@
 
 **In FieldClass:** Meta-Analysis Studio → Publication bias  
 **Computed by:** `eggerTest`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('publication-bias-egger', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** metafor::regtest(model = "rma" | "lm")
 
 ## Specification

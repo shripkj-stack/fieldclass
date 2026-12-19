@@ -4,7 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Test guide (assumption checks)  
 **Computed by:** `tgLevene`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('levene-brown-forsythe', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** car::leveneTest(center = median | mean)
 
 ## Specification

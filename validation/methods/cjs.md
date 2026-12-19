@@ -4,7 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Open population survival  
 **Computed by:** `cjsFit`, `cjsGof`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('cjs', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** marked / RMark (CJS); R2ucare (Test 2 and Test 3)
 
 ## Specification

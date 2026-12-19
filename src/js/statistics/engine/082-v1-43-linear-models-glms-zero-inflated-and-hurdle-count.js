@@ -38,16 +38,16 @@ function glmZiPred(R,fac){const M=R.M,Z=R.zi,F=Z.fits[R.fam],facs=R.facs,covs=R.
   if(zi){mean+=(1-q)*mu;p0+=q+(1-q)*f0}else{mean+=q*mu/(1-f0);p0+=1-q}});return {level:l,mean:mean/rows.length,p0:p0/rows.length}})}
 /* ---- v1.43 validation cases: compute the app's values for the reference cases ---- */
 function c43ValCompute(I){
- if(I.kind==='beta'){const b=bpMulti(bpCore(I.X));return {bp:['sor','sim','sne','jac','jtu','jne','bray','bal','gra'].map(k=>b[k])}}
- if(I.kind==='gof'){const gl=[...new Set(I.group)],useG=gl.length>1,P={ind:I.ch.map((h,i)=>({h,g:I.group[i]})),groups:useG?gl:[''],useG,T:I.ch[0].length},G=cjsGof(P),T=G.comp;
+ if(I.kind==='beta'){const b=fcRun('beta-partitioning',{op:'bpMulti',C:fcRun('beta-partitioning',{op:'bpCore',X:I.X}).raw}).raw;return {bp:['sor','sim','sne','jac','jtu','jne','bray','bal','gra'].map(k=>b[k])}}
+ if(I.kind==='gof'){const gl=[...new Set(I.group)],useG=gl.length>1,P={ind:I.ch.map((h,i)=>({h,g:I.group[i]})),groups:useG?gl:[''],useG,T:I.ch[0].length},G=fcRun('cjs',{op:'cjsGof',P:P}).raw,T=G.comp;
   return {gf_stat:['sr','sm','ct','cl'].map(k=>T[k].stat),gf_df:['sr','sm','ct','cl'].map(k=>T[k].df),gf_total:T.total.stat,gf_chat:G.chat}}
- if(I.kind==='popan'){const gl=[...new Set(I.group)],T=I.ch[0].length,fits=gl.map(g=>popFitGroup(I.ch.filter((_,i)=>I.group[i]===g),T,I.phi,I.p));
+ if(I.kind==='popan'){const gl=[...new Set(I.group)],T=I.ch[0].length,fits=gl.map(g=>fcRun('popan',{op:'popFitGroup',hist:I.ch.filter((_,i)=>I.group[i]===g),T:T,phi:I.phi,p:I.p}).raw);
   return {po_ll:fits.reduce((s,f)=>s+f.ll,0),po_N:fits.map(f=>f.der.N),po_Nt:fits.flatMap(f=>f.der.Nt),po_phi:fits.flatMap(f=>f.s.phi),po_p:fits.map(f=>f.s.p[1])}}
  if(I.kind==='zi'){const n=I.y.length,lev=['Live coral','Rubble','Sand'],vars={Substrate:{type:'factor',levels:lev,idx:I.substrate.map(s=>lev.indexOf(s))},Depth_m:{type:'num',x:I.depth}},terms=[['Substrate'],['Depth_m']];
   const X=xaDesignFast(vars,terms,n,'treatment').X,Z=xaDesignFast(vars,I.zeroDepth?terms:[['Substrate']],n,'treatment').X,y=I.y,r=Z[0].length;
-  const pf=xaFitModel({y,o:{fam:'poisson'},vars,terms,n}),nf=xaFitModel({y,o:{fam:'nbinom'},vars,terms,n}),obs0=y.filter(v=>v===0).length,e0=pf.mu.reduce((s,m)=>s+Math.exp(-m),0),lg=v=>Math.log(v/(1-v)),cl=v=>Math.min(0.95,Math.max(0.05,v));
+  const pf=fcRun(fcXaMethod({y,o:{fam:'poisson'},vars,terms,n}),{op:'xaFitModel',M:{y,o:{fam:'poisson'},vars,terms,n}}).raw,nf=fcRun(fcXaMethod({y,o:{fam:'nbinom'},vars,terms,n}),{op:'xaFitModel',M:{y,o:{fam:'nbinom'},vars,terms,n}}).raw,obs0=y.filter(v=>v===0).length,e0=pf.mu.reduce((s,m)=>s+Math.exp(-m),0),lg=v=>Math.log(v/(1-v)),cl=v=>Math.min(0.95,Math.max(0.05,v));
   const zs=Array(r).fill(0),hs=Array(r).fill(0);zs[0]=lg(cl((obs0-e0)/n));hs[0]=lg(cl(1-obs0/n));const lth=Math.log(Math.min(nf.th,50));
-  let F;if(I.model==='zip'||I.model==='zinb'){const a=glmZiFit('zip',y,X,Z,null,[...pf.beta,...zs]);F=I.model==='zip'?a:glmZiFit('zinb',y,X,Z,null,[...a.beta,...a.gam,lth])}
-  else{const a=glmZiFit('hp',y,X,Z,null,[...pf.beta,...hs]);F=I.model==='hp'?a:glmZiFit('hnb',y,X,Z,null,[...a.beta,...a.gam,lth])}
+  let F;if(I.model==='zip'||I.model==='zinb'){const a=fcRun('zero-inflated-hurdle',{op:'glmZiFit',kind:'zip',y:y,X:X,Z:Z,off:null,start:[...pf.beta,...zs]}).raw;F=I.model==='zip'?a:fcRun('zero-inflated-hurdle',{op:'glmZiFit',kind:'zinb',y:y,X:X,Z:Z,off:null,start:[...a.beta,...a.gam,lth]}).raw}
+  else{const a=fcRun('zero-inflated-hurdle',{op:'glmZiFit',kind:'hp',y:y,X:X,Z:Z,off:null,start:[...pf.beta,...hs]}).raw;F=I.model==='hp'?a:fcRun('zero-inflated-hurdle',{op:'glmZiFit',kind:'hnb',y:y,X:X,Z:Z,off:null,start:[...a.beta,...a.gam,lth]}).raw}
   const o={zi_count:F.beta,zi_zero:F.gam,zi_se:[...F.seB,...F.seG],zi_ll:F.ll};if(F.th!==null)o.zi_theta=F.th;return o}
  throw new Error('Unknown v1.43 case')}

@@ -4,7 +4,7 @@
 
 **In FieldClass:** Meta-Analysis Studio → Publication bias  
 **Computed by:** `trimFill`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('publication-bias-trimfill', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** metafor::trimfill(estimator = "L0" | "R0")
 
 ## Specification

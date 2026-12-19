@@ -4,7 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Population dynamics  
 **Computed by:** `growthSeries`, `logisticN`, `logisticTimeTo`, `lifeTable`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('population-growth', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** lm(log(N) ~ t); logistic formula; life-table identities with uniroot()
 
 ## Specification

@@ -4,7 +4,7 @@
 
 **In FieldClass:** Data Quality & Excel  
 **Computed by:** `dqIQRFences`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('data-quality-iqr', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** quantile(type = 7, na.rm = TRUE)
 
 ## Specification

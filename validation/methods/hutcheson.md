@@ -4,7 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Diversity  
 **Computed by:** `bioHutcheson`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('hutcheson', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** Hutcheson (1970) formulas in base R
 
 ## Specification

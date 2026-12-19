@@ -4,7 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Many sites  
 **Computed by:** `msPermanova`, `msAnosim`, `msBetadisper`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('multivariate-groups', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** vegan::adonis2(), anosim(), betadisper()
 
 ## Specification

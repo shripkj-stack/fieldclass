@@ -2,7 +2,7 @@
 var CJS={res:null,show:''};
 
 function cjsRunV142(){bioSaveInputs();const P=cjsParse(bioInputs.cjsText);if(P.err){bioErr('cjsOut',P.err);return}if(P.ind.length<10){bioErr('cjsOut','At least 10 marked animals are needed.');return}
- const fits=cjsModels(P).map(([a,b])=>cjsFit(P,a,b)),best=Math.min(...fits.map(f=>f.aicc)),ws=fits.reduce((s,f)=>s+Math.exp(-(f.aicc-best)/2),0);fits.forEach(f=>{f.d=f.aicc-best;f.w=Math.exp(-f.d/2)/ws});
+ const fits=cjsModels(P).map(([a,b])=>fcRun('cjs',{op:'cjsFit',P:P,phi:a,p:b}).raw),best=Math.min(...fits.map(f=>f.aicc)),ws=fits.reduce((s,f)=>s+Math.exp(-(f.aicc-best)/2),0);fits.forEach(f=>{f.d=f.aicc-best;f.w=Math.exp(-f.d/2)/ws});
  const top=fits.slice().sort((a,b)=>a.aicc-b.aicc)[0];CJS.res={P,fits,top};CJS.show=cjsLabel(top);cjsRender()}
 function cjsRenderV142(){const {P,fits}=CJS.res,F=fits.find(f=>cjsLabel(f)===CJS.show)||CJS.res.top,pc=v=>(100*v).toFixed(1)+'%',f=v=>bf(v,4);
  const rows=F.names.map((nm,i)=>{const lo=occLogit(F.est[i]-1.959964*F.se[i]),hi=occLogit(F.est[i]+1.959964*F.se[i]);return [esc(nm),f(occLogit(F.est[i])),f(F.se[i]*occLogit(F.est[i])*(1-occLogit(F.est[i]))),`${f(lo)} – ${f(hi)}`,f(F.est[i]),f(F.se[i])]});

@@ -4,7 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Test guide / Regression  
 **Computed by:** `tgLinReg`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('linear-regression-simple', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** lm(y ~ x); confint()
 
 ## Specification

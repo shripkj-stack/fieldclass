@@ -17,7 +17,7 @@ function occParse(){bioSaveInputs();const T=occTable(bioInputs.occDet);if(!T||!T
 function occRun(){const P=occParse(),out='occOut';if(P.err){bioErr(out,P.err);return}if(P.y.filter(r=>r.some(v=>v===1)).length===0){bioErr(out,'The species was never detected, so occupancy cannot be estimated.');return}
  const psiCov=bioInputs.occPsi&&P.siteCov[bioInputs.occPsi]?bioInputs.occPsi:'',pC=bioInputs.occP||'',pCov=pC==='visit'?(P.obs?'visit':''):P.siteCov[pC]?pC:'';P.visName=bioInputs.occVisName||'visit covariate';
  const cand=[];[['',''],[psiCov,''],['',pCov],[psiCov,pCov]].forEach(([a,b])=>{if(!cand.some(c=>c[0]===a&&c[1]===b))cand.push([a,b])});
- const fits=cand.map(([a,b])=>occFit(P,a,b)),best=Math.min(...fits.map(f=>f.aic)),wsum=fits.reduce((s,f)=>s+Math.exp(-(f.aic-best)/2),0);fits.forEach(f=>{f.dAIC=f.aic-best;f.w=Math.exp(-f.dAIC/2)/wsum});
+ const fits=cand.map(([a,b])=>fcRun('occupancy',{op:'occFit',P:P,psiCov:a,pCov:b}).raw),best=Math.min(...fits.map(f=>f.aic)),wsum=fits.reduce((s,f)=>s+Math.exp(-(f.aic-best)/2),0);fits.forEach(f=>{f.dAIC=f.aic-best;f.w=Math.exp(-f.dAIC/2)/wsum});
  const F=fits.find(f=>f.psiCov===psiCov&&f.pCov===pCov);OCC.res={P,F,fits,psiCov,pCov};occRender()}
 
 function occRender(){const {P,F,fits}=OCC.res,f=v=>bf(v,4),pc=v=>(100*v).toFixed(1)+'%';

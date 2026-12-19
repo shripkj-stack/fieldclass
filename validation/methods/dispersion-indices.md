@@ -4,7 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Spatial pattern  
 **Computed by:** `bioDispersion`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('dispersion-indices', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** formulas (Morisita 1962; Smith-Gill 1975; Green 1966; Lloyd 1967)
 
 ## Specification

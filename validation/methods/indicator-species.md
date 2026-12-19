@@ -4,7 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Many sites  
 **Computed by:** `msIndStat`, `msSimper`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('indicator-species', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** indicspecies::multipatt(); vegan::simper()
 
 ## Specification

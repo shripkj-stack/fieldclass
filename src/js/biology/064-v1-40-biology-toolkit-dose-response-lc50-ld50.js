@@ -25,7 +25,7 @@ function drRun(){bioSaveInputs();drSaveCols();const T=xaTableParse(bioInputs.drT
  const cd=xaSelVal('drCd'),cn=xaSelVal('drCn'),cy=xaSelVal('drCy'),cg=xaSelVal('drCg');if(new Set([cd,cn,cy]).size<3){xaErr('drOut','Choose three different columns for dose, number exposed and number dead.');return}
  const o=drOpts(),bad=[],rows=[];T.rows.forEach((r,i)=>{const d=xaNum(r[cd]),n=xaNum(r[cn]),y=xaNum(r[cy]);if(!Number.isFinite(d)||!Number.isFinite(n)||!Number.isFinite(y)){bad.push(i+1);return}if(n<=0||y<0||y>n||!Number.isInteger(n)||!Number.isInteger(y)){bad.push(i+1);return}rows.push({dose:d,n,dead:y,g:cg>=0?String(r[cg]??'').trim()||'(blank)':''})});
  if(!rows.length){xaErr('drOut','No usable rows: each row needs a dose, a whole number exposed (> 0) and a whole number dead (0 … exposed).');return}
- const groups=cg>=0?mmSortLevels(rows.map(r=>r.g)):[''];const fits=groups.map(g=>{const rr=rows.filter(r=>r.g===g);const f=drFit(rr,o);return {g,rows:rr,f}});
+ const groups=cg>=0?mmSortLevels(rows.map(r=>r.g)):[''];const fits=groups.map(g=>{const rr=rows.filter(r=>r.g===g);const f=fcRun('dose-response',{op:'drFit',rows:rr,opt:o}).raw;return {g,rows:rr,f}});
  if(fits.every(x=>x.f.error)){xaErr('drOut',fits[0].f.error);return}DR.res={fits,o,bad,cols:T.cols,cd,cn,cy,cg};drRender()}
 
 function drRender(){const R=DR.res,o=R.o,out=document.getElementById('drOut');if(!out)return;const ok=R.fits.filter(x=>!x.f.error),conf=Math.round(o.conf*100),unit=(R.cols[R.cd]||'dose').replace(/^[^(]*\(?([^)]*)\)?.*$/,(m,u)=>u&&u!==m?u:'');

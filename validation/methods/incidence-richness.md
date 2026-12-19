@@ -4,7 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Species richness  
 **Computed by:** `specPool`, `specAccumExact`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('incidence-richness', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** vegan::specpool(); specaccum(method = "exact")
 
 ## Specification

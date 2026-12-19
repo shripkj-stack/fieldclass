@@ -1,7 +1,7 @@
 
 function mlOrchardData(){const L=mlLast;if(!L)return null;const {f,d,mods,use,c}=L,rows=mlLevelRows(d.names,mods);if(!rows)return null;
  const m=mods[0],grp=rows.map((r,gi)=>{const idx=use.map((rec,i)=>i).filter(i=>!m||metaModValue(use[i],m.col)===r.level);
-  const cl=new Set(idx.map(i=>mlClusterOf(use[i],c.cluster)));return {...r,...mlPredict(f,r.x),pts:idx.map(i=>({y:+use[i].yi,v:+use[i].vi,label:String(use[i].study||'')})),k:idx.length,J:cl.size,col:ML_OI[gi%ML_OI.length]}});
+  const cl=new Set(idx.map(i=>mlClusterOf(use[i],c.cluster)));return {...r,...fcRun('meta-multilevel',{op:'mlPredict',f:f,x:r.x}).raw,pts:idx.map(i=>({y:+use[i].yi,v:+use[i].vi,label:String(use[i].study||'')})),k:idx.length,J:cl.size,col:ML_OI[gi%ML_OI.length]}});
  return {grp,f,mod:m?m.col:null,exp:L.exp,measure:(use[0]&&use[0].measure)||'',level:f.level}}
 
 function mlOrchardCard(){let D;try{D=mlOrchardData()}catch(e){console.warn('orchard',e);return ''}

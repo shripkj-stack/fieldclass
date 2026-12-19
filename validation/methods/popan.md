@@ -4,7 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Open population size  
 **Computed by:** `popFitGroup`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('popan', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** marked / RMark (POPAN)
 
 ## Specification

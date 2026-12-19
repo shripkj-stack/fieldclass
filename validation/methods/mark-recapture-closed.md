@@ -4,7 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Mark–recapture  
 **Computed by:** `bioChapman`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('mark-recapture-closed', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** formulas (Chapman 1951; Seber 1982); Poisson CI via qchisq
 
 ## Specification

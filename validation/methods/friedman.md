@@ -4,7 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Test guide  
 **Computed by:** `tgFriedman`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('friedman', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** friedman.test()
 
 ## Specification

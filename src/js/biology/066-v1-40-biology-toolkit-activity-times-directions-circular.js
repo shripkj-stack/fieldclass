@@ -11,8 +11,8 @@ function ciRun(){bioSaveInputs();['ciCv','ciCg'].forEach(k=>{const e=document.ge
  const unit=bioInputs.ciUnit||'hours',cv=+bioInputs.ciCv,cg=+bioInputs.ciCg,per=CI_UNITS[unit].per,bad=[],vals=[],grp=[];
  T.rows.forEach((r,i)=>{const x=ciParse(r[cv],unit);if(!Number.isFinite(x)){bad.push(i+1);return}vals.push(x/per*2*Math.PI);grp.push(cg>=0?String(r[cg]??'').trim()||'(blank)':'All')});
  if(vals.length<3){xaErr('ciOut',`Too few usable values (${vals.length}). Check that “The values are” matches the data.`);return}const conf=Number(bioInputs.ciConf||95)/100,levels=mmSortLevels(grp);
- const G=levels.map(g=>{const v=vals.filter((_,i)=>grp[i]===g);return {g,v,d:ciDesc(v,conf)}});let ww=null;if(levels.length>1&&G.every(x=>x.v.length>=2))ww=ciWatsonWilliams(G.map(x=>x.v));
- const all=levels.length>1?ciDesc(vals,conf):null;CI.res={G,ww,all,unit,conf,bad,bins:+(bioInputs.ciBins||24),cols:T.cols,cv};ciRender()}
+ const G=levels.map(g=>{const v=vals.filter((_,i)=>grp[i]===g);return {g,v,d:fcRun('circular',{op:'ciDesc',rad:v,conf:conf}).raw}});let ww=null;if(levels.length>1&&G.every(x=>x.v.length>=2))ww=fcRun('circular',{op:'ciWatsonWilliams',groups:G.map(x=>x.v)}).raw;
+ const all=levels.length>1?fcRun('circular',{op:'ciDesc',rad:vals,conf:conf}).raw:null;CI.res={G,ww,all,unit,conf,bad,bins:+(bioInputs.ciBins||24),cols:T.cols,cv};ciRender()}
 function ciRender(){const R=CI.res,out=document.getElementById('ciOut');if(!out)return;const u=R.unit,c=Math.round(R.conf*100);
  const rows=[...R.G,...(R.all?[{g:'All observations',d:R.all}]:[])].map(({g,d})=>[esc(g),d.n,ciFmt(d.mu,u),Number.isFinite(d.delta)?`${ciFmt(d.mu-d.delta,u)} – ${ciFmt(d.mu+d.delta,u)}`:'not available',xaF(d.rbar,3),ciSpan(d.circSD,u),xaF(d.kappa,3),xaF(d.z,3),xaP(d.p)]);
  let h=`<div class="card"><h3 class="paneltitle">Mean ${u==='hours'?'time':u==='deg'?'direction':'date'} and Rayleigh test</h3>${bioTable(['Group','n',`Mean ${u==='hours'?'time':'direction'}`,`${c}% CI of the mean`,'R̄ (concentration)','Circular SD','κ (von Mises)','Rayleigh Z','p'],rows,760)}

@@ -4,7 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Removal  
 **Computed by:** `removalEst`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('removal', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** FSA::removal formulas
 
 ## Specification

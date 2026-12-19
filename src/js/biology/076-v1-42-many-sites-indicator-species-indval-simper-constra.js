@@ -1,7 +1,7 @@
 
 function msEnsureExtra(R){const c=msCfg(),pm=+c.perm||999,seed=+c.seed||1;
- if(R.grp&&R.tests&&!R.tests.err&&!R.ind){R.ind=msIndVal(R.X,R.grp.values,pm,seed);R.simper=msSimper(R.X,R.grp.values)}
- const meth=c.cmethod||'cca';if(R.env.length&&(!R.constr||R.constr.method!==meth))R.constr=msConstrained(R,meth,pm,seed)}
+ if(R.grp&&R.tests&&!R.tests.err&&!R.ind){R.ind=msIndVal(R.X,R.grp.values,pm,seed);R.simper=fcRun('indicator-species',{op:'msSimper',X:R.X,groups:R.grp.values}).raw}
+ const meth=c.cmethod||'cca';if(R.env.length&&(!R.constr||R.constr.method!==meth))R.constr=fcRun('constrained-ordination',{op:'msConstrained',R:R,method:meth,perm:pm,seed:seed}).raw}
 function msViewInd(){const R=MS.res;if(!R.grp)return `<div class="empty">Choose “Group sites by” in Settings (for example Habitat or Zone) and run again to find the species that characterise each group.</div>`;if(R.tests&&R.tests.err)return `<div class="notice">${esc(R.tests.err)}</div>`;
  msEnsureExtra(R);const I=R.ind,S=R.simper,sig=I.rows.filter(r=>r.p<=0.05).sort((a,b)=>a.k-b.k||b.stat-a.stat),f=(v,d=3)=>Number.isFinite(v)?v.toFixed(d):'—';
  const byG=I.levels.map(l=>sig.filter(r=>r.group===l).map(r=>`<i>${esc(R.species[r.j])}</i>`));

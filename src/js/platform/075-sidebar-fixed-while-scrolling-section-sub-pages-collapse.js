@@ -18,7 +18,7 @@ function go(p){goBase(p);sbSync();fcStep('abRenderBarV143');fcStep('pfRenderAvat
 
 async function exMetaLoad(){
  if(state.metaStudies.length&&!(await appConfirm('Replace the '+state.metaStudies.length+' effect(s) in the current dataset with 8 example studies?',{title:'Load example studies'})))return;
- state.metaStudies=EX_META.map((r,i)=>{const raw={m1:r[1],sd1:r[2],n1:r[3],m0:r[4],sd0:r[5],n0:r[6]},res=metaEffect('SMD',raw);
+ state.metaStudies=EX_META.map((r,i)=>{const raw={m1:r[1],sd1:r[2],n1:r[3],m0:r[4],sd0:r[5],n0:r[6]},res=fcRun(fcEffectMethod('SMD'),{op:'metaEffect',m:'SMD',r:raw}).raw;
   return {id:Date.now()+i,study:r[0],measure:'SMD',yi:res.yi,vi:res.vi,se:Math.sqrt(res.vi),direction:'Positive = more larvae at vegetated sites',notes:'(invented example)',moderator:r[7],raw:res.raw||raw}});
  const ms=document.getElementById('metaMeasure');if(ms){ms.value='SMD';try{metaMeasureUI()}catch(e){}}
  save();renderMetaTable();
@@ -60,7 +60,7 @@ function exwbSheetsBase(){const S=k=>EX_STATS[k].v,BT=(t)=>EXWB_BIO+' → '+t,ST
  const mcn=S('mcnPairs').mcnPairs.split('\n').map(l=>l.split(',').map(x=>x.trim()));
  const fr=exwbRows(S('frTable').frTable);
  const mm=MM_EXAMPLE.split(';').map(r=>{const [f,p,s,t,m,y]=r.split('|');return [f,'Pond '+p,{E:'Emergent stem',F:'Floating leaf',S:'Submerged plant'}[s],Number(t),Number(m),Number(y)]});
- const metaRows=EX_META.map(r=>{const raw={m1:r[1],sd1:r[2],n1:r[3],m0:r[4],sd0:r[5],n0:r[6]},e=metaEffect('SMD',raw);return {r,e}});
+ const metaRows=EX_META.map(r=>{const raw={m1:r[1],sd1:r[2],n1:r[3],m0:r[4],sd0:r[5],n0:r[6]},e=fcRun(fcEffectMethod('SMD'),{op:'metaEffect',m:'SMD',r:raw}).raw;return {r,e}});
  const cA=exwbRows(EXD.cmpA),cB=exwbRows(EXD.cmpB);
  const P=EXN.pw;
  return [

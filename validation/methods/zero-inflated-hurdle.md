@@ -4,7 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Linear models & GLMs  
 **Computed by:** `glmZiFit`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('zero-inflated-hurdle', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** pscl::zeroinfl(); pscl::hurdle() (reltol = 1e-14)
 
 ## Specification

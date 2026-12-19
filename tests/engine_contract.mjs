@@ -9,8 +9,20 @@ for (const f of files) vm.runInContext(fs.readFileSync(new URL(f, ROOT), 'utf8')
 ctx.REF = JSON.parse(fs.readFileSync(new URL('src/data/r-reference.json', ROOT), 'utf8'));
 const out = JSON.parse(vm.runInContext(`(() => {
   const res = [];
+  // methods with operations (v1.64): their reference cases are computed by the validation routers, which must reach
+  // the method through fcRun — the same call the pages make
+  const orig = fcRun, seen = [];
+  globalThis.fcRun = (id, i, o) => { seen.push(id); return orig(id, i, o); };
+  const viaOps = [];
+  try {
+    for (const id of Object.keys(FC_ENGINES)) { const E = FC_ENGINES[id]; if (E.run) continue;
+      const cases = REF.cases.filter(c => E.cases.test(c.id));
+      for (const c0 of cases) { seen.length = 0; let err = ''; try { valCompute(valPrep(c0)); } catch (e) { err = e.message; } viaOps.push({ id, case: c0.id, through: seen.includes(id), err }); }
+      if (!cases.length) viaOps.push({ id, case: null, through: true });
+    }
+  } finally { globalThis.fcRun = orig; }
   for (const id of Object.keys(FC_ENGINES)) {
-    const E = FC_ENGINES[id], cases = REF.cases.filter(c => E.cases.test(c.id));
+    const E = FC_ENGINES[id]; if (!E.run) continue; const cases = REF.cases.filter(c => E.cases.test(c.id));
     for (const c0 of cases) {
       const c = valPrep(c0), R = fcRun(id, c.inputs, {});
       const pOk = v => v === undefined || (Array.isArray(v) ? v.every(x => x >= 0 && x <= 1) : (v >= 0 && v <= 1));
@@ -20,7 +32,7 @@ const out = JSON.parse(vm.runInContext(`(() => {
     if (!cases.length) res.push({ id, case: null });
   }
   let unknown = ''; try { fcRun('no-such-method', {}); } catch (e) { unknown = e.message; }
-  return JSON.stringify({ res, unknown, n: Object.keys(FC_ENGINES).length });
+  return JSON.stringify({ res, viaOps, unknown, n: Object.keys(FC_ENGINES).length });
 })()`, ctx));
 const problems = [];
 for (const r of out.res) {
@@ -33,6 +45,7 @@ for (const r of out.res) {
   if (!r.pOk) problems.push(`${r.case}: test.p outside 0–1`);
   if (!r.hasN) problems.push(`${r.case}: no n in the standard result`);
 }
+for (const r of out.viaOps) if (r.case && !r.through) problems.push(`${r.case}: the validation does not reach ${r.id} through fcRun`);
 assert.match(out.unknown, /No engine is registered/, 'an unknown method must be refused');
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
-console.log(`Engine contract: ${out.n} methods, ${out.res.length} reference cases run through fcRun with the standard result.`);
+console.log(`Engine contract: ${out.n} methods. ${out.res.length} reference cases give the standard result; ${out.viaOps.filter(r => r.case).length} more reach their method's operations through fcRun.`);

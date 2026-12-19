@@ -1,9 +1,9 @@
 
-function bpCompute(R){const c=msCfg(),out={all:bpMulti(bpCore(R.X)),pairs:bpPairs(bpCore(R.X)),groups:null};
+function bpCompute(R){const c=msCfg(),out={all:fcRun('beta-partitioning',{op:'bpMulti',C:fcRun('beta-partitioning',{op:'bpCore',X:R.X}).raw}).raw,pairs:bpPairs(fcRun('beta-partitioning',{op:'bpCore',X:R.X}).raw),groups:null};
  if(R.grp){const lv=[...new Set(R.grp.values)],idx=lv.map(l=>R.grp.values.map((g,i)=>g===l?i:-1).filter(i=>i>=0)).filter(ix=>ix.length>=2);const lvs=lv.filter(l=>R.grp.values.filter(g=>g===l).length>=2);
   const kmin=Math.min(...idx.map(ix=>ix.length)),nres=100,rnd=msRng(+c.seed||1);
-  out.groups=idx.map((ix,g)=>{const Xg=ix.map(i=>R.X[i]),full=bpMulti(bpCore(Xg));let res=null;
-   if(idx.some(o=>o.length!==kmin)){const vals=[];for(let t=0;t<nres;t++){const pick=msShuffle(ix,rnd).slice(0,kmin);vals.push(bpMulti(bpCore(pick.map(i=>R.X[i]))))}const m=k=>vals.reduce((s,v)=>s+v[k],0)/nres,sd=k=>{const mu=m(k);return Math.sqrt(vals.reduce((s,v)=>s+(v[k]-mu)**2,0)/(nres-1))};res={k:kmin,n:nres,sor:m('sor'),sim:m('sim'),sne:m('sne'),sdSor:sd('sor'),sdSim:sd('sim'),sdSne:sd('sne')}}
+  out.groups=idx.map((ix,g)=>{const Xg=ix.map(i=>R.X[i]),full=fcRun('beta-partitioning',{op:'bpMulti',C:fcRun('beta-partitioning',{op:'bpCore',X:Xg}).raw}).raw;let res=null;
+   if(idx.some(o=>o.length!==kmin)){const vals=[];for(let t=0;t<nres;t++){const pick=msShuffle(ix,rnd).slice(0,kmin);vals.push(fcRun('beta-partitioning',{op:'bpMulti',C:fcRun('beta-partitioning',{op:'bpCore',X:pick.map(i=>R.X[i])}).raw}).raw)}const m=k=>vals.reduce((s,v)=>s+v[k],0)/nres,sd=k=>{const mu=m(k);return Math.sqrt(vals.reduce((s,v)=>s+(v[k]-mu)**2,0)/(nres-1))};res={k:kmin,n:nres,sor:m('sor'),sim:m('sim'),sne:m('sne'),sdSor:sd('sor'),sdSim:sd('sim'),sdSne:sd('sne')}}
    return {name:lvs[g],n:ix.length,full,res}})}
  return out}
 
@@ -42,8 +42,8 @@ MS_EXAMPLES.islands={"comm": "Site, Pycnonotus cafer, Acridotheres tristis, Corv
 function cjsApplyChat(){const R=CJS.res;if(!R)return 1;const G=R.gof,c=G&&Number.isFinite(G.chat)&&G.chat>1&&CJS.useChat!==false?G.chat:1;
  R.fits.forEach(f=>{f.qaicc=c>1?-2*f.ll/c+2*(f.K+1)+2*(f.K+1)*(f.K+2)/Math.max(1,f.n-f.K-2):f.aicc});const best=Math.min(...R.fits.map(f=>f.qaicc)),ws=R.fits.reduce((s,f)=>s+Math.exp(-(f.qaicc-best)/2),0);
  R.fits.forEach(f=>{f.d=f.qaicc-best;f.w=Math.exp(-f.d/2)/ws});R.top=R.fits.slice().sort((a,b)=>a.qaicc-b.qaicc)[0];R.chatUsed=c;return c}
-function cjsRun(){cjsRunV142();const R=CJS.res;if(!R)return;try{R.gof=cjsGof(R.P)}catch(e){console.warn('gof',e);R.gof=null}cjsApplyChat();CJS.show=cjsLabel(R.top);cjsRender()}
-function cjsRender(){const R=CJS.res;if(R&&R.gof===undefined){try{R.gof=cjsGof(R.P)}catch(e){R.gof=null}}const c=R?cjsApplyChat():1;
+function cjsRun(){cjsRunV142();const R=CJS.res;if(!R)return;try{R.gof=fcRun('cjs',{op:'cjsGof',P:R.P}).raw}catch(e){console.warn('gof',e);R.gof=null}cjsApplyChat();CJS.show=cjsLabel(R.top);cjsRender()}
+function cjsRender(){const R=CJS.res;if(R&&R.gof===undefined){try{R.gof=fcRun('cjs',{op:'cjsGof',P:R.P}).raw}catch(e){R.gof=null}}const c=R?cjsApplyChat():1;
  cjsRenderV142();const G=R&&R.gof;if(!R||!G)return;const out=document.getElementById('cjsOut');if(!out)return;const T=G.comp,f=v=>Number.isFinite(v)?v.toFixed(3):'—',pp=v=>Number.isFinite(v)?mmFmtP(v):'—';
  const verdict=!Number.isFinite(G.chat)?'The tests could not be computed (too few recaptures).':G.chat<=1?`ĉ = ${G.chat.toFixed(2)} (≤ 1): no sign of overdispersion; the CJS model fits.`:G.chat<=3?`ĉ = ${G.chat.toFixed(2)}: some overdispersion. Model selection uses QAICc and standard errors are multiplied by √ĉ = ${Math.sqrt(G.chat).toFixed(2)} (Lebreton et al. 1992; Burnham & Anderson 2002).`:`ĉ = ${G.chat.toFixed(2)} is above 3: the CJS model does not describe these data well (look at which component is large: transients, trap-dependence) — correcting by ĉ is not enough.`;
  const comp=[['TEST 3.SR','transience: are newly marked animals less likely to be seen again?',T.sr],['TEST 3.SM','are newly and previously marked animals seen again at the same time?',T.sm],['TEST 2.CT','trap-dependence: does being caught now change the chance of being caught next time?',T.ct],['TEST 2.CL','are animals not seen now seen again at the same time as those seen?',T.cl]];

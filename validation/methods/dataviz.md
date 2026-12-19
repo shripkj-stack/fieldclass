@@ -4,7 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Data visualisation  
 **Computed by:** `dvHist`, `dvKde`, `dvQQ`, `dvLm`, `dvCorMatrix`, `dvSummary`, `dvScale`, `dvHclust`, `dvPretty`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('dataviz', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** hist(); bw.nrd0(); density(); qqnorm(); qqline(); lm() + predict(interval = "confidence"); cor.test(); p.adjust(); scale(); hclust(dist()); pretty()
 
 ## Specification

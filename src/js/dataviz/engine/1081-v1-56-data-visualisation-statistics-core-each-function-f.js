@@ -70,13 +70,13 @@ function dvHclust(D,method='complete'){const n=D.length;if(n<2)return {order:n?[
  return {order:ord.map(v=>-v),merge:iia.map((a,i)=>[a,iib[i]]),height}}
 /* validation entry point (cases dv_*) */
 function dvValCompute(I,id){
- if(id.startsWith('dv_hist')){const h=dvHist(I.x,I.rule==='n'?{bins:I.n,unlimited:true}:{rule:I.rule,unlimited:true});return {breaks:h.breaks,counts:h.counts,density:h.density}}
- if(id.startsWith('dv_kde')){const bw=dvBwNrd0(I.x);return {bw,dens:dvKde(I.x,I.at,bw)}}
- if(id.startsWith('dv_qq')){const q=dvQQ(I.y);return {theo:q.theo,int:q.int,slope:q.slope}}
- if(id.startsWith('dv_lm')){const f=dvLm(I.x,I.y,I.at);return {a:f.a,b:f.b,r2:f.r2,p:f.p,fit:f.band.map(r=>r[1]),lwr:f.band.map(r=>r[2]),upr:f.band.map(r=>r[3])}}
- if(id.startsWith('dv_cor')){const C=dvCorMatrix(I.cols,I.method,I.adjust||'none'),k=C.k,r=[],p=[],pa=[];for(let i=0;i<k;i++)for(let j=i+1;j<k;j++){r.push(C.R[i][j]);p.push(C.P[i][j]);pa.push(C.PA[i][j])}return {r,p,padj:pa}}
- if(id.startsWith('dv_sum')){const out={mean:[],sd:[],se:[],lo:[],hi:[]};I.groups.forEach(g=>{const s=dvSummary(g);out.mean.push(s.mean);out.sd.push(s.sd);out.se.push(s.se);out.lo.push(s.lo);out.hi.push(s.hi)});return out}
- if(id.startsWith('dv_scale')){const S=dvScale(I.M,I.by);return {z:S.flat()}}
- if(id.startsWith('dv_hclust')){const H=dvHclust(dvDist(I.M),I.method);return {order:H.order,height:H.height}}
- if(id.startsWith('dv_pretty')){return {at:dvPretty(I.lo,I.hi,I.n)}}
+ if(id.startsWith('dv_hist')){const h=fcRun('dataviz',{op:'dvHist',x:I.x,opt:I.rule==='n'?{bins:I.n,unlimited:true}:{rule:I.rule,unlimited:true}}).raw;return {breaks:h.breaks,counts:h.counts,density:h.density}}
+ if(id.startsWith('dv_kde')){const bw=dvBwNrd0(I.x);return {bw,dens:fcRun('dataviz',{op:'dvKde',x:I.x,at:I.at,bw:bw}).raw}}
+ if(id.startsWith('dv_qq')){const q=fcRun('dataviz',{op:'dvQQ',y:I.y}).raw;return {theo:q.theo,int:q.int,slope:q.slope}}
+ if(id.startsWith('dv_lm')){const f=fcRun('dataviz',{op:'dvLm',x:I.x,y:I.y,at:I.at}).raw;return {a:f.a,b:f.b,r2:f.r2,p:f.p,fit:f.band.map(r=>r[1]),lwr:f.band.map(r=>r[2]),upr:f.band.map(r=>r[3])}}
+ if(id.startsWith('dv_cor')){const C=fcRun('dataviz',{op:'dvCorMatrix',cols:I.cols,method:I.method,adjust:I.adjust||'none'}).raw,k=C.k,r=[],p=[],pa=[];for(let i=0;i<k;i++)for(let j=i+1;j<k;j++){r.push(C.R[i][j]);p.push(C.P[i][j]);pa.push(C.PA[i][j])}return {r,p,padj:pa}}
+ if(id.startsWith('dv_sum')){const out={mean:[],sd:[],se:[],lo:[],hi:[]};I.groups.forEach(g=>{const s=fcRun('dataviz',{op:'dvSummary',v:g}).raw;out.mean.push(s.mean);out.sd.push(s.sd);out.se.push(s.se);out.lo.push(s.lo);out.hi.push(s.hi)});return out}
+ if(id.startsWith('dv_scale')){const S=fcRun('dataviz',{op:'dvScale',M:I.M,by:I.by}).raw;return {z:S.flat()}}
+ if(id.startsWith('dv_hclust')){const H=fcRun('dataviz',{op:'dvHclust',D:dvDist(I.M),method:I.method}).raw;return {order:H.order,height:H.height}}
+ if(id.startsWith('dv_pretty')){return {at:fcRun('dataviz',{op:'dvPretty',lo:I.lo,up:I.hi,n:I.n}).raw}}
  throw new Error('Unknown data visualisation case '+id)}

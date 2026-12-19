@@ -4,7 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Rarefaction & extrapolation  
 **Computed by:** `inxValCompute`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('hill-numbers', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** iNEXT 3.0.2 (published vignette output and a base-R transcription)
 
 ## Specification

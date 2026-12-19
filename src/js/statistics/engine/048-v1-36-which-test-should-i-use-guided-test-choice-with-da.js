@@ -71,10 +71,10 @@ function tgScatter(x,y,lr,W=320,H=230){const m={l:46,r:12,t:12,b:36},x0=Math.min
 function tgOkMark(ok){return ok===true?'<span style="color:#16956c">✓ roughly normal</span>':ok===false?'<span style="color:var(--warn-strong)">✗ not normal</span>':'<span class="muted">? too few</span>'}
 function tgGroupLines(G){return G.map(g=>`${g.label}: ${g.vals.join(', ')}`).join('\n')}
 function tgValCompute(I){const ar=v=>Array.isArray(v)?v:[v];switch(I.kind){
- case 'sw':{const r=tgSW(ar(I.x));if(r.error)return {error:r.error};return {sw_W:r.W,sw_p:r.p}}
- case 'lev':{const g=I.g.map(ar),a=tgLevene(g,'median'),b=tgLevene(g,'mean');if(a.error||b.error)return {error:a.error||b.error};return {bf_F:a.F,bf_p:a.p,lev_F:b.F,lev_p:b.p}}
- case 'fisher':{const r=tgFisher2(I.t.map(ar));if(r.error)return {error:r.error};return {fe_p:r.p,fe_pl:r.pLess,fe_pg:r.pGreater,fe_or:r.or,fe_lo:r.lo,fe_hi:r.hi}}
- case 'gof':{const x=ar(I.x),p=ar(I.p),r=tgGof(x,p);if(r.error)return {error:r.error};const o={gof_chi:r.chi,gof_p:r.p};if(x.length===2){const b=tgBinom(x[0],x[0]+x[1],p[0]/(p[0]+p[1]));Object.assign(o,{bin_p:b.p,bin_lo:b.lo,bin_hi:b.hi})}return o}
- case 'binom':{const b=tgBinom(I.x,I.n,I.p0);if(b.error)return {error:b.error};return {bin_p:b.p,bin_lo:b.lo,bin_hi:b.hi}}
- case 'friedman':{const r=tgFriedman(I.m.map(ar));if(r.error)return {error:r.error};return {fr_chi:r.chi,fr_p:r.p}}
- case 'linreg':{const r=tgLinReg(ar(I.x),ar(I.y));if(r.error)return {error:r.error};return {lr_a:r.a,lr_b:r.b,lr_seA:r.seA,lr_seB:r.seB,lr_pB:r.pB,lr_r2:r.r2,lr_adj:r.adjR2,lr_loB:r.loB,lr_hiB:r.hiB}}}return {}}
+ case 'sw':{const r=fcRun('shapiro-wilk',{op:'tgSW',x0:ar(I.x)}).raw;if(r.error)return {error:r.error};return {sw_W:r.W,sw_p:r.p}}
+ case 'lev':{const g=I.g.map(ar),a=fcRun('levene-brown-forsythe',{op:'tgLevene',groups:g,center:'median'}).raw,b=fcRun('levene-brown-forsythe',{op:'tgLevene',groups:g,center:'mean'}).raw;if(a.error||b.error)return {error:a.error||b.error};return {bf_F:a.F,bf_p:a.p,lev_F:b.F,lev_p:b.p}}
+ case 'fisher':{const r=fcRun('fisher-exact',{op:'tgFisher2',t:I.t.map(ar)}).raw;if(r.error)return {error:r.error};return {fe_p:r.p,fe_pl:r.pLess,fe_pg:r.pGreater,fe_or:r.or,fe_lo:r.lo,fe_hi:r.hi}}
+ case 'gof':{const x=ar(I.x),p=ar(I.p),r=fcRun('goodness-of-fit',{op:'tgGof',obs:x,pr:p}).raw;if(r.error)return {error:r.error};const o={gof_chi:r.chi,gof_p:r.p};if(x.length===2){const b=fcRun('goodness-of-fit',{op:'tgBinom',x:x[0],n:x[0]+x[1],p0:p[0]/(p[0]+p[1])}).raw;Object.assign(o,{bin_p:b.p,bin_lo:b.lo,bin_hi:b.hi})}return o}
+ case 'binom':{const b=fcRun('goodness-of-fit',{op:'tgBinom',x:I.x,n:I.n,p0:I.p0}).raw;if(b.error)return {error:b.error};return {bin_p:b.p,bin_lo:b.lo,bin_hi:b.hi}}
+ case 'friedman':{const r=fcRun('friedman',{op:'tgFriedman',M:I.m.map(ar)}).raw;if(r.error)return {error:r.error};return {fr_chi:r.chi,fr_p:r.p}}
+ case 'linreg':{const r=fcRun('linear-regression-simple',{op:'tgLinReg',x:ar(I.x),y:ar(I.y)}).raw;if(r.error)return {error:r.error};return {lr_a:r.a,lr_b:r.b,lr_seA:r.seA,lr_seB:r.seB,lr_pB:r.pB,lr_r2:r.r2,lr_adj:r.adjR2,lr_loB:r.loB,lr_hiB:r.hiB}}}return {}}

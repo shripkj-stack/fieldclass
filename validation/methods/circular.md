@@ -4,7 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Activity & directions  
 **Computed by:** `ciDesc`, `ciWatsonWilliams`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('circular', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** circular package formulas
 
 ## Specification

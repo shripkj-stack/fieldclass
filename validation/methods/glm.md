@@ -4,7 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Linear models & GLMs  
 **Computed by:** `xaFitModel`, `xaIRLS`, `xaTests`, `xaEMM`  
-**Engine contract:** not yet (planned for v1.64).  
+**Engine contract:** `fcRun('glm', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** glm(); MASS::glm.nb(); car::Anova(); emmeans
 
 ## Specification
