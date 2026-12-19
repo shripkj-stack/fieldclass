@@ -69,6 +69,24 @@ page (`document`, dialogs, `content`…) nor the workspace (`state`, `save`…),
 files alone (`tests/validate_node.mjs`) — so a calculation can be tested without a browser. When a calculation needs
 something from the page, pass it in as an argument.
 
+### The engine contract (v1.63)
+
+A method on the engine contract is reached only through `fcRun(methodId, input, options)`
+(`src/js/platform/engine/1120-engine-contract.js`). Its entry in `FC_ENGINES` names the engine functions it calls
+(`fn`), the reference cases it answers for (`cases`), how to run it (`run`), the values compared with R (`values`) and
+the standard fields (`std`: `n`, `estimate`, `ci`, `test`, `effect`). `fcRun` returns those fields with the method's id,
+the engine's own result as `raw` (so pages show what they always showed) and `error` when the engine refuses.
+
+Pages, the R-script export and the R validation (`valCompute`) all call `fcRun`, so the numbers checked against R come
+from the path users run. Three checks hold this together: `tests/check_source.mjs` fails if code outside `engine/`
+calls a contract method's engine functions directly; `tools/methods.py` fails if an engine's `cases` do not match its
+method's reference cases exactly; and `tests/engine_contract.mjs` runs every engine on each of its reference cases and
+checks the standard result. v1.63 moves the 11 Statistics Lab methods; the other modules follow.
+
+To move a method: add its entry to `FC_ENGINES` with the id it has in `validation/methods.json`, replace each page call
+of its engine functions with `fcRun('<id>', …).raw`, delete its route in `valCompute`, and run `npm run checks` and
+`python tools/methods.py`.
+
 ## The workspace
 
 `src/js/platform/engine/000a-workspace-schema.js` lists **every kind of record** FieldClass keeps (`FC_WORKSPACE`): its
@@ -113,7 +131,8 @@ eightfold.
    and give dialogs and charts accessible names.
 3. New calculations need R reference cases: add them to `validation/fieldclass_reference.R`, regenerate
    `validation/fieldclass_reference.json` in R, run `python tools/build.py --sync`, and route the case ids to your
-   code in `valCompute` (see its first lines, for example the `dv_` prefix of data visualisation). Add the hard cases
+   code: through an `FC_ENGINES` entry (the engine contract, above) for a new method, or in `valCompute` for a module
+   not yet on the contract (see its first lines, for example the `dv_` prefix of data visualisation). Add the hard cases
    (missing values, ties, zeros, smallest sample, unbalanced groups, singular fits, CIs and df) to
    `validation/fieldclass_reference_edge.R` — `expect = "error"` for a case the app must refuse.
 4. Describe the method in `validation/methods.json` (specification, R reference, functions, assumptions, the regular
@@ -139,9 +158,11 @@ request, as three jobs — source checks and validation, the feature tests in Ch
 Firefox and WebKit (Safari's engine); the feature tests' reports (with a screenshot and a trace of any failure) are kept
 as downloads on the workflow run.
 
-- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`) checks the source
-  rules — one definition per function, separate engines, colour tokens, third-party records — runs the R validation in
-  Node from the engine files alone (main and hard cases), and runs the plausibility rules on their examples, and checks the review-reproducibility calculations (`tests/review.mjs`).
+- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`, `tests/review.mjs`, `tests/engine_contract.mjs`) checks the source
+  rules — one definition per function, separate engines, colour tokens, third-party records, one way into each method
+  on the engine contract — runs the R validation in Node from the engine files alone (main and hard cases), runs the
+  plausibility rules on their examples, checks the review-reproducibility calculations, and runs every method on the
+  engine contract on its reference cases.
 - **`python tools/methods.py --check`** and **`python tools/datasets.py --check`**: the method registry is complete and
   its cards, the app's copy and the test datasets are up to date.
 - **`npm run validate`** (`tests/run_validation.mjs`) runs every R reference case inside the app, opens every page
@@ -168,6 +189,7 @@ as downloads on the workflow run.
 | `workspace-schema.spec.mjs` | every key the app writes is in `FC_WORKSPACE`; a damaged backup is repaired on restore; `fcUpdate` |
 | `scenarios.spec.mjs` | the test guide recommends the right method, with the right warnings, for each design in `validation/scenarios.json`; the method registry on the Validation page |
 | `plausibility.spec.mjs` | implausible results are flagged on the page (length–weight exponent, τ² at 0 with few studies) |
+| `engine-contract.spec.mjs` | the Statistics Lab page, its R script and the R validation reach a method through the same `fcRun` call; the method registry marks exactly the methods on the contract |
 | `review.spec.mjs` | review reproducibility: provenance of imports, likely duplicates and PRISMA counts, the change log, conflict resolution, versioned extraction, risk of bias, GRADE, the reproducibility package (checksums, restore) and HTML injection on every tab |
 | `examples.spec.mjs` | every *Use example* gives its frozen result (`tests/golden/examples.json`, Chromium only); with `FC_RSCRIPTS=<folder>` it also saves every R script offered |
 

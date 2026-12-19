@@ -4,6 +4,7 @@
 
 **In FieldClass:** Meta-Analysis Studio → Meta-regression  
 **Computed by:** `metaReg`, `metaDesign`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** metafor::rma(mods = , method = "EE" | "DL" | "REML", test = "z" | "adhoc")
 
 ## Specification

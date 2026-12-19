@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Mark–recapture  
 **Computed by:** `bioChapman`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** formulas (Chapman 1951; Seber 1982); Poisson CI via qchisq
 
 ## Specification

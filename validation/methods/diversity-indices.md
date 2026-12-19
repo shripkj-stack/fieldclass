@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Diversity  
 **Computed by:** `bioDiversity`, `bioRarefy`, `divDominanceHTML`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** vegan::diversity(), fisher.alpha(), estimateR(), rarefy(); formulas in base R
 
 ## Specification

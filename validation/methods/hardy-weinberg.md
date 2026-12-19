@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Genetics  
 **Computed by:** `hweTest`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** full enumeration of the heterozygote distribution (Levene 1949; Wigginton et al. 2005); chisq
 
 ## Specification

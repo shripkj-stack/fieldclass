@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Niche  
 **Computed by:** `nicheBreadth`, `nicheOverlap`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** Krebs (1999) ch. 14 formulas
 
 ## Specification

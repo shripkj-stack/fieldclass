@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Linear models & GLMs  
 **Computed by:** `xaFitModel`, `xaTests`, `xaEMM`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** lm() + car::Anova(type = 2 | 3) + emmeans (Tukey)
 
 ## Specification

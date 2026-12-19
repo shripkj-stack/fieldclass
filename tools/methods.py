@@ -24,6 +24,9 @@ def load():
         f = line.strip()
         if f.endswith('.js'): src += open(P(f), encoding='utf-8').read() + '\n'
     fns = set(re.findall(r'(?:^|[;}\s])(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(', src)) | set(re.findall(r'window\.([A-Za-z_$][\w$]*)\s*=\s*(?:async\s+)?function', src))
+    # v1.63: methods on the engine contract (FC_ENGINES in src/js/platform/engine/1120-engine-contract.js)
+    csrc = open(P('src/js/platform/engine/1120-engine-contract.js'), encoding='utf-8').read()
+    reg['_contract'] = {m.group(1): {'fn': re.findall(r"'([^']+)'", m.group(2)), 'cases': m.group(3)} for m in re.finditer(r"'([a-z0-9-]+)':\{fn:\[([^\]]*)\],cases:/(.+?)/,", csrc)}
     return reg, cases, scen, plaus, fns
 
 CI_KEY = re.compile(r'(^|_)(lo|hi|df\d?|lower|upper)($|_)|[a-z0-9](Lo|Hi)$|^(lo|hi)[A-Z]|^(conf|ci)($|_)')
@@ -38,6 +41,16 @@ def analyse(reg, cases, scen, plaus, fns):
         o = owner.get(c['id'], [])
         if len(o) == 0: problems.append(f"reference case {c['id']} belongs to no method in validation/methods.json")
         if len(o) > 1: problems.append(f"reference case {c['id']} belongs to more than one method: {', '.join(o)}")
+    # v1.63: an engine on the contract answers for exactly its method's reference cases
+    ids = {m['id'] for m in reg['methods']}
+    for cid, E in reg['_contract'].items():
+        if cid not in ids: problems.append(f"FC_ENGINES has '{cid}', which is not a method in validation/methods.json"); continue
+        rx = re.compile(E['cases'])
+        for c in cases:
+            mine, hit = cid in owner.get(c['id'], []), bool(rx.search(c['id']))
+            if mine and not hit: problems.append(f"{cid}: the engine contract does not answer for its reference case {c['id']} (cases: /{E['cases']}/)")
+            if hit and not mine: problems.append(f"{cid}: the engine contract claims reference case {c['id']}, which belongs to {', '.join(owner.get(c['id'], ['no method']))}")
+    for m in reg['methods']: m['_run'] = m['id'] in reg['_contract']
     sids = {s['id']: s for s in scen['scenarios']}; rids = {r['id']: r for r in plaus['rules']}
     for m in reg['methods']:
         tag = f"method {m['id']}"
@@ -75,7 +88,9 @@ def analyse(reg, cases, scen, plaus, fns):
 SYM = {'covered': '✅', 'n/a': '—', 'open': '⬜'}
 def card(m, reg, scen, plaus):
     sp = m['specification']; L = [f"# {m['name']}", '', f"*Method card `{m['id']}` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*", '',
-         f"**In FieldClass:** {m['page']}  ", f"**Computed by:** {', '.join('`'+f+'`' for f in m['app'])}  ", f"**Reference implementation:** {m['reference']}", '',
+         f"**In FieldClass:** {m['page']}  ", f"**Computed by:** {', '.join('`'+f+'`' for f in m['app'])}  ",
+         (f"**Engine contract:** `fcRun('{m['id']}', …)` — the page, its R script and the R validation all use this one path.  " if m.get('_run') else "**Engine contract:** not yet (planned for v1.64).  "),
+         f"**Reference implementation:** {m['reference']}", '',
          '## Specification', '', sp['summary'], '']
     if sp.get('details'): L += [sp['details'], '']
     L += ['**References:** ' + '; '.join(sp['references']), '', '## Assumptions', '', '| Assumption | How FieldClass handles it |', '|---|---|']
@@ -103,14 +118,15 @@ def card(m, reg, scen, plaus):
 def index(reg, cases):
     ms = reg['methods']; kinds = list(reg['edge_kinds'])
     nc = sum(len(m['_cases']) for m in ms); cov = sum(1 for m in ms for k in kinds if m['_cov'][k][0] == 'covered'); opn = sum(1 for m in ms for k in kinds if m['_cov'][k][0] == 'open')
-    rev = sum(1 for m in ms if m['review']['status'] == 'reviewed')
+    rev = sum(1 for m in ms if m['review']['status'] == 'reviewed'); nrun = sum(1 for m in ms if m.get('_run'))
     L = ['# Statistical methods in FieldClass', '', '*Generated from `validation/methods.json` by `python tools/methods.py`; checked on every change.*', '',
-         f"{len(ms)} methods · {nc} R reference cases · hard cases: {cov} covered, {opn} open · {rev} of {len(ms)} reviewed.", '',
+         f"{len(ms)} methods · {nc} R reference cases · {nrun} on the engine contract · hard cases: {cov} covered, {opn} open · {rev} of {len(ms)} reviewed.", '',
          'Each method has a card with its mathematical specification, R reference implementation, assumptions, reference cases, hard cases, design scenarios, plausibility checks and review status.', '',
          'Hard cases: ' + ' · '.join(f"{i+1} = {reg['edge_kinds'][k]}" for i, k in enumerate(kinds)) + '. ✅ covered by a case, — not applicable, ⬜ open.', '',
-         '| Method | Cases | ' + ' | '.join(str(i+1) for i in range(len(kinds))) + ' | Review |', '|---|---|' + '---|' * len(kinds) + '---|']
+         'fcRun: ✅ the method runs through the engine contract (one path for page, R script and validation).', '',
+         '| Method | Cases | fcRun | ' + ' | '.join(str(i+1) for i in range(len(kinds))) + ' | Review |', '|---|---|---|' + '---|' * len(kinds) + '---|']
     for m in ms:
-        L.append(f"| [{m['name']}](methods/{m['id']}.md) | {len(m['_cases'])} | " + ' | '.join(SYM[m['_cov'][k][0]] for k in kinds) + f" | {m['review']['status']} |")
+        L.append(f"| [{m['name']}](methods/{m['id']}.md) | {len(m['_cases'])} | {'✅' if m.get('_run') else '⬜'} | " + ' | '.join(SYM[m['_cov'][k][0]] for k in kinds) + f" | {m['review']['status']} |")
     return '\n'.join(L) + '\n'
 
 def appdata(reg, scen, plaus):
@@ -122,7 +138,7 @@ def appdata(reg, scen, plaus):
            'edges': {k: [st[0], v if st != 'covered' else v[:3]] for k, (st, v) in m['_cov'].items()},
            'scen': [[S[i]['design'], S[i]['expect_label']] for i in m.get('scenarios') or []],
            'plaus': [[R[i]['condition'], R[i].get('kind', 'warning')] for i in m.get('plausibility') or []],
-           'review': m['review']['status']} for m in reg['methods']]
+           'run': bool(m.get('_run')), 'review': m['review']['status']} for m in reg['methods']]
     data = {'kinds': reg['edge_kinds'], 'methods': ms}
     return ('/* v1.61 — the method registry, generated from validation/methods.json by tools/methods.py: do not edit by hand. */\n'
             'const FC_METHODS=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')

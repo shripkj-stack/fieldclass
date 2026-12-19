@@ -12,7 +12,7 @@ Every method is described in one place, the method registry (section 4), and eve
 
 `fieldclass_reference.R` computes 273 reference cases with R and established packages; `fieldclass_reference.json` holds the results (R version 4.3.3 (2024-02-29), metafor 4.4.0, vegan 2.6.4, generated 2026-11-26; data visualisation cases added 2026-12-16). The same reference values are embedded in the app, so anyone can re-run the comparison offline: **Statistical Validation** page → *Run all checks*.
 
-Result for version 1.61: **all 1705 compared values agree** with R within the stated tolerances (1444 in the main cases, 261 in the hard cases of section 2).
+Result for version 1.63: **all 1705 compared values agree** with R within the stated tolerances (1444 in the main cases, 261 in the hard cases of section 2).
 
 | Module | Cases |
 |---|---|
@@ -71,6 +71,15 @@ The same job regenerates both reference files in R and compares them with the co
 ## 2. Hard cases (`fieldclass_reference_edge.R`)
 
 `fieldclass_reference_edge.R` adds 62 cases computed in R for the situations where software most often goes wrong: missing values, ties, zeros and constant data, the smallest possible samples, very unbalanced groups, singular fits and convergence failures, and confidence intervals and degrees of freedom at their limits. Some cases check that FieldClass **refuses** to give a result where R gives none, or a meaningless one (`"expect": "error"`): a t-test on constant data, a chi-square test with an empty row, Levene's test with two values per group, a GLM with complete separation, and others. The build joins the two reference files; both run in the app and in Node.
+
+### The validated path is the user's path (v1.63)
+
+For a method on the engine contract, the R validation does not call the engine its own way: it calls `fcRun` with the
+reference case's inputs, exactly as the page and the R-script export do. A check in `tests/check_source.mjs` stops any
+page from calling those engine functions directly, so agreement with R certifies the calculation users actually run.
+In 1.63 the 11 Statistics Lab methods are on the contract (descriptive statistics, the two-sample and paired t-tests,
+the Wilcoxon signed-rank, Mann–Whitney and Kruskal–Wallis tests, Pearson and Spearman correlation, one-way ANOVA, the
+chi-square test of independence and Tukey HSD); the registry and its cards show which methods are.
 
 ## 4. The method registry (`methods.json`)
 

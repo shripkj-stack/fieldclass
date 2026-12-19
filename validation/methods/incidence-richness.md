@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Species richness  
 **Computed by:** `specPool`, `specAccumExact`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** vegan::specpool(); specaccum(method = "exact")
 
 ## Specification

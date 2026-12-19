@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → t-test  
 **Computed by:** `statTTest`  
+**Engine contract:** `fcRun('t-test-two-sample', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** t.test(var.equal = TRUE | FALSE)
 
 ## Specification

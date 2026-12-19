@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Mark–recapture  
 **Computed by:** `markSchnabel`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** FSA::mrClosed formulas
 
 ## Specification

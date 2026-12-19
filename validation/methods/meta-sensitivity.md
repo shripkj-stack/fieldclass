@@ -4,6 +4,7 @@
 
 **In FieldClass:** Meta-Analysis Studio → Sensitivity  
 **Computed by:** `metaFit`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** metafor::leave1out(); rma(subset = )
 
 ## Specification

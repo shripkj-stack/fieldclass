@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Survival  
 **Computed by:** `kmFit`, `kmAt`, `survDiff`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** survival::survfit(conf.type = "log"); survdiff(rho = 0 | 1)
 
 ## Specification

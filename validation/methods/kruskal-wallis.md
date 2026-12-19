@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Rank tests  
 **Computed by:** `statKruskal`  
+**Engine contract:** `fcRun('kruskal-wallis', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** kruskal.test()
 
 ## Specification

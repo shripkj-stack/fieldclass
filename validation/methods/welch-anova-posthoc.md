@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Group comparison chart  
 **Computed by:** `gcWelch`, `gcGamesHowell`, `gcDunn`, `gcTukey`, `gcCLD`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** oneway.test(var.equal = FALSE); Games–Howell via ptukey(); Dunn with Holm; multcompView letters
 
 ## Specification

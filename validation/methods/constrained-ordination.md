@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Many sites  
 **Computed by:** `msConstrained`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** vegan::cca(); vegan::rda()
 
 ## Specification

@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Mixed models (residual checks)  
 **Computed by:** `mmKSunif`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** ks.test(x, "punif")
 
 ## Specification

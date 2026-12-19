@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Linear models & GLMs  
 **Computed by:** `glmZiFit`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** pscl::zeroinfl(); pscl::hurdle() (reltol = 1e-14)
 
 ## Specification

@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Spatial pattern  
 **Computed by:** `bioDispersion`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** formulas (Morisita 1962; Smith-Gill 1975; Green 1966; Lloyd 1967)
 
 ## Specification

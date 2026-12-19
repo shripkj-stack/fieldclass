@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → ANOVA  
 **Computed by:** `statAnova`  
+**Engine contract:** `fcRun('anova-one-way', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** aov(); summary()
 
 ## Specification

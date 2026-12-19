@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Insect development  
 **Computed by:** `degreeDays`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** Baskerville & Emin (1969) closed form
 
 ## Specification

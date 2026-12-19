@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.63 — 2026-12-19
+**One engine contract.** Every Statistics Lab calculation now runs through one entry point, `fcRun`, which the page, the R-script export and the R validation all call. What is checked against R is therefore exactly what users run. The results shown do not change: every frozen example result and all 1705 R reference values are identical.
+
+**For users**
+- **The 11 Statistics Lab methods run through the engine contract:** descriptive statistics, two-sample and paired t-tests, Wilcoxon signed-rank, Mann–Whitney, Kruskal–Wallis, Pearson and Spearman correlation, one-way ANOVA, the chi-square test of independence and Tukey HSD. This covers the Statistics Lab, the rank tests, the group comparison chart and the test guide.
+- **The method registry shows it.** On the Statistical Validation page, each method says whether it is on the engine contract, and the validation report has an fcRun column. 11 of 70 methods are on the contract; the other modules follow in later releases.
+
+**For the code and testing**
+- `src/js/platform/engine/1120-engine-contract.js`: `fcRun(methodId, input, options)` returns a standard result — method, input sizes, `n`, `estimate`, `ci`, `test`, `effect`, `warnings`, the values compared with R, and the engine's own result as `raw`. Methods are registered in `FC_ENGINES` with the id they have in `validation/methods.json`.
+- The R validation computes these methods through `fcRun`; their separate routes in `valCompute` are gone.
+- A new source rule: code outside `engine/` may not call a contract method's engine functions directly (`tests/check_source.mjs`).
+- `tools/methods.py` checks that each engine answers for exactly its method's reference cases, and the method cards and `validation/METHODS.md` show which methods are on the contract.
+- New checks: `tests/engine_contract.mjs` runs every contract method on each of its 64 reference cases and checks the standard result; `tests/features/engine-contract.spec.mjs` checks in the browser that the page, its R script and the validation reach a method through the same call. 46 browser tests (from 44).
+
 ## 1.62 — 2026-12-19
 **Review reproducibility**: a new page (Research Hub → *Review reproducibility*) that documents a systematic review so that others can check and repeat it, and exports it as one package. All 1705 validation values still agree with R.
 

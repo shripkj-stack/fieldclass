@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Occupancy  
 **Computed by:** `occFit`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** unmarked::occu()
 
 ## Specification

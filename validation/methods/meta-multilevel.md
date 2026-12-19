@@ -4,6 +4,7 @@
 
 **In FieldClass:** Meta-Analysis Studio → Multilevel model  
 **Computed by:** `mlFit`, `mlPredict`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** metafor::rma.mv(random = ~ 1 | study/es_id); robust() with clubSandwich
 
 ## Specification

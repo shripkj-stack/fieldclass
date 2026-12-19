@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Rank tests  
 **Computed by:** `statMannWhitney`  
+**Engine contract:** `fcRun('mann-whitney', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** wilcox.test()
 
 ## Specification

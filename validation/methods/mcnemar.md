@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → McNemar  
 **Computed by:** `mcNemar`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** mcnemar.test(); binom.test()
 
 ## Specification

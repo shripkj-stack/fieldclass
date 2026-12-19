@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Open population size  
 **Computed by:** `popFitGroup`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** marked / RMark (POPAN)
 
 ## Specification

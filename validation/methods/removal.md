@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Removal  
 **Computed by:** `removalEst`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** FSA::removal formulas
 
 ## Specification

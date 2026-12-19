@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Fisheries & growth  
 **Computed by:** `lengthWeight`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** lm(log10(W) ~ log10(L))
 
 ## Specification

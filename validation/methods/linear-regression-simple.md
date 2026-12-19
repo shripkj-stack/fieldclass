@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Test guide / Regression  
 **Computed by:** `tgLinReg`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** lm(y ~ x); confint()
 
 ## Specification

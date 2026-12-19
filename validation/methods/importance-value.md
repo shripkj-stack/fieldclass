@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Vegetation  
 **Computed by:** `bioIVI`, `pcqAnalysis`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** formulas (Curtis & McIntosh 1951; Cottam & Curtis 1956; Pollard 1971)
 
 ## Specification

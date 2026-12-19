@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Many sites  
 **Computed by:** `msPermanova`, `msAnosim`, `msBetadisper`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** vegan::adonis2(), anosim(), betadisper()
 
 ## Specification

@@ -231,4 +231,5 @@ src/js/validation/1101-method-registry-data.js
 src/js/validation/1102-method-registry-page.js
 src/js/research/engine/1110-review-reproducibility.js
 src/js/research/1111-review-reproducibility.js
+src/js/platform/engine/1120-engine-contract.js
 src/page/19.html

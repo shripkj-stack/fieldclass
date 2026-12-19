@@ -4,6 +4,7 @@
 
 **In FieldClass:** Meta-Analysis Studio → Effect sizes  
 **Computed by:** `metaEffect`, `metaMDFromRaw`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** metafor::escalc(measure = "MD" | "SMD" | "ROM")
 
 ## Specification

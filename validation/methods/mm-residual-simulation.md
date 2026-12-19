@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Mixed models (model checking)  
 **Computed by:** `mmSimulate`, `mmSimCheck`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** DHARMa::simulateResiduals()
 
 ## Specification

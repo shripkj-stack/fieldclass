@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Distance decay  
 **Computed by:** `mtDist`, `mtTest`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** vegan::mantel()
 
 ## Specification

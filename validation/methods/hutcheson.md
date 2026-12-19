@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Diversity  
 **Computed by:** `bioHutcheson`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** Hutcheson (1970) formulas in base R
 
 ## Specification

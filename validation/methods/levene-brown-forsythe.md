@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Test guide (assumption checks)  
 **Computed by:** `tgLevene`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** car::leveneTest(center = median | mean)
 
 ## Specification

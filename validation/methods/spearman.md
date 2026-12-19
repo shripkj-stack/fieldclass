@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Correlation  
 **Computed by:** `statSpearman`  
+**Engine contract:** `fcRun('spearman', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** cor.test(method = "spearman")
 
 ## Specification

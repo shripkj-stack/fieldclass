@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Test guide (assumption checks)  
 **Computed by:** `tgSW`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** shapiro.test()
 
 ## Specification

@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Data visualisation  
 **Computed by:** `dvHist`, `dvKde`, `dvQQ`, `dvLm`, `dvCorMatrix`, `dvSummary`, `dvScale`, `dvHclust`, `dvPretty`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** hist(); bw.nrd0(); density(); qqnorm(); qqline(); lm() + predict(interval = "confidence"); cor.test(); p.adjust(); scale(); hclust(dist()); pretty()
 
 ## Specification

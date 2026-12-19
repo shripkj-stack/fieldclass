@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Test guide  
 **Computed by:** `tgFriedman`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** friedman.test()
 
 ## Specification

@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Chi-square  
 **Computed by:** `statChi`  
+**Engine contract:** `fcRun('chi-square-independence', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** chisq.test(correct = FALSE)
 
 ## Specification

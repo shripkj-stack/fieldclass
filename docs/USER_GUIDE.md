@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.62)
+# FieldClass — User guide (version 1.63)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -637,7 +637,7 @@ Writes a methods paragraph describing the analysis, its settings and the referen
 
 ### Statistical validation
 
-The **Statistical Validation** page compares FieldClass with values computed in R for 335 reference cases (1705 values, all modules, including 62 hard cases such as missing values, ties, tiny samples and singular fits). Below the results, the **Method registry** lists the 70 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it and which plausibility checks it has. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
+The **Statistical Validation** page compares FieldClass with values computed in R for 335 reference cases (1705 values, all modules, including 62 hard cases such as missing values, ties, tiny samples and singular fits). Below the results, the **Method registry** lists the 70 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it and which plausibility checks it has. Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
 
 ### Citing FieldClass
 

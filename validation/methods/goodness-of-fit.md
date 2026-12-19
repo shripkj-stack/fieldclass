@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Test guide  
 **Computed by:** `tgGof`, `tgBinom`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** chisq.test(x, p = ); binom.test()
 
 ## Specification

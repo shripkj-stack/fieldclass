@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Activity & directions  
 **Computed by:** `ciDesc`, `ciWatsonWilliams`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** circular package formulas
 
 ## Specification

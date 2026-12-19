@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → t-test (paired)  
 **Computed by:** `statPairedT`  
+**Engine contract:** `fcRun('t-test-paired', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** t.test(paired = TRUE)
 
 ## Specification

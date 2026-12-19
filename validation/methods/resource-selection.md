@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Habitat use  
 **Computed by:** `resourceSelection`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** chisq.test(p = availability); Manly et al. (2002) formulas
 
 ## Specification

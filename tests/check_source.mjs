@@ -9,6 +9,9 @@
 //    colours) may only go down: lower MAX_TYPED_COLOURS when you remove some.
 // 4. Embedded third-party code is recorded (v1.60): every file in src/vendor/ must match its version and SHA-256 in
 //    tools/vendor.json, so a library cannot change without its record (see src/vendor/README.md).
+// 5. One way into a calculation (v1.63): a method registered on the engine contract (FC_ENGINES in
+//    src/js/platform/engine/1120-engine-contract.js) is called through fcRun everywhere outside engine/. Its engine
+//    functions may be called directly only by other engine code, so pages, R export and validation share one path.
 // Exit code 1 if a rule is broken.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
@@ -66,8 +69,17 @@ for (const f of fs.readdirSync(path.join(ROOT, 'src/vendor')).filter(f => f !== 
   if (!rec) problems.push(`src/vendor/${f} has no record in tools/vendor.json`);
   else if (crypto.createHash('sha256').update(buf).digest('hex') !== rec.sha256) problems.push(`src/vendor/${f} changed: update its version, bytes and sha256 in tools/vendor.json`);
 }
+// ---- rule 5: methods on the engine contract are called through fcRun ----
+const contractSrc = fs.readFileSync(path.join(ROOT, 'src/js/platform/engine/1120-engine-contract.js'), 'utf8');
+const viaRun = new Map();
+for (const m of contractSrc.matchAll(/'([a-z0-9-]+)':\{fn:\[([^\]]*)\]/g)) for (const n of m[2].match(/'([^']+)'/g) || []) viaRun.set(n.slice(1, -1), m[1]);
+let directCalls = 0;
+const walkCalls = (node, f) => { if (!node || typeof node.type !== 'string') return; if (node.type === 'CallExpression' && node.callee.type === 'Identifier' && viaRun.has(node.callee.name)) { directCalls++; problems.push(`${f}:${node.loc.start.line}: ${node.callee.name}() is called directly; use fcRun('${viaRun.get(node.callee.name)}', …)`); }
+  for (const k in node) { const v = node[k]; if (k === 'loc') continue; if (Array.isArray(v)) v.forEach(x => walkCalls(x, f)); else if (v && typeof v.type === 'string') walkCalls(v, f); } };
+for (const x of all) if (!/\/engine\//.test(x.f)) walkCalls(x.ast, x.f);
 if (problems.length) { problems.forEach(p => console.log(p)); console.log(`\n${problems.length} problem(s). Fold a second definition into a step (fcStep); move engine code that needs the page into the file beside engine/, or pass what it needs as arguments.`); process.exit(1); }
 console.log(`Every function is defined once (${Object.keys(defs).length} functions).`);
 console.log(`Colours typed into style attributes: ${typed} (limit ${MAX_TYPED_COLOURS}).`);
 console.log(`Third-party files match their records: ${vendor.length} in tools/vendor.json.`);
+console.log(`One way in: ${new Set(viaRun.values()).size} methods (${viaRun.size} engine functions) are called only through fcRun outside engine/.`);
 console.log(`Engines are separate: ${engines.length} files, ${engineNames.size} functions and constants use nothing outside engine/.`);

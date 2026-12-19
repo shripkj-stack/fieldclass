@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Many sites  
 **Computed by:** `bpCore`, `bpMulti`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** betapart::beta.pair(), beta.multi()
 
 ## Specification

@@ -4,6 +4,7 @@
 
 **In FieldClass:** Data Quality & Excel  
 **Computed by:** `dqIQRFences`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** quantile(type = 7, na.rm = TRUE)
 
 ## Specification

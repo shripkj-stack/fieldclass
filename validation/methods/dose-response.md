@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Dose–response  
 **Computed by:** `drFit`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** glm(binomial(link = "probit" | "logit"), weights = n) on Abbott-corrected proportions
 
 ## Specification

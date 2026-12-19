@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Post-hoc tests  
 **Computed by:** `statTukeyHSD`, `ptukeyR`, `qtukeyR`  
+**Engine contract:** `fcRun('tukey-hsd', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** TukeyHSD(aov()); ptukey(); qtukey()
 
 ## Specification

@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Descriptive  
 **Computed by:** `statDescribe`, `tgSkew`  
+**Engine contract:** `fcRun('descriptive', …)` — the page, its R script and the R validation all use this one path.  
 **Reference implementation:** mean(), sd(), quantile(type = 7), t.test()$conf.int, IQR()
 
 ## Specification

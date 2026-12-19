@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Mixed models  
 **Computed by:** `mmFitLMM`, `mmSatterthwaite`, `mmR2`, `mmCoefTable`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** lme4::lmer(); lmerTest (Satterthwaite); performance::r2_nakagawa()
 
 ## Specification

@@ -6,6 +6,8 @@ function valTolFor(key,caseId,c){if(caseId&&caseId.startsWith('ka_'))return {rel
 function valCmp(app,ref,tol){if(typeof ref==='string')return {pass:app===ref,maxAbs:app===ref?0:NaN,maxRel:app===ref?0:NaN,note:app===ref?'':`app: ${app}`};const a=Array.isArray(app)?app:[app],r=Array.isArray(ref)?ref:[ref];if(a.length!==r.length)return {pass:false,maxAbs:NaN,maxRel:NaN,note:`length ${a.length} vs ${r.length}`};let maxAbs=0,maxRel=0,pass=true;a.forEach((x,i)=>{const y=r[i];if(y===null||y==='NA'||y===undefined){return}if(!Number.isFinite(x)&&!Number.isFinite(y)&&x===y)return;const d=Math.abs(x-y),rel=y!==0?d/Math.abs(y):d;if(!(d<=tol.abs||rel<=tol.rel))pass=false;if(!(d<=maxAbs))maxAbs=Number.isFinite(d)?Math.max(maxAbs,d):Infinity;if(!(Math.abs(y)<=tol.abs&&d<=tol.abs)&&!(rel<=maxRel))maxRel=Number.isFinite(rel)?Math.max(maxRel,rel):Infinity});return {pass,maxAbs,maxRel}}
 function valZ(level){return {90:1.6448536269514722,95:1.959963984540054,99:2.5758293035489004}[level]||1.959963984540054}
 function valCompute(c){const I=c.inputs,id=c.id;
+ /* v1.63: methods on the engine contract are computed through fcRun, the same path the pages use */
+ {const E=fcEngineFor(id);if(E){const R=fcRun(E.id,I,{});return R.error?{error:R.error}:R.values}}
  if(String(id).startsWith('dv_'))return dvValCompute(I,id);/* data visualisation (v1.56) */
  if(id.startsWith('inext_'))return inxValCompute(I);
  if(id.startsWith('tg_'))return tgValCompute(I);
@@ -43,18 +45,6 @@ function valCompute(c){const I=c.inputs,id=c.id;
  if(id==='bt_assoc_dune'){const r=speciesAssoc(I.x,I.y);return {chi:r.chi,p:r.p,chiY:r.chiY,pY:r.pY,ochiai:r.ochiai}}
  if(id==='bt_pcq'){const r=pcqAnalysis(I.dist.map((d,i)=>({point:I.points[i],species:'x',dist:d})));return {dens:r.dens,pollard:r.pollard,lo:r.ciLo,hi:r.ciHi}}
  if(id.startsWith('bt_dom_')){const items=I.counts.map((n,i)=>({name:'sp'+i,count:n})),occ=new Map((I.occ||[]).map((o,i)=>['sp'+i,o])),run=sc=>divDominanceHTML(items,sc,occ,I.nOcc||0,'e'),a=run('engelmann6'),b=run('engelmann5'),c5=run('five10'),sd=a.sd;const o={pct:a.rows.map(r=>r.pct),cum:a.rows.map(r=>r.cum),H:sd.H,H2:sd.H/Math.LN2,varH:sd.varH,lo:sd.lo,hi:sd.hi,J:sd.J,contrib:sd.contrib,eng6:a.rows.map(r=>r.cls.code),eng5:b.rows.map(r=>r.cls.code),five10:c5.rows.map(r=>r.cls.code)};if(I.occ)o.freq=a.rows.map(r=>r.freq);return o}
- if(id.startsWith('np_paired_')){const r=statPairedT(I.a,I.b);return {t:r.t,df:r.df,p:r.p,lo:r.lo,hi:r.hi,meanDiff:r.meanDiff}}
- if(id.startsWith('np_sr_')){const r=statSignedRank(I.a,I.b);return {V:r.V,p:r.p}}
- if(id.startsWith('np_mw_')){const r=statMannWhitney(I.x,I.y);return {W:r.W,p:r.p}}
- if(id.startsWith('np_kw_')){const r=statKruskal(Object.values(I.groups));return {H:r.H,df:r.df,p:r.p}}
- if(id.startsWith('np_sp_')){const r=statSpearman(I.x,I.y);return {rho:r.rho,S:r.S,p:r.p}}
- if(id.startsWith('np_tukey_')){const g=Object.keys(I.groups),r=statTukeyHSD(g.map(k=>I.groups[k]),g);return {diff:r.rows.map(x=>x.diff),lo:r.rows.map(x=>x.lo),hi:r.rows.map(x=>x.hi),p:r.rows.map(x=>x.p)}}
- if(id==='np_ptukey_grid'){return {pUpper:I.q.map((q,i)=>ptukeyR(q,1,I.k[i],I.df[i],false)),qcrit:I.q.map((q,i)=>qtukeyR(0.95,1,I.k[i],I.df[i]))}}
- if(id.startsWith('st_t_')){return statTTest(I.a,I.b,I.method)}
- if(id.startsWith('st_cor')){return statCorr(I.x,I.y)}
- if(id.startsWith('st_anova')){return statAnova(Object.values(I.groups))}
- if(id.startsWith('st_chi')){return statChi(I.table)}
- if(id.startsWith('st_desc')){return statDescribe(I.x)}
  if(id.startsWith('eco_div')){const x=I.counts.filter(v=>v>0),d=bioDiversity(x);return {H:d.H,simpson:1-d.sumP2,invsimp:1/d.sumP2,fisher:d.fisher,chao1:d.chao1,ace:d.ace,rare50:bioRarefy(x,50),hill1:d.hill1,hill2:d.hill2,margalef:d.margalef,menhinick:d.menhinick,brillouin:d.brillouin,pielou:d.J,bp:d.bp,simpson_unb:1-d.lambdaU,buzas:d.buzas,simpE:d.simpE}}
  if(id==='eco_hutcheson')return bioHutcheson(I.a,I.b);
  if(id==='eco_ivi'){const r=bioIVI(I.species.map(x=>({...x})),I.Q);return {RD:r.sp.map(s=>s.RD),RF:r.sp.map(s=>s.RF),RDo:r.sp.map(s=>s.RDo),IVI:r.sp.map(s=>s.IVI),AF:r.sp.map(s=>s.AF)}}

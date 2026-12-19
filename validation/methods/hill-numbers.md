@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Rarefaction & extrapolation  
 **Computed by:** `inxValCompute`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** iNEXT 3.0.2 (published vignette output and a base-R transcription)
 
 ## Specification

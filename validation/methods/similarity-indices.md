@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Diversity  
 **Computed by:** `bioSimilarity`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** vegan::vegdist(method = "bray" | "horn" | "jaccard", binary = TRUE)
 
 ## Specification

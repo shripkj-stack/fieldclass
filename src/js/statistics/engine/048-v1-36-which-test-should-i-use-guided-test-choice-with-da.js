@@ -77,5 +77,4 @@ function tgValCompute(I){const ar=v=>Array.isArray(v)?v:[v];switch(I.kind){
  case 'gof':{const x=ar(I.x),p=ar(I.p),r=tgGof(x,p);if(r.error)return {error:r.error};const o={gof_chi:r.chi,gof_p:r.p};if(x.length===2){const b=tgBinom(x[0],x[0]+x[1],p[0]/(p[0]+p[1]));Object.assign(o,{bin_p:b.p,bin_lo:b.lo,bin_hi:b.hi})}return o}
  case 'binom':{const b=tgBinom(I.x,I.n,I.p0);if(b.error)return {error:b.error};return {bin_p:b.p,bin_lo:b.lo,bin_hi:b.hi}}
  case 'friedman':{const r=tgFriedman(I.m.map(ar));if(r.error)return {error:r.error};return {fr_chi:r.chi,fr_p:r.p}}
- case 'linreg':{const r=tgLinReg(ar(I.x),ar(I.y));if(r.error)return {error:r.error};return {lr_a:r.a,lr_b:r.b,lr_seA:r.seA,lr_seB:r.seB,lr_pB:r.pB,lr_r2:r.r2,lr_adj:r.adjR2,lr_loB:r.loB,lr_hiB:r.hiB}}
- case 'skew':return {skew_G1:tgSkew(ar(I.x))}}return {}}
+ case 'linreg':{const r=tgLinReg(ar(I.x),ar(I.y));if(r.error)return {error:r.error};return {lr_a:r.a,lr_b:r.b,lr_seA:r.seA,lr_seB:r.seB,lr_pB:r.pB,lr_r2:r.r2,lr_adj:r.adjR2,lr_loB:r.loB,lr_hiB:r.hiB}}}return {}}

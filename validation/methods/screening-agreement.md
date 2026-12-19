@@ -4,6 +4,7 @@
 
 **In FieldClass:** Research Hub → Two-reviewer screening  
 **Computed by:** `scAgreement`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** irr / formulas in base R
 
 ## Specification

@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Population dynamics  
 **Computed by:** `growthSeries`, `logisticN`, `logisticTimeTo`, `lifeTable`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** lm(log(N) ~ t); logistic formula; life-table identities with uniroot()
 
 ## Specification

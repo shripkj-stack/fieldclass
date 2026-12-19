@@ -4,6 +4,7 @@
 
 **In FieldClass:** Meta-Analysis Studio → Publication bias  
 **Computed by:** `trimFill`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** metafor::trimfill(estimator = "L0" | "R0")
 
 ## Specification

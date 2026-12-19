@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Many sites  
 **Computed by:** `msIndStat`, `msSimper`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** indicspecies::multipatt(); vegan::simper()
 
 ## Specification

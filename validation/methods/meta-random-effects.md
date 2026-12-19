@@ -4,6 +4,7 @@
 
 **In FieldClass:** Meta-Analysis Studio → Model  
 **Computed by:** `metaFit`, `metaReg`, `metaPredict`, `metaTauREML`, `metaTauDL`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** metafor::rma(method = "EE" | "DL" | "REML"); predict()
 
 ## Specification

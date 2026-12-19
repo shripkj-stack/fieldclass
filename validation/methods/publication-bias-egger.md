@@ -4,6 +4,7 @@
 
 **In FieldClass:** Meta-Analysis Studio → Publication bias  
 **Computed by:** `eggerTest`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** metafor::regtest(model = "rma" | "lm")
 
 ## Specification

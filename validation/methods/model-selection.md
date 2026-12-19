@@ -4,6 +4,7 @@
 
 **In FieldClass:** Statistics Lab → Model selection  
 **Computed by:** `mmICTable`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** AIC(); AICc = AIC + 2k(k + 1)/(n − k − 1)
 
 ## Specification

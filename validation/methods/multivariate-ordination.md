@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Many sites  
 **Computed by:** `msDistance`, `msTransform`, `msHclust`, `msCophenetic`, `msCutree`, `msPCoA`, `msPCA`, `msNMDS`, `msEnvfit`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** vegan::vegdist(), decostand(), wisconsin(), metaMDS(), envfit(); stats::hclust(), cmdscale(), prcomp()
 
 ## Specification

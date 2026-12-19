@@ -4,6 +4,7 @@
 
 **In FieldClass:** Biology Toolkit → Species association  
 **Computed by:** `speciesAssoc`  
+**Engine contract:** not yet (planned for v1.64).  
 **Reference implementation:** chisq.test() on the 2 × 2 table
 
 ## Specification
