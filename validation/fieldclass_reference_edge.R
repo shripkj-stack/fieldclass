@@ -7,6 +7,21 @@
 # what it must do ("expect": "error" = no result, or a flag such as singular = TRUE in "ref").
 
 suppressPackageStartupMessages({ library(jsonlite); library(metafor); library(lme4); library(lmerTest); library(car); library(survival) })
+
+# Wilcoxon tests with the classical defaults of R up to 4.5, which FieldClass follows: zero differences are dropped
+# (Wilcoxon 1949), and the p-value is exact only with fewer than 50 values and no ties or zeros, otherwise the normal
+# approximation with continuity correction. R 4.6 computes exact conditional p-values with ties, and R 4.7 keeps zeros
+# (Pratt 1959), so the choice is made explicit here: the reference values do not depend on the R version.
+wilcox_classic <- function(x, y, paired = FALSE) {
+  if (paired) {
+    ok <- is.finite(x) & is.finite(y); d <- x[ok] - y[ok]; zeros <- any(d == 0); d <- d[d != 0]
+    ties <- anyDuplicated(rank(abs(d))) > 0
+    wilcox.test(d, exact = length(d) < 50 && !ties && !zeros, correct = TRUE)
+  } else {
+    x <- x[is.finite(x)]; y <- y[is.finite(y)]; ties <- anyDuplicated(rank(c(x, y))) > 0
+    wilcox.test(x, y, exact = length(x) < 50 && length(y) < 50 && !ties, correct = TRUE)
+  }
+}
 cases <- list()
 add <- function(id, module, label, inputs, ref, source, edge, expect = NULL) {
   cs <- list(id = id, module = module, label = label, inputs = inputs, ref = ref, source = source, edge = I(edge))
@@ -91,11 +106,11 @@ co("st_cor_missing", "Pearson correlation, pairs with a missing value are left o
 
 ## ---------------- Rank tests ----------------
 R2 <- "Statistics Lab: rank & post-hoc tests"
-mw <- function(id, label, x, y, edge) { r <- suppressWarnings(wilcox.test(x, y)); add(id, R2, label, list(x = x, y = y), list(W = num(r$statistic), p = r$p.value), "wilcox.test()", edge) }
+mw <- function(id, label, x, y, edge) { r <- suppressWarnings(wilcox_classic(x, y)); add(id, R2, label, list(x = x, y = y), list(W = num(r$statistic), p = r$p.value), "wilcox.test()", edge) }
 mw("np_mw_unbal", "Mann-Whitney U, 3 vs 30 (exact)", c(14.2, 9.8, 16.1), round(rnorm(30, 11, 2), 2), c("unbalanced"))
 mw("np_mw_small", "Mann-Whitney U, 2 vs 3 (exact, smallest p = 0.2)", c(1.1, 2.4), c(3.3, 4.0, 5.2), c("small"))
 mw("np_mw_heavyties", "Mann-Whitney U with heavy ties (normal approximation with tie correction)", c(1, 1, 2, 2, 2, 3, 3), c(2, 3, 3, 3, 4, 4, 4, 4), c("ties"))
-sr <- function(id, label, a, b, edge) { r <- suppressWarnings(wilcox.test(a, b, paired = TRUE)); add(id, R2, label, list(a = a, b = b), list(V = num(r$statistic), p = r$p.value), "wilcox.test(paired = TRUE)", edge) }
+sr <- function(id, label, a, b, edge) { r <- suppressWarnings(wilcox_classic(a, b, paired = TRUE)); add(id, R2, label, list(a = a, b = b), list(V = num(r$statistic), p = r$p.value), "wilcox.test(paired = TRUE)", edge) }
 sr("np_sr_zeros", "Wilcoxon signed-rank with several zero differences (dropped, as R does)", c(5, 6, 7, 8, 9, 10, 11, 12), c(5, 6, 7.5, 7, 9.8, 10, 12.4, 13.1), c("zeros_constant", "ties"))
 sr("np_sr_small", "Wilcoxon signed-rank, 5 pairs (exact, smallest p = 0.0625)", c(1.2, 2.3, 3.1, 4.8, 5.0), c(2.0, 3.1, 3.4, 5.9, 6.4), c("small"))
 kw <- function(id, label, g, edge) { d <- data.frame(y = unlist(g), f = factor(rep(names(g), lengths(g)))); r <- kruskal.test(y ~ f, d)
@@ -196,7 +211,7 @@ add("st_cor_constant", M, "Pearson correlation when one variable is constant: no
     setNames(list(), character(0)), "R: cor.test gives NA ('the standard deviation is zero')", c("zeros_constant"), expect = "error")
 add("st_anova_constant", M, "One-way ANOVA when every value is the same: no test is possible", list(groups = list(a = c(5, 5, 5), b = c(5, 5), c = c(5, 5, 5))),
     setNames(list(), character(0)), "R: aov gives F = NaN (all sums of squares 0)", c("zeros_constant"), expect = "error")
-r <- suppressWarnings(wilcox.test(c(3.4, 5.1, 2.2, 4.8, 3.9), c(6.2, 5.5, 7.1, 6.6)))
+r <- suppressWarnings(wilcox_classic(c(3.4, 5.1, 2.2, 4.8, 3.9), c(6.2, 5.5, 7.1, 6.6)))
 add("np_mw_missing", R2, "Mann-Whitney U with NA typed in (left out)", list(x_text = "3.4 NA 5.1 2.2 4.8 3.9", y_text = "6.2 5.5 NA 7.1 6.6"),
     list(W = num(r$statistic), p = r$p.value), "wilcox.test() on complete values", c("missing"))
 kw("np_kw_small", "Kruskal-Wallis with 2 values per group", list(a = c(1.1, 2.3), b = c(3.4, 4.0), c = c(2.0, 5.1)), c("small"))

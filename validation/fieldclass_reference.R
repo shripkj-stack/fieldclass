@@ -6,6 +6,20 @@
 # Run:  Rscript fieldclass_validation_reference.R   (writes fieldclass_reference.json)
 
 suppressPackageStartupMessages({ library(metafor); library(metadat); library(vegan); library(jsonlite) })
+# Wilcoxon tests with the classical defaults of R up to 4.5, which FieldClass follows: zero differences are dropped
+# (Wilcoxon 1949), and the p-value is exact only with fewer than 50 values and no ties or zeros, otherwise the normal
+# approximation with continuity correction. R 4.6 computes exact conditional p-values with ties, and R 4.7 keeps zeros
+# (Pratt 1959), so the choice is made explicit here: the reference values do not depend on the R version.
+wilcox_classic <- function(x, y, paired = FALSE) {
+  if (paired) {
+    ok <- is.finite(x) & is.finite(y); d <- x[ok] - y[ok]; zeros <- any(d == 0); d <- d[d != 0]
+    ties <- anyDuplicated(rank(abs(d))) > 0
+    wilcox.test(d, exact = length(d) < 50 && !ties && !zeros, correct = TRUE)
+  } else {
+    x <- x[is.finite(x)]; y <- y[is.finite(y)]; ties <- anyDuplicated(rank(c(x, y))) > 0
+    wilcox.test(x, y, exact = length(x) < 50 && length(y) < 50 && !ties, correct = TRUE)
+  }
+}
 # Iterative estimators (REML) are run to a tight convergence threshold so that the reference values are the exact optimum
 # (metafor's default threshold of 1e-5 can leave tau^2 about 1e-5 from the optimum). trimfill(), regtest(), leave1out()
 # and predict() reuse the control settings of the fitted model.
@@ -42,6 +56,7 @@ e_zrr <- escalc("RR", ai = e1, bi = n1 - e1, ci = e0, di = n0 - e0, data = zero)
 e_md  <- escalc("MD",  m1i = m1i, sd1i = sd1i, n1i = n1i, m2i = m2i, sd2i = sd2i, n2i = n2i, data = nm)
 e_smd <- escalc("SMD", m1i = m1i, sd1i = sd1i, n1i = n1i, m2i = m2i, sd2i = sd2i, n2i = n2i, data = nm)
 e_rom <- escalc("ROM", m1i = m1i, sd1i = sd1i, n1i = n1i, m2i = m2i, sd2i = sd2i, n2i = n2i, data = nm)
+e_rom$yi <- with(nm, log(m1i / m2i))   # the plain log ratio of means (Hedges et al. 1999), as FieldClass computes it; newer metafor versions may add a small-sample bias correction to yi
 es_case("es_bcg_or", "logOR", "Log odds ratio - BCG vaccine trials (k = 13)", bin, e_or)
 es_case("es_bcg_rr", "logRR", "Log risk ratio - BCG vaccine trials (k = 13)", bin, e_rr)
 es_case("es_zero_or", "logOR", "Log odds ratio with zero cells (0.5 correction)", zl, e_zor)
@@ -253,30 +268,30 @@ M7 <- "Statistics Lab: rank & post-hoc tests"
 pt7 <- t.test(s1, s2, paired = TRUE)
 add("np_paired_sleep", M7, "Paired t-test - sleep data (10 pairs)", list(a = num(s1), b = num(s2)),
     list(t = num(pt7$statistic), df = num(pt7$parameter), p = num(pt7$p.value), lo = num(pt7$conf.int[1]), hi = num(pt7$conf.int[2]), meanDiff = num(pt7$estimate)), "t.test(paired = TRUE)")
-sr7 <- suppressWarnings(wilcox.test(s1, s2, paired = TRUE))
+sr7 <- suppressWarnings(wilcox_classic(s1, s2, paired = TRUE))
 add("np_sr_sleep", M7, "Wilcoxon signed-rank - sleep data (ties and a zero; normal approximation)", list(a = num(s1), b = num(s2)),
     list(V = num(sr7$statistic), p = num(sr7$p.value)), "wilcox.test(paired = TRUE)")
 dx <- c(1.83, 0.50, 1.62, 2.48, 1.68, 1.88, 1.55, 3.06, 1.30); dy <- c(0.878, 0.647, 0.598, 2.05, 1.06, 1.29, 1.06, 3.14, 1.29)
-sr8 <- wilcox.test(dx, dy, paired = TRUE)
+sr8 <- wilcox_classic(dx, dy, paired = TRUE)
 add("np_sr_exact", M7, "Wilcoxon signed-rank - Hollander & Wolfe depression scores (exact, n = 9)", list(a = dx, b = dy),
     list(V = num(sr8$statistic), p = num(sr8$p.value)), "wilcox.test(paired = TRUE, exact)")
 set.seed(7); la <- round(rnorm(60, 10, 2), 4); lb <- round(la + rnorm(60, 0.4, 1), 4)
-sr9 <- wilcox.test(la, lb, paired = TRUE)
+sr9 <- wilcox_classic(la, lb, paired = TRUE)
 add("np_sr_n60", M7, "Wilcoxon signed-rank - simulated 60 pairs (no ties; normal approximation)", list(a = la, b = lb),
     list(V = num(sr9$statistic), p = num(sr9$p.value)), "wilcox.test(paired = TRUE)")
 mx <- c(0.80, 0.83, 1.89, 1.04, 1.45, 1.38, 1.91, 1.64, 0.73, 1.46); my <- c(1.15, 0.88, 0.90, 0.74, 1.21)
-mw1 <- wilcox.test(mx, my)
+mw1 <- wilcox_classic(mx, my)
 add("np_mw_exact", M7, "Mann-Whitney U - permeability data (exact, 10 vs 5)", list(x = mx, y = my),
     list(W = num(mw1$statistic), p = num(mw1$p.value)), "wilcox.test() exact")
-mw2 <- suppressWarnings(wilcox.test(dx, dy))
+mw2 <- suppressWarnings(wilcox_classic(dx, dy))
 add("np_mw_ties", M7, "Mann-Whitney U - depression scores, unpaired (ties; normal approximation)", list(x = dx, y = dy),
     list(W = num(mw2$statistic), p = num(mw2$p.value)), "wilcox.test()")
 oz5 <- na.omit(airquality$Ozone[airquality$Month == 5]); oz8 <- na.omit(airquality$Ozone[airquality$Month == 8])
-mw3 <- suppressWarnings(wilcox.test(oz5, oz8))
+mw3 <- suppressWarnings(wilcox_classic(oz5, oz8))
 add("np_mw_airq", M7, "Mann-Whitney U - airquality ozone, May vs August", list(x = num(oz5), y = num(oz8)),
     list(W = num(mw3$statistic), p = num(mw3$p.value)), "wilcox.test()")
 set.seed(11); ux <- round(rnorm(55, 0, 1), 5); uy <- round(rnorm(45, 0.5, 1), 5)
-mw4 <- wilcox.test(ux, uy)
+mw4 <- wilcox_classic(ux, uy)
 add("np_mw_large", M7, "Mann-Whitney U - simulated 55 vs 45 (no ties; normal approximation)", list(x = ux, y = uy),
     list(W = num(mw4$statistic), p = num(mw4$p.value)), "wilcox.test()")
 kw1 <- kruskal.test(weight ~ group, PlantGrowth)
@@ -492,11 +507,19 @@ add("mm_lmm_crossed", M17, "LMM, crossed random intercepts: Penicillin", list(y 
 pa <- lme4::Pastes; m <- lme4::lmer(strength ~ 1 + (1 | batch/cask), pa)
 add("mm_lmm_nested", M17, "LMM, nested random intercepts: Pastes (cask within batch)", list(y = pa$strength, batch = as.character(pa$batch), cask = as.character(pa$cask)),
     c(fe_(m), list(sd = sd_(m)[c(2, 1, 3)], remlcrit = unname(lme4::REMLcrit(m)))), "lme4::lmer(strength ~ 1 + (1|batch/cask))")
+# lme4 before 1.1-36 left the binomial constant out of the log-likelihood with nAGQ > 1; later versions include it.
+# Restore it only where it is missing (the Laplace fit, which always includes it, is within a few units of the AGQ fit).
+agq_ll <- function(mq, d) {
+  ll <- as.numeric(logLik(mq))
+  lap <- as.numeric(logLik(lme4::glmer(formula(mq), d, binomial)))
+  if (abs(ll - lap) > 5) ll <- ll - 0.5 * (mq@resp$aic() - sum(mq@resp$devResid()))
+  ll
+}
 cb <- lme4::cbpp; m <- glmmTMB::glmmTMB(cbind(incidence, size - incidence) ~ period + (1 | herd), cb, family = binomial)
 mq <- lme4::glmer(cbind(incidence, size - incidence) ~ period + (1 | herd), cb, binomial, nAGQ = 10)
 add("mm_glmm_binomial", M17, "Binomial GLMM (successes/trials), Laplace and 10-point AGQ: cbpp", list(y = cb$incidence, size = cb$size, period = as.character(cb$period), herd = as.character(cb$herd)),
     c(fe_(m), list(sd = sd_(m), loglik = as.numeric(logLik(m)), r2 = rev(unname(unlist(performance::r2_nakagawa(lme4::glmer(cbind(incidence, size - incidence) ~ period + (1 | herd), cb, binomial))))),
-      agq_est = unname(lme4::fixef(mq)), agq_sd = sd_(mq), agq_loglik = as.numeric(logLik(mq)) - 0.5 * (mq@resp$aic() - sum(mq@resp$devResid())))),
+      agq_est = unname(lme4::fixef(mq)), agq_sd = sd_(mq), agq_loglik = agq_ll(mq, cb))),
     "glmmTMB::glmmTMB(family = binomial) (exact Laplace); lme4::glmer(nAGQ = 10), log-likelihood with the binomial constant restored")
 gt <- lme4::grouseticks; gt$YEAR <- as.character(gt$YEAR)
 m <- glmmTMB::glmmTMB(TICKS ~ YEAR + cHEIGHT + (1 | BROOD) + (1 | LOCATION), gt, family = poisson)
@@ -2808,6 +2831,7 @@ ml_add("ml_boundary", "Three-level model with a between-cluster variance of zero
 # Cohen's kappa, its standard error and CI from psych::cohen.kappa (Fleiss, Cohen & Everitt 1969);
 # PABAK (Byrt et al. 1993) and Gwet's AC1 (Gwet 2008) from their formulas in base R.
 suppressPackageStartupMessages(library(psych))
+
 KAM <- "Research Hub: screening agreement"
 ka_add <- function(id, label, lv, M) {
   a <- unlist(lapply(seq_along(lv), function(i) rep(lv[i], sum(M[i, ]))))
