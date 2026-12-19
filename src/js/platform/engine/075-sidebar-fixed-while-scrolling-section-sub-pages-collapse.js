@@ -1,7 +1,7 @@
 /* Computation from 075-sidebar-fixed-while-scrolling-section-sub-pages-collapse.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== sidebar: fixed while scrolling, section sub-pages, collapse to icons ===================== */
 const SB_SUB={research:[['prisma','🔀','PRISMA flow diagram'],['review','🧾','Review reproducibility']],data:[['sheetdesign','🧪','Data sheet designer']],
- stats:[['testguide','🧭','Which test should I use?'],['models','📐','Linear models & GLMs'],['mixed','🧬','Mixed models'],['power','🔢','Power & sample size'],['groupchart','📊','Group charts'],['dataviz','📈','Data visualisation']]};
+ stats:[['testguide','🧭','Which test should I use?'],['models','📐','Linear models & GLMs'],['mixed','🧬','Mixed models'],['power','🔢','Power & sample size'],['groupchart','📊','Group charts'],['dataviz','📈','Data visualisation'],['history','🕘','Analysis history']]};
 const SB_KEY='fieldclass_sidebar';
 /* ---------- example data for tools that had none ---------- */
 const EX_STATS={

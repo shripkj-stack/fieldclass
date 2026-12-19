@@ -19,10 +19,10 @@ const FC_WORKSPACE=[
  ['metaRegCfg','settings','Meta-regression settings'],['forestOpts','settings','Forest plot settings'],
  // Data Laboratory and data quality
  ['datasets','list','Datasets',{mine:1}],['dataQualityLogs','list','Data-quality logs'],['dataValidationRules','list','Data validation rules'],
- ['auditLog','list','Audit log'],['sheetDesigner','settings','Data sheet designer'],
+ ['auditLog','list','Audit log'],['datasetVersions','list','Dataset versions',{lazy:1}],['sheetDesigner','settings','Data sheet designer'],
  // Statistics Lab and data visualisation
  ['testGuide','record','Test guide answers'],['mixedCfg','settings','Mixed model settings'],['groupChart','settings','Group chart settings'],
- ['multiSite','settings','Many-sites settings'],['dvCfg','settings','Data visualisation settings'],
+ ['multiSite','settings','Many-sites settings'],['analyses','list','Analysis history',{mine:1,lazy:1}],['dvCfg','settings','Data visualisation settings'],
  // Teaching Studio
  ['questions','list','Question bank',{mine:1}],['courses','list','Courses',{mine:1}],['courseTopics','list','Syllabus topics'],
  ['programmes','list','Programmes'],['syllabusVersions','list','Syllabus versions'],['lectures','list','Lectures',{mine:1}],

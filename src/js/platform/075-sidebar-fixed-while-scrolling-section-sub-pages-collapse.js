@@ -13,7 +13,7 @@ function sbSync(){const side=document.querySelector('.sidebar');if(!side)return;
  side.querySelectorAll('.navsub').forEach(box=>{box.hidden=box.dataset.parent!==parent});
  side.querySelectorAll('button[data-page]').forEach(b=>{const inSub=!!b.closest('.navsub'),on=inSub?b.dataset.page===p:b.dataset.page===parent;b.classList.toggle('active',on);if(on&&(inSub||parent===p))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  const a=side.querySelector('.navsub:not([hidden]) button.active')||side.querySelector('.nav > button.active');if(a){const sr=side.getBoundingClientRect(),r=a.getBoundingClientRect();if(r.top<sr.top+8)side.scrollTop-=sr.top+8-r.top;else if(r.bottom>sr.bottom-8)side.scrollTop+=r.bottom-(sr.bottom-8)}}
-function go(p){goBase(p);sbSync();fcStep('abRenderBarV143');fcStep('pfRenderAvatar');fcStep('fcBkStatus')}
+function go(p){fcStep('fcTraceReset');goBase(p);sbSync();fcStep('abRenderBarV143');fcStep('pfRenderAvatar');fcStep('fcBkStatus')}
 (function(){try{sbInit()}catch(e){console.warn('sidebar',e)}})();
 
 async function exMetaLoad(){

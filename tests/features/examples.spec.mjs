@@ -90,6 +90,14 @@ test('every example gives its frozen result', async ({ app, browserName }) => {
     }
     fs.writeFileSync(path.join(RDIR, 'index.json'), JSON.stringify(index, null, 1));
   }
+  // v1.64: every example run is in the Analysis history, with the methods it ran through fcRun
+  const H = await page.evaluate(() => (state.analyses || []).map(a => ({ kind: a.kind, methods: a.methods, spec: !!a.spec })));
+  if (process.env.FC_HISTORY_REPORT) fs.writeFileSync(process.env.FC_HISTORY_REPORT, JSON.stringify(H, null, 1));
+  expect(H.length).toBeGreaterThan(20);
+  const noMethods = [...new Set(H.filter(a => !a.methods.length).map(a => a.kind))];
+  expect(noMethods, 'records that name no method').toEqual([]);
+  const noSpec = H.filter(a => !a.spec).map(a => a.kind);
+  expect(noSpec, 'records whose R script cannot be made again').toEqual([]);
   if (UPDATE) { fs.writeFileSync(GOLD, JSON.stringify({ about: 'Frozen results of every example (tests/features/examples.spec.mjs). Refresh with FC_UPDATE_GOLDEN=1 only after checking that a change is intended.', examples: got }, null, 1) + '\n'); return; }
   const gold = gold0, problems = [];
   for (const [k, g] of Object.entries(gold)) {

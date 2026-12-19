@@ -5,7 +5,7 @@
   "description": "Checks of fieldclass.html: engine separation, the R validation suite (in Node and in the browser) and browser tests of each feature",
   "scripts": {
     "test": "npm run checks && npm run validate && npm run features",
-    "checks": "node check_source.mjs && node validate_node.mjs && node plausibility.mjs && node review.mjs && node engine_contract.mjs",
+    "checks": "node check_source.mjs && node validate_node.mjs && node plausibility.mjs && node review.mjs && node engine_contract.mjs && node analysis_records.mjs",
     "validate": "node run_validation.mjs ../fieldclass.html",
     "features": "playwright test",
     "report": "playwright show-report"

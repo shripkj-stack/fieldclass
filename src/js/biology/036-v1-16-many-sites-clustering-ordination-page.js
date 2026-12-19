@@ -53,8 +53,8 @@ function msRun(){msSave();const c=msCfg(),out=document.getElementById('msOut');c
  MS.busy=true;msRenderOut();
  const pm=+c.perm||999,seed=+c.seed||1;
  msNMDSAsync(D,k,{min:+c.min||20,max:+c.max||100,seed},st=>{const el=document.getElementById('msProg');if(el)el.textContent=`NMDS: ${st.tried} start${st.tried===1?'':'s'} run · best stress ${st.best?st.best.stress.toFixed(4):'—'} · found ${st.repeats}×`}).then(nm=>{
-  if(!MS.res||MS.res.D!==D)return;MS.res.nmds=nm;MS.res.nmdsSp=msWaScores(nm.X,X);
-  if(grpF){const ok=msGroupCheck(grpF.values);if(ok)MS.res.tests={err:ok};else MS.res.tests={perm:fcRun('multivariate-groups',{op:'msPermanova',D:D,groups:grpF.values,perm:pm,seed:seed}).raw,pair:new Set(grpF.values).size>2?msPairwisePermanova(D,grpF.values,pm,seed):[],anosim:fcRun('multivariate-groups',{op:'msAnosim',D:D,groups:grpF.values,perm:pm,seed:seed}).raw,disp:fcRun('multivariate-groups',{op:'msBetadisper',D:D,groups:grpF.values,type:c.disp==='centroid'?'centroid':'median'}).raw}}
+  if(!MS.res||MS.res.D!==D)return;MS.res.nmds=nm;MS.res.nmdsSp=fcRun('multivariate-ordination',{op:'msWaScores',args:[nm.X,X]}).raw;
+  if(grpF){const ok=msGroupCheck(grpF.values);if(ok)MS.res.tests={err:ok};else MS.res.tests={perm:fcRun('multivariate-groups',{op:'msPermanova',D:D,groups:grpF.values,perm:pm,seed:seed}).raw,pair:new Set(grpF.values).size>2?fcRun('multivariate-groups',{op:'msPairwisePermanova',args:[D,grpF.values,pm,seed]}).raw:[],anosim:fcRun('multivariate-groups',{op:'msAnosim',D:D,groups:grpF.values,perm:pm,seed:seed}).raw,disp:fcRun('multivariate-groups',{op:'msBetadisper',D:D,groups:grpF.values,type:c.disp==='centroid'?'centroid':'median'}).raw}}
   MS.res.ef={nmds:env.length?fcRun('multivariate-ordination',{op:'msEnvfit',X:nm.X,env:env,perm:pm,seed:seed}).raw:[],pcoa:env.length&&pcoa.pts[0].length>=2?fcRun('multivariate-ordination',{op:'msEnvfit',X:pcoa.pts.map(r=>r.slice(0,2)),env:env,perm:pm,seed:seed}).raw:[],pca:env.length?fcRun('multivariate-ordination',{op:'msEnvfit',X:pca.scores.map(r=>r.slice(0,2)),env:env,perm:pm,seed:seed}).raw:[]};
   MS.busy=false;msRenderOut()})}
 
@@ -132,7 +132,7 @@ function msViewNMDS(){const R=MS.res,N=R.nmds,c=msCfg(),ax=N.k===3?c.axes:'12',a
  ${R.ef.nmds.length&&N.k===2?msEnvTable(R.ef.nmds,'NMDS'):''}
  <div class="toolbar"><button class="secondary small" onclick="msExport('nmds')">Site & species scores CSV</button></div>`}
 
-function msViewOrd(kind){const R=MS.res;if(kind==='pcoa'){const P=R.pcoa;if(P.pts[0].length<2)return '<div class="empty">PCoA needs at least two positive eigenvalues.</div>';const pts=P.pts.map(r=>[r[0],r[1]]),wa=msWaScores(pts,R.X),spPts=msTopSpecies().map(j=>wa[j]?{name:R.species[j],xy:wa[j]}:null);
+function msViewOrd(kind){const R=MS.res;if(kind==='pcoa'){const P=R.pcoa;if(P.pts[0].length<2)return '<div class="empty">PCoA needs at least two positive eigenvalues.</div>';const pts=P.pts.map(r=>[r[0],r[1]]),wa=fcRun('multivariate-ordination',{op:'msWaScores',args:[pts,R.X]}).raw,spPts=msTopSpecies().map(j=>wa[j]?{name:R.species[j],xy:wa[j]}:null);
   return `${msPlotOptsHTML('pcoa')}<div id="msFigPcoa">${msOrdSVG({pts,spPts,arrows:R.ef?R.ef.pcoa:[],xlab:`PCoA 1 (${P.pct[0].toFixed(1)}%)`,ylab:`PCoA 2 (${P.pct[1].toFixed(1)}%)`,title:'PCoA ordination'})}</div>${msFigButtons('msFigPcoa','pcoa_ordination')}
   ${P.negShare>0.0001?`<p class="muted" style="font-size:11.5px">This dissimilarity is not Euclidean: negative eigenvalues amount to ${(100*P.negShare).toFixed(1)}% of the positive ones. Percentages are of the positive eigenvalues (as vegan::wcmdscale / cmdscale GOF).</p>`:''}
   ${msEigTable(P.eig.filter(v=>v>0),P.pct,'Eigenvalue')}${R.ef&&R.ef.pcoa.length?msEnvTable(R.ef.pcoa,'PCoA'):''}<div class="toolbar"><button class="secondary small" onclick="msExport('pcoa')">PCoA scores CSV</button></div>`}

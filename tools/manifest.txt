@@ -232,4 +232,6 @@ src/js/validation/1102-method-registry-page.js
 src/js/research/engine/1110-review-reproducibility.js
 src/js/research/1111-review-reproducibility.js
 src/js/platform/engine/1120-engine-contract.js
+src/js/platform/engine/1121-analysis-records.js
+src/js/platform/1122-analysis-history.js
 src/page/19.html

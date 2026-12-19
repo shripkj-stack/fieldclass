@@ -125,7 +125,7 @@ function wsInit(){const inp=document.getElementById('globalSearch');if(!inp||inp
  window.addEventListener('resize',()=>{const p=document.getElementById('wsPanel');if(p&&!p.hidden)wsPlace()})}
 wsInit();
 
-function rxSet(kind,spec){if(spec){spec.kind=kind;RX_LAST[kind]=spec;spec.methods=typeof rxMethodsBuild==='function'?rxMethodsBuild(kind,spec):null}else delete RX_LAST[kind];return spec}
+function rxSet(kind,spec){if(spec){spec.kind=kind;RX_LAST[kind]=spec;spec.methods=typeof rxMethodsBuild==='function'?rxMethodsBuild(kind,spec):null;if(typeof fcAnRecord==='function')fcAnRecord(kind,spec)}else delete RX_LAST[kind];return spec}
 
 function rxAttach(outId,kind,spec){const o=typeof outId==='string'?document.getElementById(outId):outId;if(!o)return;o.querySelectorAll(':scope > .rxbar').forEach(e=>e.remove());if(!rxSet(kind,spec))return;o.insertAdjacentHTML('beforeend',rxBarHTML(kind))}
 
@@ -134,7 +134,7 @@ function rxExport(kind){const sp=RX_LAST[kind];if(!sp){appAlert('Run the analysi
   pdftSave(pdftZip([{name:base+'_R/analysis.R',data:enc.encode(script)},...sp.files.map(f=>({name:base+'_R/'+f.name,data:enc.encode('﻿'.repeat(0)+f.content)})),{name:base+'_R/README.txt',data:enc.encode(readme)}]),base+'_R.zip','application/zip')}
  else pdftSave(new Blob([script],{type:'text/plain;charset=utf-8'}),base+'.R','text/plain');
  tToast&&tToast('R script saved');}
-function rxHook(fn,after){const o=window[fn];if(typeof o!=='function'||o._rx)return;const w=function(...a){const r=o.apply(this,a);const run=()=>{try{after.apply(this,a)}catch(e){console.warn('R export',fn,e)}};if(r&&typeof r.then==='function')r.then(run,()=>{});else run();return r};w._rx=true;window[fn]=w}
+function rxHook(fn,after){const o=window[fn];if(typeof o!=='function'||o._rx)return;const w=function(...a){if(typeof fcTraceStart==='function')fcTraceStart();const r=o.apply(this,a);const run=()=>{try{after.apply(this,a)}catch(e){console.warn('R export',fn,e)}};if(r&&typeof r.then==='function')r.then(run,()=>{});else run();return r};w._rx=true;window[fn]=w}
 
 /* ---- Statistics Lab ---- */
 function rxDesc(){const x=parseNums('statvals');if(x.length<2)return null;const r=fcRun('descriptive',{x:x}).raw;return {title:'Descriptive statistics',slug:'descriptive_statistics',body:[
@@ -277,7 +277,7 @@ function rxDiversity(){const SO=divSplitOccurrence(bioInputs.divText),P=parseAbu
   checks.push(['Chao1 (bias-corrected)','est["S.chao1"]',r.chao1],['ACE','est["S.ACE"]',r.ace,1e-5],["Fisher's alpha",'fisher.alpha(x)',r.fisher,1e-5],['Brillouin','(lfactorial(N) - sum(lfactorial(x))) / N',r.brillouin]);if(r.N>1)checks.push(['Simpson D (unbiased)','sum(x * (x - 1)) / (N * (N - 1))',r.lambdaU]);
   if(rn>0&&rn<=r.N){body.push(`out["Rarefied_richness_n${rn}"] <- rarefy(x, ${rn})`,'rarecurve(t(x), step = max(1, floor(N / 50)), label = FALSE)');checks.push([`Rarefied richness (n = ${rn})`,`rarefy(x, ${rn})`,fcRun('diversity-indices',{op:'bioRarefy',ns:ns,n:rn}).raw])}}
  body.push('print(round(out, 4))');return {title:'Diversity indices',slug:'diversity',packages:['vegan'],body,checks}}
-function rxCompare(){const A=parseAbundance(bioInputs.cmpA),B=parseAbundance(bioInputs.cmpB);if(!A.items.length||!B.items.length)return null;const ra=fcRun('diversity-indices',{op:'bioDiversity',ns:A.items.map(x=>x.count)}).raw,rb=fcRun('diversity-indices',{op:'bioDiversity',ns:B.items.map(x=>x.count)}).raw,h=bioHutchesonDiv(ra,rb),named=A.named&&B.named;
+function rxCompare(){const A=parseAbundance(bioInputs.cmpA),B=parseAbundance(bioInputs.cmpB);if(!A.items.length||!B.items.length)return null;const ra=fcRun('diversity-indices',{op:'bioDiversity',ns:A.items.map(x=>x.count)}).raw,rb=fcRun('diversity-indices',{op:'bioDiversity',ns:B.items.map(x=>x.count)}).raw,h=fcRun('hutcheson',{op:'bioHutchesonDiv',args:[ra,rb]}).raw,named=A.named&&B.named;
  const body=[`a <- ${rxVec(A.items.map(x=>x.count))}`,`b <- ${rxVec(B.items.map(x=>x.count))}`,'# Hutcheson (1970) t-test comparing Shannon diversity','hv <- function(x) { N <- sum(x); p <- x / N; H <- -sum(p * log(p))','  c(H = H, var = (sum(p * log(p)^2) - H^2) / N + (length(x) - 1) / (2 * N^2), N = N) }','ha <- hv(a); hb <- hv(b)','t <- (ha["H"] - hb["H"]) / sqrt(ha["var"] + hb["var"])','df <- (ha["var"] + hb["var"])^2 / (ha["var"]^2 / ha["N"] + hb["var"]^2 / hb["N"])','p <- 2 * pt(-abs(t), df)','cat(sprintf("Hutcheson t = %.4f, df = %.2f, p = %.4g\\n", t, df, p))'];
  const checks=[['Shannon H site A','ha["H"]',ra.H],['Shannon H site B','hb["H"]',rb.H],['Hutcheson t','t',h.t],['df','df',h.df],['p','p',h.p,RX_CHECK_P]],pk=[];
  if(named){const keys=[...new Set([...A.allItems,...B.allItems].map(x=>x.name.toLowerCase()))],get=(P,k)=>P.allItems.find(x=>x.name.toLowerCase()===k)?.count||0,xs=keys.map(k=>get(A,k)),ys=keys.map(k=>get(B,k)),s=fcRun('similarity-indices',{op:'bioSimilarity',xs:xs,ys:ys}).raw;pk.push('vegan');

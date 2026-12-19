@@ -15,7 +15,11 @@
    (its result carries .error) gives error and raw, nothing else. Methods move to the contract module by module. */
 const FC_ENGINE_CONTRACT='1.0';
 function fcEngineFor(caseId){for(const id in FC_ENGINES){const E=FC_ENGINES[id];if(E.cases&&E.cases.test(caseId))return {id,...E}}return null}
-function fcRun(id,input,opt){const E=FC_ENGINES[id];if(!E)throw new Error('No engine is registered for the method “'+id+'”.');input=input||{};opt=opt||{};
+/* Functions told of every fcRun call (the method id), e.g. to note which methods an analysis ran (v1.64) */
+const FC_RUN_OBSERVERS=[];
+/* observers are told when the method has finished (a long fit counts from its end) */
+function fcRun(id,input,opt){const r=fcRunCore(id,input,opt);for(const f of FC_RUN_OBSERVERS)try{f(id)}catch(e){}return r}
+function fcRunCore(id,input,opt){const E=FC_ENGINES[id];if(!E)throw new Error('No engine is registered for the method “'+id+'”.');input=input||{};opt=opt||{};
  let raw;if(E.run)raw=E.run(input,opt);else{const op=input.op||Object.keys(E.ops)[0],f=E.ops[op];if(!f)throw new Error('The method “'+id+'” has no operation “'+op+'”.');raw=f(input)}
  const meta={id,contract:FC_ENGINE_CONTRACT,fn:E.fn,op:E.run?undefined:(input.op||Object.keys(E.ops)[0])};
  /* an engine may return a number, an array or null: only an object carrying .error is a refusal */
@@ -31,6 +35,7 @@ const fcGroupNames=g=>Array.isArray(g)?g.map((_,i)=>'Group '+(i+1)):Object.keys(
 /* the method of a function shared by several methods, chosen from its arguments (v1.64) */
 function fcEffectMethod(m){return m==='logOR'||m==='logRR'||m==='RD'||m==='PETO'?'effect-sizes-binary':m==='logChoice'?'effect-size-choice':'effect-sizes-continuous'}
 function fcXaMethod(M){const g=o=>o&&(o.fam||o.family),f=M&&(g(M)||g(M.o)||(M.M&&(g(M.M)||g(M.M.o))));return f&&f!=='gaussian'?'glm':'linear-models'}
+function fcMmFamMethod(f){return f&&f!=='gaussian'?'glmm':'lmm'}
 function fcMmMethod(M){const f=M&&(M.family||(M.D&&M.D.family));return f&&f!=='gaussian'?'glmm':'lmm'}
 /* ---------- the methods on the contract ---------- */
 const FC_ENGINES={
@@ -66,12 +71,12 @@ const FC_ENGINES={
     through fcRun, so the path is the same. The method of a shared function is chosen from its arguments. */
  'effect-sizes-binary':{fn:['metaEffect'],cases:/(?:^es_(bcg|zero|double_zero)_)/,
   ops:{metaEffect:I=>I.args?metaEffect(...I.args):metaEffect(I.m,I.r)}},
- 'effect-sizes-continuous':{fn:['metaEffect','metaMDFromRaw'],cases:/(?:^es_(norm|md_raw))/,
-  ops:{metaEffect:I=>I.args?metaEffect(...I.args):metaEffect(I.m,I.r),metaMDFromRaw:I=>I.args?metaMDFromRaw(...I.args):metaMDFromRaw(I.valsT,I.valsC)}},
+ 'effect-sizes-continuous':{fn:['metaEffect','metaMDFromRaw','smdAudit','smdHistoryFlags'],cases:/(?:^es_(norm|md_raw))/,
+  ops:{smdHistoryFlags:I=>I.args?smdHistoryFlags(...I.args):smdHistoryFlags(I.h),smdAudit:I=>I.args?smdAudit(...I.args):smdAudit(I.list),metaEffect:I=>I.args?metaEffect(...I.args):metaEffect(I.m,I.r),metaMDFromRaw:I=>I.args?metaMDFromRaw(...I.args):metaMDFromRaw(I.valsT,I.valsC)}},
  'effect-size-choice':{fn:['metaEffect'],cases:/(?:^es_choice)/,
   ops:{metaEffect:I=>I.args?metaEffect(...I.args):metaEffect(I.m,I.r)}},
- 'meta-random-effects':{fn:['metaFit','metaReg','metaPredict','metaTauREML','metaTauDL'],cases:/(?:^ma_(?!.*(loo|subgroup)))|(?:^pi_)/,
-  ops:{metaFit:I=>I.args?metaFit(...I.args):metaFit(I.arr,I.model,I.kh,I.z),metaReg:I=>I.args?metaReg(...I.args):metaReg(I.y,I.v,I.X,I.opt),metaPredict:I=>I.args?metaPredict(...I.args):metaPredict(I.fit),metaTauREML:I=>I.args?metaTauREML(...I.args):metaTauREML(I.arr),metaTauDL:I=>I.args?metaTauDL(...I.args):metaTauDL(I.arr)}},
+ 'meta-random-effects':{fn:['metaFit','metaReg','metaPredict','metaTauREML','metaTauDL','rvGradeCertainty'],cases:/(?:^ma_(?!.*(loo|subgroup)))|(?:^pi_)/,
+  ops:{rvGradeCertainty:I=>I.args?rvGradeCertainty(...I.args):rvGradeCertainty(I.start,I.down,I.up),metaFit:I=>I.args?metaFit(...I.args):metaFit(I.arr,I.model,I.kh,I.z),metaReg:I=>I.args?metaReg(...I.args):metaReg(I.y,I.v,I.X,I.opt),metaPredict:I=>I.args?metaPredict(...I.args):metaPredict(I.fit),metaTauREML:I=>I.args?metaTauREML(...I.args):metaTauREML(I.arr),metaTauDL:I=>I.args?metaTauDL(...I.args):metaTauDL(I.arr)}},
  'meta-sensitivity':{fn:['metaFit'],cases:/(?:_loo)|(?:^ma_bcg_subgroup)/,
   ops:{metaFit:I=>I.args?metaFit(...I.args):metaFit(I.arr,I.model,I.kh,I.z)}},
  'meta-regression':{fn:['metaReg','metaDesign'],cases:/(?:^mr_)/,
@@ -84,10 +89,10 @@ const FC_ENGINES={
   ops:{mlFit:I=>I.args?mlFit(...I.args):mlFit(I.y,I.v,I.X,I.cl,I.opt),mlPredict:I=>I.args?mlPredict(...I.args):mlPredict(I.f,I.x)}},
  'screening-agreement':{fn:['scAgreement'],cases:/(?:^ka_)/,
   ops:{scAgreement:I=>I.args?scAgreement(...I.args):scAgreement(I.a,I.b)}},
- 'welch-anova-posthoc':{fn:['gcWelch','gcGamesHowell','gcDunn','gcTukey','gcCLD'],cases:/(?:^ph_)/,
-  ops:{gcWelch:I=>I.args?gcWelch(...I.args):gcWelch(I.groups),gcGamesHowell:I=>I.args?gcGamesHowell(...I.args):gcGamesHowell(I.groups,I.labels),gcDunn:I=>I.args?gcDunn(...I.args):gcDunn(I.groups,I.labels,I.method),gcTukey:I=>I.args?gcTukey(...I.args):gcTukey(I.groups,I.labels),gcCLD:I=>I.args?gcCLD(...I.args):gcCLD(I.k,I.rows,I.alpha,I.order)}},
- 'shapiro-wilk':{fn:['tgSW'],cases:/(?:^tg_sw_)/,
-  ops:{tgSW:I=>I.args?tgSW(...I.args):tgSW(I.x0)}},
+ 'welch-anova-posthoc':{fn:['gcWelch','gcGamesHowell','gcDunn','gcTukey','gcCLD','gcStats'],cases:/(?:^ph_)/,
+  ops:{gcStats:I=>I.args?gcStats(...I.args):gcStats(I.v),gcWelch:I=>I.args?gcWelch(...I.args):gcWelch(I.groups),gcGamesHowell:I=>I.args?gcGamesHowell(...I.args):gcGamesHowell(I.groups,I.labels),gcDunn:I=>I.args?gcDunn(...I.args):gcDunn(I.groups,I.labels,I.method),gcTukey:I=>I.args?gcTukey(...I.args):gcTukey(I.groups,I.labels),gcCLD:I=>I.args?gcCLD(...I.args):gcCLD(I.k,I.rows,I.alpha,I.order)}},
+ 'shapiro-wilk':{fn:['tgSW','tgNorm'],cases:/(?:^tg_sw_)/,
+  ops:{tgNorm:I=>I.args?tgNorm(...I.args):tgNorm(I.v),tgSW:I=>I.args?tgSW(...I.args):tgSW(I.x0)}},
  'levene-brown-forsythe':{fn:['tgLevene'],cases:/(?:^tg_lev_)/,
   ops:{tgLevene:I=>I.args?tgLevene(...I.args):tgLevene(I.groups,I.center)}},
  'fisher-exact':{fn:['tgFisher2'],cases:/(?:^tg_fisher_)/,
@@ -106,14 +111,14 @@ const FC_ENGINES={
   ops:{xaFitModel:I=>I.args?xaFitModel(...I.args):xaFitModel(I.M,I.contr),xaTests:I=>I.args?xaTests(...I.args):xaTests(I.model,I.type),xaEMM:I=>I.args?xaEMM(...I.args):xaEMM(I.model,I.fit,I.fac)}},
  'glm':{fn:['xaFitModel','xaIRLS','xaTests','xaEMM'],cases:/(?:^c40_glm_(pois|nb|bin|zeroheavy|sep))/,
   ops:{xaFitModel:I=>I.args?xaFitModel(...I.args):xaFitModel(I.M,I.contr),xaIRLS:I=>I.args?xaIRLS(...I.args):xaIRLS(I.y,I.X,I.o),xaTests:I=>I.args?xaTests(...I.args):xaTests(I.model,I.type),xaEMM:I=>I.args?xaEMM(...I.args):xaEMM(I.model,I.fit,I.fac)}},
- 'zero-inflated-hurdle':{fn:['glmZiFit'],cases:/(?:^c43_zi_)/,
-  ops:{glmZiFit:I=>I.args?glmZiFit(...I.args):glmZiFit(I.kind,I.y,I.X,I.Z,I.off,I.start)}},
+ 'zero-inflated-hurdle':{fn:['glmZiFit','glmZiFitAll','glmZiPred'],cases:/(?:^c43_zi_)/,
+  ops:{glmZiPred:I=>I.args?glmZiPred(...I.args):glmZiPred(I.R,I.fac),glmZiFitAll:I=>I.args?glmZiFitAll(...I.args):glmZiFitAll(I.R),glmZiFit:I=>I.args?glmZiFit(...I.args):glmZiFit(I.kind,I.y,I.X,I.Z,I.off,I.start)}},
  'power':{fn:['pwT','pwAnova','pwProp','pwR'],cases:/(?:^c40_pw_)/,
   ops:{pwT:I=>I.args?pwT(...I.args):pwT(I.o),pwAnova:I=>I.args?pwAnova(...I.args):pwAnova(I.o),pwProp:I=>I.args?pwProp(...I.args):pwProp(I.o),pwR:I=>I.args?pwR(...I.args):pwR(I.o)}},
- 'lmm':{fn:['mmFitLMM','mmSatterthwaite','mmR2','mmCoefTable'],cases:/(?:^mm_lmm_)|(?:^mm_x_(singular|unbal|threegroups))|(?:^c42_rs_fish)/,
-  ops:{mmFitLMM:I=>I.args?mmFitLMM(...I.args):mmFitLMM(I.D,I.reml),mmSatterthwaite:I=>I.args?mmSatterthwaite(...I.args):mmSatterthwaite(I.M),mmR2:I=>I.args?mmR2(...I.args):mmR2(I.M),mmCoefTable:I=>I.args?mmCoefTable(...I.args):mmCoefTable(I.M,I.df)}},
- 'glmm':{fn:['mmFitGLMM','mmOverdisp','mmR2'],cases:/(?:^mm_glmm_)|(?:^c42_rs_bird)/,
-  ops:{mmFitGLMM:I=>I.args?mmFitGLMM(...I.args):mmFitGLMM(I.D,I.fam,I.opt),mmOverdisp:I=>I.args?mmOverdisp(...I.args):mmOverdisp(I.M),mmR2:I=>I.args?mmR2(...I.args):mmR2(I.M)}},
+ 'lmm':{fn:['mmFitLMM','mmSatterthwaite','mmR2','mmCoefTable','mmFitAny','mmICC','mmOverdisp'],cases:/(?:^mm_lmm_)|(?:^mm_x_(singular|unbal|threegroups))|(?:^c42_rs_fish)/,
+  ops:{mmOverdisp:I=>I.args?mmOverdisp(...I.args):mmOverdisp(I.M),mmICC:I=>I.args?mmICC(...I.args):mmICC(I.M,I.r2),mmFitAny:I=>I.args?mmFitAny(...I.args):mmFitAny(I.D,I.fam,I.opt),mmFitLMM:I=>I.args?mmFitLMM(...I.args):mmFitLMM(I.D,I.reml),mmSatterthwaite:I=>I.args?mmSatterthwaite(...I.args):mmSatterthwaite(I.M),mmR2:I=>I.args?mmR2(...I.args):mmR2(I.M),mmCoefTable:I=>I.args?mmCoefTable(...I.args):mmCoefTable(I.M,I.df)}},
+ 'glmm':{fn:['mmFitGLMM','mmOverdisp','mmR2','mmFitAny','mmICC'],cases:/(?:^mm_glmm_)|(?:^c42_rs_bird)/,
+  ops:{mmICC:I=>I.args?mmICC(...I.args):mmICC(I.M,I.r2),mmFitAny:I=>I.args?mmFitAny(...I.args):mmFitAny(I.D,I.fam,I.opt),mmFitGLMM:I=>I.args?mmFitGLMM(...I.args):mmFitGLMM(I.D,I.fam,I.opt),mmOverdisp:I=>I.args?mmOverdisp(...I.args):mmOverdisp(I.M),mmR2:I=>I.args?mmR2(...I.args):mmR2(I.M)}},
  'model-selection':{fn:['mmICTable'],cases:/(?:^mm_select_)/,
   ops:{mmICTable:I=>I.args?mmICTable(...I.args):mmICTable(I.list,I.n)}},
  'mm-residual-simulation':{fn:['mmSimulate','mmSimCheck'],cases:/^$no-case^/,
@@ -122,12 +127,12 @@ const FC_ENGINES={
   ops:{dvHist:I=>I.args?dvHist(...I.args):dvHist(I.x,I.opt),dvKde:I=>I.args?dvKde(...I.args):dvKde(I.x,I.at,I.bw),dvQQ:I=>I.args?dvQQ(...I.args):dvQQ(I.y),dvLm:I=>I.args?dvLm(...I.args):dvLm(I.x,I.y,I.at,I.level),dvCorMatrix:I=>I.args?dvCorMatrix(...I.args):dvCorMatrix(I.cols,I.method,I.adjust),dvSummary:I=>I.args?dvSummary(...I.args):dvSummary(I.v),dvScale:I=>I.args?dvScale(...I.args):dvScale(I.M,I.by),dvHclust:I=>I.args?dvHclust(...I.args):dvHclust(I.D,I.method),dvPretty:I=>I.args?dvPretty(...I.args):dvPretty(I.lo,I.up,I.n,I.minN)}},
  'data-quality-iqr':{fn:['dqIQRFences'],cases:/(?:^dq_)/,
   ops:{dqIQRFences:I=>I.args?dqIQRFences(...I.args):dqIQRFences(I.values)}},
- 'diversity-indices':{fn:['bioDiversity','bioRarefy','divDominanceHTML'],cases:/(?:^eco_div)|(?:^bt_dom_)/,
-  ops:{divDominanceHTML:I=>I.args?divDominanceHTML(...I.args):divDominanceHTML(I.items,I.scale,I.occ,I.nOcc,I.base),bioDiversity:I=>I.args?bioDiversity(...I.args):bioDiversity(I.ns),bioRarefy:I=>I.args?bioRarefy(...I.args):bioRarefy(I.ns,I.n)}},
+ 'diversity-indices':{fn:['bioDiversity','bioRarefy','divDominanceHTML','bioRareCurve'],cases:/(?:^eco_div)|(?:^bt_dom_)/,
+  ops:{bioRareCurve:I=>I.args?bioRareCurve(...I.args):bioRareCurve(I.ns,I.mark),divDominanceHTML:I=>I.args?divDominanceHTML(...I.args):divDominanceHTML(I.items,I.scale,I.occ,I.nOcc,I.base),bioDiversity:I=>I.args?bioDiversity(...I.args):bioDiversity(I.ns),bioRarefy:I=>I.args?bioRarefy(...I.args):bioRarefy(I.ns,I.n)}},
  'similarity-indices':{fn:['bioSimilarity'],cases:/(?:^eco_beta)/,
   ops:{bioSimilarity:I=>I.args?bioSimilarity(...I.args):bioSimilarity(I.xs,I.ys)}},
- 'hutcheson':{fn:['bioHutcheson'],cases:/(?:^eco_hutcheson)/,
-  ops:{bioHutcheson:I=>I.args?bioHutcheson(...I.args):bioHutcheson(I.a,I.b)}},
+ 'hutcheson':{fn:['bioHutcheson','bioHutchesonDiv'],cases:/(?:^eco_hutcheson)/,
+  ops:{bioHutchesonDiv:I=>I.args?bioHutchesonDiv(...I.args):bioHutchesonDiv(I.ra,I.rb),bioHutcheson:I=>I.args?bioHutcheson(...I.args):bioHutcheson(I.a,I.b)}},
  'mark-recapture-closed':{fn:['bioChapman'],cases:/(?:^eco_mr)/,
   ops:{bioChapman:I=>I.args?bioChapman(...I.args):bioChapman(I.M,I.C,I.R)}},
  'dispersion-indices':{fn:['bioDispersion'],cases:/(?:^eco_disp)/,
@@ -138,8 +143,8 @@ const FC_ENGINES={
   ops:{markSchnabel:I=>I.args?markSchnabel(...I.args):markSchnabel(I.rows,I.level)}},
  'removal':{fn:['removalEst'],cases:/(?:^bt_removal_)/,
   ops:{removalEst:I=>I.args?removalEst(...I.args):removalEst(I.catchv,I.method,I.level)}},
- 'population-growth':{fn:['growthSeries','logisticN','logisticTimeTo','lifeTable'],cases:/(?:^bt_(growth|logistic|lifetable))/,
-  ops:{growthSeries:I=>I.args?growthSeries(...I.args):growthSeries(I.t,I.N),logisticN:I=>I.args?logisticN(...I.args):logisticN(I.N0,I.r,I.K,I.t),logisticTimeTo:I=>I.args?logisticTimeTo(...I.args):logisticTimeTo(I.N0,I.r,I.K,I.Nx),lifeTable:I=>I.args?lifeTable(...I.args):lifeTable(I.x,I.nx,I.mx)}},
+ 'population-growth':{fn:['growthSeries','logisticN','logisticTimeTo','lifeTable','growthTwoPoint'],cases:/(?:^bt_(growth|logistic|lifetable))/,
+  ops:{growthTwoPoint:I=>I.args?growthTwoPoint(...I.args):growthTwoPoint(I.N0,I.Nt,I.t),growthSeries:I=>I.args?growthSeries(...I.args):growthSeries(I.t,I.N),logisticN:I=>I.args?logisticN(...I.args):logisticN(I.N0,I.r,I.K,I.t),logisticTimeTo:I=>I.args?logisticTimeTo(...I.args):logisticTimeTo(I.N0,I.r,I.K,I.Nx),lifeTable:I=>I.args?lifeTable(...I.args):lifeTable(I.x,I.nx,I.mx)}},
  'degree-days':{fn:['degreeDays'],cases:/(?:^bt_degreedays)/,
   ops:{degreeDays:I=>I.args?degreeDays(...I.args):degreeDays(I.days,I.tl,I.tu,I.method,I.target)}},
  'length-weight':{fn:['lengthWeight'],cases:/(?:^bt_lengthweight)/,
@@ -154,18 +159,18 @@ const FC_ENGINES={
   ops:{speciesAssoc:I=>I.args?speciesAssoc(...I.args):speciesAssoc(I.x,I.y)}},
  'hardy-weinberg':{fn:['hweTest'],cases:/(?:^bt_hwe_)/,
   ops:{hweTest:I=>I.args?hweTest(...I.args):hweTest(I.nAA,I.nAa,I.naa)}},
- 'lab-calculators':{fn:['unitConvert','coordParse','haversineKm','bearingDeg','solveMolar','solveC1V1','rcfFromRpm'],cases:/(?:^bt_(units|geo|molar))/,
-  ops:{unitConvert:I=>I.args?unitConvert(...I.args):unitConvert(I.cat,I.v,I.from,I.to),coordParse:I=>I.args?coordParse(...I.args):coordParse(I.s,I.isLat),haversineKm:I=>I.args?haversineKm(...I.args):haversineKm(I.lat1,I.lon1,I.lat2,I.lon2),bearingDeg:I=>I.args?bearingDeg(...I.args):bearingDeg(I.lat1,I.lon1,I.lat2,I.lon2),solveMolar:I=>I.args?solveMolar(...I.args):solveMolar(I.o),solveC1V1:I=>I.args?solveC1V1(...I.args):solveC1V1(I.o),rcfFromRpm:I=>I.args?rcfFromRpm(...I.args):rcfFromRpm(I.rpm,I.rcm)}},
- 'hill-numbers':{fn:['inxValCompute'],cases:/(?:^inext_)/,
-  ops:{inxValCompute:I=>I.args?inxValCompute(...I.args):inxValCompute(I.I)}},
- 'multivariate-ordination':{fn:['msDistance','msTransform','msHclust','msCophenetic','msCutree','msPCoA','msPCA','msNMDS','msEnvfit'],cases:/(?:^ms_(dist|hclust|pcoa|pca|nmds|envfit))/,
-  ops:{msDistance:I=>I.args?msDistance(...I.args):msDistance(I.X,I.m),msTransform:I=>I.args?msTransform(...I.args):msTransform(I.X,I.t),msHclust:I=>I.args?msHclust(...I.args):msHclust(I.D,I.method),msCophenetic:I=>I.args?msCophenetic(...I.args):msCophenetic(I.h),msCutree:I=>I.args?msCutree(...I.args):msCutree(I.h,I.k),msPCoA:I=>I.args?msPCoA(...I.args):msPCoA(I.D),msPCA:I=>I.args?msPCA(...I.args):msPCA(I.Y),msNMDS:I=>I.args?msNMDS(...I.args):msNMDS(I.D,I.k,I.opt),msEnvfit:I=>I.args?msEnvfit(...I.args):msEnvfit(I.X,I.env,I.perm,I.seed)}},
- 'multivariate-groups':{fn:['msPermanova','msAnosim','msBetadisper'],cases:/(?:^ms_(groups|disp))/,
-  ops:{msPermanova:I=>I.args?msPermanova(...I.args):msPermanova(I.D,I.groups,I.perm,I.seed),msAnosim:I=>I.args?msAnosim(...I.args):msAnosim(I.D,I.groups,I.perm,I.seed),msBetadisper:I=>I.args?msBetadisper(...I.args):msBetadisper(I.D,I.groups,I.type)}},
+ 'lab-calculators':{fn:['unitConvert','coordParse','haversineKm','bearingDeg','solveMolar','solveC1V1','rcfFromRpm','massToMolar','molarToMass','serialDilution','rpmFromRcf'],cases:/(?:^bt_(units|geo|molar))/,
+  ops:{rpmFromRcf:I=>I.args?rpmFromRcf(...I.args):rpmFromRcf(I.rcf,I.rcm),serialDilution:I=>I.args?serialDilution(...I.args):serialDilution(I.stock,I.df,I.steps,I.transfer),molarToMass:I=>I.args?molarToMass(...I.args):molarToMass(I.M,I.mw),massToMolar:I=>I.args?massToMolar(...I.args):massToMolar(I.gL,I.mw),unitConvert:I=>I.args?unitConvert(...I.args):unitConvert(I.cat,I.v,I.from,I.to),coordParse:I=>I.args?coordParse(...I.args):coordParse(I.s,I.isLat),haversineKm:I=>I.args?haversineKm(...I.args):haversineKm(I.lat1,I.lon1,I.lat2,I.lon2),bearingDeg:I=>I.args?bearingDeg(...I.args):bearingDeg(I.lat1,I.lon1,I.lat2,I.lon2),solveMolar:I=>I.args?solveMolar(...I.args):solveMolar(I.o),solveC1V1:I=>I.args?solveC1V1(...I.args):solveC1V1(I.o),rcfFromRpm:I=>I.args?rcfFromRpm(...I.args):rcfFromRpm(I.rpm,I.rcm)}},
+ 'hill-numbers':{fn:['inxValCompute','inxAnalyse','inxPrep','inxC','inxCI','inxCIs','inxF','inxStd'],cases:/(?:^inext_)/,
+  ops:{inxStd:I=>I.args?inxStd(...I.args):inxStd(I.S,I.kind),inxF:I=>I.args?inxF(...I.args):inxF(I.x,I.d),inxCIs:I=>I.args?inxCIs(...I.args):inxCIs(I.ci,I.d),inxCI:I=>I.args?inxCI(...I.args):inxCI(I.est,I.se,I.z,I.lo0,I.hi1),inxC:I=>I.args?inxC(...I.args):inxC(I.a,I.m),inxPrep:I=>I.args?inxPrep(...I.args):inxPrep(I.raw,I.inc,I.nT,I.name),inxAnalyse:I=>I.args?inxAnalyse(...I.args):inxAnalyse(I.a,I.o),inxValCompute:I=>I.args?inxValCompute(...I.args):inxValCompute(I.I)}},
+ 'multivariate-ordination':{fn:['msDistance','msTransform','msHclust','msCophenetic','msCutree','msPCoA','msPCA','msNMDS','msEnvfit','msNmdsInit','msNmdsStep','msNmdsFinish','msWaScores'],cases:/(?:^ms_(dist|hclust|pcoa|pca|nmds|envfit))/,
+  ops:{msWaScores:I=>I.args?msWaScores(...I.args):msWaScores(I.X,I.comm),msNmdsFinish:I=>I.args?msNmdsFinish(...I.args):msNmdsFinish(I.st),msNmdsStep:I=>I.args?msNmdsStep(...I.args):msNmdsStep(I.st),msNmdsInit:I=>I.args?msNmdsInit(...I.args):msNmdsInit(I.D,I.k,I.opt),msDistance:I=>I.args?msDistance(...I.args):msDistance(I.X,I.m),msTransform:I=>I.args?msTransform(...I.args):msTransform(I.X,I.t),msHclust:I=>I.args?msHclust(...I.args):msHclust(I.D,I.method),msCophenetic:I=>I.args?msCophenetic(...I.args):msCophenetic(I.h),msCutree:I=>I.args?msCutree(...I.args):msCutree(I.h,I.k),msPCoA:I=>I.args?msPCoA(...I.args):msPCoA(I.D),msPCA:I=>I.args?msPCA(...I.args):msPCA(I.Y),msNMDS:I=>I.args?msNMDS(...I.args):msNMDS(I.D,I.k,I.opt),msEnvfit:I=>I.args?msEnvfit(...I.args):msEnvfit(I.X,I.env,I.perm,I.seed)}},
+ 'multivariate-groups':{fn:['msPermanova','msAnosim','msBetadisper','msPairwisePermanova'],cases:/(?:^ms_(groups|disp))/,
+  ops:{msPairwisePermanova:I=>I.args?msPairwisePermanova(...I.args):msPairwisePermanova(I.D,I.groups,I.perm,I.seed),msPermanova:I=>I.args?msPermanova(...I.args):msPermanova(I.D,I.groups,I.perm,I.seed),msAnosim:I=>I.args?msAnosim(...I.args):msAnosim(I.D,I.groups,I.perm,I.seed),msBetadisper:I=>I.args?msBetadisper(...I.args):msBetadisper(I.D,I.groups,I.type)}},
  'mantel':{fn:['mtDist','mtTest'],cases:/(?:^c40_mt_)/,
   ops:{mtDist:I=>I.args?mtDist(...I.args):mtDist(I.rows,I.method),mtTest:I=>I.args?mtTest(...I.args):mtTest(I.D1,I.D2,I.o)}},
- 'indicator-species':{fn:['msIndStat','msSimper'],cases:/(?:^c42_iv_)/,
-  ops:{msIndStat:I=>I.args?msIndStat(...I.args):msIndStat(I.X,I.gi,I.K),msSimper:I=>I.args?msSimper(...I.args):msSimper(I.X,I.groups)}},
+ 'indicator-species':{fn:['msIndStat','msSimper','msIndVal'],cases:/(?:^c42_iv_)/,
+  ops:{msIndVal:I=>I.args?msIndVal(...I.args):msIndVal(I.X,I.groups,I.perm,I.seed),msIndStat:I=>I.args?msIndStat(...I.args):msIndStat(I.X,I.gi,I.K),msSimper:I=>I.args?msSimper(...I.args):msSimper(I.X,I.groups)}},
  'constrained-ordination':{fn:['msConstrained'],cases:/(?:^c42_(cca|rda)_)/,
   ops:{msConstrained:I=>I.args?msConstrained(...I.args):msConstrained(I.R,I.method,I.perm,I.seed)}},
  'beta-partitioning':{fn:['bpCore','bpMulti'],cases:/(?:^c43_beta_)/,
@@ -180,6 +185,6 @@ const FC_ENGINES={
   ops:{occFit:I=>I.args?occFit(...I.args):occFit(I.P,I.psiCov,I.pCov)}},
  'cjs':{fn:['cjsFit','cjsGof'],cases:/(?:^c42_cjs_)|(?:^c43_gof_)/,
   ops:{cjsFit:I=>I.args?cjsFit(...I.args):cjsFit(I.P,I.phi,I.p),cjsGof:I=>I.args?cjsGof(...I.args):cjsGof(I.P)}},
- 'popan':{fn:['popFitGroup'],cases:/(?:^c43_popan_)/,
-  ops:{popFitGroup:I=>I.args?popFitGroup(...I.args):popFitGroup(I.hist,I.T,I.phi,I.p)}}
+ 'popan':{fn:['popFitGroup','popFit'],cases:/(?:^c43_popan_)/,
+  ops:{popFit:I=>I.args?popFit(...I.args):popFit(I.P,I.phi,I.p),popFitGroup:I=>I.args?popFitGroup(...I.args):popFitGroup(I.hist,I.T,I.phi,I.p)}}
 };
