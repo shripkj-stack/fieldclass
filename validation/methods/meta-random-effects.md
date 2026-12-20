@@ -2,6 +2,7 @@
 
 *Method card `meta-random-effects` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
+**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
 **In FieldClass:** Meta-Analysis Studio → Model  
 **Computed by:** `metaFit`, `metaReg`, `metaPredict`, `metaTauREML`, `metaTauDL`  
 **Engine contract:** `fcRun('meta-random-effects', …)` — the page, its R script and the R validation all use this one path.  

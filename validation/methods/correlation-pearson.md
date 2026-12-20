@@ -2,6 +2,7 @@
 
 *Method card `correlation-pearson` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Statistics Lab → Correlation  
 **Computed by:** `statCorr`  
 **Engine contract:** `fcRun('correlation-pearson', …)` — the page, its R script and the R validation all use this one path.  

@@ -2,6 +2,7 @@
 
 *Method card `spearman` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Statistics Lab → Correlation  
 **Computed by:** `statSpearman`  
 **Engine contract:** `fcRun('spearman', …)` — the page, its R script and the R validation all use this one path.  

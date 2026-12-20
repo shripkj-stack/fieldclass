@@ -79,6 +79,19 @@ def analyse(reg, cases, scen, plaus, fns):
             if not ids and not na and op is None: problems.append(f'{tag}: edge kind {k} has no case and is not declared not applicable or open')
             cov[k] = ('covered', ids) if ids else ('n/a', na) if na else ('open', op)
         m['_cov'] = cov
+    # v1.66: the status ladder. A level counts only if every level below it is reached too.
+    for m in reg['methods']:
+        prs = [rids[r] for r in (m.get('plausibility') or []) if r in rids]
+        steps = [(bool(m.get('_run')), 'it does not run through the engine contract yet'),
+                 (any(c.get('expect') != 'error' for c in m['_cases']), 'no R reference case yet' + (f" ({m['no_reference']})" if m.get('no_reference') else '')),
+                 (all(st != 'open' for st, _ in m['_cov'].values()), 'some hard cases are still open'),
+                 (bool(m.get('scenarios')) and all(r.get('where') == 'engine' and r.get('examples') for r in prs), 'no design scenario in the test guide yet' if not m.get('scenarios') else 'a plausibility rule is untested'),
+                 ((m.get('review') or {}).get('status') == 'reviewed', 'awaiting independent review')]
+        lv = 0
+        for ok, why in steps:
+            if not ok: break
+            lv += 1
+        m['_level'] = lv; m['_next'] = steps[lv][1] if lv < 5 else ''
     for s in scen['scenarios']:
         if s.get('method') not in {m['id'] for m in reg['methods']}: problems.append(f"scenario {s['id']}: unknown method {s.get('method')}")
     for r in plaus['rules']:
@@ -86,9 +99,11 @@ def analyse(reg, cases, scen, plaus, fns):
     return problems
 
 SYM = {'covered': '✅', 'n/a': '—', 'open': '⬜'}
+LEVELS = ['Not yet implemented', 'Implemented', 'Benchmarked', 'Hard cases complete', 'Design checked', 'Independently reviewed']
+def level_line(m): return f"**Status:** level {m['_level']} of 5 — {LEVELS[m['_level']]}" + (f" (next: {m['_next']})" if m['_next'] else '') + '.  '
 def card(m, reg, scen, plaus):
     sp = m['specification']; L = [f"# {m['name']}", '', f"*Method card `{m['id']}` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*", '',
-         f"**In FieldClass:** {m['page']}  ", f"**Computed by:** {', '.join('`'+f+'`' for f in m['app'])}  ",
+         level_line(m), f"**In FieldClass:** {m['page']}  ",  f"**Computed by:** {', '.join('`'+f+'`' for f in m['app'])}  ",
          (f"**Engine contract:** `fcRun('{m['id']}', …)` — the page, its R script and the R validation all use this one path.  " if m.get('_run') else "**Engine contract:** not yet (planned for v1.64).  "),
          f"**Reference implementation:** {m['reference']}", '',
          '## Specification', '', sp['summary'], '']
@@ -121,12 +136,13 @@ def index(reg, cases):
     rev = sum(1 for m in ms if m['review']['status'] == 'reviewed'); nrun = sum(1 for m in ms if m.get('_run'))
     L = ['# Statistical methods in FieldClass', '', '*Generated from `validation/methods.json` by `python tools/methods.py`; checked on every change.*', '',
          f"{len(ms)} methods · {nc} R reference cases · {nrun} on the engine contract · hard cases: {cov} covered, {opn} open · {rev} of {len(ms)} reviewed.", '',
+         'Status ladder: ' + ' · '.join(f"{i} = {LEVELS[i]} ({sum(1 for m in ms if m['_level'] == i)})" for i in range(1, 6)) + '. A level counts only when every level below it is reached; nothing is marked as checked below level 4.', '',
          'Each method has a card with its mathematical specification, R reference implementation, assumptions, reference cases, hard cases, design scenarios, plausibility checks and review status.', '',
          'Hard cases: ' + ' · '.join(f"{i+1} = {reg['edge_kinds'][k]}" for i, k in enumerate(kinds)) + '. ✅ covered by a case, — not applicable, ⬜ open.', '',
          'fcRun: ✅ the method runs through the engine contract (one path for page, R script and validation).', '',
-         '| Method | Cases | fcRun | ' + ' | '.join(str(i+1) for i in range(len(kinds))) + ' | Review |', '|---|---|---|' + '---|' * len(kinds) + '---|']
+         '| Method | Level | Cases | fcRun | ' + ' | '.join(str(i+1) for i in range(len(kinds))) + ' | Review |', '|---|---|---|---|' + '---|' * len(kinds) + '---|']
     for m in ms:
-        L.append(f"| [{m['name']}](methods/{m['id']}.md) | {len(m['_cases'])} | {'✅' if m.get('_run') else '⬜'} | " + ' | '.join(SYM[m['_cov'][k][0]] for k in kinds) + f" | {m['review']['status']} |")
+        L.append(f"| [{m['name']}](methods/{m['id']}.md) | {m['_level']} | {len(m['_cases'])} | {'✅' if m.get('_run') else '⬜'} | " + ' | '.join(SYM[m['_cov'][k][0]] for k in kinds) + f" | {m['review']['status']} |")
     return '\n'.join(L) + '\n'
 
 def appdata(reg, scen, plaus):
@@ -138,8 +154,8 @@ def appdata(reg, scen, plaus):
            'edges': {k: [st[0], v if st != 'covered' else v[:3]] for k, (st, v) in m['_cov'].items()},
            'scen': [[S[i]['design'], S[i]['expect_label']] for i in m.get('scenarios') or []],
            'plaus': [[R[i]['condition'], R[i].get('kind', 'warning')] for i in m.get('plausibility') or []],
-           'run': bool(m.get('_run')), 'review': m['review']['status']} for m in reg['methods']]
-    data = {'kinds': reg['edge_kinds'], 'methods': ms}
+           'run': bool(m.get('_run')), 'review': m['review']['status'], 'level': m['_level'], 'next': m['_next']} for m in reg['methods']]
+    data = {'kinds': reg['edge_kinds'], 'levels': LEVELS, 'methods': ms}
     return ('/* v1.61 — the method registry, generated from validation/methods.json by tools/methods.py: do not edit by hand. */\n'
             'const FC_METHODS=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
 

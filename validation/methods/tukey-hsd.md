@@ -2,6 +2,7 @@
 
 *Method card `tukey-hsd` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
+**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
 **In FieldClass:** Statistics Lab → Post-hoc tests  
 **Computed by:** `statTukeyHSD`, `ptukeyR`, `qtukeyR`  
 **Engine contract:** `fcRun('tukey-hsd', …)` — the page, its R script and the R validation all use this one path.  

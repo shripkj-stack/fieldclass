@@ -2,6 +2,7 @@
 
 *Method card `linear-regression-simple` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Statistics Lab → Test guide / Regression  
 **Computed by:** `tgLinReg`  
 **Engine contract:** `fcRun('linear-regression-simple', …)` — the page, its R script and the R validation all use this one path.  

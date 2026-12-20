@@ -2,6 +2,7 @@
 
 *Method card `mm-residual-simulation` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
+**Status:** level 1 of 5 — Implemented (next: no R reference case yet (Results depend on random simulations, so they cannot match R value for value; the Kolmogorov–Smirnov test they use is validated against R (ks-uniform).)).  
 **In FieldClass:** Statistics Lab → Mixed models (model checking)  
 **Computed by:** `mmSimulate`, `mmSimCheck`  
 **Engine contract:** `fcRun('mm-residual-simulation', …)` — the page, its R script and the R validation all use this one path.  

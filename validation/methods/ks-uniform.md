@@ -2,6 +2,7 @@
 
 *Method card `ks-uniform` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
+**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
 **In FieldClass:** Statistics Lab → Mixed models (residual checks)  
 **Computed by:** `mmKSunif`  
 **Engine contract:** `fcRun('ks-uniform', …)` — the page, its R script and the R validation all use this one path.  

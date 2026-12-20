@@ -125,9 +125,9 @@ function wsInit(){const inp=document.getElementById('globalSearch');if(!inp||inp
  window.addEventListener('resize',()=>{const p=document.getElementById('wsPanel');if(p&&!p.hidden)wsPlace()})}
 wsInit();
 
-function rxSet(kind,spec){if(spec){spec.kind=kind;RX_LAST[kind]=spec;spec.methods=typeof rxMethodsBuild==='function'?rxMethodsBuild(kind,spec):null;if(typeof fcAnRecord==='function')fcAnRecord(kind,spec)}else delete RX_LAST[kind];return spec}
+function rxSet(kind,spec){if(spec){spec.kind=kind;RX_LAST[kind]=spec;spec.methods=typeof rxMethodsBuild==='function'?rxMethodsBuild(kind,spec):null;if(typeof fcAnRecord==='function'){const r=fcAnRecord(kind,spec);if(r)Object.defineProperty(spec,'_rec',{value:r,writable:true,configurable:true,enumerable:false})}}else delete RX_LAST[kind];return spec}
 
-function rxAttach(outId,kind,spec){const o=typeof outId==='string'?document.getElementById(outId):outId;if(!o)return;o.querySelectorAll(':scope > .rxbar').forEach(e=>e.remove());if(!rxSet(kind,spec))return;o.insertAdjacentHTML('beforeend',rxBarHTML(kind))}
+function rxAttach(outId,kind,spec){const o=typeof outId==='string'?document.getElementById(outId):outId;if(!o)return;o.querySelectorAll(':scope > .rxbar').forEach(e=>e.remove());if(!rxSet(kind,spec))return;o.insertAdjacentHTML('beforeend',rxBarHTML(kind));if(typeof fcResultStatusHTML==='function'){const st=fcResultStatusHTML(kind);if(st)o.querySelector(':scope > .rxbar:last-child').insertAdjacentHTML('beforeend',st)}}
 
 function rxExport(kind){const sp=RX_LAST[kind];if(!sp){appAlert('Run the analysis first.');return}const script=rxScript(sp),base=rxName(sp.slug||sp.title),enc=new TextEncoder();
  if(sp.files&&sp.files.length){const readme=`${sp.title}\r\n\r\nExported from FieldClass v${APP_VERSION}.\r\n\r\nanalysis.R  - the R script; run it with this folder as the working directory.\r\n${sp.files.map(f=>`${f.name.padEnd(11)} - ${f.desc||'data used by the analysis'}`).join('\r\n')}\r\n\r\nThe script prints R's results and ends with a comparison: every value should say MATCH.\r\n${sp.methods?'methods.txt - suggested methods paragraph and references\r\n':''}`;
