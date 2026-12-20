@@ -2,7 +2,7 @@
 
 *Generated from `validation/methods.json` by `python tools/methods.py`; checked on every change.*
 
-70 methods · 435 R reference cases · 70 on the engine contract · hard cases: 230 covered, 38 open · 0 of 70 reviewed.
+70 methods · 444 R reference cases · 70 on the engine contract · hard cases: 239 covered, 29 open · 0 of 70 reviewed.
 
 Each method has a card with its mathematical specification, R reference implementation, assumptions, reference cases, hard cases, design scenarios, plausibility checks and review status.
 
@@ -70,11 +70,11 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Hardy–Weinberg test (exact and χ²)](methods/hardy-weinberg.md) | 6 | ✅ | — | — | ✅ | ✅ | — | — | — | — | awaiting review |
 | [Units, coordinates and laboratory formulas](methods/lab-calculators.md) | 3 | ✅ | — | — | — | — | — | — | — | — | awaiting review |
 | [Hill numbers: rarefaction and extrapolation (iNEXT)](methods/hill-numbers.md) | 8 | ✅ | — | ⬜ | ✅ | ✅ | — | — | — | — | awaiting review |
-| [Dissimilarities, clustering and ordination (PCoA, PCA, NMDS, envfit)](methods/multivariate-ordination.md) | 7 | ✅ | — | — | ⬜ | ⬜ | — | ⬜ | ✅ | — | awaiting review |
-| [PERMANOVA, ANOSIM and PERMDISP](methods/multivariate-groups.md) | 2 | ✅ | — | — | ⬜ | ⬜ | ⬜ | — | — | — | awaiting review |
+| [Dissimilarities, clustering and ordination (PCoA, PCA, NMDS, envfit)](methods/multivariate-ordination.md) | 10 | ✅ | — | — | ✅ | ✅ | — | ✅ | ✅ | — | awaiting review |
+| [PERMANOVA, ANOSIM and PERMDISP](methods/multivariate-groups.md) | 5 | ✅ | — | — | ✅ | ✅ | ✅ | — | — | — | awaiting review |
 | [Mantel test](methods/mantel.md) | 5 | ✅ | — | ✅ | ✅ | ✅ | — | — | — | — | awaiting review |
 | [Indicator species (IndVal) and SIMPER](methods/indicator-species.md) | 6 | ✅ | — | ✅ | ✅ | ✅ | ✅ | — | — | — | awaiting review |
-| [Constrained ordination (CCA, RDA)](methods/constrained-ordination.md) | 4 | ✅ | — | — | ⬜ | ⬜ | — | ⬜ | — | — | awaiting review |
+| [Constrained ordination (CCA, RDA)](methods/constrained-ordination.md) | 7 | ✅ | — | — | ✅ | ✅ | — | ✅ | — | — | awaiting review |
 | [Beta-diversity partitioning (turnover and nestedness)](methods/beta-partitioning.md) | 5 | ✅ | — | — | ✅ | ✅ | — | — | — | — | awaiting review |
 | [Dose–response (probit/logit, LC/LD values, Abbott correction, Finney heterogeneity)](methods/dose-response.md) | 8 | ✅ | ✅ | — | ✅ | ✅ | ✅ | — | ✅ | ✅ | awaiting review |
 | [Kaplan–Meier survival and log-rank tests](methods/survival.md) | 10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |

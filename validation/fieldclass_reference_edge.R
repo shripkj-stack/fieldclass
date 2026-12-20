@@ -649,6 +649,51 @@ add("mm_x_constant", MXG, "LMM when every response value is the same: nothing to
     "lme4::lmer(): residual variance 0, the fit fails", c("zeros_constant"), expect = "error")
 iv_case("c42_iv_absent", "IndVal.g with a species absent from every plot (indicator value 0)", rbind(c(5, 0, 2), c(3, 0, 0), c(0, 0, 2), c(1, 0, 6), c(0, 0, 3)), c("x", "x", "y", "y", "y"), c("zeros_constant"))
 
+## ---------------- Multivariate: ordination and group tests (vegan formulas in base R, checked against vegan on the dune case) ----------------
+M16 <- "Biology Toolkit: multivariate community analysis"
+bray_m <- function(X) { n <- nrow(X); D <- matrix(0, n, n); for (i in 1:n) for (j in 1:n) D[i, j] <- sum(abs(X[i, ] - X[j, ])) / sum(X[i, ] + X[j, ]); D }
+perm_f <- function(D, g) { N <- nrow(D); g <- factor(g); a <- nlevels(g); SST <- sum(D[lower.tri(D)]^2) / N
+  SSW <- sum(sapply(levels(g), function(l) { i <- which(g == l); d <- D[i, i, drop = FALSE]; sum(d[lower.tri(d)]^2) / length(i) })); list(F = ((SST - SSW) / (a - 1)) / (SSW / (N - a)), R2 = (SST - SSW) / SST) }
+anosim_r <- function(D, g) { N <- nrow(D); lt <- lower.tri(D); r <- rank(D[lt]); same <- outer(g, g, "==")[lt]; (mean(r[!same]) - mean(r[same])) / (N * (N - 1) / 4) }
+bdisp <- function(D, g) { n <- nrow(D); A <- -0.5 * D^2; J <- diag(n) - 1/n; G <- J %*% A %*% J; e <- eigen(G, symmetric = TRUE)
+  v <- e$values; keep <- abs(v) > sqrt(.Machine$double.eps) * max(abs(v)); V <- e$vectors[, keep, drop = FALSE] %*% diag(sqrt(abs(v[keep])), sum(keep)); pos <- v[keep] > 0
+  g <- factor(g); C <- apply(V, 2, function(col) tapply(col, g, mean))[as.integer(g), , drop = FALSE]
+  z <- sqrt(abs(rowSums((V[, pos, drop = FALSE] - C[, pos, drop = FALSE])^2) - rowSums((V[, !pos, drop = FALSE] - C[, !pos, drop = FALSE])^2))); a <- anova(lm(z ~ g))
+  list(dispDist = z, dispF = a$`F value`[1], p = a$`Pr(>F)`[1]) }
+grp_ref <- function(X, g) { D <- bray_m(X); c(perm_f(D, g), list(anosimR = anosim_r(D, g)), bdisp(D, g)) }
+chkc <- Filter(function(c) c$id == "ms_groups_dune", mainref$cases)[[1]]; chkr <- grp_ref(do.call(rbind, lapply(chkc$inputs$comm, unlist)), unlist(chkc$inputs$group))
+stopifnot(abs(chkr$F - chkc$ref$F) < 1e-9, abs(chkr$anosimR - chkc$ref$anosimR) < 1e-9, abs(chkr$dispF - chkc$ref$dispF) < 1e-9)
+grp_case <- function(id, label, X, g, edge) add(id, M16, label, list(comm = lapply(seq_len(nrow(X)), function(i) X[i, ]), group = g), grp_ref(X[rowSums(X) > 0, , drop = FALSE], g[rowSums(X) > 0]),
+  "PERMANOVA F and R2, ANOSIM R and PERMDISP (centroid) written out in base R; checked against vegan::adonis2, anosim and betadisper on case ms_groups_dune", edge)
+G1 <- rbind(c(5, 2, 0, 1), c(4, 3, 1, 0), c(0, 1, 6, 4), c(1, 0, 5, 6))
+grp_case("ms_groups_small", "PERMANOVA, ANOSIM and PERMDISP with 2 groups of 2 sites", G1, c("a", "a", "b", "b"), c("small"))
+cases[[length(cases)]]$ref$dispF <- NULL; cases[[length(cases)]]$ref$p <- NULL  # both groups' distances to centroid are equal: anova() reports F near 1e30 on an exact fit, a number with no meaning
+G2 <- rbind(c(6, 2, 0, 1), c(5, 3, 1, 0), c(0, 1, 6, 4), c(1, 0, 5, 6), c(2, 1, 4, 5), c(0, 2, 7, 3), c(1, 1, 6, 6), c(0, 0, 5, 4), c(2, 0, 4, 7), c(1, 2, 5, 5), c(0, 1, 8, 2))
+grp_case("ms_groups_unbal", "PERMANOVA, ANOSIM and PERMDISP with groups of 2 and 9 sites", G2, c("a", "a", rep("b", 9)), c("unbalanced"))
+G3 <- rbind(c(5, 2, 0, 1), c(5, 2, 0, 1), c(5, 2, 0, 1), c(0, 1, 6, 4), c(1, 0, 5, 6), c(0, 0, 0, 0), c(2, 1, 4, 3))
+grp_case("ms_groups_identical", "PERMANOVA, ANOSIM and PERMDISP when one group's sites are identical (dispersion 0) and one site is empty (left out)", G3, c("a", "a", "a", "b", "b", "b", "b"), c("zeros_constant"))
+pcoa_case <- function(id, label, X, edge) { Xk <- X[rowSums(X) > 0, , drop = FALSE]; D <- as.dist(bray_m(Xk)); pc <- suppressWarnings(cmdscale(D, k = nrow(Xk) - 1, eig = TRUE))
+  add(id, M16, label, list(comm = lapply(seq_len(nrow(X)), function(i) X[i, ])), list(eig = pc$eig, abs_axis1 = abs(pc$points[, 1])), "Bray-Curtis in base R; stats::cmdscale(eig = TRUE) (empty sites left out)", edge) }
+pcoa_case("ms_pcoa_small", "PCoA of Bray-Curtis among 3 sites", rbind(c(5, 2, 0, 1), c(1, 3, 4, 0), c(0, 1, 2, 6)), c("small"))
+pcoa_case("ms_pcoa_emptysite", "PCoA with an empty site (left out, as the page does; vegdist would give NaN)", rbind(c(5, 2, 0, 1), c(1, 3, 4, 0), c(0, 0, 0, 0), c(0, 1, 2, 6), c(2, 2, 2, 2)), c("zeros_constant"))
+Xd <- rbind(c(5, 2, 0, 1), c(5, 2, 0, 1), c(1, 3, 4, 0), c(0, 1, 2, 6), c(0, 1, 2, 6), c(3, 3, 1, 1)); Dd <- as.dist(bray_m(Xd))
+add("ms_hclust_dupsites", M16, "Hierarchical clustering with duplicate sites (zero distances, tied merges)", list(comm = lapply(1:6, function(i) Xd[i, ])),
+    list(h_average = sort(hclust(Dd, "average")$height), h_complete = sort(hclust(Dd, "complete")$height), h_single = sort(hclust(Dd, "single")$height), h_ward = sort(hclust(Dd, "ward.D2")$height)),
+    "Bray-Curtis in base R; stats::hclust()", c("singular"))
+
+## ---------------- Constrained ordination (RDA on Hellinger data, written out in base R as vegan::rda) ----------------
+MCO <- "Biology Toolkit: constrained ordination (CCA, RDA)"
+rda_b <- function(X, env) { Y <- sqrt(X / rowSums(X)); Yc <- scale(Y, scale = FALSE); n <- nrow(Y); E <- as.matrix(as.data.frame(env)); fit <- lm(Yc ~ E); Fh <- fitted(fit)
+  q <- fit$rank - 1; tot <- sum(Yc^2) / (n - 1); con <- sum(Fh^2) / (n - 1); list(co_tot = tot, co_con = con, co_eig = (svd(Fh)$d^2 / (n - 1))[1:q], co_F = (con / q) / ((tot - con) / (n - q - 1))) }
+chk <- Filter(function(c) c$id == "c42_rda_plants", mainref$cases)[[1]]; chkr <- rda_b(do.call(rbind, lapply(chk$inputs$X, unlist)), lapply(chk$inputs$env, unlist))
+stopifnot(abs(chkr$co_con - chk$ref$co_con) < 1e-9 * chk$ref$co_con, abs(chkr$co_F - chk$ref$co_F) < 1e-8 * chk$ref$co_F)
+rda_case <- function(id, label, X, env, edge, expect = NULL) add(id, MCO, label, list(kind = "constr", method = "rda", trans = "hel", X = lapply(seq_len(nrow(X)), function(i) X[i, ]), env = env, envNames = names(env)),
+  if (is.null(expect)) rda_b(X, env) else setNames(list(), character(0)), "RDA of Hellinger-transformed counts written out in base R (lm fitted values, SVD), checked against vegan::rda on case c42_rda_plants", edge, expect)
+XR <- rbind(c(5, 2, 0, 1), c(1, 3, 4, 0), c(0, 1, 2, 6), c(2, 2, 2, 2), c(4, 0, 1, 3), c(1, 5, 0, 2), c(3, 1, 3, 1))
+rda_case("c42_rda_small", "RDA with 5 sites and 2 environmental variables (2 residual df)", XR[1:5, ], list(depth = c(1, 2, 3, 4, 5), ph = c(6.1, 6.8, 6.3, 7.2, 6.5)), c("small"))
+rda_case("c42_rda_aliased", "RDA with a variable that is the sum of two others (left out as aliased, as vegan does)", XR, list(e1 = 1:7, e2 = c(2, 1, 4, 3, 6, 5, 8), e3 = (1:7) + c(2, 1, 4, 3, 6, 5, 8)), c("singular"))
+rda_case("c42_rda_empty", "RDA with an empty site: its Hellinger profile is 0/0", rbind(XR[1:6, ], c(0, 0, 0, 0)), list(e1 = 1:7, e2 = c(2, 1, 4, 3, 6, 5, 8)), c("zeros_constant"), expect = "error")
+
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), "fieldclass_reference_edge.json")

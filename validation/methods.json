@@ -2913,11 +2913,7 @@
     "ties": "Ties in dissimilarities are ordinary.",
     "ci_df": "No intervals."
    },
-   "edges_open": {
-    "small": "no case yet",
-    "zeros_constant": "empty sites.",
-    "singular": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -2967,11 +2963,7 @@
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "ci_df": "No intervals."
    },
-   "edges_open": {
-    "small": "no case yet",
-    "unbalanced": "no case yet",
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -3104,11 +3096,7 @@
     "ci_df": "No intervals.",
     "unbalanced": "There are no groups whose sizes could differ."
    },
-   "edges_open": {
-    "singular": "collinear environmental variables.",
-    "small": "no case yet",
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],

@@ -32,6 +32,9 @@ Permutation-based p-values of envfit are not compared (random).
 | `ms_nmds_dune` | NMDS global minimum stress - dune | 3 | vegan::metaMDS(trymax = 200) best stress; the app must reach the same minimum |
 | `ms_nmds_vare` | NMDS global minimum stress - lichen pastures | 3 | vegan::metaMDS(trymax = 200) best stress; the app must reach the same minimum |
 | `ms_envfit_vare` | Environmental vectors fitted to NMDS - lichen pastures | 18 | vegan::envfit() vectors (r² and unit direction) |
+| `ms_pcoa_small` | PCoA of Bray-Curtis among 3 sites | 6 | Bray-Curtis in base R; stats::cmdscale(eig = TRUE) (empty sites left out) |
+| `ms_pcoa_emptysite` | PCoA with an empty site (left out, as the page does; vegdist would give NaN) | 8 | Bray-Curtis in base R; stats::cmdscale(eig = TRUE) (empty sites left out) |
+| `ms_hclust_dupsites` | Hierarchical clustering with duplicate sites (zero distances, tied merges) | 20 | Bray-Curtis in base R; stats::hclust() |
 
 ## Hard cases
 
@@ -39,10 +42,10 @@ Permutation-based p-values of envfit are not compared (random).
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | — n/a | The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing. |
 | Tied values | — n/a | Ties in dissimilarities are ordinary. |
-| Zeros, empty categories or constant data | ⬜ open | empty sites. |
-| The smallest sample the method allows | ⬜ open | no case yet |
+| Zeros, empty categories or constant data | ✅ covered | `ms_pcoa_emptysite` |
+| The smallest sample the method allows | ✅ covered | `ms_pcoa_small` |
 | Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
-| A parameter at its boundary (singular fit, variance 0) | ⬜ open | no case yet |
+| A parameter at its boundary (singular fit, variance 0) | ✅ covered | `ms_hclust_dupsites` |
 | An iterative fit that cannot converge or has no finite estimate | ✅ covered | `ms_nmds_dune`, `ms_nmds_vare` |
 | Confidence intervals and their degrees of freedom | — n/a | No intervals. |
 
