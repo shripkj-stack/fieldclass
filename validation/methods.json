@@ -1837,7 +1837,7 @@
     "missing": "Rows with a missing value are left out.",
     "ties": "Ordinary data.",
     "ci_df": "GLMM coefficients use Wald z tests (as glmmTMB and lme4::glmer); no denominator degrees of freedom are used.",
-    "convergence": "Non-convergence shows up as a singular (boundary) fit, covered by mm_x_glmm_singular; the Laplace fit is refined by BFGS and Nelder-Mead from more than one start."
+    "convergence": "Non-convergence shows up as a singular (boundary) fit, covered by mm_x_glmm_singular; the Laplace fit starts from the fitted GLM without random effects and is maximised by BFGS."
    },
    "edges_open": {},
    "no_reference": null,

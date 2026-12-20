@@ -42,7 +42,7 @@ Laplace approximation (exact, as glmmTMB) or adaptive Gauss–Hermite quadrature
 | The smallest sample the method allows | ✅ covered | `mm_x_glmm_small` |
 | Very unequal group sizes | ✅ covered | `mm_x_glmm_unbal` |
 | A parameter at its boundary (singular fit, variance 0) | ✅ covered | `mm_x_glmm_singular` |
-| An iterative fit that cannot converge or has no finite estimate | — n/a | Non-convergence shows up as a singular (boundary) fit, covered by mm_x_glmm_singular; the Laplace fit is refined by BFGS and Nelder-Mead from more than one start. |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | Non-convergence shows up as a singular (boundary) fit, covered by mm_x_glmm_singular; the Laplace fit starts from the fitted GLM without random effects and is maximised by BFGS. |
 | Confidence intervals and their degrees of freedom | — n/a | GLMM coefficients use Wald z tests (as glmmTMB and lme4::glmer); no denominator degrees of freedom are used. |
 
 ## Methodological validation (design scenarios)
