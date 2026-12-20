@@ -17,7 +17,7 @@ function mtRun(){bioSaveInputs();const A=mtRead(bioInputs.mtA,'Table 1'),B=mtRea
  const dA=bioInputs.mtDA||'bray',dB=bioInputs.mtDB||'haversine';const MA=ia.map(i=>A.M[i]),MB=ib.map(i=>B.M[i]);
  if(dB==='haversine'&&(MB[0].length<2||MB.some(r=>Math.abs(r[0])>90||Math.abs(r[1])>180))){xaErr('mtOut','Great-circle distance needs latitude (−90…90) and longitude (−180…180) as the first two numeric columns of table 2.');return}
  if(/bray|jaccard|sorensen/.test(dA)&&MA.some(r=>r.some(v=>v<0))){xaErr('mtOut','Bray–Curtis, Jaccard and Sørensen need non-negative values (counts or cover).');return}
- const D1=dA==='euclidz'?fcRun('mantel',{op:'mtDist',rows:mtZ(MA),method:'euclid'}).raw:fcRun('mantel',{op:'mtDist',rows:MA,method:dA}).raw,D2=dB==='euclidz'?fcRun('mantel',{op:'mtDist',rows:mtZ(MB),method:'euclid'}).raw:fcRun('mantel',{op:'mtDist',rows:dB==='haversine'?MB.map(r=>r.slice(0,2)):MB,method:dB}).raw;
+ const D1=dA==='euclidz'?fcRun('mantel',{op:'mtDist',rows:mtZ(MA),method:'euclid'}).raw:fcRun('mantel',{op:'mtDist',rows:MA,method:dA}).raw,D2=dB==='euclidz'?fcRun('mantel',{op:'mtDist',rows:mtZ(MB),method:'euclid'}).raw:fcRun('mantel',{op:'mtDist',rows:dB==='haversine'?MB.map(r=>r.slice(0,2)):MB,method:dB}).raw;if(D1.error||D2.error){xaErr('mtOut',D1.error||D2.error);return}
  const t=fcRun('mantel',{op:'mtTest',D1:D1,D2:D2,o:{method:bioInputs.mtMeth||'pearson',perm:+(bioInputs.mtPerm||999)}}).raw;MT.res={t,D1,D2,names,dA,dB,note,colsA:A.cols,colsB:B.cols};mtRender()}
 
 function mtRender(){const R=MT.res,out=document.getElementById('mtOut');if(!out)return;const t=R.t,v1=mtVec(R.D1),v2=mtVec(R.D2),sim=/bray|jaccard|sorensen/.test(R.dA);

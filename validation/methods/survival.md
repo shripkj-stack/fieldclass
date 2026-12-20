@@ -32,14 +32,17 @@ Tied event times are handled as R (events before censorings at the same time).
 | `c40_lr_1` | Peto-Peto test (rho = 1), 3 groups | 8 | R survival::survdiff |
 | `c40_km_half` | Kaplan-Meier median when the curve is exactly 0.5 on an interval | 3 | R survival::survfit |
 | `c40_km_n5` | Kaplan-Meier with 5 animals, a tie between an event and a censoring | 6 | survival::survfit(conf.type = 'log') |
+| `c40_km_missing` | Kaplan-Meier with a missing time and a missing status (rows left out) | 7 | R survival::survfit on complete rows |
+| `c40_km_noevents` | Kaplan-Meier when every animal is censored (survival stays at 1) | 2 | R survival::survfit |
+| `c40_lr_noevents` | Log-rank test when one group has no deaths | 6 | R survival::survdiff |
 
 ## Hard cases
 
 | Kind | Status | Case or reason |
 |---|---|---|
-| Missing values: blanks and NA are left out the way the page does it | ⬜ open | no case yet |
+| Missing values: blanks and NA are left out the way the page does it | ✅ covered | `c40_km_missing` |
 | Tied values | ✅ covered | `c40_lr_0`, `c40_km_half`, `c40_km_n5` |
-| Zeros, empty categories or constant data | ⬜ open | no events. |
+| Zeros, empty categories or constant data | ✅ covered | `c40_km_noevents`, `c40_lr_noevents` |
 | The smallest sample the method allows | ✅ covered | `c40_km_n5` |
 | Very unequal group sizes | ✅ covered | `c40_lr_0` |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |

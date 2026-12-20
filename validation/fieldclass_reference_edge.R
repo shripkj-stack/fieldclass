@@ -511,6 +511,86 @@ add("c40_glm_aliased", GLM2, "GLM whose two covariates carry the same informatio
     list(kind = "glm", y = c(2, 3, 1, 5, 4, 6, 7, 5, 9, 8), fam = "poisson", link = "log", type = 2, terms = list("x1", "x2"), emm = "", factors = setNames(list(), character(0)),
          nums = list(x1 = 1:10, x2 = 2 * (1:10))), setNames(list(), character(0)), "R glm() reports an NA coefficient (aliased)", c("singular"), expect = "error")
 
+## ---------------- Dose-response, survival, circular ----------------
+suppressPackageStartupMessages(library(survival))
+MDR <- "Biology Toolkit: dose-response (LC50)"
+fc_fieller <- function(a, b, V, eta, crit) { A <- b^2 - crit^2 * V[2, 2]; B <- 2 * (b * (a - eta) - crit^2 * V[1, 2]); C <- (a - eta)^2 - crit^2 * V[1, 1]
+  if (A <= 0 || B^2 - 4 * A * C < 0) return(c(NA, NA)); sort((-B + c(-1, 1) * sqrt(B^2 - 4 * A * C)) / (2 * A)) }
+fc_dr <- function(dose, n, dead, link, logt = "log10", abbott = "auto", het = "auto", ps = c(0.1, 0.5, 0.9), conf = 0.95) {
+  ctl <- dose == 0; pc <- if (is.numeric(abbott)) abbott else if (abbott == "auto" && any(ctl)) sum(dead[ctl]) / sum(n[ctl]) else 0
+  p <- dead[!ctl] / n[!ctl]; pa <- pmax(0, (p - pc) / (1 - pc)); x <- switch(logt, log10 = log10(dose[!ctl]), ln = log(dose[!ctl]), none = dose[!ctl]); w <- n[!ctl]
+  m <- suppressWarnings(glm(pa ~ x, family = binomial(link = link), weights = w, control = glm.control(epsilon = 1e-15, maxit = 200)))
+  X2 <- sum(residuals(m, "pearson")^2); df <- length(x) - 2; ph <- pchisq(X2, df, lower.tail = FALSE); useh <- het == "always" || (het == "auto" && ph < 0.05); h <- if (useh) X2 / df else 1
+  V <- vcov(m) * h; crit <- if (useh) qt(1 - (1 - conf) / 2, df) else qnorm(1 - (1 - conf) / 2); a <- coef(m)[[1]]; b <- coef(m)[[2]]
+  eta <- if (link == "probit") qnorm(ps) else qlogis(ps); un <- switch(logt, log10 = function(v) 10^v, ln = exp, none = identity)
+  fl <- sapply(eta, function(e) fc_fieller(a, b, V, e, crit))
+  r <- list(dr_a = a, dr_b = b, dr_seb = sqrt(V[2, 2]), dr_X2 = X2, dr_lc = un((eta - a) / b)); if (!anyNA(fl)) { r$dr_lo <- un(fl[1, ]); r$dr_hi <- un(fl[2, ]) }; r }
+dd <- c(0, 1, 2, 4, 8, 16, 32); dn <- c(25, 25, 25, NA, 25, 25, 25); dk <- c(1, 3, 6, 11, 17, NA, 25); ok <- is.finite(dn) & is.finite(dk)
+add("c40_dr_missing", MDR, "Dose-response (probit, Abbott) with two incomplete dose rows left out", list(kind = "dr", dose_text = txt(dd), n_text = txt(dn), dead_text = txt(dk), paired = TRUE,
+    link = "probit", log = "log10", abbott = "auto", het = "auto", ps = c(0.1, 0.5, 0.9)), fc_dr(dd[ok], dn[ok], dk[ok], "probit"), "R glm(binomial, weights = n) on the complete rows; Fieller limits", c("missing"))
+add("c40_dr_small", MDR, "Dose-response (logit) from 3 doses, no control (Pearson X2 on 1 df)", list(kind = "dr", dose = c(2, 6, 18), n = c(20, 20, 20), dead = c(3, 9, 16),
+    link = "logit", log = "log10", abbott = "auto", het = "auto", ps = c(0.1, 0.5, 0.9)), fc_dr(c(2, 6, 18), c(20, 20, 20), c(3, 9, 16), "logit"), "R glm(binomial, weights = n); Fieller limits", c("small"))
+MSV <- "Biology Toolkit: survival (Kaplan-Meier, log-rank)"
+tm <- c(2.1, 3.4, NA, 4.0, 5.2, 6.8, 7.1, 9.3, 10.0, 12.4); stt <- c(1, 0, 1, 1, NA, 1, 0, 1, 1, 0); ok <- is.finite(tm) & is.finite(stt)
+s <- summary(survfit(Surv(tm[ok], stt[ok]) ~ 1), times = c(3, 8), extend = TRUE); tb <- summary(survfit(Surv(tm[ok], stt[ok]) ~ 1))$table
+add("c40_km_missing", MSV, "Kaplan-Meier with a missing time and a missing status (rows left out)", list(kind = "km", time_text = txt(tm), status_text = txt(stt), paired = TRUE, at = c(3, 8)),
+    list(km_surv = s$surv, km_lo = s$lower, km_hi = s$upper, km_med = unname(tb["median"])), "R survival::survfit on complete rows", c("missing"))
+add("c40_km_noevents", MSV, "Kaplan-Meier when every animal is censored (survival stays at 1)", list(kind = "km", time = c(3, 5, 5, 8, 12), status = c(0, 0, 0, 0, 0), at = c(4, 10)),
+    list(km_surv = summary(survfit(Surv(c(3, 5, 5, 8, 12), rep(0, 5)) ~ 1), times = c(4, 10), extend = TRUE)$surv), "R survival::survfit", c("zeros_constant"))
+lt <- c(2, 4, 5, 7, 9, 3, 6, 8, 10, 11, 12, 13); ls <- c(1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0); lg <- rep(c("A", "B"), c(5, 7)); sd0 <- survdiff(Surv(lt, ls) ~ lg)
+add("c40_lr_noevents", MSV, "Log-rank test when one group has no deaths", list(kind = "lr", time = lt, status = ls, group = lg, rho = 0),
+    list(lr_chisq = sd0$chisq, lr_p = pchisq(sd0$chisq, 1, lower.tail = FALSE), lr_O = sd0$obs, lr_E = sd0$exp), "R survival::survdiff", c("zeros_constant"))
+MCI <- "Statistics Lab: circular statistics"
+circ_ref <- function(deg) { r <- deg * pi / 180; C <- mean(cos(r)); S <- mean(sin(r)); rb <- sqrt(C^2 + S^2); n <- length(r); R <- n * rb
+  z <- n * rb^2; pz <- exp(-z) * (1 + (2 * z - z^2) / (4 * n) - (24 * z - 132 * z^2 + 76 * z^3 - 9 * z^4) / (288 * n^2))
+  list(ci_mu = (atan2(S, C) * 180 / pi) %% 360, ci_rbar = rb, ci_sd = sqrt(-2 * log(rb)), ci_p = max(0, min(1, pz))) }
+cd <- c(82.5, 93, NA, 106.5, 87, 96, 103.5, NA, 78, 99)
+add("c40_ci_missing", MCI, "Circular mean and Rayleigh test with blank directions (left out)", list(kind = "circ", deg_text = txt(cd)), circ_ref(cd[is.finite(cd)]),
+    "mean direction, mean resultant length, circular SD sqrt(-2 ln R) in radians, Rayleigh p by the series used in circular::rayleigh.test (clipped to [0, 1]), in base R", c("missing"))
+ct <- c(90, 90, 90, 120, 120, 60, 60, 90, 90, 120)
+add("c40_ci_ties", MCI, "Circular mean and Rayleigh test with many identical directions", list(kind = "circ", deg = ct), circ_ref(ct), "as above", c("ties"))
+add("c40_ci_constant", MCI, "Circular summary when every direction is the same (R = 1)", list(kind = "circ", deg = c(45, 45, 45, 45, 45)),
+    list(ci_mu = 45, ci_rbar = 1, ci_sd = 0), "mean direction, R and circular SD in base R", c("zeros_constant"))
+A1inv <- function(x) ifelse(0 <= x & x < 0.53, 2 * x + x^3 + (5 * x^5) / 6, ifelse(x < 0.85, -0.4 + 1.39 * x + 0.43 / (1 - x), 1 / (x^3 - 4 * x^2 + 3 * x)))
+ww_ref <- function(G) { r <- lapply(G, function(g) g * pi / 180); n <- sapply(r, length); N <- sum(n); k <- length(r)
+  Ri <- sapply(r, function(x) sqrt(sum(cos(x))^2 + sum(sin(x))^2)); a <- unlist(r); R <- sqrt(sum(cos(a))^2 + sum(sin(a))^2); kap <- A1inv(R / N)
+  F <- (1 + 3 / (8 * kap)) * ((N - k) * (sum(Ri) - R)) / ((k - 1) * (N - sum(Ri))); list(ww_F = F, ww_p = pf(F, k - 1, N - k, lower.tail = FALSE)) }
+# self-check of this transcription against circular::watson.williams.test (committed case c40_ci_ww)
+mainref <- jsonlite::fromJSON("fieldclass_reference.json", simplifyVector = FALSE); wwc <- Filter(function(c) c$id == "c40_ci_ww", mainref$cases)[[1]]
+chk <- ww_ref(lapply(wwc$inputs$g, unlist)); stopifnot(abs(chk$ww_F - wwc$ref$ww_F) < 1e-9 * abs(wwc$ref$ww_F), abs(chk$ww_p - wwc$ref$ww_p) < 1e-9)
+gw <- list(c(80, 95, 110, 70), c(150, 140, 165, 130, 155, 170, 145, 160, 150, 135, 158, 149))
+add("c40_ci_ww_unbal", MCI, "Watson-Williams test with groups of 4 and 12 directions", list(kind = "ww", g = gw), ww_ref(gw),
+    "Watson-Williams F with the (1 + 3/(8 kappa)) correction, as circular::watson.williams.test, in base R (checked against circular on case c40_ci_ww)", c("unbalanced"))
+## ---------------- Mantel, beta partitioning, indicator species ----------------
+bray_d <- function(X) { n <- nrow(X); v <- c(); for (j in 1:(n - 1)) for (i in (j + 1):n) v <- c(v, sum(abs(X[i, ] - X[j, ])) / sum(X[i, ] + X[j, ])); v }
+euc_d <- function(X) as.vector(dist(X))
+MA <- rbind(c(5, 2, 0, 1), c(3, 4, 1, 0), c(0, 6, 2, 3), c(1, 1, 7, 2)); MB <- rbind(c(0, 0), c(1, 0.5), c(2.5, 1), c(3, 3))
+add("c40_mt_small", "Statistics Lab: Mantel test", "Mantel r from 4 sites (6 pairs): Bray-Curtis vs Euclidean", list(kind = "mantel", A = lapply(1:4, function(i) MA[i, ]), B = lapply(1:4, function(i) MB[i, ]), dA = "bray", method = "pearson"),
+    list(mt_r = cor(bray_d(MA), euc_d(MB))), "Bray-Curtis and Euclidean distances and Pearson r in base R (as vegan::mantel statistic)", c("small"))
+MZ <- rbind(c(5, 2, 0), c(0, 0, 0), c(0, 6, 2), c(1, 1, 7), c(3, 0, 2))
+add("c40_mt_emptysite", "Statistics Lab: Mantel test", "Mantel test when a site has no individuals: Bray-Curtis is undefined", list(kind = "mantel", A = lapply(1:5, function(i) MZ[i, ]), B = lapply(1:5, function(i) c(i, i %% 2)), dA = "bray", method = "pearson"),
+    setNames(list(), character(0)), "vegdist(bray): 0/0 for the empty site", c("zeros_constant"), expect = "error")
+bp_multi <- function(X) { P <- (X > 0) * 1; sh <- P %*% t(P); ns <- abs(sweep(sh, 2, diag(sh))); lt <- lower.tri(sh)
+  mn <- sum(pmin(ns, t(ns))[lt]); mx <- sum(pmax(ns, t(ns))[lt]); a <- sum(diag(sh)) - sum(colSums(P) > 0)
+  n <- nrow(X); A <- B <- matrix(0, n, n); for (i in 1:n) for (j in 1:n) { A[i, j] <- sum(pmin(X[i, ], X[j, ])); B[i, j] <- sum(X[i, ]) - A[i, j] }
+  amn <- sum(pmin(B, t(B))[lt]); amx <- sum(pmax(B, t(B))[lt]); Ash <- sum(X) - sum(apply(X, 2, max))
+  c(sor = (mn + mx) / (mn + mx + 2 * a), sim = mn / (mn + a), sne = (a / (mn + a)) * ((mx - mn) / (2 * a + mx + mn)), jac = (mn + mx) / (mn + mx + a), jtu = 2 * mn / (2 * mn + a), jne = (a / (2 * mn + a)) * ((mx - mn) / (a + mx + mn)),
+    bray = (amn + amx) / (amn + amx + 2 * Ash), bal = amn / (amn + Ash), gra = (Ash / (amn + Ash)) * ((amx - amn) / (2 * Ash + amx + amn))) }
+MBP <- "Biology Toolkit: beta-diversity partitioning"
+X2 <- rbind(c(4, 2, 0, 1), c(1, 3, 5, 0))
+add("c43_beta_small", MBP, "Beta diversity partitioning for 2 sites", list(kind = "beta", X = lapply(1:2, function(i) X2[i, ])), list(bp = num(bp_multi(X2))), "Formulas of betapart::beta.multi and beta.multi.abund (Baselga 2010, 2013) in base R", c("small"))
+X3 <- rbind(c(4, 2, 0, 0, 1), c(1, 3, 5, 0, 0), c(0, 2, 2, 0, 6))
+add("c43_beta_zerospecies", MBP, "Beta diversity partitioning with a species absent from every site (a zero column)", list(kind = "beta", X = lapply(1:3, function(i) X3[i, ])), list(bp = num(bp_multi(X3))), "as above", c("zeros_constant"))
+MIV <- "Biology Toolkit: indicator species & SIMPER"
+iv_stat <- function(X, g) { g <- factor(g, levels = unique(g)); m <- sapply(levels(g), function(l) colMeans(X[g == l, , drop = FALSE])); A <- m / rowSums(m); A[is.na(A)] <- 0
+  B <- sapply(levels(g), function(l) colMeans(X[g == l, , drop = FALSE] > 0)); iv <- sqrt(A * B); k <- apply(iv, 1, which.max)
+  list(iv_stat = num(iv[cbind(seq_len(nrow(iv)), k)]), iv_A = num(A[cbind(seq_len(nrow(iv)), k)]), iv_B = num(B[cbind(seq_len(nrow(iv)), k)])) }
+iv_case <- function(id, label, X, g, edge) add(id, MIV, label, list(kind = "indval", X = lapply(seq_len(nrow(X)), function(i) X[i, ]), groups = g), iv_stat(X, g), "IndVal.g formula as indicspecies::multipatt(duleg = TRUE), in base R", edge)
+iv_case("c42_iv_small", "IndVal.g with 2 groups of 2 plots", rbind(c(5, 0, 2), c(3, 1, 0), c(0, 4, 2), c(1, 6, 0)), c("wet", "wet", "dry", "dry"), c("small"))
+iv_case("c42_iv_unbal", "IndVal.g with groups of 2 and 8 plots", rbind(c(6, 0, 1), c(4, 0, 0), c(0, 3, 2), c(1, 5, 0), c(0, 2, 2), c(0, 4, 1), c(1, 3, 3), c(0, 6, 0), c(0, 1, 2), c(0, 2, 1)),
+        c("pond", "pond", rep("stream", 8)), c("unbalanced"))
+iv_case("c42_iv_ties", "IndVal.g with two species of identical counts", rbind(c(5, 5, 0), c(3, 3, 1), c(0, 0, 4), c(1, 1, 6), c(0, 0, 3), c(2, 2, 0)), c("a", "a", "b", "b", "b", "a"), c("ties"))
+
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), "fieldclass_reference_edge.json")

@@ -84,7 +84,8 @@ function valCompute(c){const I=c.inputs,id=c.id;
 /* v1.61: inputs typed as text (with NA or blanks) go through the same parser as the pages, so missing values are tested
    the way users enter them; paired inputs drop incomplete pairs, as the pages do */
 function valPrep(c){const I={...c.inputs},tk=Object.keys(I).filter(k=>k.endsWith('_text'));
- if(I.paired&&tk.length===2){const r=pairAlign(I[tk[0]],I[tk[1]]);if(!r.err){I[tk[0].slice(0,-5)]=r.x;I[tk[1].slice(0,-5)]=r.y}}
+ if(I.paired&&tk.length>2){/* v1.66: three or more aligned columns (e.g. dose, n, dead): rows with a missing value are left out */const col=t=>String(t).trim().split(/[\s,;]+/).filter(x=>x!=='').map(x=>/^(NA|N\/A|NaN|\.|-)$/i.test(x)?NaN:Number(x)),C=tk.map(k=>col(I[k])),keep=C[0].map((_,i)=>C.every(c=>Number.isFinite(c[i])));tk.forEach((k,j)=>{I[k.slice(0,-5)]=C[j].filter((_,i)=>keep[i])})}
+ else if(I.paired&&tk.length===2){const r=pairAlign(I[tk[0]],I[tk[1]]);if(!r.err){I[tk[0].slice(0,-5)]=r.x;I[tk[1].slice(0,-5)]=r.y}}
  else tk.forEach(k=>{I[k.slice(0,-5)]=parseNumList(I[k])});
  if(I.groups_text)I.groups=Object.fromEntries(Object.entries(I.groups_text).map(([g,t])=>[g,parseNumList(t)]));
  /* v1.66: a list of typed groups ("g_texts", "groups_texts"): each parsed as the page parses typed values */

@@ -26,6 +26,8 @@ Correlation (Pearson or Spearman) between two distance matrices; the statistic i
 | `c40_mt_bray_pearson` | Mantel r: bray dissimilarity vs Euclidean distance (pearson), mite data | 1 | R vegan::mantel (statistic) |
 | `c40_mt_bray_spearman` | Mantel r: bray dissimilarity vs Euclidean distance (spearman), mite data | 1 | R vegan::mantel (statistic) |
 | `c40_mt_jaccard_pearson` | Mantel r: jaccard dissimilarity vs Euclidean distance (pearson), mite data | 1 | R vegan::mantel (statistic) |
+| `c40_mt_small` | Mantel r from 4 sites (6 pairs): Bray-Curtis vs Euclidean | 1 | Bray-Curtis and Euclidean distances and Pearson r in base R (as vegan::mantel statistic) |
+| `c40_mt_emptysite` | Mantel test when a site has no individuals: Bray-Curtis is undefined | refuses (no result) | vegdist(bray): 0/0 for the empty site |
 
 ## Hard cases
 
@@ -33,8 +35,8 @@ Correlation (Pearson or Spearman) between two distance matrices; the statistic i
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | — n/a | The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing. |
 | Tied values | ✅ covered | `c40_mt_bray_spearman` |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
-| The smallest sample the method allows | ⬜ open | no case yet |
+| Zeros, empty categories or constant data | ✅ covered | `c40_mt_emptysite` |
+| The smallest sample the method allows | ✅ covered | `c40_mt_small` |
 | Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
 | An iterative fit that cannot converge or has no finite estimate | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |

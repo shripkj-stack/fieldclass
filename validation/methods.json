@@ -3030,10 +3030,7 @@
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "ci_df": "No interval."
    },
-   "edges_open": {
-    "small": "no case yet",
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -3078,9 +3075,6 @@
     "ci_df": "No intervals."
    },
    "edges_open": {
-    "small": "no case yet",
-    "unbalanced": "no case yet",
-    "ties": "no case yet",
     "zeros_constant": "no case yet"
    },
    "no_reference": null,
@@ -3175,10 +3169,7 @@
     "ci_df": "No intervals.",
     "ties": "Ordinary data."
    },
-   "edges_open": {
-    "small": "no case yet",
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -3223,10 +3214,7 @@
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "ties": "Ordinary data."
    },
-   "edges_open": {
-    "missing": "no case yet",
-    "small": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [
@@ -3273,10 +3261,7 @@
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
    },
-   "edges_open": {
-    "missing": "no case yet",
-    "zeros_constant": "no events."
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -3322,12 +3307,7 @@
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
    },
-   "edges_open": {
-    "missing": "no case yet",
-    "zeros_constant": "no case yet",
-    "ties": "no case yet",
-    "unbalanced": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],

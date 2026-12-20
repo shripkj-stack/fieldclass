@@ -162,7 +162,7 @@ function mtTest(D1,D2,o={}){const n=D1.length,method=o.method||'pearson',perm=o.
  for(let k=0;k<perm;k++){const p=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(rng()*(i+1));[p[i],p[j]]=[p[j],p[i]]}const v=[];for(let i=1;i<n;i++)for(let j=0;j<i;j++)v.push(D1[p[i]][p[j]]);const rp=mtCor(v,v2,method);nulls.push(rp);if(rp>=r-1e-12)ge++}
  return {r,p:perm?(ge+1)/(perm+1):NaN,perm,method,n,nulls}}
 function mtHaversine(lat1,lon1,lat2,lon2){const R=6371.0088,toR=Math.PI/180,dl=(lat2-lat1)*toR,dn=(lon2-lon1)*toR,a=Math.sin(dl/2)**2+Math.cos(lat1*toR)*Math.cos(lat2*toR)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(a)))}
-function mtDist(rows,method){const n=rows.length,D=Array.from({length:n},()=>Array(n).fill(0));for(let i=0;i<n;i++)for(let j=0;j<i;j++){const a=rows[i],b=rows[j];let d;
+function mtDist(rows,method){if((method==='bray'||method==='jaccard')&&rows.some(r=>!r.some(v=>v>0)))return {error:'A site has no individuals, so its '+(method==='bray'?'Bray-Curtis':'Jaccard')+' dissimilarity is undefined. Remove empty sites.'};const n=rows.length,D=Array.from({length:n},()=>Array(n).fill(0));for(let i=0;i<n;i++)for(let j=0;j<i;j++){const a=rows[i],b=rows[j];let d;
  if(method==='bray'){let num=0,den=0;for(let k=0;k<a.length;k++){num+=Math.abs(a[k]-b[k]);den+=a[k]+b[k]}d=den?num/den:0}
  else if(method==='jaccard'){let num=0,den=0;for(let k=0;k<a.length;k++){num+=Math.abs(a[k]-b[k]);den+=a[k]+b[k]}const B=den?num/den:0;d=2*B/(1+B)}
  else if(method==='sorensen'||method==='jaccardpa'){let A=0,Bc=0,C=0;for(let k=0;k<a.length;k++){const x=a[k]>0,y=b[k]>0;if(x&&y)A++;else if(x)Bc++;else if(y)C++}d=method==='sorensen'?((Bc+C)/(2*A+Bc+C)||0):((Bc+C)/(A+Bc+C)||0)}
