@@ -35,12 +35,13 @@ Identical values make the test undefined: refused, as R.
 | `tg_sw_n200` | Shapiro–Wilk test, n = 200 | 2 | R stats::shapiro.test |
 | `tg_sw_n1000` | Shapiro–Wilk test, n = 1000 | 2 | R stats::shapiro.test |
 | `tg_sw_constant` | Shapiro-Wilk on identical values: no test is possible | refuses (no result) | R stops: 'all x values are identical' |
+| `tg_sw_missing` | Shapiro-Wilk with NA typed in (left out) | 2 | shapiro.test() on the values given |
 
 ## Hard cases
 
 | Kind | Status | Case or reason |
 |---|---|---|
-| Missing values: blanks and NA are left out the way the page does it | ⬜ open | no case yet |
+| Missing values: blanks and NA are left out the way the page does it | ✅ covered | `tg_sw_missing` |
 | Tied values | ✅ covered | `tg_sw_n20_ties` |
 | Zeros, empty categories or constant data | ✅ covered | `tg_sw_constant` |
 | The smallest sample the method allows | ✅ covered | `tg_sw_n3` |

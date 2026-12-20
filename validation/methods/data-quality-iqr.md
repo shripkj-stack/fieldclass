@@ -26,19 +26,22 @@ Missing values are ignored.
 | Case | What it tests | Values | Source |
 |---|---|---|---|
 | `dq_iqr` | IQR outlier fences - airquality Ozone (with missing values) | 5 | quantile(type = 7, na.rm = TRUE); 1.5 x IQR rule |
+| `dq_iqr_ties` | IQR outlier fences with many tied values | 5 | quantile(type = 7, na.rm = TRUE); 1.5 x IQR rule |
+| `dq_iqr_constant` | IQR outlier fences when most values are identical (IQR 0: every other value is flagged) | 5 | quantile(type = 7, na.rm = TRUE); 1.5 x IQR rule |
+| `dq_iqr_small` | IQR outlier fences with 3 values | 5 | quantile(type = 7, na.rm = TRUE); 1.5 x IQR rule |
 
 ## Hard cases
 
 | Kind | Status | Case or reason |
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | ✅ covered | `dq_iqr` |
-| Tied values | ⬜ open | no case yet |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
-| The smallest sample the method allows | ⬜ open | no case yet |
+| Tied values | ✅ covered | `dq_iqr_ties` |
+| Zeros, empty categories or constant data | ✅ covered | `dq_iqr_constant` |
+| The smallest sample the method allows | ✅ covered | `dq_iqr_small` |
 | Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
 | An iterative fit that cannot converge or has no finite estimate | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
-| Confidence intervals and their degrees of freedom | ✅ covered | `dq_iqr` |
+| Confidence intervals and their degrees of freedom | ✅ covered | `dq_iqr`, `dq_iqr_ties`, `dq_iqr_constant`, `dq_iqr_small` |
 
 ## Methodological validation (design scenarios)
 

@@ -31,6 +31,7 @@ Non-numeric entries and blanks are left out before any calculation.
 | `st_desc_missing` | Descriptive statistics with NA and blanks typed in (left out) | 7 | mean(), sd(), quantile(type = 7), t.test()$conf.int on complete values |
 | `st_desc_n2` | Descriptive statistics with 2 values (CI with 1 df) | 5 | mean(), sd(), t.test()$conf.int |
 | `st_desc_ties` | Descriptive statistics with many tied values (quantiles by interpolation) | 5 | quantile(type = 7) |
+| `st_desc_constant` | Descriptive statistics of identical values (SD 0, the interval collapses to the mean) | 7 | mean(), sd(), quantile(type = 7); mean +/- qt * 0 |
 
 ## Hard cases
 
@@ -38,7 +39,7 @@ Non-numeric entries and blanks are left out before any calculation.
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | ✅ covered | `st_desc_missing` |
 | Tied values | ✅ covered | `st_desc_ties` |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
+| Zeros, empty categories or constant data | ✅ covered | `st_desc_constant` |
 | The smallest sample the method allows | ✅ covered | `st_desc_n2` |
 | Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |

@@ -28,19 +28,21 @@ H = 12/(N(N + 1))·Σ Rᵢ²/nᵢ − 3(N + 1), divided by the tie correction 1 
 | `np_kw_unbal` | Kruskal-Wallis, groups of 2, 6 and 25 | 3 | kruskal.test() |
 | `np_kw_ties` | Kruskal-Wallis with many ties | 3 | kruskal.test() |
 | `np_kw_small` | Kruskal-Wallis with 2 values per group | 3 | kruskal.test() |
+| `np_kw_missing` | Kruskal-Wallis, values typed with NA (left out) | 3 | kruskal.test() on the values given |
+| `np_kw_constant` | Kruskal-Wallis when every value is the same: no test is possible | refuses (no result) | kruskal.test(): statistic NaN |
 
 ## Hard cases
 
 | Kind | Status | Case or reason |
 |---|---|---|
-| Missing values: blanks and NA are left out the way the page does it | ⬜ open | no case yet |
+| Missing values: blanks and NA are left out the way the page does it | ✅ covered | `np_kw_missing` |
 | Tied values | ✅ covered | `np_kw_airq`, `np_kw_ties` |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
+| Zeros, empty categories or constant data | ✅ covered | `np_kw_constant` |
 | The smallest sample the method allows | ✅ covered | `np_kw_small` |
 | Very unequal group sizes | ✅ covered | `np_kw_unbal` |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
 | An iterative fit that cannot converge or has no finite estimate | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
-| Confidence intervals and their degrees of freedom | ✅ covered | `np_kw_plant`, `np_kw_airq`, `np_kw_unbal`, `np_kw_ties`, `np_kw_small` |
+| Confidence intervals and their degrees of freedom | ✅ covered | `np_kw_plant`, `np_kw_airq`, `np_kw_unbal`, `np_kw_ties`, `np_kw_small`, `np_kw_missing` |
 
 ## Methodological validation (design scenarios)
 

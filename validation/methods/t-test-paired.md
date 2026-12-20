@@ -29,14 +29,16 @@ Pairs with a missing value in either column are left out, as R's complete-case p
 | `np_paired_sleep` | Paired t-test - sleep data (10 pairs) | 6 | t.test(paired = TRUE) |
 | `np_paired_missing` | Paired t-test, pairs with a missing value are left out | 5 | t.test(paired = TRUE) on complete pairs |
 | `np_paired_small` | Paired t-test, 3 pairs (df = 2) | 5 | t.test(paired = TRUE) |
+| `np_paired_ties` | Paired t-test whose differences are tied (only two distinct differences) | 6 | t.test(paired = TRUE) |
+| `np_paired_constant` | Paired t-test when every difference is the same: no test is possible | refuses (no result) | t.test(paired = TRUE): data are essentially constant |
 
 ## Hard cases
 
 | Kind | Status | Case or reason |
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | ✅ covered | `np_paired_missing` |
-| Tied values | ⬜ open | tied differences do not change the t statistic. |
-| Zeros, empty categories or constant data | ⬜ open | all differences equal makes the test undefined. |
+| Tied values | ✅ covered | `np_paired_ties` |
+| Zeros, empty categories or constant data | ✅ covered | `np_paired_constant` |
 | The smallest sample the method allows | ✅ covered | `np_paired_small` |
 | Very unequal group sizes | — n/a | Paired data have equal numbers by definition. |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |

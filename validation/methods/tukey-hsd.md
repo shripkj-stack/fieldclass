@@ -30,14 +30,16 @@ ptukey/qtukey follow R's algorithms (Copenhaver & Holland 1988).
 | `np_ptukey_grid` | Studentized range - ptukey upper tail and qtukey(0.95) grid | 16 | ptukey(), qtukey() |
 | `np_tukey_unbal` | Tukey-Kramer HSD, groups of 3, 10 and 30 | 12 | TukeyHSD(aov()) |
 | `np_tukey_small_ties` | Tukey HSD with 2 tied values per group | 12 | TukeyHSD(aov()) |
+| `np_tukey_missing` | Tukey-Kramer HSD, values typed with NA (left out) | 12 | TukeyHSD(aov()) on the values given |
+| `np_tukey_constant` | Tukey HSD when every group is constant (no residual variance): no test is possible | refuses (no result) | TukeyHSD(aov()): residual variance 0 |
 
 ## Hard cases
 
 | Kind | Status | Case or reason |
 |---|---|---|
-| Missing values: blanks and NA are left out the way the page does it | ⬜ open | no case yet |
+| Missing values: blanks and NA are left out the way the page does it | ✅ covered | `np_tukey_missing` |
 | Tied values | ✅ covered | `np_tukey_small_ties` |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
+| Zeros, empty categories or constant data | ✅ covered | `np_tukey_constant` |
 | The smallest sample the method allows | ✅ covered | `np_tukey_small_ties` |
 | Very unequal group sizes | ✅ covered | `np_tukey_chick`, `np_tukey_unbal` |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |

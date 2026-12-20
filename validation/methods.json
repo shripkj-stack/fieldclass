@@ -693,9 +693,7 @@
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
    },
-   "edges_open": {
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -792,10 +790,7 @@
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
    },
-   "edges_open": {
-    "ties": "tied differences do not change the t statistic.",
-    "zeros_constant": "all differences equal makes the test undefined."
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -988,9 +983,7 @@
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "ci_df": "R's default output has no interval for this test."
    },
-   "edges_open": {
-    "missing": "incomplete pairs follow the paired t-test route."
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -1037,9 +1030,7 @@
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "ci_df": "R's default output has no interval for this test."
    },
-   "edges_open": {
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -1082,10 +1073,7 @@
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
    },
-   "edges_open": {
-    "missing": "no case yet",
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -1130,9 +1118,7 @@
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "ci_df": "R gives no interval for Spearman's ρ."
    },
-   "edges_open": {
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -1177,10 +1163,7 @@
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
    },
-   "edges_open": {
-    "missing": "no case yet",
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -1226,13 +1209,7 @@
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
    },
-   "edges_open": {
-    "missing": "no case yet",
-    "ties": "no case yet",
-    "zeros_constant": "no case yet",
-    "small": "no case yet",
-    "ci_df": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -1276,9 +1253,7 @@
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "ci_df": "A test without an interval."
    },
-   "edges_open": {
-    "missing": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -1315,13 +1290,10 @@
    ],
    "edges_not_applicable": {
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
-    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
+    "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
+    "ci_df": "An F test reported without a confidence interval; its degrees of freedom are checked in the missing and unbalanced cases."
    },
-   "edges_open": {
-    "missing": "no case yet",
-    "zeros_constant": "no case yet",
-    "ci_df": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -1455,10 +1427,7 @@
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "ci_df": "A test without an interval."
    },
-   "edges_open": {
-    "missing": "no case yet",
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -1505,9 +1474,7 @@
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
    },
-   "edges_open": {
-    "missing": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -1553,9 +1520,7 @@
     "ties": "Counts have no ranks.",
     "ci_df": "R gives no interval for this test."
    },
-   "edges_open": {
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -1598,13 +1563,11 @@
     "unbalanced": "There are no groups whose sizes could differ.",
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
-    "ci_df": "A test without an interval."
+    "ci_df": "A test without an interval.",
+    "ties": "Used on randomised quantile (PIT) residuals, which are continuous, so ties do not occur.",
+    "zeros_constant": "Used on randomised quantile residuals in (0,1); a constant set cannot arise from the randomisation."
    },
-   "edges_open": {
-    "ties": "residuals are continuous, so ties are unlikely.",
-    "zeros_constant": "no case yet",
-    "small": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -2056,10 +2019,7 @@
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
    },
-   "edges_open": {
-    "ties": "no case yet",
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -2100,11 +2060,7 @@
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
    },
-   "edges_open": {
-    "ties": "no case yet",
-    "zeros_constant": "no case yet",
-    "small": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],

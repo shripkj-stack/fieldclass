@@ -26,15 +26,16 @@ Used on simulated (DHARMa-style) residuals.
 | Case | What it tests | Values | Source |
 |---|---|---|---|
 | `ks_uniform` | Kolmogorov-Smirnov test against the uniform distribution (exact, n = 40; asymptotic, n = 150) | 4 | ks.test(x, "punif") |
+| `ks_small` | Kolmogorov-Smirnov test against the uniform distribution, n = 5 and 8 (exact) | 4 | ks.test(x, "punif") (exact) |
 
 ## Hard cases
 
 | Kind | Status | Case or reason |
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | — n/a | Applied to computed residuals, which are complete. |
-| Tied values | ⬜ open | residuals are continuous, so ties are unlikely. |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
-| The smallest sample the method allows | ⬜ open | no case yet |
+| Tied values | — n/a | Used on randomised quantile (PIT) residuals, which are continuous, so ties do not occur. |
+| Zeros, empty categories or constant data | — n/a | Used on randomised quantile residuals in (0,1); a constant set cannot arise from the randomisation. |
+| The smallest sample the method allows | ✅ covered | `ks_small` |
 | Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
 | An iterative fit that cannot converge or has no finite estimate | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |

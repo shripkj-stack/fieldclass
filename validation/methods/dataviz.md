@@ -45,14 +45,16 @@ Missing values use pairwise complete observations in the correlation matrix.
 | `dv_pretty_a` | Axis ticks: pretty(c(0.137, 9.86), n = 5) | 6 | base::pretty |
 | `dv_pretty_b` | Axis ticks: pretty(c(-3.2, 47), n = 7) | 7 | base::pretty |
 | `dv_pretty_c` | Axis ticks: pretty(c(1001, 1009), n = 5) | 6 | base::pretty |
+| `dv_hist_ties` | Histogram, Sturges rule - many tied values on the bin edges | 19 | graphics::hist(plot = FALSE) |
+| `dv_hist_constant` | Histogram of identical values (one bin around the value) | 4 | graphics::hist(plot = FALSE) |
 
 ## Hard cases
 
 | Kind | Status | Case or reason |
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | ✅ covered | `dv_cor_pearson_na_bh` |
-| Tied values | ⬜ open | no case yet |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
+| Tied values | ✅ covered | `dv_hist_ties` |
+| Zeros, empty categories or constant data | ✅ covered | `dv_hist_constant` |
 | The smallest sample the method allows | ✅ covered | `dv_hist_n12` |
 | Very unequal group sizes | — n/a | Groups are summarised separately. |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |

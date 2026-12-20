@@ -2,7 +2,7 @@
 
 *Generated from `validation/methods.json` by `python tools/methods.py`; checked on every change.*
 
-70 methods · 335 R reference cases · 70 on the engine contract · hard cases: 127 covered, 151 open · 0 of 70 reviewed.
+70 methods · 362 R reference cases · 70 on the engine contract · hard cases: 155 covered, 120 open · 0 of 70 reviewed.
 
 Each method has a card with its mathematical specification, R reference implementation, assumptions, reference cases, hard cases, design scenarios, plausibility checks and review status.
 
@@ -22,26 +22,26 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Trim-and-fill](methods/publication-bias-trimfill.md) | 5 | ✅ | — | ⬜ | ⬜ | ⬜ | — | ⬜ | ⬜ | ✅ | awaiting review |
 | [Three-level (multilevel) meta-analysis](methods/meta-multilevel.md) | 5 | ✅ | — | — | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | ✅ | awaiting review |
 | [Agreement between two screeners (Cohen's κ, PABAK, Gwet's AC1)](methods/screening-agreement.md) | 4 | ✅ | ⬜ | — | ✅ | ⬜ | — | — | — | ✅ | awaiting review |
-| [Descriptive statistics (mean, SD, quantiles, CI of the mean, CV, IQR, skewness)](methods/descriptive.md) | 6 | ✅ | ✅ | ✅ | ⬜ | ✅ | — | — | — | ✅ | awaiting review |
+| [Descriptive statistics (mean, SD, quantiles, CI of the mean, CV, IQR, skewness)](methods/descriptive.md) | 7 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [Two-sample t-test (Student and Welch) with effect sizes](methods/t-test-two-sample.md) | 10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
-| [Paired t-test](methods/t-test-paired.md) | 3 | ✅ | ✅ | ⬜ | ⬜ | ✅ | — | — | — | ✅ | awaiting review |
+| [Paired t-test](methods/t-test-paired.md) | 5 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [Pearson correlation](methods/correlation-pearson.md) | 5 | ✅ | ✅ | — | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [One-way ANOVA with effect sizes](methods/anova-one-way.md) | 6 | ✅ | ✅ | — | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
 | [Chi-square test of independence with Cramér's V](methods/chi-square-independence.md) | 6 | ✅ | — | — | ✅ | ✅ | — | — | — | ✅ | awaiting review |
-| [Wilcoxon signed-rank test](methods/wilcoxon-signed-rank.md) | 5 | ✅ | ⬜ | ✅ | ✅ | ✅ | — | — | — | — | awaiting review |
-| [Mann–Whitney U (Wilcoxon rank-sum) test](methods/mann-whitney.md) | 8 | ✅ | ✅ | ✅ | ⬜ | ✅ | ✅ | — | — | — | awaiting review |
-| [Kruskal–Wallis test](methods/kruskal-wallis.md) | 5 | ✅ | ⬜ | ✅ | ⬜ | ✅ | ✅ | — | — | ✅ | awaiting review |
-| [Spearman rank correlation](methods/spearman.md) | 5 | ✅ | ✅ | ✅ | ⬜ | ✅ | — | — | — | — | awaiting review |
-| [Tukey HSD and Tukey–Kramer comparisons](methods/tukey-hsd.md) | 5 | ✅ | ⬜ | ✅ | ⬜ | ✅ | ✅ | — | — | ✅ | awaiting review |
-| [Welch ANOVA, Games–Howell, Dunn tests and compact letters](methods/welch-anova-posthoc.md) | 3 | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ✅ | — | — | ⬜ | awaiting review |
-| [Shapiro–Wilk normality test](methods/shapiro-wilk.md) | 10 | ✅ | ⬜ | ✅ | ✅ | ✅ | — | — | — | — | awaiting review |
-| [Brown–Forsythe and Levene tests of equal variances](methods/levene-brown-forsythe.md) | 4 | ✅ | ⬜ | ✅ | ⬜ | ✅ | ✅ | — | — | ⬜ | awaiting review |
+| [Wilcoxon signed-rank test](methods/wilcoxon-signed-rank.md) | 6 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | — | awaiting review |
+| [Mann–Whitney U (Wilcoxon rank-sum) test](methods/mann-whitney.md) | 9 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | awaiting review |
+| [Kruskal–Wallis test](methods/kruskal-wallis.md) | 7 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
+| [Spearman rank correlation](methods/spearman.md) | 6 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | — | awaiting review |
+| [Tukey HSD and Tukey–Kramer comparisons](methods/tukey-hsd.md) | 7 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
+| [Welch ANOVA, Games–Howell, Dunn tests and compact letters](methods/welch-anova-posthoc.md) | 7 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
+| [Shapiro–Wilk normality test](methods/shapiro-wilk.md) | 11 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | — | awaiting review |
+| [Brown–Forsythe and Levene tests of equal variances](methods/levene-brown-forsythe.md) | 6 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | awaiting review |
 | [Fisher's exact test (2 × 2) with conditional odds ratio](methods/fisher-exact.md) | 7 | ✅ | — | — | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [Chi-square goodness of fit and exact binomial test](methods/goodness-of-fit.md) | 6 | ✅ | — | — | ✅ | ✅ | — | — | — | ✅ | awaiting review |
-| [Friedman test](methods/friedman.md) | 3 | ✅ | ⬜ | ✅ | ⬜ | ✅ | — | — | — | — | awaiting review |
-| [Simple linear regression](methods/linear-regression-simple.md) | 5 | ✅ | ⬜ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
-| [McNemar test](methods/mcnemar.md) | 3 | ✅ | — | — | ⬜ | ✅ | — | — | — | — | awaiting review |
-| [Kolmogorov–Smirnov test against the uniform distribution](methods/ks-uniform.md) | 1 | ✅ | — | ⬜ | ⬜ | ⬜ | — | — | — | — | awaiting review |
+| [Friedman test](methods/friedman.md) | 5 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | — | awaiting review |
+| [Simple linear regression](methods/linear-regression-simple.md) | 6 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
+| [McNemar test](methods/mcnemar.md) | 4 | ✅ | — | — | ✅ | ✅ | — | — | — | — | awaiting review |
+| [Kolmogorov–Smirnov test against the uniform distribution](methods/ks-uniform.md) | 2 | ✅ | — | — | — | ✅ | — | — | — | — | awaiting review |
 | [Linear models: two-way ANOVA, ANCOVA, Type II and III tests, estimated marginal means](methods/linear-models.md) | 4 | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ✅ | — | — | ⬜ | awaiting review |
 | [Generalised linear models (Poisson, negative binomial, binomial; offsets)](methods/glm.md) | 9 | ✅ | ⬜ | ⬜ | ✅ | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | awaiting review |
 | [Zero-inflated and hurdle count models (ZIP, ZINB, hurdle Poisson and NB)](methods/zero-inflated-hurdle.md) | 8 | ✅ | ⬜ | ⬜ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | awaiting review |
@@ -50,8 +50,8 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Generalised linear mixed models (binomial, Poisson, negative binomial; Laplace and adaptive quadrature)](methods/glmm.md) | 4 | ✅ | — | — | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | awaiting review |
 | [Model selection by AIC and AICc](methods/model-selection.md) | 2 | ✅ | — | — | — | — | — | — | — | — | awaiting review |
 | [Simulated (DHARMa-style) residual checks for mixed models](methods/mm-residual-simulation.md) | 0 | ✅ | — | — | — | — | — | — | — | — | awaiting review |
-| [Statistics behind the charts (histogram bins, kernel density, Q–Q, regression band, correlation matrix, summaries, scaling, clustering, axis ticks)](methods/dataviz.md) | 20 | ✅ | ✅ | ⬜ | ⬜ | ✅ | — | — | — | ✅ | awaiting review |
-| [Outlier fences (1.5 × IQR)](methods/data-quality-iqr.md) | 1 | ✅ | ✅ | ⬜ | ⬜ | ⬜ | — | — | — | ✅ | awaiting review |
+| [Statistics behind the charts (histogram bins, kernel density, Q–Q, regression band, correlation matrix, summaries, scaling, clustering, axis ticks)](methods/dataviz.md) | 22 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
+| [Outlier fences (1.5 × IQR)](methods/data-quality-iqr.md) | 4 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [Diversity, richness, evenness and dominance indices](methods/diversity-indices.md) | 9 | ✅ | ⬜ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [Similarity between two samples (Bray–Curtis, Morisita–Horn, Jaccard, Sørensen)](methods/similarity-indices.md) | 1 | ✅ | — | — | ⬜ | ⬜ | — | — | — | — | awaiting review |
 | [Hutcheson t-test comparing Shannon diversity](methods/hutcheson.md) | 1 | ✅ | — | — | ⬜ | ⬜ | — | — | — | ✅ | awaiting review |

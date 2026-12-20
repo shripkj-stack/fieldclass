@@ -30,12 +30,13 @@ Zero differences are dropped before ranking, as R does.
 | `np_sr_n60` | Wilcoxon signed-rank - simulated 60 pairs (no ties; normal approximation) | 2 | wilcox.test(paired = TRUE) |
 | `np_sr_zeros` | Wilcoxon signed-rank with several zero differences (dropped, as R does) | 2 | wilcox.test(paired = TRUE) |
 | `np_sr_small` | Wilcoxon signed-rank, 5 pairs (exact, smallest p = 0.0625) | 2 | wilcox.test(paired = TRUE) |
+| `np_sr_missing` | Wilcoxon signed-rank, pairs with a missing value are left out | 2 | wilcox.test(paired = TRUE) on complete pairs |
 
 ## Hard cases
 
 | Kind | Status | Case or reason |
 |---|---|---|
-| Missing values: blanks and NA are left out the way the page does it | ⬜ open | incomplete pairs follow the paired t-test route. |
+| Missing values: blanks and NA are left out the way the page does it | ✅ covered | `np_sr_missing` |
 | Tied values | ✅ covered | `np_sr_sleep`, `np_sr_zeros` |
 | Zeros, empty categories or constant data | ✅ covered | `np_sr_sleep`, `np_sr_zeros` |
 | The smallest sample the method allows | ✅ covered | `np_sr_exact`, `np_sr_small` |

@@ -29,12 +29,13 @@ Least squares a, b with standard errors from the residual variance on n − 2 df
 | `tg_linreg_n3` | Simple linear regression, n = 3 (residual df = 1) | 9 | lm(y ~ x), confint() |
 | `tg_linreg_ties` | Simple linear regression with repeated x values | 9 | lm(y ~ x), confint() |
 | `tg_linreg_constant_x` | Simple linear regression when x never changes: no slope exists | refuses (no result) | R: lm gives NA for the slope (singular fit) |
+| `tg_linreg_missing` | Simple linear regression, pairs with a missing value are left out | 9 | lm() on complete pairs |
 
 ## Hard cases
 
 | Kind | Status | Case or reason |
 |---|---|---|
-| Missing values: blanks and NA are left out the way the page does it | ⬜ open | no case yet |
+| Missing values: blanks and NA are left out the way the page does it | ✅ covered | `tg_linreg_missing` |
 | Tied values | ✅ covered | `tg_linreg_ties` |
 | Zeros, empty categories or constant data | ✅ covered | `tg_linreg_constant_x` |
 | The smallest sample the method allows | ✅ covered | `tg_linreg_n3` |
