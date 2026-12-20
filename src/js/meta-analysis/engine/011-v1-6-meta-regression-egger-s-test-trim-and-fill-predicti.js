@@ -46,7 +46,7 @@ function trimFill(y,v,opt={}){const method=opt.method||'reml',est=opt.estimator|
  const Yf=y.map(x=>side==='right'?-x:x),ix=Yf.map((_,i)=>i).sort((a,b)=>Yf[a]-Yf[b]||a-b),Y=ix.map(i=>Yf[i]),V=ix.map(i=>v[i]);
  let k0=0,k0s=-1,iter=0,beta=NaN,seK0=NaN;
  while(k0!==k0s){k0s=k0;if(++iter>100)return {error:'Trim-and-fill did not converge.'};
-  const f=metaFit(Y.slice(0,k-k0).map((yy,i)=>({yi:yy,vi:V[i]})),method==='fixed'?'fixed':method,false,META_Z[95]);beta=f.mu;
+  const keepN=k-k0;if(keepN<1)return {error:'Trim-and-fill would trim every study.'};/* v1.66: one study left after trimming: its own effect is the estimate (as rma() on k = 1) */const f=keepN>1?metaFit(Y.slice(0,keepN).map((yy,i)=>({yi:yy,vi:V[i]})),method==='fixed'?'fixed':method,false,META_Z[95]):null;beta=f?f.mu:Y[0];
   const c=Y.map(yy=>yy-beta),ord=c.map((_,i)=>i).sort((a,b)=>Math.abs(c[a])-Math.abs(c[b])||a-b),rk=Array(k);ord.forEach((i,r)=>rk[i]=r+1);const rs=c.map((x,i)=>Math.sign(x)*rk[i]);
   if(est==='R0'){const neg=rs.filter(x=>x<0).map(x=>-x);k0=(k-(neg.length?Math.max(...neg):-Infinity))-1;seK0=Math.sqrt(2*Math.max(0,k0)+2)}
   else{const Sr=rs.filter(x=>x>0).reduce((a,b)=>a+b,0);k0=(4*Sr-k*(k+1))/(2*k-1);const varSr=1/24*(k*(k+1)*(2*k+1)+10*k0**3+27*k0**2+17*k0-18*k*k0**2-18*k*k0+6*k**2*k0);seK0=4*Math.sqrt(varSr)/(2*k-1)}

@@ -591,6 +591,32 @@ iv_case("c42_iv_unbal", "IndVal.g with groups of 2 and 8 plots", rbind(c(6, 0, 1
         c("pond", "pond", rep("stream", 8)), c("unbalanced"))
 iv_case("c42_iv_ties", "IndVal.g with two species of identical counts", rbind(c(5, 5, 0), c(3, 3, 1), c(0, 0, 4), c(1, 1, 6), c(0, 0, 3), c(2, 2, 0)), c("a", "a", "b", "b", "b", "a"), c("ties"))
 
+## ---------------- Meta-analysis: publication bias, regression and multilevel hard cases ----------------
+suppressPackageStartupMessages(library(metafor)); CTRL2 <- list(stepadj = 0.5, maxiter = 1000, threshold = 1e-10)
+MPB <- "Meta-analysis: publication bias"; MLAB <- c(EE = "fixed", DL = "random", REML = "reml")
+add("eg_equal_se", MPB, "Egger's test when every study has the same standard error: the regression on SE is not identifiable",
+    list(yi = c(0.21, 0.35, 0.10, 0.44, 0.28, 0.19), vi = rep(0.04, 6), model = "fixed", eggerModel = "rma"), setNames(list(), character(0)),
+    "metafor::regtest(): the SE predictor is constant (model matrix not of full rank)", c("zeros_constant", "singular"), expect = "error")
+tf2 <- function(id, label, yi, vi, method, edge) { f <- rma(yi, vi, control = CTRL2, method = method); t <- trimfill(f)
+  ref <- list(k0 = t$k0, side = t$side, mu = num(t$beta), se = num(t$se), lo = num(t$ci.lb), hi = num(t$ci.ub), tau2 = num(t$tau2)); if (t$k0 > 0) ref$filled <- num(t$yi[t$fill])
+  add(id, MPB, label, list(yi = num(yi), vi = num(vi), model = MLAB[[method]], estimator = "L0", side = NA), ref, sprintf("metafor::trimfill(rma(method = \"%s\"))", method), edge) }
+tf2("tf_ties", "Trim-and-fill with tied effect sizes", c(0.30, 0.30, 0.30, 0.45, 0.12, 0.62, 0.30, 0.51), c(0.02, 0.03, 0.05, 0.04, 0.06, 0.03, 0.02, 0.05), "EE", c("ties"))
+tf2("tf_identical", "Trim-and-fill when every study reports the same effect (nothing to fill)", rep(0.25, 6), c(0.02, 0.03, 0.05, 0.04, 0.06, 0.03), "EE", c("zeros_constant"))
+tf2("tf_small", "Trim-and-fill with 3 studies", c(0.42, 0.18, 0.65), c(0.03, 0.01, 0.08), "EE", c("small"))
+add("mr_constant_mod", "Meta-analysis: regression", "Meta-regression on a moderator that takes one value in every study: not identifiable",
+    list(yi = c(0.2, 0.5, 0.1, 0.4, 0.3), vi = c(0.02, 0.03, 0.04, 0.02, 0.05), mods = list(lat = rep(30, 5)), types = list(lat = "continuous"), model = "reml", kh = FALSE, level = 95),
+    setNames(list(), character(0)), "metafor::rma(mods = ~ lat): the moderator is constant (redundant with the intercept)", c("zeros_constant"), expect = "error")
+MML <- "Meta-analysis: multilevel models"; MLCTRL <- list(rel.tol = 1e-10, iter.max = 10000, eval.max = 10000)
+ml2 <- function(id, label, dat, edge) { dat$eff <- seq_len(nrow(dat)); res <- rma.mv(yi, vi, random = ~ 1 | cl/eff, data = dat, control = MLCTRL)
+  add(id, MML, label, list(yi = num(dat$yi), vi = num(dat$vi), cluster = dat$cl, mods = setNames(list(), character(0)), test = "z"),
+      list(b = num(res$b), se = num(res$se), pval = num(res$pval), lo = num(res$ci.lb), hi = num(res$ci.ub), sigma2 = num(res$sigma2), ll = num(logLik(res)), QE = res$QE, QEp = res$QEp),
+      "metafor::rma.mv(random = ~ 1 | cluster/effect), REML", edge) }
+data(dat.konstantopoulos2011, package = "metadat"); dk <- dat.konstantopoulos2011
+cls <- rep(c("A", "B", "C", "D", "E", "F"), c(1, 1, 2, 3, 8, 15)); dku <- dk[1:30, ]; dku$cl <- cls
+ml2("ml_unbal", "Three-level model with clusters of 1 to 15 effects", dku, c("unbalanced"))
+dks <- dk[dk$district %in% c(11, 12, 18), ]; dks$cl <- as.character(dks$district)
+ml2("ml_small", "Three-level model with 3 clusters", dks, c("small"))
+
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), "fieldclass_reference_edge.json")
