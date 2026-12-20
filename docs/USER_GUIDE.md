@@ -8,7 +8,7 @@
 
 1. [Getting started](#1-getting-started) — What FieldClass is, opening it, where your work is kept, backups, privacy and removing your data.
 2. [Video tutorials](#2-video-tutorials) — Ten short narrated videos (2–4 minutes each) that show FieldClass step by step.
-3. [What FieldClass can do](#3-what-fieldclass-can-do) — Every module and analysis on one page, with the chapter that explains it.
+3. [What FieldClass can do](#3-what-fieldclass-can-do) — Why use FieldClass, how it helps keep results honest, and every module and analysis on one page.
 4. [Home Dashboard](#4-home-dashboard) — Overview of your workspace, tasks and deadlines, and your profile.
 5. [Data Laboratory (Scientific Data Manager)](#5-data-laboratory-scientific-data-manager) — Design data sheets for your study, enter and check data, export documented Excel and CSV files.
 6. [Data Quality & Excel](#6-data-quality--excel) — Excel import/export, data dictionary, safe cleaning with undo, outliers and validation rules.
@@ -137,7 +137,40 @@ The videos are screen recordings of FieldClass with its example data (video 9 us
 
 ## 3. What FieldClass can do
 
-*Every module and analysis on one page, with the chapter that explains it.* 
+*Why use FieldClass, how it helps keep results honest, and every module and analysis on one page.* 
+
+### Why FieldClass
+
+FieldClass brings what a biologist needs, from data sheet to published result, into one private file, and shows how every number was computed.
+
+| | |
+|---|---|
+| 🔒 **Private by design** | Runs offline from one file, with no account and no upload. Unpublished data, student records and drafts never leave your computer. |
+| ✅ **Checked against R** | 1705 of 1705 reference values agree with R, including 62 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
+| 🔁 **Repeatable in R** | Every analysis exports an R script that re-runs it and prints MATCH or DIFFERS for each value, so a reviewer can check your numbers. |
+| 📝 **Writes your methods** | Each result comes with a methods paragraph that names the test, its settings and the references to cite. |
+| 🧭 **Helps you choose** | The test guide asks about your design, checks the assumptions and explains why it recommends a test. |
+| 🕘 **Remembers every analysis** | The Analysis history keeps the methods, data version and results of each run, and flags results whose data have changed since. |
+| 🌿 **Made for biology** | Field methods, community ecology, bioassays, survival, meta-analysis and systematic reviews in one place, with example data for every tool. |
+| 🎓 **From classroom to thesis** | Students learn on the tool they later use for research; the Teaching Studio adds syllabi, question banks and exams in English and Bengali. |
+| 💸 **Free for everyone** | Open source (MIT licence). No installation, licence keys or administrator rights: it runs on old laptops, shared lab computers and phones. |
+
+### How FieldClass helps keep results honest
+
+Correct arithmetic is only part of a trustworthy result. FieldClass also guards against the common ways an analysis can mislead:
+
+| What can mislead | What FieldClass does |
+|---|---|
+| A test that does not suit the data | The test guide checks normality, equal variances, outliers and expected counts, and recommends a test with its reasons. |
+| A wrong number from the software | Every method is validated against R, and each analysis carries its own R cross-check. |
+| A result that cannot be true | 20 plausibility checks flag results that are computed correctly but unlikely to be true: a length–weight exponent outside the usual range, an LC50 extrapolated beyond the tested doses, a survival estimate stuck at its boundary, or a pooled ratio on the wrong scale. |
+| A methods section that leaves things out | The methods text records the test, its options, the software and the references. |
+| A result computed on data that later changed | The Analysis history marks it “changed since”, and 📂 Data as used opens the data exactly as analysed. |
+| A review that cannot be checked | Two-reviewer screening, PRISMA 2020 counts that include duplicates, risk of bias, GRADE and one exportable review package. |
+
+> **What stays your responsibility.** FieldClass cannot see how your data were collected. Check that your observations are independent and that you analyse the true experimental unit (the plant, pond or cage, not each measurement on it). Decide your tests before you look at the results, and report every test you ran, not only the significant ones: the Analysis history helps you list them.
+
+### Everything in FieldClass
 
 A summary of everything in FieldClass. Each area is explained in the chapter named in the last column. Analyses marked **✓** are checked against R: their values are compared with R’s on the **Statistical Validation** page (all agree), and each has an **⤓ R script** that re-runs it in R and a **📝 Methods text** with references. 
 
