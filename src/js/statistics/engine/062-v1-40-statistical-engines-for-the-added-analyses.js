@@ -151,7 +151,7 @@ function ciWatsonWilliams(groups){const all=groups.flat(),n=all.length,k=groups.
  const kall=kap(all),g=1+3/(8*kall),sRi=groups.reduce((s,x,i)=>s+rb(x)*ns[i],0),R=rb(all)*n,F=g*((n-k)*(sRi-R))/((k-1)*(n-sRi));return {F,df1:k-1,df2:n-k,p:fSurv(F,k-1,n-k),kappa:kall,kappas:groups.map(kap),rbar:rb(all)}}
 /* ---------- 18. McNemar ---------- */
 /* table [[a,b],[c,d]]: rows = before/test 1 (yes,no), cols = after/test 2 (yes,no); discordant b, c */
-function mcNemar(t){const b=t[0][1],c=t[1][0],nd=b+c;const chi=nd?(Math.abs(b-c)-1)**2/nd:NaN,chiU=nd?(b-c)**2/nd:NaN;const ex=nd?tgBinom(b,nd,0.5):{p:NaN,lo:NaN,hi:NaN};
+function mcNemar(t){const b=t[0][1],c=t[1][0],nd=b+c;if(!nd)return {error:'There are no discordant pairs (b = c = 0): every pair agrees, so the test has nothing to compare.'};const chi=nd?(Math.abs(b-c)-1)**2/nd:NaN,chiU=nd?(b-c)**2/nd:NaN;const ex=nd?tgBinom(b,nd,0.5):{p:NaN,lo:NaN,hi:NaN};
  const or=c?b/c:Infinity,orLo=ex.lo/(1-ex.lo),orHi=ex.hi<1?ex.hi/(1-ex.hi):Infinity;const n=t[0][0]+b+c+t[1][1];
  return {b,c,n,chi,p:nd?chiSurvival(chi,1):NaN,chiU,pU:nd?chiSurvival(chiU,1):NaN,pExact:ex.p,or,orLo,orHi,p1:(t[0][0]+b)/n,p2:(t[0][0]+c)/n}}
 /* ---------- 19. Mantel test (vegan::mantel) ---------- */

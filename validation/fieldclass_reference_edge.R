@@ -251,6 +251,104 @@ add("c40_dr_nodeaths", "Biology Toolkit: dose-response (LC50)", "Dose-response w
     list(kind = "dr", dose = c(1, 2, 4, 8), n = c(20, 20, 20, 20), dead = c(0, 0, 0, 0), link = "probit", log = "log10", abbott = "none", het = "auto", ps = c(0.5)),
     setNames(list(), character(0)), "R glm: no information on the slope", c("zeros_constant", "convergence"), expect = "error")
 
+## =====================================================================================================================
+## v1.66: closing the open hard cases. Each method x edge kind that was "open" gets a case here, or a reason in
+## validation/methods.json why it cannot arise. A case marked expect = "error" is one where R gives no result and
+## FieldClass must refuse rather than show numbers.
+set.seed(2066)
+## ---------------- Everyday tests ----------------
+M <- "Statistics Lab"; R2 <- "Statistics Lab: rank & post-hoc tests"; A <- "Statistics Lab: assumption checks & added tests"
+add("st_desc_constant", M, "Descriptive statistics of identical values (SD 0, the interval collapses to the mean)", list(x = c(5, 5, 5, 5, 5)),
+    list(mean = 5, sd = 0, median = 5, q1 = 5, q3 = 5, lo = 5, hi = 5), "mean(), sd(), quantile(type = 7); mean +/- qt * 0", c("zeros_constant"))
+pa <- c(10.2, 12.1, 11.4, 14.0, 13.3, 12.6, 15.1, 11.8); pb <- pa + c(1, 1, 2, 1, 2, 2, 1, 1); pr <- t.test(pa, pb, paired = TRUE)
+add("np_paired_ties", R2, "Paired t-test whose differences are tied (only two distinct differences)", list(a = pa, b = pb),
+    list(t = num(pr$statistic), df = num(pr$parameter), p = pr$p.value, lo = pr$conf.int[1], hi = pr$conf.int[2], meanDiff = num(pr$estimate)), "t.test(paired = TRUE)", c("ties"))
+add("np_paired_constant", R2, "Paired t-test when every difference is the same: no test is possible", list(a = c(4.2, 5.1, 6.3, 7.0), b = c(5.2, 6.1, 7.3, 8.0)),
+    setNames(list(), character(0)), "t.test(paired = TRUE): data are essentially constant", c("zeros_constant"), expect = "error")
+sa <- c(12.1, 13.4, NA, 11.8, 12.9, 14.0, 10.6, 13.3); sb <- c(13.0, 14.1, 12.2, NA, 13.5, 14.8, 12.0, 13.1); ok <- is.finite(sa) & is.finite(sb)
+sw <- wilcox_classic(sa[ok], sb[ok], paired = TRUE)
+add("np_sr_missing", R2, "Wilcoxon signed-rank, pairs with a missing value are left out", list(a_text = txt(sa), b_text = txt(sb), paired = TRUE),
+    list(V = num(sw$statistic), p = sw$p.value), "wilcox.test(paired = TRUE) on complete pairs", c("missing"))
+mw <- suppressWarnings(wilcox_classic(c(3, 3, 3), c(5, 5, 5, 5)))
+add("np_mw_constant", R2, "Mann-Whitney U when each group is constant (all ranks tied within groups)", list(x = c(3, 3, 3), y = c(5, 5, 5, 5)),
+    list(W = num(mw$statistic), p = mw$p.value), "wilcox.test() (normal approximation with tie correction)", c("zeros_constant"))
+gk <- list(ctrl = c(4.17, 5.58, NA, 6.11, 4.50), trt = c(4.81, NA, 4.41, 3.59, 5.87, 3.83), hi = c(6.31, 5.12, 5.54, 5.50))
+kw <- kruskal.test(lapply(gk, function(v) v[is.finite(v)]))
+add("np_kw_missing", R2, "Kruskal-Wallis, values typed with NA (left out)", list(groups_text = lapply(gk, txt)),
+    list(H = num(kw$statistic), df = num(kw$parameter), p = kw$p.value), "kruskal.test() on the values given", c("missing"))
+add("np_kw_constant", R2, "Kruskal-Wallis when every value is the same: no test is possible", list(groups = list(a = c(2, 2, 2), b = c(2, 2), c = c(2, 2, 2))),
+    setNames(list(), character(0)), "kruskal.test(): statistic NaN", c("zeros_constant"), expect = "error")
+add("np_sp_constant", R2, "Spearman when one variable is constant: no correlation exists", list(x = c(1, 2, 3, 4, 5, 6), y = c(4, 4, 4, 4, 4, 4)),
+    setNames(list(), character(0)), "cor.test(method = 'spearman'): the standard deviation is zero", c("zeros_constant"), expect = "error")
+gt <- list(a = c(7.99, 7.95, NA, 6.68, 8.4), b = c(12.8, 11.48, 9.91, NA, 14.34), c = c(13.65, 11.4, 11.61, 10.24))
+tkm <- TukeyHSD(aov(y ~ g, data.frame(y = unlist(lapply(gt, function(v) v[is.finite(v)])), g = factor(rep(names(gt), sapply(gt, function(v) sum(is.finite(v))))))))$g
+add("np_tukey_missing", R2, "Tukey-Kramer HSD, values typed with NA (left out)", list(groups_text = lapply(gt, txt)),
+    list(diff = num(tkm[, "diff"]), lo = num(tkm[, "lwr"]), hi = num(tkm[, "upr"]), p = num(tkm[, "p adj"])), "TukeyHSD(aov()) on the values given", c("missing"))
+add("np_tukey_constant", R2, "Tukey HSD when every group is constant (no residual variance): no test is possible", list(groups = list(a = c(4, 4, 4), b = c(6, 6, 6), c = c(5, 5))),
+    setNames(list(), character(0)), "TukeyHSD(aov()): residual variance 0", c("zeros_constant"), expect = "error")
+
+## ---------------- Assumption checks, Friedman, regression, McNemar, KS ----------------
+x <- c(4.1, NA, 5.0, 9.7, 6.2, NA, 5.5, 7.8); r <- shapiro.test(x[is.finite(x)])
+add("tg_sw_missing", A, "Shapiro-Wilk with NA typed in (left out)", list(kind = "sw", x_text = txt(x)), list(sw_W = num(r$statistic), sw_p = r$p.value), "shapiro.test() on the values given", c("missing"))
+g <- list(c(12.1, 13.4, NA, 14.2, 12.9), c(15.2, 18.9, 11.3, NA, 16.1, 13.8), c(12.5, 12.8, 13.1, 12.2)); g2 <- lapply(g, function(v) v[is.finite(v)])
+y <- unlist(g2); f <- factor(rep(seq_along(g2), lengths(g2))); a1 <- anova(lm(abs(y - ave(y, f, FUN = median)) ~ f)); a2 <- anova(lm(abs(y - ave(y, f, FUN = mean)) ~ f))
+add("tg_lev_missing", A, "Brown-Forsythe and Levene tests with NA typed in (left out)", list(kind = "lev", g_texts = lapply(g, txt)),
+    list(bf_F = a1$`F value`[1], bf_p = a1$`Pr(>F)`[1], lev_F = a2$`F value`[1], lev_p = a2$`Pr(>F)`[1]), "anova(lm(|y - median| ~ g)) on the values given", c("missing"))
+add("tg_lev_constant", A, "Brown-Forsythe and Levene tests when every group is constant: no test is possible", list(kind = "lev", g = list(c(4, 4, 4), c(6, 6, 6, 6), c(5, 5, 5))),
+    setNames(list(), character(0)), "anova(lm()): no residual variation", c("zeros_constant"), expect = "error")
+fm <- rbind(c(12, 14, 15), c(10, NA, 13), c(11, 12, 16), c(14, 15, 17), c(NA, 12, 12), c(13, 13, 16), c(12, 15, 14)); fr <- friedman.test(fm)
+add("tg_friedman_missing", A, "Friedman test with missing values: incomplete subjects are left out, as friedman.test does", list(kind = "friedman", m = lapply(seq_len(nrow(fm)), function(i) fm[i, ])),
+    list(fr_chi = num(fr$statistic), fr_p = fr$p.value), "friedman.test() (drops incomplete blocks)", c("missing"))
+add("tg_friedman_constant", A, "Friedman test when every subject gives the same value in every condition: no test is possible", list(kind = "friedman", m = list(c(5, 5, 5), c(7, 7, 7), c(2, 2, 2))),
+    setNames(list(), character(0)), "friedman.test(): statistic NaN", c("zeros_constant"), expect = "error")
+lx <- c(21.3, 22.8, NA, 24.0, 24.6, 25.2, 25.9, 26.4); ly <- c(17.0, 18.1, 18.0, NA, 19.0, 19.9, 20.6, 20.4); ok <- is.finite(lx) & is.finite(ly)
+f <- lm(ly[ok] ~ lx[ok]); s <- summary(f); ci <- confint(f)
+add("tg_linreg_missing", A, "Simple linear regression, pairs with a missing value are left out", list(kind = "linreg", x_text = txt(lx), y_text = txt(ly), paired = TRUE),
+    list(lr_a = coef(s)[1, 1], lr_b = coef(s)[2, 1], lr_seA = coef(s)[1, 2], lr_seB = coef(s)[2, 2], lr_pB = coef(s)[2, 4], lr_r2 = s$r.squared, lr_adj = s$adj.r.squared, lr_loB = ci[2, 1], lr_hiB = ci[2, 2]),
+    "lm() on complete pairs", c("missing"))
+add("c40_mc_nodiscordant", A, "McNemar's test with no discordant pairs: no test is possible", list(kind = "mcn", t = list(c(20, 0), c(0, 15))),
+    setNames(list(), character(0)), "mcnemar.test(): statistic NaN (0/0)", c("zeros_constant"), expect = "error")
+k1 <- ks.test(c(0.12, 0.47, 0.81, 0.33, 0.95), "punif"); k2 <- ks.test(c(0.05, 0.22, 0.61, 0.38, 0.74, 0.99, 0.18, 0.52), "punif")
+add("ks_small", "Statistics Lab: model checking & selection", "Kolmogorov-Smirnov test against the uniform distribution, n = 5 and 8 (exact)", list(u1 = c(0.12, 0.47, 0.81, 0.33, 0.95), u2 = c(0.05, 0.22, 0.61, 0.38, 0.74, 0.99, 0.18, 0.52)),
+    list(D = c(num(k1$statistic), num(k2$statistic)), p = c(k1$p.value, k2$p.value)), "ks.test(x, \"punif\") (exact)", c("small"))
+## ---------------- Welch ANOVA, Games-Howell, Dunn ----------------
+# Dunn's test written out (z for each pair from mean ranks, with the tie correction), as rstatix::dunn_test reports it;
+# checked here against the committed rstatix values of ph_plant before use.
+dunn_z <- function(grp) { y <- unlist(grp); n <- lengths(grp); N <- length(y); r <- rank(y); g <- rep(seq_along(grp), n); R <- tapply(r, g, mean)
+  tt <- table(y); s2 <- N * (N + 1) / 12 - sum(tt^3 - tt) / (12 * (N - 1)); pr <- t(combn(length(grp), 2))
+  z <- (R[pr[, 2]] - R[pr[, 1]]) / sqrt(s2 * (1 / n[pr[, 1]] + 1 / n[pr[, 2]])); p <- 2 * pnorm(-abs(z)); list(z = unname(z), holm = p.adjust(p, "holm"), bh = p.adjust(p, "BH")) }
+gh_ <- function(grp) { k <- length(grp); pr <- t(combn(k, 2)); m <- sapply(grp, mean); v <- sapply(grp, var); n <- sapply(grp, length)
+  a <- v[pr[, 1]] / n[pr[, 1]]; b <- v[pr[, 2]] / n[pr[, 2]]; dfw <- (a + b)^2 / (a^2 / (n[pr[, 1]] - 1) + b^2 / (n[pr[, 2]] - 1))
+  q <- abs(m[pr[, 2]] - m[pr[, 1]]) / sqrt((a + b) / 2); list(diff = unname(m[pr[, 2]] - m[pr[, 1]]), p = unname(ptukey(q, k, dfw, lower.tail = FALSE))) }
+pg <- lapply(split(PlantGrowth$weight, PlantGrowth$group), as.numeric); dz <- dunn_z(pg)
+PH <- "Statistics Lab: post-hoc tests & letters"
+ph_add <- function(id, label, grp, edge, txt_in = NULL) { lev <- names(grp); d <- data.frame(y = unlist(grp), g = factor(rep(lev, lengths(grp)), levels = lev))
+  ow <- oneway.test(y ~ g, d, var.equal = FALSE); G <- gh_(grp); D <- dunn_z(grp)
+  inp <- if (is.null(txt_in)) list(groups = unname(grp), labels = lev) else list(groups_texts = unname(txt_in), labels = lev)
+  add(id, PH, label, inp, list(welchF = num(ow$statistic), welchDf2 = num(ow$parameter[2]), welchP = ow$p.value, ghDiff = G$diff, ghP = G$p,
+      dunnZ = D$z, dunnPholm = D$holm, dunnPbh = D$bh, quartiles = unlist(lapply(grp, function(v) unname(quantile(v, c(.25, .5, .75), type = 7))), use.names = FALSE)),
+      "oneway.test(var.equal = FALSE); Games-Howell via ptukey(); Dunn's z with tie correction, p.adjust(); quantile(type = 7)", edge) }
+gm <- list(a = c(4.17, 5.58, NA, 6.11, 4.50, 4.61), b = c(4.81, NA, 4.41, 3.59, 5.87, 3.83), c = c(6.31, 5.12, 5.54, 5.50, NA, 5.29))
+ph_add("ph_missing", "Welch ANOVA, Games-Howell and Dunn with NA typed in (left out)", lapply(gm, function(v) v[is.finite(v)]), c("missing"), txt_in = lapply(gm, txt))
+ph_add("ph_small", "Welch ANOVA, Games-Howell and Dunn with 3 values per group (Welch df near 4)", list(a = c(4.2, 5.0, 4.6), b = c(6.1, 6.8, 5.9), c = c(5.2, 5.5, 6.4)), c("small", "ci_df"))
+ph_add("ph_ties", "Welch ANOVA, Games-Howell and Dunn with many tied values (Dunn's tie correction)", list(a = c(1, 1, 2, 2, 2, 3), b = c(2, 3, 3, 3, 4, 4), c = c(3, 4, 4, 5, 5, 5)), c("ties"))
+add("ph_constant", PH, "Welch ANOVA when a group is constant (variance 0): Welch's weights are infinite, no test is possible", list(groups = list(c(4, 4, 4, 4), c(6.1, 6.8, 5.9, 6.4), c(5.2, 5.5, 6.4, 5.8)), labels = c("a", "b", "c")),
+    setNames(list(), character(0)), "oneway.test(var.equal = FALSE): weights 1/0", c("zeros_constant"), expect = "error")
+## ---------------- Data visualisation and data quality ----------------
+DVM <- "Statistics Lab: data visualisation"
+xt <- c(2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 5, 6, 7, 7, 8, 8, 8); h <- hist(xt, breaks = "Sturges", plot = FALSE)
+add("dv_hist_ties", DVM, "Histogram, Sturges rule - many tied values on the bin edges", list(x = xt, rule = "sturges", n = NULL),
+    list(breaks = h$breaks, counts = h$counts, density = h$density), "graphics::hist(plot = FALSE)", c("ties"))
+h <- hist(c(5, 5, 5, 5, 5), breaks = "Sturges", plot = FALSE)
+add("dv_hist_constant", DVM, "Histogram of identical values (one bin around the value)", list(x = c(5, 5, 5, 5, 5), rule = "sturges", n = NULL),
+    list(breaks = h$breaks, counts = h$counts, density = h$density), "graphics::hist(plot = FALSE)", c("zeros_constant"))
+dq <- function(id, label, x, edge) { qz <- quantile(x, c(.25, .75), na.rm = TRUE, type = 7); iq <- diff(qz)
+  add(id, "Data Quality", label, list(x = x), list(q1 = num(qz[1]), q3 = num(qz[2]), lo = num(qz[1] - 1.5 * iq), hi = num(qz[2] + 1.5 * iq),
+      nflag = sum(x < qz[1] - 1.5 * iq | x > qz[2] + 1.5 * iq, na.rm = TRUE)), "quantile(type = 7, na.rm = TRUE); 1.5 x IQR rule", edge) }
+dq("dq_iqr_ties", "IQR outlier fences with many tied values", c(3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 9, 12), c("ties"))
+dq("dq_iqr_constant", "IQR outlier fences when most values are identical (IQR 0: every other value is flagged)", c(7, 7, 7, 7, 7, 7, 6, 9), c("zeros_constant"))
+dq("dq_iqr_small", "IQR outlier fences with 3 values", c(2.1, 3.4, 8.8), c("small"))
+
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), "fieldclass_reference_edge.json")

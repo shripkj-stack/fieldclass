@@ -13,6 +13,6 @@ function c40ValCompute(I){const ar=v=>Array.isArray(v)?v:[v],sc=a=>a.length===1?
  case 'pw':{const o={...I};let r;if(I.fn==='t')r=fcRun('power',{op:'pwT',o:o}).raw;else if(I.fn==='anova')r=fcRun('power',{op:'pwAnova',o:o}).raw;else if(I.fn==='prop')r=fcRun('power',{op:'pwProp',o:o}).raw;else r=fcRun('power',{op:'pwR',o:o}).raw;return {pw:I.solve==='n'?r.n:I.solve==='delta'?r.delta:r.power}}
  case 'circ':{const d=fcRun('circular',{op:'ciDesc',rad:ar(I.deg).map(x=>x*Math.PI/180)}).raw;return {ci_mu:d.mu*180/Math.PI,ci_rbar:d.rbar,ci_p:d.p,ci_sd:d.circSD,ci_kappa:d.kappa,ci_delta:d.delta*180/Math.PI}}
  case 'ww':{const w=fcRun('circular',{op:'ciWatsonWilliams',groups:ar(I.g).map(g=>ar(g).map(x=>x*Math.PI/180))}).raw;return {ww_F:w.F,ww_p:w.p}}
- case 'mcn':{const r=fcRun('mcnemar',{op:'mcNemar',t:ar(I.t).map(ar)}).raw;return {mc_chi:r.chi,mc_p:r.p,mc_chiU:r.chiU,mc_pU:r.pU,mc_pe:r.pExact}}
+ case 'mcn':{const r=fcRun('mcnemar',{op:'mcNemar',t:ar(I.t).map(ar)}).raw;if(r.error)return {error:r.error};return {mc_chi:r.chi,mc_p:r.p,mc_chiU:r.chiU,mc_pU:r.pU,mc_pe:r.pExact}}
  case 'mantel':{const A=ar(I.A).map(ar),B=ar(I.B).map(ar);const t=fcRun('mantel',{op:'mtTest',D1:fcRun('mantel',{op:'mtDist',rows:A,method:I.dA}).raw,D2:fcRun('mantel',{op:'mtDist',rows:B,method:'euclid'}).raw,o:{method:I.method,perm:0}}).raw;return {mt_r:t.r}}}return {}}
 /*fc-engine:end*/

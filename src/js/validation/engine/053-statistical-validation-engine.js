@@ -49,7 +49,7 @@ function valCompute(c){const I=c.inputs,id=c.id;
  if(id.startsWith('eco_div')){const x=I.counts.filter(v=>v>0),d=fcRun('diversity-indices',{op:'bioDiversity',ns:x}).raw;return {H:d.H,simpson:1-d.sumP2,invsimp:1/d.sumP2,fisher:d.fisher,chao1:d.chao1,ace:d.ace,rare50:fcRun('diversity-indices',{op:'bioRarefy',ns:x,n:50}).raw,hill1:d.hill1,hill2:d.hill2,margalef:d.margalef,menhinick:d.menhinick,brillouin:d.brillouin,pielou:d.J,bp:d.bp,simpson_unb:1-d.lambdaU,buzas:d.buzas,simpE:d.simpE}}
  if(id==='eco_hutcheson')return fcRun('hutcheson',{op:'bioHutcheson',a:I.a,b:I.b}).raw;
  if(id==='eco_ivi'){const r=fcRun('importance-value',{op:'bioIVI',sp:I.species.map(x=>({...x})),Q:I.Q}).raw;return {RD:r.sp.map(s=>s.RD),RF:r.sp.map(s=>s.RF),RDo:r.sp.map(s=>s.RDo),IVI:r.sp.map(s=>s.IVI),AF:r.sp.map(s=>s.AF)}}
- if(id==='dq_iqr'){const x=I.x.map(v=>v===null?NaN:v),f=fcRun('data-quality-iqr',{op:'dqIQRFences',values:x}).raw;return {...f,nflag:x.filter(v=>Number.isFinite(v)&&(v<f.lo||v>f.hi)).length}}
+ if(id==='dq_iqr'||id.startsWith('dq_iqr_')){const x=I.x.map(v=>v===null?NaN:v),f=fcRun('data-quality-iqr',{op:'dqIQRFences',values:x}).raw;return {...f,nflag:x.filter(v=>Number.isFinite(v)&&(v<f.lo||v>f.hi)).length}}
  if(id.startsWith('eco_beta')){const s=fcRun('similarity-indices',{op:'bioSimilarity',xs:I.a,ys:I.b}).raw;return {bray:s.bc,horn:s.mh,jaccard:s.jac,sorensen:s.sor}}
  if(id.startsWith('eco_mr')){const m=fcRun('mark-recapture-closed',{op:'bioChapman',M:I.M,C:I.C,R:I.R}).raw;return {N:m.ch,se:m.se,plo:m.pLo,phi:m.pHi,lp:m.lp,nlo:m.nLo,nhi:m.nHi}}
  if(id.startsWith('eco_disp')){const d=fcRun('dispersion-indices',{op:'bioDispersion',x:I.counts}).raw;return {vmr:d.vmr,chi:d.chi,pUpper:d.pUp,pLower:d.pLow,Id:d.Id,Ip:d.Ip,green:d.green,mstar:d.mstar,patch:d.patch}}
@@ -64,7 +64,7 @@ function valCompute(c){const I=c.inputs,id=c.id;
   if(id==='ms_disp_median_dune'){const bd=fcRun('multivariate-groups',{op:'msBetadisper',D:D,groups:I.group,type:'median'}).raw;return {dispDist:bd.dist,dispF:bd.F,p:bd.p}}
   if(id==='ms_groups_dune'){const pm=fcRun('multivariate-groups',{op:'msPermanova',D:D,groups:I.group,perm:0}).raw,an=fcRun('multivariate-groups',{op:'msAnosim',D:D,groups:I.group,perm:0}).raw,bd=fcRun('multivariate-groups',{op:'msBetadisper',D:D,groups:I.group}).raw;return {F:pm.F,R2:pm.R2,anosimR:an.R,dispDist:bd.dist,dispF:bd.F,p:bd.p}}
  }
- if(id==='ks_uniform'){const a=fcRun('ks-uniform',{op:'mmKSunif',x:I.u1}).raw,b=fcRun('ks-uniform',{op:'mmKSunif',x:I.u2}).raw;return {D:[a.D,b.D],p:[a.p,b.p]}}
+ if(id==='ks_uniform'||id==='ks_small'){const a=fcRun('ks-uniform',{op:'mmKSunif',x:I.u1}).raw,b=fcRun('ks-uniform',{op:'mmKSunif',x:I.u2}).raw;return {D:[a.D,b.D],p:[a.p,b.p]}}
  if(id.startsWith('mm_')){const fe=M=>({est:M.beta,se:M.beta.map((_,j)=>Math.sqrt(M.vcov[j][j]))});
   /* v1.61 edge cases: any model given by its outcome, predictors and groups */
   if(id.startsWith('mm_x_')){const D=mmDesign({y:I.y,trials:I.trials,preds:I.preds||[],groups:I.groups}),gauss=I.family==='gaussian',M=gauss?fcRun('lmm',{op:'mmFitLMM',D:D,reml:true}).raw:fcRun('glmm',{op:'mmFitGLMM',D:D,fam:I.family}).raw;if(M.error)throw new Error(M.error);const o={...fe(M),sd:gauss?[...M.tau,M.sigma]:M.tau,singular:!!M.singular};if(gauss){o.df=fcRun('lmm',{op:'mmSatterthwaite',M:M}).raw;o.p=fcRun('lmm',{op:'mmCoefTable',M:M,df:o.df}).raw.map(r=>r.p)}return o}
@@ -78,7 +78,7 @@ function valCompute(c){const I=c.inputs,id=c.id;
   if(id==='mm_glmm_poisson'){const sp={y:I.y,preds:[{name:'YEAR',values:I.YEAR,type:'fac'},{name:'cHEIGHT',values:I.cHEIGHT,type:'num'}],groups:[{name:'BROOD',values:I.BROOD},{name:'LOCATION',values:I.LOCATION}]},M=fcRun('glmm',{op:'mmFitGLMM',D:mmDesign(sp),fam:'poisson'}).raw,M0=fcRun('glmm',{op:'mmFitGLMM',D:mmDesign(mmDropTerm(sp,'YEAR')),fam:'poisson'}).raw;return {...fe(M),sd:M.tau,loglik:M.logLik,lrt_year:2*(M.logLik-M0.logLik),dispersion:fcRun('glmm',{op:'mmOverdisp',M:M}).raw.ratio}}
   if(id==='mm_glmm_nbinom'){const M=fcRun('glmm',{op:'mmFitGLMM',D:mmDesign({y:I.y,preds:[{name:'YEAR',values:I.YEAR,type:'fac'},{name:'cHEIGHT',values:I.cHEIGHT,type:'num'}],groups:[{name:'LOCATION',values:I.LOCATION}]}),fam:'nbinom'}).raw;return {...fe(M),sd:M.tau,loglik:M.logLik,theta:M.nbTheta}}
  }
- if(id.startsWith('ph_')){const G=I.groups,lv=I.labels,w=fcRun('welch-anova-posthoc',{op:'gcWelch',groups:G}).raw,gh=fcRun('welch-anova-posthoc',{op:'gcGamesHowell',groups:G,labels:lv}).raw,tk=fcRun('welch-anova-posthoc',{op:'gcTukey',groups:G,labels:lv}).raw,means=G.map(g=>g.reduce((a,b)=>a+b,0)/g.length),ord=means.map((m,i)=>i).sort((a,b)=>means[b]-means[a]);
+ if(id.startsWith('ph_')){const G=I.groups,lv=I.labels,w=fcRun('welch-anova-posthoc',{op:'gcWelch',groups:G}).raw;if(w.error)return {error:w.error};const gh=fcRun('welch-anova-posthoc',{op:'gcGamesHowell',groups:G,labels:lv}).raw,tk=fcRun('welch-anova-posthoc',{op:'gcTukey',groups:G,labels:lv}).raw,means=G.map(g=>g.reduce((a,b)=>a+b,0)/g.length),ord=means.map((m,i)=>i).sort((a,b)=>means[b]-means[a]);
   return {welchF:w.F,welchDf2:w.df2,welchP:w.p,ghDiff:gh.map(r=>r.diff),ghP:gh.map(r=>r.p),dunnZ:fcRun('welch-anova-posthoc',{op:'gcDunn',groups:G,labels:lv,method:'holm'}).raw.map(r=>r.stat),dunnPholm:fcRun('welch-anova-posthoc',{op:'gcDunn',groups:G,labels:lv,method:'holm'}).raw.map(r=>r.p),dunnPbh:fcRun('welch-anova-posthoc',{op:'gcDunn',groups:G,labels:lv,method:'BH'}).raw.map(r=>r.p),tukeyLetters:fcRun('welch-anova-posthoc',{op:'gcCLD',k:lv.length,rows:tk,alpha:0.05,order:ord}).raw.join('|'),quartiles:G.flatMap(g=>{const s=gcStats(g);return [s.q1,s.median,s.q3]})}}
  throw new Error('No calculator mapped for '+id)}
 /* v1.61: inputs typed as text (with NA or blanks) go through the same parser as the pages, so missing values are tested
@@ -87,6 +87,8 @@ function valPrep(c){const I={...c.inputs},tk=Object.keys(I).filter(k=>k.endsWith
  if(I.paired&&tk.length===2){const r=pairAlign(I[tk[0]],I[tk[1]]);if(!r.err){I[tk[0].slice(0,-5)]=r.x;I[tk[1].slice(0,-5)]=r.y}}
  else tk.forEach(k=>{I[k.slice(0,-5)]=parseNumList(I[k])});
  if(I.groups_text)I.groups=Object.fromEntries(Object.entries(I.groups_text).map(([g,t])=>[g,parseNumList(t)]));
+ /* v1.66: a list of typed groups ("g_texts", "groups_texts"): each parsed as the page parses typed values */
+ Object.keys(I).filter(k=>k.endsWith('_texts')&&Array.isArray(I[k])).forEach(k=>{I[k.slice(0,-6)]=I[k].map(t=>parseNumList(t))});
  return {...c,inputs:I}}
 function valRun(reference){const rows=[];reference.cases.forEach(c0=>{const c=valPrep(c0);let app,err=null;try{app=valCompute(c);if(app&&app.error)err=app.error}catch(e){err=e.message}
  /* a case where R gives no result: FieldClass must refuse too, not show numbers */

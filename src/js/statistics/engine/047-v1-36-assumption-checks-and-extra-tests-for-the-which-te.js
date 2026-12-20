@@ -39,8 +39,8 @@ function tgBinom(x,n,p0=0.5,conf=0.95){if(!(Number.isInteger(x)&&Number.isIntege
  if(p0===0||p0===1)p=(p0===0?x===0:x===n)?1:0;else for(let k=0;k<=n;k++){const v=ld(k);if(v<=dx+Math.log1p(1e-7))p+=Math.exp(v)}const al=(1-conf)/2,inv=(t,a,b)=>{let L=0,H=1;for(let i=0;i<200;i++){const M=(L+H)/2;if(ibeta(M,a,b)<t)L=M;else H=M}return (L+H)/2};
  return {x,n,p0,est:x/n,p:Math.min(1,p),lo:x===0?0:inv(al,x,n-x+1),hi:x===n?1:inv(1-al,x+1,n-x),conf}}
 /* Friedman rank-sum test (as R friedman.test): rows = subjects/blocks, columns = conditions */
-function tgFriedman(M){const n=M.length,k=n?M[0].length:0;if(n<2||k<2)return {error:'Needs at least 2 subjects and 2 conditions.'};if(M.some(r=>r.length!==k||r.some(v=>!Number.isFinite(v))))return {error:'Every subject needs a value for every condition (no missing values).'};
- const R=new Array(k).fill(0);let T=0;M.forEach(row=>{const {r,ties}=rankAvg(row);r.forEach((v,j)=>R[j]+=v);T+=ties.reduce((s,t)=>s+t*t*t-t,0)});const chi=12*R.reduce((s,v)=>s+(v-n*(k+1)/2)**2,0)/(n*k*(k+1)-T/(k-1)),df=k-1;
+function tgFriedman(M){const n=M.length,k=n?M[0].length:0;if(n<2||k<2)return {error:'Needs at least 2 subjects and 2 conditions.'};/* v1.66: subjects with a missing value are left out, as friedman.test does */const full=M.filter(r=>r.length===k&&r.every(Number.isFinite)),dropped=n-full.length;if(dropped){const R=tgFriedman(full);return R.error?R:{...R,dropped}}
+ const R=new Array(k).fill(0);let T=0;M.forEach(row=>{const {r,ties}=rankAvg(row);r.forEach((v,j)=>R[j]+=v);T+=ties.reduce((s,t)=>s+t*t*t-t,0)});const den=n*k*(k+1)-T/(k-1);if(!(den>1e-12))return {error:'Every subject gives the same value in every condition, so there is nothing to rank.'};const chi=12*R.reduce((s,v)=>s+(v-n*(k+1)/2)**2,0)/den,df=k-1;
  return {n,k,R,chi,df,p:chiSurvival(chi,df),W:chi/(n*(k-1))}}
 /* simple linear regression y = a + b x (as R lm(y ~ x)) */
 function tgLinReg(x,y,conf=0.95){const n=x.length;if(n<3||y.length!==n)return {error:'Needs at least 3 pairs of values.'};const mx=statMean(x),my=statMean(y);let sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){const dx=x[i]-mx,dy=y[i]-my;sxx+=dx*dx;sxy+=dx*dy;syy+=dy*dy}
@@ -50,6 +50,11 @@ function tgParseGof(text){const lines=String(text||'').split(/\n/).map(l=>l.trim
   if(!nums.length)return {error:`No count found in “${l}”.`};out.push({label:lab||`Category ${out.length+1}`,obs:nums[0],exp:nums.length>1?nums[1]:1})}return {rows:out}}
 function tgParseWide(text){const lines=String(text||'').replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('#'));if(!lines.length)return {error:'Enter the data.'};const d=lines.some(l=>l.includes('\t'))?'\t':lines.some(l=>l.includes(','))?',':lines.some(l=>l.includes(';'))?';':/\s+/;
  let rows=lines.map(l=>l.split(d).map(x=>x.trim()));let head=null;if(rows[0].slice(1).some(x=>x!==''&&!Number.isFinite(Number(x))))head=rows.shift();const named=rows.every(r=>!Number.isFinite(Number(r[0]))||r[0]==='')||(head&&head.length===rows[0].length&&/^(subjects?|subj|ids?|individuals?|ind|females?|males?|animals?|plots?|sites?|blocks?|units?|pairs?|s|no\.?|#|nr\.?)$/i.test(head[0]||''));
- const ids=rows.map((r,i)=>named?r[0]:'S'+(i+1)),M=rows.map(r=>(named?r.slice(1):r).map(x=>x===''?NaN:Number(x)));const k=Math.max(...M.map(r=>r.length));let cond=head?(head.length===k+1?head.slice(1):head.length===k?head:null):null;if(!cond)cond=Array.from({length:k},(_,i)=>'Condition '+(i+1));
- const bad=M.findIndex(r=>r.length!==k||r.some(v=>!Number.isFinite(v)));if(bad>=0)return {error:`Subject “${ids[bad]}” has missing or non-numeric values; every subject needs a value for every condition.`};return {ids,cond,M}}
+ const isNA=x=>x===''||/^(na|n\/a|nan|\.|-)$/i.test(x);
+ let ids=rows.map((r,i)=>named?r[0]:'S'+(i+1)),M=rows.map(r=>(named?r.slice(1):r).map(x=>isNA(x)?NaN:Number(x)));const raw=rows.map(r=>named?r.slice(1):r);const k=Math.max(...M.map(r=>r.length));let cond=head?(head.length===k+1?head.slice(1):head.length===k?head:null):null;if(!cond)cond=Array.from({length:k},(_,i)=>'Condition '+(i+1));
+ /* v1.66: a subject with a missing value (blank or NA) is left out, as R's friedman.test drops incomplete blocks; other
+    text is still an error, so a typing slip is not mistaken for a missing value */
+ const bad=M.findIndex((r,i)=>r.some((v,j)=>!Number.isFinite(v)&&!isNA(raw[i][j])));if(bad>=0)return {error:`Subject “${ids[bad]}” has a value that is not a number.`};
+ const keep=M.map(r=>r.length===k&&r.every(Number.isFinite)),dropped=ids.filter((_,i)=>!keep[i]);ids=ids.filter((_,i)=>keep[i]);M=M.filter((_,i)=>keep[i]);
+ if(M.length<2)return {error:'Fewer than 2 subjects have a value for every condition.'};return {ids,cond,M,dropped}}
 /*fc-engine:end*/

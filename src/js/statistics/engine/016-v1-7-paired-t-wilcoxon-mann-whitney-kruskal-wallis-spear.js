@@ -31,7 +31,9 @@ function qtukeyR(p,rr,cc,df){const qinv=(p,c,v)=>{const p0=0.322232421088,q0=0.9
  let x0=qinv(p,cc,df),valx0=ptukeyR(x0,rr,cc,df)-p,x1=valx0>0?Math.max(0,x0-1):x0+1,valx1=ptukeyR(x1,rr,cc,df)-p,ans=0;
  for(let iter=1;iter<50;iter++){ans=x1-valx1*(x1-x0)/(valx1-valx0);valx0=valx1;x0=x1;if(ans<0){ans=0;valx1=-p}valx1=ptukeyR(ans,rr,cc,df)-p;x1=ans;if(Math.abs(x1-x0)<0.0001)return ans}return ans}
 /* ---------- tests (behaviour matches R 4.3 defaults: two-sided, correct = TRUE, exact = NULL) ---------- */
-function statPairedT(a,b){const d=a.map((x,i)=>x-b[i]),n=d.length,m=statMean(d),sd=Math.sqrt(statVar(d)),se=sd/Math.sqrt(n),t=m/se,df=n-1,tc=tCrit(df);return {n,meanDiff:m,sdDiff:sd,se,t,df,p:tP(t,df),lo:m-tc*se,hi:m+tc*se,dz:m/sd}}
+function statPairedT(a,b){const d=a.map((x,i)=>x-b[i]),n=d.length,m=statMean(d),sd=Math.sqrt(statVar(d)),se=sd/Math.sqrt(n),t=m/se,df=n-1,tc=tCrit(df);
+ /* v1.66: every difference the same: no variation to test (R: "data are essentially constant") */
+ if(!(sd>1e-12*Math.max(1,Math.abs(m))))return {error:'Every pair differs by the same amount, so there is no variation to test.'};return {n,meanDiff:m,sdDiff:sd,se,t,df,p:tP(t,df),lo:m-tc*se,hi:m+tc*se,dz:m/sd}}
 function statSignedRank(a,b){let d=a.map((x,i)=>x-b[i]);const zeros=d.filter(x=>x===0).length;d=d.filter(x=>x!==0);const n=d.length;if(!n)return {error:'All differences are zero.'};const {r,ties}=rankAvg(d.map(Math.abs)),V=r.reduce((s,ri,i)=>s+(d[i]>0?ri:0),0),hasTies=ties.length>0;
  if(n<50&&!hasTies&&!zeros){const p=V>n*(n+1)/4?psignrankR(V-1,n,false):psignrankR(V,n,true);return {n,zeros,V,p:Math.min(1,2*p),method:'exact',z:NaN,r:NaN}}
  let z=V-n*(n+1)/4;const sigma=Math.sqrt(n*(n+1)*(2*n+1)/24-ties.reduce((s,t)=>s+t*t*t-t,0)/48);z=(z-Math.sign(z)*0.5)/sigma;return {n,zeros,V,z,p:Math.min(1,2*Math.min(pnormAcc(z),pnormAcc(z,0,1,false))),method:'normal approximation with continuity correction',r:Math.abs(z)/Math.sqrt(n)}}
@@ -39,7 +41,8 @@ function statMannWhitney(x,y){const nx=x.length,ny=y.length,{r,ties}=rankAvg([..
  if(nx<50&&ny<50&&!hasTies){const p=W>nx*ny/2?pwilcoxR(W-1,nx,ny,false):pwilcoxR(W,nx,ny,true);return {nx,ny,W,p:Math.min(1,2*p),method:'exact',z:NaN,rbc:-rbc}}
  let z=W-nx*ny/2;const N=nx+ny,sigma=Math.sqrt((nx*ny/12)*((N+1)-ties.reduce((s,t)=>s+t*t*t-t,0)/(N*(N-1))));z=(z-Math.sign(z)*0.5)/sigma;return {nx,ny,W,z,p:Math.min(1,2*Math.min(pnormAcc(z),pnormAcc(z,0,1,false))),method:'normal approximation with continuity correction',rbc:-rbc,r:Math.abs(z)/Math.sqrt(N)}}
 function statKruskal(groups){const all=groups.flat(),n=all.length,k=groups.length,{r,ties}=rankAvg(all);let pos=0,S=0;groups.forEach(g=>{const rs=r.slice(pos,pos+g.length).reduce((a,b)=>a+b,0);S+=rs*rs/g.length;pos+=g.length});
- const H=(12*S/(n*(n+1))-3*(n+1))/(1-ties.reduce((s,t)=>s+t*t*t-t,0)/(n*n*n-n)),df=k-1;return {n,k,H,df,p:chiSurvival(H,df),eps2:H/(n-1),eta2H:Math.max(0,(H-k+1)/(n-k))}}
+ const den=1-ties.reduce((s,t)=>s+t*t*t-t,0)/(n*n*n-n);if(!(den>1e-12))return {error:'Every value is the same, so there is nothing to rank.'};
+ const H=(12*S/(n*(n+1))-3*(n+1))/den,df=k-1;return {n,k,H,df,p:chiSurvival(H,df),eps2:H/(n-1),eta2H:Math.max(0,(H-k+1)/(n-k))}}
 function statSpearman(x,y){const n=x.length;if(n<3||y.length!==n)return {error:'Need at least 3 paired observations.'};const rx=rankAvg(x),ry=rankAvg(y),c=statCorr(rx.r,ry.r);if(c.error)return c;const rho=c.r,q=(n*n*n-n)*(1-rho)/6,ties=rx.ties.length>0||ry.ties.length>0,exact=n<=1290&&!ties;let p,method;
  if(exact){const pp=q>(n*n*n-n)/6?prhoR(n,Math.round(q),false):prhoR(n,Math.round(q)+2,true);p=Math.min(1,2*pp);method=n<=9?'exact permutation':'AS 89 Edgeworth series'}
  else{const t=rho*Math.sqrt((n-2)/(1-rho*rho));p=Math.abs(rho)>=1?0:tP(t,n-2);method='t approximation'+(ties?' (ties present)':'')}
