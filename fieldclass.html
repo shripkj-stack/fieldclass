@@ -566,7 +566,7 @@ const FC_WORKSPACE=[
  ['auditLog','list','Audit log'],['datasetVersions','list','Dataset versions',{lazy:1}],['sheetDesigner','settings','Data sheet designer'],
  // Statistics Lab and data visualisation
  ['testGuide','record','Test guide answers'],['mixedCfg','settings','Mixed model settings'],['groupChart','settings','Group chart settings'],
- ['multiSite','settings','Many-sites settings'],['analyses','list','Analysis history',{mine:1,lazy:1}],['dvCfg','settings','Data visualisation settings'],
+ ['multiSite','settings','Many-sites settings'],['analyses','list','Analysis history',{mine:1,lazy:1}],['analysisLog','record','Analysis log (tamper-evident)'],['dvCfg','settings','Data visualisation settings'],
  // Teaching Studio
  ['questions','list','Question bank',{mine:1}],['courses','list','Courses',{mine:1}],['courseTopics','list','Syllabus topics'],
  ['programmes','list','Programmes'],['syllabusVersions','list','Syllabus versions'],['lectures','list','Lectures',{mine:1}],
@@ -6722,7 +6722,7 @@ async function fcMergeDialog(inc,cmp,name){const cand=cmp.filter(r=>r.add||r.dif
  Object.entries(FC_MERGE.take).forEach(([k,on])=>{if(!on)return;if(!Array.isArray(state[k]))state[k]=[];const cur=state[k],pos=new Map(cur.map((x,i)=>[stItemKey(x),i]));let a=0,rp=0;
   inc[k].forEach(x=>{const key=stItemKey(x),i=pos.get(key);const cp=JSON.parse(JSON.stringify(x));if(i===undefined){cur.push(cp);pos.set(key,cur.length-1);a++}else if(FC_MERGE.conflict==='backup'&&JSON.stringify(cur[i])!==JSON.stringify(x)){cur[i]=cp;rp++}});
   nAdd+=a;nRep+=rp;if(a||rp)R.push(`${stLabel(k)}: ${a} added${rp?`, ${rp} replaced`:''}`)});
- normalizeState(false);save();currentDataset=null;go('home');fcUndoToast(sc,`Merged: ${nAdd} added${nRep?`, ${nRep} replaced`:''}`);if(R.length)appNotice(R.join(' · '))}
+ normalizeState(false);fcStep('fcAnLogAfterMerge');save();currentDataset=null;go('home');fcUndoToast(sc,`Merged: ${nAdd} added${nRep?`, ${nRep} replaced`:''}`);if(R.length)appNotice(R.join(' · '))}
 function fcUndoToast(sc,msg){if(!sc){appNotice(msg);return}fcToast(msg,{kind:'info',icon:'🛟',timeout:10000,actions:[{label:'Undo',onClick:()=>safetyRestore(sc.id,false)},{label:'Safety copies',onClick:()=>{go('settings');setTimeout(()=>document.getElementById('safetyCard')?.scrollIntoView({block:'start'}),50)}}]})}
 /* both restore buttons (Settings and Data Quality) use the same safe path */
 function restore(e){fcRestoreFile(e.target.files&&e.target.files[0],e.target)}
@@ -11879,6 +11879,68 @@ function fcAnalysisStatus(rec,hashNow){const d=rec&&rec.data;
  if(d.how==='edited')return {code:'edited',label:'Loaded from the dataset, then edited in the page'};
  if(hashNow!==d.hash)return {code:'changed',label:'The data have changed since this analysis'};
  return {code:'same',label:'Data unchanged since this analysis'}}
+/* ===== Tamper-evident analysis history (v1.65): the pure part =====
+   Beside the Analysis history, FieldClass keeps a log: one entry each time a record is added, updated, deleted,
+   brought in from a backup or dropped to save space. Each entry carries the SHA-256 fingerprint of the record and the
+   fingerprint of the entry before it (a hash chain). Changing or removing a record or an entry outside FieldClass
+   breaks the chain or leaves a record that no entry vouches for, and the check below shows it. Deletions stay
+   possible, but they are entries too, never silent. Someone who rewrote the whole chain could hide a change; an
+   exported history carries the chain's last fingerprint, so a later history can be checked against an earlier export.
+   The page file (1122) keeps the log as records change. */
+const FC_ANLOG_MAX=5000;   // entries; above this the log is folded into one checkpoint that holds every record's fingerprint
+
+/* SHA-256 of a text (its UTF-8 bytes), as 64 hex digits */
+const FC_SHA_K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function fcUtf8(s){s=String(s);const out=[];for(let i=0;i<s.length;i++){let c=s.charCodeAt(i);
+ if(c>=0xd800&&c<0xdc00&&i+1<s.length){const d=s.charCodeAt(i+1);if(d>=0xdc00&&d<0xe000){c=0x10000+((c-0xd800)<<10)+(d-0xdc00);i++}else c=0xfffd}else if(c>=0xd800&&c<0xe000)c=0xfffd;
+ if(c<0x80)out.push(c);else if(c<0x800)out.push(0xc0|c>>6,0x80|c&63);else if(c<0x10000)out.push(0xe0|c>>12,0x80|c>>6&63,0x80|c&63);else out.push(0xf0|c>>18,0x80|c>>12&63,0x80|c>>6&63,0x80|c&63)}
+ return out}
+function fcSha256(s){const b=fcUtf8(s),n=b.length,L=((n+9+63)>>6)<<6,m=new Uint8Array(L);for(let i=0;i<n;i++)m[i]=b[i];m[n]=0x80;
+ const bits=n*8;m[L-4]=bits>>>24&255;m[L-3]=bits>>>16&255;m[L-2]=bits>>>8&255;m[L-1]=bits&255;m[L-5]=Math.floor(bits/4294967296)&255;
+ const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],W=new Int32Array(64);const r=(x,k)=>x>>>k|x<<(32-k);
+ for(let o=0;o<L;o+=64){for(let t=0;t<16;t++)W[t]=m[o+4*t]<<24|m[o+4*t+1]<<16|m[o+4*t+2]<<8|m[o+4*t+3];
+  for(let t=16;t<64;t++){const a=W[t-15],c=W[t-2];W[t]=(r(c,17)^r(c,19)^c>>>10)+W[t-7]+(r(a,7)^r(a,18)^a>>>3)+W[t-16]|0}
+  let [a,bb,c,d,e,f,g,h]=H;
+  for(let t=0;t<64;t++){const T1=h+(r(e,6)^r(e,11)^r(e,25))+(e&f^~e&g)+FC_SHA_K[t]+W[t]|0,T2=(r(a,2)^r(a,13)^r(a,22))+(a&bb^a&c^bb&c)|0;h=g;g=f;f=e;e=d+T1|0;d=c;c=bb;bb=a;a=T1+T2|0}
+  H[0]=H[0]+a|0;H[1]=H[1]+bb|0;H[2]=H[2]+c|0;H[3]=H[3]+d|0;H[4]=H[4]+e|0;H[5]=H[5]+f|0;H[6]=H[6]+g|0;H[7]=H[7]+h|0}
+ return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+
+/* The fingerprint of a record, and of an entry (over everything in it but its own fingerprint) */
+function fcAnDigest(r){return fcSha256(JSON.stringify(r))}
+function fcAnLogEntryHash(e){const {hash,...rest}=e;return fcSha256(JSON.stringify(rest))}
+/* Which record fingerprint each id should have now, from the entries (a checkpoint restarts the count) */
+function fcAnLogReplay(entries){let map={};const count={add:0,adopt:0,import:0,update:0,delete:0,expire:0,restart:0};
+ for(const e of entries||[]){if(e.op==='checkpoint'){map={...e.digests};continue}if(e.op in count)count[e.op]++;
+  if(e.op==='delete'||e.op==='expire')delete map[e.id];else if(e.id!==undefined)map[e.id]=e.h}
+ return {map,count}}
+/* New log after the analysis list changed. why: 'run' (an analysis ran), 'delete', 'clear', 'import' (a backup was
+   merged) or 'adopt' (records kept before the log began). digestOf(record) gives the record's fingerprint (the page
+   remembers it per record object). Records that left the list are deletions when the user removed them, otherwise
+   expiries (the oldest records go when there are more than FC_AN_MAX). */
+function fcAnLogAppend(log,list,at,why,digestOf){let L=(log&&Array.isArray(log.entries))?log.entries.slice():[];const map=fcAnLogReplay(L).map,ids=new Set();const add=[];
+ /* 'restart': the log was missing although records made by this version exist; it starts again, and says so */
+ if(why==='restart'){add.push({op:'restart'});why='adopt'}
+ for(const r of list||[]){ids.add(r.id);const h=digestOf(r);
+  if(!(r.id in map))add.push({op:why==='import'||why==='adopt'?why:'add',id:r.id,h,title:String(r.title||'')});
+  else if(map[r.id]!==h)add.push({op:'update',id:r.id,h,title:String(r.title||'')})}
+ for(const id of Object.keys(map))if(!ids.has(id))add.push({op:why==='delete'||why==='clear'?'delete':'expire',id,h:null});
+ for(const x of add){const e={...x,at,prev:L.length?L[L.length-1].hash:''};e.hash=fcAnLogEntryHash(e);L.push(e)}
+ if(L.length>FC_ANLOG_MAX){const rp=fcAnLogReplay(L),e={op:'checkpoint',digests:rp.map,folded:L.length,at,prev:L[L.length-1].hash};e.hash=fcAnLogEntryHash(e);L=[e]}
+ return {v:1,entries:L}}
+/* Check the log and the records against each other. Returns {ok, issues, n, head, count}; each issue names what is
+   wrong in plain words. */
+function fcAnLogVerify(log,list,digestOf){const E=(log&&Array.isArray(log.entries))?log.entries:[],issues=[];
+ E.forEach((e,i)=>{if(fcAnLogEntryHash(e)!==e.hash)issues.push({kind:'entry',i,text:`Log entry ${i+1} (${e.op}${e.title?' “'+e.title+'”':''}) was changed after it was written.`});
+  if(i>0&&e.prev!==E[i-1].hash)issues.push({kind:'chain',i,text:`The log is broken before entry ${i+1}: an entry was removed or reordered.`});
+  if(i===0&&e.prev!==''&&e.op!=='checkpoint')issues.push({kind:'start',i,text:'The beginning of the log is missing.'})});
+ const {map,count}=fcAnLogReplay(E),ids=new Set();
+ for(const r of list||[]){ids.add(r.id);if(!(r.id in map))issues.push({kind:'unlogged',id:r.id,text:`“${r.title||r.id}” is in the history but not in the log.`});
+  else if(map[r.id]!==digestOf(r))issues.push({kind:'changed',id:r.id,text:`“${r.title||r.id}” differs from the version the log recorded.`})}
+ for(const id of Object.keys(map))if(!ids.has(id))issues.push({kind:'missing',id,text:`A record the log lists (${id}) is no longer in the history, and its removal was not logged.`});
+ return {ok:!issues.length,issues,n:E.length,head:E.length?E[E.length-1].hash:'',count}}
+/* Is an earlier fingerprint (from an exported history) part of this log? 'yes', 'no', or 'folded' when the log has
+   been folded into a checkpoint since and the earlier entries are no longer kept */
+function fcAnLogContains(log,hash){const E=(log&&log.entries)||[];if(E.some(e=>e.hash===hash))return 'yes';return E.length&&E[0].op==='checkpoint'?'folded':'no'}
 /* v1.64 — analysis records, dataset versions and the Analysis history page.
    The pure part (fingerprints, versions, records) is in engine/1121-analysis-records.js.
    - Every fcRun call is noted, so a record names the methods its analysis ran.
@@ -11925,12 +11987,33 @@ function fcAnData(kind){
 function fcAnRecord(kind,spec){try{const at=Date.now(),src=fcAnData(kind);let data=null;
  if(src&&src.d){const st=fcDsVersionStep(state.datasetVersions,src.d,at);state.datasetVersions=st.versions;data={ds:src.d.id,name:src.d.name||'',v:st.entry.v,hash:st.entry.hash,how:src.how}}
  else if(src&&src.meta)data={ds:'meta',name:'Meta-analysis effects',v:null,hash:src.hash,how:'meta'};
- const rec=fcAnalysisMake({id:'an'+at.toString(36)+Math.random().toString(36).slice(2,6),at,kind,spec,methods:[...FC_RUN_TRACE],data,page:current});
+ const rec={...fcAnalysisMake({id:'an'+at.toString(36)+Math.random().toString(36).slice(2,6),at,kind,spec,methods:[...FC_RUN_TRACE],data,page:current}),app:APP_VERSION};fcAnLogStart();
  /* no method ran: the page is showing an analysis already kept in another way (a second model of the same fit, its
     drawing step reporting again), so that record is updated rather than a new one added */
  const L=state.analyses||[];let j=-1;for(let i=L.length-1;i>=Math.max(0,L.length-5);i--)if(L[i].kind===kind){j=i;break}
- if(!rec.methods.length&&j>=0&&JSON.stringify(L[j].data)===JSON.stringify(rec.data)){const u={...rec,id:L[j].id,methods:L[j].methods,runs:L[j].runs};state.analyses=L.map((r,i)=>i===j?u:r);save();return u}
- state.analyses=fcAnalysisAdd(state.analyses,rec);FC_RUN_TRACE=new Set();save();return rec}catch(e){console.warn('analysis record',kind,e);return null}}
+ if(!rec.methods.length&&j>=0&&JSON.stringify(L[j].data)===JSON.stringify(rec.data)){const u={...rec,id:L[j].id,methods:L[j].methods,runs:L[j].runs};state.analyses=L.map((r,i)=>i===j?u:r);fcAnLogSync('run');save();return u}
+ state.analyses=fcAnalysisAdd(state.analyses,rec);fcAnLogSync('run');FC_RUN_TRACE=new Set();save();return rec}catch(e){console.warn('analysis record',kind,e);return null}}
+
+/* ---------- the tamper-evident log (v1.65; pure part in engine/1124-analysis-log.js) ---------- */
+const FC_AN_DIG=new WeakMap();
+function fcAnDig(r){let h=FC_AN_DIG.get(r);if(!h){h=fcAnDigest(r);FC_AN_DIG.set(r,h)}return h}
+/* records kept by v1.64 (before the log) are adopted once; if the log is gone although this version made records,
+   it restarts with an entry that says so */
+function fcAnLogStart(){if(state.analysisLog&&Array.isArray(state.analysisLog.entries))return;const A=state.analyses||[];if(!A.length)return;
+ state.analysisLog=fcAnLogAppend(null,A,Date.now(),A.some(r=>r.app)?'restart':'adopt',fcAnDig)}
+function fcAnLogSync(why){fcAnLogStart();if(!(state.analyses||[]).length&&!state.analysisLog)return;state.analysisLog=fcAnLogAppend(state.analysisLog,state.analyses||[],Date.now(),why,fcAnDig)}
+function fcAnLogAfterMerge(){if((state.analyses||[]).length)fcAnLogSync('import')}
+function fcAnLogCheck(){return fcAnLogVerify(state.analysisLog,state.analyses||[],fcAnDig)}
+function fcAnLogHTML(){const A=state.analyses||[],G=state.analysisLog;if(!A.length&&!G)return '';const V=fcAnLogCheck(),c=V.count,short=V.head?V.head.slice(0,12)+'…':'—';
+ const del=c.delete?` · ${c.delete} deleted${c.expire?`, ${c.expire} dropped to save space`:''} (logged)`:c.expire?` · ${c.expire} dropped to save space (logged)`:'';
+ const restart=c.restart?`<p style="margin:6px 0 0">The log was found missing and was restarted here; the records it found were adopted as they stood.</p>`:'';
+ if(V.ok)return `<div class="ugtip" style="margin:0 0 12px" id="ahLog">🔗 <b>History intact.</b> ${V.n} log ${V.n===1?'entry':'entries'}${del}. Fingerprint <code title="${esc(V.head)}">${esc(short)}</code> <button class="secondary small" onclick="fcAnCopyHead()">Copy</button> <button class="secondary small" onclick="fcAnCheckExport()">Check an earlier export…</button>${restart}</div>`;
+ return `<div class="notice warn" style="margin:0 0 12px" id="ahLog" role="alert">⚠️ <b>The history was changed outside FieldClass.</b> ${V.issues.length} ${V.issues.length===1?'problem':'problems'} found, for example in a backup file that was edited before it was restored:<ul style="margin:6px 0 0">${V.issues.slice(0,6).map(i=>`<li>${esc(i.text)}</li>`).join('')}${V.issues.length>6?`<li>… and ${V.issues.length-6} more</li>`:''}</ul>${restart}</div>`}
+function fcAnCopyHead(){const V=fcAnLogCheck();try{navigator.clipboard.writeText(V.head);appNotice('Fingerprint copied.')}catch(e){appAlert(V.head)}}
+function fcAnCheckExport(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;let o=null;try{o=JSON.parse(await f.text())}catch(e){}
+ const h=o&&o.log&&o.log.head;if(!h){appAlert('This file is not an Analysis history exported by FieldClass 1.65 or later (it has no log fingerprint).');return}
+ const r=fcAnLogContains(state.analysisLog,h),when=o.exported?new Date(o.exported).toLocaleString():'an earlier date';
+ appAlert(r==='yes'?`✅ The history exported on ${when} is part of this history: everything recorded then is still here, and every change since is logged.`:r==='folded'?`The log has been folded into a checkpoint since ${when} (it is kept to its last ${FC_ANLOG_MAX} entries), so the earlier entries can no longer be compared. The history since the checkpoint is intact${fcAnLogCheck().ok?'':' — but see the problems listed'}.`:`⚠️ The history exported on ${when} is not part of this history. The two come from different workspaces, or the history was rewritten after that export.`,'Check an earlier export')};i.click()}
 
 /* ---------- where each record's data stands now ---------- */
 function fcAnHashNow(rec,memo){const d=rec.data;if(!d)return undefined;const k=String(d.ds);if(k in memo)return memo[k];
@@ -11957,6 +12040,7 @@ function historyPage(){const A=state.analyses||[],S=fcAnStatusAll(),q=AH.q.trim(
    `<div style="display:flex;flex-wrap:wrap;gap:4px">${r.spec?`<button class="secondary small" onclick="fcAnExport('${r.id}')">⤓ R script</button>`:''}${r.methodsText?`<button class="secondary small" onclick="fcAnMethods('${r.id}')">📝 Methods</button>`:''}${r.data&&r.data.ds!=='meta'&&fcAnSnap(r)&&s.code!=='same'?`<button class="secondary small" onclick="fcAnOpenData('${r.id}')">📂 Data as used</button>`:''}<button class="secondary small" onclick="fcAnDelete('${r.id}')" aria-label="Delete this record">✕</button></div>`]});
  const sel=(id,v,opts)=>`<select id="${id}" onchange="AH.${id.slice(2).toLowerCase()}=this.value;historyPage()">${opts.map(([k,l])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
  content.innerHTML=`<div class="welcome"><div><h2>Analysis history</h2><p>Every analysis you run is kept here: the methods it ran, the data and dataset version it used, its key results, and its R script and methods text. When the data have changed since, the record says so.</p></div></div>
+ ${fcAnLogHTML()}
  <div class="card"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">
   <label class="field" style="margin:0;flex:1;min-width:180px">Search<input id="ahQ" value="${esc(AH.q)}" placeholder="analysis, method or dataset" oninput="AH.q=this.value;clearTimeout(AH.t);AH.t=setTimeout(()=>{historyPage();const e=document.getElementById('ahQ');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}},250)"></label>
   <label class="field" style="margin:0">Analysis${sel('ahKind',AH.kind,[['','All'],...kinds.map(k=>[k,(A.find(r=>r.kind===k)||{}).title||k])])}</label>
@@ -11983,10 +12067,10 @@ function fcDsVersionOpen(ds,v){const e=(state.datasetVersions||[]).find(x=>Strin
  const src=tById(state.datasets,ds),d={id:Date.now(),name:`${e.name||'Dataset'} — version ${e.v} (${new Date(e.at).toLocaleDateString()})`,description:`Version ${e.v} of “${e.name}”, as used by analyses on ${new Date(e.at).toLocaleString()}. Opened from the Analysis history.`,
   columns:e.snap.columns.slice(),rows:e.snap.rows.map(r=>r.slice()),schema:src&&src.schema?JSON.parse(JSON.stringify(src.schema)):{}};
  ensureSchema(d);state.datasets.push(d);save();appAlert(`“${d.name}” is now in the Data Laboratory.`);openDataset(d.id)}
-function fcAnDelete(id){state.analyses=(state.analyses||[]).filter(r=>r.id!==id);save();historyPage()}
-async function fcAnClear(){if(!await appConfirm('Clear the whole analysis history? Dataset versions are kept.'))return;state.analyses=[];save();historyPage()}
+function fcAnDelete(id){fcAnLogStart();state.analyses=(state.analyses||[]).filter(r=>r.id!==id);fcAnLogSync('delete');save();historyPage()}
+async function fcAnClear(){if(!await appConfirm('Clear the whole analysis history? Dataset versions are kept.'))return;fcAnLogStart();state.analyses=[];fcAnLogSync('clear');save();historyPage()}
 function fcAnDownload(fmt){const A=state.analyses||[],S=fcAnStatusAll(),stamp=new Date().toISOString().slice(0,10);
- if(fmt==='json'){download(JSON.stringify({fieldclass:APP_VERSION,exported:new Date().toISOString(),analyses:A.map((r,i)=>({...r,status:S[i].code})),datasetVersions:(state.datasetVersions||[]).map(({snap,...v})=>v)},null,1),`fieldclass_analysis_history_${stamp}.json`,'application/json');return}
+ if(fmt==='json'){const V=fcAnLogCheck();download(JSON.stringify({fieldclass:APP_VERSION,exported:new Date().toISOString(),log:{head:V.head,entries:V.n,intact:V.ok,chain:(state.analysisLog&&state.analysisLog.entries)||[]},analyses:A.map((r,i)=>({...r,status:S[i].code})),datasetVersions:(state.datasetVersions||[]).map(({snap,...v})=>v)},null,1),`fieldclass_analysis_history_${stamp}.json`,'application/json');return}
  const rows=[['When','Analysis','Kind','Methods','Dataset','Version','How the data came in','Data now','Results']].concat(A.map((r,i)=>[new Date(r.at).toISOString(),r.title,r.kind,r.methods.join(' '),r.data?r.data.name:'',r.data&&r.data.v?r.data.v:'',r.data?r.data.how:'typed',S[i].label,r.results.map(x=>`${x[0]}=${x[1]}`).join('; ')]));
  download(rows.map(x=>x.map(csvCell).join(',')).join('\n'),`fieldclass_analysis_history_${stamp}.csv`,'text/csv')}
 </script>

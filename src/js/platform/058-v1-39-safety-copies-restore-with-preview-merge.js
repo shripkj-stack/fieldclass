@@ -34,7 +34,7 @@ async function fcMergeDialog(inc,cmp,name){const cand=cmp.filter(r=>r.add||r.dif
  Object.entries(FC_MERGE.take).forEach(([k,on])=>{if(!on)return;if(!Array.isArray(state[k]))state[k]=[];const cur=state[k],pos=new Map(cur.map((x,i)=>[stItemKey(x),i]));let a=0,rp=0;
   inc[k].forEach(x=>{const key=stItemKey(x),i=pos.get(key);const cp=JSON.parse(JSON.stringify(x));if(i===undefined){cur.push(cp);pos.set(key,cur.length-1);a++}else if(FC_MERGE.conflict==='backup'&&JSON.stringify(cur[i])!==JSON.stringify(x)){cur[i]=cp;rp++}});
   nAdd+=a;nRep+=rp;if(a||rp)R.push(`${stLabel(k)}: ${a} added${rp?`, ${rp} replaced`:''}`)});
- normalizeState(false);save();currentDataset=null;go('home');fcUndoToast(sc,`Merged: ${nAdd} added${nRep?`, ${nRep} replaced`:''}`);if(R.length)appNotice(R.join(' · '))}
+ normalizeState(false);fcStep('fcAnLogAfterMerge');save();currentDataset=null;go('home');fcUndoToast(sc,`Merged: ${nAdd} added${nRep?`, ${nRep} replaced`:''}`);if(R.length)appNotice(R.join(' · '))}
 function fcUndoToast(sc,msg){if(!sc){appNotice(msg);return}fcToast(msg,{kind:'info',icon:'🛟',timeout:10000,actions:[{label:'Undo',onClick:()=>safetyRestore(sc.id,false)},{label:'Safety copies',onClick:()=>{go('settings');setTimeout(()=>document.getElementById('safetyCard')?.scrollIntoView({block:'start'}),50)}}]})}
 /* both restore buttons (Settings and Data Quality) use the same safe path */
 function restore(e){fcRestoreFile(e.target.files&&e.target.files[0],e.target)}

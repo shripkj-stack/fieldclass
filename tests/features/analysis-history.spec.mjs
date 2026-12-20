@@ -88,3 +88,36 @@ test('pages with their own dataset setting (mixed models) and the Meta-Analysis 
   expect(m.data).toMatchObject({ ds: 'meta', how: 'meta' });
   expect(m.methods).toContain('meta-random-effects');
 });
+
+test('the history is tamper-evident: deletions are logged, outside changes are found, an earlier export can be checked', async ({ app }, info) => {
+  const { page } = app;
+  page.removeAllListeners('dialog');
+  await page.evaluate(() => go('stats'));
+  for (const v of ['12, 15, 9, 22, 18', '3, 4, 5, 6, 7, 8']) { await page.fill('#statvals', v); await page.evaluate(() => calcStats()); }
+  expect(await page.evaluate(() => state.analyses.length)).toBe(2);
+  await page.evaluate(() => go('history'));
+  await expect(page.locator('#ahLog')).toContainText('History intact');
+  // export, then go on working
+  const [d] = await Promise.all([page.waitForEvent('download'), page.evaluate(() => fcAnDownload('json'))]);
+  const exp = info.outputPath('history.json'); await d.saveAs(exp);
+  await page.evaluate(() => fcAnDelete(state.analyses[0].id));
+  await expect(page.locator('#ahLog')).toContainText('1 deleted');
+  await expect(page.locator('#ahLog')).toContainText('History intact');
+  // the earlier export is part of this history
+  const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('#ahLog button', { hasText: 'Check an earlier export' }).click()]);
+  await fc.setFiles(exp);
+  await expect(page.locator('#appMsg')).toContainText('is part of this history');
+  await page.locator('#appMsg button').first().click();
+  // a record changed outside FieldClass (for example in an edited backup) is found
+  await page.evaluate(() => { const r = state.analyses[0]; state.analyses[0] = { ...r, results: [['mean', 999]] }; save(); go('history'); });
+  await expect(page.locator('#ahLog')).toContainText('changed outside FieldClass');
+  await expect(page.locator('#ahLog')).toContainText('differs from the version the log recorded');
+  // a log removed outside FieldClass is not a clean start: it restarts and says so
+  await page.evaluate(() => { delete state.analysisLog; go('history'); });
+  await expect(page.locator('#ahLog')).toContainText('is in the history but not in the log');
+  await page.evaluate(() => { fcAnLogStart(); go('history'); });
+  await expect(page.locator('#ahLog')).toContainText('restarted');
+  // the log is kept with the workspace
+  await page.evaluate(() => save()); await page.reload(); await page.waitForFunction(() => typeof go === 'function' && storageReady === true);
+  expect(await page.evaluate(() => fcAnLogCheck().ok)).toBe(true);
+});

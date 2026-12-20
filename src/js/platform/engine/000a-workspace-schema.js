@@ -22,7 +22,7 @@ const FC_WORKSPACE=[
  ['auditLog','list','Audit log'],['datasetVersions','list','Dataset versions',{lazy:1}],['sheetDesigner','settings','Data sheet designer'],
  // Statistics Lab and data visualisation
  ['testGuide','record','Test guide answers'],['mixedCfg','settings','Mixed model settings'],['groupChart','settings','Group chart settings'],
- ['multiSite','settings','Many-sites settings'],['analyses','list','Analysis history',{mine:1,lazy:1}],['dvCfg','settings','Data visualisation settings'],
+ ['multiSite','settings','Many-sites settings'],['analyses','list','Analysis history',{mine:1,lazy:1}],['analysisLog','record','Analysis log (tamper-evident)'],['dvCfg','settings','Data visualisation settings'],
  // Teaching Studio
  ['questions','list','Question bank',{mine:1}],['courses','list','Courses',{mine:1}],['courseTopics','list','Syllabus topics'],
  ['programmes','list','Programmes'],['syllabusVersions','list','Syllabus versions'],['lectures','list','Lectures',{mine:1}],
