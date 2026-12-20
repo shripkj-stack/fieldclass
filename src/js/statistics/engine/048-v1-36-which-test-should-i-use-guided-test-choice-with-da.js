@@ -79,4 +79,13 @@ function tgValCompute(I){const ar=v=>Array.isArray(v)?v:[v];switch(I.kind){
  case 'binom':{const b=fcRun('goodness-of-fit',{op:'tgBinom',x:I.x,n:I.n,p0:I.p0}).raw;if(b.error)return {error:b.error};return {bin_p:b.p,bin_lo:b.lo,bin_hi:b.hi}}
  case 'friedman':{const r=fcRun('friedman',{op:'tgFriedman',M:I.m.map(ar)}).raw;if(r.error)return {error:r.error};return {fr_chi:r.chi,fr_p:r.p}}
  case 'linreg':{const r=fcRun('linear-regression-simple',{op:'tgLinReg',x:ar(I.x),y:ar(I.y)}).raw;if(r.error)return {error:r.error};return {lr_a:r.a,lr_b:r.b,lr_seA:r.seA,lr_seB:r.seB,lr_pB:r.pB,lr_r2:r.r2,lr_adj:r.adjR2,lr_loB:r.loB,lr_hiB:r.hiB}}}return {}}
+/* v1.66 — the experimental unit. Asked for designs where the test treats every value as independent; answers
+   'same' (each value from its own independent individual), 'cluster' (several values from each pond, cage, plot …)
+   or 'unsure'. Returns whether to ask, and the note to show (Hurlbert 1984; Millar & Anderson 2004). */
+function fcUnitApplies(c){if(c.goal==='groups')return !!c.design&&c.design!=='nested';if(c.goal==='relation')return !!c.aim;if(c.goal==='assoc')return c.tdesign==='ind';return c.goal==='gof'}
+function fcUnitNote(c){if(!fcUnitApplies(c)||!c.unit||c.unit==='same')return null;
+ if(c.unit==='unsure')return {level:'info',title:'What is the experimental unit?',text:'The experimental unit is the smallest thing that was independently given a treatment or independently sampled: a pond if whole ponds were treated or chosen, a cage if all animals in a cage share it, a plant if leaves come from the same plant. Count how many of those you have: that is your real sample size. If you measured several individuals (or leaves, or days) per unit, answer “a larger unit” above.'};
+ const what=c.goal==='groups'?'the test will find differences far more often than it should':c.goal==='relation'?'the relationship will look far more certain than it is':'the chi-square test will find patterns far more often than it should';
+ const fix=c.goal==='assoc'||c.goal==='gof'?'Count or analyse per unit (for example the proportion per site), or fit a binomial or Poisson mixed model with the unit as a random effect.':'Either average the values within each unit and test the averages (n = number of units), or fit a mixed model with the unit as a random effect, which keeps every value and accounts for the grouping.';
+ return {level:'warn',title:'Likely pseudoreplication',text:`Several of your values come from each pond, cage, plot or other unit. Values from one unit share its conditions, so they are not independent: treated as independent, ${what} (pseudoreplication; Hurlbert 1984). ${fix}`,mixed:c.goal!=='gof'}}
 /*fc-engine:end*/

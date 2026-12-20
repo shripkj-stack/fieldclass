@@ -40,3 +40,16 @@ test('several tests on one dataset version bring a multiple-testing note with Ho
   await page.locator('#content .fcmult button', { hasText: 'Add Holm' }).click();
   expect(await page.evaluate(() => RX_LAST.glm.methods.t)).toMatch(/2 hypothesis tests were carried out on the same data; their p-values were adjusted for multiple testing with Holm/);
 });
+
+test('the test guide asks for the experimental unit and warns of pseudoreplication', async ({ app }) => {
+  const { page } = app;
+  await page.evaluate(() => { go('testguide'); });
+  await page.evaluate(() => { tgSet('goal', 'groups'); tgSet('outcome', 'meas'); tgSet('ng', '2'); tgSet('design', 'ind'); });
+  await expect(page.locator('#content')).toContainText('What was given the treatment, or sampled independently?');
+  await expect(page.locator('#content .tgunit')).toHaveCount(0);
+  await page.locator('#content .tgchip', { hasText: 'A larger unit' }).click();
+  await expect(page.locator('#content .tgunit')).toContainText('Likely pseudoreplication');
+  await page.locator('#content .tgunit button', { hasText: 'Use a mixed model instead' }).click();
+  expect(await page.evaluate(() => tgCfg().design)).toBe('nested');
+  await expect(page.locator('#content')).toContainText(/mixed model/i);
+});
