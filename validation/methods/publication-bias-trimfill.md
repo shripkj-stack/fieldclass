@@ -33,6 +33,7 @@ The side is chosen from the sign of Egger's slope as metafor does, or set by the
 | `tf_ties` | Trim-and-fill with tied effect sizes | 7 | metafor::trimfill(rma(method = "EE")) |
 | `tf_identical` | Trim-and-fill when every study reports the same effect (nothing to fill) | 7 | metafor::trimfill(rma(method = "EE")) |
 | `tf_small` | Trim-and-fill with 3 studies | 9 | metafor::trimfill(rma(method = "EE")) |
+| `tf_equal_se` | Trim-and-fill with every study's SE equal: the side to fill cannot be chosen | refuses (no result) | metafor::trimfill(): the Egger slope used to choose the side is not identifiable (error) |
 
 ## Hard cases
 
@@ -43,8 +44,8 @@ The side is chosen from the sign of Egger's slope as metafor does, or set by the
 | Zeros, empty categories or constant data | ✅ covered | `tf_identical` |
 | The smallest sample the method allows | ✅ covered | `tf_small` |
 | Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
-| A parameter at its boundary (singular fit, variance 0) | ⬜ open | no case yet |
-| An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
+| A parameter at its boundary (singular fit, variance 0) | ✅ covered | `tf_equal_se` |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | The k0 iteration stops after 100 rounds with the message 'Trim-and-fill did not converge', as metafor's trimfill() does (maxiter = 100); we found no data on which it fails to settle to compare with. |
 | Confidence intervals and their degrees of freedom | ✅ covered | `tf_hack_fe`, `tf_hack_dl`, `tf_hack_reml_r0`, `tf_bcg_reml`, `tf_hack_right`, `tf_ties`, `tf_identical`, `tf_small` |
 
 ## Methodological validation (design scenarios)

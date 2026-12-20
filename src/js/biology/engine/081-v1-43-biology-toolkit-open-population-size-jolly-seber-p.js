@@ -28,7 +28,7 @@ function popNll(U,u,T,phi,p){const lc=U.reduce((s,x)=>s+logGamma(x.n+1),0);retur
   for(let t=T-2;t>=0;t--)chi[t]=(1-s.phi[t])+s.phi[t]*(1-s.p[t+1])*chi[t+1];let P0=psi[T-1]*(1-s.p[T-1]);for(let t=0;t<T-1;t++)P0+=psi[t]*(1-s.p[t])*(1-s.phi[t]);
   let ll=logGamma(N+1)-logGamma(N-u+1)+(N-u)*Math.log(P0)-lc;for(const x of U){let l=Math.log(psi[x.f])+Math.log(s.p[x.f]);for(let t=x.f;t<x.l;t++)l+=Math.log(s.phi[t])+(x.h[t+1]==='1'?Math.log(s.p[t+1]):Math.log1p(-s.p[t+1]));l+=Math.log(chi[x.l]);ll+=x.n*l}
   return Number.isFinite(ll)?-ll:1e300}}
-function popFitGroup(hist,T,phi,p){const u=hist.length,key=new Map();hist.forEach(h=>key.set(h,(key.get(h)||0)+1));const U=[...key].map(([h,n])=>({h,n,f:h.indexOf('1'),l:h.lastIndexOf('1')}));
+function popFitGroup(hist,T,phi,p){if(!hist.some(h=>(String(h).match(/1/g)||[]).length>1))return {error:'No animal was recaptured, so capture, survival and entry cannot be separated.'};const u=hist.length,key=new Map();hist.forEach(h=>key.set(h,(key.get(h)||0)+1));const U=[...key].map(([h,n])=>({h,n,f:h.indexOf('1'),l:h.lastIndexOf('1')}));
  const nll=popNll(U,u,T,phi,p),K=popK(T,phi,p),x0=Array(K).fill(0);x0[K-1]=Math.log(Math.max(1,u/2));
  let best=mmBFGS(nll,x0,{maxit:1000});best=mmBFGS(nll,best.x,{maxit:1000});const nm=mmNelderMead(nll,best.x);if(nm.f<best.f-1e-9)best=mmBFGS(nll,nm.x,{maxit:1000});
  const H=mmNumHess(nll,best.x,1e-4),V=mmInvGen(H),se=best.x.map((_,i)=>V&&V[i][i]>0?Math.sqrt(V[i][i]):NaN);
@@ -37,7 +37,7 @@ function popFitGroup(hist,T,phi,p){const u=hist.length,key=new Map();hist.forEac
  for(let j=0;j<K;j++){const h=1e-5*Math.max(1,Math.abs(best.x[j])),a=best.x.slice(),b=best.x.slice();a[j]+=h;b[j]-=h;const fa=flat(der(a)),fb=flat(der(b));fa.forEach((v,i)=>J[i][j]=(v-fb[i])/(2*h))}
  const dse=V?J.map(r=>{let v=0;for(let i=0;i<K;i++)for(let j=0;j<K;j++)v+=r[i]*V[i][j]*r[j];return v>0?Math.sqrt(v):NaN}):f0.map(()=>NaN);
  return {est:best.x,se,ll:-best.f,K,u,s:popSplit(best.x,T,phi,p),der:d0,dse:{N:dse[0],Nt:dse.slice(1,T+1),B:dse.slice(T+1,2*T),pent:dse.slice(2*T)},boundary:best.x.slice(0,K-1).some(v=>Math.abs(v)>12)||!V||se.some(v=>!Number.isFinite(v))}}
-function popFit(P,phi,p){const by=P.groups.map(g=>popFitGroup(P.ind.filter(x=>!P.useG||x.g===g).map(x=>x.h),P.T,phi,p));
+function popFit(P,phi,p){const by=P.groups.map(g=>popFitGroup(P.ind.filter(x=>!P.useG||x.g===g).map(x=>x.h),P.T,phi,p));if(by.some(b=>b.error))return {error:by.find(b=>b.error).error};
  const ll=by.reduce((s,f)=>s+f.ll,0),K=by.reduce((s,f)=>s+f.K,0),n=P.ind.length,aic=-2*ll+2*K,aicc=n-K-1>0?aic+2*K*(K+1)/(n-K-1):Infinity;
  return {phi,p,by,ll,K,aic,aicc,n,boundary:by.some(f=>f.boundary)}}
 /*fc-engine:end*/

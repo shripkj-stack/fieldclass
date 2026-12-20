@@ -19,7 +19,7 @@ function cjsDesign(P,phi,p){const T=P.T,G=P.groups.length,names=[],pi=[],qi=[];l
  if(phi==='.'){names.push('φ');for(let g=0;g<G;g++)pidx[g].fill(k);k++}else if(phi==='t'){for(let t=0;t<T-1;t++){names.push(`φ ${t+1}→${t+2}`);for(let g=0;g<G;g++)pidx[g][t]=k;k++}}else{for(let g=0;g<G;g++){names.push(`φ ${P.groups[g]}`);pidx[g].fill(k);k++}}
  if(p==='.'){names.push('p');for(let g=0;g<G;g++)qidx[g].fill(k);k++}else if(p==='t'){for(let t=1;t<T;t++){names.push(`p ${t+1}`);for(let g=0;g<G;g++)qidx[g][t]=k;k++}}else{for(let g=0;g<G;g++){names.push(`p ${P.groups[g]}`);qidx[g].fill(k);k++}}
  return {names,pidx,qidx,K:k}}
-function cjsFit(P,phi,p){const T=P.T,G=P.groups.length,D=cjsDesign(P,phi,p),gi=x=>P.useG?P.groups.indexOf(x.g):0;
+function cjsFit(P,phi,p){if(P.ind&&!P.ind.some(x=>(x.h.match(/1/g)||[]).length>1))return {error:'No animal was recaptured, so survival and capture probability cannot be separated.'};const T=P.T,G=P.groups.length,D=cjsDesign(P,phi,p),gi=x=>P.useG?P.groups.indexOf(x.g):0;
  /* collapse identical histories */const key=new Map();P.ind.forEach(x=>{const k=gi(x)+'|'+x.h;key.set(k,(key.get(k)||0)+1)});const U=[...key].map(([k,n])=>{const [g,h]=k.split('|');return {g:+g,h,n,f:h.indexOf('1'),l:h.lastIndexOf('1')}});
  const nll=par=>{const pr=par.map(occLogit);let ll=0;const chi=[];for(let g=0;g<G;g++){const c=Array(T).fill(1);for(let t=T-2;t>=0;t--){const ph=pr[D.pidx[g][t]],pp=pr[D.qidx[g][t+1]];c[t]=(1-ph)+ph*(1-pp)*c[t+1]}chi.push(c)}
   for(const u of U){let l=0;for(let t=u.f;t<u.l;t++){const ph=pr[D.pidx[u.g][t]],pp=pr[D.qidx[u.g][t+1]];l+=Math.log(ph)+(u.h[t+1]==='1'?Math.log(pp):Math.log1p(-pp))}l+=Math.log(chi[u.g][u.l]);ll+=u.n*l}return -ll};
@@ -38,9 +38,9 @@ function c42ValCompute(I){
  if(I.kind==='rs'){const spec={y:I.y,trials:null,offset:null,preds:[{name:'x',type:'num',values:I.x,scale:false},...(Array.isArray(I.fac)?[{name:'fac',type:'fac',values:I.fac,ref:I.facRef}]:[])],groups:[{name:'g',values:I.group.map(String)}],inter:null,rs:{name:'x',values:I.x,scale:false}};
   const D=mmDesign(spec),M=I.fam==='gaussian'?fcRun('lmm',{op:'mmFitLMM',D:D,reml:I.reml}).raw:fcRun('glmm',{op:'mmFitGLMM',D:D,fam:I.fam,opt:{nAGQ:1}}).raw;const o={rs_beta:M.beta,rs_se:M.vcov.map((r,i)=>Math.sqrt(r[i])),rs_sd0:M.tau[0],rs_sd1:M.tau[1],rs_cor:M.rsCorr,rs_ll:M.logLik};
   if(I.fam==='gaussian')o.rs_sigma=M.sigma;if(I.fam==='gaussian'&&I.reml)o.rs_df=fcRun('lmm',{op:'mmSatterthwaite',M:M}).raw;return o}
- if(I.kind==='occ'){const P={sites:I.y.map((_,i)=>'s'+i),y:I.y.map(r=>r.map(v=>v===null?null:v)),K:I.y[0].length,siteCov:{c:I.site},obs:I.obs.map(r=>r.map(v=>v===null?NaN:v)),visName:'v'};const F=fcRun('occupancy',{op:'occFit',P:P,psiCov:I.psiCov?'c':'',pCov:I.pCov?'visit':''}).raw;return {oc_est:F.est,oc_se:F.se,oc_ll:F.ll}}
+ if(I.kind==='occ'){const P={sites:I.y.map((_,i)=>'s'+i),y:I.y.map(r=>r.map(v=>v===null?null:v)),K:I.y[0].length,siteCov:{c:I.site},obs:I.obs.map(r=>r.map(v=>v===null?NaN:v)),visName:'v'};const F=fcRun('occupancy',{op:'occFit',P:P,psiCov:I.psiCov?'c':'',pCov:I.pCov?'visit':''}).raw;if(F.error)return F;return {oc_est:F.est,oc_se:F.se,oc_ll:F.ll}}
  if(I.kind==='cjs'){const T=I.ch[0].length,all=I.ch.map((h,i)=>({h,g:I.group[i]||''})),ind=all.filter(x=>{const f=x.h.indexOf('1');return f>=0&&f<T-1}),gl=[...new Set(all.map(x=>x.g))],useG=gl.length>1&&all.every(x=>x.g!=='');
-  const P={ind,T,groups:useG?gl:[''],useG},F=fcRun('cjs',{op:'cjsFit',P:P,phi:I.phi,p:I.p}).raw;return {cj_est:F.est,cj_se:F.se,cj_ll:F.ll}}
+  const P={ind,T,groups:useG?gl:[''],useG},F=fcRun('cjs',{op:'cjsFit',P:P,phi:I.phi,p:I.p}).raw;if(F&&F.error)return F;return {cj_est:F.est,cj_se:F.se,cj_ll:F.ll}}
  throw new Error('Unknown v1.42 case')}
 /* ---- v1.42: example workbook — sheets and expected results for the new tools ---- */
 function exwbCell(v){const s=String(v).trim();if(/^0\d+$/.test(s))return s;/* keep capture histories such as 0011010 as text */return exwbCellBase(v)}

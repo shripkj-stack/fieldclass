@@ -27,6 +27,9 @@ Superpopulation N, entry probabilities, φ and p by maximum likelihood; derived 
 | `c43_popan_toads_phit` | POPAN phi(t) p(.) pent(t), common toads at a breeding pond, by sex | 31 | POPAN likelihood (Schwarz & Arnason 1996) written out in base R, maximised with optim (BFGS and Nelder-Mead) |
 | `c43_popan_mice_phidot` | POPAN phi(.) p(.) pent(t), wood mice, by sex | 31 | POPAN likelihood (Schwarz & Arnason 1996) written out in base R, maximised with optim (BFGS and Nelder-Mead) |
 | `c43_popan_dipper_phidot` | POPAN phi(.) p(.) pent(t), European dipper, by sex | 31 | POPAN likelihood (Schwarz & Arnason 1996) written out in base R, maximised with optim (BFGS and Nelder-Mead) |
+| `c43_popan_small` | POPAN phi(.) p(.) pent(t) with 4 occasions | 6 | POPAN likelihood (Schwarz & Arnason 1996) written out in base R, maximised with optim (BFGS and Nelder-Mead) |
+| `c43_popan_unbal` | POPAN phi(.) p(.) pent(t) for groups of about 20 and 110 animals caught | 13 | POPAN likelihood (Schwarz & Arnason 1996) written out in base R, maximised with optim (BFGS and Nelder-Mead) |
+| `c43_popan_norecap` | POPAN when no animal is ever recaptured: no estimate | refuses (no result) | the likelihood has no interior maximum (capture and survival not separable) |
 
 ## Hard cases
 
@@ -34,12 +37,12 @@ Superpopulation N, entry probabilities, φ and p by maximum likelihood; derived 
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | — n/a | The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing. |
 | Tied values | — n/a | Ordinary data. |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
-| The smallest sample the method allows | ⬜ open | no case yet |
-| Very unequal group sizes | ⬜ open | no case yet |
-| A parameter at its boundary (singular fit, variance 0) | ⬜ open | no case yet |
-| An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
-| Confidence intervals and their degrees of freedom | ⬜ open | no case yet |
+| Zeros, empty categories or constant data | ✅ covered | `c43_popan_norecap` |
+| The smallest sample the method allows | ✅ covered | `c43_popan_small` |
+| Very unequal group sizes | ✅ covered | `c43_popan_unbal` |
+| A parameter at its boundary (singular fit, variance 0) | — n/a | Estimates on the boundary (φ or p at 1, pent at 0) stop at arbitrary values in R and FieldClass alike, so they cannot be compared; the unidentifiable case with no recaptures is refused (c43_popan_norecap). |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | The likelihood is maximised by BFGS, then Nelder-Mead, then BFGS again (as the R reference does), so a stalled first fit is restarted; boundary fits are covered under singular. |
+| Confidence intervals and their degrees of freedom | — n/a | Wald intervals on the link scale; no degrees of freedom are used. |
 
 ## Methodological validation (design scenarios)
 

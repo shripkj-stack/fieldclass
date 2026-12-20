@@ -46,7 +46,7 @@ A variance at its boundary (0) or a correlation at ±1 is reported as a singular
 | The smallest sample the method allows | ✅ covered | `mm_x_threegroups` |
 | Very unequal group sizes | ✅ covered | `mm_lmm_nested`, `mm_x_unbal` |
 | A parameter at its boundary (singular fit, variance 0) | ✅ covered | `mm_x_singular` |
-| An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | Non-convergence in these models shows up as a singular (boundary) fit, covered by mm_x_singular and by the plausibility rule lmm-singular with its examples. |
 | Confidence intervals and their degrees of freedom | ✅ covered | `mm_x_unbal`, `mm_x_threegroups` |
 
 ## Methodological validation (design scenarios)

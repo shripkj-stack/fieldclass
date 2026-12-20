@@ -2,7 +2,7 @@
 
 *Generated from `validation/methods.json` by `python tools/methods.py`; checked on every change.*
 
-70 methods · 444 R reference cases · 70 on the engine contract · hard cases: 239 covered, 29 open · 0 of 70 reviewed.
+70 methods · 456 R reference cases · 70 on the engine contract · hard cases: 251 covered, 0 open · 0 of 70 reviewed.
 
 Each method has a card with its mathematical specification, R reference implementation, assumptions, reference cases, hard cases, design scenarios, plausibility checks and review status.
 
@@ -15,12 +15,12 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Effect sizes from 2 × 2 tables (log odds ratio, log risk ratio)](methods/effect-sizes-binary.md) | 5 | ✅ | — | — | ✅ | — | — | — | — | — | awaiting review |
 | [Effect sizes from means (mean difference, Hedges' g, log response ratio)](methods/effect-sizes-continuous.md) | 5 | ✅ | — | — | — | ✅ | — | — | — | — | awaiting review |
 | [Log choice ratio (choice experiments)](methods/effect-size-choice.md) | 1 | ✅ | — | — | — | — | — | — | — | — | awaiting review |
-| [Fixed- and random-effects meta-analysis (inverse variance, DerSimonian–Laird, REML, Knapp–Hartung, prediction interval)](methods/meta-random-effects.md) | 16 | ✅ | — | — | ✅ | ✅ | — | ✅ | ⬜ | ✅ | awaiting review |
+| [Fixed- and random-effects meta-analysis (inverse variance, DerSimonian–Laird, REML, Knapp–Hartung, prediction interval)](methods/meta-random-effects.md) | 16 | ✅ | — | — | ✅ | ✅ | — | ✅ | — | ✅ | awaiting review |
 | [Leave-one-out and subgroup analysis](methods/meta-sensitivity.md) | 3 | ✅ | — | — | — | — | — | — | — | ✅ | awaiting review |
-| [Meta-regression (continuous and categorical moderators)](methods/meta-regression.md) | 8 | ✅ | — | — | ✅ | ✅ | — | ✅ | ⬜ | ✅ | awaiting review |
-| [Egger's regression test](methods/publication-bias-egger.md) | 6 | ✅ | — | — | ✅ | ✅ | — | ✅ | ⬜ | ✅ | awaiting review |
-| [Trim-and-fill](methods/publication-bias-trimfill.md) | 8 | ✅ | — | ✅ | ✅ | ✅ | — | ⬜ | ⬜ | ✅ | awaiting review |
-| [Three-level (multilevel) meta-analysis](methods/meta-multilevel.md) | 7 | ✅ | — | — | ⬜ | ✅ | ✅ | ✅ | ⬜ | ✅ | awaiting review |
+| [Meta-regression (continuous and categorical moderators)](methods/meta-regression.md) | 8 | ✅ | — | — | ✅ | ✅ | — | ✅ | — | ✅ | awaiting review |
+| [Egger's regression test](methods/publication-bias-egger.md) | 6 | ✅ | — | — | ✅ | ✅ | — | ✅ | — | ✅ | awaiting review |
+| [Trim-and-fill](methods/publication-bias-trimfill.md) | 9 | ✅ | — | ✅ | ✅ | ✅ | — | ✅ | — | ✅ | awaiting review |
+| [Three-level (multilevel) meta-analysis](methods/meta-multilevel.md) | 8 | ✅ | — | — | ✅ | ✅ | ✅ | ✅ | — | ✅ | awaiting review |
 | [Agreement between two screeners (Cohen's κ, PABAK, Gwet's AC1)](methods/screening-agreement.md) | 6 | ✅ | ✅ | — | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [Descriptive statistics (mean, SD, quantiles, CI of the mean, CV, IQR, skewness)](methods/descriptive.md) | 7 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [Two-sample t-test (Student and Welch) with effect sizes](methods/t-test-two-sample.md) | 10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
@@ -46,8 +46,8 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Generalised linear models (Poisson, negative binomial, binomial; offsets)](methods/glm.md) | 13 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | awaiting review |
 | [Zero-inflated and hurdle count models (ZIP, ZINB, hurdle Poisson and NB)](methods/zero-inflated-hurdle.md) | 12 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | awaiting review |
 | [Power and sample size (t-tests, one-way ANOVA, proportions, correlation)](methods/power.md) | 12 | ✅ | — | — | — | ✅ | — | — | — | — | awaiting review |
-| [Linear mixed models (REML/ML, Satterthwaite df, R², crossed and nested random effects, random slopes)](methods/lmm.md) | 9 | ✅ | — | — | ✅ | ✅ | ✅ | ✅ | ⬜ | ✅ | awaiting review |
-| [Generalised linear mixed models (binomial, Poisson, negative binomial; Laplace and adaptive quadrature)](methods/glmm.md) | 6 | ✅ | — | — | ✅ | ✅ | ✅ | ⬜ | ⬜ | — | awaiting review |
+| [Linear mixed models (REML/ML, Satterthwaite df, R², crossed and nested random effects, random slopes)](methods/lmm.md) | 9 | ✅ | — | — | ✅ | ✅ | ✅ | ✅ | — | ✅ | awaiting review |
+| [Generalised linear mixed models (binomial, Poisson, negative binomial; Laplace and adaptive quadrature)](methods/glmm.md) | 7 | ✅ | — | — | ✅ | ✅ | ✅ | ✅ | — | — | awaiting review |
 | [Model selection by AIC and AICc](methods/model-selection.md) | 2 | ✅ | — | — | — | — | — | — | — | — | awaiting review |
 | [Simulated (DHARMa-style) residual checks for mixed models](methods/mm-residual-simulation.md) | 0 | ✅ | — | — | — | — | — | — | — | — | awaiting review |
 | [Statistics behind the charts (histogram bins, kernel density, Q–Q, regression band, correlation matrix, summaries, scaling, clustering, axis ticks)](methods/dataviz.md) | 22 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
@@ -65,11 +65,11 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Length–weight relationship and test of isometry](methods/length-weight.md) | 3 | ✅ | ✅ | — | — | ✅ | — | — | — | ✅ | awaiting review |
 | [Resource selection (Ivlev, Jacobs, Manly α, Neu test)](methods/resource-selection.md) | 3 | ✅ | — | — | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [Niche breadth and overlap](methods/niche.md) | 3 | ✅ | — | — | ✅ | ✅ | — | — | — | — | awaiting review |
-| [Incidence-based richness estimators and species accumulation](methods/incidence-richness.md) | 2 | ✅ | — | — | ⬜ | ⬜ | — | — | — | ⬜ | awaiting review |
+| [Incidence-based richness estimators and species accumulation](methods/incidence-richness.md) | 4 | ✅ | — | — | ✅ | ✅ | — | — | — | — | awaiting review |
 | [Species association (2 × 2 presence–absence)](methods/species-association.md) | 3 | ✅ | — | — | ✅ | ✅ | — | — | — | — | awaiting review |
 | [Hardy–Weinberg test (exact and χ²)](methods/hardy-weinberg.md) | 6 | ✅ | — | — | ✅ | ✅ | — | — | — | — | awaiting review |
 | [Units, coordinates and laboratory formulas](methods/lab-calculators.md) | 3 | ✅ | — | — | — | — | — | — | — | — | awaiting review |
-| [Hill numbers: rarefaction and extrapolation (iNEXT)](methods/hill-numbers.md) | 8 | ✅ | — | ⬜ | ✅ | ✅ | — | — | — | — | awaiting review |
+| [Hill numbers: rarefaction and extrapolation (iNEXT)](methods/hill-numbers.md) | 8 | ✅ | — | — | ✅ | ✅ | — | — | — | — | awaiting review |
 | [Dissimilarities, clustering and ordination (PCoA, PCA, NMDS, envfit)](methods/multivariate-ordination.md) | 10 | ✅ | — | — | ✅ | ✅ | — | ✅ | ✅ | — | awaiting review |
 | [PERMANOVA, ANOSIM and PERMDISP](methods/multivariate-groups.md) | 5 | ✅ | — | — | ✅ | ✅ | ✅ | — | — | — | awaiting review |
 | [Mantel test](methods/mantel.md) | 5 | ✅ | — | ✅ | ✅ | ✅ | — | — | — | — | awaiting review |
@@ -79,6 +79,6 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Dose–response (probit/logit, LC/LD values, Abbott correction, Finney heterogeneity)](methods/dose-response.md) | 8 | ✅ | ✅ | — | ✅ | ✅ | ✅ | — | ✅ | ✅ | awaiting review |
 | [Kaplan–Meier survival and log-rank tests](methods/survival.md) | 10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
 | [Circular statistics (mean direction, Rayleigh test, Watson–Williams)](methods/circular.md) | 8 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
-| [Single-season occupancy (MacKenzie)](methods/occupancy.md) | 4 | ✅ | — | — | ⬜ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | awaiting review |
-| [Cormack–Jolly–Seber survival and its goodness of fit (U-CARE tests)](methods/cjs.md) | 8 | ✅ | — | — | ⬜ | ✅ | ⬜ | ⬜ | ⬜ | ✅ | awaiting review |
-| [Jolly–Seber (POPAN) population size](methods/popan.md) | 4 | ✅ | — | — | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | awaiting review |
+| [Single-season occupancy (MacKenzie)](methods/occupancy.md) | 6 | ✅ | — | — | ✅ | ✅ | ✅ | — | — | — | awaiting review |
+| [Cormack–Jolly–Seber survival and its goodness of fit (U-CARE tests)](methods/cjs.md) | 10 | ✅ | — | — | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
+| [Jolly–Seber (POPAN) population size](methods/popan.md) | 7 | ✅ | — | — | ✅ | ✅ | ✅ | — | — | — | awaiting review |

@@ -42,7 +42,7 @@ function c43ValCompute(I){
  if(I.kind==='beta'){const b=fcRun('beta-partitioning',{op:'bpMulti',C:fcRun('beta-partitioning',{op:'bpCore',X:I.X}).raw}).raw;return {bp:['sor','sim','sne','jac','jtu','jne','bray','bal','gra'].map(k=>b[k])}}
  if(I.kind==='gof'){const gl=[...new Set(I.group)],useG=gl.length>1,P={ind:I.ch.map((h,i)=>({h,g:I.group[i]})),groups:useG?gl:[''],useG,T:I.ch[0].length},G=fcRun('cjs',{op:'cjsGof',P:P}).raw,T=G.comp;
   return {gf_stat:['sr','sm','ct','cl'].map(k=>T[k].stat),gf_df:['sr','sm','ct','cl'].map(k=>T[k].df),gf_total:T.total.stat,gf_chat:G.chat}}
- if(I.kind==='popan'){const gl=[...new Set(I.group)],T=I.ch[0].length,fits=gl.map(g=>fcRun('popan',{op:'popFitGroup',hist:I.ch.filter((_,i)=>I.group[i]===g),T:T,phi:I.phi,p:I.p}).raw);
+ if(I.kind==='popan'){const gl=[...new Set(I.group)],T=I.ch[0].length,fits=gl.map(g=>fcRun('popan',{op:'popFitGroup',hist:I.ch.filter((_,i)=>I.group[i]===g),T:T,phi:I.phi,p:I.p}).raw);if(fits.some(f=>f.error))return fits.find(f=>f.error);
   return {po_ll:fits.reduce((s,f)=>s+f.ll,0),po_N:fits.map(f=>f.der.N),po_Nt:fits.flatMap(f=>f.der.Nt),po_phi:fits.flatMap(f=>f.s.phi),po_p:fits.map(f=>f.s.p[1])}}
  if(I.kind==='zi'){{const ok=I.y.map((v,i)=>v!=null&&Number.isFinite(v)&&I.depth[i]!=null&&Number.isFinite(I.depth[i])&&I.substrate[i]);if(ok.some(k=>!k)){const f=a=>a.filter((_,i)=>ok[i]);I={...I,y:f(I.y),depth:f(I.depth),substrate:f(I.substrate)}}}const n=I.y.length,lev=['Live coral','Rubble','Sand'],vars={Substrate:{type:'factor',levels:lev,idx:I.substrate.map(s=>lev.indexOf(s))},Depth_m:{type:'num',x:I.depth}},terms=[['Substrate'],['Depth_m']];
   const X=xaDesignFast(vars,terms,n,'treatment').X,Z=xaDesignFast(vars,I.zeroDepth?terms:[['Substrate']],n,'treatment').X,y=I.y,r=Z[0].length;

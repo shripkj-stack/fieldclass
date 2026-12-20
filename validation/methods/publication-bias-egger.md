@@ -42,7 +42,7 @@ Uses the same τ² method as the main model.
 | The smallest sample the method allows | ✅ covered | `eg_k5_fe` |
 | Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
 | A parameter at its boundary (singular fit, variance 0) | ✅ covered | `eg_equal_se` |
-| An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | Egger's regression is fitted with the same bounded τ² search as meta-regression, which cannot fail to converge; the unidentifiable case (equal SEs) is covered by eg_equal_se. |
 | Confidence intervals and their degrees of freedom | ✅ covered | `eg_bcg_rma`, `eg_bcg_lm`, `eg_hack_rma`, `eg_hack_lm` |
 
 ## Methodological validation (design scenarios)

@@ -32,6 +32,7 @@ Variance components may be estimated at 0 (boundary); the likelihood-ratio test 
 | `ml_boundary` | Three-level model with a between-cluster variance of zero (Konstantopoulos 2011 schools in 10 arbitrary groups) | 28 | metafor::rma.mv(random = ~ 1 | grp/effect), robust(adjust = TRUE) and robust(clubSandwich = TRUE); metafor 4.4.0, clubSandwich 0.5.10 |
 | `ml_unbal` | Three-level model with clusters of 1 to 15 effects | 10 | metafor::rma.mv(random = ~ 1 | cluster/effect), REML |
 | `ml_small` | Three-level model with 3 clusters | 10 | metafor::rma.mv(random = ~ 1 | cluster/effect), REML |
+| `ml_identical` | Three-level model when every effect size is the same (both variances 0) | 10 | metafor::rma.mv(random = ~ 1 | cluster/effect), REML |
 
 ## Hard cases
 
@@ -39,12 +40,12 @@ Variance components may be estimated at 0 (boundary); the likelihood-ratio test 
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | — n/a | Effects without a study or variance are left out. |
 | Tied values | — n/a | Ordinary data. |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
+| Zeros, empty categories or constant data | ✅ covered | `ml_identical` |
 | The smallest sample the method allows | ✅ covered | `ml_small` |
 | Very unequal group sizes | ✅ covered | `ml_unbal` |
 | A parameter at its boundary (singular fit, variance 0) | ✅ covered | `ml_boundary` |
-| An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
-| Confidence intervals and their degrees of freedom | ✅ covered | `ml_konst_z`, `ml_konst_t_year`, `ml_assink_z`, `ml_assink_deltype`, `ml_boundary`, `ml_unbal`, `ml_small` |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | The two variance components are maximised from three starts (an interior start and both boundaries) and the best is kept; boundary fits are covered by ml_boundary and ml_identical. |
+| Confidence intervals and their degrees of freedom | ✅ covered | `ml_konst_z`, `ml_konst_t_year`, `ml_assink_z`, `ml_assink_deltype`, `ml_boundary`, `ml_unbal`, `ml_small`, `ml_identical` |
 
 ## Methodological validation (design scenarios)
 

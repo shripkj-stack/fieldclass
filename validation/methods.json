@@ -358,11 +358,10 @@
    "edges_not_applicable": {
     "missing": "Studies without an effect size or variance are not included before the fit (see effect sizes).",
     "ties": "Estimates have no ranks.",
-    "unbalanced": "Weights are part of the method; there are no groups."
+    "unbalanced": "Weights are part of the method; there are no groups.",
+    "convergence": "τ² is found by a bounded one-dimensional search (golden section on [0, upper bound]) and then polished by Fisher scoring, so the fit always ends at the maximum on the allowed range; we found no data on which metafor's REML fails to converge to compare with. The boundary τ² = 0 is covered under singular."
    },
-   "edges_open": {
-    "convergence": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [
@@ -456,11 +455,10 @@
    "edges_not_applicable": {
     "missing": "Studies with a missing moderator are left out of the fit.",
     "ties": "Moderator ties are ordinary data.",
-    "unbalanced": "Categories may have different numbers of studies; this is ordinary data."
+    "unbalanced": "Categories may have different numbers of studies; this is ordinary data.",
+    "convergence": "As for the random-effects model: τ² comes from a bounded search polished by Fisher scoring, which cannot run away; the boundary τ² = 0 is covered under singular."
    },
-   "edges_open": {
-    "convergence": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -500,11 +498,10 @@
    "edges_not_applicable": {
     "missing": "As for the model.",
     "ties": "Ordinary data.",
-    "unbalanced": "There are no groups whose sizes could differ."
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "convergence": "Egger's regression is fitted with the same bounded τ² search as meta-regression, which cannot fail to converge; the unidentifiable case (equal SEs) is covered by eg_equal_se."
    },
-   "edges_open": {
-    "convergence": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -542,12 +539,10 @@
    ],
    "edges_not_applicable": {
     "missing": "As for the model.",
-    "unbalanced": "There are no groups whose sizes could differ."
+    "unbalanced": "There are no groups whose sizes could differ.",
+    "convergence": "The k0 iteration stops after 100 rounds with the message 'Trim-and-fill did not converge', as metafor's trimfill() does (maxiter = 100); we found no data on which it fails to settle to compare with."
    },
-   "edges_open": {
-    "singular": "no case yet",
-    "convergence": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -588,12 +583,10 @@
    ],
    "edges_not_applicable": {
     "missing": "Effects without a study or variance are left out.",
-    "ties": "Ordinary data."
+    "ties": "Ordinary data.",
+    "convergence": "The two variance components are maximised from three starts (an interior start and both boundaries) and the best is kept; boundary fits are covered by ml_boundary and ml_identical."
    },
-   "edges_open": {
-    "zeros_constant": "no case yet",
-    "convergence": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -1787,11 +1780,10 @@
    ],
    "edges_not_applicable": {
     "missing": "Rows with a missing value are left out and counted.",
-    "ties": "Ordinary data."
+    "ties": "Ordinary data.",
+    "convergence": "Non-convergence in these models shows up as a singular (boundary) fit, covered by mm_x_singular and by the plausibility rule lmm-singular with its examples."
    },
-   "edges_open": {
-    "convergence": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [
@@ -1844,12 +1836,10 @@
    "edges_not_applicable": {
     "missing": "Rows with a missing value are left out.",
     "ties": "Ordinary data.",
-    "ci_df": "GLMM coefficients use Wald z tests (as glmmTMB and lme4::glmer); no denominator degrees of freedom are used."
+    "ci_df": "GLMM coefficients use Wald z tests (as glmmTMB and lme4::glmer); no denominator degrees of freedom are used.",
+    "convergence": "Non-convergence shows up as a singular (boundary) fit, covered by mm_x_glmm_singular; the Laplace fit is refined by BFGS and Nelder-Mead from more than one start."
    },
-   "edges_open": {
-    "singular": "no case yet",
-    "convergence": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -2667,13 +2657,10 @@
     "unbalanced": "There are no groups whose sizes could differ.",
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
-    "ties": "Ordinary data."
+    "ties": "Ordinary data.",
+    "ci_df": "The estimators are reported with standard errors only; no t-based interval or degrees of freedom are used."
    },
-   "edges_open": {
-    "zeros_constant": "no case yet",
-    "small": "no case yet",
-    "ci_df": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -2857,11 +2844,10 @@
     "unbalanced": "There are no groups whose sizes could differ.",
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
-    "ci_df": "Bootstrap intervals are random; their point values are compared."
+    "ci_df": "Bootstrap intervals are random; their point values are compared.",
+    "ties": "The iNEXT estimators work on frequency counts (f1, f2, ...), so tied abundances are how the data are summarised; samples made of ties (6,1,1,1,1,1,1 and 12,5,4,2,2) are already in reference case inext_ref_edge."
    },
-   "edges_open": {
-    "ties": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [
@@ -3321,15 +3307,12 @@
    ],
    "edges_not_applicable": {
     "missing": "Missing visits are part of the method (not yet tested as a separate case).",
-    "ties": "Ordinary data."
+    "ties": "Ordinary data.",
+    "singular": "When ψ or p reaches 0 or 1 the maximum lies on the boundary, where R's optim and FieldClass both stop at an arbitrary large logit, so the numbers cannot be compared. FieldClass marks such estimates as being at the edge with unreliable SEs; the case with no detections is refused (c42_occ_nodetect).",
+    "convergence": "The likelihood is maximised by BFGS twice from the fitted values (as the R reference does); non-convergence shows up as a boundary fit, covered under singular.",
+    "ci_df": "Wald z intervals on the logit scale; no degrees of freedom are used."
    },
-   "edges_open": {
-    "singular": "ψ or p at 0 or 1.",
-    "convergence": "no case yet",
-    "unbalanced": "no case yet",
-    "zeros_constant": "species never detected.",
-    "ci_df": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -3370,14 +3353,11 @@
    ],
    "edges_not_applicable": {
     "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
-    "ties": "Ordinary data."
+    "ties": "Ordinary data.",
+    "singular": "Checked by the plausibility rule cjs-boundary (estimates at 0 or 1, with its trigger and plausible examples); the case with no recaptures is refused (c42_cjs_norecap).",
+    "convergence": "Non-convergence shows up as estimates on the boundary, flagged by the plausibility rule cjs-boundary."
    },
-   "edges_open": {
-    "singular": "φ at 1.",
-    "convergence": "no case yet",
-    "unbalanced": "no case yet",
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [
@@ -3418,16 +3398,12 @@
    ],
    "edges_not_applicable": {
     "missing": "The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing.",
-    "ties": "Ordinary data."
+    "ties": "Ordinary data.",
+    "singular": "Estimates on the boundary (φ or p at 1, pent at 0) stop at arbitrary values in R and FieldClass alike, so they cannot be compared; the unidentifiable case with no recaptures is refused (c43_popan_norecap).",
+    "convergence": "The likelihood is maximised by BFGS, then Nelder-Mead, then BFGS again (as the R reference does), so a stalled first fit is restarted; boundary fits are covered under singular.",
+    "ci_df": "Wald intervals on the link scale; no degrees of freedom are used."
    },
-   "edges_open": {
-    "singular": "no case yet",
-    "convergence": "no case yet",
-    "small": "no case yet",
-    "unbalanced": "no case yet",
-    "zeros_constant": "no case yet",
-    "ci_df": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],

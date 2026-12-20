@@ -694,6 +694,98 @@ rda_case("c42_rda_small", "RDA with 5 sites and 2 environmental variables (2 res
 rda_case("c42_rda_aliased", "RDA with a variable that is the sum of two others (left out as aliased, as vegan does)", XR, list(e1 = 1:7, e2 = c(2, 1, 4, 3, 6, 5, 8), e3 = (1:7) + c(2, 1, 4, 3, 6, 5, 8)), c("singular"))
 rda_case("c42_rda_empty", "RDA with an empty site: its Hellinger profile is 0/0", rbind(XR[1:6, ], c(0, 0, 0, 0)), list(e1 = 1:7, e2 = c(2, 1, 4, 3, 6, 5, 8)), c("zeros_constant"), expect = "error")
 
+## ---------------- Occupancy, CJS and POPAN hard cases (the likelihoods of the main script, in base R) ----------------
+MOC <- "Biology Toolkit: occupancy (single season)"; MCJ <- "Biology Toolkit: Cormack-Jolly-Seber survival"; MPO <- "Biology Toolkit: Jolly-Seber (POPAN) population size"
+occ_fit <- function(y, xpsi, xp) { nb <- if (is.null(xpsi)) 1 else 2; na <- if (is.null(xp)) 1 else 2
+  nll <- function(par) { psi <- rep_len(plogis(par[1] + if (nb == 2) par[2] * xpsi else 0), nrow(y)); ll <- 0
+    for (i in seq_len(nrow(y))) { ok <- !is.na(y[i, ]); if (!is.null(xp)) ok <- ok & !is.na(xp[i, ]); if (!any(ok)) next
+      p <- rep_len(plogis(par[nb + 1] + if (na == 2) par[nb + 2] * xp[i, ok] else 0), sum(ok)); yi <- y[i, ok]
+      ll <- ll + if (any(yi == 1)) log(psi[i]) + sum(dbinom(yi, 1, p, log = TRUE)) else log(psi[i] * prod(1 - p) + 1 - psi[i]) }
+    -ll }
+  f <- optim(rep(0, nb + na), nll, method = "BFGS", hessian = TRUE, control = list(reltol = 1e-14, maxit = 5000)); f <- optim(f$par, nll, method = "BFGS", hessian = TRUE, control = list(reltol = 1e-14, maxit = 5000))
+  list(oc_est = num(f$par), oc_se = num(sqrt(diag(solve(f$hessian)))), oc_ll = -f$value) }
+cjs_fit <- function(ch, grp, phi, p) { H <- do.call(rbind, lapply(strsplit(ch, ""), as.integer)); Tn <- ncol(H); gl <- unique(grp); gi <- match(grp, gl); G <- length(gl)
+  pidx <- matrix(0, G, Tn - 1); qidx <- matrix(NA, G, Tn); k <- 0
+  if (phi == ".") { k <- 1; pidx[] <- 1 } else if (phi == "t") { for (t in 1:(Tn - 1)) { k <- k + 1; pidx[, t] <- k } } else { for (g in 1:G) { k <- k + 1; pidx[g, ] <- k } }
+  if (p == ".") { k <- k + 1; qidx[] <- k } else if (p == "t") { for (t in 2:Tn) { k <- k + 1; qidx[, t] <- k } } else { for (g in 1:G) { k <- k + 1; qidx[g, ] <- k } }
+  keep <- apply(H, 1, function(h) { f <- which(h == 1)[1]; !is.na(f) && f < Tn }); H <- H[keep, , drop = FALSE]; gi <- gi[keep]
+  nll <- function(par) { pr <- plogis(par); ll <- 0
+    for (g in 1:G) { ph <- pr[pidx[g, ]]; pp <- pr[qidx[g, ]]; chi <- rep(1, Tn); for (t in (Tn - 1):1) chi[t] <- (1 - ph[t]) + ph[t] * (1 - pp[t + 1]) * chi[t + 1]
+      for (i in which(gi == g)) { h <- H[i, ]; f <- which(h == 1)[1]; l <- max(which(h == 1)); if (l > f) for (t in f:(l - 1)) ll <- ll + log(ph[t]) + dbinom(h[t + 1], 1, pp[t + 1], log = TRUE); ll <- ll + log(chi[l]) } }
+    -ll }
+  f <- optim(rep(0.5, k), nll, method = "BFGS", hessian = TRUE, control = list(reltol = 1e-14, maxit = 5000)); f <- optim(f$par, nll, method = "BFGS", hessian = TRUE, control = list(reltol = 1e-14, maxit = 5000))
+  list(cj_est = num(f$par), cj_se = num(sqrt(diag(solve(f$hessian)))), cj_ll = -f$value) }
+popan_fit <- function(H, phim, pm) {
+  Tn <- ncol(H); u <- nrow(H); tab <- table(apply(H, 1, paste, collapse = "")); hs <- lapply(strsplit(names(tab), ""), as.integer); nn <- as.numeric(tab)
+  ff <- sapply(hs, function(h) which(h == 1)[1]); ll_ <- sapply(hs, function(h) max(which(h == 1)))
+  split <- function(par) { k <- 0; take <- function(n) { v <- par[k + seq_len(n)]; k <<- k + n; v }
+    phi <- plogis(if (phim == "t") take(Tn - 1) else rep(take(1), Tn - 1))
+    if (pm == "t") { v <- plogis(take(Tn - 2)); p <- c(v[1], v, v[Tn - 2]) } else p <- rep(plogis(take(1)), Tn)
+    b <- take(Tn - 1); list(phi = phi, p = p, pent = c(1, exp(b)) / (1 + sum(exp(b))), f0 = exp(take(1))) }
+  nll <- function(par) { s <- split(par); phi <- s$phi; p <- s$p; N <- u + s$f0
+    psi <- numeric(Tn); psi[1] <- s$pent[1]; for (t in 1:(Tn - 1)) psi[t + 1] <- psi[t] * (1 - p[t]) * phi[t] + s$pent[t + 1]
+    chi <- rep(1, Tn); for (t in (Tn - 1):1) chi[t] <- (1 - phi[t]) + phi[t] * (1 - p[t + 1]) * chi[t + 1]
+    P0 <- sum(psi[-Tn] * (1 - p[-Tn]) * (1 - phi)) + psi[Tn] * (1 - p[Tn])
+    ll <- lgamma(N + 1) - lgamma(N - u + 1) + (N - u) * log(P0) - sum(lgamma(nn + 1))
+    for (k in seq_along(hs)) { h <- hs[[k]]; f <- ff[k]; l <- ll_[k]; lp <- log(psi[f]) + log(p[f])
+      if (l > f) for (t in f:(l - 1)) lp <- lp + log(phi[t]) + dbinom(h[t + 1], 1, p[t + 1], log = TRUE)
+      ll <- ll + nn[k] * (lp + log(chi[l])) }
+    if (is.finite(ll)) -ll else 1e300 }
+  K <- (if (phim == "t") Tn - 1 else 1) + (if (pm == "t") Tn - 2 else 1) + Tn
+  fit <- optim(c(rep(0, K - 1), log(max(1, u / 2))), nll, method = "BFGS", control = list(reltol = 1e-14, maxit = 10000))
+  for (r in 1:3) fit <- optim(fit$par, nll, method = if (r == 2) "Nelder-Mead" else "BFGS", control = list(reltol = 1e-14, maxit = 20000))
+  s <- split(fit$par); N <- u + s$f0; Nt <- N * s$pent[1]; for (t in 1:(Tn - 1)) Nt <- c(Nt, Nt[t] * s$phi[t] + N * s$pent[t + 1])
+  list(ll = -fit$value, N = N, Nt = Nt, phi = s$phi, p = s$p)
+}
+set.seed(2366)
+yo <- matrix(NA, 30, 6); nv <- rep(c(2, 3, 4, 6), length.out = 30); occd <- rbinom(30, 1, 0.6)
+for (i in 1:30) yo[i, 1:nv[i]] <- occd[i] * rbinom(nv[i], 1, 0.45)
+add("c42_occ_unbal", MOC, "Occupancy psi(.) p(.) with 2 to 6 visits per site", list(kind = "occ", y = lapply(1:30, function(i) yo[i, ]), site = round(runif(30), 3), obs = lapply(1:30, function(i) rep(NA, 6)), psiCov = FALSE, pCov = FALSE),
+    occ_fit(yo, NULL, NULL), "Occupancy likelihood (MacKenzie et al. 2002) in base R, optim BFGS", c("unbalanced"))
+add("c42_occ_nodetect", MOC, "Occupancy when the species is never detected: psi and p cannot be separated", list(kind = "occ", y = lapply(1:12, function(i) rep(0, 4)), site = 1:12, obs = lapply(1:12, function(i) rep(NA, 4)), psiCov = FALSE, pCov = FALSE),
+    setNames(list(), character(0)), "the likelihood is maximised on the boundary (psi * p -> 0): no estimate", c("zeros_constant"), expect = "error")
+simch <- function(n, Tn, phi, p) sapply(1:n, function(i) { f <- sample(1:(Tn - 1), 1); h <- rep(0, Tn); h[f] <- 1; alive <- TRUE
+  for (t in (f + 1):Tn) { alive <- alive && runif(1) < phi; if (alive && runif(1) < p) h[t] <- 1 }; paste(h, collapse = "") })
+chA <- simch(8, 6, 0.75, 0.6); chB <- simch(45, 6, 0.55, 0.6); chU <- c(chA, chB); grU <- rep(c("F", "M"), c(8, 45))
+add("c42_cjs_unbal", MCJ, "CJS phi(sex) p(.) with 8 and 45 animals", list(kind = "cjs", ch = chU, group = grU, phi = "g", p = "."), cjs_fit(chU, grU, "g", "."),
+    "CJS likelihood (Lebreton et al. 1992) in base R, optim BFGS", c("unbalanced"))
+ch0 <- c("100000", "010000", "001000", "000100", "100000", "010000", "000010")
+add("c42_cjs_norecap", MCJ, "CJS when no animal is ever recaptured: survival and capture cannot be separated", list(kind = "cjs", ch = ch0, group = rep("", 7), phi = ".", p = "."),
+    setNames(list(), character(0)), "the likelihood is maximised on the boundary (phi * p -> 0): no estimate", c("zeros_constant"), expect = "error")
+pop_case <- function(id, label, h, g, edge) { gl <- unique(g); fits <- lapply(gl, function(l) popan_fit(do.call(rbind, lapply(strsplit(h[g == l], ""), as.integer)), ".", "."))
+  add(id, MPO, label, list(kind = "popan", ch = h, group = g, phi = ".", p = "."),
+      list(po_ll = sum(sapply(fits, function(x) x$ll)), po_N = num(sapply(fits, function(x) x$N)), po_phi = num(unlist(lapply(fits, function(x) x$phi))), po_p = num(sapply(fits, function(x) x$p[2]))),
+      "POPAN likelihood (Schwarz & Arnason 1996) written out in base R, maximised with optim (BFGS and Nelder-Mead)", edge) }
+simjs <- function(N, Tn, phi, p) { ent <- sample(1:Tn, N, replace = TRUE, prob = c(0.5, rep(0.5 / (Tn - 1), Tn - 1))); h <- sapply(1:N, function(i) { v <- rep(0, Tn); alive <- TRUE
+  for (t in ent[i]:Tn) { if (t > ent[i]) alive <- alive && runif(1) < phi; if (alive && runif(1) < p) v[t] <- 1 }; paste(v, collapse = "") }); h[grepl("1", h)] }
+hs <- simjs(120, 4, 0.7, 0.45)
+pop_case("c43_popan_small", "POPAN phi(.) p(.) pent(t) with 4 occasions", hs, rep("", length(hs)), c("small"))
+hA <- simjs(30, 5, 0.7, 0.5); hB <- simjs(150, 5, 0.6, 0.5)
+pop_case("c43_popan_unbal", "POPAN phi(.) p(.) pent(t) for groups of about 20 and 110 animals caught", c(hA, hB), rep(c("F", "M"), c(length(hA), length(hB))), c("unbalanced"))
+
+## ---------------- Last hard cases: trim-and-fill with equal SEs, identical effects in a three-level model, incidence richness ----------------
+add("tf_equal_se", MPB, "Trim-and-fill with every study's SE equal: the side to fill cannot be chosen", list(yi = c(0.2, 0.4, 0.1, 0.5, 0.3, 0.25), vi = rep(0.04, 6), model = "fixed", estimator = "L0", side = NA),
+    setNames(list(), character(0)), "metafor::trimfill(): the Egger slope used to choose the side is not identifiable (error)", c("singular"), expect = "error")
+dki <- dk[1:12, ]; dki$yi <- 0.1; dki$cl <- rep(c("a", "b", "c", "d"), each = 3)
+ml2("ml_identical", "Three-level model when every effect size is the same (both variances 0)", dki, c("zeros_constant"))
+sp_pool <- function(X) { P <- X > 0; P <- P[, colSums(P) > 0, drop = FALSE]; N <- nrow(P); fr <- colSums(P); S <- ncol(P); a1 <- sum(fr == 1); a2 <- sum(fr == 2)
+  chao <- if (a2 > 0) S + a1^2 / (2 * a2) * (N - 1) / N else S + a1 * (a1 - 1) / 2 * (N - 1) / N
+  acc <- sapply(1:N, function(n) sum(1 - exp(lchoose(N - fr, n) - lchoose(N, n))))
+  list(S = S, chao = chao, jack1 = S + a1 * (N - 1) / N, jack2 = S + a1 * (2 * N - 3) / N - a2 * (N - 2)^2 / (N * (N - 1)), boot = S + sum((1 - fr / N)^N), acc = acc) }
+chk <- Filter(function(c) c$id == "bt_specpool_dune", mainref$cases)[[1]]; chkr <- sp_pool(do.call(rbind, lapply(chk$inputs$X, unlist)))
+for (k in c("S", "chao", "jack1", "jack2", "boot")) stopifnot(abs(chkr[[k]] - chk$ref[[k]]) < 1e-9 * abs(chk$ref[[k]])); stopifnot(max(abs(chkr$acc - unlist(chk$ref$acc))) < 1e-9)
+sp_case <- function(id, label, X, edge) add(id, "Biology Toolkit: populations", label, list(X = lapply(seq_len(nrow(X)), function(i) X[i, ])), sp_pool(X),
+  "specpool() point estimates and exact accumulation (Kindt) written out in base R; checked against vegan::specpool and specaccum on case bt_specpool_dune", edge)
+sp_case("bt_specpool_small", "Incidence richness estimators from 3 sites", rbind(c(1, 0, 2, 0, 1), c(0, 3, 1, 0, 0), c(2, 0, 0, 1, 0)), c("small"))
+sp_case("bt_specpool_zerocol", "Incidence richness with a species never recorded (zero column) and no species seen exactly twice", rbind(c(1, 0, 2, 0, 1, 0), c(0, 3, 1, 0, 0, 0), c(2, 0, 4, 1, 0, 0), c(1, 0, 3, 0, 0, 0)), c("zeros_constant"))
+
+gq <- rep(paste0("q", 1:8), each = 6); xq <- rep(0:5, 8); yq <- c(1, 2, 2, 3, 4, 6, 1, 1, 3, 3, 5, 5, 0, 2, 2, 4, 4, 7, 1, 1, 2, 3, 5, 6, 0, 1, 3, 3, 4, 6, 1, 2, 2, 4, 4, 5, 1, 1, 2, 4, 5, 6, 0, 2, 3, 3, 5, 6)
+mq <- lme4::glmer(y ~ x + (1 | g), data.frame(y = yq, x = xq, g = gq), family = poisson); cq <- summary(mq)$coefficients
+add("mm_x_glmm_singular", MXG, "Poisson GLMM whose group variance is estimated as 0 (singular fit)", list(y = yq, preds = list(list(name = "x", values = xq, type = "num")), groups = list(list(name = "g", values = gq)), family = "poisson"),
+    list(est = num(cq[, 1]), se = num(cq[, 2]), singular = lme4::isSingular(mq)), "lme4::glmer(family = poisson) (Laplace); isSingular()", c("singular"))
+add("c43_popan_norecap", MPO, "POPAN when no animal is ever recaptured: no estimate", list(kind = "popan", ch = c("1000", "0100", "0010", "0001", "1000", "0100"), group = rep("", 6), phi = ".", p = "."),
+    setNames(list(), character(0)), "the likelihood has no interior maximum (capture and survival not separable)", c("zeros_constant"), expect = "error")
+
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), "fieldclass_reference_edge.json")

@@ -54,7 +54,7 @@
 | The smallest sample the method allows | ✅ covered | `ma_k2_reml`, `ma_k3_dl_kh` |
 | Very unequal group sizes | — n/a | Weights are part of the method; there are no groups. |
 | A parameter at its boundary (singular fit, variance 0) | ✅ covered | `ma_tau0_reml`, `ma_tau0_kh` |
-| An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | τ² is found by a bounded one-dimensional search (golden section on [0, upper bound]) and then polished by Fisher scoring, so the fit always ends at the maximum on the allowed range; we found no data on which metafor's REML fails to converge to compare with. The boundary τ² = 0 is covered under singular. |
 | Confidence intervals and their degrees of freedom | ✅ covered | `ma_k2_reml`, `ma_k3_dl_kh`, `ma_tau0_kh` |
 
 ## Methodological validation (design scenarios)

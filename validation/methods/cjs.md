@@ -31,6 +31,8 @@ Maximum likelihood of apparent survival φ and recapture p (constant, time or gr
 | `c43_gof_dipper_pooled` | U-CARE tests, European dipper (Lebreton et al. 1992) pooled | 10 | Independent base-R implementation following R2ucare (Gimenez et al. 2018): Pearson chi-square, Fisher's exact test when an expected value < 2 |
 | `c43_gof_mice_sex` | U-CARE tests, wood mice example by sex, summed | 10 | Independent base-R implementation following R2ucare (Gimenez et al. 2018): Pearson chi-square, Fisher's exact test when an expected value < 2 |
 | `c43_gof_mice_pooled` | U-CARE tests, wood mice example pooled | 10 | Independent base-R implementation following R2ucare (Gimenez et al. 2018): Pearson chi-square, Fisher's exact test when an expected value < 2 |
+| `c42_cjs_unbal` | CJS phi(sex) p(.) with 8 and 45 animals | 7 | CJS likelihood (Lebreton et al. 1992) in base R, optim BFGS |
+| `c42_cjs_norecap` | CJS when no animal is ever recaptured: survival and capture cannot be separated | refuses (no result) | the likelihood is maximised on the boundary (phi * p -> 0): no estimate |
 
 ## Hard cases
 
@@ -38,11 +40,11 @@ Maximum likelihood of apparent survival φ and recapture p (constant, time or gr
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | — n/a | The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing. |
 | Tied values | — n/a | Ordinary data. |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
+| Zeros, empty categories or constant data | ✅ covered | `c42_cjs_norecap` |
 | The smallest sample the method allows | ✅ covered | `c43_gof_mice_sex` |
-| Very unequal group sizes | ⬜ open | no case yet |
-| A parameter at its boundary (singular fit, variance 0) | ⬜ open | φ at 1. |
-| An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
+| Very unequal group sizes | ✅ covered | `c42_cjs_unbal` |
+| A parameter at its boundary (singular fit, variance 0) | — n/a | Checked by the plausibility rule cjs-boundary (estimates at 0 or 1, with its trigger and plausible examples); the case with no recaptures is refused (c42_cjs_norecap). |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | Non-convergence shows up as estimates on the boundary, flagged by the plausibility rule cjs-boundary. |
 | Confidence intervals and their degrees of freedom | ✅ covered | `c43_gof_dipper_sex`, `c43_gof_dipper_pooled`, `c43_gof_mice_sex`, `c43_gof_mice_pooled` |
 
 ## Methodological validation (design scenarios)

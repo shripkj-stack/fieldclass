@@ -45,7 +45,7 @@ Categorical moderators use treatment coding with the first level as reference, a
 | The smallest sample the method allows | ✅ covered | `mr_k4_reml` |
 | Very unequal group sizes | — n/a | Categories may have different numbers of studies; this is ordinary data. |
 | A parameter at its boundary (singular fit, variance 0) | ✅ covered | `mr_k4_reml` |
-| An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | As for the random-effects model: τ² comes from a bounded search polished by Fisher scoring, which cannot run away; the boundary τ² = 0 is covered under singular. |
 | Confidence intervals and their degrees of freedom | ✅ covered | `mr_k4_reml` |
 
 ## Methodological validation (design scenarios)

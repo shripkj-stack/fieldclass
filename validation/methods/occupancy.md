@@ -28,6 +28,8 @@ Maximum likelihood of ψ (occupancy) and p (detection) from detection histories,
 | `c42_occ_frogs_null` | Occupancy, frogs at 40 ponds psi(.) p(.) | 5 | Occupancy likelihood (MacKenzie et al. 2002) in base R, optim BFGS |
 | `c42_occ_birds_full` | Occupancy, woodpeckers at 30 points psi(site covariate) p(visit covariate) | 9 | Occupancy likelihood (MacKenzie et al. 2002) in base R, optim BFGS |
 | `c42_occ_birds_null` | Occupancy, woodpeckers at 30 points psi(.) p(.) | 5 | Occupancy likelihood (MacKenzie et al. 2002) in base R, optim BFGS |
+| `c42_occ_unbal` | Occupancy psi(.) p(.) with 2 to 6 visits per site | 5 | Occupancy likelihood (MacKenzie et al. 2002) in base R, optim BFGS |
+| `c42_occ_nodetect` | Occupancy when the species is never detected: psi and p cannot be separated | refuses (no result) | the likelihood is maximised on the boundary (psi * p -> 0): no estimate |
 
 ## Hard cases
 
@@ -35,12 +37,12 @@ Maximum likelihood of ψ (occupancy) and p (detection) from detection histories,
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | — n/a | Missing visits are part of the method (not yet tested as a separate case). |
 | Tied values | — n/a | Ordinary data. |
-| Zeros, empty categories or constant data | ⬜ open | species never detected. |
+| Zeros, empty categories or constant data | ✅ covered | `c42_occ_nodetect` |
 | The smallest sample the method allows | ✅ covered | `c42_occ_frogs_null` |
-| Very unequal group sizes | ⬜ open | no case yet |
-| A parameter at its boundary (singular fit, variance 0) | ⬜ open | ψ or p at 0 or 1. |
-| An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
-| Confidence intervals and their degrees of freedom | ⬜ open | no case yet |
+| Very unequal group sizes | ✅ covered | `c42_occ_unbal` |
+| A parameter at its boundary (singular fit, variance 0) | — n/a | When ψ or p reaches 0 or 1 the maximum lies on the boundary, where R's optim and FieldClass both stop at an arbitrary large logit, so the numbers cannot be compared. FieldClass marks such estimates as being at the edge with unreliable SEs; the case with no detections is refused (c42_occ_nodetect). |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | The likelihood is maximised by BFGS twice from the fitted values (as the R reference does); non-convergence shows up as a boundary fit, covered under singular. |
+| Confidence intervals and their degrees of freedom | — n/a | Wald z intervals on the logit scale; no degrees of freedom are used. |
 
 ## Methodological validation (design scenarios)
 

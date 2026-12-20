@@ -39,7 +39,7 @@ Edge cases with no doubletons, one singleton, no singletons and tiny samples are
 | Kind | Status | Case or reason |
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | — n/a | The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing. |
-| Tied values | ⬜ open | no case yet |
+| Tied values | — n/a | The iNEXT estimators work on frequency counts (f1, f2, ...), so tied abundances are how the data are summarised; samples made of ties (6,1,1,1,1,1,1 and 12,5,4,2,2) are already in reference case inext_ref_edge. |
 | Zeros, empty categories or constant data | ✅ covered | `inext_ref_edge`, `inext_ref_edge_inc` |
 | The smallest sample the method allows | ✅ covered | `inext_ref_edge`, `inext_ref_edge_inc` |
 | Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |

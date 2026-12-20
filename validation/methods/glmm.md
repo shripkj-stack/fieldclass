@@ -30,6 +30,7 @@ Laplace approximation (exact, as glmmTMB) or adaptive Gauss–Hermite quadrature
 | `c42_rs_bird_bin` | Binomial GLMM (1 + Temp | Site), Laplace | 8 | glmmTMB (Laplace) |
 | `mm_x_glmm_unbal` | Poisson GLMM with sites of 2 to 25 counts | 5 | glmmTMB::glmmTMB(family = poisson) (Laplace) |
 | `mm_x_glmm_small` | Binomial GLMM from 4 groups of 4 (16 binomial counts) | 5 | glmmTMB::glmmTMB(family = binomial) (Laplace) |
+| `mm_x_glmm_singular` | Poisson GLMM whose group variance is estimated as 0 (singular fit) | 5 | lme4::glmer(family = poisson) (Laplace); isSingular() |
 
 ## Hard cases
 
@@ -40,8 +41,8 @@ Laplace approximation (exact, as glmmTMB) or adaptive Gauss–Hermite quadrature
 | Zeros, empty categories or constant data | ✅ covered | `c42_rs_bird_bin` |
 | The smallest sample the method allows | ✅ covered | `mm_x_glmm_small` |
 | Very unequal group sizes | ✅ covered | `mm_x_glmm_unbal` |
-| A parameter at its boundary (singular fit, variance 0) | ⬜ open | no case yet |
-| An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
+| A parameter at its boundary (singular fit, variance 0) | ✅ covered | `mm_x_glmm_singular` |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | Non-convergence shows up as a singular (boundary) fit, covered by mm_x_glmm_singular; the Laplace fit is refined by BFGS and Nelder-Mead from more than one start. |
 | Confidence intervals and their degrees of freedom | — n/a | GLMM coefficients use Wald z tests (as glmmTMB and lme4::glmer); no denominator degrees of freedom are used. |
 
 ## Methodological validation (design scenarios)
