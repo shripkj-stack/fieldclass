@@ -106,6 +106,41 @@ test guide, group charts) or through the loaders `xaDsLoad`, `bioLoadInto` and `
 A new analysis page needs nothing more than its existing `rxAttach` call; if it takes data from a dataset in a new
 way, add its loader with `fcDsLoaderHook` or its setting to `fcAnCfgDs`.
 
+### Storage in parts (v1.65)
+
+The workspace is kept in IndexedDB as one entry per top-level kind of record (`ws:k:<kind>`, the JSON text of
+`state[kind]`) plus an index, `ws:meta` (`{format: 2, savedAt, appVersion, keys}`). `save()` splits the state
+(`fcWsParts`), compares each part with what was last written (`fcWsPlan`) and writes only the changed parts, the deleted
+ones and the index, in one transaction. The second copy in localStorage is the whole workspace joined from the parts
+(`fcWsJoin`), when it fits (`FC_LS_MIRROR_MAX`). On start, a workspace in the old single `state` entry is loaded,
+a safety copy is kept, and the first save writes the parts and removes `state`. A part that cannot be read is kept
+in a `ws_damaged_…` entry and reported; it is never replaced silently by an empty one. Pure part:
+`engine/1123-workspace-parts.js` (tested by `tests/workspace_parts.mjs`); reading and writing: the storage file `001`.
+
+### Tamper-evident analysis history (v1.65)
+
+`state.analysisLog` (`{v: 1, entries}`) holds an entry for every change to `state.analyses`: `add`, `update`,
+`delete`, `expire` (dropped to save space), `import` (merged from a backup), `adopt` (records kept before the log) and
+`restart` (the log was missing). Each entry carries the SHA-256 of the record (`h`) and of the entry before it
+(`prev`), and its own `hash`. `fcAnLogAppend` (after any change: `fcAnLogSync(why)` in the page file) diffs the list
+against the log; `fcAnLogVerify` reports entries changed, removed or reordered and records added, changed or removed
+outside FieldClass; above 5000 entries the log folds into a `checkpoint` that holds every record's fingerprint.
+SHA-256 is computed in JavaScript (`fcSha256`, checked against Node's crypto), so the log works offline and without
+a secure context. Code that changes `state.analyses` must call `fcAnLogSync`; a merge of a backup does so through
+`fcStep('fcAnLogAfterMerge')`. Pure part: `engine/1124-analysis-log.js` (tested by `tests/analysis_log.mjs`).
+
+### Background calculations (v1.65)
+
+`fcRunAsync(id, input, options)` returns a promise of the same result as `fcRun`, computed in a Web Worker. The
+worker's code is every engine file, copied from the page's own scripts by their markers (each engine file begins
+with `/*fc-engine:begin*/` and ends with `/*fc-engine:end*/`; `check_source` rule 6 checks this), followed by a small
+message loop. Engines are pure, so they run there unchanged, and the seeded generators (`mmRng`, `msRng`) give the
+same numbers. A result that cannot be cloned between threads, a browser without workers, or `FC_WORKER_OFF = true`
+falls back to `fcRun` on the page. `fcRunStop()` ends the worker; waiting calls reject with `{stopped: true}`.
+Used for mixed models (fit, term tests, model selection, random slopes), iNEXT bootstraps and the Many sites
+permutation tests. To move another slow step, replace `fcRun(...)` with `await fcRunAsync(...)` in an async
+function and handle `e.stopped`.
+
 ## The workspace
 
 `src/js/platform/engine/000a-workspace-schema.js` lists **every kind of record** FieldClass keeps (`FC_WORKSPACE`): its
@@ -208,7 +243,9 @@ as downloads on the workflow run.
 | `workspace-schema.spec.mjs` | every key the app writes is in `FC_WORKSPACE`; a damaged backup is repaired on restore; `fcUpdate` |
 | `scenarios.spec.mjs` | the test guide recommends the right method, with the right warnings, for each design in `validation/scenarios.json`; the method registry on the Validation page |
 | `plausibility.spec.mjs` | implausible results are flagged on the page (length–weight exponent, τ² at 0 with few studies) |
-| `analysis-history.spec.mjs` | an analysis is kept with its methods, data, dataset version and R script; a change to the data is shown, the data as used can be opened again, and the history survives a reload |
+| `storage.spec.mjs` | the workspace is kept in parts and a save writes only what changed; a workspace from 1.64 is upgraded with a safety copy; a damaged part is reported and kept |
+| `worker.spec.mjs` | the worker gives the same results as the page, keeps the page responsive, can be stopped and falls back to the page; a mixed model fitted from the page runs there |
+| `analysis-history.spec.mjs` | an analysis is kept with its methods, data, dataset version and R script; a change to the data is shown, the data as used can be opened again, and the history survives a reload; the log shows deletions, finds changes made outside FieldClass and checks an earlier export |
 | `engine-contract.spec.mjs` | the Statistics Lab page, its R script and the R validation reach a method through the same `fcRun` call; the method registry marks exactly the methods on the contract |
 | `review.spec.mjs` | review reproducibility: provenance of imports, likely duplicates and PRISMA counts, the change log, conflict resolution, versioned extraction, risk of bias, GRADE, the reproducibility package (checksums, restore) and HTML injection on every tab |
 | `examples.spec.mjs` | every *Use example* gives its frozen result (`tests/golden/examples.json`, Chromium only); with `FC_RSCRIPTS=<folder>` it also saves every R script offered |

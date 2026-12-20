@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.65 — 2026-12-20
+**Storage in parts, background calculations and a tamper-evident history.** Saving stays quick in a large workspace, long fits no longer freeze the page, and the Analysis history can now show whether anything in it was changed outside FieldClass. Results do not change: every frozen example result and all 1705 R reference values are identical.
+
+**For users**
+- **A history you can vouch for.** Every record added to, updated in or deleted from the Analysis history is sealed in a log with SHA-256 fingerprints, each entry linked to the one before. Deleting is still allowed, but it is logged. The history page shows **History intact** with the log's fingerprint, or **The history was changed outside FieldClass** with what does not match (for example after a backup file was edited by hand). **Check an earlier export…** confirms that a history exported earlier is still contained in today's, with every change since logged.
+- **Long fits in the background.** Mixed models (fit, term tests, model selection, random-slope comparison), iNEXT bootstraps and the Many sites permutation tests run in a background worker with the same code and the same results. The page stays usable, and **Stop** ends a fit that takes too long. Where a browser cannot run the worker, the calculation runs on the page as before.
+- **Quicker saving.** The workspace is kept in parts, one per kind of record, and a change saves only the part it touched. The first start after the update reorganises a workspace saved by an earlier version, after keeping a safety copy. *Settings & Backup* shows how many parts there are and what the last save wrote.
+- **User guide:** a new opening for *What FieldClass can do* — **Why FieldClass** (nine reasons, as cards) and **How FieldClass helps keep results honest** (seven ways an analysis can mislead, what FieldClass does about each, and what stays the user's responsibility).
+
+**For the code and testing**
+- `src/js/platform/engine/1123-workspace-parts.js` and the storage file: one IndexedDB entry per kind (`ws:k:<kind>`) and an index (`ws:meta`), written in one transaction; migration from the single `state` entry; damaged parts reported and kept.
+- `src/js/platform/engine/1124-analysis-log.js`: SHA-256 in JavaScript, the hash chain, verification and checkpoints; `state.analysisLog` is a new kind of record in `FC_WORKSPACE`.
+- `src/js/platform/1125-engine-worker.js`: `fcRunAsync`, `fcRunStop`; the worker is built from the engine files, which now begin and end with `/*fc-engine:…*/` markers (a new source rule checks them).
+- New checks: `tests/workspace_parts.mjs`, `tests/analysis_log.mjs` (SHA-256 against Node's on edge cases, and every kind of tampering), `tests/features/storage.spec.mjs` (3 tests), `tests/features/worker.spec.mjs` (2 tests) and a tamper-evidence test in `analysis-history.spec.mjs`. 55 browser tests (from 49).
+
 ## 1.64 — 2026-12-19
 **Analysis records and dataset versions.** Every analysis is now kept with the methods it ran, the data and dataset version it used, its key results and its R script, in one **Analysis history**. And every statistical method — all 70 — now runs through the engine contract, so each record can be traced to validated methods. The results shown do not change: every frozen example result and all 1705 R reference values are identical.
 

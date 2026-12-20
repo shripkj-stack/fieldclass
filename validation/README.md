@@ -12,7 +12,7 @@ Every method is described in one place, the method registry (section 4), and eve
 
 `fieldclass_reference.R` computes 273 reference cases with R and established packages; `fieldclass_reference.json` holds the results (R version 4.3.3 (2024-02-29), metafor 4.4.0, vegan 2.6.4, generated 2026-11-26; data visualisation cases added 2026-12-16). The same reference values are embedded in the app, so anyone can re-run the comparison offline: **Statistical Validation** page → *Run all checks*.
 
-Result for version 1.64: **all 1705 compared values agree** with R within the stated tolerances (1444 in the main cases, 261 in the hard cases of section 2).
+Result for version 1.65: **all 1705 compared values agree** with R within the stated tolerances (1444 in the main cases, 261 in the hard cases of section 2).
 
 | Module | Cases |
 |---|---|

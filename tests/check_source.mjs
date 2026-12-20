@@ -77,9 +77,15 @@ let directCalls = 0;
 const walkCalls = (node, f) => { if (!node || typeof node.type !== 'string') return; if (node.type === 'CallExpression' && node.callee.type === 'Identifier' && viaRun.has(node.callee.name)) { directCalls++; problems.push(`${f}:${node.loc.start.line}: ${node.callee.name}() is called directly; use fcRun('${viaRun.get(node.callee.name)}', …)`); }
   for (const k in node) { const v = node[k]; if (k === 'loc') continue; if (Array.isArray(v)) v.forEach(x => walkCalls(x, f)); else if (v && typeof v.type === 'string') walkCalls(v, f); } };
 for (const x of all) if (!/\/engine\//.test(x.f)) walkCalls(x.ast, x.f);
+// ---- rule 6 (v1.65): engine files carry the markers by which the background worker copies them ----
+let marked = 0;
+for (const f of files.filter(f => /\/engine\/[^/]+\.js$/.test(f))) { const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  if (src.startsWith('/*fc-engine:begin*/\n') && src.endsWith('/*fc-engine:end*/\n') && src.split('/*fc-engine:').length === 3) marked++;
+  else problems.push(`${f} must begin with /*fc-engine:begin*/ and end with /*fc-engine:end*/ (once each): the background worker copies engine code by these markers`); }
 if (problems.length) { problems.forEach(p => console.log(p)); console.log(`\n${problems.length} problem(s). Fold a second definition into a step (fcStep); move engine code that needs the page into the file beside engine/, or pass what it needs as arguments.`); process.exit(1); }
 console.log(`Every function is defined once (${Object.keys(defs).length} functions).`);
 console.log(`Colours typed into style attributes: ${typed} (limit ${MAX_TYPED_COLOURS}).`);
 console.log(`Third-party files match their records: ${vendor.length} in tools/vendor.json.`);
 console.log(`One way in: ${new Set(viaRun.values()).size} methods (${viaRun.size} engine functions) are called only through fcRun outside engine/.`);
+console.log(`Engine files marked for the background worker: ${marked}.`);
 console.log(`Engines are separate: ${engines.length} files, ${engineNames.size} functions and constants use nothing outside engine/.`);

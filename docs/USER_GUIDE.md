@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.64)
+# FieldClass — User guide (version 1.65)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -37,6 +37,8 @@
 
 
 > **Important — where your work is stored.** FieldClass saves your work automatically in the browser’s storage *for that file location*. If you open a copy of the file from another folder, or in another browser, you will see an empty workspace — your data are not lost; open the file from its usual place again. Moving work between places is done with a backup (below).
+
+From version 1.65 the workspace is kept in the browser's database in parts, one per kind of record, and a change saves only the part it touched, so saving stays quick in a large workspace. The first time 1.65 opens a workspace saved by an earlier version it reorganises it, after keeping a safety copy (Settings & Backup → Safety copies). Once a workspace has been opened in 1.65, open it in 1.65 or later; to go back to an earlier version, restore a backup there.
 
 
 ### Finding your way 
@@ -150,7 +152,7 @@ FieldClass brings what a biologist needs, from data sheet to published result, i
 | 🔁 **Repeatable in R** | Every analysis exports an R script that re-runs it and prints MATCH or DIFFERS for each value, so a reviewer can check your numbers. |
 | 📝 **Writes your methods** | Each result comes with a methods paragraph that names the test, its settings and the references to cite. |
 | 🧭 **Helps you choose** | The test guide asks about your design, checks the assumptions and explains why it recommends a test. |
-| 🕘 **Remembers every analysis** | The Analysis history keeps the methods, data version and results of each run, and flags results whose data have changed since. |
+| 🕘 **Remembers every analysis** | The Analysis history keeps the methods, data version and results of each run in a tamper-evident log, and flags results whose data have changed since. |
 | 🌿 **Made for biology** | Field methods, community ecology, bioassays, survival, meta-analysis and systematic reviews in one place, with example data for every tool. |
 | 🎓 **From classroom to thesis** | Students learn on the tool they later use for research; the Teaching Studio adds syllabi, question banks and exams in English and Bengali. |
 | 💸 **Free for everyone** | Open source (MIT licence). No installation, licence keys or administrator rights: it runs on old laptops, shared lab computers and phones. |
@@ -166,6 +168,7 @@ Correct arithmetic is only part of a trustworthy result. FieldClass also guards 
 | A result that cannot be true | 20 plausibility checks flag results that are computed correctly but unlikely to be true: a length–weight exponent outside the usual range, an LC50 extrapolated beyond the tested doses, a survival estimate stuck at its boundary, or a pooled ratio on the wrong scale. |
 | A methods section that leaves things out | The methods text records the test, its options, the software and the references. |
 | A result computed on data that later changed | The Analysis history marks it “changed since”, and 📂 Data as used opens the data exactly as analysed. |
+| A history quietly edited to hide an analysis | Every record and deletion is sealed in a tamper-evident log; changes made outside FieldClass are shown, and an earlier export can be checked against today’s history. |
 | A review that cannot be checked | Two-reviewer screening, PRISMA 2020 counts that include duplicates, risk of bias, GRADE and one exportable review package. |
 
 > **What stays your responsibility.** FieldClass cannot see how your data were collected. Check that your observations are independent and that you analyse the true experimental unit (the plant, pond or cage, not each measurement on it). Decide your tests before you look at the results, and report every test you ran, not only the significant ones: the Analysis history helps you list them.
@@ -388,6 +391,8 @@ Use a mixed model when observations are grouped — several females per pond, re
 1. **Data:** choose a dataset in long format, or **Use example data: damselfly oviposition** (or **fish growth in 10 lakes** for random slopes).
 2. **Model:** the response; the distribution (Gaussian for measurements, Poisson or negative binomial for counts, binomial for yes/no or successes out of trials); an optional **offset** for observation effort (e.g. minutes watched); one or two random-intercept groupings (tick *nested* if, for example, female codes are reused in each pond); the fixed effects and an optional interaction.
 3. **Fit model**. The tabs show fixed effects, random effects (variances, ICC), effect plots, diagnostics, tests, model selection and a report.
+
+> **Long fits run in the background (from version 1.65).** Fitting, term tests, model selection and random-slope comparisons run in a background worker, with the same code and the same results, so the page stays usable while a large model is fitted; **Stop** ends a fit that takes too long. The iNEXT bootstraps and the permutation tests of *Many sites* run in the background too.
 
 
 **Random slopes.** With one grouping variable you can also let the effect of a numeric predictor vary among its levels — for example the effect of temperature among sites, or the growth rate (length on age) among lakes: choose it under **Random slope**. The model becomes `(1 + x | group)`, with a correlated random intercept and slope as in lme4. The Random effects tab gives the SD of the slopes and the intercept–slope correlation, plots each level’s slope deviation, and **Compare with random intercept only** gives a likelihood-ratio test. A *singular* fit (correlation ±1 or a variance of 0) means the data cannot support the random slope. 
@@ -673,6 +678,8 @@ Writes a methods paragraph describing the analysis, its settings and the referen
 Every analysis you run is kept in **Statistics Lab → Analysis history**: when it ran, the methods it ran (the names of the validated methods, as on the Statistical Validation page), the data it used and its key results. **⤓ R script** and **📝 Methods** give the script and methods text again, as the page gave them when you ran it. Running the same analysis again on the same data only updates its record.
 
 When the data came from a Data Laboratory dataset — through the dataset setting of a page, or **📊 Load from a Data Laboratory dataset** — the record names the dataset and its **version**. A dataset gets a new version when an analysis uses it after its values have changed. Each record says where its data stand now: **✅ unchanged**, **⚠️ changed since** (the numbers would differ if you ran it again), **✏️ edited in the page** after loading, or deleted. For changed data, **📂 Data as used** opens the data exactly as the analysis used them as a new dataset (the last 3 versions of each dataset keep a copy). Meta-analyses are linked to the effects in the Meta-Analysis Studio in the same way. The history can be searched, filtered and downloaded as CSV or JSON, and it is part of your backups.
+
+**🔗 A history you can vouch for (from version 1.65).** Beside the history, FieldClass keeps a log: an entry for every record added, updated, deleted or brought in from a backup, each sealed with a SHA-256 fingerprint of the record and of the entry before it. Deleting a record is allowed, but it is logged. If a record or the log is changed outside FieldClass — for example in a backup file edited by hand — the history page says **The history was changed outside FieldClass** and lists what does not match; otherwise it shows **History intact** with the log's fingerprint. An exported history (JSON) carries that fingerprint: **Check an earlier export…** confirms that everything recorded then is still here and every change since is logged — useful for a supervisor who keeps the export a student sent earlier.
 
 ### Statistical validation
 
