@@ -89,7 +89,7 @@ function growthSeries(t,N){const ok=t.map((x,i)=>N[i]>0),tt=t.filter((_,i)=>ok[i
 function logisticN(N0,r,K,t){return K/(1+((K-N0)/N0)*Math.exp(-r*t))}
 function logisticTimeTo(N0,r,K,Nx){if(!(Nx>0&&Nx<K))return NaN;return Math.log(((K-N0)/N0)/((K-Nx)/Nx))/r}
 /* cohort life table; x ages, nx survivors at start of each age class, optional mx */
-function lifeTable(x,nx,mx){const k=x.length;if(k<2)return {error:'Enter at least two age classes.'};if(!(nx[0]>0))return {error:'The first age class must have survivors.'};for(let i=1;i<k;i++){if(nx[i]>nx[i-1])return {error:`Survivors increase at age ${x[i]}: nₓ must not increase.`};if(!(x[i]>x[i-1]))return {error:'Ages must increase.'}}
+function lifeTable(x,nx,mx){const k=x.length;if(k<2)return {error:'Enter at least two age classes.'};if(!(nx[0]>0))return {error:'The first age class must have survivors.'};const inc=fcPlausMsgs('life-table-increase',{x,nx});if(inc.length)return {error:inc[0]};for(let i=1;i<k;i++)if(!(x[i]>x[i-1]))return {error:'Ages must increase.'};
  const rows=[];for(let i=0;i<k;i++){const next=i+1<k?nx[i+1]:0,w=i+1<k?x[i+1]-x[i]:(k>1?x[k-1]-x[k-2]:1);rows.push({x:x[i],nx:nx[i],lx:nx[i]/nx[0],dx:nx[i]-next,qx:nx[i]>0?(nx[i]-next)/nx[i]:NaN,px:nx[i]>0?next/nx[i]:NaN,Lx:(nx[i]+next)/2*w,mx:mx?mx[i]:NaN,kx:nx[i]>0&&next>0?Math.log10(nx[i])-Math.log10(next):NaN,width:w})}
  for(let i=k-1;i>=0;i--)rows[i].Tx=rows[i].Lx+(i+1<k?rows[i+1].Tx:0);rows.forEach(r=>r.ex=r.nx>0?r.Tx/r.nx:NaN);
  const res={rows,k};if(mx&&mx.some(v=>Number.isFinite(v)&&v>0)){const lm=rows.map(r=>r.lx*(Number.isFinite(r.mx)?r.mx:0)),R0=bioSum(lm),Tc=bioSum(lm.map((v,i)=>v*rows[i].x))/R0;

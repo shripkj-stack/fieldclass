@@ -1,6 +1,6 @@
 {
  "version": 1,
- "about": "Scientific validation (v1.61): checks that a correctly computed result is biologically plausible and that its assumptions hold. \"engine\" rules live in src/js/validation/engine/1100-plausibility.js and are run on their examples by tests/plausibility.mjs; \"page\" rules are checks written into the pages, and the test makes sure their message is still in the app.",
+ "about": "Scientific validation (v1.61): checks that a correctly computed result is biologically plausible and that its assumptions hold. \"engine\" rules live in src/js/validation/engine/1100-plausibility.js and are run on their examples by tests/plausibility.mjs; \"page\" rules (none since v1.66) are checks written into the pages, and the test makes sure their message is still in the app.",
  "rules": [
   {
    "id": "lw-b-range",
@@ -152,152 +152,463 @@
   {
    "id": "dr-extrapolation",
    "method": "dose-response",
-   "where": "page",
+   "where": "engine",
    "kind": "warning",
    "condition": "an LCp lies outside the tested dose range",
-   "source_contains": "lies outside the tested range",
    "rationale": "A lethal concentration outside the tested doses is an extrapolation from the fitted curve.",
-   "reference": "Finney DJ (1971) Probit Analysis"
+   "reference": "Finney DJ (1971) Probit Analysis",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "examples": {
+    "trigger": [
+     {
+      "lcs": [
+       {
+        "label": "LC90",
+        "dose": 12
+       }
+      ],
+      "dmin": 1,
+      "dmax": 10
+     },
+     {
+      "lcs": [
+       {
+        "label": "LC10",
+        "dose": 0.4
+       }
+      ],
+      "dmin": 1,
+      "dmax": 10
+     }
+    ],
+    "ok": [
+     {
+      "lcs": [
+       {
+        "label": "LC50",
+        "dose": 4
+       }
+      ],
+      "dmin": 1,
+      "dmax": 10
+     }
+    ]
+   }
   },
   {
    "id": "dr-control-mortality",
    "method": "dose-response",
-   "where": "page",
+   "where": "engine",
    "kind": "warning",
    "condition": "control mortality above 20 %",
-   "source_contains": "above 20%, results are usually considered invalid",
    "rationale": "High control mortality means the test animals were stressed or diseased; WHO guidelines reject such tests.",
-   "reference": "WHO (2016) Test procedures for insecticide resistance monitoring"
+   "reference": "WHO (2016) Test procedures for insecticide resistance monitoring",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "examples": {
+    "trigger": [
+     {
+      "cn": 20,
+      "pc": 0.25
+     }
+    ],
+    "ok": [
+     {
+      "cn": 20,
+      "pc": 0.1
+     },
+     {
+      "cn": 0,
+      "pc": 0.3
+     }
+    ]
+   }
   },
   {
    "id": "dr-g",
    "method": "dose-response",
-   "where": "page",
+   "where": "engine",
    "kind": "warning",
    "condition": "g ≥ 1 (slope too uncertain)",
-   "source_contains": "fiducial limits cannot be calculated",
    "rationale": "When g ≥ 1 the fiducial interval is unbounded.",
-   "reference": "Finney DJ (1971) Probit Analysis"
+   "reference": "Finney DJ (1971) Probit Analysis",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "examples": {
+    "trigger": [
+     {
+      "g": 1.2
+     },
+     {
+      "g": 1
+     }
+    ],
+    "ok": [
+     {
+      "g": 0.3
+     },
+     {
+      "g": 0.7
+     }
+    ]
+   }
   },
   {
    "id": "mr-few-recaptures",
    "method": "mark-recapture-closed",
-   "where": "page",
+   "where": "engine",
    "kind": "warning",
    "condition": "R < 7 recaptures",
-   "source_contains": "is below 7: the estimate is likely biased",
    "rationale": "Lincoln–Petersen and Chapman estimates are biased and imprecise with few recaptures.",
-   "reference": "Robson DS, Regier HA (1964) Trans Am Fish Soc 93: 215–226"
+   "reference": "Robson DS, Regier HA (1964) Trans Am Fish Soc 93: 215–226",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "examples": {
+    "trigger": [
+     {
+      "R": 3
+     },
+     {
+      "R": 0
+     }
+    ],
+    "ok": [
+     {
+      "R": 7
+     },
+     {
+      "R": 25
+     }
+    ]
+   }
   },
   {
    "id": "mr-impossible",
    "method": "mark-recapture-closed",
-   "where": "page",
+   "where": "engine",
    "kind": "refusal",
    "condition": "R > M or R > C",
-   "source_contains": "cannot exceed M or C",
    "rationale": "More recaptures than marked or caught animals is impossible.",
-   "reference": "—"
+   "reference": "—",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "examples": {
+    "trigger": [
+     {
+      "M": 20,
+      "C": 30,
+      "R": 25
+     },
+     {
+      "M": 40,
+      "C": 10,
+      "R": 12
+     }
+    ],
+    "ok": [
+     {
+      "M": 40,
+      "C": 30,
+      "R": 12
+     }
+    ]
+   }
   },
   {
    "id": "removal-low-p",
    "method": "removal",
-   "where": "page",
+   "where": "engine",
    "kind": "warning",
    "condition": "capture probability below 0.2",
-   "source_contains": "Capture probability below 0.2",
    "rationale": "Removal estimates are unstable when few animals are caught on each pass.",
-   "reference": "Carle FL, Strub MR (1978) Biometrics 34: 621–630"
+   "reference": "Carle FL, Strub MR (1978) Biometrics 34: 621–630",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "examples": {
+    "trigger": [
+     {
+      "p": 0.12
+     }
+    ],
+    "ok": [
+     {
+      "p": 0.45
+     }
+    ]
+   }
   },
   {
    "id": "removal-no-decline",
    "method": "removal",
-   "where": "page",
+   "where": "engine",
    "kind": "warning",
    "condition": "catch does not decline",
-   "source_contains": "The catch did not decline",
    "rationale": "A catch that does not fall suggests unequal effort or an open population, breaking the method’s assumptions.",
-   "reference": "Zippin C (1958) J Wildl Manage 22: 82–90"
+   "reference": "Zippin C (1958) J Wildl Manage 22: 82–90",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "examples": {
+    "trigger": [
+     {
+      "catches": [
+       40,
+       42,
+       45
+      ]
+     },
+     {
+      "catches": [
+       30,
+       20,
+       30
+      ]
+     }
+    ],
+    "ok": [
+     {
+      "catches": [
+       60,
+       30,
+       12
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "cjs-boundary",
    "method": "cjs",
-   "where": "page",
+   "where": "engine",
    "kind": "warning",
    "condition": "an estimate at 0 or 1",
-   "source_contains": "Some estimates are at 0 or 1",
    "rationale": "Estimates on the boundary have unreliable standard errors and may not be identifiable.",
-   "reference": "Lebreton J-D et al. (1992) Ecol Monogr 62: 67–118"
+   "reference": "Lebreton J-D et al. (1992) Ecol Monogr 62: 67–118",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "examples": {
+    "trigger": [
+     {
+      "boundary": true
+     }
+    ],
+    "ok": [
+     {
+      "boundary": false
+     }
+    ]
+   }
   },
   {
    "id": "cjs-overdispersion",
    "method": "cjs",
-   "where": "page",
+   "where": "engine",
    "kind": "warning",
    "condition": "ĉ > 1",
-   "source_contains": "some overdispersion",
    "rationale": "Overdispersion makes standard errors too small; QAICc and SE × √ĉ correct for it.",
-   "reference": "Burnham KP, Anderson DR (2002) Model Selection and Multimodel Inference"
+   "reference": "Burnham KP, Anderson DR (2002) Model Selection and Multimodel Inference",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "examples": {
+    "trigger": [
+     {
+      "chat": 1.8
+     },
+     {
+      "chat": 4.2
+     }
+    ],
+    "ok": [
+     {
+      "chat": 0.9
+     },
+     {
+      "chat": 1
+     }
+    ]
+   }
   },
   {
    "id": "lmm-singular",
    "method": "lmm",
-   "where": "page",
+   "where": "engine",
    "kind": "warning",
    "condition": "a variance component estimated at 0",
-   "source_contains": "Singular fit",
    "rationale": "A singular fit means the data cannot support the random-effects structure.",
-   "reference": "Bates D et al. (2015) J Stat Softw 67(1)"
+   "reference": "Bates D et al. (2015) J Stat Softw 67(1)",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "examples": {
+    "trigger": [
+     {
+      "singular": true
+     }
+    ],
+    "ok": [
+     {
+      "singular": false
+     }
+    ]
+   }
   },
   {
    "id": "glm-overdispersion",
    "method": "glm",
-   "where": "page",
+   "where": "engine",
    "kind": "warning",
    "condition": "Pearson χ²/df well above 1 in a Poisson or binomial GLM",
-   "source_contains": "Overdispersion:",
    "rationale": "Overdispersion makes p-values too small; use a negative binomial or quasi model.",
-   "reference": "O’Hara RB, Kotze DJ (2010) Methods Ecol Evol 1: 118–122"
+   "reference": "O’Hara RB, Kotze DJ (2010) Methods Ecol Evol 1: 118–122",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "examples": {
+    "trigger": [
+     {
+      "fam": "poisson",
+      "disp": 2.4
+     },
+     {
+      "fam": "binomial",
+      "trialsAboveOne": true,
+      "disp": 1.9
+     }
+    ],
+    "ok": [
+     {
+      "fam": "poisson",
+      "disp": 1.1
+     },
+     {
+      "fam": "binomial",
+      "trialsAboveOne": false,
+      "disp": 3
+     },
+     {
+      "fam": "gaussian",
+      "disp": 4
+     }
+    ]
+   }
   },
   {
    "id": "life-table-increase",
    "method": "population-growth",
-   "where": "page",
+   "where": "engine",
    "kind": "refusal",
    "condition": "numbers alive increase with age",
-   "source_contains": "must not increase",
    "rationale": "In a cohort life table the number alive cannot increase with age.",
-   "reference": "Krebs CJ (1999) Ecological Methodology"
+   "reference": "Krebs CJ (1999) Ecological Methodology",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "examples": {
+    "trigger": [
+     {
+      "x": [
+       0,
+       1,
+       2
+      ],
+      "nx": [
+       100,
+       60,
+       70
+      ]
+     }
+    ],
+    "ok": [
+     {
+      "x": [
+       0,
+       1,
+       2
+      ],
+      "nx": [
+       100,
+       60,
+       20
+      ]
+     },
+     {
+      "x": [
+       0,
+       0,
+       1
+      ],
+      "nx": [
+       100,
+       60,
+       80
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "inext-extrapolation",
    "method": "hill-numbers",
-   "where": "page",
+   "where": "engine",
    "kind": "warning",
    "condition": "extrapolation beyond twice the reference sample",
-   "source_contains": "needs more than double the sample",
    "rationale": "Extrapolation beyond double the reference sample is unreliable (iNEXT).",
-   "reference": "Chao A et al. (2014) Ecol Monogr 84: 45–67"
+   "reference": "Chao A et al. (2014) Ecol Monogr 84: 45–67",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "examples": {
+    "trigger": [
+     {
+      "far": [
+       "Pond A"
+      ],
+      "covTxt": "99%"
+     }
+    ],
+    "ok": [
+     {
+      "far": [],
+      "covTxt": "95%"
+     }
+    ]
+   }
   },
   {
    "id": "tg-count-model",
    "method": "glm",
-   "where": "page",
+   "where": "engine",
    "kind": "warning",
    "condition": "counts compared between groups",
-   "source_contains": "negative binomial",
    "rationale": "Counts are discrete with variance rising with the mean; a count model is the natural analysis.",
-   "reference": "O’Hara RB, Kotze DJ (2010) Methods Ecol Evol 1: 118–122"
+   "reference": "O’Hara RB, Kotze DJ (2010) Methods Ecol Evol 1: 118–122",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "examples": {
+    "trigger": [
+     {
+      "outcome": "count"
+     }
+    ],
+    "ok": [
+     {
+      "outcome": "meas"
+     },
+     {
+      "outcome": "ord"
+     }
+    ]
+   }
   },
   {
    "id": "dilution-impossible",
    "method": "lab-calculators",
-   "where": "page",
+   "where": "engine",
    "kind": "refusal",
    "condition": "final concentration above stock",
-   "source_contains": "a dilution cannot increase concentration",
    "rationale": "A dilution cannot raise concentration.",
-   "reference": "—"
+   "reference": "—",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "examples": {
+    "trigger": [
+     {
+      "C1": 1,
+      "C2": 2
+     }
+    ],
+    "ok": [
+     {
+      "C1": 10,
+      "C2": 1
+     },
+     {
+      "C1": 2,
+      "C2": 2
+     }
+    ]
+   }
   }
  ]
 }

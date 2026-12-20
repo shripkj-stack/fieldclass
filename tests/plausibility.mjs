@@ -1,6 +1,6 @@
 // Scientific validation (v1.61): validation/plausibility.json lists every plausibility check.
 // Engine rules are run on their examples (each "trigger" must give a message, each "ok" none);
-// page rules must still be in the app (their message text is searched in fieldclass.html).
+// since v1.66 every rule is in the engine, and each must be used by the app.
 import fs from 'node:fs';
 import vm from 'node:vm';
 const root = new URL('../', import.meta.url);
@@ -23,10 +23,8 @@ for (const r of reg.rules) {
     for (const c of r.examples.trigger) if (!ctx.fcPlaus([r.id], c).length) problems.push(`${r.id}: no message for ${JSON.stringify(c)}`);
     for (const c of r.examples.ok) if (ctx.fcPlaus([r.id], c).length) problems.push(`${r.id}: a message for the plausible case ${JSON.stringify(c)}`);
     if (!html.includes(`'${r.id}'`)) problems.push(`${r.id}: no page uses this rule`);
-  } else if (r.where === 'page') {
-    if (!html.includes(r.source_contains)) problems.push(`${r.id}: “${r.source_contains}” is no longer in the app`);
-  } else problems.push(`${r.id}: where must be engine or page`);
+  } else problems.push(`${r.id}: every rule lives in the plausibility engine since v1.66 (where must be engine)`);
 }
 for (const id of engineIds) if (!listed.has(id)) problems.push(`${id}: in the engine but not in validation/plausibility.json`);
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
-console.log(`${reg.rules.length} plausibility checks: ${engineIds.size} engine rules pass their examples; ${reg.rules.length - engineIds.size} page checks are in place.`);
+console.log(`${reg.rules.length} plausibility checks, all in the engine: each gives its message on its trigger examples, none on its plausible ones, and a page uses it.`);
