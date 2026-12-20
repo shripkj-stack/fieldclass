@@ -52,8 +52,44 @@ function bearingDeg(lat1,lon1,lat2,lon2){const r=Math.PI/180,y=Math.sin((lon2-lo
 /* ---------- 3. lab calculators ---------- */
 function solveMolar(o){// mass(g) = M(mol/L) × V(L) × MW(g/mol)
  const k=['mass','M','V','MW'].filter(x=>!Number.isFinite(o[x]));if(k.length!==1)return {error:'Leave exactly one of the four quantities blank to solve for it.'};const {mass,M,V,MW}=o;
+ /* v1.66: dimensional check — every quantity given must be a positive amount */
+ const bad=['mass','M','V','MW'].filter(x=>x!==k[0]&&!(o[x]>0));if(bad.length)return {error:`${bad.map(x=>({mass:'Mass',M:'Molarity',V:'Volume',MW:'Molar mass'})[x]).join(', ')} must be above 0.`};
  if(k[0]==='mass')return {solve:'mass',value:M*V*MW};if(k[0]==='M')return {solve:'M',value:mass/(V*MW)};if(k[0]==='V')return {solve:'V',value:mass/(M*MW)};return {solve:'MW',value:mass/(M*V)}}
-function solveC1V1(o){const k=['C1','V1','C2','V2'].filter(x=>!Number.isFinite(o[x]));if(k.length!==1)return {error:'Leave exactly one of C₁, V₁, C₂, V₂ blank.'};const {C1,V1,C2,V2}=o;const v=k[0]==='C1'?C2*V2/V1:k[0]==='V1'?C2*V2/C1:k[0]==='C2'?C1*V1/V2:C1*V1/C2;return {solve:k[0],value:v}}
+function solveC1V1(o){const k=['C1','V1','C2','V2'].filter(x=>!Number.isFinite(o[x]));if(k.length!==1)return {error:'Leave exactly one of C₁, V₁, C₂, V₂ blank.'};const {C1,V1,C2,V2}=o;
+ /* v1.66: dimensional checks — positive amounts, and a dilution cannot raise the concentration (plausibility rule dilution-impossible) */
+ const bad=['C1','V1','C2','V2'].filter(x=>x!==k[0]&&!(o[x]>0));if(bad.length)return {error:`${bad.map(x=>({C1:'C₁',V1:'V₁',C2:'C₂',V2:'V₂'})[x]).join(', ')} must be above 0.`};
+ const v=k[0]==='C1'?C2*V2/V1:k[0]==='V1'?C2*V2/C1:k[0]==='C2'?C1*V1/V2:C1*V1/C2,all={C1,V1,C2,V2,[k[0]]:v};
+ const msg=fcPlausMsgs('dilution-impossible',{C1:all.C1,C2:all.C2});if(msg.length||all.V1>all.V2*(1+1e-12))return {error:msg[0]||'V₁ is larger than V₂: the stock volume cannot exceed the final volume.'};
+ return {solve:k[0],value:v}}
+/* v1.66 — percentage solutions. w/v: grams of solute per 100 mL of solution; v/v: mL per 100 mL; w/w: grams per 100 g.
+   Solve for the amount of solute, the percentage or the total, given two of them. */
+function solvePercent(o){const t=o.type;if(!['wv','vv','ww'].includes(t))return {error:'Choose w/v, v/v or w/w.'};const k=['pct','solute','total'].filter(x=>!Number.isFinite(o[x]));if(k.length!==1)return {error:'Leave exactly one of percentage, solute and total blank.'};
+ const bad=['pct','solute','total'].filter(x=>x!==k[0]&&!(o[x]>0));if(bad.length)return {error:`${bad.map(x=>({pct:'The percentage',solute:'The amount of solute',total:'The total'})[x]).join(', ')} must be above 0.`};
+ const v=k[0]==='solute'?o.pct*o.total/100:k[0]==='pct'?100*o.solute/o.total:100*o.solute/o.pct,all={pct:o.pct,solute:o.solute,total:o.total,[k[0]]:v};
+ if(t!=='wv'&&all.pct>100)return {error:`A ${t==='vv'?'v/v':'w/w'} solution cannot be more than 100%: the solute would exceed the whole solution.`};
+ return {solve:k[0],value:v,unitSolute:t==='vv'?'mL':'g',unitTotal:t==='ww'?'g':'mL'}}
+/* % w/v ⇄ molarity: g/100 mL × 10 = g/L; ÷ molar mass = mol/L */
+function pctWvToMolar(pct,mw){return pct>0&&mw>0?pct*10/mw:NaN}
+function molarToPctWv(M,mw){return M>0&&mw>0?M*mw/10:NaN}
+/* v1.66 — pH and buffers. Henderson–Hasselbalch: pH = pKa + log10([A⁻]/[HA]). For a buffer of total concentration C
+   (mol/L) and volume V (L) at a target pH: moles of acid and base forms. pH of a strong acid or base of concentration C
+   with water's own ions (Kw = 1e-14 at 25 °C): [H⁺] = (C + √(C² + 4Kw))/2. */
+function phFromH(h){return h>0?-Math.log10(h):NaN}
+function hFromPh(ph){return Number.isFinite(ph)?Math.pow(10,-ph):NaN}
+function phStrong(C,kind,Kw=1e-14){if(!(C>0))return {error:'The concentration must be above 0.'};const x=(C+Math.sqrt(C*C+4*Kw))/2;return kind==='base'?{pH:14+Math.log10(x),pOH:-Math.log10(x)}:{pH:-Math.log10(x),H:x}}
+function hhBuffer(o){const {pKa,pH,C,V}=o;if(!Number.isFinite(pKa)||!Number.isFinite(pH))return {error:'Enter the pKa and the target pH.'};if(pH<0||pH>14)return {error:'A buffer pH must lie between 0 and 14.'};
+ if(!(C>0)||!(V>0))return {error:'Total buffer concentration and volume must be above 0.'};const r=Math.pow(10,pH-pKa),nTot=C*V,nA=nTot*r/(1+r),nHA=nTot/(1+r);
+ return {ratio:r,base:nA,acid:nHA,fracBase:r/(1+r),capacityWarn:Math.abs(pH-pKa)>1,capacity:2.303*C*r/((1+r)**2)}}
+function hhPh(pKa,base,acid){return base>0&&acid>0&&Number.isFinite(pKa)?pKa+Math.log10(base/acid):NaN}
+/* v1.66 — dissolved oxygen at saturation in equilibrium with moist air: Benson & Krause (1984), as in APHA Standard
+   Methods 4500-O and USGS (2011); valid 0–40 °C, salinity 0–40, with the pressure correction for barometric pressure
+   (atm). Percent saturation of a measured concentration. */
+function doSaturation(tC,S=0,Patm=1){if(!(tC>=0&&tC<=40))return {error:'The Benson–Krause equation holds for 0–40 °C.'};if(!(S>=0&&S<=40))return {error:'Salinity must be between 0 and 40.'};if(!(Patm>0.5&&Patm<1.1))return {error:'Barometric pressure must be between 0.5 and 1.1 atm.'};
+ const T=tC+273.15,lnC=-139.34411+1.575701e5/T-6.642308e7/T**2+1.243800e10/T**3-8.621949e11/T**4-S*(0.017674-10.754/T+2140.7/T**2),C0=Math.exp(lnC);
+ const Pwv=Math.exp(11.8571-3840.70/T-216961/T**2),th=0.000975-1.426e-5*tC+6.436e-8*tC*tC,C=C0*Patm*((1-Pwv/Patm)*(1-th*Patm))/((1-Pwv)*(1-th));return {sat:C,sat1atm:C0}}
+function doPercent(measured,tC,S=0,Patm=1){const r=doSaturation(tC,S,Patm);if(r.error)return r;if(!(measured>=0))return {error:'The measured concentration cannot be negative.'};return {...r,pct:100*measured/r.sat}}
+/* barometric pressure (atm) from altitude (m), standard atmosphere */
+function patmFromAltitude(h){return Math.pow(1-2.25577e-5*h,5.25588)}
 function serialDilution(stock,df,steps,transfer){const rows=[];let c=stock;for(let i=1;i<=steps;i++){c=c/df;rows.push({tube:i,conc:c,factor:Math.pow(df,i),transfer,diluent:transfer*(df-1),total:transfer*df})}return rows}
 function rcfFromRpm(rpm,rcm){return 1.118e-5*rcm*rpm*rpm}
 function rpmFromRcf(rcf,rcm){return Math.sqrt(rcf/(1.118e-5*rcm))}
