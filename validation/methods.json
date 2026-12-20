@@ -227,7 +227,7 @@
     "metaMDFromRaw"
    ],
    "cases": [
-    "^es_(norm|md_raw)"
+    "^es_(norm|md_raw|small_smd)"
    ],
    "reference": "metafor::escalc(measure = \"MD\" | \"SMD\" | \"ROM\")",
    "specification": {
@@ -257,9 +257,7 @@
     "ci_df": "An effect size and its variance; intervals come from the models.",
     "missing": "A study with a missing mean, SD or n is refused with a message naming it, rather than dropped silently as escalc() (NA) and rma() would do."
    },
-   "edges_open": {
-    "small": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -1586,7 +1584,7 @@
     "xaEMM"
    ],
    "cases": [
-    "^c40_glm_(anova|ancova|slopes)"
+    "^c40_glm_(anova|ancova|slopes|lm_)"
    ],
    "reference": "lm() + car::Anova(type = 2 | 3) + emmeans (Tukey)",
    "specification": {
@@ -1607,13 +1605,7 @@
     "singular": "Aliased terms (an empty factor combination) are refused with a message.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
    },
-   "edges_open": {
-    "missing": "no case yet",
-    "ties": "no case yet",
-    "zeros_constant": "no case yet",
-    "small": "no case yet",
-    "ci_df": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -1636,7 +1628,7 @@
     "xaEMM"
    ],
    "cases": [
-    "^c40_glm_(pois|nb|bin|zeroheavy|sep)"
+    "^c40_glm_(pois|nb|bin|zeroheavy|sep|aliased)"
    ],
    "reference": "glm(); MASS::glm.nb(); car::Anova(); emmeans",
    "specification": {
@@ -1660,9 +1652,7 @@
    "edges_not_applicable": {
     "ci_df": "GLMs other than the Normal one use Wald z and likelihood-ratio chi-square tests, which have no residual degrees of freedom; the Normal case is checked under linear models."
    },
-   "edges_open": {
-    "singular": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [

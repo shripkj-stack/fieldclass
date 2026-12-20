@@ -30,6 +30,7 @@ The SMD uses the exact small-sample correction factor, as escalc; the raw-data r
 | `es_norm_smd` | Hedges' g - Normand 1999 (k = 9) | 18 | metafor::escalc(measure = "SMD") |
 | `es_norm_rom` | Log response ratio - Normand 1999 (k = 9) | 18 | metafor::escalc(measure = "ROM") |
 | `es_md_raw` | Mean difference from raw data - PlantGrowth trt2 vs ctrl | 2 | metafor::escalc("MD") on mean(), sd(), length() of raw values |
+| `es_small_smd` | Hedges' g from studies with 2 and 3 animals per group (exact small-sample correction) | 4 | metafor::escalc(measure = "SMD") |
 
 ## Hard cases
 
@@ -38,7 +39,7 @@ The SMD uses the exact small-sample correction factor, as escalc; the raw-data r
 | Missing values: blanks and NA are left out the way the page does it | — n/a | A study with a missing mean, SD or n is refused with a message naming it, rather than dropped silently as escalc() (NA) and rma() would do. |
 | Tied values | — n/a | Means and SDs have no ranks. |
 | Zeros, empty categories or constant data | — n/a | A zero SD is accepted by the formulas; a zero mean is refused for the log response ratio. |
-| The smallest sample the method allows | ⬜ open | no case yet |
+| The smallest sample the method allows | ✅ covered | `es_small_smd` |
 | Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
 | An iterative fit that cannot converge or has no finite estimate | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |

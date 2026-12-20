@@ -29,19 +29,23 @@ Unbalanced designs are the normal case and are tested.
 | `c40_glm_anova3` | Two-way ANOVA with interaction, unbalanced (Type III) | 19 | R lm + car::Anova  |
 | `c40_glm_ancova` | ANCOVA: factor + covariate | 22 | R lm + car::Anova + emmeans (Tukey) |
 | `c40_glm_slopes` | ANCOVA with factor x covariate (separate slopes) | 19 | R lm + car::Anova  |
+| `c40_glm_lm_missing` | ANCOVA with missing values in the response and the covariate (complete rows only) | 22 | R lm + car::Anova + emmeans (Tukey) (rows with NA left out by na.omit) |
+| `c40_glm_lm_ties` | ANCOVA whose covariate takes only 3 values and whose response has ties | 22 | R lm + car::Anova + emmeans (Tukey) (rows with NA left out by na.omit) |
+| `c40_glm_lm_small` | One-way linear model with 2 observations per group (3 residual df; Tukey on 3 df) | 18 | R lm + car::Anova + emmeans (Tukey) (rows with NA left out by na.omit) |
+| `c40_glm_lm_constant` | Linear model when every response value is the same: no residual variation, no test | refuses (no result) | car::Anova(lm()): F = 0/0 (residual sum of squares 0) |
 
 ## Hard cases
 
 | Kind | Status | Case or reason |
 |---|---|---|
-| Missing values: blanks and NA are left out the way the page does it | ⬜ open | no case yet |
-| Tied values | ⬜ open | no case yet |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
-| The smallest sample the method allows | ⬜ open | no case yet |
+| Missing values: blanks and NA are left out the way the page does it | ✅ covered | `c40_glm_lm_missing` |
+| Tied values | ✅ covered | `c40_glm_lm_ties` |
+| Zeros, empty categories or constant data | ✅ covered | `c40_glm_lm_constant` |
+| The smallest sample the method allows | ✅ covered | `c40_glm_lm_small` |
 | Very unequal group sizes | ✅ covered | `c40_glm_anova2`, `c40_glm_anova3` |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | Aliased terms (an empty factor combination) are refused with a message. |
 | An iterative fit that cannot converge or has no finite estimate | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
-| Confidence intervals and their degrees of freedom | ⬜ open | no case yet |
+| Confidence intervals and their degrees of freedom | ✅ covered | `c40_glm_lm_small` |
 
 ## Methodological validation (design scenarios)
 

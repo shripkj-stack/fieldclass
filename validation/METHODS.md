@@ -2,7 +2,7 @@
 
 *Generated from `validation/methods.json` by `python tools/methods.py`; checked on every change.*
 
-70 methods · 398 R reference cases · 70 on the engine contract · hard cases: 192 covered, 80 open · 0 of 70 reviewed.
+70 methods · 404 R reference cases · 70 on the engine contract · hard cases: 199 covered, 73 open · 0 of 70 reviewed.
 
 Each method has a card with its mathematical specification, R reference implementation, assumptions, reference cases, hard cases, design scenarios, plausibility checks and review status.
 
@@ -13,7 +13,7 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | Method | Cases | fcRun | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | Review |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [Effect sizes from 2 × 2 tables (log odds ratio, log risk ratio)](methods/effect-sizes-binary.md) | 5 | ✅ | — | — | ✅ | — | — | — | — | — | awaiting review |
-| [Effect sizes from means (mean difference, Hedges' g, log response ratio)](methods/effect-sizes-continuous.md) | 4 | ✅ | — | — | — | ⬜ | — | — | — | — | awaiting review |
+| [Effect sizes from means (mean difference, Hedges' g, log response ratio)](methods/effect-sizes-continuous.md) | 5 | ✅ | — | — | — | ✅ | — | — | — | — | awaiting review |
 | [Log choice ratio (choice experiments)](methods/effect-size-choice.md) | 1 | ✅ | — | — | — | — | — | — | — | — | awaiting review |
 | [Fixed- and random-effects meta-analysis (inverse variance, DerSimonian–Laird, REML, Knapp–Hartung, prediction interval)](methods/meta-random-effects.md) | 16 | ✅ | — | — | ✅ | ✅ | — | ✅ | ⬜ | ✅ | awaiting review |
 | [Leave-one-out and subgroup analysis](methods/meta-sensitivity.md) | 3 | ✅ | — | — | — | — | — | — | — | ✅ | awaiting review |
@@ -42,8 +42,8 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Simple linear regression](methods/linear-regression-simple.md) | 6 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [McNemar test](methods/mcnemar.md) | 4 | ✅ | — | — | ✅ | ✅ | — | — | — | — | awaiting review |
 | [Kolmogorov–Smirnov test against the uniform distribution](methods/ks-uniform.md) | 2 | ✅ | — | — | — | ✅ | — | — | — | — | awaiting review |
-| [Linear models: two-way ANOVA, ANCOVA, Type II and III tests, estimated marginal means](methods/linear-models.md) | 4 | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ✅ | — | — | ⬜ | awaiting review |
-| [Generalised linear models (Poisson, negative binomial, binomial; offsets)](methods/glm.md) | 12 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ⬜ | ✅ | — | awaiting review |
+| [Linear models: two-way ANOVA, ANCOVA, Type II and III tests, estimated marginal means](methods/linear-models.md) | 8 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
+| [Generalised linear models (Poisson, negative binomial, binomial; offsets)](methods/glm.md) | 13 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | awaiting review |
 | [Zero-inflated and hurdle count models (ZIP, ZINB, hurdle Poisson and NB)](methods/zero-inflated-hurdle.md) | 8 | ✅ | ⬜ | ⬜ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | awaiting review |
 | [Power and sample size (t-tests, one-way ANOVA, proportions, correlation)](methods/power.md) | 12 | ✅ | — | — | — | ✅ | — | — | — | — | awaiting review |
 | [Linear mixed models (REML/ML, Satterthwaite df, R², crossed and nested random effects, random slopes)](methods/lmm.md) | 8 | ✅ | — | — | ⬜ | ✅ | ✅ | ✅ | ⬜ | ✅ | awaiting review |

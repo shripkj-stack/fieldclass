@@ -38,6 +38,7 @@ Complete separation in a binomial model has no finite estimate: refused with an 
 | `c40_glm_pois_missing` | Poisson GLM with missing counts (complete rows only) | 16 | R glm + car::Anova + emmeans (Tukey) (rows with NA left out by na.omit) |
 | `c40_glm_pois_unbal` | Poisson GLM with very unbalanced groups (2, 3 and 25) | 22 | R glm + car::Anova + emmeans (Tukey) (rows with NA left out by na.omit) |
 | `c40_glm_pois_small` | Poisson GLM from 8 counts with a tied covariate | 7 | R glm + car::Anova  (rows with NA left out by na.omit) |
+| `c40_glm_aliased` | GLM whose two covariates carry the same information (x2 = 2 x1): the coefficients are not identifiable | refuses (no result) | R glm() reports an NA coefficient (aliased) |
 
 ## Hard cases
 
@@ -48,7 +49,7 @@ Complete separation in a binomial model has no finite estimate: refused with an 
 | Zeros, empty categories or constant data | ✅ covered | `c40_glm_zeroheavy` |
 | The smallest sample the method allows | ✅ covered | `c40_glm_pois_small` |
 | Very unequal group sizes | ✅ covered | `c40_glm_pois_unbal` |
-| A parameter at its boundary (singular fit, variance 0) | ⬜ open | no case yet |
+| A parameter at its boundary (singular fit, variance 0) | ✅ covered | `c40_glm_aliased` |
 | An iterative fit that cannot converge or has no finite estimate | ✅ covered | `c40_glm_sep` |
 | Confidence intervals and their degrees of freedom | — n/a | GLMs other than the Normal one use Wald z and likelihood-ratio chi-square tests, which have no residual degrees of freedom; the Normal case is checked under linear models. |
 
