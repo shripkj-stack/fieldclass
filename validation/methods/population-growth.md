@@ -26,19 +26,22 @@ r from the slope of ln N on t with its CI; N(t) = K/(1 + ((K − N₀)/N₀)e^{�
 | `bt_growth_series` | Exponential growth rate from a census series (log-linear regression) | 5 | lm(log(N) ~ t) |
 | `bt_logistic` | Logistic projection and time to K/2 | 2 | N(t) = K / (1 + ((K - N0)/N0) exp(-rt)) |
 | `bt_lifetable` | Cohort life table with fecundity (R0, Tc, Euler-Lotka r) | 17 | life-table identities; uniroot(Euler-Lotka) |
+| `bt_growth_series_missing` | Exponential growth rate with a missing census (left out) | 5 | lm(log(N) ~ t) on the censuses given |
+| `bt_growth_series_small` | Exponential growth rate from 3 censuses (t on 1 df) | 5 | lm(log(N) ~ t) |
+| `bt_growth_series_zero` | Exponential growth rate when a census is 0: log(0) undefined | refuses (no result) | log(0) = -Inf |
 
 ## Hard cases
 
 | Kind | Status | Case or reason |
 |---|---|---|
-| Missing values: blanks and NA are left out the way the page does it | ⬜ open | no case yet |
+| Missing values: blanks and NA are left out the way the page does it | ✅ covered | `bt_growth_series_missing` |
 | Tied values | — n/a | Ordinary data. |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
-| The smallest sample the method allows | ⬜ open | no case yet |
+| Zeros, empty categories or constant data | ✅ covered | `bt_growth_series_zero` |
+| The smallest sample the method allows | ✅ covered | `bt_growth_series_small` |
 | Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
 | An iterative fit that cannot converge or has no finite estimate | — n/a | Euler–Lotka root bracketed. |
-| Confidence intervals and their degrees of freedom | ✅ covered | `bt_growth_series` |
+| Confidence intervals and their degrees of freedom | ✅ covered | `bt_growth_series`, `bt_growth_series_missing`, `bt_growth_series_small` |
 
 ## Methodological validation (design scenarios)
 

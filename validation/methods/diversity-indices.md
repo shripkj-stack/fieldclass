@@ -35,12 +35,13 @@ Species with 0 individuals are ignored; a single species gives H' = 0.
 | `eco_div_one_species` | Diversity of a sample with a single species (H = 0) | 5 | Shannon, Simpson and Hill numbers in base R (as vegan::diversity) |
 | `eco_div_even` | Diversity of a perfectly even sample (every species 5 individuals) | 5 | Shannon, Simpson and Hill numbers in base R (as vegan::diversity) |
 | `eco_div_with_zeros` | Diversity with absent species (zeros) in the list | 5 | Shannon, Simpson and Hill numbers in base R (as vegan::diversity) |
+| `eco_div_missing` | Diversity indices with a blank count (left out) | 9 | Shannon, Simpson, Hill, Margalef, Menhinick, Pielou, Berger-Parker formulas in base R (as vegan::diversity) |
 
 ## Hard cases
 
 | Kind | Status | Case or reason |
 |---|---|---|
-| Missing values: blanks and NA are left out the way the page does it | ⬜ open | no case yet |
+| Missing values: blanks and NA are left out the way the page does it | ✅ covered | `eco_div_missing` |
 | Tied values | ✅ covered | `eco_div_even` |
 | Zeros, empty categories or constant data | ✅ covered | `eco_div_one_species`, `eco_div_with_zeros` |
 | The smallest sample the method allows | ✅ covered | `eco_div_small`, `eco_div_extra_small`, `eco_div_one_species` |

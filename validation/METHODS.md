@@ -2,7 +2,7 @@
 
 *Generated from `validation/methods.json` by `python tools/methods.py`; checked on every change.*
 
-70 methods · 362 R reference cases · 70 on the engine contract · hard cases: 155 covered, 120 open · 0 of 70 reviewed.
+70 methods · 393 R reference cases · 70 on the engine contract · hard cases: 186 covered, 88 open · 0 of 70 reviewed.
 
 Each method has a card with its mathematical specification, R reference implementation, assumptions, reference cases, hard cases, design scenarios, plausibility checks and review status.
 
@@ -52,22 +52,22 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Simulated (DHARMa-style) residual checks for mixed models](methods/mm-residual-simulation.md) | 0 | ✅ | — | — | — | — | — | — | — | — | awaiting review |
 | [Statistics behind the charts (histogram bins, kernel density, Q–Q, regression band, correlation matrix, summaries, scaling, clustering, axis ticks)](methods/dataviz.md) | 22 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [Outlier fences (1.5 × IQR)](methods/data-quality-iqr.md) | 4 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
-| [Diversity, richness, evenness and dominance indices](methods/diversity-indices.md) | 9 | ✅ | ⬜ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
-| [Similarity between two samples (Bray–Curtis, Morisita–Horn, Jaccard, Sørensen)](methods/similarity-indices.md) | 1 | ✅ | — | — | ⬜ | ⬜ | — | — | — | — | awaiting review |
-| [Hutcheson t-test comparing Shannon diversity](methods/hutcheson.md) | 1 | ✅ | — | — | ⬜ | ⬜ | — | — | — | ✅ | awaiting review |
+| [Diversity, richness, evenness and dominance indices](methods/diversity-indices.md) | 10 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
+| [Similarity between two samples (Bray–Curtis, Morisita–Horn, Jaccard, Sørensen)](methods/similarity-indices.md) | 4 | ✅ | — | — | ✅ | ✅ | — | — | — | — | awaiting review |
+| [Hutcheson t-test comparing Shannon diversity](methods/hutcheson.md) | 3 | ✅ | — | — | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [Lincoln–Petersen and Chapman estimates](methods/mark-recapture-closed.md) | 3 | ✅ | — | — | ✅ | ✅ | — | — | — | ✅ | awaiting review |
-| [Dispersion indices (variance/mean, Morisita, standardised Morisita, Green, Lloyd)](methods/dispersion-indices.md) | 2 | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — | — | — | ⬜ | awaiting review |
-| [Importance Value Index and point-centred quarter method](methods/importance-value.md) | 2 | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | — | — | — | ✅ | awaiting review |
-| [Schnabel and Schumacher–Eschmeyer estimates (multiple census)](methods/schnabel.md) | 2 | ✅ | — | — | ⬜ | ⬜ | — | — | — | ✅ | awaiting review |
-| [Removal (depletion) estimates (Carle–Strub, Zippin, Seber)](methods/removal.md) | 7 | ✅ | — | — | ⬜ | ✅ | — | — | ✅ | ✅ | awaiting review |
-| [Population growth rate, logistic projection and life tables](methods/population-growth.md) | 3 | ✅ | ⬜ | — | ⬜ | ⬜ | — | — | — | ✅ | awaiting review |
-| [Degree-days (single sine method)](methods/degree-days.md) | 1 | ✅ | — | — | ⬜ | — | — | — | — | — | awaiting review |
-| [Length–weight relationship and test of isometry](methods/length-weight.md) | 1 | ✅ | ⬜ | — | — | ⬜ | — | — | — | ⬜ | awaiting review |
-| [Resource selection (Ivlev, Jacobs, Manly α, Neu test)](methods/resource-selection.md) | 1 | ✅ | — | — | ⬜ | ⬜ | — | — | — | ✅ | awaiting review |
-| [Niche breadth and overlap](methods/niche.md) | 1 | ✅ | — | — | ⬜ | ⬜ | — | — | — | — | awaiting review |
+| [Dispersion indices (variance/mean, Morisita, standardised Morisita, Green, Lloyd)](methods/dispersion-indices.md) | 6 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
+| [Importance Value Index and point-centred quarter method](methods/importance-value.md) | 6 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
+| [Schnabel and Schumacher–Eschmeyer estimates (multiple census)](methods/schnabel.md) | 4 | ✅ | — | — | ✅ | ✅ | — | — | — | ✅ | awaiting review |
+| [Removal (depletion) estimates (Carle–Strub, Zippin, Seber)](methods/removal.md) | 8 | ✅ | — | — | ✅ | ✅ | — | — | ✅ | ✅ | awaiting review |
+| [Population growth rate, logistic projection and life tables](methods/population-growth.md) | 6 | ✅ | ✅ | — | ✅ | ✅ | — | — | — | ✅ | awaiting review |
+| [Degree-days (single sine method)](methods/degree-days.md) | 2 | ✅ | — | — | ✅ | — | — | — | — | — | awaiting review |
+| [Length–weight relationship and test of isometry](methods/length-weight.md) | 3 | ✅ | ✅ | — | — | ✅ | — | — | — | ✅ | awaiting review |
+| [Resource selection (Ivlev, Jacobs, Manly α, Neu test)](methods/resource-selection.md) | 3 | ✅ | — | — | ✅ | ✅ | — | — | — | ✅ | awaiting review |
+| [Niche breadth and overlap](methods/niche.md) | 3 | ✅ | — | — | ✅ | ✅ | — | — | — | — | awaiting review |
 | [Incidence-based richness estimators and species accumulation](methods/incidence-richness.md) | 2 | ✅ | — | — | ⬜ | ⬜ | — | — | — | ⬜ | awaiting review |
-| [Species association (2 × 2 presence–absence)](methods/species-association.md) | 1 | ✅ | — | — | ⬜ | ⬜ | — | — | — | ⬜ | awaiting review |
-| [Hardy–Weinberg test (exact and χ²)](methods/hardy-weinberg.md) | 4 | ✅ | — | — | ✅ | ⬜ | — | — | — | — | awaiting review |
+| [Species association (2 × 2 presence–absence)](methods/species-association.md) | 3 | ✅ | — | — | ✅ | ✅ | — | — | — | — | awaiting review |
+| [Hardy–Weinberg test (exact and χ²)](methods/hardy-weinberg.md) | 6 | ✅ | — | — | ✅ | ✅ | — | — | — | — | awaiting review |
 | [Units, coordinates and laboratory formulas](methods/lab-calculators.md) | 3 | ✅ | — | — | — | — | — | — | — | — | awaiting review |
 | [Hill numbers: rarefaction and extrapolation (iNEXT)](methods/hill-numbers.md) | 8 | ✅ | — | ⬜ | ✅ | ✅ | — | — | — | — | awaiting review |
 | [Dissimilarities, clustering and ordination (PCoA, PCA, NMDS, envfit)](methods/multivariate-ordination.md) | 7 | ✅ | — | — | ⬜ | ⬜ | — | ⬜ | ✅ | — | awaiting review |

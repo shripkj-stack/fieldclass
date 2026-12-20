@@ -24,6 +24,8 @@ Use versus availability: Ivlev's E, Jacobs' D, Manly's standardised α with Bonf
 | Case | What it tests | Values | Source |
 |---|---|---|---|
 | `bt_selection` | Resource selection - oviposition substrates (Ivlev, Jacobs, Manly, Neu) | 38 | chisq.test(p = availability); Manly et al. (2002) formulas |
+| `bt_selection_small` | Resource selection with 2 habitat types | 17 | chisq.test(p = availability); Manly et al. (2002) formulas |
+| `bt_selection_unused` | Resource selection with a habitat never used (0 log 0 taken as 0 in G) | 31 | as above; G sums over used categories |
 
 ## Hard cases
 
@@ -31,12 +33,12 @@ Use versus availability: Ivlev's E, Jacobs' D, Manly's standardised α with Bonf
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | — n/a | The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing. |
 | Tied values | — n/a | Counts have no ranks. |
-| Zeros, empty categories or constant data | ⬜ open | a resource never used. |
-| The smallest sample the method allows | ⬜ open | no case yet |
+| Zeros, empty categories or constant data | ✅ covered | `bt_selection_unused` |
+| The smallest sample the method allows | ✅ covered | `bt_selection_small` |
 | Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
 | An iterative fit that cannot converge or has no finite estimate | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
-| Confidence intervals and their degrees of freedom | ✅ covered | `bt_selection` |
+| Confidence intervals and their degrees of freedom | ✅ covered | `bt_selection`, `bt_selection_small`, `bt_selection_unused` |
 
 ## Methodological validation (design scenarios)
 

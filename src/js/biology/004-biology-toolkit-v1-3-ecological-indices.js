@@ -55,7 +55,7 @@ function bioRunCompare(){
  bioSaveInputs();const A=parseAbundance(bioInputs.cmpA),B=parseAbundance(bioInputs.cmpB),nA=esc(bioInputs.cmpNameA||'Site A'),nB=esc(bioInputs.cmpNameB||'Site B');
  if(A.items.length<1||B.items.length<1){bioErr('cmpOut','Enter species counts for both sites.');return}
  const ra=fcRun('diversity-indices',{op:'bioDiversity',ns:A.items.map(x=>x.count)}).raw,rb=fcRun('diversity-indices',{op:'bioDiversity',ns:B.items.map(x=>x.count)}).raw,notes=[...A.notes.map(n=>bioInputs.cmpNameA+': '+n),...B.notes.map(n=>bioInputs.cmpNameB+': '+n)];
- const {t,df,p}=fcRun('hutcheson',{op:'bioHutchesonDiv',args:[ra,rb]}).raw;
+ const hu=fcRun('hutcheson',{op:'bioHutchesonDiv',args:[ra,rb]}).raw;if(hu.error){bioErr('cmpOut',hu.error);return}const {t,df,p}=hu;
  const named=A.named&&B.named,keys=[...new Set([...A.allItems,...B.allItems].map(x=>x.name.toLowerCase()))],get=(P,k)=>P.allItems.find(x=>x.name.toLowerCase()===k)?.count||0,label=k=>(A.allItems.find(x=>x.name.toLowerCase()===k)||B.allItems.find(x=>x.name.toLowerCase()===k)).name;
  const xs=keys.map(k=>get(A,k)),ys=keys.map(k=>get(B,k)),{a,b,c,jac,sor,bc,mh}=fcRun('similarity-indices',{op:'bioSimilarity',xs:xs,ys:ys}).raw;
  if(!ra.ints||!rb.ints)notes.push('Non-integer values detected: the Hutcheson test assumes counts of individuals.');

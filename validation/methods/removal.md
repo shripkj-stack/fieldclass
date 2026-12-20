@@ -33,6 +33,7 @@ When catches do not decline no estimate exists: refused.
 | `bt_removal_CarleStrub_4` | Removal - CarleStrub, catches 120, 71, 48, 30 | 6 | FSA::removal formulas |
 | `bt_removal_Zippin_4` | Removal - Zippin, catches 120, 71, 48, 30 | 6 | FSA::removal formulas |
 | `bt_removal_Zippin_rising` | Removal estimate when catches rise (no depletion): no estimate is possible | refuses (no result) | FSA::removal fails: the population is not being depleted |
+| `bt_removal_CarleStrub_zero` | Removal (Carle-Strub) when the last pass catches nothing | 6 | FSA::removal formulas in base R |
 
 ## Hard cases
 
@@ -40,12 +41,12 @@ When catches do not decline no estimate exists: refused.
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | — n/a | The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing. |
 | Tied values | — n/a | Counts have no ranks. |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
+| Zeros, empty categories or constant data | ✅ covered | `bt_removal_CarleStrub_zero` |
 | The smallest sample the method allows | ✅ covered | `bt_removal_Seber2_2` |
 | Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | No boundary parameters. |
 | An iterative fit that cannot converge or has no finite estimate | ✅ covered | `bt_removal_Zippin_rising` |
-| Confidence intervals and their degrees of freedom | ✅ covered | `bt_removal_CarleStrub_3`, `bt_removal_Zippin_3`, `bt_removal_Seber3_3`, `bt_removal_Seber2_2`, `bt_removal_CarleStrub_4`, `bt_removal_Zippin_4` |
+| Confidence intervals and their degrees of freedom | ✅ covered | `bt_removal_CarleStrub_3`, `bt_removal_Zippin_3`, `bt_removal_Seber3_3`, `bt_removal_Seber2_2`, `bt_removal_CarleStrub_4`, `bt_removal_Zippin_4`, `bt_removal_CarleStrub_zero` |
 
 ## Methodological validation (design scenarios)
 

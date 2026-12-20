@@ -2110,9 +2110,7 @@
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "Fisher's α is solved by root finding; not yet tested at its limits."
    },
-   "edges_open": {
-    "missing": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -2156,10 +2154,7 @@
     "ci_df": "No interval.",
     "ties": "Ordinary data."
    },
-   "edges_open": {
-    "small": "no case yet",
-    "zeros_constant": "two empty samples."
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -2202,10 +2197,7 @@
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "ties": "Ordinary data."
    },
-   "edges_open": {
-    "small": "no case yet",
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -2298,13 +2290,7 @@
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
    },
-   "edges_open": {
-    "missing": "no case yet",
-    "small": "no case yet",
-    "zeros_constant": "all-zero quadrats.",
-    "ties": "no case yet",
-    "ci_df": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -2347,12 +2333,7 @@
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary."
    },
-   "edges_open": {
-    "missing": "no case yet",
-    "small": "no case yet",
-    "zeros_constant": "no case yet",
-    "ties": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -2396,10 +2377,7 @@
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "ties": "Counts have no ranks."
    },
-   "edges_open": {
-    "small": "no case yet",
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -2447,9 +2425,7 @@
     "singular": "No boundary parameters.",
     "ties": "Counts have no ranks."
    },
-   "edges_open": {
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [
@@ -2497,11 +2473,7 @@
     "convergence": "Euler–Lotka root bracketed.",
     "ties": "Ordinary data."
    },
-   "edges_open": {
-    "missing": "no case yet",
-    "small": "no case yet",
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [
@@ -2548,9 +2520,7 @@
     "ci_df": "No interval.",
     "small": "One day is a valid input."
    },
-   "edges_open": {
-    "zeros_constant": "maximum below the threshold."
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -2593,11 +2563,7 @@
     "ties": "Ordinary data.",
     "zeros_constant": "Zero length or weight is refused (logarithm)."
    },
-   "edges_open": {
-    "missing": "no case yet",
-    "small": "no case yet",
-    "ci_df": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [
@@ -2643,10 +2609,7 @@
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "ties": "Counts have no ranks."
    },
-   "edges_open": {
-    "small": "no case yet",
-    "zeros_constant": "a resource never used."
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -2691,10 +2654,7 @@
     "ci_df": "No interval in the cases.",
     "ties": "Counts have no ranks."
    },
-   "edges_open": {
-    "small": "no case yet",
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -2784,13 +2744,10 @@
     "unbalanced": "There are no groups whose sizes could differ.",
     "singular": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
-    "ties": "Counts have no ranks."
+    "ties": "Counts have no ranks.",
+    "ci_df": "A chi-square test on a 2 x 2 table (1 df) with no interval; the df do not depend on the data."
    },
-   "edges_open": {
-    "small": "no case yet",
-    "zeros_constant": "no case yet",
-    "ci_df": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -2834,9 +2791,7 @@
     "ties": "Counts have no ranks.",
     "ci_df": "A test without an interval."
    },
-   "edges_open": {
-    "small": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],

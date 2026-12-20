@@ -24,6 +24,9 @@ Bray–Curtis = 1 − 2Σmin(a,b)/Σ(a + b); Morisita–Horn; Jaccard and Søren
 | Case | What it tests | Values | Source |
 |---|---|---|---|
 | `eco_beta_bci12` | Similarity - BCI plots 1 vs 2 | 4 | vegan::vegdist(bray / horn / jaccard, binary) |
+| `eco_beta_small` | Similarity between two samples of 3 species | 4 | Bray-Curtis, Morisita-Horn, Jaccard, Sorensen formulas in base R (as vegan::vegdist) |
+| `eco_beta_identical` | Similarity of two identical samples (Bray-Curtis 0, the rest 1) | 4 | as above |
+| `eco_beta_empty` | Similarity when one sample is empty: undefined | refuses (no result) | vegdist(): 0/0 |
 
 ## Hard cases
 
@@ -31,8 +34,8 @@ Bray–Curtis = 1 − 2Σmin(a,b)/Σ(a + b); Morisita–Horn; Jaccard and Søren
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | — n/a | The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing. |
 | Tied values | — n/a | Ordinary data. |
-| Zeros, empty categories or constant data | ⬜ open | two empty samples. |
-| The smallest sample the method allows | ⬜ open | no case yet |
+| Zeros, empty categories or constant data | ✅ covered | `eco_beta_identical`, `eco_beta_empty` |
+| The smallest sample the method allows | ✅ covered | `eco_beta_small` |
 | Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
 | An iterative fit that cannot converge or has no finite estimate | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |

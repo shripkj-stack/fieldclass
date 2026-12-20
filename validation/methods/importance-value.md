@@ -25,19 +25,23 @@ IVI = relative density + relative frequency + relative dominance; PCQ density fr
 |---|---|---|---|
 | `eco_ivi` | Importance Value Index - 5 species, 10 quadrats | 25 | Curtis & McIntosh (1951); Whitford (1949) A/F - formulas in base R |
 | `bt_pcq` | Point-centred quarter method - Cottam-Curtis and Pollard densities | 4 | Cottam & Curtis (1956); Pollard (1971) |
+| `eco_ivi_small` | Importance Value Index - 2 species, 2 quadrats | 10 | Curtis & McIntosh (1951) formulas in base R |
+| `eco_ivi_ties` | Importance Value Index - two species with identical records | 15 | as above |
+| `eco_ivi_zero_ba` | Importance Value Index - a species with no basal area (seedlings only) | 15 | as above |
+| `bt_pcq_missing` | Point-centred quarter with a blank distance (left out) | 4 | Cottam & Curtis (1956); Pollard (1971) |
 
 ## Hard cases
 
 | Kind | Status | Case or reason |
 |---|---|---|
-| Missing values: blanks and NA are left out the way the page does it | ⬜ open | no case yet |
-| Tied values | ⬜ open | no case yet |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
-| The smallest sample the method allows | ⬜ open | no case yet |
+| Missing values: blanks and NA are left out the way the page does it | ✅ covered | `bt_pcq_missing` |
+| Tied values | ✅ covered | `eco_ivi_ties` |
+| Zeros, empty categories or constant data | ✅ covered | `eco_ivi_zero_ba` |
+| The smallest sample the method allows | ✅ covered | `eco_ivi_small` |
 | Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
 | An iterative fit that cannot converge or has no finite estimate | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |
-| Confidence intervals and their degrees of freedom | ✅ covered | `bt_pcq` |
+| Confidence intervals and their degrees of freedom | ✅ covered | `bt_pcq`, `bt_pcq_missing` |
 
 ## Methodological validation (design scenarios)
 

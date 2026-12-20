@@ -349,6 +349,120 @@ dq("dq_iqr_ties", "IQR outlier fences with many tied values", c(3, 3, 3, 3, 4, 4
 dq("dq_iqr_constant", "IQR outlier fences when most values are identical (IQR 0: every other value is flagged)", c(7, 7, 7, 7, 7, 7, 6, 9), c("zeros_constant"))
 dq("dq_iqr_small", "IQR outlier fences with 3 values", c(2.1, 3.4, 8.8), c("small"))
 
+## ---------------- Ecology and population formulas (published formulas in base R; vegan, FSA not needed) ----------------
+EC <- "Biology Toolkit: ecology"; MP2 <- "Biology Toolkit: populations"
+divf <- function(x) { x <- x[x > 0]; N <- sum(x); S <- length(x); p <- x / N; H <- -sum(p * log(p)); D <- sum(p^2)
+  list(H = H, simpson = 1 - D, invsimp = 1 / D, hill1 = exp(H), hill2 = 1 / D, margalef = (S - 1) / log(N), menhinick = S / sqrt(N), pielou = H / log(S), bp = max(x) / N) }
+xm <- c(42, 17, NA, 9, 5, 2, 1, 1, 1)
+add("eco_div_missing", EC, "Diversity indices with a blank count (left out)", list(counts_text = txt(xm)), divf(xm[is.finite(xm)]),
+    "Shannon, Simpson, Hill, Margalef, Menhinick, Pielou, Berger-Parker formulas in base R (as vegan::diversity)", c("missing"))
+simf <- function(a, b) { A <- sum(a); B <- sum(b); la <- sum(a^2) / A^2; lb <- sum(b^2) / B^2; pa <- a > 0; pb <- b > 0; j <- sum(pa & pb)
+  list(bray = sum(abs(a - b)) / (A + B), horn = 2 * sum(a * b) / ((la + lb) * A * B), jaccard = j / sum(pa | pb), sorensen = 2 * j / (sum(pa) + sum(pb))) }
+add("eco_beta_small", EC, "Similarity between two samples of 3 species", list(a = c(3, 0, 1), b = c(1, 2, 0)), simf(c(3, 0, 1), c(1, 2, 0)),
+    "Bray-Curtis, Morisita-Horn, Jaccard, Sorensen formulas in base R (as vegan::vegdist)", c("small"))
+add("eco_beta_identical", EC, "Similarity of two identical samples (Bray-Curtis 0, the rest 1)", list(a = c(5, 3, 0, 2), b = c(5, 3, 0, 2)), simf(c(5, 3, 0, 2), c(5, 3, 0, 2)),
+    "as above", c("zeros_constant"))
+add("eco_beta_empty", EC, "Similarity when one sample is empty: undefined", list(a = c(0, 0, 0, 0), b = c(5, 3, 1, 2)), setNames(list(), character(0)),
+    "vegdist(): 0/0", c("zeros_constant"), expect = "error")
+hutf <- function(a, b) { v <- function(x) { x <- x[x > 0]; N <- sum(x); p <- x / N; H <- -sum(p * log(p)); list(H = H, var = (sum(p * log(p)^2) - H^2) / N + (length(x) - 1) / (2 * N^2), N = N) }
+  A <- v(a); B <- v(b); t <- (A$H - B$H) / sqrt(A$var + B$var); df <- (A$var + B$var)^2 / (A$var^2 / A$N + B$var^2 / B$N); list(t = t, df = df, p = 2 * pt(-abs(t), df)) }
+add("eco_hutcheson_small", EC, "Hutcheson t-test with 3 and 2 species (zero counts in the lists)", list(a = c(6, 3, 0, 1), b = c(0, 7, 2, 0)), hutf(c(6, 3, 0, 1), c(0, 7, 2, 0)),
+    "Hutcheson (1970) in base R; pt()", c("small", "zeros_constant"))
+add("eco_hutcheson_single", EC, "Hutcheson t-test when both samples hold one species (H = 0, variance 0): no test", list(a = c(12, 0), b = c(0, 9)), setNames(list(), character(0)),
+    "Hutcheson (1970): 0/0", c("zeros_constant"), expect = "error")
+dispf <- function(q) { n <- length(q); Tt <- sum(q); vmr <- var(q) / mean(q); Id <- n * sum(q * (q - 1)) / (Tt * (Tt - 1))
+  Mu <- (qchisq(.025, n - 1) - n + Tt) / (Tt - 1); Mc <- (qchisq(.975, n - 1) - n + Tt) / (Tt - 1)
+  Ip <- if (Id >= Mc && Mc > 1) 0.5 + 0.5 * (Id - Mc) / (n - Mc) else if (Mc > Id && Id >= 1) 0.5 * (Id - 1) / (Mc - 1) else if (1 > Id && Id > Mu) -0.5 * (Id - 1) / (Mu - 1) else -0.5 + 0.5 * (Id - Mu) / Mu
+  list(vmr = vmr, chi = vmr * (n - 1), pUpper = pchisq(vmr * (n - 1), n - 1, lower.tail = FALSE), pLower = pchisq(vmr * (n - 1), n - 1), Id = Id, Ip = Ip,
+       green = (vmr - 1) / (Tt - 1), mstar = mean(q) + (vmr - 1), patch = (mean(q) + (vmr - 1)) / mean(q)) }
+qm <- c(0, 3, 1, NA, 7, 2, 0, 0, 5, 1, NA, 9)
+add("eco_disp_missing", EC, "Dispersion indices with blank quadrats (left out)", list(counts_text = txt(qm)), dispf(qm[is.finite(qm)]),
+    "Index of dispersion; Morisita (1962); Smith-Gill (1975); Green (1966); Lloyd (1967), qchisq() and pchisq()", c("missing"))
+add("eco_disp_small", EC, "Dispersion indices from 3 quadrats (chi-square on 2 df)", list(counts = c(2, 5, 0)), dispf(c(2, 5, 0)), "as above", c("small", "ci_df"))
+add("eco_disp_ties", EC, "Dispersion indices with many tied counts", list(counts = c(2, 2, 2, 2, 3, 3, 3, 1, 1, 2, 2, 3)), dispf(c(2, 2, 2, 2, 3, 3, 3, 1, 1, 2, 2, 3)), "as above", c("ties"))
+add("eco_disp_empty", EC, "Dispersion indices when every quadrat is empty: undefined", list(counts = c(0, 0, 0, 0, 0)), setNames(list(), character(0)),
+    "variance/mean = 0/0", c("zeros_constant"), expect = "error")
+## importance value
+ivf <- function(Q, n, q, ba) { Fq <- q / Q * 100; RD <- n / sum(n) * 100; RF <- Fq / sum(Fq) * 100; RDo <- ba / sum(ba) * 100; list(RD = RD, RF = RF, RDo = RDo, IVI = RD + RF + RDo, AF = (n / q) / Fq) }
+ivsp <- function(nm, n, q, ba) lapply(seq_along(n), function(i) list(name = nm[i], n = n[i], q = q[i], ba = ba[i]))
+add("eco_ivi_small", EC, "Importance Value Index - 2 species, 2 quadrats", list(Q = 2, species = ivsp(c("A", "B"), c(3, 1), c(2, 1), c(0.5, 0.2))), ivf(2, c(3, 1), c(2, 1), c(0.5, 0.2)),
+    "Curtis & McIntosh (1951) formulas in base R", c("small"))
+add("eco_ivi_ties", EC, "Importance Value Index - two species with identical records", list(Q = 8, species = ivsp(c("A", "B", "C"), c(10, 10, 4), c(5, 5, 2), c(1.2, 1.2, 0.3))), ivf(8, c(10, 10, 4), c(5, 5, 2), c(1.2, 1.2, 0.3)),
+    "as above", c("ties"))
+add("eco_ivi_zero_ba", EC, "Importance Value Index - a species with no basal area (seedlings only)", list(Q = 10, species = ivsp(c("A", "B", "C"), c(20, 6, 15), c(7, 3, 5), c(2.4, 0.8, 0))), ivf(10, c(20, 6, 15), c(7, 3, 5), c(2.4, 0.8, 0)),
+    "as above", c("zeros_constant"))
+pqm <- c(2.4, 3.1, NA, 2.2, 1.8, 3.6, 2.9, 5.2); pqo <- pqm[is.finite(pqm)]; Nq <- length(pqo)
+add("bt_pcq_missing", EC, "Point-centred quarter with a blank distance (left out)", list(dist_text = txt(pqm), points = rep(1:2, each = 4)[is.finite(pqm)]),
+    list(dens = 1e4 / mean(pqo)^2, pollard = 1e4 * 4 * (Nq - 1) / (pi * sum(pqo^2)), lo = 1e4 * 2 * qchisq(0.025, 2 * Nq) / (pi * sum(pqo^2)), hi = 1e4 * 2 * qchisq(0.975, 2 * Nq) / (pi * sum(pqo^2))),
+    "Cottam & Curtis (1956); Pollard (1971)", c("missing"))
+## Schnabel
+schf <- function(sn, sm) { sR <- sn; sR[length(sR)] <- 0; sM <- cumsum(sR - sm) - (sR - sm); s.m <- sum(sm); s.nM <- sum(sn * sM); s.nM2 <- sum(sn * sM^2); s.mM <- sum(sm * sM); s.m2n <- sum(sm^2 / sn)
+  pl <- c(qchisq(0.025, 2 * s.m) / 2, qchisq(0.975, 2 * s.m + 2) / 2); Nse <- s.nM2 / s.mM; dfse <- length(sn) - 2; seI <- sqrt(((s.m2n - s.mM^2 / s.nM2) / dfse) / s.nM2)
+  ciSE <- 1 / (1 / Nse + c(1, -1) * qt(0.975, dfse) * seI); list(N = s.nM / (s.m + 1), lo = s.nM / (pl[2] + 1), hi = s.nM / (pl[1] + 1), M = sM, Nse = Nse, seLo = ciSE[1], seHi = ciSE[2]) }
+add("bt_schnabel_small", MP2, "Schnabel and Schumacher-Eschmeyer - 3 occasions (t on 1 df)", list(n = c(20, 18, 22), m = c(0, 4, 7)), schf(c(20, 18, 22), c(0, 4, 7)),
+    "FSA::mrClosed formulas in base R", c("small"))
+sn0 <- c(20, 18, 22, 15); sM0 <- cumsum(c(sn0[-4], 0)) - c(sn0[-4], 0); nM0 <- sum(sn0 * sM0)
+add("bt_schnabel_norecap", MP2, "Schnabel with no recaptures: the Chapman-modified estimate and its lower Poisson limit only (the upper limit is infinite)", list(n = sn0, m = c(0, 0, 0, 0)),
+    list(N = nM0 / 1, lo = nM0 / (qchisq(0.975, 2) / 2 + 1), M = sM0), "FSA::mrClosed formulas in base R (sum m = 0)", c("zeros_constant"))
+## removal
+zN <- function(N, p, k) { q <- 1 - p; N * (1 - q^k) * q^k / ((1 - q^k)^2 - (p * k)^2 * q^(k - 1)) }
+zP <- function(N, p, k) { q <- 1 - p; ((q * p)^2) * (1 - q^k) / (N * (q * ((1 - q^k)^2) - ((p * k)^2) * (q^k))) }
+remf <- function(catch) { k <- length(catch); T <- sum(catch); X <- sum((k - seq_len(k)) * catch); i <- seq_len(k); N <- T
+  while (((N + 1) / (N - T + 1)) * prod((k * N - X - T + 1 + k - i) / (k * N - X + 2 + k - i)) >= 1) N <- N + 1; p <- T / (k * N - X)
+  vN <- zN(N, p, k); vp <- zP(N, p, k); z <- qnorm(0.975); list(N = N, seN = sqrt(vN), lo = N - z * sqrt(vN), hi = N + z * sqrt(vN), p = p, sep = sqrt(vp)) }
+add("bt_removal_CarleStrub_zero", MP2, "Removal (Carle-Strub) when the last pass catches nothing", list(catch = c(38, 12, 0), method = "CarleStrub"), remf(c(38, 12, 0)),
+    "FSA::removal formulas in base R", c("zeros_constant"))
+## population growth and life table
+gt <- 0:6; gN <- c(52, 77, NA, 166, 238, 352, 501); ok <- is.finite(gN); gf <- lm(log(gN[ok]) ~ gt[ok]); gs <- summary(gf)$coefficients
+add("bt_growth_series_missing", MP2, "Exponential growth rate with a missing census (left out)", list(t_text = txt(gt), N_text = txt(gN), paired = TRUE),
+    list(r = gs[2, 1], se = gs[2, 2], lo = confint(gf)[2, 1], hi = confint(gf)[2, 2], N0 = exp(gs[1, 1])), "lm(log(N) ~ t) on the censuses given", c("missing"))
+gf <- lm(log(c(40, 61, 88)) ~ c(0, 1, 2)); gs <- summary(gf)$coefficients
+add("bt_growth_series_small", MP2, "Exponential growth rate from 3 censuses (t on 1 df)", list(t = c(0, 1, 2), N = c(40, 61, 88)),
+    list(r = gs[2, 1], se = gs[2, 2], lo = confint(gf)[2, 1], hi = confint(gf)[2, 2], N0 = exp(gs[1, 1])), "lm(log(N) ~ t)", c("small"))
+add("bt_growth_series_zero", MP2, "Exponential growth rate when a census is 0: log(0) undefined", list(t = c(0, 1, 2, 3), N = c(12, 5, 0, 3)), setNames(list(), character(0)),
+    "log(0) = -Inf", c("zeros_constant"), expect = "error")
+## degree-days with flat days and a day touching the threshold
+ddS <- function(tn, tx, th) { if (tn >= th) return((tx + tn) / 2 - th); if (tx <= th) return(0); a <- (tx - tn) / 2; M <- (tx + tn) / 2; th0 <- asin((th - M) / a); ((M - th) * (pi / 2 - th0) + a * cos(th0)) / pi }
+tmin <- c(15, 5, 10, 8, 30); tmax <- c(15, 5, 22, 10, 30)
+add("bt_degreedays_flat", MP2, "Degree-days on days with no daily range (tmin = tmax) and days touching the thresholds", list(tmin = tmin, tmax = tmax, tl = 10, tu = 30),
+    list(sine = mapply(ddS, tmin, tmax, 10), sineCut = mapply(function(a, b) ddS(a, b, 10) - ddS(a, b, 30), tmin, tmax), avg = pmax(0, (tmin + tmax) / 2 - 10)), "Baskerville & Emin (1969) closed form", c("zeros_constant"))
+## length-weight
+LL <- c(28.1, 30.4, NA, 33.0, 34.7, 36.2, 29.5); WW <- c(0.031, 0.038, 0.045, NA, 0.057, 0.066, 0.036); ok <- is.finite(LL) & is.finite(WW)
+lwr <- function(L, W) { lw <- lm(log10(W) ~ log10(L)); c_ <- summary(lw)$coefficients; t3 <- (c_[2, 1] - 3) / c_[2, 2]; list(a = 10^c_[1, 1], b = c_[2, 1], seb = c_[2, 2], r2 = summary(lw)$r.squared, p3 = 2 * pt(-abs(t3), lw$df.residual)) }
+add("bt_lengthweight_missing", MP2, "Length-weight relationship with incomplete pairs (left out)", list(L_text = txt(LL), W_text = txt(WW), paired = TRUE), lwr(LL[ok], WW[ok]), "lm(log10(W) ~ log10(L)) on complete pairs", c("missing"))
+add("bt_lengthweight_small", MP2, "Length-weight relationship from 3 fish (t on 1 df)", list(L = c(20.5, 25.1, 31.0), W = c(0.012, 0.022, 0.041)), lwr(c(20.5, 25.1, 31.0), c(0.012, 0.022, 0.041)), "lm(log10(W) ~ log10(L))", c("small", "ci_df"))
+## resource selection and niche
+self <- function(ru, ra) { rn <- sum(ru); rr <- ru / rn; rp <- ra / sum(ra); rw <- rr / rp; zb <- qnorm(1 - 0.05 / (2 * length(ru))); cs <- suppressWarnings(chisq.test(ru, p = rp)); u <- ru > 0
+  list(E = (rr - rp) / (rr + rp), D = (rr - rp) / (rr + rp - 2 * rr * rp), w = rw, B = rw / sum(rw), lo = pmax(0, rr - zb * sqrt(rr * (1 - rr) / rn)), hi = pmin(1, rr + zb * sqrt(rr * (1 - rr) / rn)),
+       wlo = pmax(0, rw - zb * sqrt(rr * (1 - rr) / (rn * rp^2))), chi = unname(cs$statistic), pchi = cs$p.value, G = 2 * sum(ru[u] * log(ru[u] / (rn * rp[u])))) }
+add("bt_selection_small", MP2, "Resource selection with 2 habitat types", list(names = c("Open", "Shaded"), used = c(30, 10), avail = c(0.5, 0.5)), self(c(30, 10), c(0.5, 0.5)),
+    "chisq.test(p = availability); Manly et al. (2002) formulas", c("small"))
+add("bt_selection_unused", MP2, "Resource selection with a habitat never used (0 log 0 taken as 0 in G)", list(names = c("A", "B", "C", "D"), used = c(25, 14, 0, 6), avail = c(0.3, 0.3, 0.2, 0.2)),
+    self(c(25, 14, 0, 6), c(0.3, 0.3, 0.2, 0.2)), "as above; G sums over used categories", c("zeros_constant"))
+nichf <- function(nA, nB, ra) { pA <- nA / sum(nA); pB <- nB / sum(nB); rp <- ra / sum(ra); la <- sum(nA * (nA - 1)) / (sum(nA) * (sum(nA) - 1)); lb <- sum(nB * (nB - 1)) / (sum(nB) * (sum(nB) - 1))
+  list(B_A = 1 / sum(pA^2), BA_A = (1 / sum(pA^2) - 1) / (length(nA) - 1), hurlbert_A = 1 / sum(pA^2 / rp), smith_A = sum(sqrt(pA * rp)), pianka = sum(pA * pB) / sqrt(sum(pA^2) * sum(pB^2)),
+       schoener = 1 - 0.5 * sum(abs(pA - pB)), morisita = 2 * sum(nA * nB) / ((la + lb) * sum(nA) * sum(nB)), horn = 2 * sum(pA * pB) / (sum(pA^2) + sum(pB^2))) }
+add("bt_niche_small", MP2, "Niche breadth and overlap with 2 resources", list(A = c(18, 6), B = c(5, 15), avail = c(0.6, 0.4)), nichf(c(18, 6), c(5, 15), c(0.6, 0.4)),
+    "Krebs (1999) chapter 14 formulas", c("small"))
+add("bt_niche_zero", MP2, "Niche breadth and overlap when each species leaves some resources unused", list(A = c(20, 0, 9, 3, 0), B = c(0, 14, 9, 0, 5), avail = c(0.2, 0.2, 0.2, 0.2, 0.2)),
+    nichf(c(20, 0, 9, 3, 0), c(0, 14, 9, 0, 5), rep(0.2, 5)), "as above", c("zeros_constant"))
+## species association
+assf <- function(x, y) { tab <- table(factor(x > 0, c(TRUE, FALSE)), factor(y > 0, c(TRUE, FALSE))); a <- suppressWarnings(chisq.test(tab, correct = FALSE)); b <- suppressWarnings(chisq.test(tab))
+  list(chi = unname(a$statistic), p = a$p.value, chiY = unname(b$statistic), pY = b$p.value, ochiai = tab[1, 1] / sqrt(sum(tab[1, ]) * sum(tab[, 1]))) }
+add("bt_assoc_small", MP2, "Species association from 6 sites", list(x = c(3, 0, 1, 2, 0, 0), y = c(1, 0, 2, 0, 0, 1)), assf(c(3, 0, 1, 2, 0, 0), c(1, 0, 2, 0, 0, 1)),
+    "chisq.test() on the 2 x 2 presence table", c("small"))
+add("bt_assoc_absent", MP2, "Species association when one species is never present: no test", list(x = c(0, 0, 0, 0, 0, 0), y = c(1, 0, 2, 0, 3, 1)), setNames(list(), character(0)),
+    "chisq.test(): an empty row gives NaN", c("zeros_constant"), expect = "error")
+## Hardy-Weinberg, smallest samples
+hwe_exact <- function(AA, Aa, aa) { n <- AA + Aa + aa; nA <- 2 * AA + Aa; na <- 2 * aa + Aa; rare <- min(nA, na)
+  h <- seq(rare %% 2, rare, by = 2); hr <- (rare - h) / 2; hc <- n - h - hr
+  lp <- lfactorial(n) + lfactorial(nA) + lfactorial(na) + h * log(2) - lfactorial(hr) - lfactorial(h) - lfactorial(hc) - lfactorial(2 * n)
+  pr <- exp(lp); pr <- pr / sum(pr); sum(pr[pr <= pr[h == Aa] * (1 + 1e-7)]) }
+for (g in list(c(1, 1, 1), c(2, 0, 1))) { n <- sum(g); p <- (2 * g[1] + g[2]) / (2 * n); e <- n * c(p^2, 2 * p * (1 - p), (1 - p)^2); chi <- sum((g - e)^2 / e)
+  add(sprintf("bt_hwe_%d_%d_%d", g[1], g[2], g[3]), MP2, sprintf("Hardy-Weinberg with 3 individuals - AA/Aa/aa = %d/%d/%d", g[1], g[2], g[3]), list(g = g),
+      list(p = p, chi = chi, pchi = pchisq(chi, 1, lower.tail = FALSE), pExact = hwe_exact(g[1], g[2], g[3]), Fis = 1 - (g[2] / n) / (2 * p * (1 - p))),
+      "Wigginton et al. (2005) exact test; chi-square", c("small")) }
+
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), "fieldclass_reference_edge.json")
