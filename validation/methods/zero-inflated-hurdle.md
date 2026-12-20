@@ -31,19 +31,23 @@ Maximum likelihood of the two-part models (BFGS on the joint likelihood, startin
 | `c43_zi_hp_z2` | Hurdle Poisson, juvenile reef fish per quadrat: Substrate + Depth | Substrate + Depth_m | 17 | pscl::hurdle (reltol = 1e-14) |
 | `c43_zi_hnb_z1` | Hurdle negative binomial, juvenile reef fish per quadrat: Substrate + Depth | Substrate | 16 | pscl::hurdle (reltol = 1e-14) |
 | `c43_zi_hnb_z2` | Hurdle negative binomial, juvenile reef fish per quadrat: Substrate + Depth | Substrate + Depth_m | 18 | pscl::hurdle (reltol = 1e-14) |
+| `c43_zi_hp_missing` | Hurdle Poisson with missing counts and depths (complete rows only) | 15 | pscl::hurdle (reltol = 1e-14; rows with NA left out) |
+| `c43_zi_hp_unbal` | Hurdle Poisson with substrate groups of 8, 20 and 60 quadrats | 15 | pscl::hurdle (reltol = 1e-14; rows with NA left out) |
+| `c43_zi_hp_small` | Hurdle Poisson from 30 quadrats (10 per substrate) | 15 | pscl::hurdle (reltol = 1e-14; rows with NA left out) |
+| `c43_zi_zip_ties` | Zero-inflated Poisson with depths recorded to the nearest 3 m (many ties) | 15 | pscl::zeroinfl (reltol = 1e-14; rows with NA left out) |
 
 ## Hard cases
 
 | Kind | Status | Case or reason |
 |---|---|---|
-| Missing values: blanks and NA are left out the way the page does it | ⬜ open | no case yet |
-| Tied values | ⬜ open | no case yet |
+| Missing values: blanks and NA are left out the way the page does it | ✅ covered | `c43_zi_hp_missing` |
+| Tied values | ✅ covered | `c43_zi_zip_ties` |
 | Zeros, empty categories or constant data | ✅ covered | `c43_zi_zip_z1`, `c43_zi_hp_z1` |
-| The smallest sample the method allows | ⬜ open | no case yet |
-| Very unequal group sizes | ⬜ open | no case yet |
-| A parameter at its boundary (singular fit, variance 0) | ⬜ open | no case yet |
-| An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
-| Confidence intervals and their degrees of freedom | ⬜ open | no case yet |
+| The smallest sample the method allows | ✅ covered | `c43_zi_hp_small` |
+| Very unequal group sizes | ✅ covered | `c43_zi_hp_unbal` |
+| A parameter at its boundary (singular fit, variance 0) | — n/a | When one group has no zeros beyond what the count part expects (or only zeros), a zero-part coefficient runs off towards infinity. R (pscl) and FieldClass both stop at an arbitrary large value with a huge SE, so the numbers cannot be compared; FieldClass marks such a coefficient as being at the edge and says it is not meaningful. |
+| An iterative fit that cannot converge or has no finite estimate | — n/a | Non-convergence in these models is the boundary case above (a zero-part coefficient running to infinity); FieldClass refits from several starts (BFGS, then Nelder-Mead) and flags the boundary. |
+| Confidence intervals and their degrees of freedom | — n/a | Wald z tests and likelihood-ratio tests; no residual degrees of freedom are used. |
 
 ## Methodological validation (design scenarios)
 

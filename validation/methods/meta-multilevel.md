@@ -30,6 +30,8 @@ Variance components may be estimated at 0 (boundary); the likelihood-ratio test 
 | `ml_assink_z` | Three-level model, delinquency effects (Assink & Wibbelink 2016; 100 effects in 17 studies) | 28 | metafor::rma.mv(random = ~ 1 | study/effect), robust(adjust = TRUE) and robust(clubSandwich = TRUE); metafor 4.4.0, clubSandwich 0.5.10 |
 | `ml_assink_deltype` | Three-level meta-regression on delinquency type (Assink & Wibbelink 2016) | 74 | metafor::rma.mv(random = ~ 1 | study/effect), robust(adjust = TRUE) and robust(clubSandwich = TRUE); metafor 4.4.0, clubSandwich 0.5.10 |
 | `ml_boundary` | Three-level model with a between-cluster variance of zero (Konstantopoulos 2011 schools in 10 arbitrary groups) | 28 | metafor::rma.mv(random = ~ 1 | grp/effect), robust(adjust = TRUE) and robust(clubSandwich = TRUE); metafor 4.4.0, clubSandwich 0.5.10 |
+| `ml_unbal` | Three-level model with clusters of 1 to 15 effects | 10 | metafor::rma.mv(random = ~ 1 | cluster/effect), REML |
+| `ml_small` | Three-level model with 3 clusters | 10 | metafor::rma.mv(random = ~ 1 | cluster/effect), REML |
 
 ## Hard cases
 
@@ -38,11 +40,11 @@ Variance components may be estimated at 0 (boundary); the likelihood-ratio test 
 | Missing values: blanks and NA are left out the way the page does it | — n/a | Effects without a study or variance are left out. |
 | Tied values | — n/a | Ordinary data. |
 | Zeros, empty categories or constant data | ⬜ open | no case yet |
-| The smallest sample the method allows | ⬜ open | no case yet |
-| Very unequal group sizes | ⬜ open | no case yet |
+| The smallest sample the method allows | ✅ covered | `ml_small` |
+| Very unequal group sizes | ✅ covered | `ml_unbal` |
 | A parameter at its boundary (singular fit, variance 0) | ✅ covered | `ml_boundary` |
 | An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
-| Confidence intervals and their degrees of freedom | ✅ covered | `ml_konst_z`, `ml_konst_t_year`, `ml_assink_z`, `ml_assink_deltype`, `ml_boundary` |
+| Confidence intervals and their degrees of freedom | ✅ covered | `ml_konst_z`, `ml_konst_t_year`, `ml_assink_z`, `ml_assink_deltype`, `ml_boundary`, `ml_unbal`, `ml_small` |
 
 ## Methodological validation (design scenarios)
 

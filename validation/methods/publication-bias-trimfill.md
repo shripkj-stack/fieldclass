@@ -30,19 +30,22 @@ The side is chosen from the sign of Egger's slope as metafor does, or set by the
 | `tf_hack_reml_r0` | Trim-and-fill R0, REML - Hackshaw 1998 | 15 | metafor::trimfill(rma(method = "REML"), estimator = "R0") |
 | `tf_bcg_reml` | Trim-and-fill L0 (side chosen automatically), REML - BCG log RR | 9 | metafor::trimfill(rma(method = "REML"), estimator = "L0") |
 | `tf_hack_right` | Trim-and-fill L0, side forced right, fixed effect - Hackshaw 1998 | 8 | metafor::trimfill(rma(method = "EE"), estimator = "L0", side = "right") |
+| `tf_ties` | Trim-and-fill with tied effect sizes | 7 | metafor::trimfill(rma(method = "EE")) |
+| `tf_identical` | Trim-and-fill when every study reports the same effect (nothing to fill) | 7 | metafor::trimfill(rma(method = "EE")) |
+| `tf_small` | Trim-and-fill with 3 studies | 9 | metafor::trimfill(rma(method = "EE")) |
 
 ## Hard cases
 
 | Kind | Status | Case or reason |
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | — n/a | As for the model. |
-| Tied values | ⬜ open | no case yet |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
-| The smallest sample the method allows | ⬜ open | no case yet |
+| Tied values | ✅ covered | `tf_ties` |
+| Zeros, empty categories or constant data | ✅ covered | `tf_identical` |
+| The smallest sample the method allows | ✅ covered | `tf_small` |
 | Very unequal group sizes | — n/a | There are no groups whose sizes could differ. |
 | A parameter at its boundary (singular fit, variance 0) | ⬜ open | no case yet |
 | An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
-| Confidence intervals and their degrees of freedom | ✅ covered | `tf_hack_fe`, `tf_hack_dl`, `tf_hack_reml_r0`, `tf_bcg_reml`, `tf_hack_right` |
+| Confidence intervals and their degrees of freedom | ✅ covered | `tf_hack_fe`, `tf_hack_dl`, `tf_hack_reml_r0`, `tf_bcg_reml`, `tf_hack_right`, `tf_ties`, `tf_identical`, `tf_small` |
 
 ## Methodological validation (design scenarios)
 

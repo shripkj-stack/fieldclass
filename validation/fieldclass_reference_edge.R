@@ -617,6 +617,38 @@ ml2("ml_unbal", "Three-level model with clusters of 1 to 15 effects", dku, c("un
 dks <- dk[dk$district %in% c(11, 12, 18), ]; dks$cl <- as.character(dks$district)
 ml2("ml_small", "Three-level model with 3 clusters", dks, c("small"))
 
+## ---------------- Zero-inflated and hurdle models, GLMMs ----------------
+suppressPackageStartupMessages({ library(pscl); library(glmmTMB) })
+MZI <- "Statistics Lab: zero-inflated and hurdle count models"; LEV <- c("Live coral", "Rubble", "Sand")
+zi_case <- function(id, label, d, k, edge) { d$Substrate <- factor(d$Substrate, levels = LEV); fo <- Juveniles ~ Substrate + Depth_m | Substrate
+  m <- if (k %in% c("zip", "zinb")) zeroinfl(fo, data = d, dist = if (k == "zinb") "negbin" else "poisson", control = zeroinfl.control(reltol = 1e-14, maxit = 20000))
+       else hurdle(fo, data = d, dist = if (k == "hnb") "negbin" else "poisson", zero.dist = "binomial", control = hurdle.control(reltol = 1e-14, maxit = 20000))
+  ref <- list(zi_count = num(coef(m, model = "count")), zi_zero = num(coef(m, model = "zero")), zi_se = num(sqrt(diag(vcov(m)))), zi_ll = as.numeric(logLik(m)))
+  add(id, MZI, label, list(kind = "zi", model = k, y = d$Juveniles, substrate = as.character(d$Substrate), depth = d$Depth_m, zeroDepth = FALSE), ref,
+      paste0("pscl::", if (k %in% c("zip", "zinb")) "zeroinfl" else "hurdle", " (reltol = 1e-14; rows with NA left out)"), edge) }
+set.seed(2266); zsim <- function(ns) { S <- rep(LEV, ns); D <- round(runif(length(S), 1, 12), 1); mu <- exp(0.6 + 0.7 * (S == "Rubble") - 0.5 * (S == "Sand") + 0.05 * D)
+  y <- rpois(length(S), mu) * rbinom(length(S), 1, ifelse(S == "Sand", 0.45, 0.75)); data.frame(Juveniles = y, Substrate = S, Depth_m = D) }
+zd1 <- zsim(c(25, 25, 25)); zd1m <- zd1; zd1m$Juveniles[c(5, 40)] <- NA; zd1m$Depth_m[60] <- NA
+zi_case("c43_zi_hp_missing", "Hurdle Poisson with missing counts and depths (complete rows only)", zd1m[complete.cases(zd1m), ], "hp", c("missing"))
+cases[[length(cases)]]$inputs$y <- zd1m$Juveniles; cases[[length(cases)]]$inputs$depth <- zd1m$Depth_m; cases[[length(cases)]]$inputs$substrate <- zd1m$Substrate  # the full data, NA included
+zi_case("c43_zi_hp_unbal", "Hurdle Poisson with substrate groups of 8, 20 and 60 quadrats", zsim(c(8, 20, 60)), "hp", c("unbalanced"))
+zi_case("c43_zi_hp_small", "Hurdle Poisson from 30 quadrats (10 per substrate)", zsim(c(10, 10, 10)), "hp", c("small"))
+zt <- zsim(c(20, 20, 20)); zt$Depth_m <- round(zt$Depth_m / 3) * 3
+zi_case("c43_zi_zip_ties", "Zero-inflated Poisson with depths recorded to the nearest 3 m (many ties)", zt, "zip", c("ties"))
+MXG <- "Statistics Lab: mixed models"
+glmm_case <- function(id, label, d, fam, edge) { m <- if (fam == "binomial") glmmTMB(cbind(y, n - y) ~ x + (1 | g), d, family = binomial) else glmmTMB(y ~ x + (1 | g), d, family = poisson)
+  cf <- summary(m)$coefficients$cond; inp <- list(y = d$y, preds = list(list(name = "x", values = d$x, type = "num")), groups = list(list(name = "g", values = d$g)), family = fam)
+  if (fam == "binomial") inp$trials <- d$n
+  add(id, MXG, label, inp, list(est = num(cf[, 1]), se = num(cf[, 2]), sd = num(attr(VarCorr(m)$cond$g, "stddev"))), paste0("glmmTMB::glmmTMB(family = ", fam, ") (Laplace)"), edge) }
+ng <- c(2, 3, 4, 6, 10, 25); gg <- rep(paste0("s", seq_along(ng)), ng); xx <- round(runif(sum(ng), 0, 5), 2); uu <- rnorm(length(ng), 0, 0.6)
+glmm_case("mm_x_glmm_unbal", "Poisson GLMM with sites of 2 to 25 counts", data.frame(y = rpois(sum(ng), exp(0.4 + 0.3 * xx + uu[match(gg, unique(gg))])), x = xx, g = gg), "poisson", c("unbalanced"))
+gs <- rep(c("a", "b", "c", "d"), each = 4); xs <- rep(c(0, 1, 2, 3), 4); us <- c(-0.5, 0.2, 0.6, -0.1); ns_ <- rep(12, 16)
+glmm_case("mm_x_glmm_small", "Binomial GLMM from 4 groups of 4 (16 binomial counts)", data.frame(y = rbinom(16, 12, plogis(-1 + 0.6 * xs + us[match(gs, unique(gs))])), n = ns_, x = xs, g = gs), "binomial", c("small"))
+add("mm_x_constant", MXG, "LMM when every response value is the same: nothing to model", list(y = rep(5, 12), preds = list(list(name = "x", values = rep(1:4, 3), type = "num")),
+    groups = list(list(name = "g", values = rep(c("a", "b", "c"), each = 4))), family = "gaussian"), setNames(list(), character(0)),
+    "lme4::lmer(): residual variance 0, the fit fails", c("zeros_constant"), expect = "error")
+iv_case("c42_iv_absent", "IndVal.g with a species absent from every plot (indicator value 0)", rbind(c(5, 0, 2), c(3, 0, 0), c(0, 0, 2), c(1, 0, 6), c(0, 0, 3)), c("x", "x", "y", "y", "y"), c("zeros_constant"))
+
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), "fieldclass_reference_edge.json")

@@ -33,6 +33,7 @@ Categorical moderators use treatment coding with the first level as reference, a
 | `mr_bcg_two_kh` | Latitude + year, REML + modified Knapp-Hartung - BCG log RR | 20 | metafor::rma(mods = ~ablat + year, method = "REML", test = "adhoc") |
 | `mr_bcg_alloc_dl_kh` | Allocation, DL + modified Knapp-Hartung (F test) - BCG log RR | 20 | metafor::rma(mods = ~factor(alloc), method = "DL", test = "adhoc") |
 | `mr_k4_reml` | Meta-regression with only 4 studies (REML; tau^2 at 0) | 13 | metafor::rma(mods = ~mk, method = "REML") |
+| `mr_constant_mod` | Meta-regression on a moderator that takes one value in every study: not identifiable | refuses (no result) | metafor::rma(mods = ~ lat): the moderator is constant (redundant with the intercept) |
 
 ## Hard cases
 
@@ -40,7 +41,7 @@ Categorical moderators use treatment coding with the first level as reference, a
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | — n/a | Studies with a missing moderator are left out of the fit. |
 | Tied values | — n/a | Moderator ties are ordinary data. |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
+| Zeros, empty categories or constant data | ✅ covered | `mr_constant_mod` |
 | The smallest sample the method allows | ✅ covered | `mr_k4_reml` |
 | Very unequal group sizes | — n/a | Categories may have different numbers of studies; this is ordinary data. |
 | A parameter at its boundary (singular fit, variance 0) | ✅ covered | `mr_k4_reml` |

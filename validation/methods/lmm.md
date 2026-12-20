@@ -34,6 +34,7 @@ A variance at its boundary (0) or a correlation at ±1 is reported as a singular
 | `mm_x_singular` | LMM whose random-intercept variance is estimated as 0 (singular fit) | 5 | lme4::lmer(); isSingular() |
 | `mm_x_unbal` | LMM with very unbalanced groups (2 to 20 per group): Satterthwaite df | 11 | lmerTest::lmer() (Satterthwaite) |
 | `mm_x_threegroups` | LMM with only 3 groups (the group variance rests on 2 df) | 11 | lmerTest::lmer() (Satterthwaite) |
+| `mm_x_constant` | LMM when every response value is the same: nothing to model | refuses (no result) | lme4::lmer(): residual variance 0, the fit fails |
 
 ## Hard cases
 
@@ -41,7 +42,7 @@ A variance at its boundary (0) or a correlation at ±1 is reported as a singular
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | — n/a | Rows with a missing value are left out and counted. |
 | Tied values | — n/a | Ordinary data. |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
+| Zeros, empty categories or constant data | ✅ covered | `mm_x_constant` |
 | The smallest sample the method allows | ✅ covered | `mm_x_threegroups` |
 | Very unequal group sizes | ✅ covered | `mm_lmm_nested`, `mm_x_unbal` |
 | A parameter at its boundary (singular fit, variance 0) | ✅ covered | `mm_x_singular` |

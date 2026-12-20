@@ -28,6 +28,7 @@ Dufrêne–Legendre IndVal (specificity × fidelity) for groups and combinations
 | `c42_iv_small` | IndVal.g with 2 groups of 2 plots | 9 | IndVal.g formula as indicspecies::multipatt(duleg = TRUE), in base R |
 | `c42_iv_unbal` | IndVal.g with groups of 2 and 8 plots | 9 | IndVal.g formula as indicspecies::multipatt(duleg = TRUE), in base R |
 | `c42_iv_ties` | IndVal.g with two species of identical counts | 9 | IndVal.g formula as indicspecies::multipatt(duleg = TRUE), in base R |
+| `c42_iv_absent` | IndVal.g with a species absent from every plot (indicator value 0) | 9 | IndVal.g formula as indicspecies::multipatt(duleg = TRUE), in base R |
 
 ## Hard cases
 
@@ -35,7 +36,7 @@ Dufrêne–Legendre IndVal (specificity × fidelity) for groups and combinations
 |---|---|---|
 | Missing values: blanks and NA are left out the way the page does it | — n/a | The inputs are summary numbers or a complete table typed by the user; there are no individual observations to be missing. |
 | Tied values | ✅ covered | `c42_iv_ties` |
-| Zeros, empty categories or constant data | ⬜ open | no case yet |
+| Zeros, empty categories or constant data | ✅ covered | `c42_iv_absent` |
 | The smallest sample the method allows | ✅ covered | `c42_iv_small` |
 | Very unequal group sizes | ✅ covered | `c42_iv_unbal` |
 | A parameter at its boundary (singular fit, variance 0) | — n/a | A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary. |

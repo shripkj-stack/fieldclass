@@ -459,7 +459,6 @@
     "unbalanced": "Categories may have different numbers of studies; this is ordinary data."
    },
    "edges_open": {
-    "zeros_constant": "no case yet",
     "convergence": "no case yet"
    },
    "no_reference": null,
@@ -504,8 +503,6 @@
     "unbalanced": "There are no groups whose sizes could differ."
    },
    "edges_open": {
-    "zeros_constant": "equal standard errors in every study make the test undefined.",
-    "singular": "no case yet",
     "convergence": "no case yet"
    },
    "no_reference": null,
@@ -548,9 +545,6 @@
     "unbalanced": "There are no groups whose sizes could differ."
    },
    "edges_open": {
-    "ties": "no case yet",
-    "zeros_constant": "no case yet",
-    "small": "no case yet",
     "singular": "no case yet",
     "convergence": "no case yet"
    },
@@ -598,8 +592,6 @@
    },
    "edges_open": {
     "zeros_constant": "no case yet",
-    "small": "no case yet",
-    "unbalanced": "no case yet",
     "convergence": "no case yet"
    },
    "no_reference": null,
@@ -1693,16 +1685,12 @@
      "compare AIC with the ordinary GLM"
     ]
    ],
-   "edges_not_applicable": {},
-   "edges_open": {
-    "missing": "no case yet",
-    "unbalanced": "no case yet",
-    "singular": "no case yet",
-    "convergence": "no case yet",
-    "small": "no case yet",
-    "ties": "no case yet",
-    "ci_df": "no case yet"
+   "edges_not_applicable": {
+    "singular": "When one group has no zeros beyond what the count part expects (or only zeros), a zero-part coefficient runs off towards infinity. R (pscl) and FieldClass both stop at an arbitrary large value with a huge SE, so the numbers cannot be compared; FieldClass marks such a coefficient as being at the edge and says it is not meaningful.",
+    "convergence": "Non-convergence in these models is the boundary case above (a zero-part coefficient running to infinity); FieldClass refits from several starts (BFGS, then Nelder-Mead) and flags the boundary.",
+    "ci_df": "Wald z tests and likelihood-ratio tests; no residual degrees of freedom are used."
    },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -1774,7 +1762,7 @@
    ],
    "cases": [
     "^mm_lmm_",
-    "^mm_x_(singular|unbal|threegroups)",
+    "^mm_x_(singular|unbal|threegroups|constant)",
     "^c42_rs_fish"
    ],
    "reference": "lme4::lmer(); lmerTest (Satterthwaite); performance::r2_nakagawa()",
@@ -1802,7 +1790,6 @@
     "ties": "Ordinary data."
    },
    "edges_open": {
-    "zeros_constant": "no case yet",
     "convergence": "no case yet"
    },
    "no_reference": null,
@@ -1832,6 +1819,7 @@
    ],
    "cases": [
     "^mm_glmm_",
+    "^mm_x_glmm_",
     "^c42_rs_bird"
    ],
    "reference": "glmmTMB::glmmTMB() (Laplace); lme4::glmer(nAGQ = 10)",
@@ -1855,14 +1843,12 @@
    ],
    "edges_not_applicable": {
     "missing": "Rows with a missing value are left out.",
-    "ties": "Ordinary data."
+    "ties": "Ordinary data.",
+    "ci_df": "GLMM coefficients use Wald z tests (as glmmTMB and lme4::glmer); no denominator degrees of freedom are used."
    },
    "edges_open": {
-    "unbalanced": "no case yet",
     "singular": "no case yet",
-    "convergence": "no case yet",
-    "small": "no case yet",
-    "ci_df": "no case yet"
+    "convergence": "no case yet"
    },
    "no_reference": null,
    "notes": null,
@@ -3074,9 +3060,7 @@
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "ci_df": "No intervals."
    },
-   "edges_open": {
-    "zeros_constant": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],

@@ -20,7 +20,7 @@ function mmRsSummary(M,theta,s){const S=mmRsSigma(theta,s),sd0=Math.sqrt(S[0][0]
 function mmBlups(D,theta,u,scale){if(!D.rs)return mmBlupsBase(D,theta,u,scale);const m=D.groups[0].m,[t0,t1,t2]=theta,b0=[],b1=[];for(let l=0;l<m;l++){b0.push(scale*t0*u[2*l]);b1.push(scale*(t1*u[2*l]+t2*u[2*l+1]))}return [b0,b1]}
 function mmCondSD(D,theta,H,scale){if(!D.rs)return mmCondSDBase(D,theta,H,scale);const m=D.groups[0].m,[t0,t1,t2]=theta,s0=[],s1=[];for(let l=0;l<m;l++){const [a,b,c]=H.blockInv(l);/* Λ inv(A) Λ' */const v00=t0*t0*a,v11=t1*t1*a+2*t1*t2*b+t2*t2*c;s0.push(scale*Math.sqrt(v00));s1.push(scale*Math.sqrt(v11))}return [s0,s1]}
 /* ---- LMM ---- */
-function mmFitLMM(D,reml=true){if(!D.rs)return mmFitLMMBase(D,reml);mmPrep(D);const th=t=>[Math.abs(t[0]),t[1],Math.abs(t[2])],obj=t=>{const r=mmLmmCore(D,th(t),reml);return r?r.dev:1e300};
+function mmFitLMM(D,reml=true){if(D.y&&D.y.length>1&&D.y.every(v=>v===D.y[0]))return {error:'Every response value is the same, so there is no variation to model.'};if(!D.rs)return mmFitLMMBase(D,reml);mmPrep(D);const th=t=>[Math.abs(t[0]),t[1],Math.abs(t[2])],obj=t=>{const r=mmLmmCore(D,th(t),reml);return r?r.dev:1e300};
  let best=null;[[1,0,1],[0.3,0,0.3],[3,0,3],[1,0.5,0.5],[1,-0.5,0.5]].forEach(s=>{const r=mmNelderMead(obj,s);if(!best||r.f<best.f-1e-9)best=r});best=mmNelderMead(obj,best.x);best=mmNelderMead(obj,best.x);
  let theta=th(best.x);[0,2].forEach(i=>{if(theta[i]<1e-4){const z=theta.slice();z[i]=0;if(i===0)z[1]=0;if(obj(z)<=best.f+1e-8)theta=z}});
  const r=mmLmmCore(D,theta,reml),sig2=r.sigma2,s=Math.sqrt(sig2),vcovU=mmInvSPD(r.XtX).map(row=>row.map(v=>v*sig2));

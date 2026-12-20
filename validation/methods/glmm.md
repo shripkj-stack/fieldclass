@@ -28,6 +28,8 @@ Laplace approximation (exact, as glmmTMB) or adaptive Gauss–Hermite quadrature
 | `mm_glmm_poisson` | Poisson GLMM, two random intercepts: grouse ticks | 13 | glmmTMB::glmmTMB(family = poisson); likelihood-ratio test for YEAR; Pearson dispersion ratio |
 | `mm_glmm_nbinom` | Negative binomial (NB2) GLMM: grouse ticks | 11 | glmmTMB::glmmTMB(family = nbinom2) |
 | `c42_rs_bird_bin` | Binomial GLMM (1 + Temp | Site), Laplace | 8 | glmmTMB (Laplace) |
+| `mm_x_glmm_unbal` | Poisson GLMM with sites of 2 to 25 counts | 5 | glmmTMB::glmmTMB(family = poisson) (Laplace) |
+| `mm_x_glmm_small` | Binomial GLMM from 4 groups of 4 (16 binomial counts) | 5 | glmmTMB::glmmTMB(family = binomial) (Laplace) |
 
 ## Hard cases
 
@@ -36,11 +38,11 @@ Laplace approximation (exact, as glmmTMB) or adaptive Gauss–Hermite quadrature
 | Missing values: blanks and NA are left out the way the page does it | — n/a | Rows with a missing value are left out. |
 | Tied values | — n/a | Ordinary data. |
 | Zeros, empty categories or constant data | ✅ covered | `c42_rs_bird_bin` |
-| The smallest sample the method allows | ⬜ open | no case yet |
-| Very unequal group sizes | ⬜ open | no case yet |
+| The smallest sample the method allows | ✅ covered | `mm_x_glmm_small` |
+| Very unequal group sizes | ✅ covered | `mm_x_glmm_unbal` |
 | A parameter at its boundary (singular fit, variance 0) | ⬜ open | no case yet |
 | An iterative fit that cannot converge or has no finite estimate | ⬜ open | no case yet |
-| Confidence intervals and their degrees of freedom | ⬜ open | no case yet |
+| Confidence intervals and their degrees of freedom | — n/a | GLMM coefficients use Wald z tests (as glmmTMB and lme4::glmer); no denominator degrees of freedom are used. |
 
 ## Methodological validation (design scenarios)
 

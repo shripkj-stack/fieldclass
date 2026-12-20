@@ -2,7 +2,7 @@
 
 *Generated from `validation/methods.json` by `python tools/methods.py`; checked on every change.*
 
-70 methods · 420 R reference cases · 70 on the engine contract · hard cases: 214 covered, 58 open · 0 of 70 reviewed.
+70 methods · 435 R reference cases · 70 on the engine contract · hard cases: 230 covered, 38 open · 0 of 70 reviewed.
 
 Each method has a card with its mathematical specification, R reference implementation, assumptions, reference cases, hard cases, design scenarios, plausibility checks and review status.
 
@@ -17,10 +17,10 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Log choice ratio (choice experiments)](methods/effect-size-choice.md) | 1 | ✅ | — | — | — | — | — | — | — | — | awaiting review |
 | [Fixed- and random-effects meta-analysis (inverse variance, DerSimonian–Laird, REML, Knapp–Hartung, prediction interval)](methods/meta-random-effects.md) | 16 | ✅ | — | — | ✅ | ✅ | — | ✅ | ⬜ | ✅ | awaiting review |
 | [Leave-one-out and subgroup analysis](methods/meta-sensitivity.md) | 3 | ✅ | — | — | — | — | — | — | — | ✅ | awaiting review |
-| [Meta-regression (continuous and categorical moderators)](methods/meta-regression.md) | 7 | ✅ | — | — | ⬜ | ✅ | — | ✅ | ⬜ | ✅ | awaiting review |
-| [Egger's regression test](methods/publication-bias-egger.md) | 5 | ✅ | — | — | ⬜ | ✅ | — | ⬜ | ⬜ | ✅ | awaiting review |
-| [Trim-and-fill](methods/publication-bias-trimfill.md) | 5 | ✅ | — | ⬜ | ⬜ | ⬜ | — | ⬜ | ⬜ | ✅ | awaiting review |
-| [Three-level (multilevel) meta-analysis](methods/meta-multilevel.md) | 5 | ✅ | — | — | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | ✅ | awaiting review |
+| [Meta-regression (continuous and categorical moderators)](methods/meta-regression.md) | 8 | ✅ | — | — | ✅ | ✅ | — | ✅ | ⬜ | ✅ | awaiting review |
+| [Egger's regression test](methods/publication-bias-egger.md) | 6 | ✅ | — | — | ✅ | ✅ | — | ✅ | ⬜ | ✅ | awaiting review |
+| [Trim-and-fill](methods/publication-bias-trimfill.md) | 8 | ✅ | — | ✅ | ✅ | ✅ | — | ⬜ | ⬜ | ✅ | awaiting review |
+| [Three-level (multilevel) meta-analysis](methods/meta-multilevel.md) | 7 | ✅ | — | — | ⬜ | ✅ | ✅ | ✅ | ⬜ | ✅ | awaiting review |
 | [Agreement between two screeners (Cohen's κ, PABAK, Gwet's AC1)](methods/screening-agreement.md) | 6 | ✅ | ✅ | — | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [Descriptive statistics (mean, SD, quantiles, CI of the mean, CV, IQR, skewness)](methods/descriptive.md) | 7 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [Two-sample t-test (Student and Welch) with effect sizes](methods/t-test-two-sample.md) | 10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
@@ -44,10 +44,10 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Kolmogorov–Smirnov test against the uniform distribution](methods/ks-uniform.md) | 2 | ✅ | — | — | — | ✅ | — | — | — | — | awaiting review |
 | [Linear models: two-way ANOVA, ANCOVA, Type II and III tests, estimated marginal means](methods/linear-models.md) | 8 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
 | [Generalised linear models (Poisson, negative binomial, binomial; offsets)](methods/glm.md) | 13 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | awaiting review |
-| [Zero-inflated and hurdle count models (ZIP, ZINB, hurdle Poisson and NB)](methods/zero-inflated-hurdle.md) | 8 | ✅ | ⬜ | ⬜ | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | awaiting review |
+| [Zero-inflated and hurdle count models (ZIP, ZINB, hurdle Poisson and NB)](methods/zero-inflated-hurdle.md) | 12 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | awaiting review |
 | [Power and sample size (t-tests, one-way ANOVA, proportions, correlation)](methods/power.md) | 12 | ✅ | — | — | — | ✅ | — | — | — | — | awaiting review |
-| [Linear mixed models (REML/ML, Satterthwaite df, R², crossed and nested random effects, random slopes)](methods/lmm.md) | 8 | ✅ | — | — | ⬜ | ✅ | ✅ | ✅ | ⬜ | ✅ | awaiting review |
-| [Generalised linear mixed models (binomial, Poisson, negative binomial; Laplace and adaptive quadrature)](methods/glmm.md) | 4 | ✅ | — | — | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | awaiting review |
+| [Linear mixed models (REML/ML, Satterthwaite df, R², crossed and nested random effects, random slopes)](methods/lmm.md) | 9 | ✅ | — | — | ✅ | ✅ | ✅ | ✅ | ⬜ | ✅ | awaiting review |
+| [Generalised linear mixed models (binomial, Poisson, negative binomial; Laplace and adaptive quadrature)](methods/glmm.md) | 6 | ✅ | — | — | ✅ | ✅ | ✅ | ⬜ | ⬜ | — | awaiting review |
 | [Model selection by AIC and AICc](methods/model-selection.md) | 2 | ✅ | — | — | — | — | — | — | — | — | awaiting review |
 | [Simulated (DHARMa-style) residual checks for mixed models](methods/mm-residual-simulation.md) | 0 | ✅ | — | — | — | — | — | — | — | — | awaiting review |
 | [Statistics behind the charts (histogram bins, kernel density, Q–Q, regression band, correlation matrix, summaries, scaling, clustering, axis ticks)](methods/dataviz.md) | 22 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
@@ -73,7 +73,7 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Dissimilarities, clustering and ordination (PCoA, PCA, NMDS, envfit)](methods/multivariate-ordination.md) | 7 | ✅ | — | — | ⬜ | ⬜ | — | ⬜ | ✅ | — | awaiting review |
 | [PERMANOVA, ANOSIM and PERMDISP](methods/multivariate-groups.md) | 2 | ✅ | — | — | ⬜ | ⬜ | ⬜ | — | — | — | awaiting review |
 | [Mantel test](methods/mantel.md) | 5 | ✅ | — | ✅ | ✅ | ✅ | — | — | — | — | awaiting review |
-| [Indicator species (IndVal) and SIMPER](methods/indicator-species.md) | 5 | ✅ | — | ✅ | ⬜ | ✅ | ✅ | — | — | — | awaiting review |
+| [Indicator species (IndVal) and SIMPER](methods/indicator-species.md) | 6 | ✅ | — | ✅ | ✅ | ✅ | ✅ | — | — | — | awaiting review |
 | [Constrained ordination (CCA, RDA)](methods/constrained-ordination.md) | 4 | ✅ | — | — | ⬜ | ⬜ | — | ⬜ | — | — | awaiting review |
 | [Beta-diversity partitioning (turnover and nestedness)](methods/beta-partitioning.md) | 5 | ✅ | — | — | ✅ | ✅ | — | — | — | — | awaiting review |
 | [Dose–response (probit/logit, LC/LD values, Abbott correction, Finney heterogeneity)](methods/dose-response.md) | 8 | ✅ | ✅ | — | ✅ | ✅ | ✅ | — | ✅ | ✅ | awaiting review |
