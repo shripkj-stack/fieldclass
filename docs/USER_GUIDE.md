@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.65)
+# FieldClass — User guide (version 1.66)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -148,7 +148,7 @@ FieldClass brings what a biologist needs, from data sheet to published result, i
 | | |
 |---|---|
 | 🔒 **Private by design** | Runs offline from one file, with no account and no upload. Unpublished data, student records and drafts never leave your computer. |
-| ✅ **Checked against R** | 1705 of 1705 reference values agree with R, including 62 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
+| ✅ **Checked against R** | 2222 of 2222 reference values agree with R, including 183 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
 | 🔁 **Repeatable in R** | Every analysis exports an R script that re-runs it and prints MATCH or DIFFERS for each value, so a reviewer can check your numbers. |
 | 📝 **Writes your methods** | Each result comes with a methods paragraph that names the test, its settings and the references to cite. |
 | 🧭 **Helps you choose** | The test guide asks about your design, checks the assumptions and explains why it recommends a test. |
@@ -168,6 +168,9 @@ Correct arithmetic is only part of a trustworthy result. FieldClass also guards 
 | A result that cannot be true | 20 plausibility checks flag results that are computed correctly but unlikely to be true: a length–weight exponent outside the usual range, an LC50 extrapolated beyond the tested doses, a survival estimate stuck at its boundary, or a pooled ratio on the wrong scale. |
 | A methods section that leaves things out | The methods text records the test, its options, the software and the references. |
 | A result computed on data that later changed | The Analysis history marks it “changed since”, and 📂 Data as used opens the data exactly as analysed. |
+| Many tests, one of them “significant” | When several tests have been run on the same dataset version, the result says how many and what that does to the chance of a false positive, and offers Holm or Benjamini–Hochberg adjusted p-values for the methods text. |
+| Measurements from one pond treated as independent | The test guide asks what was treated or sampled independently and warns of pseudoreplication, pointing to a mixed model or to averaging per unit. |
+| A method trusted further than it has been checked | Every result shows how far its method has been checked (level 1–5, from implemented to independently reviewed) and links to the method card. |
 | A history quietly edited to hide an analysis | Every record and deletion is sealed in a tamper-evident log; changes made outside FieldClass are shown, and an earlier export can be checked against today’s history. |
 | A review that cannot be checked | Two-reviewer screening, PRISMA 2020 counts that include duplicates, risk of bias, GRADE and one exportable review package. |
 
@@ -330,7 +333,7 @@ Every test card has a **Use example data** button that fills in a small biology 
 The **🧭 Which test should I use?** card at the top of the Statistics Lab asks what you want to find out and about your design, then checks your data and recommends a test. 
 
 1. **What do you want to find out?** — compare groups, a relationship between two measurements, an association in a table, observed counts vs an expected ratio, several predictors, diversity, or combining studies. 
-2. **About your data** — the type of outcome (measurement, score, count, yes/no), the number of groups, and whether the groups contain *different individuals*, *the same individuals* (paired/repeated), or *several measurements per individual or site*. The last case is pseudoreplication; the guide sends you to mixed models. 
+2. **About your data** — the type of outcome (measurement, score, count, yes/no), the number of groups, and whether the groups contain *different individuals*, *the same individuals* (paired/repeated), or *several measurements per individual or site*. The last case is pseudoreplication; the guide sends you to mixed models.  Then it asks **what was given the treatment, or sampled independently** (from version 1.66): each individual, or a larger unit such as a pond, cage, plot or plant. If several values come from each unit, it warns of **likely pseudoreplication** and offers **Use a mixed model instead**; **Not sure** explains the experimental unit.
 3. **Check your data** — paste values or choose a dataset, then **Check data & recommend**. You get Shapiro–Wilk normality tests per group, skewness, outliers, the Brown–Forsythe test of equal spread, normal Q–Q plots, or expected counts for tables. 
 4. The **Recommended** box names the test with its reasons and alternatives. **▶ Run** opens the test with your data filled in.
 
@@ -339,6 +342,8 @@ The **🧭 Which test should I use?** card at the top of the Statistics Lab asks
 
 
 Each test card also has a **🧭 Which test?** button that sends its data to the guide. 
+
+> **Under every result (from version 1.66).** A row of buttons shows **how far each method used has been checked**: level 1 *Implemented*, 2 *Benchmarked* (agrees with R), 3 *Hard cases complete* (missing values, ties, tiny samples and other hard cases checked or shown not to apply), 4 *Design checked* (the test guide recommends it for the right designs and its plausibility checks are tested) and 5 *Independently reviewed*. Only levels 4 and 5 are shown in green; click a button for the method card. When **several tests have been run on the same dataset version**, a note says how many and how likely at least one false positive is (with 8 tests at α = 0.05, up to 34%), and **Show adjusted p-values** gives Holm and Benjamini–Hochberg values, as R’s `p.adjust()`, which one click adds to the methods text.
 
 ### The tests         
 
@@ -589,7 +594,7 @@ Most tools accept pasted data (**Use example data** fills in an example and show
 | Resource selection & niche | use vs availability (Neu, Manly, Ivlev), niche breadth and overlap |
 | Spatial dispersion | random, clumped or regular pattern from quadrat counts |
 | IVI & plotless | Importance Value Index (quadrats); point-centred quarter method |
-| Lab calculators | molarity, dilution, serial dilution, centrifuge RPM ⇄ RCF, Hardy–Weinberg test |
+| Lab calculators | molarity, dilution, serial dilution, percentage solutions (w/v, v/v, w/w), pH and buffers (Henderson–Hasselbalch), dissolved-oxygen saturation, centrifuge RPM ⇄ RCF, Hardy–Weinberg test; impossible inputs (a final concentration above the stock, a v/v solution above 100%, a temperature below absolute zero) are refused |
 | Units & coordinates | unit conversion (also whole columns), molar ⇄ mass concentration, coordinates and distances between sites |
 
 
@@ -683,7 +688,7 @@ When the data came from a Data Laboratory dataset — through the dataset settin
 
 ### Statistical validation
 
-The **Statistical Validation** page compares FieldClass with values computed in R for 335 reference cases (1705 values, all modules, including 62 hard cases such as missing values, ties, tiny samples and singular fits). Below the results, the **Method registry** lists the 70 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it and which plausibility checks it has. Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
+The **Statistical Validation** page compares FieldClass with values computed in R for 456 reference cases (2222 values, all modules, including 183 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 70 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
 
 ### Citing FieldClass
 

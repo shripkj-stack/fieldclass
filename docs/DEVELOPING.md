@@ -141,6 +141,30 @@ Used for mixed models (fit, term tests, model selection, random slopes), iNEXT b
 permutation tests. To move another slow step, replace `fcRun(...)` with `await fcRunAsync(...)` in an async
 function and handle `e.stopped`.
 
+### Status ladder, multiple testing and the experimental unit (v1.66)
+
+`tools/methods.py` computes each method's level on the status ladder (1 implemented → 5 independently reviewed; see
+`validation/README.md`) and writes it, with what is missing for the next level, into the cards, `METHODS.md` and the
+app's copy (`FC_METHODS.methods[i].level`, `.next`; `FC_METHODS.levels`). Under every result, `rxAttach` adds
+`fcResultStatusHTML(kind)` (`src/js/platform/1127-result-status.js`): a button per method the analysis ran
+(`fcLevelBadge`, green only from level 4; `fcOpenMethodCard` opens the card on the validation page), and, when two or
+more analyses with a p-value used the same dataset version, the multiple-testing note. Its pure part is
+`engine/1126-multiple-testing.js`: `fcPAdjust` (Holm, BH, as `p.adjust`), `fcFamilyError`, `fcRecordP` (an analysis's
+main p-value: its first check labelled as a p-value that is not an assumption test) and `fcTestsOnSameData`.
+`rxSet` keeps the analysis record on the spec as a non-enumerable `_rec`. The test guide's experimental-unit question
+(`unit`: same, cluster, unsure) is decided by `fcUnitApplies` and `fcUnitNote` in the guide's engine file.
+
+### Hard cases without the R package (v1.66)
+
+The machine that writes `fieldclass_reference_edge.json` may lack a CRAN package. Then write the case from the
+published formula in base R, say so in its `source`, and check the formula first against a case of the main script
+that the real package computed (`mainref`, read from `fieldclass_reference.json`, with `stopifnot`), as the edge script
+does for PERMANOVA, ANOSIM, PERMDISP, RDA, `specpool` and Watson–Williams. CI regenerates with the real packages
+and compares (`tools/compare_refs.py`). After a new case: `cp validation/*.R validation/fieldclass_reference.json
+/tmp/ref/`, run `Rscript fieldclass_reference_edge.R` there, copy the JSON back, `python3 tools/build.py --sync`,
+`python3 tools/datasets.py` and `python3 tools/methods.py`. A kind of hard case that does not apply goes in the
+method's `edges_not_applicable` with the reason.
+
 ## The workspace
 
 `src/js/platform/engine/000a-workspace-schema.js` lists **every kind of record** FieldClass keeps (`FC_WORKSPACE`): its
@@ -212,11 +236,12 @@ request, as three jobs — source checks and validation, the feature tests in Ch
 Firefox and WebKit (Safari's engine); the feature tests' reports (with a screenshot and a trace of any failure) are kept
 as downloads on the workflow run.
 
-- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`, `tests/review.mjs`, `tests/engine_contract.mjs`) checks the source
+- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`, `tests/review.mjs`, `tests/engine_contract.mjs`, `analysis_records.mjs`, `workspace_parts.mjs`, `analysis_log.mjs`, and from 1.66 `multiple_testing.mjs`, `design_prompts.mjs`, `lab_calculators.mjs`) checks the source
   rules — one definition per function, separate engines, colour tokens, third-party records, one way into each method
   on the engine contract — runs the R validation in Node from the engine files alone (main and hard cases), runs the
   plausibility rules on their examples, checks the review-reproducibility calculations, and runs every method on the
-  engine contract on its reference cases.
+  engine contract on its reference cases; it also checks the multiple-testing adjustment against R's `p.adjust()`, the
+  experimental-unit prompts for every design scenario, and the laboratory calculators on hand-calculated cases.
 - **`python tools/methods.py --check`** and **`python tools/datasets.py --check`**: the method registry is complete and
   its cards, the app's copy and the test datasets are up to date.
 - **`npm run validate`** (`tests/run_validation.mjs`) runs every R reference case inside the app, opens every page
@@ -246,6 +271,8 @@ as downloads on the workflow run.
 | `storage.spec.mjs` | the workspace is kept in parts and a save writes only what changed; a workspace from 1.64 is upgraded with a safety copy; a damaged part is reported and kept |
 | `worker.spec.mjs` | the worker gives the same results as the page, keeps the page responsive, can be stopped and falls back to the page; a mixed model fitted from the page runs there |
 | `analysis-history.spec.mjs` | an analysis is kept with its methods, data, dataset version and R script; a change to the data is shown, the data as used can be opened again, and the history survives a reload; the log shows deletions, finds changes made outside FieldClass and checks an earlier export |
+| `result-status.spec.mjs` | under a result, the status of each method it ran (level, green only from 4) links to the method card; several tests on one dataset version bring the multiple-testing note, adjusted p-values and a methods-text sentence; the test guide asks for the experimental unit and warns of pseudoreplication |
+| `lab-calculators.spec.mjs` | percentage solutions, buffer recipe and dissolved-oxygen saturation give hand-checked answers; a dilution above the stock and a temperature outside 0–40 °C are refused |
 | `engine-contract.spec.mjs` | the Statistics Lab page, its R script and the R validation reach a method through the same `fcRun` call; the method registry marks exactly the methods on the contract |
 | `review.spec.mjs` | review reproducibility: provenance of imports, likely duplicates and PRISMA counts, the change log, conflict resolution, versioned extraction, risk of bias, GRADE, the reproducibility package (checksums, restore) and HTML injection on every tab |
 | `examples.spec.mjs` | every *Use example* gives its frozen result (`tests/golden/examples.json`, Chromium only); with `FC_RSCRIPTS=<folder>` it also saves every R script offered |
