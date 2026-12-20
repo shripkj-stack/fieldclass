@@ -2,7 +2,7 @@
 /* Computation from 010-v1-48-two-reviewer-screening-with-agreement-statistics.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* agreement between two raters on nominal categories. Cohen's kappa with the large-sample variance of Fleiss, Cohen & Everitt (1969),
    exactly as psych::cohen.kappa (CI = kappa ± 1.96 SE, clipped to [-1, 1]); PABAK (Byrt et al. 1993); Gwet's AC1 (Gwet 2008). */
-function scAgreement(a,b){const n=a.length;if(!n||n!==b.length)return {error:'No records were screened by both reviewers.'};
+function scAgreement(a,b){if(a.length!==b.length)return {error:'No records were screened by both reviewers.'};/* v1.66: a record without a decision from both reviewers is left out (complete pairs only) */const blank=v=>v==null||/^\s*(|NA|N\/A)\s*$/i.test(String(v)),keep=a.map((v,i)=>!blank(v)&&!blank(b[i])),dropped=keep.filter(k=>!k).length;if(dropped){const R=scAgreement(a.filter((_,i)=>keep[i]),b.filter((_,i)=>keep[i]));return R.error?R:{...R,dropped}}const n=a.length;if(!n)return {error:'No records were screened by both reviewers.'};
  const labels=[...new Set([...a,...b].map(String))].sort(),q=labels.length,ix=new Map(labels.map((l,i)=>[l,i])),cnt=labels.map(()=>labels.map(()=>0));
  a.forEach((x,i)=>cnt[ix.get(String(x))][ix.get(String(b[i]))]++);
  const x=cnt.map(r=>r.map(v=>v/n)),rs=x.map(r=>r.reduce((s,v)=>s+v,0)),cs=labels.map((_,j)=>x.reduce((s,r)=>s+r[j],0));

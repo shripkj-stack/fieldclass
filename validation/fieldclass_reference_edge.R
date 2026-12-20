@@ -463,6 +463,54 @@ for (g in list(c(1, 1, 1), c(2, 0, 1))) { n <- sum(g); p <- (2 * g[1] + g[2]) / 
       list(p = p, chi = chi, pchi = pchisq(chi, 1, lower.tail = FALSE), pExact = hwe_exact(g[1], g[2], g[3]), Fis = 1 - (g[2] / n) / (2 * p * (1 - p))),
       "Wigginton et al. (2005) exact test; chi-square", c("small")) }
 
+## ---------------- Screening agreement, effect sizes ----------------
+suppressPackageStartupMessages(library(psych))
+KA <- "Research Hub: screening agreement"
+ka_ref <- function(a, b) { ck <- cohen.kappa(cbind(a, b)); q <- length(unique(c(a, b))); p <- table(factor(a, sort(unique(c(a, b)))), factor(b, sort(unique(c(a, b))))) / length(a)
+  po <- sum(diag(p)); pk <- (rowSums(p) + colSums(p)) / 2; pe <- sum(pk * (1 - pk)) / (q - 1)
+  list(n = length(a), po = po, kappa = ck$kappa, se = sqrt(ck$var.kappa), lo = ck$confid[1, 1], hi = ck$confid[1, 3], pabak = (q * po - 1) / (q - 1), ac1 = (po - pe) / (1 - pe)) }
+ka_a <- c(rep("Exclude", 30), rep("Include", 12), "", "Include", "Exclude"); ka_b <- c(rep("Exclude", 27), rep("Include", 3), rep("Include", 9), rep("Exclude", 3), "Include", "", "Exclude")
+okk <- ka_a != "" & ka_b != ""
+add("ka_missing", KA, "Agreement when some records lack one reviewer's decision (complete pairs only)", list(a = ka_a, b = ka_b), ka_ref(ka_a[okk], ka_b[okk]),
+    "psych::cohen.kappa on records screened by both; PABAK and AC1 in base R", c("missing"))
+ka_s <- c("Include", "Exclude", "Exclude", "Include", "Exclude", "Exclude", "Include", "Exclude"); kb_s <- c("Include", "Exclude", "Include", "Include", "Exclude", "Exclude", "Exclude", "Exclude")
+add("ka_small", KA, "Agreement from 8 records", list(a = ka_s, b = kb_s), ka_ref(ka_s, kb_s), "psych::cohen.kappa; PABAK and AC1 in base R", c("small"))
+st2 <- list(list(study = "S1", m1 = 12.1, sd1 = 2.0, n1 = 2, m0 = 10.4, sd0 = 1.5, n0 = 2), list(study = "S2", m1 = 8.3, sd1 = 1.2, n1 = 3, m0 = 9.0, sd0 = 0.9, n0 = 2))
+es2 <- escalc("SMD", m1i = sapply(st2, `[[`, "m1"), sd1i = sapply(st2, `[[`, "sd1"), n1i = sapply(st2, `[[`, "n1"), m2i = sapply(st2, `[[`, "m0"), sd2i = sapply(st2, `[[`, "sd0"), n2i = sapply(st2, `[[`, "n0"))
+add("es_small_smd", "Meta-analysis: effect sizes", "Hedges' g from studies with 2 and 3 animals per group (exact small-sample correction)", list(measure = "SMD", studies = st2),
+    list(yi = num(es2$yi), vi = num(es2$vi)), 'metafor::escalc(measure = "SMD")', c("small"))
+## ---------------- Linear models and GLMs ----------------
+suppressPackageStartupMessages({ library(emmeans); library(car) }); emm_options(msg.interaction = FALSE)
+GLM2 <- "Statistics Lab: linear models & GLMs"; CTG <- glm.control(epsilon = 1e-14, maxit = 200)
+glm_case <- function(id, label, d, fo, fam, terms, edge, emm = NULL, facs = character(0), nums = character(0), type = 2, y = "y") {
+  m <- if (fam == "gaussian") lm(fo, data = d) else glm(fo, family = get(fam)(), data = d, control = CTG)
+  a <- Anova(m, type = 2); st <- if (fam == "gaussian") a$`F value` else a$`LR Chisq`; pv <- a[[grep("^Pr", names(a))[1]]]; ok <- !is.na(st)
+  ref <- list(gl_coef = unname(coef(m)), gl_se = unname(sqrt(diag(vcov(m)))), gl_aic = AIC(m), gl_stat = st[ok], gl_p = pv[ok])
+  if (!is.null(emm)) { em <- emmeans(m, emm); e <- summary(em); pr <- summary(pairs(em, adjust = "tukey")); ref$gl_emm <- e$emmean; ref$gl_emmse <- e$SE; ref$gl_pairp <- pr$p.value }
+  add(id, GLM2, label, list(kind = "glm", y = d[[y]], fam = fam, link = "log", type = type, terms = terms, emm = if (is.null(emm)) "" else emm,
+      factors = setNames(lapply(facs, function(f) as.character(d[[f]])), facs), nums = setNames(lapply(nums, function(v) d[[v]]), nums)), ref,
+      paste("R", if (fam == "gaussian") "lm" else "glm", "+ car::Anova", if (!is.null(emm)) "+ emmeans (Tukey)" else "", "(rows with NA left out by na.omit)"), edge) }
+set.seed(2166)
+d1 <- data.frame(A = rep(c("a1", "a2", "a3"), each = 8), x = round(runif(24, 1, 10), 1)); d1$y <- round(4 + (d1$A == "a2") * 1.5 + (d1$A == "a3") * 2.6 + 0.3 * d1$x + rnorm(24, 0, 1), 2)
+d1$y[c(4, 15)] <- NA; d1$x[20] <- NA
+glm_case("c40_glm_lm_missing", "ANCOVA with missing values in the response and the covariate (complete rows only)", d1, y ~ A + x, "gaussian", list("A", "x"), c("missing"), emm = "A", facs = "A", nums = "x")
+d2 <- data.frame(A = rep(c("a1", "a2", "a3"), each = 8), x = rep(c(1, 1, 2, 2, 2, 3, 3, 3), 3)); d2$y <- round(3 + (d2$A == "a3") * 1.8 + 0.7 * d2$x + rnorm(24, 0, 0.8), 1)
+glm_case("c40_glm_lm_ties", "ANCOVA whose covariate takes only 3 values and whose response has ties", d2, y ~ A + x, "gaussian", list("A", "x"), c("ties"), emm = "A", facs = "A", nums = "x")
+d3 <- data.frame(A = rep(c("a1", "a2", "a3"), each = 2), y = c(5.1, 5.9, 7.4, 6.8, 9.0, 8.1))
+glm_case("c40_glm_lm_small", "One-way linear model with 2 observations per group (3 residual df; Tukey on 3 df)", d3, y ~ A, "gaussian", list("A"), c("small", "ci_df"), emm = "A", facs = "A")
+add("c40_glm_lm_constant", GLM2, "Linear model when every response value is the same: no residual variation, no test", list(kind = "glm", y = rep(4.2, 9), fam = "gaussian", link = "log", type = 2,
+    terms = list("A"), emm = "", factors = list(A = rep(c("a1", "a2", "a3"), each = 3)), nums = setNames(list(), character(0))), setNames(list(), character(0)),
+    "car::Anova(lm()): F = 0/0 (residual sum of squares 0)", c("zeros_constant"), expect = "error")
+d5 <- data.frame(A = rep(c("a1", "a2"), each = 15), x = round(runif(30, 0, 5), 1)); d5$y <- rpois(30, exp(0.4 + 0.5 * (d5$A == "a2") + 0.2 * d5$x)); d5$y[c(3, 22)] <- NA
+glm_case("c40_glm_pois_missing", "Poisson GLM with missing counts (complete rows only)", d5, y ~ A + x, "poisson", list("A", "x"), c("missing"), emm = "A", facs = "A", nums = "x")
+d6 <- data.frame(A = rep(c("a1", "a2", "a3"), c(2, 3, 25)), x = round(runif(30, 0, 5), 1)); d6$y <- rpois(30, exp(0.8 + 0.3 * (d6$A == "a3") + 0.1 * d6$x))
+glm_case("c40_glm_pois_unbal", "Poisson GLM with very unbalanced groups (2, 3 and 25)", d6, y ~ A + x, "poisson", list("A", "x"), c("unbalanced"), emm = "A", facs = "A", nums = "x")
+d7 <- data.frame(x = c(1, 1, 2, 2, 3, 3, 3, 4)); d7$y <- c(0, 1, 1, 2, 3, 2, 4, 6)
+glm_case("c40_glm_pois_small", "Poisson GLM from 8 counts with a tied covariate", d7, y ~ x, "poisson", list("x"), c("small", "ties"), nums = "x")
+add("c40_glm_aliased", GLM2, "GLM whose two covariates carry the same information (x2 = 2 x1): the coefficients are not identifiable",
+    list(kind = "glm", y = c(2, 3, 1, 5, 4, 6, 7, 5, 9, 8), fam = "poisson", link = "log", type = 2, terms = list("x1", "x2"), emm = "", factors = setNames(list(), character(0)),
+         nums = list(x1 = 1:10, x2 = 2 * (1:10))), setNames(list(), character(0)), "R glm() reports an NA coefficient (aliased)", c("singular"), expect = "error")
+
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), "fieldclass_reference_edge.json")

@@ -254,10 +254,10 @@
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "ties": "Means and SDs have no ranks.",
     "zeros_constant": "A zero SD is accepted by the formulas; a zero mean is refused for the log response ratio.",
-    "ci_df": "An effect size and its variance; intervals come from the models."
+    "ci_df": "An effect size and its variance; intervals come from the models.",
+    "missing": "A study with a missing mean, SD or n is refused with a message naming it, rather than dropped silently as escalc() (NA) and rma() would do."
    },
    "edges_open": {
-    "missing": "no case yet",
     "small": "no case yet"
    },
    "no_reference": null,
@@ -647,10 +647,7 @@
     "convergence": "A closed-form calculation: there is no iterative fit that could fail to converge or reach a boundary.",
     "ties": "Decisions are categories; ties do not arise."
    },
-   "edges_open": {
-    "missing": "no case yet",
-    "small": "no case yet"
-   },
+   "edges_open": {},
    "no_reference": null,
    "notes": null,
    "plausibility": [],
@@ -1660,14 +1657,11 @@
      "dispersion ratio reported"
     ]
    ],
-   "edges_not_applicable": {},
+   "edges_not_applicable": {
+    "ci_df": "GLMs other than the Normal one use Wald z and likelihood-ratio chi-square tests, which have no residual degrees of freedom; the Normal case is checked under linear models."
+   },
    "edges_open": {
-    "missing": "no case yet",
-    "ties": "no case yet",
-    "small": "no case yet",
-    "unbalanced": "no case yet",
-    "singular": "no case yet",
-    "ci_df": "no case yet"
+    "singular": "no case yet"
    },
    "no_reference": null,
    "notes": null,

@@ -35,7 +35,7 @@ The SMD uses the exact small-sample correction factor, as escalc; the raw-data r
 
 | Kind | Status | Case or reason |
 |---|---|---|
-| Missing values: blanks and NA are left out the way the page does it | ⬜ open | no case yet |
+| Missing values: blanks and NA are left out the way the page does it | — n/a | A study with a missing mean, SD or n is refused with a message naming it, rather than dropped silently as escalc() (NA) and rma() would do. |
 | Tied values | — n/a | Means and SDs have no ranks. |
 | Zeros, empty categories or constant data | — n/a | A zero SD is accepted by the formulas; a zero mean is refused for the log response ratio. |
 | The smallest sample the method allows | ⬜ open | no case yet |
