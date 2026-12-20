@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 082-v1-43-linear-models-glms-zero-inflated-and-hurdle-count.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.43: Linear models & GLMs — zero-inflated and hurdle count models ===================== */
 const GLM_ZI_FAMS=['zip','zinb','hp','hnb'];
@@ -51,3 +52,4 @@ function c43ValCompute(I){
   else{const a=fcRun('zero-inflated-hurdle',{op:'glmZiFit',kind:'hp',y:y,X:X,Z:Z,off:null,start:[...pf.beta,...hs]}).raw;F=I.model==='hp'?a:fcRun('zero-inflated-hurdle',{op:'glmZiFit',kind:'hnb',y:y,X:X,Z:Z,off:null,start:[...a.beta,...a.gam,lth]}).raw}
   const o={zi_count:F.beta,zi_zero:F.gam,zi_se:[...F.seB,...F.seG],zi_ll:F.ll};if(F.th!==null)o.zi_theta=F.th;return o}
  throw new Error('Unknown v1.43 case')}
+/*fc-engine:end*/

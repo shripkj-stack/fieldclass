@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 037-v1-17-mixed-models-lmm-glmm-computation.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.17 — mixed models (LMM / GLMM): computation ===================== */
 /* Random intercepts for up to two grouping factors (crossed or nested). Formulation and criteria follow
@@ -126,3 +127,4 @@ function mmR2Base(M){/* Nakagawa, Johnson & Schielzeth (2017); as performance::r
 function mmICCBase(M,r2){const vr=r2.vr,vd=r2.vd;return {adjusted:vr/(vr+vd),unadjusted:vr/(vr+vd+r2.vf),per:M.tau.map(t=>t*t/(vr+vd))}}
 function mmOverdisp(M){if(M.family!=='poisson'&&!(M.family==='binomial'&&M.D.trials&&M.D.trials.some(t=>t>1)))return null;const F=MM_FAM[M.family],m=M.D.trials||Array(M.D.n).fill(1);let chi=0;M.mu.forEach((mu,i)=>{chi+=F.pear(M.D.y[i],mu,m[i])**2});const df=M.D.n-M.npar;return {ratio:chi/df,chi,df,p:chiSurvival(chi,df)}}
 function mmDropTerm(spec,termName){const s={...spec,preds:spec.preds.filter(p=>p.name!==termName),inter:spec.inter&&spec.inter.join(':')===termName?null:spec.inter};return s}
+/*fc-engine:end*/

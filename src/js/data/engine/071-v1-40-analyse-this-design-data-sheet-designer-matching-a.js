@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 071-v1-40-analyse-this-design-data-sheet-designer-matching-a.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 function dsRecommend(I){const R=[],groups=I.fac.reduce((p,x)=>p*x.levels.length,1)||1,resp0=I.resp[0];
  const glm=(y,cnt)=>({icon:'📊',t:`${I.fac.length>1?'Two-way / factorial ANOVA':'ANOVA / regression'}${cnt?' for counts (GLM)':''}: ${y}`,why:`${I.fac.map(x=>x.name).join(' and ')||'Your predictors'} as factor${I.fac.length>1?'s':''}${I.fac.length>1?' with their interaction':''}; ${cnt?'a count, so a Poisson or negative binomial GLM':'a measurement, so a linear model'} with adjusted means and Tukey comparisons.`,js:`dsGoGLM(${JSON.stringify(y).replace(/"/g,'&quot;')},${cnt?1:0})`});
@@ -12,3 +13,4 @@ function dsRecommend(I){const R=[],groups=I.fac.reduce((p,x)=>p*x.levels.length,
  if(I.fac.length&&!['bioassay','capture','occur'].includes(I.type))R.push({icon:'🔢',t:'How many replicates do I need?',why:`Power analysis for ${groups} treatment group${groups>1?'s':''} (${I.reps} replicate${I.reps>1?'s':''} planned per group).`,js:`pwFromDesign(${groups},${JSON.stringify(I.title+' — '+groups+' groups, '+I.reps+' replicates planned').replace(/"/g,'&quot;')})`});
  if(!R.length)R.push({icon:'🧭',t:'Which test should I use?',why:'Answer a few questions about the design and data; the guide recommends and opens the test.',js:"go('testguide')"});return R}
 function dsColIdx(d,re){return d?d.columns.findIndex(c=>re.test(c)):-1}
+/*fc-engine:end*/

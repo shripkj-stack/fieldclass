@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 1082-v1-56-data-visualisation-drawing-units-are-points-1-72-i.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.56: Data visualisation — drawing (units are points, 1/72 in, as in the group charts) ===================== */
 const DV_PALS={okabe:['#0072B2','#D55E00','#009E73','#CC79A7','#E69F00','#56B4E9','#000000','#F0E442'],grey:['#252525','#737373','#bdbdbd','#525252','#969696','#d4d4d4','#111111','#a3a3a3']};
@@ -48,3 +49,4 @@ function dvWrap2(s,w,fs){if(dvTextW(s,fs)<=w)return [s];const t=String(s).split(
 function dvFit(s,w,fs){s=String(s);if(dvTextW(s,fs)<=w)return s;let n=Math.max(1,Math.floor(w/(fs*0.56))-1);return s.slice(0,n)+'…'}
 function dvLegendRows(L,maxW,fs){let x=L.title?dvTextW(L.title,fs*0.9)+fs*0.8:0,rows=1;const x0=x;L.items.forEach(it=>{const iw=fs*1.4+dvTextW(it.label,fs*0.9)+fs*0.9;if(x+iw>maxW&&x>x0){rows++;x=x0}x+=iw});return rows}
 function dvFacetCols(k,W,fs){return Math.max(1,Math.min(k,Math.floor(W/(fs*15))||1,k===4?2:3))}
+/*fc-engine:end*/

@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 085-v1-46-video-tutorials.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ---- 4. results in plain words ---- */
 function pEq(p){const s=fmtP(p);return /^[<>]/.test(s)?s:'= '+s}
@@ -14,3 +15,4 @@ function fcPlainCorr(r,p,kind){const dir=r>0?'positive':'negative',str=Math.abs(
  :`In plain words: no significant ${kind} relationship between X and Y (${kind==='rank'?'ρ':'r'} = ${fcNice(r)}, p ${pEq(p)}).`}
 /* ---- v1.45 stage 2: Biology Toolkit tabs in groups; small text, header buttons and phone layout ---- */
 const BIO_GROUPS=[['Species and communities',['diversity','compare','inext','multisite','incidence','mantel']],['Populations and animals',['markrecap','occupancy','population','selection','survival','circular']],['Field, vegetation and laboratory',['dispersion','ivi','doseresp','lab','units']]];
+/*fc-engine:end*/

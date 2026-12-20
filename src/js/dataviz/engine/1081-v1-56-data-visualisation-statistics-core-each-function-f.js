@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 1081-v1-56-data-visualisation-statistics-core-each-function-f.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.56: Data visualisation — statistics core (each function follows the R function named) ===================== */
 /* R: pretty.default(x, n, min.n = n %/% 3, shrink.sml = 0.75, high.u.bias = 1.5, u5.bias = .5 + 1.5*high.u.bias) via R_pretty() */
@@ -80,3 +81,4 @@ function dvValCompute(I,id){
  if(id.startsWith('dv_hclust')){const H=fcRun('dataviz',{op:'dvHclust',D:dvDist(I.M),method:I.method}).raw;return {order:H.order,height:H.height}}
  if(id.startsWith('dv_pretty')){return {at:fcRun('dataviz',{op:'dvPretty',lo:I.lo,up:I.hi,n:I.n}).raw}}
  throw new Error('Unknown data visualisation case '+id)}
+/*fc-engine:end*/

@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 047-v1-36-assumption-checks-and-extra-tests-for-the-which-te.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.36 Assumption checks and extra tests for the "Which test should I use?" guide ===================== */
 /* Shapiro–Wilk W and p-value: Royston (1992, 1995) approximation, algorithm AS R94 (as in R's shapiro.test), n = 3…5000 */
@@ -51,3 +52,4 @@ function tgParseWide(text){const lines=String(text||'').replace(/\r/g,'').split(
  let rows=lines.map(l=>l.split(d).map(x=>x.trim()));let head=null;if(rows[0].slice(1).some(x=>x!==''&&!Number.isFinite(Number(x))))head=rows.shift();const named=rows.every(r=>!Number.isFinite(Number(r[0]))||r[0]==='')||(head&&head.length===rows[0].length&&/^(subjects?|subj|ids?|individuals?|ind|females?|males?|animals?|plots?|sites?|blocks?|units?|pairs?|s|no\.?|#|nr\.?)$/i.test(head[0]||''));
  const ids=rows.map((r,i)=>named?r[0]:'S'+(i+1)),M=rows.map(r=>(named?r.slice(1):r).map(x=>x===''?NaN:Number(x)));const k=Math.max(...M.map(r=>r.length));let cond=head?(head.length===k+1?head.slice(1):head.length===k?head:null):null;if(!cond)cond=Array.from({length:k},(_,i)=>'Condition '+(i+1));
  const bad=M.findIndex(r=>r.length!==k||r.some(v=>!Number.isFinite(v)));if(bad>=0)return {error:`Subject “${ids[bad]}” has missing or non-numeric values; every subject needs a value for every condition.`};return {ids,cond,M}}
+/*fc-engine:end*/

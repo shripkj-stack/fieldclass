@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 073-v1-40-validation-page-added-analyses.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.40: Validation page — added analyses ===================== */
 function c40ValCompute(I){const ar=v=>Array.isArray(v)?v:[v],sc=a=>a.length===1?a[0]:a;switch(I.kind){
@@ -14,3 +15,4 @@ function c40ValCompute(I){const ar=v=>Array.isArray(v)?v:[v],sc=a=>a.length===1?
  case 'ww':{const w=fcRun('circular',{op:'ciWatsonWilliams',groups:ar(I.g).map(g=>ar(g).map(x=>x*Math.PI/180))}).raw;return {ww_F:w.F,ww_p:w.p}}
  case 'mcn':{const r=fcRun('mcnemar',{op:'mcNemar',t:ar(I.t).map(ar)}).raw;return {mc_chi:r.chi,mc_p:r.p,mc_chiU:r.chiU,mc_pU:r.pU,mc_pe:r.pExact}}
  case 'mantel':{const A=ar(I.A).map(ar),B=ar(I.B).map(ar);const t=fcRun('mantel',{op:'mtTest',D1:fcRun('mantel',{op:'mtDist',rows:A,method:I.dA}).raw,D2:fcRun('mantel',{op:'mtDist',rows:B,method:'euclid'}).raw,o:{method:I.method,perm:0}}).raw;return {mt_r:t.r}}}return {}}
+/*fc-engine:end*/

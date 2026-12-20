@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 050-v1-38-fieldclass-excel-writer-data-validation-dropdowns.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.38 FieldClass Excel writer: data validation (dropdowns, limits), input messages, frozen header, styles ===================== */
 const FX_CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
@@ -27,3 +28,4 @@ function fxSheetXML(sh){const rows=sh.rows||[],W=sh.widths||[],CS=sh.colStyles||
  const V=(sh.validations||[]).slice(0,60000);if(V.length)x+=`<dataValidations count="${V.length}">`+V.map(v=>{const t=v.type&&v.type!=='none'?` type="${v.type}"`:'',op=v.op&&v.type!=='list'&&v.type!=='none'?` operator="${v.op}"`:'',cut=(s,n)=>String(s||'').slice(0,n);
   return `<dataValidation${t}${op} allowBlank="1" showInputMessage="1" showErrorMessage="${v.type&&v.type!=='none'?1:0}"${v.type&&v.type!=='none'?` errorStyle="${v.errorStyle||'stop'}" errorTitle="${fxEsc(cut(v.errorTitle||'Value not allowed',32))}" error="${fxEsc(cut(v.error,225))}"`:''} promptTitle="${fxEsc(cut(v.title,32))}" prompt="${fxEsc(cut(v.prompt,255))}" sqref="${v.sqref}">${v.f1!==undefined?`<formula1>${fxEsc(v.f1)}</formula1>`:''}${v.f2!==undefined?`<formula2>${fxEsc(v.f2)}</formula2>`:''}</dataValidation>`}).join('')+'</dataValidations>';
  x+='<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>'+(sh.landscape?'<pageSetup orientation="landscape" paperSize="9"/>':'')+'</worksheet>';return x}
+/*fc-engine:end*/

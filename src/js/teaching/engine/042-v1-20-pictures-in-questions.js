@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 042-v1-20-pictures-in-questions.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.20 — pictures in questions ===================== */
 /* q.image = {src:'data:image/…;base64,…', w, h, caption, size:'s'|'m'|'l'}   q.figure = text note: "picture needed: …" */
@@ -8,3 +9,4 @@ function qimgBytes(src){const i=src.indexOf(',');return Uint8Array.from(atob(src
 function qimgFigureHTML(im,{maxPx=null,print=false}={}){if(!qimgValid(im))return '';const pct=Math.round((QIMG_SIZES[im.size]||QIMG_SIZES.m)[1]*100);return `<figure class="qfig" style="margin:8px 0;text-align:center"><img src="${im.src}" alt="${esc(im.caption||'Figure')}" style="${print?`width:${pct}%;`:`max-width:100%;${maxPx?`max-height:${maxPx}px;`:''}`}height:auto;${print?'':'border:1px solid var(--line,#e2e8f0);border-radius:6px;background:#fff;'}">${im.caption?`<figcaption style="font-size:${print?'10.5pt':'12px'};font-style:italic;margin-top:3px">${esc(im.caption)}</figcaption>`:''}</figure>`}
 /* ---------- Word (.docx) export of a paper, pictures included ---------- */
 function tDocxXml(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g,'')}
+/*fc-engine:end*/

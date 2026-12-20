@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 011-v1-6-meta-regression-egger-s-test-trim-and-fill-predicti.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.6 — meta-regression, Egger's test, trim-and-fill, prediction interval ===================== */
 /* Small dense linear algebra (p is the number of model coefficients, typically < 10). */
@@ -59,3 +60,4 @@ function metaDesign(studies,mods,refs={}){const use=studies.filter(r=>mods.every
  mods.forEach(m=>{if(m.type==='continuous'){names.push(m.col);cols.push(r=>Number(metaModValue(r,m.col)))}else{const lv=[...new Set(use.map(r=>metaModValue(r,m.col)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})),ref=lv.includes(refs[m.col])?refs[m.col]:lv[0];lv.filter(l=>l!==ref).forEach(l=>{names.push(`${m.col}: ${l}`);cols.push(r=>+(metaModValue(r,m.col)===l))});m.ref=ref;m.levels=lv}});
  const bad=use.filter(r=>mods.some(m=>m.type==='continuous'&&!Number.isFinite(Number(metaModValue(r,m.col)))));
  return {use,dropped,names,X:use.map(r=>[1,...cols.map(f=>f(r))]),bad}}
+/*fc-engine:end*/

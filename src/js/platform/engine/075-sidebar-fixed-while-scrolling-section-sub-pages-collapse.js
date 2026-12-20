@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 075-sidebar-fixed-while-scrolling-section-sub-pages-collapse.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== sidebar: fixed while scrolling, section sub-pages, collapse to icons ===================== */
 const SB_SUB={research:[['prisma','🔀','PRISMA flow diagram'],['review','🧾','Review reproducibility']],data:[['sheetdesign','🧪','Data sheet designer']],
@@ -94,3 +95,4 @@ const EXWB_EXPECTED=[
  ['Mantel (communities)','Mantel test, Bray–Curtis vs distance','Mantel r; p (999 permutations)','0.963; 0.001','R script ✓ (vegan::mantel)'],
  ['Hardy-Weinberg','Hardy–Weinberg test','p(A); χ²; p; exact p','0.5425; 0.2215; 0.638; 0.656','base R ✓ (exact test as Wigginton et al. 2005)']
 ];
+/*fc-engine:end*/

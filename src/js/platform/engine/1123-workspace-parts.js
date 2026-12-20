@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* ===== Storage split (v1.65): the pure part =====
    The workspace used to be saved as one JSON text on every change, however small the change. It is now kept in the
    browser's database as one entry per kind of record (datasets, literature, analyses …) plus a small index, and a
@@ -22,3 +23,4 @@ function fcWsMeta(parts,savedAt,appVersion){return {format:FC_WS_FORMAT,savedAt,
 function fcWsRestore(meta,got){const st={},missing=[],bad=[];
  for(const k of (meta&&meta.keys)||[]){const t=got[k];if(typeof t!=='string'){missing.push(k);continue}try{st[k]=JSON.parse(t)}catch(e){bad.push(k)}}
  return {state:st,missing,bad}}
+/*fc-engine:end*/

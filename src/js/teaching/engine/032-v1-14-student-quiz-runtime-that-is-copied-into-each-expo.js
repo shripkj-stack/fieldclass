@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 032-v1-14-student-quiz-runtime-that-is-copied-into-each-expo.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.14 — student quiz: runtime that is copied into each exported quiz file ===================== */
 /* Compact SHA-256 (UTF-8 input, hex output). Used to encode answer keys; works without crypto.subtle (phones open shared files from content:// URLs, which are not secure contexts). */
@@ -27,3 +28,4 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:12px;width:1
 .codebox{margin-top:14px}.codebox textarea{width:100%;min-height:90px;font:12px ui-monospace,monospace;background:var(--bg);color:var(--t);border:1px solid var(--l);border-radius:8px;padding:8px}
 .review{margin-top:16px}.review h3{margin:6px 2px}.rv{background:var(--c);border:1px solid var(--l);border-left:5px solid var(--m);border-radius:10px;padding:12px 14px;margin:8px 0}.rv.good{border-left-color:var(--g)}.rv.poor{border-left-color:var(--r)}.rq{font-weight:600;white-space:pre-wrap}.ra{margin-top:6px;font-size:15px}
 @media print{body{background:#fff;color:#000}.nav,.pal,.codebox,#note,.bar{display:none!important}.card,.rv{box-shadow:none;break-inside:avoid}}`;
+/*fc-engine:end*/

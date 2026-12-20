@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 045-v1-23-syllabus-coverage.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.23 — syllabus coverage ===================== */
 const COV_BLOOM_SHORT={Remember:'R',Understand:'U',Apply:'Ap',Analyse:'An',Evaluate:'Ev',Create:'Cr'},COV_HIGH=['Apply','Analyse','Evaluate','Create'];
@@ -123,3 +124,4 @@ function rxCite(...keys){return '('+keys.map(k=>RXC[k]).join('; ')+')'}
 function rxAnd(a){a=a.filter(Boolean);return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
 function rxNs(ns){return ns.length===2?`n = ${ns[0]} and ${ns[1]}`:`n = ${ns.join(', ')}`}
 function rxMethodsTxt(mt){return mt.text+'\n\nReferences\n'+mt.refs.join('\n')+'\n'}
+/*fc-engine:end*/

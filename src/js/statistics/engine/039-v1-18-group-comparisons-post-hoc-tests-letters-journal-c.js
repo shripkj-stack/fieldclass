@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 039-v1-18-group-comparisons-post-hoc-tests-letters-journal-c.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.18 — group comparisons: post-hoc tests, letters, journal charts (computation) ===================== */
 function gcQ7(sorted,p){return statQuantile(sorted,p)}
@@ -26,3 +27,4 @@ function gcTiff(rgba,w,h,dpi){const strips=[],counts=[];for(let y=0;y<h;y++){con
  tag(256,4,1,w);tag(257,4,1,h);tag(258,3,3,bpsOff);tag(259,3,1,32773);tag(262,3,1,2);tag(273,4,h,h===1?dataStart:soOff);tag(277,3,1,3);tag(278,4,1,1);tag(279,4,h,h===1?counts[0]:sbcOff);tag(282,5,1,xresOff);tag(283,5,1,yresOff);tag(284,3,1,1);tag(296,3,1,2);dv.setUint32(p,0,true);
  dv.setUint16(bpsOff,8,true);dv.setUint16(bpsOff+2,8,true);dv.setUint16(bpsOff+4,8,true);dv.setUint32(xresOff,Math.round(dpi),true);dv.setUint32(xresOff+4,1,true);dv.setUint32(yresOff,Math.round(dpi),true);dv.setUint32(yresOff+4,1,true);
  let off=dataStart;strips.forEach((s,y)=>{dv.setUint32(soOff+y*4,off,true);dv.setUint32(sbcOff+y*4,s.length,true);u8.set(s,off);off+=s.length});return new Uint8Array(buf)}
+/*fc-engine:end*/

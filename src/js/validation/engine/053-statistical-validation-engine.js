@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 053-statistical-validation-engine.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== Statistical validation engine ===================== */
 const VAL_TOL={value:{rel:1e-6,abs:1e-9},p:{rel:1e-4,abs:1e-12},iter:{rel:1e-5,abs:1e-8}};
@@ -95,3 +96,4 @@ function valRun(reference){const rows=[];reference.cases.forEach(c0=>{const c=va
  if(app._groups){c.ref.groups.forEach((g,gi)=>{['mu','lo','hi','tau2'].forEach(k=>{const tol=valTolFor(k,c.id,c),r=valCmp(app._groups[gi][k],g[k],tol);rows.push({case:c0,key:`${g.group}: ${k}`,label:`${g.group} (k = ${g.k}) — ${VAL_LABELS[k]}`,app:app._groups[gi][k],ref:g[k],tol,...r})})});return}
  Object.keys(c.ref).forEach(k=>{if(typeof c.ref[k]==='boolean'){rows.push({case:c0,key:k,label:VAL_LABELS[k]||k,app:app[k],ref:c.ref[k],tol:VAL_TOL.value,pass:app[k]===c.ref[k],maxAbs:0,maxRel:0});return}if(k==='k'&&!Array.isArray(c.ref[k])&&app[k]===c.ref[k]){rows.push({case:c0,key:k,label:VAL_LABELS[k]||k,app:app[k],ref:c.ref[k],tol:VAL_TOL.value,pass:true,maxAbs:0,maxRel:0});return}const tol=valTolFor(k,c.id,c),r=valCmp(app[k],c.ref[k],tol);rows.push({case:c0,key:k,label:VAL_LABELS[k]||k,app:app[k],ref:c.ref[k],tol,...r})})});
  return rows}
+/*fc-engine:end*/

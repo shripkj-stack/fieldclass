@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 049-v1-37-user-guide-one-source-for-the-in-app-help-page-the.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.37 User guide: one source for the in-app Help page, the PDF and USER_GUIDE.md ===================== */
 const UG=[
@@ -312,3 +313,4 @@ function ugDocHTML(ver,date){const v=ver||APP_VERSION;return `<!DOCTYPE html><ht
 <div class="cover"><h1>FieldClass</h1><p style="font-size:15pt;color:#1e293b">User guide — version ${v}</p><p>An offline workspace for biology research and teaching</p><p>Pathik Kr Jana · Department of Zoology, Debra Thana Sahid Kshudiram Smriti Mahavidyalaya</p><p>${date||''}</p><p style="margin-top:40px;font-size:10pt">Cite: Jana, P.K. (2026) FieldClass [software]. Zenodo. https://doi.org/10.5281/zenodo.24728987<br>Download: https://github.com/shripkj-stack/fieldclass · Licence: MIT</p></div>
 <h2 style="page-break-before:avoid">Contents</h2><ol class="toc">${UG.map(c=>`<li>${esc(c.title)} — <span style="color:var(--muted)">${esc(c.sum)}</span></li>`).join('')}</ol>
 ${UG.map((c,i)=>`<h2>${i+1}. ${esc(c.title)}</h2><p class="sum">${esc(c.sum)}</p>${c.body}`).join('\n')}</body></html>`}
+/*fc-engine:end*/

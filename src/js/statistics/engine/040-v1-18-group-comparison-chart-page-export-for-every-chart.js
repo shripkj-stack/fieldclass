@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 040-v1-18-group-comparison-chart-page-export-for-every-chart.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 const GC_TESTS=[['tukey','One-way ANOVA + Tukey HSD (equal variances)'],['gh','Welch ANOVA + Games–Howell (unequal variances)'],['dunn','Kruskal–Wallis + Dunn test (ranks; non-normal data)'],['none','No test — descriptive chart only']];
 const GC_TYPES=[['boxpts','Box plot + points'],['box','Box plot'],['barse','Bar: mean ± SE'],['barsd','Bar: mean ± SD'],['dotci','Mean ± 95% CI'],['strip','Points + mean ± 95% CI']];
@@ -44,3 +45,4 @@ function gcNice(x){const p=10**Math.floor(Math.log10(x)),f=x/p;return (f<=1?1:f<
 function gcFmtTick(v,step){const d=Math.max(0,-Math.floor(Math.log10(step)+1e-9));return v.toFixed(Math.min(6,d+(step/10**Math.floor(Math.log10(step))===2.5?1:0)))}
 function figCrc(buf){let c,t=figCrc.t;if(!t){t=figCrc.t=[];for(let n=0;n<256;n++){c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}c=0xFFFFFFFF;for(let i=0;i<buf.length;i++)c=t[(c^buf[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
 function figPngDpi(u8,dpi){/* insert a pHYs chunk so the PNG carries its resolution */const ppm=Math.round(dpi/0.0254),chunk=new Uint8Array(21),dv=new DataView(chunk.buffer);dv.setUint32(0,9);chunk.set([0x70,0x48,0x59,0x73],4);dv.setUint32(8,ppm);dv.setUint32(12,ppm);chunk[16]=1;dv.setUint32(17,figCrc(chunk.subarray(4,17)));const at=33;const out=new Uint8Array(u8.length+21);out.set(u8.subarray(0,at));out.set(chunk,at);out.set(u8.subarray(at),at+21);return out}
+/*fc-engine:end*/

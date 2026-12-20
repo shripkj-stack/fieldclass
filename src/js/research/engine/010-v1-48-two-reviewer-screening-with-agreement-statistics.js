@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 010-v1-48-two-reviewer-screening-with-agreement-statistics.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* agreement between two raters on nominal categories. Cohen's kappa with the large-sample variance of Fleiss, Cohen & Everitt (1969),
    exactly as psych::cohen.kappa (CI = kappa ± 1.96 SE, clipped to [-1, 1]); PABAK (Byrt et al. 1993); Gwet's AC1 (Gwet 2008). */
@@ -17,3 +18,4 @@ function scRegion(h,label){return h.replace('<div class="tablewrap">',`<div clas
 function scKappaWord(k){return !isFinite(k)?'':k<0?'poor':k<=0.2?'slight':k<=0.4?'fair':k<=0.6?'moderate':k<=0.8?'substantial':'almost perfect'}
 /* ---------- SVG rendering ---------- */
 function prismaWrap(text,maxChars){const out=[];String(text).replace(/\(n = (\d+)\)/g,'(n\u00a0=\u00a0$1)').split('\n').forEach(par=>{let line='';par.split(/ +/).forEach(w=>{if((line+' '+w).trim().length>maxChars&&line){out.push(line);line=w}else line=(line+' '+w).trim()});out.push(line)});return out}
+/*fc-engine:end*/

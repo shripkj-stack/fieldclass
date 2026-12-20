@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* ===== The workspace (v1.60): every kind of record FieldClass keeps, in one place =====
    kind   list = a list of records · record = one object (or null) · settings = an object of choices · value = one value
    mine   counts as your own work (backup status, the recovery card)
@@ -47,3 +48,4 @@ function fcWsRepair(st){const fixed=[];
   else if(d.kind==='value'&&(v===undefined||v===null)){if(d.fill)st[d.key]=d.def}
   else if(d.kind==='value'&&typeof v!==d.type){st[d.key]=d.type==='string'?String(v):d.def;if(d.type!=='string')fixed.push(d.label)}}
  return fixed}
+/*fc-engine:end*/

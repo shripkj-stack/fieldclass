@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 013-v1-50-orchard-plot-nakagawa-et-al-2021-for-the-multileve.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.50 — orchard plot (Nakagawa et al. 2021) for the multilevel model ===================== */
 const ML_OI=['#0072B2','#D55E00','#009E73','#CC79A7','#E69F00','#56B4E9','#7A7A7A','#B8860B'];
@@ -19,3 +20,4 @@ function mlOrchardSVG(D,o={}){const font='Arial, Helvetica, sans-serif',W=820,le
  h+=`<line x1="${left}" x2="${W-right}" y1="${top+plotH}" y2="${top+plotH}" stroke="#111"/>`;
  const xl=o.xlab||`Effect size${D.measure?' ('+D.measure+(D.exp?', log scale':'')+')':''}`;
  h+=`<text x="${(left+W-right)/2}" y="${top+plotH+42}" font-size="13" text-anchor="middle" fill="#111">${esc(xl)}</text></svg>`;return h}
+/*fc-engine:end*/

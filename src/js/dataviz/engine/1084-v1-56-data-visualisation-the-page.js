@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 1084-v1-56-data-visualisation-the-page.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.56: Data visualisation — the page ===================== */
 const DV_TYPES=[['hist','Histogram','Distribution of one numeric variable','<path d="M3 20h18"/><rect x="4" y="12" width="3" height="8"/><rect x="7" y="6" width="3" height="14"/><rect x="10" y="9" width="3" height="11"/><rect x="13" y="13" width="3" height="7"/><rect x="16" y="16" width="3" height="4"/>'],
@@ -16,3 +17,4 @@ function dvNum(T,n){if(T._num[n])return T._num[n];const j=T.cols.indexOf(n);retu
 function dvCat(T,n){if(T._cat[n])return T._cat[n];const j=T.cols.indexOf(n);return T._cat[n]=j<0?[]:T.rows.map(r=>String(r[j]??'').trim())}
 function dvIsNum(T,n){const c=dvCat(T,n).filter(s=>s!==''),v=dvNum(T,n);if(!c.length)return false;return v.filter(Number.isFinite).length>=0.8*c.length}
 function dvSize(c){const wmm=c.size==='custom'?Math.max(40,Math.min(250,+c.wmm||85)):({single:85,onehalf:114,double:174}[c.size]||85),hmm=+c.hmm>0?Math.max(30,Math.min(300,+c.hmm)):(c.type==='corr'||c.type==='heat'?wmm*0.9:Math.min(wmm*0.72,110));return {wmm,hmm,W:wmm/25.4*72,H:hmm/25.4*72,fs:Math.max(5,Math.min(14,+c.fpt||8))}}
+/*fc-engine:end*/

@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 1083-v1-56-data-visualisation-the-chart-types.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.56: Data visualisation — the chart types ===================== */
 function dvLevels(v){const seen=[],set=new Set();v.forEach(s=>{if(s!==''&&!set.has(s)){set.add(s);seen.push(s)}});if(seen.length&&seen.every(s=>Number.isFinite(xaNum(s))))seen.sort((a,b)=>xaNum(a)-xaNum(b));return seen}
@@ -151,3 +152,4 @@ function dvDendro(H,o){const n=H.order.length,pos={},hgt={},mx=Math.max(...H.hei
  H.merge.forEach((m,s)=>{const a=m[0],b=m[1],ha=hgt[a],hb=hgt[b],h=H.height[s]/mx*o.depth,pa=pos[a],pb=pos[b];pos[s+1]=(pa+pb)/2;hgt[s+1]=h;
   if(o.dir==='left'){const X=d=>o.x-d,Y=p=>o.y+p;g+=`<path d="M${dvN(X(ha))} ${dvN(Y(pa))}H${dvN(X(h))}V${dvN(Y(pb))}H${dvN(X(hb))}" fill="none" stroke="#444" stroke-width="0.4"/>`}
   else{const Y=d=>o.y-d,X=p=>o.x+p;g+=`<path d="M${dvN(X(pa))} ${dvN(Y(ha))}V${dvN(Y(h))}H${dvN(X(pb))}V${dvN(Y(hb))}" fill="none" stroke="#444" stroke-width="0.4"/>`}});return g}
+/*fc-engine:end*/

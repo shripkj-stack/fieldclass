@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 002-v1-48-ris-and-bibtex.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.48 — RIS and BibTeX ===================== */
 function refKey(r){const d=litNormDOI(r.doi);if(/^10\.\d{4,}\//.test(d))return 'doi:'+d;const t=litNormTitle(r.title);return t.length>=15?'ty:'+t+'|'+String(r.year||'').trim():null}
@@ -115,3 +116,4 @@ function metaTauREMLgs(arr){if(arr.length<2)return 0;const obj=t=>{let w=arr.map
 function metaFit(arr,model='random',kh=false,z=1.96){if(arr.length<2)return null;let w0=arr.map(r=>1/r.vi),sw0=w0.reduce((a,b)=>a+b,0),mu0=arr.reduce((s,r,i)=>s+w0[i]*r.yi,0)/sw0,Q=arr.reduce((s,r,i)=>s+w0[i]*(r.yi-mu0)**2,0),df=arr.length-1,tau2=model==='reml'?metaTauREML(arr):model==='random'?metaTauDL(arr):0,weights=model==='fixed'?w0:arr.map(r=>1/(r.vi+tau2)),sw=weights.reduce((a,b)=>a+b,0),mu=arr.reduce((s,r,i)=>s+weights[i]*r.yi,0)/sw,q=arr.reduce((s,r,i)=>s+weights[i]*(r.yi-mu)**2,0),se0=Math.sqrt(1/sw),khScale=(kh&&model!=='fixed')?Math.max(1,q/df):1,se=se0*Math.sqrt(khScale),level=metaLevel(z),crit=(kh&&model!=='fixed')?metaTcrit(1-(1-level/100)/2,df):z,lo=mu-crit*se,hi=mu+crit*se,s2=df*sw0/(sw0*sw0-w0.reduce((a,b)=>a+b*b,0)),I2=model==='fixed'?(Q>0?Math.max(0,(Q-df)/Q)*100:0):100*tau2/(tau2+s2),H2=model==='fixed'?(df>0?Q/df:NaN):(tau2+s2)/s2;return {model,k:arr.length,mu,se,lo,hi,Q,df,Qp:chiSurvival(Q,df),I2,H2,tau2,z,kh,khScale,weights:weights.map(x=>x/sw),studies:arr.map((r,i)=>({study:r.study,yi:r.yi,vi:r.vi,weight:weights[i]/sw,ciLo:r.yi-z*Math.sqrt(r.vi),ciHi:r.yi+z*Math.sqrt(r.vi)}))}}
 function metaTcrit(p,df){let lo=0,hi=100;for(let i=0;i<100;i++){let mid=(lo+hi)/2;if(tCDF(mid,df)<p)lo=mid;else hi=mid}return (lo+hi)/2}
 function chiSurvival(x,k){if(k<=0)return NaN;if(x<=0)return 1;return gammaQ(k/2,x/2)}
+/*fc-engine:end*/

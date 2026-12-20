@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* ===== Tamper-evident analysis history (v1.65): the pure part =====
    Beside the Analysis history, FieldClass keeps a log: one entry each time a record is added, updated, deleted,
    brought in from a backup or dropped to save space. Each entry carries the SHA-256 fingerprint of the record and the
@@ -60,3 +61,4 @@ function fcAnLogVerify(log,list,digestOf){const E=(log&&Array.isArray(log.entrie
 /* Is an earlier fingerprint (from an exported history) part of this log? 'yes', 'no', or 'folded' when the log has
    been folded into a checkpoint since and the earlier entries are no longer kept */
 function fcAnLogContains(log,hash){const E=(log&&log.entries)||[];if(E.some(e=>e.hash===hash))return 'yes';return E.length&&E[0].op==='checkpoint'?'folded':'no'}
+/*fc-engine:end*/

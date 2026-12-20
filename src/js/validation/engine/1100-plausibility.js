@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* v1.61 — scientific validation: plausibility rules.
    A result can be computed correctly and still be biologically implausible or rest on a broken assumption.
    Each rule here is pure: test(ctx) returns a sentence for the user, or '' when the result looks plausible.
@@ -13,3 +14,4 @@ const FC_PLAUS={
 };
 function fcPlaus(ids,ctx){return ids.map(id=>{const R=FC_PLAUS[id];if(!R)return null;let m='';try{m=R.test(ctx||{})}catch(e){m=''}return m?{id,msg:m}:null}).filter(Boolean)}
 function fcPlausHTML(ids,ctx){const L=fcPlaus(ids,ctx);return L.length?`<div class="notice warn fcplaus" role="note">${L.map(x=>`<div data-plaus="${x.id}">⚠ ${x.msg}</div>`).join('')}</div>`:''}
+/*fc-engine:end*/

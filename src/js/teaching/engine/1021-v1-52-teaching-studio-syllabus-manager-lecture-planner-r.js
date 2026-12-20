@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 1021-v1-52-teaching-studio-syllabus-manager-lecture-planner-r.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.52 Teaching Studio: Syllabus Manager, Lecture Planner, Resource Library ===================== */
 const PROG_LEVELS=['School','Undergraduate','Postgraduate','Research / Ph.D.','Diploma / certificate'];
@@ -66,3 +67,4 @@ function t152ParseDates(s){return String(s||'').split(/[\n,;]+/).map(x=>x.trim()
 function t152ResIcon(k){return (RES_TYPES.find(x=>x[0]===k)||['','📎'])[1]}
 function t152B64(buf){const u8=new Uint8Array(buf);let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(s)}
 function t152FromB64(b){const s=atob(b),u8=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u8[i]=s.charCodeAt(i);return u8.buffer}
+/*fc-engine:end*/

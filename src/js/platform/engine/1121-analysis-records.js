@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* ===== Analysis records and dataset versions (v1.64): the pure part =====
    Every analysis a page runs is kept as a record: what was run (the methods, through fcRun), when, on which data
    (the dataset and its version, or data typed into the page), its key results, and everything needed to download its
@@ -58,3 +59,4 @@ function fcAnalysisStatus(rec,hashNow){const d=rec&&rec.data;
  if(d.how==='edited')return {code:'edited',label:'Loaded from the dataset, then edited in the page'};
  if(hashNow!==d.hash)return {code:'changed',label:'The data have changed since this analysis'};
  return {code:'same',label:'Data unchanged since this analysis'}}
+/*fc-engine:end*/

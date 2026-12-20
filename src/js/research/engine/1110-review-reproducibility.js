@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* ===================== v1.62 — review reproducibility: calculations ===================== */
 /* Pure functions for the Review page: likely duplicates, risk-of-bias tools, GRADE certainty, the change log and CSV.
    They use nothing outside engine/ (tests/review.mjs runs them in Node). */
@@ -131,3 +132,4 @@ function rvChangedFields(a,b,skip){const s=new Set(skip||[]),ks=new Set([...Obje
 function rvCsv(cols,rows){const c=v=>{if(v===null||v===undefined)return '';let t=typeof v==='object'?JSON.stringify(v):String(v);if(/^[=+@\t\r]/.test(t)||(/^-/.test(t)&&!/^-?\d*\.?\d+(e[-+]?\d+)?$/i.test(t)))t="'"+t;return /[",\r\n]/.test(t)||/^\s|\s$/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};return '\ufeff'+[cols,...rows].map(r=>r.map(c).join(',')).join('\r\n')+'\r\n'}
 /* SHA-256 is computed by the page (Web Crypto); this writes the manifest in the format of sha256sum, so `sha256sum -c` checks it. */
 function rvManifest(entries){return entries.map(([name,,sha])=>`${sha}  ${name}`).join('\n')+'\n'}
+/*fc-engine:end*/

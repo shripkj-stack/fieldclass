@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 017-v1-8-biology-toolkit-units-lab-population-selection-inci.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.8 — Biology Toolkit: units, lab, population, selection, incidence ===================== */
 /* ---------- generic numeric helpers ---------- */
@@ -164,3 +165,4 @@ function divDominanceHTML(items,scale,occ,nOcc,base){const ns=items.map(x=>x.cou
  ${bad.length?`<p style="color:var(--warn-strong);font-size:12px">${bad.length} species have more occurrences than the ${nOcc} sampling occasions entered; check the third column.</p>`:''}
  <p class="muted" style="font-size:11px;margin-top:10px">${hasOcc?`Frequency of occurrence F = occasions with the species / ${nOcc} occasions × 100; constancy after Bodenheimer (1955): constant > 50%, accessory 25–50%, accidental < 25%. `:'Add a third column (number of sampling occasions or sites where the species was recorded) and the total number of occasions to get frequency of occurrence and constancy. '}Dominance status describes numerical share in the sample only; it depends on sampling method and effort, and detectability differs between species.</p></div>`;
  return {html,csv,rows,sd}}
+/*fc-engine:end*/

@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 079-v1-42-biology-toolkit-open-population-survival-cormack-j.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 function cjsParse(text){const L=bioLines(text).map(bioSplit),out=[],notes=[];let T=0;
  for(const r of L){const cells=r.filter(c=>c!=='');if(!cells.length)continue;let h=null,hi=-1;
@@ -43,3 +44,4 @@ function c42ValCompute(I){
  throw new Error('Unknown v1.42 case')}
 /* ---- v1.42: example workbook — sheets and expected results for the new tools ---- */
 function exwbCell(v){const s=String(v).trim();if(/^0\d+$/.test(s))return s;/* keep capture histories such as 0011010 as text */return exwbCellBase(v)}
+/*fc-engine:end*/

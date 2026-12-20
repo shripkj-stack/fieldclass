@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 027-v1-10-component-updates-pdf-js-pdf-lib-sheetjs.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.10 — Component updates (pdf.js, pdf-lib, SheetJS) ===================== */
 /* Opt-in. The only network traffic this app ever makes is here: package-version lookups and package downloads from
@@ -29,3 +30,4 @@ async function compPdflibInner(L,fx){const steps=[],B=s=>Uint8Array.from(atob(s)
   const cps=await d.copyPages(src,[0]),cp=cps[0];d.addPage(cp);cp.setRotation(L.degrees(90));d.setTitle('t');step('catalog and context',!!(d.catalog&&d.context&&d.context.trailerInfo&&typeof cp.node.Annots==='function'));d.getForm();
   const out=await d.save({useObjectStreams:true});const back=await L.PDFDocument.load(out,{updateMetadata:false});step('saves and reloads',back.getPageCount()===2&&back.getPage(1).getRotation().angle===90);
   let encErr=null;try{await L.PDFDocument.load(B(fx.locked))}catch(e){encErr=e}step('refuses encrypted input',!!encErr&&/encrypt/i.test(encErr.message));return {ok:true,steps,out}}catch(e){return {ok:false,steps,error:e.message}}}
+/*fc-engine:end*/

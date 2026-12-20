@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 1031-v1-53-teaching-studio-study-material-generator-presentat.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.53 Teaching Studio: Study Material Generator, Presentation Builder ===================== */
 /* ---------- Markdown subset: # headings, paragraphs, - / 1. lists (two levels), | tables |, > notes; inline **b** *i* `code` H~2~O 10^3^ ---------- */
@@ -162,3 +163,4 @@ A pond yields 50 individuals of *Ischnura*, 30 of *Ceriagrion* and 20 of *Agrioc
 ## Further reading
 1. Magurran, A. E. (2004). *Measuring Biological Diversity*. Blackwell Publishing.
 `;
+/*fc-engine:end*/

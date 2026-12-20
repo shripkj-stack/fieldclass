@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 1091-password-protected-backups.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.57 data safety: password-protected backups ===================== */
 /* Backup files can be encrypted with a password: AES-256-GCM, key from PBKDF2-SHA-256 (600 000 iterations, random salt).
@@ -11,3 +12,4 @@ function fcUnB64(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.l
 function fcIsSealed(o){return !!(o&&o.app==='FieldClass'&&o.encrypted&&o.data&&o.iv&&o.kdf)}
 /* setting the password, changing it, turning protection off */
 function fcPwStrength(p){let s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(p.length>=16)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^\w\s]/.test(p)||/\s/.test(p.trim()))s++;return p.length<8?0:Math.min(4,Math.max(1,s-1))}
+/*fc-engine:end*/

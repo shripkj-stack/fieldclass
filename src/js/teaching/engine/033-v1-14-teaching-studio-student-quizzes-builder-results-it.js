@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 033-v1-14-teaching-studio-student-quizzes-builder-results-it.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.14 — Teaching Studio: student quizzes (builder, results, item analysis) ===================== */
 function quizEligible(list){const ok=[],skip=[];list.forEach(q=>{const opts=tOptions(q),ci=tKeyIndex(q);if((q.type==='MCQ'||q.type==='True/False')&&opts.length>=2&&ci>=0&&ci<opts.length)ok.push(q);else if(q.type==='MCQ'||q.type==='True/False')skip.push(q)});return {ok,skip}}
@@ -15,3 +16,4 @@ function quizItemAnalysis(quiz,res){const n=res.length;if(!n)return [];const sor
   const dead=q.options.map((_,i)=>i).filter(i=>i!==q.correct&&m>=10&&cnt[i]/m<0.05),top=q.options.map((_,i)=>i).filter(i=>i!==q.correct).sort((a,b)=>cnt[b]-cnt[a])[0];
   const flags=[];if(m>=5){if(p<0.3)flags.push('hard');if(p>0.9)flags.push('easy');if(n>=10&&D<0.2)flags.push('low discrimination');if(n>=10&&D<0)flags.push('check the key');if(dead.length)flags.push(`${fcPl(dead.length,'distractor')} rarely chosen`);if(top!=null&&cnt[top]>cnt[q.correct])flags.push('a distractor beats the key')}
   return {q,m,p,D,cnt,blank,flags,top}})}
+/*fc-engine:end*/

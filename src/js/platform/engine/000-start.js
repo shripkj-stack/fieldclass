@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 000-start.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 const APP_VERSION='1.64';
 /* v1.46: video tutorials (defined early: the Home page uses them on first render) */
@@ -22,3 +23,4 @@ const FC_RECORD_LISTS=FC_WS_LISTS.filter(k=>k!=='trash');/* lists of records: se
 function fcIsRecord(x){return !!x&&typeof x==='object'&&!Array.isArray(x)}
 function fcDamagedCount(o){let n=0;if(o&&typeof o==='object')FC_RECORD_LISTS.forEach(k=>{if(Array.isArray(o[k]))n+=o[k].filter(x=>!fcIsRecord(x)).length});return n}
 function fcDropDamaged(o){let n=0;FC_RECORD_LISTS.forEach(k=>{if(Array.isArray(o[k])){const b=o[k].length;o[k]=o[k].filter(fcIsRecord);n+=b-o[k].length}else if(k==='quizzes'||k==='quizResults'||k==='paperLog'){if(o[k]!==undefined)o[k]=[]}});return n}
+/*fc-engine:end*/

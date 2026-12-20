@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 038-v1-17-mixed-models-page.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 const MM_FAMILIES=[['gaussian','Gaussian — linear mixed model (LMM)'],['poisson','Poisson — counts'],['nbinom','Negative binomial — overdispersed counts'],['binomial','Binomial — 0/1 or successes out of trials']];
 function mmColVals(ds,col){const j=ds.columns.indexOf(col);return ds.rows.map(r=>r[j])}
@@ -17,3 +18,4 @@ function mmBuildSpecBase(c,ds){const need=[c.y,...c.preds,c.g1,c.g2,c.fam==='bin
 const MM_TABS=[['fixed','Fixed effects'],['random','Random effects'],['effects','Effect plot'],['diag','Diagnostics'],['tests','Term tests'],['select','Model selection'],['report','Report & R code']];
 function mmLinkName(f){return f==='binomial'?'logit':f==='gaussian'?'identity':'log'}
 function mmFmtP(p){return !Number.isFinite(p)?'—':p<0.001?'&lt; 0.001':p.toFixed(3)}
+/*fc-engine:end*/

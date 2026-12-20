@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 004-biology-toolkit-v1-3-ecological-indices.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== Biology Toolkit v1.3 — ecological indices ===================== */
 const BIO_TABS=[['diversity','Diversity indices','🌿'],['compare','Compare communities','⚖️'],['inext','Rarefaction & extrapolation','🌱'],['multisite','Many sites: cluster & ordination','🧭'],['incidence','Richness & accumulation','📋'],['markrecap','Mark–recapture & removal','🏷️'],['occupancy','Occupancy & detection','👀'],['population','Population dynamics','📈'],['selection','Resource selection & niche','🎯'],['dispersion','Dispersion pattern','🔲'],['ivi','Vegetation: IVI & PCQ','🌳'],['doseresp','Dose–response (LC50)','☠️'],['survival','Survival & development','⏳'],['circular','Activity times & directions','🕐'],['mantel','Distance decay (Mantel)','📏'],['lab','Lab & genetics','🧪'],['units','Units & coordinates','📐']];
@@ -67,3 +68,4 @@ const datasetTemplates={
 };
 function ensureSchema(d){d.schema=d.schema||{};d.columns.forEach(c=>{if(!d.schema[c])d.schema[c]={type:'text',required:false,choices:[],min:null,max:null};});return d.schema}
 function uniqueColumns(cols){let seen={};return cols.map((c,i)=>{let base=String(c??'').trim()||`Variable_${i+1}`,name=base,n=2;while(seen[name])name=`${base}_${n++}`;seen[name]=true;return name})}
+/*fc-engine:end*/

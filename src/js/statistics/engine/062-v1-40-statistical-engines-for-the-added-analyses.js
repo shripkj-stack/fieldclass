@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 062-v1-40-statistical-engines-for-the-added-analyses.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.40: statistical engines for the added analyses ===================== */
 /* ---------- distributions ---------- */
@@ -171,3 +172,4 @@ function mtDist(rows,method){const n=rows.length,D=Array.from({length:n},()=>Arr
 function xaModel(o){const n=o.y.length,vars={};Object.entries(o.factors||{}).forEach(([k,v])=>{const f=mmFactor(v.map(String));vars[k]={type:'factor',levels:o.levels&&o.levels[k]||f.levels,idx:o.levels&&o.levels[k]?v.map(x=>o.levels[k].indexOf(String(x))):f.idx}});Object.entries(o.nums||{}).forEach(([k,v])=>vars[k]={type:'num',x:v});
  const fo={fam:o.fam,link:o.link,m:o.m,offset:o.offset};return {y:o.y,o:fo,vars,terms:o.terms,n}}
 function xaFitModel(M,contr='treatment'){const D=xaDesignFast(M.vars,M.terms,M.n,contr);const f=xaFit(M.y,D.X,M.o);if(f.error)return f;f.names=D.names;f.termOf=D.term;return f}
+/*fc-engine:end*/

@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 034-v1-15-question-bank-ai-question-prompt-json-import-expor.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 const QJ_DEFAULT_MARKS={'MCQ':1,'True/False':1,'Fill in the blank':1,'Short answer':2,'Long answer':5,'Diagram':4,'Practical':5,'Case-based':4};
 const QJ_DIFF_MIX={balanced:[30,50,20],easy:[50,40,10],hard:[15,45,40],equal:[34,33,33]};
@@ -99,3 +100,4 @@ function qjNormItem(raw,i){const g=(...ks)=>{for(const k of ks){for(const kk of 
  if(type!=='MCQ'&&type!=='True/False'&&!answer&&rawC&&String(rawC).trim())answer=String(rawC).trim();
  const imRaw=g('image','picture','img','figureimage');let image=null;if(imRaw){const src=typeof imRaw==='string'?imRaw:String(imRaw.src||imRaw.data||'');if(qimgSafe(src))image={src,w:+imRaw.w||0,h:+imRaw.h||0,caption:String(imRaw.caption||'').trim(),size:['s','m','l'].includes(imRaw.size)?imRaw.size:'m'};else notes.push('picture ignored — only pictures embedded as data: URLs can be imported')}const figRaw=g('figure','figuredescription','diagramdescription','imagedescription','picturedescription','picturenote');const figure=typeof figRaw==='string'?figRaw.trim():'';if(figure&&!image)notes.push('picture needed: '+figure.slice(0,60));
  return {i,ok:!issues.length,issues,notes,rec:{image,figure,question,subject:String(g('course','subject','paper','coursename')??'').trim(),topic:qjSplitTopic(String(g('topic','unit','chapter','subtopic')??'').trim()).name,type,marks,difficulty:diff,bloom,options:opts,correct,answer}}}
+/*fc-engine:end*/

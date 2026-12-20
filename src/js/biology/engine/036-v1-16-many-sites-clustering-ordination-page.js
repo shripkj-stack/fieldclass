@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 036-v1-16-many-sites-clustering-ordination-page.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ---------- parsing ---------- */
 function msSplitRows(text){const lines=String(text||'').replace(/\r/g,'').split('\n').map(l=>l.replace(/\s+$/,'')).filter(l=>l.trim()&&!l.trim().startsWith('#'));if(!lines.length)return [];const tab=lines.some(l=>l.includes('\t')),semi=!tab&&lines[0].split(';').length>lines[0].split(',').length;return lines.map(l=>tab?l.split('\t'):semi?l.split(';'):(parseCSV(l+'\n')[0]||[])).map(r=>r.map(c=>c.trim()))}
@@ -27,3 +28,4 @@ function msShepardSVG(N){const W=300,H=230,m={l:44,r:10,t:10,b:36},sh=N.shepard,
 function msEnvTable(ef,ax){return `<h4 style="margin:14px 0 4px">Environmental variables fitted to the ${ax} plot</h4><div class="tablewrap"><table><thead><tr><th>Variable</th><th>Axis 1</th><th>Axis 2</th><th>r²</th><th>p</th></tr></thead><tbody>${ef.map(e=>e.skipped?`<tr><td>${esc(e.name)}</td><td colspan="4" class="muted">skipped — missing values</td></tr>`:`<tr><td>${esc(e.name)}</td><td>${e.arrow[0].toFixed(3)}</td><td>${e.arrow[1].toFixed(3)}</td><td>${e.r2.toFixed(3)}</td><td>${msP(e.p)}</td></tr>`).join('')}</tbody></table></div><p class="muted" style="font-size:11.5px;margin:4px 0">Arrows point towards increasing values; length is proportional to √r². Solid arrows: p ≤ 0.05 (permutation test). Equivalent to vegan::envfit().</p>`}
 function msP(p){return p<0.001?'&lt; 0.001':p.toFixed(3)}
 function msEigTable(vals,pct,lab){let cum=0;const rows=vals.slice(0,6).map((v,i)=>{cum+=pct[i];return `<tr><td>Axis ${i+1}</td><td>${bf(v,4)}</td><td>${pct[i].toFixed(1)}%</td><td>${cum.toFixed(1)}%</td></tr>`}).join('');return `<div class="tablewrap" style="max-width:480px"><table><thead><tr><th></th><th>${lab}</th><th>Explained</th><th>Cumulative</th></tr></thead><tbody>${rows}</tbody></table></div>`}
+/*fc-engine:end*/

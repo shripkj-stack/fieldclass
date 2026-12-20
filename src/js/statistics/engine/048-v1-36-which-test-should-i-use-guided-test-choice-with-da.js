@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 048-v1-36-which-test-should-i-use-guided-test-choice-with-da.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 const TG_GOALS=[['groups','⚖️','Compare groups or conditions','e.g. body length in three habitats; egg number before and after treatment'],['relation','🔗','Relationship between two measurements','e.g. abdomen length vs wing length; temperature vs activity'],
  ['assoc','🧾','Association between two categories','counts in a table, e.g. sex × habitat, species × substrate'],['gof','🎯','Observed counts vs an expected ratio','e.g. 3 : 1 Mendelian ratio; equal use of four substrates'],
@@ -78,3 +79,4 @@ function tgValCompute(I){const ar=v=>Array.isArray(v)?v:[v];switch(I.kind){
  case 'binom':{const b=fcRun('goodness-of-fit',{op:'tgBinom',x:I.x,n:I.n,p0:I.p0}).raw;if(b.error)return {error:b.error};return {bin_p:b.p,bin_lo:b.lo,bin_hi:b.hi}}
  case 'friedman':{const r=fcRun('friedman',{op:'tgFriedman',M:I.m.map(ar)}).raw;if(r.error)return {error:r.error};return {fr_chi:r.chi,fr_p:r.p}}
  case 'linreg':{const r=fcRun('linear-regression-simple',{op:'tgLinReg',x:ar(I.x),y:ar(I.y)}).raw;if(r.error)return {error:r.error};return {lr_a:r.a,lr_b:r.b,lr_seA:r.seA,lr_seB:r.seB,lr_pB:r.pB,lr_r2:r.r2,lr_adj:r.adjR2,lr_loB:r.loB,lr_hiB:r.hiB}}}return {}}
+/*fc-engine:end*/

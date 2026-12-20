@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 046-v1-34-mixed-models-simulated-residual-checks-dharma-appr.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.34 — mixed models: simulated-residual checks (DHARMa approach) and AIC/AICc model selection ===================== */
 function mmRng(seed){let a=(seed>>>0)||1;return ()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return ((t^(t>>>14))>>>0)/4294967296}}
@@ -166,3 +167,4 @@ function inxValCompute(I){const ar=v=>Array.isArray(v)?v:[v],names=ar(I.names),d
  if(I.m){const M=I.m.map(ar),D=A.flatMap((a,i)=>M[i].map(m=>inxD(a,m)));o.D0_m=D.map(d=>d[0]);o.D1_m=D.map(d=>d[1]);o.D2_m=D.map(d=>d[2]);o.SC_m=A.flatMap((a,i)=>M[i].map(m=>inxC(a,m)));o.knots_m=A.flatMap(a=>inxKnots(a.N,I.end||2*a.N,40))}
  const dS=Math.min(...A.map(a=>2*a.N)),dC=Math.min(...A.map(a=>inxC(a,2*a.N))),size=I.size==='default'?dS:I.size,cov=I.cov==='default'?dC:I.cov;o.levels_std=[dS,dC];
  if(size!==undefined&&size!==null)o.D_size=A.flatMap(a=>inxD(a,size));if(cov!==undefined&&cov!==null){const m=A.map(a=>inxMforC(a,cov));o.m_cov=m;o.D_cov=A.flatMap((a,i)=>inxD(a,m[i]))}return o}
+/*fc-engine:end*/

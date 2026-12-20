@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* ===================== v1.63 — the engine contract ===================== */
 /* One way into every calculation: fcRun(methodId, input, options). Pages, the R-script export and the R validation all
    call it, so the numbers checked against R come from exactly the path users run.
@@ -188,3 +189,4 @@ const FC_ENGINES={
  'popan':{fn:['popFitGroup','popFit'],cases:/(?:^c43_popan_)/,
   ops:{popFit:I=>I.args?popFit(...I.args):popFit(I.P,I.phi,I.p),popFitGroup:I=>I.args?popFitGroup(...I.args):popFitGroup(I.hist,I.T,I.phi,I.p)}}
 };
+/*fc-engine:end*/

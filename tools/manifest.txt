@@ -236,4 +236,5 @@ src/js/platform/engine/1120-engine-contract.js
 src/js/platform/engine/1121-analysis-records.js
 src/js/platform/engine/1124-analysis-log.js
 src/js/platform/1122-analysis-history.js
+src/js/platform/1125-engine-worker.js
 src/page/19.html

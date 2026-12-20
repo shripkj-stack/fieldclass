@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 035-v1-16-many-sites-clustering-ordination-computation.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.16 — many sites: clustering & ordination (computation) ===================== */
 function msRng(seed){let a=(Number(seed)>>>0)||1;return function(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
@@ -117,3 +118,4 @@ function msEnvfit(X,env,perm=999,seed=1){const n=X.length,k=X[0].length,rnd=msRn
  const fit=y=>{const m=y.reduce((s,v)=>s+v,0)/n,yc=y.map(v=>v-m),Xty=Array.from({length:k},(_,c)=>Xc.reduce((s,r,i)=>s+r[c]*yc[i],0)),b=inv.map(row=>row.reduce((s,v,c)=>s+v*Xty[c],0)),h=Xc.map(r=>r.reduce((s,v,c)=>s+v*b[c],0));const ssr=h.reduce((s,v)=>s+v*v,0),sst=yc.reduce((s,v)=>s+v*v,0);return {b,r2:sst>0?ssr/sst:0}};
  return env.map(({name,values})=>{const ok=values.map((v,i)=>Number.isFinite(v)?i:-1).filter(i=>i>=0);if(ok.length<n)return {name,skipped:true};const f=fit(values);const L=Math.sqrt(f.b.reduce((s,v)=>s+v*v,0));let ge=0;for(let t=0;t<perm;t++)if(fit(msShuffle(values,rnd)).r2>=f.r2-1e-12)ge++;return {name,arrow:f.b.map(v=>L>0?v/L:0),r2:f.r2,p:(ge+1)/(perm+1)}})}
 function msInv(A){const n=A.length,M=A.map((r,i)=>[...r,...Array.from({length:n},(_,j)=>i===j?1:0)]);for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];const d=M[c][c];if(Math.abs(d)<1e-300)return A.map(r=>r.map(()=>NaN));for(let j=0;j<2*n;j++)M[c][j]/=d;for(let r=0;r<n;r++)if(r!==c){const f=M[r][c];for(let j=0;j<2*n;j++)M[r][j]-=f*M[c][j]}}return M.map(r=>r.slice(n))}
+/*fc-engine:end*/

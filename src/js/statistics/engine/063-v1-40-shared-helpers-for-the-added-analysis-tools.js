@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 063-v1-40-shared-helpers-for-the-added-analysis-tools.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.40: shared helpers for the added analysis tools ===================== */
 function xaNum(s){if(s===null||s===undefined)return NaN;let t=String(s).trim();if(!t)return NaN;if(/^-?\d+,\d+$/.test(t))t=t.replace(',','.');const v=Number(t);return Number.isFinite(v)?v:NaN}
@@ -50,3 +51,4 @@ function xaSvg(o){const W=o.W||520,H=o.H||330,m={l:58,r:16,t:o.title?28:14,b:46}
  return g+'</svg>'}
 function xaSvgBox(svg,name){if(!svg)return '';const id='xs'+Math.random().toString(36).slice(2,9);return `<div class="xaplot" id="${id}">${svg}<div style="text-align:right"><button class="secondary small" onclick="xaSvgDl('${id}','${esc(name)}')">⤓ SVG</button></div></div>`}
 function xaCsvBtn(key,label='Export results CSV'){return `<button class="secondary small" onclick="bioExport('${key}')">${label}</button>`}
+/*fc-engine:end*/

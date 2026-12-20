@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 012-v1-48-multilevel-three-level-meta-analysis.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.48 — multilevel (three-level) meta-analysis ===================== */
 /* Model: y = Xb + u(cluster) + w(effect) + e,  u ~ N(0, s1), w ~ N(0, s2), e ~ N(0, v) — as metafor::rma.mv(yi, vi, random = ~ 1 | cluster/effect), REML. */
@@ -99,3 +100,4 @@ function mlFit(y,v,X,cl,opt={}){const k=y.length,p=X[0].length,test=opt.test==='
  return {k,p,J,sizes:groups.map(g=>g.length),b:F.b,se,stat,pval,lo,hi,df:test==='t'?df:null,test,level,sigma2:s,ll,QE,QEp,QEdf:k-p,QM,QMp,QMdf,I2,I2total:I2[0]+I2[1],lrt3,lrt3p:chiSurvival(lrt3,1),lrt2,lrt2p:chiSurvival(lrt2,1),ll3:r0.cur.ll,ll2:r1.cur.ll,rb,rb2,pi,vb,crit}}
 function jsZcrit(level){let lo=0,hi=10;const a=1-level/100;for(let i=0;i<200;i++){const m=(lo+hi)/2;if(gammaQ(0.5,m*m/2)>a)lo=m;else hi=m}return (lo+hi)/2}
 function mlClusterOf(r,col){return col==='__study'?String(r.study??'').trim():String(metaModValue(r,col)??'').trim()}
+/*fc-engine:end*/

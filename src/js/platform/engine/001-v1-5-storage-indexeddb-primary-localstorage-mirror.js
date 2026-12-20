@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 001-v1-5-storage-indexeddb-primary-localstorage-mirror.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.5 storage: IndexedDB primary + localStorage mirror ===================== */
 const IDB_NAME='brtd_workspace',IDB_STORE='kv';
@@ -14,3 +15,4 @@ function fcPageSlice(key,items){const n=items.length,pages=Math.max(1,Math.ceil(
 function fcPager(key,P,redraw){if(P.pages<=1)return '';const a=P.pg*FC_PAGE_SIZE+1,b=Math.min(P.n,(P.pg+1)*FC_PAGE_SIZE);
  return `<div class="fcpager" role="navigation" aria-label="Pages"><span>${a.toLocaleString()}–${b.toLocaleString()} of ${P.n.toLocaleString()}</span><button class="secondary small" ${P.pg?'':'disabled'} onclick="fcPages['${key}']=${P.pg-1};${redraw}">← Previous</button><button class="secondary small" ${P.pg<P.pages-1?'':'disabled'} onclick="fcPages['${key}']=${P.pg+1};${redraw}">Next →</button></div>`}
 function literatureTable(items){if(!items.length)return '<div class="empty">No literature records yet. Add a reference or import a CSV.</div>';const P=fcPageSlice('lit',items);items=P.rows;return `${fcPager('lit',P,'filterLiterature(true)')}<div class="tablewrap"><table><thead><tr><th>Year</th><th>Author</th><th>Title</th><th>Journal</th><th>Source</th><th>DOI</th><th>Tags</th><th>Actions</th></tr></thead><tbody>${items.map(r=>`<tr><td>${esc(r.year||'')}</td><td>${esc(r.author||'')}</td><td style="white-space:normal;min-width:220px">${esc(r.title||'')}</td><td>${esc(r.journal||'')}</td><td>${esc(r.source||'')}</td><td>${esc(r.doi||'')}</td><td>${esc(r.tags||'')}</td><td><button class="secondary small" onclick="editLiterature(${r.id})">Edit</button> <button class="secondary small" onclick="deleteLiterature(${r.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>${fcPager('lit',P,'filterLiterature(true)')}`}
+/*fc-engine:end*/

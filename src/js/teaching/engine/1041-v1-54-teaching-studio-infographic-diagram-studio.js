@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 1041-v1-54-teaching-studio-infographic-diagram-studio.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.54 Teaching Studio: Infographic & Diagram Studio ===================== */
 const GR_SIZES={slide:['Slide (16 : 9)',1600,900],a4p:['A4 portrait',1240,1754],a4l:['A4 landscape',1754,1240],a3p:['A3 poster (portrait)',1754,2480],sq:['Square',1200,1200]};
@@ -155,3 +156,4 @@ function grScale(g){/* about 300 dpi when printed at the page size */return {sli
 function grResRowTools(m,h){if(m._auto==='gr')h=h.replace(/<div class="toolbar" style="margin:0;flex-wrap:wrap;justify-content:flex-end">[\s\S]*?<\/div><\/div>$/,`<div class="toolbar" style="margin:0;flex-wrap:wrap;justify-content:flex-end"><button class="secondary small" onclick="t155Open('${m._ref}')">Open</button><button class="secondary small" onclick="t155Png('${m._ref}')">PNG</button></div></div>`);return h}
 /* Syllabus topic links (a step of t152UnitsPanel): 🖼️ Diagram */
 function grUnitsLinks(c,h){return h.replace(/<a href="#" onclick="t154NewDialog\(\{courseId:'([^']*)',topicIds:\['([^']*)'\]\}\);return false">🖥️ Slides<\/a>/g,(m,cid,tid)=>m+`<a href="#" onclick="t155New({courseId:'${cid}',topicIds:['${tid}']});return false">🖼️ Diagram</a>`)}
+/*fc-engine:end*/

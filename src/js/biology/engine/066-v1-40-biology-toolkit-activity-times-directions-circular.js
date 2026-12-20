@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 066-v1-40-biology-toolkit-activity-times-directions-circular.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.40: Biology Toolkit — Activity times & directions (circular statistics) ===================== */
 const CI_EX='Time\tSex\n06:10\tMale\n06:45\tMale\n07:20\tMale\n05:55\tMale\n06:30\tMale\n07:05\tMale\n08:10\tMale\n06:50\tMale\n07:40\tMale\n06:20\tMale\n09:15\tFemale\n10:05\tFemale\n08:40\tFemale\n11:20\tFemale\n09:50\tFemale\n10:30\tFemale\n12:10\tFemale\n09:05\tFemale\n10:45\tFemale';
@@ -16,3 +17,4 @@ function ciRose(x,R,ci){const S=300,cx=S/2,cy=S/2+6,rmax=112,B=R.bins,cnt=Array(
  lab.forEach(([a,t])=>{const [x2,y2]=pt(a,rmax+4),[x3,y3]=pt(a,rmax+15);g+=`<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#e2e8f0"/><text x="${x3.toFixed(1)}" y="${(y3+4).toFixed(1)}" text-anchor="middle" font-size="10" fill="#475569">${t}</text>`});
  cnt.forEach((k,i)=>{if(!k)return;const r=rmax*Math.sqrt(k/mx),a0=i/B*2*Math.PI,a1=(i+1)/B*2*Math.PI,[x0,y0]=pt(a0,r),[x1,y1]=pt(a1,r);g+=`<path d="M${cx},${cy}L${x0.toFixed(1)},${y0.toFixed(1)}A${r.toFixed(1)},${r.toFixed(1)} 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)}Z" fill="${col}" fill-opacity="0.55" stroke="${col}" stroke-width="0.8"/>`});
  const [ax,ay]=pt(x.d.mu,rmax*x.d.rbar);g+=`<line x1="${cx}" y1="${cy}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="#111827" stroke-width="2.5"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="4" fill="#111827"/>`;return g+'</svg>'}
+/*fc-engine:end*/

@@ -1,3 +1,4 @@
+/*fc-engine:begin*/
 /* Computation from 030-v1-12-small-gaps-tasks-card-actions-teaching-import-syll.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* Home renders during start-up, before this part of the script has run, so nothing here may rely on module-level values */
 function taskSort(a,b){const P=['High','Normal','Low'],da=a.due||'9999',db=b.due||'9999';return da<db?-1:da>db?1:P.indexOf(a.priority||'Normal')-P.indexOf(b.priority||'Normal')}
@@ -20,3 +21,4 @@ function sylParse(text,{splitSemicolons=true}={}){const units=[],topics=[];let u
   const parts=splitSemicolons?line.split(/;\s*/):[line];for(let p of parts){p=p.trim();if(!p)continue;let h='';const hm=p.match(hoursRe);if(hm&&hm.index>0){h=parseFloat(hm[1]);p=p.slice(0,hm.index).trim().replace(/[,;:–—-]+$/,'').trim()}if(p)topics.push({unit,topic:p,hours:h})}}
  /* spread a unit's hours over its topics when only the unit has hours */
  units.forEach(u=>{if(u.hours==null)return;const t=topics.filter(x=>x.unit===u.label||x.unit.startsWith(u.label));if(t.length&&t.every(x=>x.hours===''))t.forEach(x=>x.hours=Math.round(u.hours/t.length*10)/10)});return topics}
+/*fc-engine:end*/

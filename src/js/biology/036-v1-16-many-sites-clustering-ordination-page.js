@@ -52,10 +52,15 @@ function msRun(){msSave();const c=msCfg(),out=document.getElementById('msOut');c
  MS.res={sites,species,X,Y:T.Y,D,hc,coph,pcoa,pca,nmds:null,factors,env,notes,cfg:{...c,k},grp:grpF,tests:null,stamp:new Date().toISOString()};
  MS.busy=true;msRenderOut();
  const pm=+c.perm||999,seed=+c.seed||1;
- msNMDSAsync(D,k,{min:+c.min||20,max:+c.max||100,seed},st=>{const el=document.getElementById('msProg');if(el)el.textContent=`NMDS: ${st.tried} start${st.tried===1?'':'s'} run · best stress ${st.best?st.best.stress.toFixed(4):'—'} · found ${st.repeats}×`}).then(nm=>{
+ msNMDSAsync(D,k,{min:+c.min||20,max:+c.max||100,seed},st=>{const el=document.getElementById('msProg');if(el)el.textContent=`NMDS: ${st.tried} start${st.tried===1?'':'s'} run · best stress ${st.best?st.best.stress.toFixed(4):'—'} · found ${st.repeats}×`}).then(async nm=>{
   if(!MS.res||MS.res.D!==D)return;MS.res.nmds=nm;MS.res.nmdsSp=fcRun('multivariate-ordination',{op:'msWaScores',args:[nm.X,X]}).raw;
-  if(grpF){const ok=msGroupCheck(grpF.values);if(ok)MS.res.tests={err:ok};else MS.res.tests={perm:fcRun('multivariate-groups',{op:'msPermanova',D:D,groups:grpF.values,perm:pm,seed:seed}).raw,pair:new Set(grpF.values).size>2?fcRun('multivariate-groups',{op:'msPairwisePermanova',args:[D,grpF.values,pm,seed]}).raw:[],anosim:fcRun('multivariate-groups',{op:'msAnosim',D:D,groups:grpF.values,perm:pm,seed:seed}).raw,disp:fcRun('multivariate-groups',{op:'msBetadisper',D:D,groups:grpF.values,type:c.disp==='centroid'?'centroid':'median'}).raw}}
-  MS.res.ef={nmds:env.length?fcRun('multivariate-ordination',{op:'msEnvfit',X:nm.X,env:env,perm:pm,seed:seed}).raw:[],pcoa:env.length&&pcoa.pts[0].length>=2?fcRun('multivariate-ordination',{op:'msEnvfit',X:pcoa.pts.map(r=>r.slice(0,2)),env:env,perm:pm,seed:seed}).raw:[],pca:env.length?fcRun('multivariate-ordination',{op:'msEnvfit',X:pca.scores.map(r=>r.slice(0,2)),env:env,perm:pm,seed:seed}).raw:[]};
+  /* v1.65: the permutation tests run in the background worker */
+  const A=fcRunAsync,none=Promise.resolve({raw:[]});
+  try{if(grpF){const ok=msGroupCheck(grpF.values);if(ok)MS.res.tests={err:ok};else{const [perm,pair,anosim,disp]=await Promise.all([A('multivariate-groups',{op:'msPermanova',D:D,groups:grpF.values,perm:pm,seed:seed}),new Set(grpF.values).size>2?A('multivariate-groups',{op:'msPairwisePermanova',args:[D,grpF.values,pm,seed]}):none,A('multivariate-groups',{op:'msAnosim',D:D,groups:grpF.values,perm:pm,seed:seed}),A('multivariate-groups',{op:'msBetadisper',D:D,groups:grpF.values,type:c.disp==='centroid'?'centroid':'median'})]);
+    if(!MS.res||MS.res.D!==D)return;MS.res.tests={perm:perm.raw,pair:pair.raw,anosim:anosim.raw,disp:disp.raw}}}
+   const [e1,e2,e3]=await Promise.all([env.length?A('multivariate-ordination',{op:'msEnvfit',X:nm.X,env:env,perm:pm,seed:seed}):none,env.length&&pcoa.pts[0].length>=2?A('multivariate-ordination',{op:'msEnvfit',X:pcoa.pts.map(r=>r.slice(0,2)),env:env,perm:pm,seed:seed}):none,env.length?A('multivariate-ordination',{op:'msEnvfit',X:pca.scores.map(r=>r.slice(0,2)),env:env,perm:pm,seed:seed}):none]);
+   if(!MS.res||MS.res.D!==D)return;MS.res.ef={nmds:e1.raw,pcoa:e2.raw,pca:e3.raw}}
+  catch(e){if(!(e&&e.stopped))throw e;if(MS.res&&MS.res.D===D&&!MS.res.ef)MS.res.ef={nmds:[],pcoa:[],pca:[]}}
   MS.busy=false;msRenderOut()})}
 
 /* ---------- page ---------- */
