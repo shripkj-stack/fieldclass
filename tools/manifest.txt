@@ -10,6 +10,7 @@ src/js/platform/engine/000a-workspace-schema.js
 src/js/platform/engine/000-start.js
 src/js/platform/000-start.js
 src/js/platform/engine/001-v1-5-storage-indexeddb-primary-localstorage-mirror.js
+src/js/platform/engine/1123-workspace-parts.js
 src/js/platform/001-v1-5-storage-indexeddb-primary-localstorage-mirror.js
 src/js/research/engine/002-v1-48-ris-and-bibtex.js
 src/js/research/002-v1-48-ris-and-bibtex.js

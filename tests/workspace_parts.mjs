@@ -1,0 +1,24 @@
+// Storage split (v1.65): engine/1123-workspace-parts.js, run in Node.
+import fs from 'node:fs'; import vm from 'node:vm'; import assert from 'node:assert/strict';
+const ctx = vm.createContext({});
+const f = 'src/js/platform/engine/1123-workspace-parts.js';
+vm.runInContext(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx, { filename: f });
+const run = (code, vars = {}) => { Object.assign(ctx, vars); const r = vm.runInContext(code, ctx); return r === undefined ? r : JSON.parse(JSON.stringify(r)); };
+const st = { projects: [{ id: 1, title: 'A “quoted” ünïcode\n' }], datasets: [], gone: undefined, fn: () => 1, n: 3, s: 'x', _savedAt: 5 };
+const parts = run('fcWsParts(st)', { st });
+assert.deepEqual(Object.keys(parts), ['projects', 'datasets', 'n', 's', '_savedAt'], 'undefined and functions are skipped, as JSON does');
+assert.equal(run('fcWsJoin(p)', { p: parts }), JSON.stringify(st), 'the joined parts are the JSON of the whole workspace');
+assert.equal(run('fcWsLength(p)', { p: parts }), JSON.stringify(st).length, 'the length is known without joining');
+assert.deepEqual(run('fcWsPlan(null,p)', { p: parts }), { put: Object.keys(parts), del: [] }, 'nothing known: everything is written');
+const next = { ...parts, projects: '[]', added: '1' }; delete next.s;
+assert.deepEqual(run('fcWsPlan(w,p)', { w: parts, p: next }), { put: ['projects', 'added'], del: ['s'] }, 'only what changed, and what is gone');
+assert.deepEqual(run('fcWsPlan(w,w)', { w: parts }), { put: [], del: [] });
+const meta = run('fcWsMeta(p,9,"1.65")', { p: parts });
+assert.deepEqual(meta, { format: 2, savedAt: 9, appVersion: '1.65', keys: Object.keys(parts) });
+const R = run('fcWsRestore(m,g)', { m: meta, g: parts });
+assert.deepEqual(R.state, JSON.parse(JSON.stringify(st))); assert.deepEqual([R.missing, R.bad], [[], []]);
+const g2 = { ...parts, datasets: '{oops' }; delete g2.n;
+const R2 = run('fcWsRestore(m,g)', { m: meta, g: g2 });
+assert.deepEqual([R2.missing, R2.bad], [['n'], ['datasets']], 'a missing or damaged part is reported');
+assert.equal(R2.state.datasets, undefined, 'and never replaced by an empty one');
+console.log('Workspace parts: split, join, plan and restore agree with JSON of the whole workspace.');
