@@ -125,7 +125,7 @@ function wsInit(){const inp=document.getElementById('globalSearch');if(!inp||inp
  window.addEventListener('resize',()=>{const p=document.getElementById('wsPanel');if(p&&!p.hidden)wsPlace()})}
 wsInit();
 
-function rxSet(kind,spec){if(spec){spec.kind=kind;RX_LAST[kind]=spec;spec.methods=typeof rxMethodsBuild==='function'?rxMethodsBuild(kind,spec):null;if(typeof fcAnRecord==='function'){const r=fcAnRecord(kind,spec);if(r)Object.defineProperty(spec,'_rec',{value:r,writable:true,configurable:true,enumerable:false})}}else delete RX_LAST[kind];return spec}
+function rxSet(kind,spec){if(spec){spec.kind=kind;RX_LAST[kind]=spec;spec.methods=typeof rxMethodsBuild==='function'?rxMethodsBuild(kind,spec):null;if(typeof fcAnRecord==='function'){const r=fcAnRecord(kind,spec);if(r){Object.defineProperty(spec,'_rec',{value:r,writable:true,configurable:true,enumerable:false});if(typeof fcPlanMethodsText==='function')fcPlanMethodsText(spec,r)}}}else delete RX_LAST[kind];return spec}
 
 function rxAttach(outId,kind,spec){const o=typeof outId==='string'?document.getElementById(outId):outId;if(!o)return;o.querySelectorAll(':scope > .rxbar').forEach(e=>e.remove());if(!rxSet(kind,spec))return;o.insertAdjacentHTML('beforeend',rxBarHTML(kind));if(typeof fcResultStatusHTML==='function'){const st=fcResultStatusHTML(kind);if(st)o.querySelector(':scope > .rxbar:last-child').insertAdjacentHTML('beforeend',st)}}
 

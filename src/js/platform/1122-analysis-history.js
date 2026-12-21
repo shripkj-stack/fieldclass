@@ -92,12 +92,13 @@ function historyPage(){const A=state.analyses||[],S=fcAnStatusAll(),q=AH.q.trim(
   const data=r.data?`${esc(r.data.name)}${r.data.v?` · version ${r.data.v}`:''}<br>`:'';
   const res=r.results.slice(0,3).map(x=>`${esc(x[0])} = ${fcAnNum(x[1])}`).join('<br>')+(r.nResults>3?`<br><span class="muted">+${r.nResults-3} more</span>`:'');
   return [`<span style="white-space:nowrap">${fcAnWhen(r.at)}</span>${r.runs>1?`<br><span class="muted">run ${r.runs} times</span>`:''}`,
-   `<b>${esc(r.title)}</b>`,r.methods.length?r.methods.map(m=>`<code>${esc(m)}</code>`).join(' '):'<span class="muted">—</span>',
+   `<b>${esc(r.title)}</b>${typeof fcPlanMatch==='function'?(m=>m.status==='none'?'':`<br><span style="font-size:12px;color:${m.status==='planned'?'var(--ok-text)':'var(--warn-text)'}">${m.status==='planned'?'planned':'exploratory'}</span>`)(fcPlanMatch(fcPlans(),r)):''}`,r.methods.length?r.methods.map(m=>`<code>${esc(m)}</code>`).join(' '):'<span class="muted">—</span>',
    `${data}<span style="color:${b[1]}" title="${esc(s.label)}">${b[0]} ${esc(s.label)}</span>`,res||'<span class="muted">—</span>',
    `<div style="display:flex;flex-wrap:wrap;gap:4px">${r.spec?`<button class="secondary small" onclick="fcAnExport('${r.id}')">⤓ R script</button>`:''}${r.methodsText?`<button class="secondary small" onclick="fcAnMethods('${r.id}')">📝 Methods</button>`:''}${r.data&&r.data.ds!=='meta'&&fcAnSnap(r)&&s.code!=='same'?`<button class="secondary small" onclick="fcAnOpenData('${r.id}')">📂 Data as used</button>`:''}<button class="secondary small" onclick="fcAnDelete('${r.id}')" aria-label="Delete this record">✕</button></div>`]});
  const sel=(id,v,opts)=>`<select id="${id}" onchange="AH.${id.slice(2).toLowerCase()}=this.value;historyPage()">${opts.map(([k,l])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
  content.innerHTML=`<div class="welcome"><div><h2>Analysis history</h2><p>Every analysis you run is kept here: the methods it ran, the data and dataset version it used, its key results, and its R script and methods text. When the data have changed since, the record says so.</p></div></div>
  ${fcAnLogHTML()}
+ ${typeof fcPlansHTML==='function'?fcPlansHTML():''}
  <div class="card"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">
   <label class="field" style="margin:0;flex:1;min-width:180px">Search<input id="ahQ" value="${esc(AH.q)}" placeholder="analysis, method or dataset" oninput="AH.q=this.value;clearTimeout(AH.t);AH.t=setTimeout(()=>{historyPage();const e=document.getElementById('ahQ');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}},250)"></label>
   <label class="field" style="margin:0">Analysis${sel('ahKind',AH.kind,[['','All'],...kinds.map(k=>[k,(A.find(r=>r.kind===k)||{}).title||k])])}</label>
@@ -117,7 +118,7 @@ function fcDsVersionsHTML(){const V=state.datasetVersions||[];if(!V.length)retur
 function fcAnById(id){return (state.analyses||[]).find(r=>r.id===id)}
 function fcAnWithSpec(r,fn){const k=r.kind,had=Object.prototype.hasOwnProperty.call(RX_LAST,k),old=RX_LAST[k];RX_LAST[k]=r.spec;try{fn(k)}finally{if(had)RX_LAST[k]=old;else delete RX_LAST[k]}}
 function fcAnExport(id){const r=fcAnById(id);if(!r||!r.spec){appAlert('The inputs of this analysis were not kept, so its R script cannot be made again.');return}fcAnWithSpec(r,k=>rxExport(k))}
-function fcAnMethods(id){const r=fcAnById(id);if(!r)return;if(r.spec&&r.spec.methods)fcAnWithSpec(r,k=>rxMethodsOpen(k));else appAlert(r.methodsText)}
+function fcAnMethods(id){const r0=fcAnById(id);if(!r0)return;/* the plan sentence is worked out now, from the plans as locked (v1.67) */let r=r0;if(r0.spec&&r0.spec.methods&&typeof fcPlanMethodsText==='function'){const sp=JSON.parse(JSON.stringify(r0.spec));fcPlanMethodsText(sp,r0);r={...r0,spec:sp}}if(r.spec&&r.spec.methods)fcAnWithSpec(r,k=>rxMethodsOpen(k));else appAlert(r.methodsText)}
 function fcAnSnap(r){return (state.datasetVersions||[]).find(v=>String(v.ds)===String(r.data.ds)&&v.v===r.data.v&&v.snap)}
 function fcAnOpenData(id){const r=fcAnById(id);if(r)fcDsVersionOpen(String(r.data.ds),r.data.v)}
 function fcDsVersionOpen(ds,v){const e=(state.datasetVersions||[]).find(x=>String(x.ds)===String(ds)&&x.v===v);if(!e||!e.snap){appAlert('No copy of this version was kept.');return}
