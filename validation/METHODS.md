@@ -2,7 +2,7 @@
 
 *Generated from `validation/methods.json` by `python tools/methods.py`; checked on every change.*
 
-70 methods · 456 R reference cases · 70 on the engine contract · hard cases: 251 covered, 0 open · 0 of 70 reviewed.
+70 methods · 477 R reference cases · 70 on the engine contract · hard cases: 251 covered, 0 open · 0 of 70 reviewed.
 
 Status ladder: 1 = Implemented (1) · 2 = Benchmarked (0) · 3 = Hard cases complete (52) · 4 = Design checked (17) · 5 = Independently reviewed (0). A level counts only when every level below it is reached; nothing is marked as checked below level 4.
 
@@ -39,7 +39,7 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Shapiro–Wilk normality test](methods/shapiro-wilk.md) | 3 | 11 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | — | awaiting review |
 | [Brown–Forsythe and Levene tests of equal variances](methods/levene-brown-forsythe.md) | 3 | 6 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | awaiting review |
 | [Fisher's exact test (2 × 2) with conditional odds ratio](methods/fisher-exact.md) | 4 | 7 | ✅ | — | — | ✅ | ✅ | — | — | — | ✅ | awaiting review |
-| [Chi-square goodness of fit and exact binomial test](methods/goodness-of-fit.md) | 4 | 6 | ✅ | — | — | ✅ | ✅ | — | — | — | ✅ | awaiting review |
+| [Chi-square goodness of fit and exact binomial test](methods/goodness-of-fit.md) | 4 | 27 | ✅ | — | — | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [Friedman test](methods/friedman.md) | 4 | 5 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | — | awaiting review |
 | [Simple linear regression](methods/linear-regression-simple.md) | 4 | 6 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [McNemar test](methods/mcnemar.md) | 4 | 4 | ✅ | — | — | ✅ | ✅ | — | — | — | — | awaiting review |

@@ -786,6 +786,17 @@ add("mm_x_glmm_singular", MXG, "Poisson GLMM whose group variance is estimated a
 add("c43_popan_norecap", MPO, "POPAN when no animal is ever recaptured: no estimate", list(kind = "popan", ch = c("1000", "0100", "0010", "0001", "1000", "0100"), group = rep("", 6), phi = ".", p = "."),
     setNames(list(), character(0)), "the likelihood has no interior maximum (capture and survival not separable)", c("zeros_constant"), expect = "error")
 
+## ---------------- v1.67: confidence intervals for a proportion (Wilson, Wilson with continuity correction, Clopper-Pearson) ----------------
+MPR <- "Statistics Lab: goodness of fit and proportions"
+pc_case <- function(x, n, p0, method, conf, edge) { r <- if (method == "cp") binom.test(x, n, p0, conf.level = conf)$conf.int else suppressWarnings(prop.test(x, n, p0, conf.level = conf, correct = method == "wilsoncc"))$conf.int
+  add(sprintf("tg_propci_%s_%d_%d%s", method, x, n, if (conf != 0.95) sprintf("_c%d", round(100 * conf)) else ""), MPR,
+      sprintf("%s interval for %d of %d (p0 = %g, %g%%)", c(wilson = "Wilson score", wilsoncc = "Wilson score with continuity correction", cp = "Clopper-Pearson")[[method]], x, n, p0, 100 * conf),
+      list(kind = "propci", x = x, n = n, method = method, conf = conf, p0 = p0), list(ci_lo = r[1], ci_hi = r[2]),
+      if (method == "cp") "binom.test()$conf.int" else sprintf("prop.test(correct = %s)$conf.int", method == "wilsoncc"), edge) }
+for (m in c("wilson", "wilsoncc", "cp")) {
+  pc_case(17, 40, 0.5, m, 0.95, character(0)); pc_case(0, 12, 0.5, m, 0.95, c("zeros_constant")); pc_case(12, 12, 0.5, m, 0.95, c("zeros_constant"))
+  pc_case(1, 1, 0.5, m, 0.95, c("small")); pc_case(0, 1, 0.5, m, 0.95, c("small")); pc_case(2, 200, 0.01, m, 0.95, character(0)); pc_case(5, 20, 0.25, m, 0.99, character(0)) }
+
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), "fieldclass_reference_edge.json")

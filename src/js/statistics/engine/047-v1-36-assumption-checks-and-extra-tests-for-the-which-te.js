@@ -35,9 +35,21 @@ function tgGof(obs,pr){const k=obs.length;if(k<2||pr.length!==k)return {error:'G
  const N=obs.reduce((s,v)=>s+v,0),P=pr.reduce((s,v)=>s+v,0);if(!(N>0))return {error:'All counts are zero.'};const E=pr.map(v=>N*v/P);let chi=0;obs.forEach((o,i)=>chi+=(o-E[i])**2/E[i]);const df=k-1;
  return {N,k,E,chi,df,p:chiSurvival(chi,df),minE:Math.min(...E),lowE:E.filter(e=>e<5).length,resid:obs.map((o,i)=>(o-E[i])/Math.sqrt(E[i])),G:2*obs.reduce((s,o,i)=>s+(o>0?o*Math.log(o/E[i]):0),0)}}
 /* exact binomial test (as R binom.test): two-sided p and Clopper–Pearson interval */
-function tgBinom(x,n,p0=0.5,conf=0.95){if(!(Number.isInteger(x)&&Number.isInteger(n)&&n>0&&x>=0&&x<=n))return {error:'Successes must be a whole number between 0 and n.'};const ld=k=>lnChoose(n,k)+k*Math.log(p0)+(n-k)*Math.log1p(-p0),dx=ld(x);let p=0;
+/* v1.67 — confidence interval for a proportion x/n. 'wilson': Wilson (1927) score interval, as R's
+   prop.test(correct = FALSE)$conf.int; 'wilsoncc': with continuity correction, as prop.test(correct = TRUE), whose
+   correction R limits to |x − n·p0| (so it depends on p0); 'cp': Clopper & Pearson (1934) exact, as binom.test(). */
+function fcPropCI(x,n,method='wilson',conf=0.95,p0=0.5){if(!(Number.isInteger(x)&&Number.isInteger(n)&&n>0&&x>=0&&x<=n))return {error:'Successes must be a whole number between 0 and n.'};
+ if(!(conf>0&&conf<1))return {error:'The confidence level must lie between 0 and 1.'};const al=(1-conf)/2;
+ if(method==='cp'){const inv=(t,a,b)=>{let L=0,H=1;for(let i=0;i<200;i++){const M=(L+H)/2;if(ibeta(M,a,b)<t)L=M;else H=M}return (L+H)/2};return {method,lo:x===0?0:inv(al,x,n-x+1),hi:x===n?1:inv(1-al,x+1,n-x)}}
+ if(method!=='wilson'&&method!=='wilsoncc')return {error:'Unknown interval: choose wilson, wilsoncc or cp.'};
+ const z=qnormAcc(1-al),est=x/n,Y=method==='wilsoncc'?Math.min(0.5,Math.abs(x-n*p0)):0,z22n=z*z/(2*n);
+ const pu=est+Y/n,pl=est-Y/n,hi=pu>=1?1:(pu+z22n+z*Math.sqrt(pu*(1-pu)/n+z22n/(2*n)))/(1+2*z22n),lo=pl<=0?0:(pl+z22n-z*Math.sqrt(pl*(1-pl)/n+z22n/(2*n)))/(1+2*z22n);
+ return {method,lo:Math.max(0,lo),hi:Math.min(1,hi)}}
+const FC_PROPCI_NAME={wilson:'Wilson score',wilsoncc:'Wilson score with continuity correction',cp:'Clopper–Pearson exact'};
+function tgBinom(x,n,p0=0.5,conf=0.95,ci='wilson'){if(!(Number.isInteger(x)&&Number.isInteger(n)&&n>0&&x>=0&&x<=n))return {error:'Successes must be a whole number between 0 and n.'};const ld=k=>lnChoose(n,k)+k*Math.log(p0)+(n-k)*Math.log1p(-p0),dx=ld(x);let p=0;
  if(p0===0||p0===1)p=(p0===0?x===0:x===n)?1:0;else for(let k=0;k<=n;k++){const v=ld(k);if(v<=dx+Math.log1p(1e-7))p+=Math.exp(v)}const al=(1-conf)/2,inv=(t,a,b)=>{let L=0,H=1;for(let i=0;i<200;i++){const M=(L+H)/2;if(ibeta(M,a,b)<t)L=M;else H=M}return (L+H)/2};
- return {x,n,p0,est:x/n,p:Math.min(1,p),lo:x===0?0:inv(al,x,n-x+1),hi:x===n?1:inv(1-al,x+1,n-x),conf}}
+ const cpLo=x===0?0:inv(al,x,n-x+1),cpHi=x===n?1:inv(1-al,x+1,n-x),I=ci==='cp'?{lo:cpLo,hi:cpHi}:fcPropCI(x,n,ci,conf,p0);if(I.error)return I;
+ return {x,n,p0,est:x/n,p:Math.min(1,p),lo:I.lo,hi:I.hi,ci,cpLo,cpHi,conf}}
 /* Friedman rank-sum test (as R friedman.test): rows = subjects/blocks, columns = conditions */
 function tgFriedman(M){const n=M.length,k=n?M[0].length:0;if(n<2||k<2)return {error:'Needs at least 2 subjects and 2 conditions.'};/* v1.66: subjects with a missing value are left out, as friedman.test does */const full=M.filter(r=>r.length===k&&r.every(Number.isFinite)),dropped=n-full.length;if(dropped){const R=tgFriedman(full);return R.error?R:{...R,dropped}}
  const R=new Array(k).fill(0);let T=0;M.forEach(row=>{const {r,ties}=rankAvg(row);r.forEach((v,j)=>R[j]+=v);T+=ties.reduce((s,t)=>s+t*t*t-t,0)});const den=n*k*(k+1)-T/(k-1);if(!(den>1e-12))return {error:'Every subject gives the same value in every condition, so there is nothing to rank.'};const chi=12*R.reduce((s,v)=>s+(v-n*(k+1)/2)**2,0)/den,df=k-1;

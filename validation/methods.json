@@ -1339,7 +1339,7 @@
     "tgBinom"
    ],
    "cases": [
-    "^tg_(gof|binom)_"
+    "^tg_(gof|binom|propci)_"
    ],
    "reference": "chisq.test(x, p = ); binom.test()",
    "specification": {
