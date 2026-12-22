@@ -27,7 +27,7 @@ test('functional response: groups, replaced food, no limit, and refusals', async
   await run('offered,eaten\n5,2\n10,12\n20,9\n40,11\n'); await expect(o).toContainText('More was eaten than offered in row 2');
   await run('offered,eaten\n' + [2, 4, 8, 16].flatMap(n => [n, n, n]).map(n => `${n},0`).join('\n')); await expect(o).toContainText('Nothing was eaten');
   await run('offered,eaten\n' + [4, 8, 16, 32].flatMap(n => [[n, n / 2], [n, n / 2 - 1], [n, n / 2 + 1]]).map(r => r.join(',')).join('\n')); await expect(o.locator('.slmain')).toContainText('no upper limit was found');
-  await run('offered,eaten,kind\n' + ['<img src=x>', 'B'].flatMap(g => [2, 4, 8, 16, 32, 64].flatMap(n => [0, 1].map(k => [n, Math.max(1, Math.round(n * .8 / (1 + .06 * n)) - k), g]))).map(r => r.join(',')).join('\n')); await page.evaluate(() => { bioInputs.frG = '2'; bioFeedingPage(); return frRun(); }); await expect(o.locator('.slmain')).toContainText('<img'; await expect(o.locator('img')).toHaveCount(0);
+  await run('offered,eaten,kind\n' + ['<img src=x>', 'B'].flatMap(g => [2, 4, 8, 16, 32, 64].flatMap(n => [0, 1].map(k => [n, Math.max(1, Math.round(n * .8 / (1 + .06 * n)) - k), g]))).map(r => r.join(',')).join('\n')); await page.evaluate(() => { bioInputs.frG = '2'; bioFeedingPage(); return frRun(); }); await expect(o.locator('.slmain')).toContainText('<img'); await expect(o.locator('img')).toHaveCount(0);
 });
 
 test('interaction network: birds and trees, parasites, yes/no tables, refusals', async ({ app }) => {
