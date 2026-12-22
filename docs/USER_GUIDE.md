@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.70)
+# FieldClass — User guide (version 1.71)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -150,7 +150,7 @@ FieldClass brings what a biologist needs, from data sheet to published result, i
 | | |
 |---|---|
 | 🔒 **Private by design** | Runs offline from one file, with no account and no upload. Unpublished data, student records and drafts never leave your computer. |
-| ✅ **Checked against R** | 2264 of 2264 reference values agree with R, including 204 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
+| ✅ **Checked against R** | 2396 of 2396 reference values agree with R, including 218 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
 | 🔁 **Repeatable in R** | Every analysis exports an R script that re-runs it and prints MATCH or DIFFERS for each value, so a reviewer can check your numbers. |
 | 📝 **Writes your methods** | Each result comes with a methods paragraph that names the test, its settings and the references to cite. |
 | 🧭 **Helps you choose** | The test guide asks about your design, checks the assumptions and explains why it recommends a test. |
@@ -206,7 +206,9 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 | Many sites: cluster & ordination ✓ | Sites × species tables: cluster analysis, NMDS, PCoA, PCA, PERMANOVA, ANOSIM, PERMDISP, envfit, indicator species (IndVal) and SIMPER, CCA and RDA with permutation tests, beta diversity split into turnover and nestedness | Biology Toolkit |
 | Richness & accumulation ✓ | Incidence-based richness (Chao2, jackknife, bootstrap) and species-accumulation curves | Biology Toolkit |
 | Mark–recapture & removal ✓ | Lincoln–Petersen/Chapman, Schnabel, Schumacher–Eschmeyer, removal sampling (Carle & Strub, Zippin); Cormack–Jolly–Seber survival with U-CARE goodness-of-fit tests and ĉ; Jolly–Seber (POPAN) population size, numbers present and arrivals | Biology Toolkit |
+| Distance sampling ✓ | Density of animals from line or point transects when some are missed; three detection functions, 95% interval, total number | Biology Toolkit |
 | Occupancy & detection ✓ | Occupancy ψ and detection probability p from repeated visits, with site and visit covariates | Biology Toolkit |
+| Behaviour ✓ | Field recorder for focal observations; time budgets, bouts and comparison of groups; sequences of behaviour | Biology Toolkit |
 | Population dynamics ✓ | Growth rates, logistic projection, cohort life tables, length–weight relationships | Biology Toolkit |
 | Resource selection & niche ✓ | Resource selection (Neu, Manly, Ivlev), niche breadth and overlap | Biology Toolkit |
 | Dispersion pattern ✓ | Random, clumped or regular pattern from quadrat counts | Biology Toolkit |
@@ -632,6 +634,8 @@ Most tools accept pasted data (**Use example data** fills in an example and show
 | Multivariate | sites × species tables: cluster analysis, NMDS, PCoA, PCA, PERMANOVA, ANOSIM, PERMDISP, environmental fitting (envfit), indicator species (IndVal) and SIMPER, constrained ordination (CCA, RDA) with permutation tests, beta-diversity partitioning (turnover and nestedness) |
 | Richness & accumulation | repeated surveys: Chao2, jackknife, bootstrap richness and species-accumulation curves |
 | Mark–recapture | Lincoln–Petersen/Chapman, Schnabel, Schumacher–Eschmeyer, removal (Carle & Strub, Zippin); open-population survival (Cormack–Jolly–Seber) with goodness-of-fit tests (U-CARE) and ĉ; open-population size and arrivals (Jolly–Seber, POPAN) |
+| Distance sampling | sightings with their distances from a line or a point: density, detection probability, effective width, total number |
+| Behaviour | a recorder for the field; time budgets with the animal as the unit; bouts per hour; what follows what |
 | Occupancy & detection | presence/absence from repeated visits: occupancy ψ and detection probability p, with site and visit covariates |
 | Population | growth rates, logistic projection, length–weight relationship, cohort life tables, growing degree-days |
 | Resource selection & niche | use vs availability (Neu, Manly, Ivlev), niche breadth and overlap |
@@ -682,6 +686,32 @@ In **Many sites**, choose **Group sites by** (e.g. Habitat or Zone) and run. The
 ### Constrained ordination: CCA and RDA
 
 When the Site information table has numeric environmental variables (soil pH, moisture, depth, canopy or coral cover…), the **CCA / RDA** tab shows how much of the community variation they explain together, tests the whole model and each variable’s *marginal* (unique) effect by permutation, gives variance inflation factors (above 10 = variables too correlated: drop one), and draws a triplot. **CCA** (unimodal responses, raw abundances) suits long gradients; **RDA** (linear) is used with Hellinger-transformed counts or with measurements. Results reproduce vegan’s cca(), rda() and anova(). 
+
+### Counting animals that are partly missed: distance sampling (from version 1.71)
+
+When you walk a line or stand at a point, you see most animals nearby and miss more of them farther away. **Distance sampling** uses the distances of the animals you did see to work out how many you missed (Buckland et al. 2001). It suits deer, primates, birds, nests, dung or plants that are easy to overlook.
+
+Choose **Lines** or **Points** and give one row for each sighting: the transect or point, its length (or number of visits), and the distance in metres. For a line, measure at a right angle to it. If animals live in groups, enter one row for each group with its size. **A transect on which nothing was seen also needs a row, with the distance left empty**; without it the density is too high.
+
+The result gives the density with its 95% interval, the chance of being seen, the effective width, and a chart of the sightings with the fitted curve. Three detection functions are fitted and the one with the lowest AIC is used, unless its best value lies at a limit. Give the size of the study area to get the total number of animals. About 60 to 80 sightings and at least 10 to 20 transects are advised; FieldClass warns below that.
+
+The method assumes that every animal on the line itself is seen, that distances are taken before the animal moves away, and that transects were not placed where animals were expected.
+
+### Recording behaviour in the field (from version 1.71)
+
+Open **Behaviour → Record in the field**. Name the animal, list the behaviours that last (feeding, resting …) and the short events you want to count (a call, a scratch), and choose **Start observation**. Tap a behaviour when it begins; the one before it ends at the same moment. Tap an event each time it happens. On a computer, keys 1–9 choose a behaviour.
+
+The recorder needs no internet. Each tap is saved with the clock time, so nothing is lost if the screen turns off or the page is closed: open the page again and the observation goes on. **Undo last tap** removes a mistake. After **End observation**, start the next animal, or choose **Analyse these records**, **Add to the Data Laboratory** or **Download CSV**.
+
+Use “Out of sight” when you cannot see the animal: that time is left out of the analysis. To use the recorder on a phone or tablet, copy the FieldClass file to it and open it in its browser. Some phones do not let a page opened from a file keep its records, so test yours first: start an observation, close the page and open it again. Download the records at the end of each day; until then they are only on that phone.
+
+### Time budgets and sequences of behaviour (from version 1.71)
+
+**Behaviour → Analyse records** takes one row for each bout, with its start and end, or one row for each scan without times. A row without an end is a short event.
+
+**The animal is the unit.** Percentages are worked out for each animal, and the mean, interval and test use one value per animal. A hundred bouts of one langur are still one langur (Machlis et al. 1985). Two groups are compared with an exact Mann–Whitney test, more with Kruskal–Wallis, and the p-values are adjusted for the number of behaviours (Holm).
+
+**What follows what?** counts how often one behaviour is followed by another and compares it with the number expected if the order were random. Because a behaviour cannot follow itself, those cells are left out of the model (quasi-independence). The diagram shows the common transitions, with the unusual ones in orange. Transitions of the same animal are pooled here, so read this p-value as a guide.
 
 ### Occupancy with imperfect detection
 
@@ -758,7 +788,7 @@ In the question exports, questions without a recorded answer are left out, and y
 
 ### Statistical validation
 
-The **Statistical Validation** page compares FieldClass with values computed in R for 477 reference cases (2264 values, all modules, including 204 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 70 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
+The **Statistical Validation** page compares FieldClass with values computed in R for 498 reference cases (2396 values, all modules, including 218 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 70 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
 
 ### Citing FieldClass
 

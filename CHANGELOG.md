@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.71 — 2026-12-22
+**Distance sampling, and behaviour from the field to the result: a recorder, time budgets and sequences.** No earlier result changes. All 2396 R reference values agree (132 of them new).
+
+**For users**
+- **Distance sampling** (Biology Toolkit). Density of animals from line or point transects when some are missed. Half-normal, hazard-rate and uniform + cosine detection functions, compared by AIC; groups of animals; density per km² or hectare with a 95% interval; total number for a study area; a chart of the sightings with the fitted curve; goodness of fit. Warnings for few sightings, few transects, a poor fit and an estimate at its limit.
+- **Field recorder of behaviour.** Large buttons for a phone, tablet or laptop; works offline. Taps are saved with the clock time, so an observation goes on after the page was closed. Undo, short events, “Out of sight”. Records go to the analysis, to the Data Laboratory or to a CSV file.
+- **Time budgets.** Continuous records or scans. The animal is the unit, so many bouts of one animal do not count as many animals. Bouts per hour, bout length, exact comparison of two groups or Kruskal–Wallis for more, Holm adjustment, and a chart of each observation as it went.
+- **Sequences of behaviour.** Which behaviour follows which more often than expected, with a flow diagram. The model leaves out the diagonal, because a behaviour cannot follow itself.
+- Each has example data (deer along transects, birds at points, langurs in a forest and a town troop), an R script that checks the numbers, and a methods text with references. The example workbook has three new sheets.
+
+**For the code and testing**
+- 21 new R reference cases, 14 of them hard cases. Half-normal and uniform fits equal the R package Distance; for the hazard-rate function Distance uses a coarser integral, so the reference here is the exact one.
+- Three methods on the engine contract and in the method registry, six plausibility rules, and browser tests that record an observation, close the page and go on.
+- `tools/compare_refs.py` no longer stops with an error when a case exists in one file only.
+
+**Not in this version:** pooling detection across species or surveys, covariates of detection, and distances grouped into bands.
+
 ## 1.70 — 2026-12-22
 **One layout for the field methods, models and meta-analysis, a finding in plain words for each, one chart style, and examples from more parts of biology.** No earlier result changes: all 2264 R reference values agree, and every frozen example gives the numbers of version 1.69.
 

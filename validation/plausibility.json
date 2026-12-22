@@ -609,6 +609,156 @@
      }
     ]
    }
+  },
+  {
+   "id": "ds-few-sightings",
+   "method": "distance-sampling",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "fewer than 60 sightings (lines) or 75 (points)",
+   "rationale": "With few distances the shape of the detection function, and so the density, is uncertain.",
+   "reference": "Buckland ST, Anderson DR, Burnham KP, Laake JL, Borchers DL, Thomas L (2001) Introduction to Distance Sampling. Oxford University Press",
+   "examples": {
+    "trigger": [
+     {
+      "n": 35,
+      "point": false
+     },
+     {
+      "n": 62,
+      "point": true
+     }
+    ],
+    "ok": [
+     {
+      "n": 82,
+      "point": false
+     },
+     {
+      "n": 86,
+      "point": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ds-few-transects",
+   "method": "distance-sampling",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "fewer than 10 transects or points",
+   "rationale": "The variance between transects cannot be estimated well from a few of them.",
+   "reference": "Buckland ST, Anderson DR, Burnham KP, Laake JL, Borchers DL, Thomas L (2001) Introduction to Distance Sampling. Oxford University Press",
+   "examples": {
+    "trigger": [
+     {
+      "K": 4,
+      "point": false
+     }
+    ],
+    "ok": [
+     {
+      "K": 12,
+      "point": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "ds-boundary",
+   "method": "distance-sampling",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "a detection parameter at the edge of its range",
+   "rationale": "Standard errors from the likelihood are not valid at a boundary.",
+   "reference": "Buckland ST, Anderson DR, Burnham KP, Laake JL, Borchers DL, Thomas L (2001) Introduction to Distance Sampling. Oxford University Press",
+   "examples": {
+    "trigger": [
+     {
+      "boundary": true
+     }
+    ],
+    "ok": [
+     {
+      "boundary": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "ds-poor-fit",
+   "method": "distance-sampling",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "goodness-of-fit p below 0.05",
+   "rationale": "A detection function that does not describe the distances gives a biased density.",
+   "reference": "Buckland ST, Anderson DR, Burnham KP, Laake JL, Borchers DL, Thomas L (2001) Introduction to Distance Sampling. Oxford University Press",
+   "examples": {
+    "trigger": [
+     {
+      "p": 0.01
+     }
+    ],
+    "ok": [
+     {
+      "p": 0.4
+     },
+     {
+      "p": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "bh-few-subjects",
+   "method": "behaviour-time-budget",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "fewer than 5 subjects",
+   "rationale": "Bouts of one animal are not independent: treating them as the sample is the pooling fallacy.",
+   "reference": "Machlis L, Dodd PWD, Fentress JC (1985) The pooling fallacy: problems arising when individuals contribute more than one observation to the data set. Zeitschrift für Tierpsychologie 68: 201–214",
+   "examples": {
+    "trigger": [
+     {
+      "n": 1
+     },
+     {
+      "n": 3
+     }
+    ],
+    "ok": [
+     {
+      "n": 12
+     }
+    ]
+   }
+  },
+  {
+   "id": "sq-small-expected",
+   "method": "behaviour-sequences",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "more than 20% of the expected transitions below 5",
+   "rationale": "The χ² distribution is a poor approximation when many expected counts are small.",
+   "reference": "Cochran WG (1954) Some methods for strengthening the common χ² tests. Biometrics 10: 417–451",
+   "examples": {
+    "trigger": [
+     {
+      "low": 6,
+      "cells": 20
+     }
+    ],
+    "ok": [
+     {
+      "low": 2,
+      "cells": 20
+     },
+     {
+      "low": 0,
+      "cells": 20
+     }
+    ]
+   }
   }
  ]
 }

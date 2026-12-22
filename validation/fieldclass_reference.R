@@ -2909,6 +2909,427 @@ for (cs in list(list("dv_pretty_a", 0.137, 9.86, 5), list("dv_pretty_b", -3.2, 4
   add(cs[[1]], DVM, sprintf("Axis ticks: pretty(c(%s, %s), n = %s)", cs[[2]], cs[[3]], cs[[4]]), list(lo = cs[[2]], hi = cs[[3]], n = cs[[4]]),
       list(at = pretty(c(cs[[2]], cs[[3]]), cs[[4]])), "base::pretty")
 
+## ---- Added analyses (v1.71): distance sampling and behaviour ----
+MDS <- "Biology Toolkit: distance sampling"; MBH <- "Biology Toolkit: behaviour analysis"
+SRCD <- "Likelihood in base R (integrate, optim); half-normal fits, SEs and densities equal those of the R package Distance"
+## Conventional distance sampling (Buckland et al. 2001) in base R. The conventions are those of the packages mrds and Distance:
+## SE of p from the outer product of the scores, encounter-rate variance R2 (lines) and P2 (points) of Fewster et al. (2009),
+## log-normal interval with Satterthwaite degrees of freedom.
+ds_ref <- function(x, w, key, point, L, n, s, k) {
+  g <- function(d, th) switch(key, hn = exp(-d^2 / (2 * exp(2 * th[1]))),
+    hr = ifelse(d == 0, 1, -expm1(-(pmax(d, 1e-300) / exp(th[2]))^(-exp(th[1])))),
+    unif = (1 + plogis(th[1]) * cos(pi * d / w)) / (1 + plogis(th[1])))
+  h <- function(d, th) g(d, th) * (if (point) 2 * d / w^2 else 1 / w)
+  int <- function(th, a, b) { m <- (a + b) / 2; integrate(h, a, m, th = th, rel.tol = 1e-12, subdivisions = 5000)$value + integrate(h, m, b, th = th, rel.tol = 1e-12, subdivisions = 5000)$value }
+  P <- function(th) int(th, 0, w); nll <- function(th) { if (any(abs(th) > 30)) return(1e10); -sum(log(h(x, th) / P(th))) }
+  st <- switch(key, hn = log(sqrt(mean(x^2))), hr = c(log(2), log(median(x))), unif = 1)
+  th <- st; for (i in 1:4) th <- optim(th, nll, method = if (length(th) == 1) "BFGS" else "Nelder-Mead", control = list(reltol = 1e-15, maxit = 5000))$par
+  for (i in 1:6) th <- th - solve(numDeriv::hessian(nll, th), numDeriv::grad(nll, th))
+  S <- numDeriv::jacobian(function(t) log(h(x, t) / P(t)), th); dP <- numDeriv::grad(P, th); p <- P(th); q <- length(th); K <- length(L); Lt <- sum(L)
+  sep <- sqrt(drop(dP %*% solve(crossprod(S)) %*% dP))
+  area <- if (point) pi * (w / 1000)^2 * Lt else 2 * w / 1000 * Lt
+  dens <- function(z) { er <- sum(z) / Lt; v <- if (point) sum((z / L - mean(z / L))^2) / (K * (K - 1)) else K / (Lt^2 * (K - 1)) * sum(L^2 * (z / L - er)^2)
+    ce <- sqrt(v) / er; cp <- sep / p; cv <- sqrt(ce^2 + cp^2); df <- cv^4 / (ce^4 / (K - 1) + cp^4 / (length(x) - q)); D <- sum(z) / (area * p); C <- exp(qt(0.975, df) * sqrt(log(1 + cv^2)))
+    c(D, D * cv, D / C, D * C, df) }
+  ct <- seq(0, w, length.out = k + 1); ob <- as.vector(table(cut(x, ct, include.lowest = TRUE))); ex <- length(x) * sapply(seq_len(k), function(i) int(th, ct[i], ct[i + 1])) / p
+  list(ds_par = th, ds_ll = -nll(th), ds_p = p, ds_se = sep, ds_groups = dens(n), ds_animals = dens(s), ds_exp = ex, ds_chi = sum((ob - ex)^2 / ex))
+}
+ds_in <- function(d, w, point, size) { d$t <- factor(d[[1]], unique(d[[1]])); ok <- !is.na(d$Distance_m) & d$Distance_m <= w; z <- if (size) d$Group_size else rep(1, nrow(d))
+  list(x = d$Distance_m[ok], L = as.numeric(tapply(d[[2]], d$t, max)), n = as.numeric(tapply(ok, d$t, sum)), s = as.numeric(tapply(ifelse(ok, z, 0), d$t, sum))) }
+ds_line <- read.csv(text = "Transect,Length_km,Distance_m,Group_size
+T01,2,9,3
+T01,2,33,1
+T02,2,4,7
+T02,2,19,8
+T03,2.5,50,3
+T03,2.5,27,5
+T03,2.5,79,2
+T03,2.5,6,2
+T03,2.5,38,3
+T04,3,66,4
+T04,3,17,4
+T04,3,11,5
+T04,3,39,2
+T04,3,40,5
+T04,3,63,3
+T05,2,43,3
+T05,2,67,5
+T05,2,125,2
+T05,2,8,4
+T05,2,34,3
+T05,2,47,5
+T05,2,3,5
+T05,2,28,2
+T05,2,46,2
+T05,2,47,8
+T05,2,6,4
+T05,2,18,2
+T06,2.5,15,5
+T06,2.5,51,3
+T06,2.5,11,2
+T06,2.5,43,2
+T06,2.5,49,4
+T06,2.5,98,5
+T06,2.5,38,3
+T06,2.5,39,5
+T06,2.5,10,2
+T06,2.5,13,4
+T06,2.5,9,4
+T07,3,18,2
+T07,3,72,3
+T07,3,19,3
+T07,3,22,7
+T07,3,51,4
+T07,3,68,3
+T07,3,27,3
+T07,3,32,1
+T07,3,1,4
+T08,2,88,5
+T08,2,44,4
+T08,2,9,4
+T08,2,4,3
+T08,2,8,1
+T08,2,26,3
+T08,2,31,4
+T08,2,81,4
+T08,2,12,2
+T09,2.5,57,2
+T09,2.5,38,6
+T09,2.5,34,5
+T09,2.5,71,8
+T09,2.5,34,4
+T09,2.5,22,5
+T09,2.5,30,3
+T09,2.5,72,4
+T09,2.5,56,4
+T09,2.5,89,2
+T10,2,35,4
+T10,2,58,5
+T10,2,22,4
+T10,2,83,3
+T11,3,9,4
+T11,3,10,4
+T11,3,74,6
+T11,3,5,7
+T11,3,53,2
+T11,3,41,4
+T12,2,45,4
+T12,2,41,1
+T12,2,10,2
+T12,2,17,1
+T12,2,89,4
+T12,2,43,5
+T12,2,98,7")
+ds_point <- read.csv(text = "Point,Visits,Distance_m
+P01,2,53
+P01,2,32
+P02,2,62
+P03,2,24
+P03,2,52
+P03,2,18
+P03,2,12
+P03,2,63
+P04,2,51
+P05,2,40
+P05,2,91
+P05,2,15
+P05,2,20
+P05,2,46
+P06,2,48
+P06,2,63
+P07,2,21
+P07,2,83
+P08,2,7
+P08,2,32
+P08,2,65
+P09,2,20
+P09,2,42
+P10,2,30
+P10,2,47
+P10,2,40
+P10,2,87
+P10,2,60
+P11,2,76
+P11,2,43
+P11,2,16
+P11,2,57
+P12,2,29
+P12,2,24
+P12,2,39
+P13,2,31
+P13,2,22
+P13,2,35
+P13,2,78
+P13,2,34
+P13,2,59
+P13,2,42
+P14,2,44
+P14,2,38
+P14,2,37
+P15,2,58
+P15,2,64
+P15,2,28
+P15,2,16
+P15,2,91
+P15,2,40
+P16,2,7
+P16,2,51
+P17,2,16
+P17,2,38
+P17,2,69
+P18,2,20
+P18,2,70
+P18,2,54
+P19,2,50
+P19,2,57
+P20,2,
+P21,2,51
+P21,2,40
+P21,2,41
+P21,2,10
+P22,2,
+P23,2,80
+P23,2,85
+P23,2,48
+P23,2,84
+P23,2,52
+P23,2,25
+P23,2,9
+P24,2,20
+P25,2,48
+P25,2,6
+P26,2,6
+P26,2,79
+P26,2,18
+P26,2,94
+P26,2,25
+P26,2,33
+P27,2,52
+P27,2,52
+P27,2,73
+P27,2,23
+P28,2,30
+P28,2,32
+P29,2,45
+P30,2,84")
+KN <- c(hn = "half-normal", hr = "hazard-rate", unif = "uniform + cosine")
+for (kk in c("hn", "hr")) { i <- ds_in(ds_line, 120, FALSE, TRUE); add(paste0("c71_ds_line_", kk), MDS, paste0("Line transects, ", KN[[kk]], " - 82 groups of deer on 12 transects"), c(list(w = 120, key = kk, point = FALSE, k = 9), i), ds_ref(i$x, 120, kk, FALSE, i$L, i$n, i$s, 9), SRCD) }
+for (kk in names(KN)) { i <- ds_in(ds_point, 90, TRUE, FALSE); add(paste0("c71_ds_point_", kk), MDS, paste0("Point transects, ", KN[[kk]], " - 86 birds at 30 points"), c(list(w = 90, key = kk, point = TRUE, k = 9), i), ds_ref(i$x, 90, kk, TRUE, i$L, i$n, i$s, 9), SRCD) }
+## Behaviour: time budget over subjects, exact rank-sum tests, and transitions under quasi-independence (Goodman 1968)
+bh_rank <- function(x, y) { r <- rank(c(x, y)); W <- sum(r[seq_along(x)]); a <- combn(length(r), length(x), function(i) sum(r[i])); min(1, 2 * min(mean(a <= W + 1e-9), mean(a >= W - 1e-9))) }
+bh_budget <- function(d, perh) { S <- d[!is.na(d$e), ]; sub <- unique(S$sub); lv <- sort(unique(S$b)); f <- function(z) { z[is.na(z)] <- 0; z }
+  D <- f(tapply(S$e - S$s, list(factor(S$sub, sub), factor(S$b, lv)), sum)); N <- f(tapply(S$e, list(factor(S$sub, sub), factor(S$b, lv)), length)); T <- rowSums(D); pc <- 100 * D / T
+  m <- colMeans(pc); se <- apply(pc, 2, sd) / sqrt(nrow(pc)); q <- qt(0.975, nrow(pc) - 1); len <- D / N; len[N == 0] <- NA
+  o <- list(bh_pct = unname(m), bh_se = unname(se), bh_lo = unname(m - q * se), bh_hi = unname(m + q * se), bh_rate = unname(colMeans(N / T * perh)), bh_len = unname(colMeans(len, na.rm = TRUE)))
+  g <- S$g[match(sub, S$sub)]; u <- unique(g)
+  if (length(u) == 2) o$bh_p <- unname(apply(pc, 2, function(v) bh_rank(v[g == u[1]], v[g == u[2]])))
+  if (length(u) > 2) o$bh_p <- unname(apply(pc, 2, function(v) kruskal.test(v, factor(g))$p.value))
+  if (length(u) > 1) o$bh_holm <- p.adjust(o$bh_p, "holm")
+  o }
+bh_trans <- function(d) { lv <- sort(unique(d$b)); N <- matrix(0, length(lv), length(lv)); for (z in split(d, d$obs)) { z <- z[order(z$s), ]; i <- match(z$b, lv); for (j in seq_along(i)[-1]) if (i[j] != i[j - 1]) N[i[j - 1], i[j]] <- N[i[j - 1], i[j]] + 1 }; N }
+bh_quasi <- function(N) { k <- nrow(N); r <- rowSums(N); cc <- colSums(N); st <- outer(r > 0, cc > 0) * (1 - diag(k)); f <- expand.grid(i = 1:k, j = 1:k); f$n <- as.vector(N); f <- f[as.vector(st) == 1, ]
+  E <- loglin(N, list(1, 2), start = st, fit = TRUE, print = FALSE, eps = 1e-12, iter = 20000)$fit; m <- glm(n ~ factor(i) + factor(j), poisson, f, control = list(epsilon = 1e-14, maxit = 200))
+  z <- unname(rstandard(m, type = "pearson")); e <- E[as.vector(st) == 1]
+  list(sq_e = e, sq_chi = sum((f$n - e)^2 / e), sq_g2 = deviance(m), sq_df = m$df.residual, sq_p = pchisq(sum((f$n - e)^2 / e), m$df.residual, lower.tail = FALSE), sq_z = z, sq_holm = p.adjust(2 * pnorm(-abs(z)), "holm")) }
+rowsl <- function(N) lapply(seq_len(nrow(N)), function(i) unname(N[i, ]))
+bh_inp <- function(d) list(obs = d$obs, sub = d$sub, g = d$g, b = d$b, s = d$s, e = d$e)
+bh_lang <- setNames(read.csv(text = "Observation,Subject,Group,Behaviour,Start_s,End_s
+Obs1,F1,Forest,Feeding,0,113
+Obs1,F1,Forest,Vigilant,113,135
+Obs1,F1,Forest,Resting,135,334
+Obs1,F1,Forest,Moving,334,344
+Obs1,F1,Forest,Feeding,344,386
+Obs1,F1,Forest,Vigilant,386,390
+Obs1,F1,Forest,Moving,390,410
+Obs1,F1,Forest,Feeding,410,502
+Obs1,F1,Forest,Resting,502,524
+Obs1,F1,Forest,Call,511,
+Obs1,F1,Forest,Feeding,524,716
+Obs1,F1,Forest,Resting,716,822
+Obs1,F1,Forest,Grooming,822,900
+Obs1,F1,Forest,Call,856,
+Obs2,F2,Forest,Feeding,0,279
+Obs2,F2,Forest,Moving,279,305
+Obs2,F2,Forest,Call,292,
+Obs2,F2,Forest,Feeding,305,323
+Obs2,F2,Forest,Vigilant,323,333
+Obs2,F2,Forest,Moving,333,390
+Obs2,F2,Forest,Feeding,390,565
+Obs2,F2,Forest,Moving,565,571
+Obs2,F2,Forest,Feeding,571,735
+Obs2,F2,Forest,Grooming,735,794
+Obs2,F2,Forest,Resting,794,851
+Obs2,F2,Forest,Feeding,851,900
+Obs3,F3,Forest,Moving,0,13
+Obs3,F3,Forest,Call,4,
+Obs3,F3,Forest,Feeding,13,71
+Obs3,F3,Forest,Moving,71,113
+Obs3,F3,Forest,Vigilant,113,143
+Obs3,F3,Forest,Moving,143,187
+Obs3,F3,Forest,Feeding,187,272
+Obs3,F3,Forest,Moving,272,323
+Obs3,F3,Forest,Grooming,323,407
+Obs3,F3,Forest,Moving,407,481
+Obs3,F3,Forest,Feeding,481,570
+Obs3,F3,Forest,Moving,570,582
+Obs3,F3,Forest,Feeding,582,598
+Obs3,F3,Forest,Resting,598,612
+Obs3,F3,Forest,Grooming,612,705
+Obs3,F3,Forest,Resting,705,900
+Obs4,F4,Forest,Moving,0,22
+Obs4,F4,Forest,Resting,22,60
+Obs4,F4,Forest,Feeding,60,107
+Obs4,F4,Forest,Resting,107,245
+Obs4,F4,Forest,Call,191,
+Obs4,F4,Forest,Feeding,245,282
+Obs4,F4,Forest,Resting,282,455
+Obs4,F4,Forest,Grooming,455,682
+Obs4,F4,Forest,Moving,682,725
+Obs4,F4,Forest,Grooming,725,742
+Obs4,F4,Forest,Resting,742,789
+Obs4,F4,Forest,Call,781,
+Obs4,F4,Forest,Feeding,789,857
+Obs4,F4,Forest,Resting,857,877
+Obs4,F4,Forest,Grooming,877,900
+Obs5,F5,Forest,Resting,0,32
+Obs5,F5,Forest,Grooming,32,57
+Obs5,F5,Forest,Resting,57,335
+Obs5,F5,Forest,Feeding,335,414
+Obs5,F5,Forest,Moving,414,432
+Obs5,F5,Forest,Resting,432,445
+Obs5,F5,Forest,Moving,445,457
+Obs5,F5,Forest,Resting,457,549
+Obs5,F5,Forest,Vigilant,549,554
+Obs5,F5,Forest,Grooming,554,594
+Obs5,F5,Forest,Feeding,594,655
+Obs5,F5,Forest,Moving,655,705
+Obs5,F5,Forest,Feeding,705,900
+Obs6,F6,Forest,Moving,0,11
+Obs6,F6,Forest,Resting,11,18
+Obs6,F6,Forest,Grooming,18,77
+Obs6,F6,Forest,Vigilant,77,96
+Obs6,F6,Forest,Resting,96,234
+Obs6,F6,Forest,Moving,234,264
+Obs6,F6,Forest,Call,261,
+Obs6,F6,Forest,Feeding,264,387
+Obs6,F6,Forest,Resting,387,455
+Obs6,F6,Forest,Moving,455,492
+Obs6,F6,Forest,Resting,492,599
+Obs6,F6,Forest,Feeding,599,669
+Obs6,F6,Forest,Moving,669,711
+Obs6,F6,Forest,Resting,711,832
+Obs6,F6,Forest,Feeding,832,900
+Obs7,T1,Town,Grooming,0,36
+Obs7,T1,Town,Resting,36,290
+Obs7,T1,Town,Grooming,290,355
+Obs7,T1,Town,Resting,355,494
+Obs7,T1,Town,Moving,494,499
+Obs7,T1,Town,Vigilant,499,518
+Obs7,T1,Town,Feeding,518,532
+Obs7,T1,Town,Vigilant,532,580
+Obs7,T1,Town,Resting,580,609
+Obs7,T1,Town,Grooming,609,657
+Obs7,T1,Town,Resting,657,735
+Obs7,T1,Town,Grooming,735,796
+Obs7,T1,Town,Feeding,796,801
+Obs7,T1,Town,Resting,801,900
+Obs8,T2,Town,Resting,0,76
+Obs8,T2,Town,Vigilant,76,100
+Obs8,T2,Town,Grooming,100,136
+Obs8,T2,Town,Resting,136,304
+Obs8,T2,Town,Grooming,304,316
+Obs8,T2,Town,Vigilant,316,407
+Obs8,T2,Town,Moving,407,421
+Obs8,T2,Town,Feeding,421,460
+Obs8,T2,Town,Moving,460,488
+Obs8,T2,Town,Resting,488,518
+Obs8,T2,Town,Grooming,518,542
+Obs8,T2,Town,Resting,542,551
+Obs8,T2,Town,Moving,551,565
+Obs8,T2,Town,Vigilant,565,588
+Obs8,T2,Town,Call,576,
+Obs8,T2,Town,Resting,588,626
+Obs8,T2,Town,Vigilant,626,675
+Obs8,T2,Town,Moving,675,743
+Obs8,T2,Town,Feeding,743,803
+Obs8,T2,Town,Moving,803,818
+Obs8,T2,Town,Feeding,818,882
+Obs8,T2,Town,Moving,882,900
+Obs9,T3,Town,Resting,0,117
+Obs9,T3,Town,Feeding,117,246
+Obs9,T3,Town,Vigilant,246,277
+Obs9,T3,Town,Grooming,277,332
+Obs9,T3,Town,Call,327,
+Obs9,T3,Town,Feeding,332,417
+Obs9,T3,Town,Grooming,417,508
+Obs9,T3,Town,Resting,508,538
+Obs9,T3,Town,Grooming,538,560
+Obs9,T3,Town,Moving,560,601
+Obs9,T3,Town,Call,576,
+Obs9,T3,Town,Feeding,601,663
+Obs9,T3,Town,Vigilant,663,691
+Obs9,T3,Town,Call,671,
+Obs9,T3,Town,Feeding,691,868
+Obs9,T3,Town,Vigilant,868,884
+Obs9,T3,Town,Moving,884,900
+Obs9,T3,Town,Call,888,
+Obs10,T4,Town,Grooming,0,69
+Obs10,T4,Town,Vigilant,69,116
+Obs10,T4,Town,Feeding,116,224
+Obs10,T4,Town,Call,167,
+Obs10,T4,Town,Vigilant,224,323
+Obs10,T4,Town,Moving,323,372
+Obs10,T4,Town,Resting,372,478
+Obs10,T4,Town,Vigilant,478,512
+Obs10,T4,Town,Moving,512,533
+Obs10,T4,Town,Resting,533,629
+Obs10,T4,Town,Feeding,629,712
+Obs10,T4,Town,Vigilant,712,826
+Obs10,T4,Town,Grooming,826,883
+Obs10,T4,Town,Resting,883,900
+Obs11,T5,Town,Moving,0,49
+Obs11,T5,Town,Vigilant,49,58
+Obs11,T5,Town,Moving,58,85
+Obs11,T5,Town,Feeding,85,125
+Obs11,T5,Town,Call,88,
+Obs11,T5,Town,Grooming,125,227
+Obs11,T5,Town,Resting,227,231
+Obs11,T5,Town,Moving,231,236
+Obs11,T5,Town,Feeding,236,294
+Obs11,T5,Town,Resting,294,378
+Obs11,T5,Town,Feeding,378,504
+Obs11,T5,Town,Moving,504,522
+Obs11,T5,Town,Vigilant,522,551
+Obs11,T5,Town,Moving,551,573
+Obs11,T5,Town,Resting,573,659
+Obs11,T5,Town,Moving,659,667
+Obs11,T5,Town,Feeding,667,717
+Obs11,T5,Town,Vigilant,717,800
+Obs11,T5,Town,Feeding,800,850
+Obs11,T5,Town,Resting,850,900
+Obs12,T6,Town,Feeding,0,20
+Obs12,T6,Town,Vigilant,20,55
+Obs12,T6,Town,Feeding,55,60
+Obs12,T6,Town,Vigilant,60,91
+Obs12,T6,Town,Moving,91,103
+Obs12,T6,Town,Grooming,103,269
+Obs12,T6,Town,Call,241,
+Obs12,T6,Town,Vigilant,269,402
+Obs12,T6,Town,Moving,402,482
+Obs12,T6,Town,Call,447,
+Obs12,T6,Town,Resting,482,537
+Obs12,T6,Town,Feeding,537,581
+Obs12,T6,Town,Resting,581,744
+Obs12,T6,Town,Call,703,
+Obs12,T6,Town,Vigilant,744,817
+Obs12,T6,Town,Call,761,
+Obs12,T6,Town,Feeding,817,890
+Obs12,T6,Town,Moving,890,894
+Obs12,T6,Town,Resting,894,900"), c("obs", "sub", "g", "b", "s", "e"))
+add("c71_bh_langur", MBH, "Time budget of 12 langurs in two troops, exact rank-sum tests with Holm", bh_inp(bh_lang), bh_budget(bh_lang, 3600), "base R: tapply, qt, combn (exact rank-sum), p.adjust")
+bh_N <- bh_trans(bh_lang[!is.na(bh_lang$e), ])
+add("c71_sq_langur", MBH, "Transitions between five behaviours, quasi-independence", c(bh_inp(bh_lang), list(fromRecords = TRUE)), c(list(sq_n = as.vector(bh_N)), bh_quasi(bh_N)), "loglin(start = 1 - diag), glm(poisson), rstandard(type = \"pearson\")")
+
 out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
             metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, na = "null", pretty = TRUE), "fieldclass_reference.json")

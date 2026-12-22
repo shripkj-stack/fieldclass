@@ -3287,6 +3287,168 @@
    }
   },
   {
+   "id": "distance-sampling",
+   "name": "Distance sampling (line and point transects)",
+   "page": "Biology Toolkit → Distance sampling",
+   "app": [
+    "dsFit",
+    "dsDensity",
+    "dsGof"
+   ],
+   "cases": [
+    "^c71_ds_"
+   ],
+   "reference": "Distance::ds(), mrds::ddf(); likelihood written out in base R",
+   "specification": {
+    "summary": "Maximum likelihood of a half-normal, hazard-rate or uniform + cosine detection function for distances truncated at w; density D = n / (2wL p) for lines and n / (πw²K p) for points; log-normal interval.",
+    "details": "SE of p by the delta method with the outer product of the scores, as in mrds. Encounter-rate variance: estimators R2 (lines) and P2 (points) of Fewster et al. (2009). CV² of density = CV² of the encounter rate + CV² of p, with Satterthwaite degrees of freedom. Animals: the sum of group sizes takes the place of the number of groups. Functions are compared by AIC; one with a parameter at its limit is not chosen automatically. The half-normal and uniform fits equal those of Distance 2.0.1; Distance integrates the hazard-rate function on a coarser grid, so its log-likelihood differs in the seventh figure and its p in the fourth, and the reference here is the exact integral.",
+    "references": [
+     "Buckland et al. (2001) Introduction to Distance Sampling",
+     "Fewster et al. (2009) Biometrics 65: 225–236",
+     "Miller et al. (2019) J Stat Softw 89(1)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Animals on the line or at the point are always seen",
+     "not checked"
+    ],
+    [
+     "Animals are recorded where they were first, before they moved",
+     "not checked"
+    ],
+    [
+     "Distances are exact",
+     "goodness-of-fit test and histogram"
+    ],
+    [
+     "Transects are placed at random with respect to the animals",
+     "not checked"
+    ],
+    [
+     "Group size does not affect detection",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "A row with an empty distance is a transect without a sighting, which is part of the method (c71_ds_ties has such a transect); unreadable rows are named and left out by the page."
+   },
+   "plausibility": [
+    "ds-few-sightings",
+    "ds-few-transects",
+    "ds-boundary",
+    "ds-poor-fit"
+   ],
+   "no_reference": null,
+   "notes": null,
+   "edges_open": {},
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "behaviour-time-budget",
+   "name": "Time budgets of behaviour",
+   "page": "Biology Toolkit → Behaviour",
+   "app": [
+    "bhBudget",
+    "bhCompare"
+   ],
+   "cases": [
+    "^c71_bh_"
+   ],
+   "reference": "base R: tapply, qt; exact rank-sum by enumeration, kruskal.test, p.adjust",
+   "specification": {
+    "summary": "Percentage of time (or scans) per behaviour for each subject, then the mean, SE and t interval over subjects; bouts per hour and mean bout length in the same way; groups compared on the subject percentages.",
+    "details": "Two groups: exact Mann–Whitney test, allowing for ties; three or more: Kruskal–Wallis; Holm adjustment over the behaviours. The same behaviour continued without a gap is one bout. Overlapping behaviours are refused. Behaviours marked to be left out (such as “Out of sight”) do not count as observation time.",
+    "references": [
+     "Altmann (1974) Behaviour 49: 227–267",
+     "Machlis et al. (1985) Z Tierpsychol 68: 201–214",
+     "Martin & Bateson (2021) Measuring Behaviour, 4th ed."
+    ]
+   },
+   "assumptions": [
+    [
+     "Subjects are independent",
+     "not checked; a subject in two groups is refused"
+    ],
+    [
+     "Behaviours exclude each other",
+     "overlapping records are refused"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Rows without a subject, a behaviour or readable times are named and left out by the page.",
+    "singular": "No model is fitted.",
+    "convergence": "Nothing is fitted by iteration."
+   },
+   "plausibility": [
+    "bh-few-subjects"
+   ],
+   "no_reference": null,
+   "notes": null,
+   "edges_open": {},
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "behaviour-sequences",
+   "name": "Sequences of behaviour (transition matrix)",
+   "page": "Biology Toolkit → Behaviour",
+   "app": [
+    "bhSeqCounts",
+    "bhQuasi"
+   ],
+   "cases": [
+    "^c71_sq_"
+   ],
+   "reference": "stats::loglin(start = 1 - diag), glm(family = poisson), rstandard(type = \"pearson\")",
+   "specification": {
+    "summary": "Transitions between one behaviour and the next different one, tested against quasi-independence (independence with the diagonal left out): χ², G², adjusted residuals with Holm-adjusted p.",
+    "details": "Expected numbers by iterative proportional fitting; df = cells − (rows + columns − connected parts); for k behaviours that all occur, (k − 1)² − k. Behaviours never followed or never preceded by another leave the table.",
+    "references": [
+     "Goodman (1968) JASA 63: 1091–1131",
+     "Lemon & Chatfield (1971) Anim Behav 19: 1–17"
+    ]
+   },
+   "assumptions": [
+    [
+     "Transitions are independent of each other",
+     "not checked; the page says that transitions of one animal are pooled"
+    ],
+    [
+     "Expected numbers are not too small",
+     "warning when more than 20% are below 5"
+    ]
+   ],
+   "edges_not_applicable": {
+    "ties": "Counts only.",
+    "convergence": "The fitting has a unique solution whenever one exists; a table without one (one behaviour in almost every transition) is refused with a message."
+   },
+   "plausibility": [
+    "sq-small-expected"
+   ],
+   "no_reference": null,
+   "notes": null,
+   "edges_open": {},
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
    "id": "occupancy",
    "name": "Single-season occupancy (MacKenzie)",
    "page": "Biology Toolkit → Occupancy",

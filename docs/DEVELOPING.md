@@ -203,6 +203,14 @@ Long pages are divided by `platform/1144-page-sections.js`: each section takes t
 
 Charts: `xaSvg` and `bioLinePlot` take their colours from `XA_COL`, and the dash and mark of a series from `chRank`.
 
+### Distance sampling and behaviour (v1.71)
+
+`biology/engine/1150-distance-sampling.js`: `dsRead` (sheet to transects), `dsFit` (one detection function), `dsDensity`,
+`dsGof`. `biology/engine/1151-behaviour.js`: `bhRead`, `bhBudget`, `bhCompare`, `bhSeqCounts`, `bhQuasi`, and the rules of the
+recorder (`brTap`, `brRows`). The recorder keeps a log of taps with clock times in `state.behaviourRec`, never a running
+count, so a session survives a closed page. Reference cases start with `c71_` and are run by `valField`
+(`validation/engine/1152-field-method-cases.js`). Pages: `biology/1153-…` and `1154-…`.
+
 ### Project workflow and exchange files (v1.68)
 
 `engine/1131-project-workflow.js` holds the pure part of the workflow: `pwHolds` (what belongs to a project), `pwSteps`,

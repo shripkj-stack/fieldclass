@@ -244,6 +244,9 @@ src/js/platform/engine/1130-interoperability.js
 src/js/platform/engine/1131-project-workflow.js
 src/js/statistics/engine/1140-statistics-lab-results.js
 src/js/biology/engine/1142-tool-findings.js
+src/js/biology/engine/1150-distance-sampling.js
+src/js/biology/engine/1151-behaviour.js
+src/js/validation/engine/1152-field-method-cases.js
 src/js/platform/1122-analysis-history.js
 src/js/platform/1125-engine-worker.js
 src/js/platform/1127-result-status.js
@@ -253,4 +256,6 @@ src/js/platform/1133-project-workflow.js
 src/js/statistics/1141-statistics-lab.js
 src/js/biology/1143-tool-pages.js
 src/js/platform/1144-page-sections.js
+src/js/biology/1153-distance-sampling.js
+src/js/biology/1154-behaviour.js
 src/page/19.html

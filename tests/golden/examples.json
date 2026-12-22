@@ -136,6 +136,16 @@
    "sha": "ba9e6c6657a800a7",
    "first": "58.5 95 37.8 76.6 50.0 20 40 41.8 95 28.5 56.3 57.9"
   },
+  "biology > distance > Distance sampling": {
+   "n": 45,
+   "sha": "f6e6ca180a547935",
+   "first": "92.45 95 65.94 130 0.489 120 0.046 58.6 00.20 40.60 81020406080100120 7.16"
+  },
+  "biology > behaviour > Analyse records": {
+   "n": 132,
+   "sha": "af2dbca8efb47d1f",
+   "first": "1 2 3 4 5 6 1 2 3 4 5 6"
+  },
   "biology > population > Two counts": {
    "n": 5,
    "sha": "5748efa3c4f600cd",

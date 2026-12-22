@@ -797,6 +797,79 @@ for (m in c("wilson", "wilsoncc", "cp")) {
   pc_case(17, 40, 0.5, m, 0.95, character(0)); pc_case(0, 12, 0.5, m, 0.95, c("zeros_constant")); pc_case(12, 12, 0.5, m, 0.95, c("zeros_constant"))
   pc_case(1, 1, 0.5, m, 0.95, c("small")); pc_case(0, 1, 0.5, m, 0.95, c("small")); pc_case(2, 200, 0.01, m, 0.95, character(0)); pc_case(5, 20, 0.25, m, 0.99, character(0)) }
 
+## ---------------- Distance sampling and behaviour (v1.71) ----------------
+MDS <- "Biology Toolkit: distance sampling"; MBH <- "Biology Toolkit: behaviour analysis"
+SRCD <- "Likelihood in base R (integrate, optim); half-normal fits, SEs and densities equal those of the R package Distance"
+## Conventional distance sampling (Buckland et al. 2001) in base R. The conventions are those of the packages mrds and Distance:
+## SE of p from the outer product of the scores, encounter-rate variance R2 (lines) and P2 (points) of Fewster et al. (2009),
+## log-normal interval with Satterthwaite degrees of freedom.
+ds_ref <- function(x, w, key, point, L, n, s, k) {
+  g <- function(d, th) switch(key, hn = exp(-d^2 / (2 * exp(2 * th[1]))),
+    hr = ifelse(d == 0, 1, -expm1(-(pmax(d, 1e-300) / exp(th[2]))^(-exp(th[1])))),
+    unif = (1 + plogis(th[1]) * cos(pi * d / w)) / (1 + plogis(th[1])))
+  h <- function(d, th) g(d, th) * (if (point) 2 * d / w^2 else 1 / w)
+  int <- function(th, a, b) { m <- (a + b) / 2; integrate(h, a, m, th = th, rel.tol = 1e-12, subdivisions = 5000)$value + integrate(h, m, b, th = th, rel.tol = 1e-12, subdivisions = 5000)$value }
+  P <- function(th) int(th, 0, w); nll <- function(th) { if (any(abs(th) > 30)) return(1e10); -sum(log(h(x, th) / P(th))) }
+  st <- switch(key, hn = log(sqrt(mean(x^2))), hr = c(log(2), log(median(x))), unif = 1)
+  th <- st; for (i in 1:4) th <- optim(th, nll, method = if (length(th) == 1) "BFGS" else "Nelder-Mead", control = list(reltol = 1e-15, maxit = 5000))$par
+  for (i in 1:6) th <- th - solve(numDeriv::hessian(nll, th), numDeriv::grad(nll, th))
+  S <- numDeriv::jacobian(function(t) log(h(x, t) / P(t)), th); dP <- numDeriv::grad(P, th); p <- P(th); q <- length(th); K <- length(L); Lt <- sum(L)
+  sep <- sqrt(drop(dP %*% solve(crossprod(S)) %*% dP))
+  area <- if (point) pi * (w / 1000)^2 * Lt else 2 * w / 1000 * Lt
+  dens <- function(z) { er <- sum(z) / Lt; v <- if (point) sum((z / L - mean(z / L))^2) / (K * (K - 1)) else K / (Lt^2 * (K - 1)) * sum(L^2 * (z / L - er)^2)
+    ce <- sqrt(v) / er; cp <- sep / p; cv <- sqrt(ce^2 + cp^2); df <- cv^4 / (ce^4 / (K - 1) + cp^4 / (length(x) - q)); D <- sum(z) / (area * p); C <- exp(qt(0.975, df) * sqrt(log(1 + cv^2)))
+    c(D, D * cv, D / C, D * C, df) }
+  ct <- seq(0, w, length.out = k + 1); ob <- as.vector(table(cut(x, ct, include.lowest = TRUE))); ex <- length(x) * sapply(seq_len(k), function(i) int(th, ct[i], ct[i + 1])) / p
+  list(ds_par = th, ds_ll = -nll(th), ds_p = p, ds_se = sep, ds_groups = dens(n), ds_animals = dens(s), ds_exp = ex, ds_chi = sum((ob - ex)^2 / ex))
+}
+ds_in <- function(d, w, point, size) { d$t <- factor(d[[1]], unique(d[[1]])); ok <- !is.na(d$Distance_m) & d$Distance_m <= w; z <- if (size) d$Group_size else rep(1, nrow(d))
+  list(x = d$Distance_m[ok], L = as.numeric(tapply(d[[2]], d$t, max)), n = as.numeric(tapply(ok, d$t, sum)), s = as.numeric(tapply(ifelse(ok, z, 0), d$t, sum))) }
+## Behaviour: time budget over subjects, exact rank-sum tests, and transitions under quasi-independence (Goodman 1968)
+bh_rank <- function(x, y) { r <- rank(c(x, y)); W <- sum(r[seq_along(x)]); a <- combn(length(r), length(x), function(i) sum(r[i])); min(1, 2 * min(mean(a <= W + 1e-9), mean(a >= W - 1e-9))) }
+bh_budget <- function(d, perh) { S <- d[!is.na(d$e), ]; sub <- unique(S$sub); lv <- sort(unique(S$b)); f <- function(z) { z[is.na(z)] <- 0; z }
+  D <- f(tapply(S$e - S$s, list(factor(S$sub, sub), factor(S$b, lv)), sum)); N <- f(tapply(S$e, list(factor(S$sub, sub), factor(S$b, lv)), length)); T <- rowSums(D); pc <- 100 * D / T
+  m <- colMeans(pc); se <- apply(pc, 2, sd) / sqrt(nrow(pc)); q <- qt(0.975, nrow(pc) - 1); len <- D / N; len[N == 0] <- NA
+  o <- list(bh_pct = unname(m), bh_se = unname(se), bh_lo = unname(m - q * se), bh_hi = unname(m + q * se), bh_rate = unname(colMeans(N / T * perh)), bh_len = unname(colMeans(len, na.rm = TRUE)))
+  g <- S$g[match(sub, S$sub)]; u <- unique(g)
+  if (length(u) == 2) o$bh_p <- unname(apply(pc, 2, function(v) bh_rank(v[g == u[1]], v[g == u[2]])))
+  if (length(u) > 2) o$bh_p <- unname(apply(pc, 2, function(v) kruskal.test(v, factor(g))$p.value))
+  if (length(u) > 1) o$bh_holm <- p.adjust(o$bh_p, "holm")
+  o }
+bh_trans <- function(d) { lv <- sort(unique(d$b)); N <- matrix(0, length(lv), length(lv)); for (z in split(d, d$obs)) { z <- z[order(z$s), ]; i <- match(z$b, lv); for (j in seq_along(i)[-1]) if (i[j] != i[j - 1]) N[i[j - 1], i[j]] <- N[i[j - 1], i[j]] + 1 }; N }
+bh_quasi <- function(N) { k <- nrow(N); r <- rowSums(N); cc <- colSums(N); st <- outer(r > 0, cc > 0) * (1 - diag(k)); f <- expand.grid(i = 1:k, j = 1:k); f$n <- as.vector(N); f <- f[as.vector(st) == 1, ]
+  E <- loglin(N, list(1, 2), start = st, fit = TRUE, print = FALSE, eps = 1e-12, iter = 20000)$fit; m <- glm(n ~ factor(i) + factor(j), poisson, f, control = list(epsilon = 1e-14, maxit = 200))
+  z <- unname(rstandard(m, type = "pearson")); e <- E[as.vector(st) == 1]
+  list(sq_e = e, sq_chi = sum((f$n - e)^2 / e), sq_g2 = deviance(m), sq_df = m$df.residual, sq_p = pchisq(sum((f$n - e)^2 / e), m$df.residual, lower.tail = FALSE), sq_z = z, sq_holm = p.adjust(2 * pnorm(-abs(z)), "holm")) }
+rowsl <- function(N) lapply(seq_len(nrow(N)), function(i) unname(N[i, ]))
+bh_inp <- function(d) list(obs = d$obs, sub = d$sub, g = d$g, b = d$b, s = d$s, e = d$e)
+set.seed(20261222)
+ds_case <- function(id, label, x, w, key, point, L, n, s, k, edge) add(id, MDS, label, list(w = w, key = key, point = point, k = k, x = x, L = L, n = n, s = s), ds_ref(x, w, key, point, L, n, s, k), SRCD, edge)
+xs <- round(abs(rnorm(14, 0, 40)), 1); xs <- xs[xs <= 100]; ns <- as.numeric(table(factor(rep_len(c(1, 1, 2), length(xs)), 1:2)))
+ds_case("c71_ds_small", "Line transects, half-normal: few sightings on only 2 transects (df from 1 transect contrast)", xs, 100, "hn", FALSE, c(2, 3), ns, ns, 4, c("small", "ci_df"))
+xh <- c(rep(0, 9), rep(5, 7), rep(10, 12), rep(20, 9), rep(30, 5), rep(50, 6), rep(75, 3), 100); nh <- c(20, 0, 25, 7)
+ds_case("c71_ds_ties", "Distances rounded to 0, 5, 10, 20 m, hazard-rate; one transect without a sighting", xh, 100, "hr", FALSE, c(3, 1.5, 4, 2), nh, nh, 5, c("ties", "zeros_constant"))
+xu <- round(abs(rnorm(60, 0, 35)), 2); xu <- xu[xu <= 90 & xu > 0]; nu <- c(length(xu) - 12, 1, 2, 9)
+ds_case("c71_ds_unbal", "Points with 1 to 12 visits, half-normal, almost all sightings at one point", xu, 90, "hn", TRUE, c(12, 1, 2, 4), nu, nu, 6, c("unbalanced"))
+add("c71_ds_limit", MDS, "Uniform + cosine when all sightings are close: the cosine term reaches its limit and p is 0.5", list(w = 100, key = "unif", point = FALSE, k = 5, x = c(1, 2, 3, 5, 8, 9, 12, 14, 15, 20, 22, 30), L = c(2, 2), n = c(5, 7), s = c(5, 7), limit = TRUE),
+    list(ds_p = 0.5, ds_ll = sum(log((1 + cos(pi * c(1, 2, 3, 5, 8, 9, 12, 14, 15, 20, 22, 30) / 100)) / 2 / 100 / 0.5)), ds_boundary = 1), "closed form at the limit a = 1", c("convergence"))
+add("c71_ds_const", MDS, "All distances the same: no detection function can be fitted", list(w = 100, key = "hn", point = FALSE, k = 5, x = rep(20, 15), L = c(2, 2), n = c(7, 8), s = c(7, 8)), setNames(list(), character(0)), "no curve is identified by one distance", c("zeros_constant", "singular"), expect = "error")
+add("c71_ds_few", MDS, "Three sightings: refused", list(w = 100, key = "hr", point = FALSE, k = 5, x = c(3, 20, 60), L = c(2, 2), n = c(1, 2), s = c(1, 2)), setNames(list(), character(0)), "fewer distances than needed for two parameters", c("small"), expect = "error")
+bh_make <- function(ns, lv, pr) do.call(rbind, lapply(seq_along(ns), function(i) { b <- sample(lv, ns[i], TRUE, pr); e <- cumsum(sample(5:40, ns[i], TRUE)); data.frame(obs = paste0("o", i), sub = paste0("a", i), g = "", b = b, s = c(0, head(e, -1)), e = e) }))
+bh_merge <- function(d) do.call(rbind, lapply(split(d, factor(d$obs, unique(d$obs))), function(z) { r <- cumsum(c(TRUE, tail(z$b, -1) != head(z$b, -1))); do.call(rbind, lapply(split(z, r), function(y) { y$e[1] <- max(y$e); y[1, ] })) }))
+bh_case <- function(id, label, d, edge) add(id, MBH, label, bh_inp(d), bh_budget(bh_merge(d), 3600), "base R: tapply, qt, combn (exact rank-sum) or kruskal.test, p.adjust", edge)
+d1 <- bh_make(c(6, 8, 7, 9, 5, 8), c("Graze", "Rest", "Walk"), c(5, 3, 2)); d1$g <- c("Bull", "Cow")[1 + (as.integer(sub("a", "", d1$sub)) > 3)]
+bh_case("c71_bh_small", "3 against 3 cattle, a behaviour repeated without a gap joined into one bout", d1, c("small", "ci_df"))
+d2 <- bh_make(c(4, 30, 6, 12, 5, 9, 15, 3, 7, 20, 4), c("Forage", "Fly", "Preen", "Sing"), c(6, 2, 1, 1)); d2$g <- c("A", "B", "C")[c(1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3)][as.integer(sub("a", "", d2$sub))]
+bh_case("c71_bh_unbal", "Three groups of 3, 5 and 3 birds with 3 to 30 bouts each (Kruskal-Wallis)", d2, c("unbalanced"))
+d3 <- data.frame(obs = rep(paste0("o", 1:8), each = 2), sub = rep(paste0("a", 1:8), each = 2), g = rep(c("Hand", "Wild"), each = 8), b = rep(c("Rest", "Eat"), 8), s = rep(c(0, 50), 8), e = rep(c(50, 100), 8))
+bh_case("c71_bh_ties", "Every subject spends 50% on each behaviour: no difference, exact p = 1", d3, c("ties", "zeros_constant"))
+add("c71_bh_overlap", MBH, "Two behaviours at the same time in one animal: refused", list(obs = c("o1", "o1"), sub = c("a", "a"), g = c("", ""), b = c("Eat", "Walk"), s = c(0, 10), e = c(20, 30)), setNames(list(), character(0)), "shares of time are not defined for overlapping states", character(0), expect = "error")
+sq_case <- function(id, label, N, edge) add(id, MBH, label, list(N = rowsl(N)), bh_quasi(N), "loglin(start = 1 - diag), glm(poisson), rstandard(type = \"pearson\")", edge)
+sq_case("c71_sq_zero", "Transitions: one behaviour is never followed by another, and some transitions never occur", matrix(c(0, 9, 4, 0, 7, 0, 12, 0, 3, 8, 0, 0, 6, 5, 0, 0), 4, byrow = FALSE), c("zeros_constant", "missing"))
+sq_case("c71_sq_three", "Transitions between three behaviours (df = 1)", matrix(c(0, 14, 9, 11, 0, 17, 16, 8, 0), 3), c("small", "ci_df"))
+sq_case("c71_sq_unbal", "Transitions: one common and four rare behaviours", matrix(c(0, 60, 12, 5, 9, 55, 0, 3, 1, 2, 14, 2, 0, 1, 1, 6, 1, 1, 0, 2, 10, 3, 1, 1, 0), 5), c("unbalanced"))
+add("c71_sq_two", MBH, "Only two behaviours: each can only be followed by the other, so nothing can be tested", list(N = list(c(0, 7), c(8, 0))), setNames(list(), character(0)), "df = 0", c("singular"), expect = "error")
+
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), "fieldclass_reference_edge.json")

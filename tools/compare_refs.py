@@ -26,7 +26,7 @@ for name in ['fieldclass_reference.json', 'fieldclass_reference_edge.json']:
     B = {c['id']: c for c in json.loads((Path(sys.argv[2]) / name).read_text())['cases']}
     diff = {}
     for i in sorted(set(A) | set(B)):
-        if i not in A or i not in B: diff[i] = ['only in the ' + ('committed' if i in A else 'regenerated') + ' file']; continue
+        if i not in A or i not in B: diff[i] = (['only in the ' + ('committed' if i in A else 'regenerated') + ' file'], []); continue
         out = []
         walk(A[i]['inputs'], B[i]['inputs'], 'inputs', out); walk(A[i]['ref'], B[i]['ref'], 'ref', out)
         if out:

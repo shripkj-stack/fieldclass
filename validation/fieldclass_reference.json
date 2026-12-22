@@ -60431,6 +60431,185 @@
         ]
       },
       "source": "base::pretty"
+    },
+    {
+      "id": "c71_ds_line_hn",
+      "module": "Biology Toolkit: distance sampling",
+      "label": "Line transects, half-normal - 82 groups of deer on 12 transects",
+      "inputs": {
+        "w": 120,
+        "key": "hn",
+        "point": false,
+        "k": 9,
+        "x": [9, 33, 4, 19, 50, 27, 79, 6, 38, 66, 17, 11, 39, 40, 63, 43, 67, 8, 34, 47, 3, 28, 46, 47, 6, 18, 15, 51, 11, 43, 49, 98, 38, 39, 10, 13, 9, 18, 72, 19, 22, 51, 68, 27, 32, 1, 88, 44, 9, 4, 8, 26, 31, 81, 12, 57, 38, 34, 71, 34, 22, 30, 72, 56, 89, 35, 58, 22, 83, 9, 10, 74, 5, 53, 41, 45, 41, 10, 17, 89, 43, 98],
+        "L": [2, 2, 2.5, 3, 2, 2.5, 3, 2, 2.5, 2, 3, 2],
+        "n": [2, 2, 5, 6, 11, 11, 9, 9, 10, 4, 6, 7],
+        "s": [4, 15, 15, 23, 43, 39, 30, 30, 43, 16, 27, 24]
+      },
+      "ref": {
+        "ds_par": 3.85681785871527,
+        "ds_ll": -371.484579348077,
+        "ds_p": 0.48862913488075,
+        "ds_se": 0.0464013366636344,
+        "ds_groups": [24.5345666841847, 4.04598203980266, 17.4943139013867, 34.4080348491399, 23.8252827815009],
+        "ds_animals": [92.4534281147937, 15.2335713919587, 65.9440709235369, 129.619482850679, 23.8613907069375],
+        "ds_exp": [18.4023921414169, 17.0064448789671, 14.5241893700428, 11.4632851788114, 8.36112452136558, 5.63583305607267, 3.5106592440106, 2.02094978301339, 1.07512182629962],
+        "ds_chi": 7.16180802750708
+      },
+      "source": "Likelihood in base R (integrate, optim); half-normal fits, SEs and densities equal those of the R package Distance"
+    },
+    {
+      "id": "c71_ds_line_hr",
+      "module": "Biology Toolkit: distance sampling",
+      "label": "Line transects, hazard-rate - 82 groups of deer on 12 transects",
+      "inputs": {
+        "w": 120,
+        "key": "hr",
+        "point": false,
+        "k": 9,
+        "x": [9, 33, 4, 19, 50, 27, 79, 6, 38, 66, 17, 11, 39, 40, 63, 43, 67, 8, 34, 47, 3, 28, 46, 47, 6, 18, 15, 51, 11, 43, 49, 98, 38, 39, 10, 13, 9, 18, 72, 19, 22, 51, 68, 27, 32, 1, 88, 44, 9, 4, 8, 26, 31, 81, 12, 57, 38, 34, 71, 34, 22, 30, 72, 56, 89, 35, 58, 22, 83, 9, 10, 74, 5, 53, 41, 45, 41, 10, 17, 89, 43, 98],
+        "L": [2, 2, 2.5, 3, 2, 2.5, 3, 2, 2.5, 2, 3, 2],
+        "n": [2, 2, 5, 6, 11, 11, 9, 9, 10, 4, 6, 7],
+        "s": [4, 15, 15, 23, 43, 39, 30, 30, 43, 16, 27, 24]
+      },
+      "ref": {
+        "ds_par": [1.30756400197232, 4.0419133540828],
+        "ds_ll": -371.520779109115,
+        "ds_p": 0.57156912417607,
+        "ds_se": 0.0526081788758501,
+        "ds_groups": [20.9743731536385, 3.42396371019177, 14.9960411224182, 29.3360311296033, 22.9569401162531],
+        "ds_animals": [79.0375768838331, 12.8913799836502, 56.5271330703894, 110.512212814489, 22.9905281389208],
+        "ds_exp": [15.9405235967653, 15.9405235640569, 15.8725641042079, 13.8082487365837, 9.01559213217823, 5.24224356769947, 3.07829028524442, 1.888240231685, 1.21377378157902],
+        "ds_chi": 7.5460041144266
+      },
+      "source": "Likelihood in base R (integrate, optim); half-normal fits, SEs and densities equal those of the R package Distance"
+    },
+    {
+      "id": "c71_ds_point_hn",
+      "module": "Biology Toolkit: distance sampling",
+      "label": "Point transects, half-normal - 86 birds at 30 points",
+      "inputs": {
+        "w": 90,
+        "key": "hn",
+        "point": true,
+        "k": 9,
+        "x": [53, 32, 62, 24, 52, 18, 12, 63, 51, 40, 15, 20, 46, 48, 63, 21, 83, 7, 32, 65, 20, 42, 30, 47, 40, 87, 60, 76, 43, 16, 57, 29, 24, 39, 31, 22, 35, 78, 34, 59, 42, 44, 38, 37, 58, 64, 28, 16, 40, 7, 51, 16, 38, 69, 20, 70, 54, 50, 57, 51, 40, 41, 10, 80, 85, 48, 84, 52, 25, 9, 20, 48, 6, 6, 79, 18, 25, 33, 52, 52, 73, 23, 30, 32, 45, 84],
+        "L": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+        "n": [2, 1, 5, 1, 4, 2, 2, 3, 2, 5, 4, 3, 7, 3, 5, 2, 3, 3, 2, 0, 4, 0, 7, 1, 2, 5, 4, 2, 1, 1],
+        "s": [2, 1, 5, 1, 4, 2, 2, 3, 2, 5, 4, 3, 7, 3, 5, 2, 3, 3, 2, 0, 4, 0, 7, 1, 2, 5, 4, 2, 1, 1]
+      },
+      "ref": {
+        "ds_par": 3.58872993042402,
+        "ds_ll": -379.320762003183,
+        "ds_p": 0.308677515516979,
+        "ds_se": 0.0373015910782851,
+        "ds_groups": [182.476655841603, 30.6624898105437, 130.984913605002, 254.210420198066, 89.4042565873213],
+        "ds_animals": [182.476655841603, 30.6624898105437, 130.984913605002, 254.210420198066, 89.4042565873213],
+        "ds_exp": [3.37476920987105, 9.38454864409759, 13.43872696217, 14.9840718014595, 14.2221519791735, 11.8946953671983, 8.91636931358426, 6.0487482783158, 3.73591844413007],
+        "ds_chi": 4.50407997265471
+      },
+      "source": "Likelihood in base R (integrate, optim); half-normal fits, SEs and densities equal those of the R package Distance"
+    },
+    {
+      "id": "c71_ds_point_hr",
+      "module": "Biology Toolkit: distance sampling",
+      "label": "Point transects, hazard-rate - 86 birds at 30 points",
+      "inputs": {
+        "w": 90,
+        "key": "hr",
+        "point": true,
+        "k": 9,
+        "x": [53, 32, 62, 24, 52, 18, 12, 63, 51, 40, 15, 20, 46, 48, 63, 21, 83, 7, 32, 65, 20, 42, 30, 47, 40, 87, 60, 76, 43, 16, 57, 29, 24, 39, 31, 22, 35, 78, 34, 59, 42, 44, 38, 37, 58, 64, 28, 16, 40, 7, 51, 16, 38, 69, 20, 70, 54, 50, 57, 51, 40, 41, 10, 80, 85, 48, 84, 52, 25, 9, 20, 48, 6, 6, 79, 18, 25, 33, 52, 52, 73, 23, 30, 32, 45, 84],
+        "L": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+        "n": [2, 1, 5, 1, 4, 2, 2, 3, 2, 5, 4, 3, 7, 3, 5, 2, 3, 3, 2, 0, 4, 0, 7, 1, 2, 5, 4, 2, 1, 1],
+        "s": [2, 1, 5, 1, 4, 2, 2, 3, 2, 5, 4, 3, 7, 3, 5, 2, 3, 3, 2, 0, 4, 0, 7, 1, 2, 5, 4, 2, 1, 1]
+      },
+      "ref": {
+        "ds_par": [0.964517753999728, 3.56829408587152],
+        "ds_ll": -379.563532819659,
+        "ds_p": 0.317403210338361,
+        "ds_se": 0.0623957400749118,
+        "ds_groups": [177.460211271926, 40.5748634511109, 113.46825020106, 277.541308065244, 112.989846514852],
+        "ds_animals": [177.460211271926, 40.5748634511109, 113.46825020106, 277.541308065244, 112.989846514852],
+        "ds_exp": [3.34504617621816, 10.0161604007835, 15.0687722730879, 15.007518327922, 12.4850380724031, 9.99512134216961, 8.04173399739117, 6.57354931675086, 5.46706009327369],
+        "ds_chi": 5.47754504533977
+      },
+      "source": "Likelihood in base R (integrate, optim); half-normal fits, SEs and densities equal those of the R package Distance"
+    },
+    {
+      "id": "c71_ds_point_unif",
+      "module": "Biology Toolkit: distance sampling",
+      "label": "Point transects, uniform + cosine - 86 birds at 30 points",
+      "inputs": {
+        "w": 90,
+        "key": "unif",
+        "point": true,
+        "k": 9,
+        "x": [53, 32, 62, 24, 52, 18, 12, 63, 51, 40, 15, 20, 46, 48, 63, 21, 83, 7, 32, 65, 20, 42, 30, 47, 40, 87, 60, 76, 43, 16, 57, 29, 24, 39, 31, 22, 35, 78, 34, 59, 42, 44, 38, 37, 58, 64, 28, 16, 40, 7, 51, 16, 38, 69, 20, 70, 54, 50, 57, 51, 40, 41, 10, 80, 85, 48, 84, 52, 25, 9, 20, 48, 6, 6, 79, 18, 25, 33, 52, 52, 73, 23, 30, 32, 45, 84],
+        "L": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+        "n": [2, 1, 5, 1, 4, 2, 2, 3, 2, 5, 4, 3, 7, 3, 5, 2, 3, 3, 2, 0, 4, 0, 7, 1, 2, 5, 4, 2, 1, 1],
+        "s": [2, 1, 5, 1, 4, 2, 2, 3, 2, 5, 4, 3, 7, 3, 5, 2, 3, 3, 2, 0, 4, 0, 7, 1, 2, 5, 4, 2, 1, 1]
+      },
+      "ref": {
+        "ds_par": 1.84570115326451,
+        "ds_ll": -379.694636609484,
+        "ds_p": 0.348776471145823,
+        "ds_se": 0.0237465847346136,
+        "ds_groups": [161.497249456036, 21.828036522511, 123.254506126309, 211.605744905889, 50.0989090768558],
+        "ds_animals": [161.497249456036, 21.828036522511, 123.254506126309, 211.605744905889, 50.0989090768558],
+        "ds_exp": [3.00146932399344, 8.50597425110358, 12.6155132521408, 14.7176071848144, 14.6193196655877, 12.6107448186913, 9.44398478234465, 6.22846795210436, 4.25691876921971],
+        "ds_chi": 5.56598776245277
+      },
+      "source": "Likelihood in base R (integrate, optim); half-normal fits, SEs and densities equal those of the R package Distance"
+    },
+    {
+      "id": "c71_bh_langur",
+      "module": "Biology Toolkit: behaviour analysis",
+      "label": "Time budget of 12 langurs in two troops, exact rank-sum tests with Holm",
+      "inputs": {
+        "obs": ["Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs2", "Obs2", "Obs2", "Obs2", "Obs2", "Obs2", "Obs2", "Obs2", "Obs2", "Obs2", "Obs2", "Obs2", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12"],
+        "sub": ["F1", "F1", "F1", "F1", "F1", "F1", "F1", "F1", "F1", "F1", "F1", "F1", "F1", "F1", "F2", "F2", "F2", "F2", "F2", "F2", "F2", "F2", "F2", "F2", "F2", "F2", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "T1", "T1", "T1", "T1", "T1", "T1", "T1", "T1", "T1", "T1", "T1", "T1", "T1", "T1", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T4", "T4", "T4", "T4", "T4", "T4", "T4", "T4", "T4", "T4", "T4", "T4", "T4", "T4", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6"],
+        "g": ["Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town"],
+        "b": ["Feeding", "Vigilant", "Resting", "Moving", "Feeding", "Vigilant", "Moving", "Feeding", "Resting", "Call", "Feeding", "Resting", "Grooming", "Call", "Feeding", "Moving", "Call", "Feeding", "Vigilant", "Moving", "Feeding", "Moving", "Feeding", "Grooming", "Resting", "Feeding", "Moving", "Call", "Feeding", "Moving", "Vigilant", "Moving", "Feeding", "Moving", "Grooming", "Moving", "Feeding", "Moving", "Feeding", "Resting", "Grooming", "Resting", "Moving", "Resting", "Feeding", "Resting", "Call", "Feeding", "Resting", "Grooming", "Moving", "Grooming", "Resting", "Call", "Feeding", "Resting", "Grooming", "Resting", "Grooming", "Resting", "Feeding", "Moving", "Resting", "Moving", "Resting", "Vigilant", "Grooming", "Feeding", "Moving", "Feeding", "Moving", "Resting", "Grooming", "Vigilant", "Resting", "Moving", "Call", "Feeding", "Resting", "Moving", "Resting", "Feeding", "Moving", "Resting", "Feeding", "Grooming", "Resting", "Grooming", "Resting", "Moving", "Vigilant", "Feeding", "Vigilant", "Resting", "Grooming", "Resting", "Grooming", "Feeding", "Resting", "Resting", "Vigilant", "Grooming", "Resting", "Grooming", "Vigilant", "Moving", "Feeding", "Moving", "Resting", "Grooming", "Resting", "Moving", "Vigilant", "Call", "Resting", "Vigilant", "Moving", "Feeding", "Moving", "Feeding", "Moving", "Resting", "Feeding", "Vigilant", "Grooming", "Call", "Feeding", "Grooming", "Resting", "Grooming", "Moving", "Call", "Feeding", "Vigilant", "Call", "Feeding", "Vigilant", "Moving", "Call", "Grooming", "Vigilant", "Feeding", "Call", "Vigilant", "Moving", "Resting", "Vigilant", "Moving", "Resting", "Feeding", "Vigilant", "Grooming", "Resting", "Moving", "Vigilant", "Moving", "Feeding", "Call", "Grooming", "Resting", "Moving", "Feeding", "Resting", "Feeding", "Moving", "Vigilant", "Moving", "Resting", "Moving", "Feeding", "Vigilant", "Feeding", "Resting", "Feeding", "Vigilant", "Feeding", "Vigilant", "Moving", "Grooming", "Call", "Vigilant", "Moving", "Call", "Resting", "Feeding", "Resting", "Call", "Vigilant", "Call", "Feeding", "Moving", "Resting"],
+        "s": [0, 113, 135, 334, 344, 386, 390, 410, 502, 511, 524, 716, 822, 856, 0, 279, 292, 305, 323, 333, 390, 565, 571, 735, 794, 851, 0, 4, 13, 71, 113, 143, 187, 272, 323, 407, 481, 570, 582, 598, 612, 705, 0, 22, 60, 107, 191, 245, 282, 455, 682, 725, 742, 781, 789, 857, 877, 0, 32, 57, 335, 414, 432, 445, 457, 549, 554, 594, 655, 705, 0, 11, 18, 77, 96, 234, 261, 264, 387, 455, 492, 599, 669, 711, 832, 0, 36, 290, 355, 494, 499, 518, 532, 580, 609, 657, 735, 796, 801, 0, 76, 100, 136, 304, 316, 407, 421, 460, 488, 518, 542, 551, 565, 576, 588, 626, 675, 743, 803, 818, 882, 0, 117, 246, 277, 327, 332, 417, 508, 538, 560, 576, 601, 663, 671, 691, 868, 884, 888, 0, 69, 116, 167, 224, 323, 372, 478, 512, 533, 629, 712, 826, 883, 0, 49, 58, 85, 88, 125, 227, 231, 236, 294, 378, 504, 522, 551, 573, 659, 667, 717, 800, 850, 0, 20, 55, 60, 91, 103, 241, 269, 402, 447, 482, 537, 581, 703, 744, 761, 817, 890, 894],
+        "e": [113, 135, 334, 344, 386, 390, 410, 502, 524, null, 716, 822, 900, null, 279, 305, null, 323, 333, 390, 565, 571, 735, 794, 851, 900, 13, null, 71, 113, 143, 187, 272, 323, 407, 481, 570, 582, 598, 612, 705, 900, 22, 60, 107, 245, null, 282, 455, 682, 725, 742, 789, null, 857, 877, 900, 32, 57, 335, 414, 432, 445, 457, 549, 554, 594, 655, 705, 900, 11, 18, 77, 96, 234, 264, null, 387, 455, 492, 599, 669, 711, 832, 900, 36, 290, 355, 494, 499, 518, 532, 580, 609, 657, 735, 796, 801, 900, 76, 100, 136, 304, 316, 407, 421, 460, 488, 518, 542, 551, 565, 588, null, 626, 675, 743, 803, 818, 882, 900, 117, 246, 277, 332, null, 417, 508, 538, 560, 601, null, 663, 691, null, 868, 884, 900, null, 69, 116, 224, null, 323, 372, 478, 512, 533, 629, 712, 826, 883, 900, 49, 58, 85, 125, null, 227, 231, 236, 294, 378, 504, 522, 551, 573, 659, 667, 717, 800, 850, 900, 20, 55, 60, 91, 103, 269, null, 402, 482, null, 537, 581, 744, null, 817, null, 890, 894, 900]
+      },
+      "ref": {
+        "bh_pct": [31.5925925925926, 14.3425925925926, 10.5, 33.3240740740741, 10.2407407407407],
+        "bh_se": [5.72563451808989, 2.1900643895051, 1.95963284008476, 4.79650347952869, 3.35388817732096],
+        "bh_lo": [18.9905559861683, 9.52229337164672, 6.18687719974522, 22.7670410953035, 2.85888263385051],
+        "bh_hi": [44.1946291990169, 19.1628918135385, 14.8131228002548, 43.8811070528446, 17.622598847631],
+        "bh_rate": [14, 8, 13.3333333333333, 14, 8.66666666666667],
+        "bh_len": [77.5805555555555, 72.4583333333333, 26.7777777777778, 83.9013888888889, 33.0984848484849],
+        "bh_p": [0.24025974025974, 0.37012987012987, 0.937229437229437, 0.668831168831169, 0.00216450216450216],
+        "bh_holm": [0.961038961038961, 1, 1, 1, 0.0108225108225108]
+      },
+      "source": "base R: tapply, qt, combn (exact rank-sum), p.adjust"
+    },
+    {
+      "id": "c71_sq_langur",
+      "module": "Biology Toolkit: behaviour analysis",
+      "label": "Transitions between five behaviours, quasi-independence",
+      "inputs": {
+        "obs": ["Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs1", "Obs2", "Obs2", "Obs2", "Obs2", "Obs2", "Obs2", "Obs2", "Obs2", "Obs2", "Obs2", "Obs2", "Obs2", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs3", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs4", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs5", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs6", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs7", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs8", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs9", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs10", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs11", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12", "Obs12"],
+        "sub": ["F1", "F1", "F1", "F1", "F1", "F1", "F1", "F1", "F1", "F1", "F1", "F1", "F1", "F1", "F2", "F2", "F2", "F2", "F2", "F2", "F2", "F2", "F2", "F2", "F2", "F2", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F3", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F4", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F5", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "F6", "T1", "T1", "T1", "T1", "T1", "T1", "T1", "T1", "T1", "T1", "T1", "T1", "T1", "T1", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T2", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T3", "T4", "T4", "T4", "T4", "T4", "T4", "T4", "T4", "T4", "T4", "T4", "T4", "T4", "T4", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T5", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6", "T6"],
+        "g": ["Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Forest", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town", "Town"],
+        "b": ["Feeding", "Vigilant", "Resting", "Moving", "Feeding", "Vigilant", "Moving", "Feeding", "Resting", "Call", "Feeding", "Resting", "Grooming", "Call", "Feeding", "Moving", "Call", "Feeding", "Vigilant", "Moving", "Feeding", "Moving", "Feeding", "Grooming", "Resting", "Feeding", "Moving", "Call", "Feeding", "Moving", "Vigilant", "Moving", "Feeding", "Moving", "Grooming", "Moving", "Feeding", "Moving", "Feeding", "Resting", "Grooming", "Resting", "Moving", "Resting", "Feeding", "Resting", "Call", "Feeding", "Resting", "Grooming", "Moving", "Grooming", "Resting", "Call", "Feeding", "Resting", "Grooming", "Resting", "Grooming", "Resting", "Feeding", "Moving", "Resting", "Moving", "Resting", "Vigilant", "Grooming", "Feeding", "Moving", "Feeding", "Moving", "Resting", "Grooming", "Vigilant", "Resting", "Moving", "Call", "Feeding", "Resting", "Moving", "Resting", "Feeding", "Moving", "Resting", "Feeding", "Grooming", "Resting", "Grooming", "Resting", "Moving", "Vigilant", "Feeding", "Vigilant", "Resting", "Grooming", "Resting", "Grooming", "Feeding", "Resting", "Resting", "Vigilant", "Grooming", "Resting", "Grooming", "Vigilant", "Moving", "Feeding", "Moving", "Resting", "Grooming", "Resting", "Moving", "Vigilant", "Call", "Resting", "Vigilant", "Moving", "Feeding", "Moving", "Feeding", "Moving", "Resting", "Feeding", "Vigilant", "Grooming", "Call", "Feeding", "Grooming", "Resting", "Grooming", "Moving", "Call", "Feeding", "Vigilant", "Call", "Feeding", "Vigilant", "Moving", "Call", "Grooming", "Vigilant", "Feeding", "Call", "Vigilant", "Moving", "Resting", "Vigilant", "Moving", "Resting", "Feeding", "Vigilant", "Grooming", "Resting", "Moving", "Vigilant", "Moving", "Feeding", "Call", "Grooming", "Resting", "Moving", "Feeding", "Resting", "Feeding", "Moving", "Vigilant", "Moving", "Resting", "Moving", "Feeding", "Vigilant", "Feeding", "Resting", "Feeding", "Vigilant", "Feeding", "Vigilant", "Moving", "Grooming", "Call", "Vigilant", "Moving", "Call", "Resting", "Feeding", "Resting", "Call", "Vigilant", "Call", "Feeding", "Moving", "Resting"],
+        "s": [0, 113, 135, 334, 344, 386, 390, 410, 502, 511, 524, 716, 822, 856, 0, 279, 292, 305, 323, 333, 390, 565, 571, 735, 794, 851, 0, 4, 13, 71, 113, 143, 187, 272, 323, 407, 481, 570, 582, 598, 612, 705, 0, 22, 60, 107, 191, 245, 282, 455, 682, 725, 742, 781, 789, 857, 877, 0, 32, 57, 335, 414, 432, 445, 457, 549, 554, 594, 655, 705, 0, 11, 18, 77, 96, 234, 261, 264, 387, 455, 492, 599, 669, 711, 832, 0, 36, 290, 355, 494, 499, 518, 532, 580, 609, 657, 735, 796, 801, 0, 76, 100, 136, 304, 316, 407, 421, 460, 488, 518, 542, 551, 565, 576, 588, 626, 675, 743, 803, 818, 882, 0, 117, 246, 277, 327, 332, 417, 508, 538, 560, 576, 601, 663, 671, 691, 868, 884, 888, 0, 69, 116, 167, 224, 323, 372, 478, 512, 533, 629, 712, 826, 883, 0, 49, 58, 85, 88, 125, 227, 231, 236, 294, 378, 504, 522, 551, 573, 659, 667, 717, 800, 850, 0, 20, 55, 60, 91, 103, 241, 269, 402, 447, 482, 537, 581, 703, 744, 761, 817, 890, 894],
+        "e": [113, 135, 334, 344, 386, 390, 410, 502, 524, null, 716, 822, 900, null, 279, 305, null, 323, 333, 390, 565, 571, 735, 794, 851, 900, 13, null, 71, 113, 143, 187, 272, 323, 407, 481, 570, 582, 598, 612, 705, 900, 22, 60, 107, 245, null, 282, 455, 682, 725, 742, 789, null, 857, 877, 900, 32, 57, 335, 414, 432, 445, 457, 549, 554, 594, 655, 705, 900, 11, 18, 77, 96, 234, 264, null, 387, 455, 492, 599, 669, 711, 832, 900, 36, 290, 355, 494, 499, 518, 532, 580, 609, 657, 735, 796, 801, 900, 76, 100, 136, 304, 316, 407, 421, 460, 488, 518, 542, 551, 565, 588, null, 626, 675, 743, 803, 818, 882, 900, 117, 246, 277, 332, null, 417, 508, 538, 560, 601, null, 663, 691, null, 868, 884, 900, null, 69, 116, 224, null, 323, 372, 478, 512, 533, 629, 712, 826, 883, 900, 49, 58, 85, 125, null, 227, 231, 236, 294, 378, 504, 522, 551, 573, 659, 667, 717, 800, 850, 900, 20, 55, 60, 91, 103, 269, null, 402, 482, null, 537, 581, 744, null, 817, null, 890, 894, 900],
+        "fromRecords": true
+      },
+      "ref": {
+        "sq_n": [0, 3, 18, 12, 6, 3, 0, 3, 12, 4, 13, 3, 0, 8, 12, 11, 12, 12, 0, 4, 12, 4, 5, 5, 0],
+        "sq_e": [6.33778072280861, 12.4802854429199, 12.4585800822182, 7.72335375205332, 6.33778072280861, 5.9845586605761, 5.97415048482061, 3.70351013179469, 11.9740547056697, 5.74181040319714, 11.2870431865374, 6.99709170459582, 12.9648108194684, 6.21689874219957, 12.2422460267759, 7.57604441155617, 7.72335375205332, 3.70351013179469, 7.29290986972813, 7.28022624642386],
+        "sq_chi": 31.0769993386924,
+        "sq_g2": 29.4102171880179,
+        "sq_df": 11,
+        "sq_p": 0.00107095082293364,
+        "sq_z": [-1.73465587469534, 2.3565001118327, -0.196851311644485, -0.836607250495353, -1.73465587558516, -1.57307185125688, 3.18535392200364, 0.183408342655415, 0.443956256796924, -1.46556430448347, -1.44243044201642, 2.49440157978646, -0.832798402855146, 3.0170008560845, -0.103551406143412, -1.74154428639813, 2.07611075478421, 0.183408342572762, -1.12740353878704, -1.12509094428055],
+        "sq_holm": [1, 0.313617055562825, 1, 1, 1, 1, 0.0289154147587782, 1, 1, 1, 1, 0.227105479308655, 1, 0.0485049272721158, 1, 1, 0.606139339414476, 1, 1, 1]
+      },
+      "source": "loglin(start = 1 - diag), glm(poisson), rstandard(type = \"pearson\")"
     }
   ]
 }
