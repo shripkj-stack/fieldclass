@@ -252,4 +252,5 @@ src/js/platform/1132-exchange-files.js
 src/js/platform/1133-project-workflow.js
 src/js/statistics/1141-statistics-lab.js
 src/js/biology/1143-tool-pages.js
+src/js/platform/1144-page-sections.js
 src/page/19.html

@@ -37,7 +37,7 @@ function exInject(){const c=document.getElementById('content');if(!c)return;
  /* Power & sample size, and Biology Toolkit calculators with "e.g." placeholders */
  const targets=[];
  const pc=document.getElementById('pw_power');if(pc){const btn=[...c.querySelectorAll('button')].find(b=>b.textContent.trim()==='Calculate'&&/pwRun/.test(b.getAttribute('onclick')||''));if(btn)targets.push([btn,'pw'])}
- [['bioRunMR'],['rmRun'],['grRun'],['lgRun'],['hweRun']].forEach(([f])=>{const btn=[...c.querySelectorAll('button')].find(b=>(b.getAttribute('onclick')||'').startsWith(f+'('));if(btn)targets.push([btn,f])});
+ [['molRun'],['c1v1Run'],['pctRun'],['rcfRun'],['bioRunMR'],['rmRun'],['grRun'],['lgRun'],['hweRun']].forEach(([f])=>{const btn=[...c.querySelectorAll('button')].find(b=>(b.getAttribute('onclick')||'').startsWith(f+'('));if(btn)targets.push([btn,f])});
  targets.forEach(([btn,key])=>{if(c.querySelector('[data-exkey="'+key+'"]'))return;const card=btn.closest('.card')||btn.parentElement.parentElement;
   const b=exBtn(key==='pw'?'Use example values':'Use example data','Fill the boxes with the example values shown in grey');b.dataset.exkey=key;
   b.onclick=()=>{exFromPlaceholders(card)};(card.querySelector('.slrow')||btn.parentElement).append(b);if(b.closest('.slrow'))b.className='fcex'});
