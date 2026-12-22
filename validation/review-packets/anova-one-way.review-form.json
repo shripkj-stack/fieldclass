@@ -1,0 +1,58 @@
+{
+ "method": "anova-one-way",
+ "method_name": "One-way ANOVA with effect sizes",
+ "fieldclass_version": "1.66",
+ "packet_sha256": "50cb776a0c02b847af11d8310f6194944cec45c1e7dd87171ac775e84369e50b",
+ "reviewer": {
+  "name": "",
+  "affiliation": "",
+  "orcid": "",
+  "email": ""
+ },
+ "date": "YYYY-MM-DD",
+ "checklist": {
+  "specification": {
+   "answer": "",
+   "comment": ""
+  },
+  "reference_implementation": {
+   "answer": "",
+   "comment": ""
+  },
+  "reference_cases": {
+   "answer": "",
+   "comment": ""
+  },
+  "hard_cases": {
+   "answer": "",
+   "comment": ""
+  },
+  "assumptions": {
+   "answer": "",
+   "comment": ""
+  },
+  "plausibility": {
+   "answer": "",
+   "comment": ""
+  },
+  "design": {
+   "answer": "",
+   "comment": ""
+  },
+  "simulations": {
+   "answer": "",
+   "comment": ""
+  },
+  "page_output": {
+   "answer": "",
+   "comment": ""
+  },
+  "limitations": {
+   "answer": "",
+   "comment": ""
+  }
+ },
+ "verdict": "",
+ "comments": "",
+ "statement": "I, [name], reviewed the method One-way ANOVA with effect sizes in FieldClass 1.66 using the packet with SHA-256 50cb776a0c02b847…, and the answers above are my own."
+}

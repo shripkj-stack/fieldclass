@@ -53,3 +53,5 @@ None yet.
 
 Status: **awaiting review**.
 
+To review this method, generate its packet with `python tools/review_packet.py species-association` (see `validation/reviews/README.md`).
+

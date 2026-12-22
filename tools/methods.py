@@ -31,6 +31,38 @@ def load():
 
 CI_KEY = re.compile(r'(^|_)(lo|hi|df\d?|lower|upper)($|_)|[a-z0-9](Lo|Hi)$|^(lo|hi)[A-Z]|^(conf|ci)($|_)')
 
+# v1.67: signed reviews. Each is a JSON file in validation/reviews/ (see validation/reviews/README.md), written from a
+# review packet (tools/review_packet.py). A method's review status comes from its newest review, never from editing
+# methods.json by hand: 'reviewed' only for the verdict "approved".
+REVIEW_VERDICTS = {'approved': 'reviewed', 'approved with changes': 'reviewed with changes requested', 'not approved': 'review: not approved'}
+REVIEW_CHECKLIST = ['specification', 'reference_implementation', 'reference_cases', 'hard_cases', 'assumptions', 'plausibility', 'design', 'simulations', 'page_output', 'limitations']
+def load_reviews(d=None):
+    d = d or os.environ.get('FC_REVIEWS_DIR') or P('validation/reviews'); out, probs = [], []
+    if not os.path.isdir(d): return out, probs
+    for f in sorted(os.listdir(d)):
+        if not f.endswith('.json'): continue
+        try: r = json.load(open(os.path.join(d, f), encoding='utf-8'))
+        except Exception as e: probs.append(f'review {f}: not valid JSON ({e})'); continue
+        miss = [k for k in ('method', 'fieldclass_version', 'packet_sha256', 'reviewer', 'date', 'checklist', 'verdict', 'statement') if not r.get(k)]
+        if miss: probs.append(f"review {f}: missing {', '.join(miss)}"); continue
+        rv = r['reviewer']
+        if not (isinstance(rv, dict) and rv.get('name') and rv.get('affiliation')): probs.append(f'review {f}: the reviewer needs a name and an affiliation'); continue
+        if r['verdict'] not in REVIEW_VERDICTS: probs.append(f"review {f}: verdict must be one of {', '.join(REVIEW_VERDICTS)}"); continue
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(r['date'])): probs.append(f'review {f}: date must be YYYY-MM-DD'); continue
+        if not re.fullmatch(r'[0-9a-f]{64}', str(r['packet_sha256'])): probs.append(f'review {f}: packet_sha256 must be the SHA-256 of the packet reviewed'); continue
+        gaps = [k for k in REVIEW_CHECKLIST if k not in r['checklist'] or r['checklist'][k].get('answer') not in ('yes', 'no', 'not applicable')]
+        if gaps: probs.append(f"review {f}: checklist items without an answer (yes, no, not applicable): {', '.join(gaps)}"); continue
+        if r['verdict'] == 'approved' and any(r['checklist'][k]['answer'] == 'no' for k in REVIEW_CHECKLIST): probs.append(f'review {f}: "approved" with a checklist item answered no'); continue
+        if rv['name'].strip().lower() not in r['statement'].lower(): probs.append(f'review {f}: the statement must carry the reviewer\'s name'); continue
+        r['_file'] = f; out.append(r)
+    return out, probs
+def apply_reviews(reg, reviews):
+    for m in reg['methods']:
+        mine = sorted([r for r in reviews if r['method'] == m['id']], key=lambda r: r['date'])
+        if mine:
+            r = mine[-1]; m['review'] = {'status': REVIEW_VERDICTS[r['verdict']], 'by': f"{r['reviewer']['name']} ({r['reviewer']['affiliation']})", 'date': r['date'], 'version': r['fieldclass_version'], 'file': r['_file'], 'count': len(mine)}
+        else: m['review'] = {'status': 'awaiting review', 'by': None, 'date': None, 'version': None}
+
 def analyse(reg, cases, scen, plaus, fns):
     problems, kinds = [], list(reg['edge_kinds'])
     owner = {}
@@ -142,7 +174,8 @@ def card(m, reg, scen, plaus):
     pr = [r for r in plaus['rules'] if r['id'] in (m.get('plausibility') or [])]
     L += ['', '## Scientific validation (plausibility checks)', '']
     L += [f"- `{r['id']}` ({'refuses' if r.get('kind') == 'refusal' else 'warns'} when {r['condition']}): {r['rationale']} *{r['reference']}*" for r in pr] or ['None yet.']
-    rv = m['review']; L += ['', '## Review', '', f"Status: **{rv['status']}**" + (f" — by {rv['by']}, {rv['date']}, FieldClass {rv['version']}" if rv.get('by') else '') + '.', '']
+    rv = m['review']; L += ['', '## Review', '', f"Status: **{rv['status']}**" + (f" — by {rv['by']}, {rv['date']}, FieldClass {rv['version']} (signed review: `validation/reviews/{rv['file']}`)" if rv.get('by') else '') + '.',
+          '', f"To review this method, generate its packet with `python tools/review_packet.py {m['id']}` (see `validation/reviews/README.md`).", '']
     if m.get('notes'): L += ['## Notes', '', m['notes'], '']
     return '\n'.join(L)
 
@@ -178,7 +211,8 @@ def appdata(reg, scen, plaus):
 
 if __name__ == '__main__':
     reg, cases, scen, plaus, fns = load()
-    problems = analyse(reg, cases, scen, plaus, fns)
+    reviews, rprobs = load_reviews(); apply_reviews(reg, reviews)
+    problems = analyse(reg, cases, scen, plaus, fns) + rprobs + [f"review {r['_file']}: unknown method {r['method']}" for r in reviews if r['method'] not in {m['id'] for m in reg['methods']}]
     files = {P('validation/methods', m['id'] + '.md'): card(m, reg, scen, plaus) + '\n' for m in reg['methods']}
     files[P('validation/METHODS.md')] = index(reg, cases)
     files[P('src/js/validation/1101-method-registry-data.js')] = appdata(reg, scen, plaus)

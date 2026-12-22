@@ -83,3 +83,5 @@ Data drawn from a known truth with a fixed seed and analysed through `fcRun` (`t
 
 Status: **awaiting review**.
 
+To review this method, generate its packet with `python tools/review_packet.py glm` (see `validation/reviews/README.md`).
+

@@ -1,0 +1,58 @@
+{
+ "method": "linear-regression-simple",
+ "method_name": "Simple linear regression",
+ "fieldclass_version": "1.66",
+ "packet_sha256": "2f79b3137e756aa3c6126321cab3d047a3a52321e5c9e7d6acda392f654175da",
+ "reviewer": {
+  "name": "",
+  "affiliation": "",
+  "orcid": "",
+  "email": ""
+ },
+ "date": "YYYY-MM-DD",
+ "checklist": {
+  "specification": {
+   "answer": "",
+   "comment": ""
+  },
+  "reference_implementation": {
+   "answer": "",
+   "comment": ""
+  },
+  "reference_cases": {
+   "answer": "",
+   "comment": ""
+  },
+  "hard_cases": {
+   "answer": "",
+   "comment": ""
+  },
+  "assumptions": {
+   "answer": "",
+   "comment": ""
+  },
+  "plausibility": {
+   "answer": "",
+   "comment": ""
+  },
+  "design": {
+   "answer": "",
+   "comment": ""
+  },
+  "simulations": {
+   "answer": "",
+   "comment": ""
+  },
+  "page_output": {
+   "answer": "",
+   "comment": ""
+  },
+  "limitations": {
+   "answer": "",
+   "comment": ""
+  }
+ },
+ "verdict": "",
+ "comments": "",
+ "statement": "I, [name], reviewed the method Simple linear regression in FieldClass 1.66 using the packet with SHA-256 2f79b3137e756aa3…, and the answers above are my own."
+}

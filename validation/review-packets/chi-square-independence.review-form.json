@@ -1,0 +1,58 @@
+{
+ "method": "chi-square-independence",
+ "method_name": "Chi-square test of independence with Cramér's V",
+ "fieldclass_version": "1.66",
+ "packet_sha256": "a3bcc10ad3e9f5698c3296cf7ba120a879b693eaf315c7618c58c5713513f0d4",
+ "reviewer": {
+  "name": "",
+  "affiliation": "",
+  "orcid": "",
+  "email": ""
+ },
+ "date": "YYYY-MM-DD",
+ "checklist": {
+  "specification": {
+   "answer": "",
+   "comment": ""
+  },
+  "reference_implementation": {
+   "answer": "",
+   "comment": ""
+  },
+  "reference_cases": {
+   "answer": "",
+   "comment": ""
+  },
+  "hard_cases": {
+   "answer": "",
+   "comment": ""
+  },
+  "assumptions": {
+   "answer": "",
+   "comment": ""
+  },
+  "plausibility": {
+   "answer": "",
+   "comment": ""
+  },
+  "design": {
+   "answer": "",
+   "comment": ""
+  },
+  "simulations": {
+   "answer": "",
+   "comment": ""
+  },
+  "page_output": {
+   "answer": "",
+   "comment": ""
+  },
+  "limitations": {
+   "answer": "",
+   "comment": ""
+  }
+ },
+ "verdict": "",
+ "comments": "",
+ "statement": "I, [name], reviewed the method Chi-square test of independence with Cramér's V in FieldClass 1.66 using the packet with SHA-256 a3bcc10ad3e9f569…, and the answers above are my own."
+}

@@ -86,3 +86,5 @@ None yet.
 
 Status: **awaiting review**.
 
+To review this method, generate its packet with `python tools/review_packet.py t-test-two-sample` (see `validation/reviews/README.md`).
+

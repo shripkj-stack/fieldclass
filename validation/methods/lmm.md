@@ -63,3 +63,5 @@ A variance at its boundary (0) or a correlation at ±1 is reported as a singular
 
 Status: **awaiting review**.
 
+To review this method, generate its packet with `python tools/review_packet.py lmm` (see `validation/reviews/README.md`).
+
