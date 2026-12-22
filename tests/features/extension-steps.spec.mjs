@@ -40,7 +40,7 @@ test('every step of the folded functions still runs', async ({ app }) => {
     rows: all.map(t152ResRow).join(''), forTopic: t152ResFor('smp-t0').length, units: t152UnitsPanel(t152Course('smp-c')) }; });
   expect(lib.kinds).toEqual(expect.arrayContaining(['deck', 'gr', 'sm']));
   for (const s of ['t153Export(', 't154Present(', 't155Png(']) expect(lib.rows).toContain(s);
-  for (const s of ['📝 Notes', '🖥️ Slides', '🖼️ Diagram']) expect(lib.units).toContain(s);
+  for (const s of ['📝 Notes', '🖥 Slides', '🖼 Diagram']) expect(lib.units).toContain(s);
   expect(lib.forTopic).toBeGreaterThanOrEqual(3);
 
   // Schedule entries that are lectures go to the lecture planner

@@ -1,6 +1,6 @@
 /*fc-engine:begin*/
 /* Computation from 1050-v1-54-1-teaching-studio-polish.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
-const TEACH_GROUPS=[['overview','Overview','📋',['overview'],''],['plan','Plan','🗓️',['courses','planner','schedule'],'Syllabus, lectures and the class schedule'],['create','Create','✏️',['studymat','decks','graphics','materials'],'Teaching material and the resource library'],['assess','Assess','✅',['questions','coverage','exam','papers','quizzes'],'Questions, papers and quizzes']];
+const TEACH_GROUPS=[['overview','Overview','📋',['overview'],''],['plan','Plan','🗓',['courses','planner','schedule'],'Syllabus, lectures and the class schedule'],['create','Create','✏',['studymat','decks','graphics','materials'],'Teaching material and the resource library'],['assess','Assess','✅',['questions','coverage','exam','papers','quizzes'],'Questions, papers and quizzes']];
 const teachGroupMem={};
 function teachGroupOf(t){return TEACH_GROUPS.find(g=>g[3].includes(t))||TEACH_GROUPS[0]}
 /* exam builder: the default paper fits the question bank */

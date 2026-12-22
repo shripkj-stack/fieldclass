@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.69 — 2026-12-22
+**A new look for the whole app, a new Home page and a page for each test in the Statistics Lab.** No calculation, saved record or file format changes. All 2264 R reference values agree, and the numbers of every everyday test were compared with version 1.68 and are the same.
+
+**For users**
+- **One set of text sizes, colours and icons** on every page, in light and dark mode. No text on a page is smaller than 12 pixels. The coloured emoji are replaced by plain line icons that look the same on every computer. The icons are part of the file, so they work offline.
+- **Home** starts with the project you are working on, its five steps and what to do next; then what you may want to do, your tasks, what is coming up and recent work. Planned lectures are now listed under *Coming up*.
+- **Statistics Lab: one page for each test.** The Lab opens on a list (compare two groups, relate two categories …). Each page has the same order: data, options, result, report.
+- **Results you can read at a glance:** the finding in one sentence, a chart that shows every value, and a table with effect sizes and 95% intervals. With **Names for the report** the sentence, chart and table use your own names of the groups and measurements. A result that is not significant is worded as “did not differ clearly”.
+- The buttons under a result are now **Add to manuscript**, **Methods text** and **R script** on every page.
+
+**Fixed**
+- The hint in the search box was cut off; cards touched each other or stood alone in a row; messages covered the content.
+- The rank tests describe the direction of the ranks. When two medians are equal, the sentence no longer names a “higher median”.
+- A chart inserted into a manuscript while the app is in dark mode keeps the colours of light mode.
+- The McNemar page’s example fills in the pairs, and the table is counted from them.
+
+**For the code and testing**
+- `src/css/look.css` holds the colours, sizes and shared parts; `tools/icons.py` builds the icon font (`src/css/icons.css`) from `tools/icons/map.json` and the Lucide icons (ISC licence).
+- `engine/1140-statistics-lab-results.js` writes the sentences, tables and charts; `statistics/1141-statistics-lab.js` is the page.
+- The source rules now refuse text sizes outside the set and coloured-emoji markers, and hold the number of `style` attributes in pages at its present level so that it can only fall.
+- New tests: `tests/statistics_lab_results.mjs`, `tests/features/look.spec.mjs`. The frozen examples now cover every everyday test (14 results; 9 before).
+
+**Planned for 1.70:** the same four-step page for the other analyses, sections in the Research Hub and Meta-Analysis Studio, groups in the Biology Toolkit, one style for all charts, and the removal of inline event handlers and `unsafe-eval`.
+
 ## 1.68 — 2026-12-22
 **One page for each study, results linked into manuscripts, and files that other programs read.** No statistical method or result changes; all 2264 R reference values agree.
 

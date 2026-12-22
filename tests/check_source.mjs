@@ -86,6 +86,15 @@ for (const f of files.filter(f => /\/engine\/[^/]+\.js$/.test(f))) { const src =
 { const seen = new Map(); for (const x of all) for (const st of x.ast.body) { const ns = st.type === 'VariableDeclaration' && st.kind !== 'var' ? st.declarations.filter(d => d.id.type === 'Identifier').map(d => d.id.name) : st.type === 'ClassDeclaration' ? [st.id.name] : [];
   for (const n of ns) { if (seen.has(n)) problems.push(`${x.f}: ${n} is already declared in ${seen.get(n)}`); else seen.set(n, x.f); } }
   for (const n of Object.keys(defs)) if (seen.has(n)) problems.push(`${n} is both a function and a constant (${seen.get(n)})`); }
+// ---- rule 8 (v1.69): the look: six text sizes, no coloured-emoji markers, and no growth of styles typed into pages ----
+const MAX_INLINE_STYLES = 1810, SIZES = new Set(['12', '13', '14', '16', '20', '28', '40']);
+let inline = 0;
+for (const f of files.filter(f => /^src\/(js|css)\/.*\.(js|css)$/.test(f))) { const src = fs.readFileSync(path.join(ROOT, f), 'utf8'); inline += (src.match(/style="/g) || []).length;
+  if (src.includes('\uFE0F')) problems.push(`${f}: a symbol is followed by U+FE0F, which makes it a coloured emoji: remove the marker and, for a new symbol, add it to tools/icons/map.json`);
+  // printed papers, reports, exported quizzes and drawings have sizes of their own
+  if (/engine\/(003|032|043|049)-|data\/005-|teaching\/033-/.test(f)) continue;
+  src.split('\n').forEach((l, i) => { if (/<!DOCTYPE|@page|t152Print\(|printDoc|<svg/.test(l)) return; for (const m of l.matchAll(/font-size:\s?([\d.]+)px/g)) if (!SIZES.has(m[1])) problems.push(`${f}:${i + 1}: font-size ${m[1]}px: use 12, 13, 14, 16, 20 or 28`); }); }
+if (inline > MAX_INLINE_STYLES) problems.push(`${inline} style="…" attributes (at most ${MAX_INLINE_STYLES}): put the style into a class in src/css/look.css`);
 if (problems.length) { problems.forEach(p => console.log(p)); console.log(`\n${problems.length} problem(s). Fold a second definition into a step (fcStep); move engine code that needs the page into the file beside engine/, or pass what it needs as arguments.`); process.exit(1); }
 console.log(`Every function is defined once (${Object.keys(defs).length} functions).`);
 console.log(`Colours typed into style attributes: ${typed} (limit ${MAX_TYPED_COLOURS}).`);

@@ -36,7 +36,7 @@ test('a project shows its five steps and what is missing in each', async ({ app 
 
 test('a result inserted into a manuscript is flagged when the analysis gives other numbers', async ({ app }) => {
   const { page } = app; await seed(page); await page.evaluate(() => { state.activeProject = 'p-1'; go('stats'); }); await runT(page);
-  await page.locator('#tOut').getByRole('button', { name: '→ Manuscript' }).click();
+  await page.locator('#tOut').getByRole('button', { name: 'Add to manuscript' }).click();
   await expect(page.locator('#tModalForm')).toContainText("Welch's t-test (Larvae, version 1)"); await page.getByRole('button', { name: 'Save', exact: true }).click();
   await page.evaluate(() => pwOpenMs(state.manuscripts[0].id));
   await expect(page.locator('[data-block]')).toHaveAttribute('data-state', 'ok'); await expect(page.locator('#content')).toContainText('p < 0.001'); await expect(page.locator('#content')).toContainText('Every linked result still says');
@@ -52,7 +52,7 @@ test('a result inserted into a manuscript is flagged when the analysis gives oth
 test('a figure goes into the manuscript with its result', async ({ app }) => {
   const { page } = app; await page.evaluate(() => { go('stats'); });
   await page.evaluate(() => { content.insertAdjacentHTML('beforeend', '<div id="fOut"><svg width="300" height="200" viewBox="0 0 300 200"><rect width="100" height="80" fill="var(--ok-text)" onclick="alert(1)"/></svg></div>'); fcRun('t-test-two-sample', { a: [1, 2, 3, 4], b: [2, 4, 5, 7] }); rxAttach('fOut', 'ttest', { title: 'T', body: ['x <- 1'], checks: [['t', 'x', 2]] }); });
-  await page.locator('#fOut').getByRole('button', { name: '→ Manuscript' }).click(); await page.locator('#tf_form').selectOption('figure'); await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.locator('#fOut').getByRole('button', { name: 'Add to manuscript' }).click(); await page.locator('#tf_form').selectOption('figure'); await page.getByRole('button', { name: 'Save', exact: true }).click();
   const svg = await page.evaluate(() => state.manuscripts[0].blocks[0].svg); expect(svg).toContain('<rect'); expect(svg).not.toContain('onclick'); expect(svg).not.toContain('var(');
   await page.evaluate(() => pwOpenMs(state.manuscripts[0].id)); await expect(page.locator('[data-block] img')).toBeVisible();
 });

@@ -23,13 +23,20 @@ for (const [label, vp, dark] of [['desktop', { width: 1280, height: 800 }, false
       const m = t.match(BAD_TEXT); if (m) problems.push(`${where}: "${t.slice(Math.max(0, m.index - 50), m.index + 30).replace(/\n/g, ' ')}"`);
       const ov = await page.evaluate(OVERFLOW); if (ov.length) problems.push(`${where}: wider than the window ${ov.join(', ')}`);
     };
+    // the Statistics Lab: the page of each test, with the result of each of its Run buttons
+    for (const key of await page.evaluate(() => SL_PAGES.map(x => x[0]))) {
+      await page.evaluate(k => { go('stats'); slOpen(k); }, key); await check(`stats > ${key}`);
+      const sec = page.locator(`[data-sl="${key}"]`); await sec.getByRole('button', { name: 'Use example data' }).click(); await page.waitForTimeout(200); actions++;
+      const runs = sec.locator('button.main, button.secondary:not(.small)', { hasNotText: /Chart with letters/ });
+      for (let j = 0, m = await runs.count(); j < m; j++) { await runs.nth(j).click(); await page.waitForTimeout(300); await check(`stats > ${key} > ${j}`); }
+    }
     for (const P of PAGES) {
       await page.evaluate(p => go(p), P); await page.waitForTimeout(300); await check(P);
       const ntabs = TABBED.includes(P) ? await page.locator('#content .ttab').count() : 0;
       for (let ti = 0; ti < Math.max(1, ntabs); ti++) {
         let name = '';
         if (ntabs) { await page.evaluate(p => go(p), P); const tb = page.locator('#content .ttab').nth(ti); name = (await tb.innerText()).trim().slice(0, 30); await tb.click(); await page.waitForTimeout(250); await check(`${P} > ${name}`); }
-        if (label !== 'desktop') continue;
+        if (label !== 'desktop' || P === 'stats') continue;
         const EX = /Use example|Load example|See an example/;
         const n = await page.locator('#content button', { hasText: EX }).count();
         for (let k = 0; k < n; k++) {

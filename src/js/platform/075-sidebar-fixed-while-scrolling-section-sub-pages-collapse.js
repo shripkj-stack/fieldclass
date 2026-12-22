@@ -28,14 +28,10 @@ function bioUseExample(key){bioUseExampleBase(key);const t=document.getElementBy
 function exFire(el){el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}
 /* fill empty inputs in a card from their "e.g. 120" placeholders */
 function exFromPlaceholders(card,onlyEmpty){let n=0;card.querySelectorAll('input').forEach(i=>{if(onlyEmpty&&(i.value!==''||i.type!=='number'))return;const m=/^e\.g\.?,?\s*(-?[\d.]+(?:\s*,\s*-?[\d.]+)*)\s*$/.exec(i.placeholder||'');if(m&&i.offsetParent){i.value=m[1];if(i.dataset.bio&&typeof bioInputs!=='undefined')bioInputs[i.dataset.bio]=i.value;exFire(i);n++}});return n}
-function exStats(key){const e=EX_STATS[key];if(!e)return;let first;Object.entries(e.v).forEach(([id,v])=>{const t=document.getElementById(id);if(t){t.value=v;exFire(t);first=first||t}});
- const b=document.querySelector('[data-exkey="'+key+'"]');if(b){let n=b.nextElementSibling&&b.nextElementSibling.classList.contains('exnote')?b.nextElementSibling:null;if(!n){n=document.createElement('div');n.className='exnote';b.insertAdjacentElement('afterend',n)}n.textContent='Example: '+e.t+'.'}first&&first.focus()}
+function exStats(key){const e=EX_STATS[key];if(!e)return;let first;Object.entries(e.v).forEach(([id,v])=>{const t=document.getElementById(id);if(t){slShowFor(t);t.value=v;exFire(t);const d=t.closest('details');if(d&&!d.classList.contains('slnames'))d.open=true;first=first||t}});if(key==='mcnPairs'&&first)mcnFromPairs();
+ const b=document.querySelector('[data-exkey="'+key+'"]');if(b){let n=(b.closest('.slrow')||b).nextElementSibling;if(n&&!n.classList.contains('exnote'))n=null;if(!n){n=document.createElement('div');n.className='exnote';(b.closest('.slrow')||b).insertAdjacentElement('afterend',n)}n.textContent='Example: '+e.t+'.'}first&&first.focus()}
 function exBtn(label,title){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=label;b.title=title||'';b.dataset.ex='1';return b}
 function exInject(){const c=document.getElementById('content');if(!c)return;
- /* Statistics Lab main page */
- Object.keys(EX_STATS).forEach(key=>{const t=document.getElementById(key);if(!t||c.querySelector('[data-exkey="'+key+'"]'))return;
-  let k=t.parentElement;while(k&&k!==c&&!k.querySelector('button'))k=k.parentElement;if(!k||k===c)return;
-  const b=exBtn(key==='mcnPairs'?'Fill sample pairs':'Use example data',EX_STATS[key].t);b.dataset.exkey=key;b.onclick=()=>exStats(key);const pb=k.querySelector('button');if(pb.style.marginTop)b.style.marginTop=pb.style.marginTop;b.style.marginLeft='6px';pb.parentElement.insertBefore(b,pb.nextSibling)});
  /* Meta-Analysis Studio */
  const mt=document.getElementById('metaTable');if(mt&&!c.querySelector('[data-exkey="meta"]')){const head=[...c.querySelectorAll('.sectionhead')].find(h=>/Effect-size dataset/.test(h.textContent));const bar=head&&head.querySelector('.toolbar');if(bar){const b=exBtn('Load example studies','8 example studies (invented for practice) on aquatic vegetation and damselfly larval density');b.dataset.exkey='meta';b.onclick=exMetaLoad;bar.insertBefore(b,bar.firstChild)}}
  /* Power & sample size, and Biology Toolkit calculators with "e.g." placeholders */

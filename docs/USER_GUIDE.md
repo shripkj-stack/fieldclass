@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.68)
+# FieldClass — User guide (version 1.69)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -43,7 +43,7 @@ From version 1.65 the workspace is kept in the browser's database in parts, one 
 
 ### Finding your way 
 
-The sidebar on the left opens each module, grouped in the order of a study, each group with its own colour: **Research & data** (Research Hub, Data Laboratory, Data Quality & Excel), **Analysis** (Statistics Lab, Meta-Analysis Studio, Biology Toolkit) and **Teaching & documents** (Teaching Studio, Document Studio); Help, Validation and Settings are under **System**. The « button folds the sidebar to icons, and the line at its foot confirms that your work is saved in this browser. The **Search workspace** box at the top (shortcut `Ctrl`+`K`) searches all your projects, references, datasets, questions and tools at once. Every page has a breadcrumb showing where you are.      
+The sidebar on the left opens each module, grouped in the order of a study, each group with its own colour: **Research & data** (Research Hub, Data Laboratory, Data Quality & Excel), **Analysis** (Statistics Lab, Meta-Analysis Studio, Biology Toolkit) and **Teaching & documents** (Teaching Studio, Document Studio); Help, Validation and Settings are under **System**. The « button folds the sidebar to icons, and the line at its foot confirms that your work is saved in this browser. The search box at the top (shortcut `Ctrl`+`K`) searches all your projects, references, datasets, questions and tools at once. Type a tool, a test or part of a title.      
 
 | Module | Use it for |
 |---|---|
@@ -131,6 +131,8 @@ The videos are on YouTube, so watching them needs an internet connection; FieldC
 | 8 | [From result to paper](https://youtu.be/EellQ23JNqk) — R script, Methods text and validation against R<br>*In FieldClass: Statistical Validation; R script and Methods text buttons* | 2:13 |
 | 9 | [Exam papers and offline student quizzes](https://youtu.be/HABzwpMZ6tY) — Question bank, bilingual (English / বাংলা) papers, phone quizzes and item analysis<br>*In FieldClass: Teaching Studio* | 3:38 |
 | 10 | [Systematic reviews: fast screening, two reviewers and multilevel meta-analysis](https://youtu.be/IlUYxs-_WKI) — One-key screening, Cohen’s kappa between two reviewers, and three-level models for several effect sizes per study<br>*In FieldClass: Research Hub; Meta-Analysis Studio* | 3:30 |
+
+The videos were recorded before version 1.69, so the colours, icons and the position of some buttons differ from what you see now. The steps are the same.
 
 All ten in order: [FieldClass tutorials playlist](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
 
@@ -243,7 +245,7 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 
 *Overview of your workspace, tasks and deadlines, and your profile.* 
 
-The dashboard counts your research projects, datasets and saved questions, and lists **Tasks and deadlines**: your own tasks (**＋ Add task**) plus what is coming up elsewhere in the workspace: manuscript and assignment deadlines in the next 14 days and classes in the next 7 days. **Quick access** tiles open each module; **Active research projects** and **Recent datasets** take you straight back to your work.
+The page starts with the project you are working on: its five steps (question, data or evidence, analysis, result, report), what each holds and what to do next; **Open project** opens its workflow page. **What would you like to do?** leads to the test guide, the field methods and the teaching tools. Below are your own **Tasks** (**Add task**) and what is **Coming up**: manuscript and assignment deadlines in the next 14 days, classes and planned lectures in the next 7. **Recent work** takes you straight back to your datasets and analyses.
 
 ### Your profile
 
@@ -321,16 +323,27 @@ Every change can be reversed with **Undo**/**Redo** and is recorded in the **aud
 
 ### Practise with example data 
 
-Every test card has a **Use example data** button that fills in a small biology dataset; a note under the button says what the data are. Click it, then the test button, to see what the result looks like before using your own data. 
+The page of each test has a **Use example data** button that fills in a small biology dataset; a note under the button says what the data are. Click it, then the test button, to see what the result looks like before using your own data. 
 
 **⤓ Example data (Excel)** at the top of this page (also in the Biology Toolkit, the Meta-Analysis Studio and this guide) downloads one workbook with the same example data for every tool, one sheet per tool. The *Read me* sheet says which cells to copy into which box, and the *Expected results* sheet gives the main numbers you should get — each one reproduced in R. It is a convenient set of practice exercises for a class: students copy the data from Excel, run the test in FieldClass and check their answer. 
 
 > **Pasting from Excel.** Select the cells in Excel, copy, and paste into the box. The ANOVA, chi-square and group-chart boxes also accept a table straight from a spreadsheet — groups in columns with their names in the first row (or a group column and a value column), or a contingency table with row and column labels — and convert it for you.
 
 
+### One page for each test (from version 1.69)
+
+The Statistics Lab opens on a list of what you may want to do: compare two groups, compare paired measurements, relate two categories and so on. Choose one to open its page. The page follows the same order for every test:
+
+1. **Data** — paste or type the values, or use the example data. Under **Names for the report (optional)** you can say what was measured and what the groups are. The result, the chart and the table then use your names; without them the result says “Group 1” and “Group 2”.
+2. **Options** — the choices of the test, if it has any, and its **Run** buttons.
+3. **Result** — the finding in one sentence, a chart that shows every value, and a table with the test statistic, the p-value, the effect size and the 95% intervals.
+4. **Report** — **Add to manuscript**, **Methods text** and **R script**.
+
+A result that is not statistically significant is worded as “did not differ clearly”: it does not show that the groups are equal. What you typed stays on the page while you look at another test.
+
 ### Not sure which test? Use the guide 
 
-The **🧭 Which test should I use?** card at the top of the Statistics Lab asks what you want to find out and about your design, then checks your data and recommends a test. 
+The **Which test should I use?** button at the top of the Statistics Lab asks what you want to find out and about your design, then checks your data and recommends a test. 
 
 1. **What do you want to find out?** — compare groups, a relationship between two measurements, an association in a table, observed counts vs an expected ratio, several predictors, diversity, or combining studies. 
 2. **About your data** — the type of outcome (measurement, score, count, yes/no), the number of groups, and whether the groups contain *different individuals*, *the same individuals* (paired/repeated), or *several measurements per individual or site*. The last case is pseudoreplication; the guide sends you to mixed models.  Then it asks **what was given the treatment, or sampled independently** (from version 1.66): each individual, or a larger unit such as a pond, cage, plot or plant. If several values come from each unit, it warns of **likely pseudoreplication** and offers **Use a mixed model instead**; **Not sure** explains the experimental unit. For a **model**, it asks what explains the outcome (one factor, two or more factors, a factor and a covariate, measured predictors), whether counts were made with the same effort, whether treatments were laid out in blocks, and whether observations were close together in space or time; the recommendation then covers interactions, ANCOVA and equal slopes, offsets, blocks and — said plainly, because FieldClass does not model it yet — spatial or temporal autocorrelation, with how to check it and the R code to model it (from version 1.67).
@@ -341,7 +354,7 @@ The **🧭 Which test should I use?** card at the top of the Statistics Lab asks
 > **How the guide decides.** Two groups: Welch’s t-test by default (it does not assume equal variances). Three or more: ANOVA + Tukey when spread is similar, Welch’s ANOVA + Games–Howell when it differs. A rank test (Mann–Whitney, Kruskal–Wallis + Dunn, Wilcoxon, Friedman) when a group is clearly non-normal in a small sample or has extreme outliers. With 30 or more values and only mild skew, mean-based tests are robust and are kept. Tables: chi-square when all expected counts are ≥ 5, otherwise Fisher’s exact test.
 
 
-Each test card also has a **🧭 Which test?** button that sends its data to the guide. 
+The page of a test also has a button **Is this the right test?** that sends its data to the guide. 
 
 > **Under every result (from version 1.66).** A row of buttons shows **how far each method used has been checked**: level 1 *Implemented*, 2 *Benchmarked* (agrees with R), 3 *Hard cases complete* (missing values, ties, tiny samples and other hard cases checked or shown not to apply), 4 *Design checked* (the test guide recommends it for the right designs and its plausibility checks are tested) and 5 *Independently reviewed*. Only levels 4 and 5 are shown in green; click a button for the method card. When **several tests have been run on the same dataset version**, a note says how many and how likely at least one false positive is (with 8 tests at α = 0.05, up to 34%), and **Show adjusted p-values** gives Holm and Benjamini–Hochberg values, as R’s `p.adjust()`, which one click adds to the methods text.
 
@@ -423,7 +436,7 @@ Checks built in: for ANCOVA the page tests whether the slopes differ between gro
 
 ### McNemar’s test
 
-For yes/no data measured twice on the same individuals (before/after, or two methods on the same samples), use the McNemar card in the Statistics Lab: enter the 2 × 2 table of first × second classification, or paste the two columns. With fewer than 25 individuals that changed, the exact (binomial) version is reported.
+For yes/no data measured twice on the same individuals (before/after, or two methods on the same samples), open **Compare paired yes/no answers** in the Statistics Lab: enter the 2 × 2 table of first × second classification, or paste the two columns. With fewer than 25 individuals that changed, the exact (binomial) version is reported.
 
 
 ## 8. Meta-Analysis Studio
@@ -477,7 +490,7 @@ Link the datasets, and analyses of those datasets appear by themselves. With **M
 
 ### 🔗 Manuscripts with linked results (from version 1.68)
 
-Under every analysis, **→ Manuscript** inserts the result into a manuscript as a sentence, a table or the figure shown with it. The inserted result stays linked to its analysis. The manuscript tells you when:
+Under every analysis, **Add to manuscript** inserts the result into a manuscript as a sentence, a table or the figure shown with it. The inserted result stays linked to its analysis. The manuscript tells you when:
 
 - the analysis was run again and gave **different numbers**: see both and choose **Take the new numbers**, or **Keep these** if the later run was a different analysis (another variable, say);
 - the **dataset has changed** since the analysis;
@@ -700,13 +713,13 @@ Writes a methods paragraph describing the analysis, its settings and the referen
 
 ### 🕘 Analysis history
 
-Every analysis you run is kept in **Statistics Lab → Analysis history**: when it ran, the methods it ran (the names of the validated methods, as on the Statistical Validation page), the data it used and its key results. **⤓ R script** and **📝 Methods** give the script and methods text again, as the page gave them when you ran it. Running the same analysis again on the same data only updates its record.
+Every analysis you run is kept in **Statistics Lab → Analysis history**: when it ran, the methods it ran (the names of the validated methods, as on the Statistical Validation page), the data it used and its key results. **R script** and **Methods text** give the script and methods text again, as the page gave them when you ran it. Running the same analysis again on the same data only updates its record.
 
 When the data came from a Data Laboratory dataset — through the dataset setting of a page, or **📊 Load from a Data Laboratory dataset** — the record names the dataset and its **version**. A dataset gets a new version when an analysis uses it after its values have changed. Each record says where its data stand now: **✅ unchanged**, **⚠️ changed since** (the numbers would differ if you ran it again), **✏️ edited in the page** after loading, or deleted. For changed data, **📂 Data as used** opens the data exactly as the analysis used them as a new dataset (the last 3 versions of each dataset keep a copy). Meta-analyses are linked to the effects in the Meta-Analysis Studio in the same way. The history can be searched, filtered and downloaded as CSV or JSON, and it is part of your backups.
 
 **🔒 Locked analysis plans (from version 1.67).** Below the history, **+ New plan** lets you write down the analyses you plan for a dataset (or for any data): the question, the method, the outcome and explanatory variables, the significance level and your aim. **Lock** it *before* you analyse the data: the version gets the date and a SHA-256 fingerprint, which you can copy into a protocol or a registration such as OSF. A locked version cannot be edited; to change the plan, **Start a new version** and say why — both versions stay, chained by their fingerprints, and any later edit of a locked version shows as *changed after locking*. From then on every result on those data says whether it was **Planned** or **Exploratory**, its methods text says so, and the plan shows what was run, what was planned but not run, and what was exploratory. **⤓ Plan and report (JSON)** exports all of it.
 
-**Interval for a proportion (from version 1.67).** With two categories, the goodness-of-fit card gives the exact binomial test and a 95% interval for the proportion: the **Wilson score interval** by default, which stays close to 95% coverage even in small samples (Newcombe 1998); **Clopper–Pearson exact**, which never covers less than 95% and so is wider; or Wilson with continuity correction. The R script and the methods text follow your choice.
+**Interval for a proportion (from version 1.67).** With two categories, **Compare counts with an expected ratio** gives the exact binomial test and a 95% interval for the proportion: the **Wilson score interval** by default, which stays close to 95% coverage even in small samples (Newcombe 1998); **Clopper–Pearson exact**, which never covers less than 95% and so is wider; or Wilson with continuity correction. The R script and the methods text follow your choice.
 
 **🔗 A history you can vouch for (from version 1.65).** Beside the history, FieldClass keeps a log: an entry for every record added, updated, deleted or brought in from a backup, each sealed with a SHA-256 fingerprint of the record and of the entry before it. Deleting a record is allowed, but it is logged. If a record or the log is changed outside FieldClass — for example in a backup file edited by hand — the history page says **The history was changed outside FieldClass** and lists what does not match; otherwise it shows **History intact** with the log's fingerprint. An exported history (JSON) carries that fingerprint: **Check an earlier export…** confirms that everything recorded then is still here and every change since is logged — useful for a supervisor who keeps the export a student sent earlier.
 

@@ -20,7 +20,7 @@ test('page, R script and validation all go through fcRun', async ({ app }) => {
   expect(calls.page).toContain('t-test-two-sample');
   expect(calls.val).toEqual(['t-test-two-sample']);
   expect(calls.v).toBe(true);
-  expect(calls.out).toMatch(/t = .*df = .*p/);
+  expect(calls.out).toMatch(/\bt\s+-?\d[\s\S]*\bdf\s+\d[\s\S]*p, two-sided\s+[\d<]/);
 });
 
 test('the method registry says which methods run through the engine contract', async ({ app }) => {

@@ -39,7 +39,22 @@ test('every example gives its frozen result', async ({ app, browserName }) => {
   };
   // let the app finish starting before the first example (a fresh profile on a slow runner)
   await page.waitForFunction(() => typeof go === 'function' && !!document.getElementById('content')); await page.waitForTimeout(1500);
-  for (const P of PAGES) {
+  // the Statistics Lab (v1.69): one page for each test; its example, then each of its Run buttons
+  for (const key of await page.evaluate(() => SL_PAGES.map(x => x[0]))) {
+    const one = async slow => {
+      out = [];
+      await page.evaluate(k => { go('stats'); slOpen(k); }, key);
+      const sec = page.locator(`[data-sl="${key}"]`);
+      await sec.getByRole('button', { name: 'Use example data' }).click(); await page.waitForTimeout(200 * slow);
+      const runs = sec.locator('button.main, button.secondary:not(.small)', { hasNotText: /Chart with letters/ }), m = await runs.count();
+      for (let j = 0; j < m; j++) { const b = runs.nth(j); await b.click({ timeout: 5000 }); await page.waitForTimeout(400 * slow); await snap(`stats > ${key} > ${(await b.innerText()).trim().slice(0, 40)}`); }
+      return out;
+    };
+    let recs = await one(1);
+    if (recs.some(([k, r]) => gold0[k] && gold0[k].sha !== r.sha)) recs = await one(4);
+    keep(recs);
+  }
+  for (const P of PAGES.filter(x => x !== 'stats')) {
     await page.evaluate(p => go(p), P); await page.waitForTimeout(250);
     const ntabs = TABBED.includes(P) ? await page.locator('#content .ttab').count() : 0;
     for (let ti = 0; ti < Math.max(1, ntabs); ti++) {
@@ -62,11 +77,6 @@ test('every example gives its frozen result', async ({ app, browserName }) => {
         if (!(await r.count()) || !(await r.isVisible())) r = page.locator('#content button:visible', { hasText: RUN }).first();
         if (await r.count() && await r.isVisible()) { await r.click({ timeout: 5000 }); await page.waitForTimeout(700 * slow); }
         await snap([P, name, lab].filter(Boolean).join(' > '));
-        // the Statistics Lab example fills every test on the page: run each of them
-        if (P === 'stats') {
-          const all = page.locator('#content button:visible', { hasText: RUN }), m = await all.count();
-          for (let j = 0; j < m; j++) { const b = all.nth(j), bl = (await b.innerText()).trim().slice(0, 30); await b.click({ timeout: 5000 }).catch(() => {}); await page.waitForTimeout(400 * slow); await snap(`${P} > ${lab} > ${bl}`); }
-        }
         return out;
       };
       for (let k = 0; k < n; k++) {

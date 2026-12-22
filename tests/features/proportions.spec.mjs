@@ -6,6 +6,7 @@ import { test, expect } from './_app.mjs';
 test('two categories get a Wilson interval by default, with Clopper–Pearson available', async ({ app }) => {
   const { page } = app;
   await page.evaluate(() => go('stats'));
+  await page.evaluate(() => slOpen('gof'));
   await page.fill('#gofText', 'Male, 17, 1\nFemale, 23, 1');
   await page.evaluate(() => runGof());
   const out = page.locator('#gofout');

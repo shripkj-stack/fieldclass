@@ -168,6 +168,27 @@ once the record exists; reopening a record's methods text recomputes it.
 (`--check` in CI); `tools/methods.py` sets each method's review status from the signed forms in `validation/reviews/`
 (`load_reviews`, `apply_reviews`; tested by `tests/test_reviews.py`), never from `methods.json`.
 
+### The look (v1.69)
+
+`src/css/look.css` is loaded last and holds the tokens (`--text`, `--muted`, `--line`, `--p1` … for charts), the six text
+sizes (12, 13, 14, 16, 20, 28 px) and the shared parts: buttons, cards, tabs, tables, forms, messages. Put a new style
+there as a class, not as `style="…"` in a page. `check_source.mjs` refuses other text sizes, and its ceiling on `style`
+attributes (`MAX_INLINE_STYLES`) should be lowered when pages are cleaned up. Printed papers, exported files and drawings
+have their own sizes.
+
+Symbols in the source are ordinary characters (📈, ⚠) drawn with the font “FC Icons”. To add one, map the character to a
+Lucide name in `tools/icons/map.json` and run `python3 tools/icons.py <lucide-static>/icons` (needs fonttools, brotli and
+skia-pathops). Never put U+FE0F after a symbol: it forces the coloured emoji. An `<svg>` with `data-fc-icon` follows the
+theme; other drawings get a white page in dark mode.
+
+### The Statistics Lab (v1.69)
+
+`SL_PAGES` in `statistics/1141-statistics-lab.js` lists the tests. All their forms are in the document as `[data-sl=key]`
+and one is shown: `slOpen(key)` shows a page, `slShowFor(element)` the page that holds an element. A Run function ends with
+`slResult(out, {title, h, m, rows, svg, cap, note})`: `h` is the finding, from `slTwo`, `slGroups` or `slCorr` in
+`engine/1140-statistics-lab-results.js`, and `rows` are `[label, value, interval]`. Text typed by the user must be escaped
+before it goes into `slResult`; the functions of 1140 do this.
+
 ### Project workflow and exchange files (v1.68)
 
 `engine/1131-project-workflow.js` holds the pure part of the workflow: `pwHolds` (what belongs to a project), `pwSteps`,
@@ -266,7 +287,7 @@ request, as three jobs — source checks and validation, the feature tests in Ch
 Firefox and WebKit (Safari's engine); the feature tests' reports (with a screenshot and a trace of any failure) are kept
 as downloads on the workflow run.
 
-- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`, `tests/review.mjs`, `tests/engine_contract.mjs`, `analysis_records.mjs`, `workspace_parts.mjs`, `analysis_log.mjs`, from 1.66 `multiple_testing.mjs`, `design_prompts.mjs`, `lab_calculators.mjs`, and from 1.67 `analysis_plan.mjs`, `simulations.mjs`, `test_reviews.py` and `review_packet.py --check`, and from 1.68 `interop.mjs`, `project_workflow.mjs` and `tools/schema.mjs --check`) checks the source
+- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`, `tests/review.mjs`, `tests/engine_contract.mjs`, `analysis_records.mjs`, `workspace_parts.mjs`, `analysis_log.mjs`, from 1.66 `multiple_testing.mjs`, `design_prompts.mjs`, `lab_calculators.mjs`, and from 1.67 `analysis_plan.mjs`, `simulations.mjs`, `test_reviews.py` and `review_packet.py --check`, and from 1.68 `interop.mjs`, `project_workflow.mjs` and `tools/schema.mjs --check`, and from 1.69 `statistics_lab_results.mjs`) checks the source
   rules — one definition per function, separate engines, colour tokens, third-party records, one way into each method
   on the engine contract — runs the R validation in Node from the engine files alone (main and hard cases), runs the
   plausibility rules on their examples, checks the review-reproducibility calculations, and runs every method on the
@@ -304,6 +325,7 @@ as downloads on the workflow run.
 | `result-status.spec.mjs` | under a result, the status of each method it ran (level, green only from 4) links to the method card; several tests on one dataset version bring the multiple-testing note, adjusted p-values and a methods-text sentence; the test guide asks for the experimental unit and warns of pseudoreplication |
 | `lab-calculators.spec.mjs` | percentage solutions, buffer recipe and dissolved-oxygen saturation give hand-checked answers; a dilution above the stock and a temperature outside 0–40 °C are refused |
 | `analysis-plan.spec.mjs` | a plan is written, locked and versioned with a reason; results on its dataset are marked exploratory, then planned, in the page and the methods text; a change to a locked version is detected |
+| `look.spec.mjs` | the Statistics Lab list and its pages, a result of every test in light and dark, the Home page, the app’s own icons and no text under 12 px |
 | `project-workflow.spec.mjs` | the five steps and their warnings; a result inserted into a manuscript is flagged when a later run differs; figures; Data Package out and in; the Darwin Core dialog; CSL-JSON, Moodle, QTI, checklist, RO-Crate and schema downloads; search |
 | `methods-text.spec.mjs` | the multiple-testing and planned/exploratory sentences appear in the methods dialog, the R script and the history |
 | `proportions.spec.mjs` | two categories get a Wilson interval by default with Clopper–Pearson for comparison; choosing Clopper–Pearson changes the result and the R script |

@@ -1,11 +1,11 @@
 
 let DR={res:null};
 function bioDosePage(){const T=xaTableParse(bioInputs.drText||''),cols=T.cols;DR.sig=cols.join('\u0001');const sel=(k,opts)=>`<select data-bio="${k}" aria-label="${k}">${opts.map(([v,l])=>`<option value="${v}" ${String(bioInputs[k]??opts[0][0])===v?'selected':''}>${l}</option>`).join('')}</select>`;
- bioBody(`<div class="card"><h3 class="paneltitle">☠️ Dose–response: LC50 / LD50</h3><p class="paneldesc">Probit or logit analysis of mortality (or any yes/no response) at several doses or concentrations — the standard analysis of toxicity and insecticide bioassays. Control mortality is corrected with <b>Abbott’s formula</b>; lethal concentrations (LC10, LC50, LC90…) get <b>fiducial confidence limits</b> (Finney 1971), with the heterogeneity correction when the data scatter more than the binomial model allows.</p>
+ bioBody(`<div class="card"><h3 class="paneltitle">☠ Dose–response: LC50 / LD50</h3><p class="paneldesc">Probit or logit analysis of mortality (or any yes/no response) at several doses or concentrations — the standard analysis of toxicity and insecticide bioassays. Control mortality is corrected with <b>Abbott’s formula</b>; lethal concentrations (LC10, LC50, LC90…) get <b>fiducial confidence limits</b> (Finney 1971), with the heterogeneity correction when the data scatter more than the binomial model allows.</p>
  <p class="muted" style="font-size:12px;margin:2px 0 6px">One row per container (replicate) or per dose: dose, number exposed, number dead. Rows with dose 0 are the controls. An optional group column (e.g. population, strain, compound) gives one curve per group and compares their LC50s.</p>
  ${bioTA('drText',DR_EX,9)}${xaDsLoader('drText')}
  <div class="formgrid" id="drCols">${drColsHTML(cols)}</div>
- <details class="bioload"><summary>⚙️ Options</summary><div class="formgrid" style="margin-top:10px">
+ <details class="bioload"><summary>⚙ Options</summary><div class="formgrid" style="margin-top:10px">
  <label class="field">Model${sel('drLink',[['probit','Probit (Finney)'],['logit','Logit']])}</label>
  <label class="field">Dose scale${sel('drLog',[['log10','log10(dose) — standard'],['ln','natural log'],['none','dose (untransformed)']])}</label>
  <label class="field">Control mortality (Abbott)${sel('drAbbott',[['auto','From the control rows'],['none','Do not correct'],['fixed','Known value (%) →']])}</label>

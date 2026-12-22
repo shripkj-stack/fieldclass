@@ -12,7 +12,7 @@ let UGS={ch:'start',q:''};
 function helpOpen(ch){UGS.ch=ch||UG_PAGEMAP[current]||'start';UGS.q='';go('help')}
 
 function helpPage(){const ch=UG.find(c=>c.id===UGS.ch)||UG[0];
- content.innerHTML=`<div class="welcome"><div><h2>Help &amp; user guide</h2><p>How to use each module, with worked examples you can open in one click. FieldClass v${APP_VERSION}.</p></div><div class="toolbar" style="margin:0"><button class="secondary" onclick="helpPrint()">🖨️ Print / save as PDF</button></div></div>
+ content.innerHTML=`<div class="welcome"><div><h2>Help &amp; user guide</h2><p>How to use each module, with worked examples you can open in one click. FieldClass v${APP_VERSION}.</p></div><div class="toolbar" style="margin:0"><button class="secondary" onclick="helpPrint()">🖨 Print / save as PDF</button></div></div>
  <div class="uglayout"><nav class="ugtoc" aria-label="Guide contents"><input type="search" id="ugSearch" placeholder="Search the guide…" value="${esc(UGS.q)}" oninput="helpSearch(this.value)" aria-label="Search the guide"><div id="ugToc"></div></nav><article class="card ugbody" id="ugBody"></article></div>`;
  helpRenderToc();UGS.q?helpSearch(UGS.q,true):helpShow(ch.id,true)}
 function helpRenderToc(hits){const el=document.getElementById('ugToc');if(!el)return;el.innerHTML=UG.map(c=>{const n=hits?hits[c.id]||0:null;if(hits&&!n)return '';return `<button class="ugtocbtn ${!hits&&c.id===UGS.ch?'active':''}" onclick="helpShow('${c.id}')"><span>${c.icon}</span><span>${esc(c.title)}${hits?` <span class="tcount">${n}</span>`:''}</span></button>`}).join('')||'<p class="muted" style="font-size:12px;padding:6px">No matches.</p>'}

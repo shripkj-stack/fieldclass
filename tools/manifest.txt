@@ -2,9 +2,12 @@
 src/page/00.html
 src/js/platform/00-theme-before-paint.js
 src/page/01.html
+src/css/icons.css
 src/css/main.css
 src/page/02.html
 src/css/dark.css
+src/css/app.css
+src/css/look.css
 src/page/03.html
 src/js/platform/engine/000a-workspace-schema.js
 src/js/platform/engine/000-start.js
@@ -239,10 +242,12 @@ src/js/platform/engine/1126-multiple-testing.js
 src/js/platform/engine/1128-analysis-plan.js
 src/js/platform/engine/1130-interoperability.js
 src/js/platform/engine/1131-project-workflow.js
+src/js/statistics/engine/1140-statistics-lab-results.js
 src/js/platform/1122-analysis-history.js
 src/js/platform/1125-engine-worker.js
 src/js/platform/1127-result-status.js
 src/js/platform/1129-analysis-plans.js
 src/js/platform/1132-exchange-files.js
 src/js/platform/1133-project-workflow.js
+src/js/statistics/1141-statistics-lab.js
 src/page/19.html

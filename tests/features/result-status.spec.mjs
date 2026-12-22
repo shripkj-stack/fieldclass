@@ -5,7 +5,7 @@ import { test, expect } from './_app.mjs';
 test('a result shows the status of its method and links to the method card', async ({ app }) => {
   const { page } = app;
   await page.evaluate(() => go('stats'));
-  await page.fill('#statvals', '12, 15, 9, 22, 18, 11, 14');
+  await (await page.evaluate(() => slOpen('desc')), page).fill('#statvals', '12, 15, 9, 22, 18, 11, 14');
   await page.evaluate(() => calcStats());
   const badge = page.locator('#content .fclevel').first();
   await expect(badge).toBeVisible();

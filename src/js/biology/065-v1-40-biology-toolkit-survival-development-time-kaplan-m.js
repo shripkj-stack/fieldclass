@@ -5,7 +5,7 @@ function bioSurvPage(){const T=xaTableParse(bioInputs.svText||'');SV.sig=T.cols.
  <p class="muted" style="font-size:12px;margin:2px 0 6px">One row per individual: time, whether the event happened (1/yes/dead/emerged) or the individual was censored (0/no/alive/escaped), and an optional group.</p>
  ${bioTA('svText',SV_EX,9)}${xaDsLoader('svText')}
  <div class="formgrid" id="svCols">${svColsHTML(T)}</div>
- <details class="bioload"><summary>⚙️ Options</summary><div class="formgrid" style="margin-top:10px">
+ <details class="bioload"><summary>⚙ Options</summary><div class="formgrid" style="margin-top:10px">
  <label class="field">Test for groups${sel('svRho',[['0','Log-rank (Mantel–Cox)'],['1','Peto–Peto (weights early differences)']])}</label>
  <label class="field">Confidence level${sel('svConf',[['95','95%'],['90','90%'],['99','99%']])}</label>
  <label class="field">Report survival at times${bioIn('svAt','e.g. 10, 20, 30','text')}</label>

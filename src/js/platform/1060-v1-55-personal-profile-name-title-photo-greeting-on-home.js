@@ -22,7 +22,7 @@ function pfEdit(){const p=pf();let photo=p.photo;
  <label class="field"><span>Institution <span class="muted" style="font-weight:400">(optional)</span></span><input id="pf_institution" value="${esc(p.institution)}" placeholder="e.g. your college or university" maxlength="140"></label>
  <label class="pfcheck"><input type="checkbox" id="pf_ondocs" ${p.onDocs?'checked':''}> Put my name and institution on new title slides, exam papers and student quizzes</label>
  <p class="muted" id="pf_prev" style="margin:6px 0 0;font-size:13px"></p></div></div>
- <p class="muted" style="font-size:12.5px;margin:14px 0 0">Your profile stays in this browser, like the rest of your workspace. It is included in backup files, never sent anywhere, and the photo is reduced to a small square.</p>`,
+ <p class="muted" style="font-size:13px;margin:14px 0 0">Your profile stays in this browser, like the rest of your workspace. It is included in backup files, never sent anywhere, and the photo is reduced to a small square.</p>`,
  onOpen:r=>{prev(r);['name','title','greet'].forEach(k=>r.querySelector('#pf_'+k).addEventListener('input',()=>prev(r)));r.querySelector('#pf_title').addEventListener('change',()=>prev(r));
   r.querySelector('#pf_file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';try{photo=await pfPhotoData(f);prev(r);r.querySelector('.pfpick').firstChild.textContent='Change photo'}catch(x){appAlert(x.message)}});
   r.querySelector('#pf_rm').addEventListener('click',()=>{photo='';prev(r);r.querySelector('.pfpick').firstChild.textContent='Add photo'});setTimeout(()=>r.querySelector('#pf_name').focus(),30)},
@@ -31,13 +31,13 @@ function pfClear(){appConfirm('Remove your name, photo and other profile details
 /* Home: greeting with the user's name */
 /* Home: greeting by name and the profile line (a step of home()) */
 function pfHomeGreeting(){try{const w=content.querySelector('.welcome'),h=w&&w.querySelector('h2'),p=pf(),g=pfGreetName(p),first=!state.welcomeDone;
- if(h){h.textContent=g?(first?`Welcome to FieldClass, ${g} 👋`:`${pfGreeting()}, ${g} 👋`):(first?'Welcome to FieldClass 👋':'Welcome back! 👋');
-  if(!g){const pp=w.querySelector('p');pp&&pp.insertAdjacentHTML('beforeend',`<br><span style="font-size:13px"><a href="#" onclick="pfEdit();return false">Add your name and photo</a> to make this workspace yours.</span>`)}
+ if(h){h.textContent=g?(first?`Welcome to FieldClass, ${g}`:`${pfGreeting()}, ${g}`):(first?'Welcome to FieldClass':'Welcome back');
+  if(!g){const pp=w.querySelector('p');pp&&pp.insertAdjacentHTML('beforeend',` <a href="#" onclick="pfEdit();return false">Add your name and photo</a>`)}
   else{const who=[p.designation,p.department,p.institution].filter(Boolean).join(' · ');if(who){const pp=w.querySelector('p');pp&&pp.insertAdjacentHTML('beforebegin',`<div class="pfwho">${p.photo?`<span class="pfmini">${pfAvatarHTML(p,22)}</span>`:''}${esc(who)}</div>`)}}}}catch(e){console.warn('v1.55 home',e)}}
 /* Settings: profile card at the top */
 /* Settings: the profile card (a step of settings()) */
 function pfSettingsCard(){const p=pf(),c=content.querySelector('.card'),nm=pfFull(p),who=[p.designation,p.department,p.institution].filter(Boolean).join(' · ');
- c&&c.insertAdjacentHTML('beforebegin',`<div class="card pfcard"><div class="pfav ${p.photo?'hasphoto':''}" aria-hidden="true">${pfAvatarHTML(p,64)}</div><div style="flex:1;min-width:0"><h3 class="paneltitle" style="margin:0">Your profile</h3><p class="muted" style="margin:4px 0 0;font-size:13.5px">${nm?`<b style="color:var(--text)">${esc(nm)}</b>${who?' · '+esc(who):''}`:'Add your name and photo: Home greets you by name, and new title slides, exam papers and quizzes can carry your name and institution.'}</p></div><div class="toolbar" style="margin:0"><button onclick="pfEdit()">${nm?'Edit profile':'＋ Add your profile'}</button>${nm||p.photo?'<button class="secondary" onclick="pfClear()">Clear</button>':''}</div></div>`)}
+ c&&c.insertAdjacentHTML('beforebegin',`<div class="card pfcard"><div class="pfav ${p.photo?'hasphoto':''}" aria-hidden="true">${pfAvatarHTML(p,64)}</div><div style="flex:1;min-width:0"><h3 class="paneltitle" style="margin:0">Your profile</h3><p class="muted" style="margin:4px 0 0;font-size:14px">${nm?`<b style="color:var(--text)">${esc(nm)}</b>${who?' · '+esc(who):''}`:'Add your name and photo: Home greets you by name, and new title slides, exam papers and quizzes can carry your name and institution.'}</p></div><div class="toolbar" style="margin:0"><button onclick="pfEdit()">${nm?'Edit profile':'＋ Add your profile'}</button>${nm||p.photo?'<button class="secondary" onclick="pfClear()">Clear</button>':''}</div></div>`)}
 /* teaching outputs can carry the user's name and institution */
 function pfDocsOn(){const p=pf();return p.onDocs&&!!p.name.trim()}
 /* Title slides (a step of t154TitleSlide): add the name and institution from the profile */

@@ -16,7 +16,7 @@ function appDialog({title='Message',html='',buttons=[{label:'OK',value:true,prim
    fcErr(msg, error, title)     an error the user should know about, with the technical details folded away
    Forms and other dialogs: openForm(cfg) and t152Modal(cfg), both drawn by fcModalShell(). */
 function fcToastBox(){let box=document.getElementById('appToasts');if(!box){box=document.createElement('div');box.id='appToasts';box.className='fctoasts';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box)}return box}
-const FC_TOAST_ICON={ok:'✅',info:'ℹ️',warn:'⚠️',error:'⛔',deleted:'🗑️'};
+const FC_TOAST_ICON={ok:'✅',info:'ℹ',warn:'⚠',error:'⛔',deleted:'🗑'};
 function fcToast(msg,o={}){const kind=o.kind||'info',text=String(msg);try{window.appMessages&&window.appMessages.push(text)}catch(e){}
  const el=document.createElement('div');el.className='fctoast';el.dataset.kind=kind;
  el.innerHTML=`<span class="fctoast-icon" aria-hidden="true">${o.icon||FC_TOAST_ICON[kind]||''}</span><span class="fctoast-msg">${esc(text)}</span>${(o.actions||[]).map((a,i)=>`<button type="button" class="${i?'fctoast-link':'fctoast-act'}" data-act="${i}">${esc(a.label)}</button>`).join('')}<button type="button" class="fctoast-x" aria-label="Dismiss">✕</button>`;

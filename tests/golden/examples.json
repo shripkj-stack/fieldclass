@@ -1,55 +1,80 @@
 {
  "about": "Frozen results of every example (tests/features/examples.spec.mjs). Refresh with FC_UPDATE_GOLDEN=1 only after checking that a change is intended.",
  "examples": {
-  "home > ▶ See an example\nOpen a t-test with exam": {
+  "stats > two > Run t-test": {
    "n": 27,
-   "sha": "69b8c00b53bc5e95",
-   "first": "1 10 31.1 0.843 2 10 29.2 0.838 5.1368 17.9994 0.0001 1"
+   "sha": "bac6bffcb550d99e",
+   "first": "43.1 33.0 0.0001 95 5.81 14.4 3035404550 95 95 1 2 10.10005"
   },
-  "stats > Use example data": {
-   "n": 18,
-   "sha": "ee2362596bcc0805",
-   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+  "stats > two > Mann–Whitney U (Wilcoxon rank-sum)": {
+   "n": 17,
+   "sha": "895de4f897fdd18d",
+   "first": "43.0 32.5 0.0009 3035404550 1 94.5000 3.3273 0.0009 0.8900 10 43.0000 10"
   },
-  "stats > Use example data > Calculate": {
-   "n": 18,
-   "sha": "ee2362596bcc0805",
-   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+  "stats > paired > Paired t-test": {
+   "n": 19,
+   "sha": "f4d44a33c1fde1af",
+   "first": "20.9 15.4 0.0002 95 -7.53 -3.47 1015202530 95 1 2 -5.5000 -7.5303"
   },
-  "stats > Use example data > Run t-test": {
-   "n": 18,
-   "sha": "ee2362596bcc0805",
-   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+  "stats > paired > Wilcoxon signed-rank": {
+   "n": 12,
+   "sha": "da95c410d5abd401",
+   "first": "20.0 15.0 0.0054 1015202530 0.0000 -2.7793 0.0054 0.8789 10 1 2 50"
   },
-  "stats > Use example data > Calculate (2)": {
-   "n": 20,
-   "sha": "974ecf7a2406e969",
-   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+  "stats > anova > Run ANOVA": {
+   "n": 42,
+   "sha": "9be3aef07380383c",
+   "first": "24.5 43.3 0.0001 20304050 95 34.9177 2 21 0.0001 0.7688 0.7387 1414.5833"
   },
-  "stats > Use example data > Run ANOVA": {
-   "n": 20,
-   "sha": "974ecf7a2406e969",
-   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+  "stats > anova > Kruskal–Wallis": {
+   "n": 15,
+   "sha": "2df775d81aa9437f",
+   "first": "24.5 43.0 0.0001 20304050 18.4779 2 0.0001 1 0.8034 8 43.0 8"
   },
-  "stats > Use example data > Run test": {
-   "n": 26,
-   "sha": "c1b47f09606cdc7d",
-   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+  "stats > friedman > Run Friedman test": {
+   "n": 15,
+   "sha": "963c180a53a0f89a",
+   "first": "3 0.0004 510 15.5484 2 0.0004 0.9718 8 3 11.5000 2.9375 7.5000"
   },
-  "stats > Use example data > Run test (2)": {
+  "stats > corr > Calculate correlation": {
+   "n": 11,
+   "sha": "088e44e06df36e27",
+   "first": "0.0001 20253035283032 95 0.96640 8813 0.9908 0.9339 11.8896 10 0.0001 12"
+  },
+  "stats > corr > Linear regression": {
+   "n": 25,
+   "sha": "d62ad81de1574fe3",
+   "first": "2.40 0.0001 95 1.95 2.85 93 20253035283032 95 2.40261 9524 2.8529 0.2021"
+  },
+  "stats > chi > Run chi-square": {
+   "n": 8,
+   "sha": "a30c4e8c8ccd5d08",
+   "first": "0.0051 0204060 10.5452 2 0.0051 0.3068 11.2946 112"
+  },
+  "stats > chi > Fisher’s exact test (2 × 2)": {
+   "n": 6,
+   "sha": "398c89f6ee6e2758",
+   "first": "2 2 3 9 10 2"
+  },
+  "stats > gof > Run test": {
+   "n": 14,
+   "sha": "0f952796c28ca708",
+   "first": "0.0023 010203040 12.1917 2 0.0023 100 460.300030 00002.9212 310.400040 0000 -1.4230 230.300030"
+  },
+  "stats > mcnemar > Run test": {
+   "n": 16,
+   "sha": "e6bf995bca6c88f2",
+   "first": "65 45 0.2891 25 0204060 95 6 2 30.693 12.99 0.2891 1.125"
+  },
+  "stats > desc > Calculate": {
    "n": 27,
-   "sha": "0cc8e740e59ab1e3",
-   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+   "sha": "d1b3fe1951a200b8",
+   "first": "28.8 0.795 14 95 28.3 29.3 282930 95 95 14 28.800028 3409"
   },
-  "stats > Use example data > Run test (3)": {
-   "n": 27,
-   "sha": "0cc8e740e59ab1e3",
-   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
-  },
-  "stats > Use example data > Run Friedman test": {
-   "n": 27,
-   "sha": "0cc8e740e59ab1e3",
-   "first": "14 28.8000 28.8500 0.7952 0.6323 0.212595 13 28.3409 29.2591 27.5000 128.1750 329.2500"
+  "home > See an example\nA t-test with example dat": {
+   "n": 35,
+   "sha": "d2a2cf07752f152d",
+   "first": "1 31.1 2 29.2 0.0001 95 1 2 1.14 2.72 2829303132 1"
   },
   "models > Use example data": {
    "n": 97,
@@ -81,7 +106,7 @@
    "sha": "77fa6aee5daad6e8",
    "first": "1.2471 0.6337 1 0.6960 6 76 6 76 1 1 1.2471 1.7918"
   },
-  "biology > ⚖️ Compare communities > Use example data": {
+  "biology > ⚖ Compare communities > Use example data": {
    "n": 50,
    "sha": "7d97d805620da553",
    "first": "55 7559 1.19281 3227 0.0089370 009437 1 0.62380 6803 0.74110 8218 3.29613"
@@ -106,27 +131,27 @@
    "sha": "cd0f110abe07855e",
    "first": "0.9633 0.0010 999 8 28 2 1 0.20 40.60 81020304050 1 -0.0157"
   },
-  "biology > 🏷️ Mark–recapture & removal > Use example data": {
+  "biology > 🏷 Mark–recapture & removal > Use example data": {
    "n": 28,
    "sha": "83bd2d808d431916",
    "first": "610 393 99595 112.4 633.3 1 1 1 1610.4 7 1982 112.41"
   },
-  "biology > 🏷️ Mark–recapture & removal > Use example data (2)": {
+  "biology > 🏷 Mark–recapture & removal > Use example data (2)": {
    "n": 28,
    "sha": "c167e0f7dd46e499",
    "first": "433 295 66195 428 1 432.895 294.8 660.7 450.9 428.295 12 302.6"
   },
-  "biology > 🏷️ Mark–recapture & removal > Use example data (3)": {
+  "biology > 🏷 Mark–recapture & removal > Use example data (3)": {
    "n": 18,
    "sha": "e5ef01ddd57f6c54",
    "first": "91 1978 76 110.095 0.444 0.085 3 76 91 9.6995 72.01 109.99"
   },
-  "biology > 🏷️ Mark–recapture & removal > Use example data (4)": {
+  "biology > 🏷 Mark–recapture & removal > Use example data (4)": {
    "n": 91,
    "sha": "9869a54290a2165f",
    "first": "142 96 67.6 7 0.35 81.5 65.8 8 -268.436552 87553.9500 353 3"
   },
-  "biology > 🏷️ Mark–recapture & removal > Use example data (5)": {
+  "biology > 🏷 Mark–recapture & removal > Use example data (5)": {
    "n": 269,
    "sha": "09892ccf575736c1",
    "first": "142 96 67.6 7 0.35 81.5 65.8 8 -268.436552 87553.9500 353 3"
@@ -201,7 +226,7 @@
    "sha": "a0ffed5db5531c49",
    "first": "20 20 1018.6 1082.4 610.1 1936.6 95 6509.35010033 33476.67242756 963.84147 17 2169.816"
   },
-  "biology > ☠️ Dose–response (LC50) > Use example data": {
+  "biology > ☠ Dose–response (LC50) > Use example data": {
    "n": 50,
    "sha": "6fedb3591c1d0915",
    "first": "4.8837 50 95 3.7747 6.2842 2.364 0.315 10 1.01 4 0.9086 3"

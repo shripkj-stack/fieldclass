@@ -16,6 +16,6 @@ function validationPage(){
 function valRunNow(){const out=document.getElementById('valOut');if(!out)return;out.innerHTML='<div class="empty" role="status">Running all checks… (a few seconds)</div>';const w=document.getElementById('valWhen');if(w)w.innerHTML='';setTimeout(()=>{valRunPage();valCacheSave()},30)}
 function valRunPage(){const out=document.getElementById('valOut');if(!out)return;let t0=performance.now();valRows=valRun(BRTD_REFERENCE);valRanAt=new Date();valRunMs=Math.round(performance.now()-t0);valFromCache=false;valRender()}
 function valRender(){const out=document.getElementById('valOut');if(!out||!valRows)return;const S=valSummary(valRows),ok=S.passed===S.checks;
- const w=document.getElementById('valWhen');if(w)w.innerHTML=`<p class="muted" style="font-size:12.5px;margin:-6px 0 12px">${valFromCache?`Showing the results of the run on <b>${esc(valRanAt.toLocaleString())}</b>, stored for this exact version of the program. Results cannot change unless the program changes — use <i>Run validation again</i> to recompute now.`:`Computed just now (${esc(valRanAt.toLocaleTimeString())}).`}</p>`;
+ const w=document.getElementById('valWhen');if(w)w.innerHTML=`<p class="muted" style="font-size:13px;margin:-6px 0 12px">${valFromCache?`Showing the results of the run on <b>${esc(valRanAt.toLocaleString())}</b>, stored for this exact version of the program. Results cannot change unless the program changes — use <i>Run validation again</i> to recompute now.`:`Computed just now (${esc(valRanAt.toLocaleTimeString())}).`}</p>`;
  valRenderBody(out,S,ok)}
 

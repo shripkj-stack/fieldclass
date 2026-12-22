@@ -37,7 +37,7 @@ function mlRun(){const out=document.getElementById('metaMLOut');if(!out)return;c
  <p class="muted" style="font-size:12px;margin-top:4px">CR2 sandwich estimator with Satterthwaite degrees of freedom (Pustejovsky &amp; Tipton 2018), as <code>metafor::robust(res, cluster = study, clubSandwich = TRUE)</code>. It remains valid if the correlation between effects of the same study is not exactly as the model assumes, and it is recommended when there are few studies.${f.rb2.df.some(x=>x<4)?` <b>Some degrees of freedom are below 4</b> (${d.names.filter((_,i)=>f.rb2.df[i]<4).map(esc).join(', ')}): the robust test for ${f.rb2.df.filter(x=>x<4).length===1?'that coefficient':'those coefficients'} is unreliable, usually because few studies inform it (Tipton 2015).`:''}</p>`:''}
  ${f.rb?`<details style="margin-top:6px"><summary style="cursor:pointer;font-size:13px">CR1 estimator (metafor's robust() default)</summary>${bioTable(['Coefficient','Estimate','Robust SE','t','p',`${S.level}% CI`],rbRows.map(r=>r.slice(0,6)),0)}<p class="muted" style="font-size:12px;margin-top:4px">Small-sample factor J/(J − p), t-tests with ${f.rb.df} df, as <code>robust(res, cluster = study, adjust = TRUE)</code>. CR1 can be too optimistic with few studies; prefer CR2 above.</p></details>`:''}
  ${mlOrchardCard()}
- <p class="muted" style="font-size:11px">Validated against metafor::rma.mv, robust() and clubSandwich; see the Validation page.</p>`}
+ <p class="muted" style="font-size:12px">Validated against metafor::rma.mv, robust() and clubSandwich; see the Validation page.</p>`}
 
 /* R script */
 function rxMetaML(){const L=mlLast;if(!L)return null;const {f,d,mods,c,S}=L,D=rxMetaData(),N=D.S,clv=c.cluster==='__study'?'study':N[c.cluster];

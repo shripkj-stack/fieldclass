@@ -5,7 +5,7 @@ import { test, expect } from './_app.mjs';
 test('an analysis on typed data is kept with its methods, results and R script', async ({ app }) => {
   const { page } = app;
   await page.evaluate(() => go('stats'));
-  await page.fill('#statvals', '12, 15, 9, 22, 18, 11, 14');
+  await (await page.evaluate(() => slOpen('desc')), page).fill('#statvals', '12, 15, 9, 22, 18, 11, 14');
   await page.evaluate(() => calcStats());
   const r = await page.evaluate(() => state.analyses.at(-1));
   expect(r.kind).toBe('desc');
@@ -93,7 +93,7 @@ test('the history is tamper-evident: deletions are logged, outside changes are f
   const { page } = app;
   page.removeAllListeners('dialog');
   await page.evaluate(() => go('stats'));
-  for (const v of ['12, 15, 9, 22, 18', '3, 4, 5, 6, 7, 8']) { await page.fill('#statvals', v); await page.evaluate(() => calcStats()); }
+  for (const v of ['12, 15, 9, 22, 18', '3, 4, 5, 6, 7, 8']) { await (await page.evaluate(() => slOpen('desc')), page).fill('#statvals', v); await page.evaluate(() => calcStats()); }
   expect(await page.evaluate(() => state.analyses.length)).toBe(2);
   await page.evaluate(() => go('history'));
   await expect(page.locator('#ahLog')).toContainText('History intact');

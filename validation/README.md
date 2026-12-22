@@ -12,7 +12,7 @@ Every method is described in one place, the method registry (section 4), and eve
 
 `fieldclass_reference.R` computes 273 reference cases with R and established packages; `fieldclass_reference.json` holds the results (R version 4.3.3 (2024-02-29), metafor 4.4.0, vegan 2.6.4, generated 2026-11-26; data visualisation cases added 2026-12-16). The same reference values are embedded in the app, so anyone can re-run the comparison offline: **Statistical Validation** page → *Run all checks*.
 
-Result for version 1.68: **all 2264 compared values agree** with R within the stated tolerances (1444 in the main cases, 820 in the 204 hard cases of section 2).
+Result for version 1.69: **all 2264 compared values agree** with R within the stated tolerances (1444 in the main cases, 820 in the 204 hard cases of section 2).
 
 | Module | Cases |
 |---|---|
@@ -119,7 +119,7 @@ coverage over p = 0.01 … 0.99.
 `tools/review_packet.py` writes a packet for a method (`review-packets/`; the ten most-used methods are there): its card,
 every reference case with inputs and R values, its simulations, a checklist of ten items and a review form carrying the
 packet's SHA-256. A returned, signed form goes in `reviews/` and is the only way a method reaches level 5 (see
-`reviews/README.md`; `tests/test_reviews.py`). As of 1.68 no method has been reviewed; none is invented.
+`reviews/README.md`; `tests/test_reviews.py`). As of 1.69 no method has been reviewed; none is invented.
 
 ## 6a. Laboratory calculators and the multiple-testing safeguard (v1.66)
 

@@ -6,7 +6,7 @@ const COURSE_TYPES=['Theory','Practical','Theory + practical','Project / dissert
 const LEC_STATUS=['Planned','Taught','Postponed','Cancelled'];
 const LEC_METHODS=['Lecture','Interactive lecture','Discussion','Demonstration','Practical / laboratory','Field visit','Flipped classroom','Problem-based learning','Case study','Seminar by students','Tutorial','Quiz / assessment'];
 const LEC_AIDS=['Whiteboard / blackboard','Projector / slides','Charts','Models','Specimens','Microscope','Video','Laboratory equipment','Handouts','Online quiz'];
-const RES_TYPES=[['Study material','📝'],['Presentation','🖥️'],['Infographic','🖼️'],['Question paper','📄'],['Video','🎬'],['Website / link','🔗'],['Practical manual','🧪'],['Reference document','📚'],['Worksheet','✏️'],['Other','📎']];
+const RES_TYPES=[['Study material','📝'],['Presentation','🖥'],['Infographic','🖼'],['Question paper','📄'],['Video','🎬'],['Website / link','🔗'],['Practical manual','🧪'],['Reference document','📚'],['Worksheet','✏'],['Other','📎']];
 const RES_KIND_MAP={Notes:'Study material',Slides:'Presentation','Book chapter':'Reference document',Article:'Reference document',Video:'Video',Website:'Website / link','Lab protocol':'Practical manual',Worksheet:'Worksheet',Other:'Other'};
 const RES_FILE_MAX=10*1024*1024;
 function t152TopicSort(a,b){return String(a.unit||'').localeCompare(String(b.unit||''),undefined,{numeric:true})||(a.order||0)-(b.order||0)}

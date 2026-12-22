@@ -6,15 +6,15 @@ const SB_SUB={research:[['project','🧭','Project workflow'],['prisma','🔀','
 const SB_KEY='fieldclass_sidebar';
 /* ---------- example data for tools that had none ---------- */
 const EX_STATS={
- statvals:{t:'Body length (mm) of 14 adult Ceriagrion cerinorubellum males',v:{statvals:'28.4, 29.1, 27.8, 28.9, 30.2, 28.1, 29.6, 27.5, 28.8, 29.3, 28.0, 29.9, 28.6, 29.0'}},
- tt1:{t:'Eggs per clutch on two oviposition substrates (independent females)',v:{tt1:'42, 38, 51, 47, 35, 44, 49, 40, 46, 39',tt2:'31, 36, 28, 33, 40, 29, 34, 30, 37, 32'}},
- pr1:{t:'Damselfly larvae per sweep in the same 10 ponds, pre-monsoon (1) and post-monsoon (2)',v:{pr1:'14, 9, 22, 17, 11, 25, 8, 19, 13, 16',pr2:'21, 12, 30, 19, 18, 33, 10, 27, 15, 24'}},
- corrx:{t:'Water temperature (°C, X) and larval density per m² (Y) in 12 ponds',v:{corrx:'26.1, 27.4, 28.0, 28.8, 29.5, 30.1, 30.6, 31.2, 31.9, 32.4, 33.0, 33.8',corry:'18, 21, 19, 25, 24, 28, 27, 31, 29, 34, 33, 36'}},
- anovaGroups:{t:'Eggs per clutch on three oviposition substrates',v:{anovaGroups:'Floating leaves: 42, 38, 51, 47, 35, 44, 49, 40\nEmergent stems: 31, 36, 28, 33, 40, 29, 34, 30\nSubmerged plants: 25, 22, 30, 27, 19, 24, 28, 21'}},
- chiTable:{t:'Substrate chosen by Ceriagrion coromandelianum (row 1) and Ischnura aurora (row 2); columns: floating leaves, emergent stems, submerged plants',v:{chiTable:'34, 12, 9; 18, 25, 14'}},
+ statvals:{t:'Body length (mm) of 14 adult Ceriagrion cerinorubellum males',v:{statvals:'28.4, 29.1, 27.8, 28.9, 30.2, 28.1, 29.6, 27.5, 28.8, 29.3, 28.0, 29.9, 28.6, 29.0',sl_desc_m:'body length (mm)'}},
+ tt1:{t:'Eggs per clutch on two oviposition substrates (independent females)',v:{tt1:'42, 38, 51, 47, 35, 44, 49, 40, 46, 39',tt2:'31, 36, 28, 33, 40, 29, 34, 30, 37, 32',sl_two_a:'Floating leaves',sl_two_b:'Emergent stems',sl_two_m:'eggs per clutch'}},
+ pr1:{t:'Damselfly larvae per sweep in the same 10 ponds, pre-monsoon (1) and post-monsoon (2)',v:{pr1:'14, 9, 22, 17, 11, 25, 8, 19, 13, 16',pr2:'21, 12, 30, 19, 18, 33, 10, 27, 15, 24',sl_paired_a:'Pre-monsoon',sl_paired_b:'Post-monsoon',sl_paired_m:'larvae per sweep'}},
+ corrx:{t:'Water temperature (°C, X) and larval density per m² (Y) in 12 ponds',v:{corrx:'26.1, 27.4, 28.0, 28.8, 29.5, 30.1, 30.6, 31.2, 31.9, 32.4, 33.0, 33.8',corry:'18, 21, 19, 25, 24, 28, 27, 31, 29, 34, 33, 36',sl_corr_x:'Water temperature (°C)',sl_corr_y:'Larvae per m²'}},
+ anovaGroups:{t:'Eggs per clutch on three oviposition substrates',v:{anovaGroups:'Floating leaves: 42, 38, 51, 47, 35, 44, 49, 40\nEmergent stems: 31, 36, 28, 33, 40, 29, 34, 30\nSubmerged plants: 25, 22, 30, 27, 19, 24, 28, 21',sl_anova_m:'eggs per clutch'}},
+ chiTable:{t:'Substrate chosen by Ceriagrion coromandelianum (row 1) and Ischnura aurora (row 2); columns: floating leaves, emergent stems, submerged plants',v:{chiTable:'34, 12, 9; 18, 25, 14',sl_chi_r:'C. coromandelianum; I. aurora',sl_chi_c:'Floating leaves; Emergent stems; Submerged plants'}},
  mcnPairs:{t:'Presence of Agriocnemis pygmaea at 20 sites in two surveys (2024, 2025)',v:{mcnPairs:'Survey 2024, Survey 2025\nyes, yes\nyes, no\nno, no\nyes, yes\nno, yes\nyes, no\nyes, yes\nno, no\nyes, no\nyes, yes\nno, no\nyes, no\nyes, yes\nno, yes\nyes, no\nyes, yes\nno, no\nyes, no\nyes, yes\nno, no'}},
  gofText:{t:'Substrate used by 100 ovipositing females against substrate availability (%)',v:{gofText:'Floating leaves, 46, 30\nEmergent stems, 31, 40\nSubmerged plants, 23, 30'}},
- frTable:{t:'Oviposition bouts per hour by 8 females offered three substrates in turn',v:{frTable:'Female, Floating leaves, Emergent stems, Submerged plants\nF1, 12, 8, 5\nF2, 10, 9, 4\nF3, 14, 7, 6\nF4, 9, 9, 3\nF5, 11, 6, 5\nF6, 13, 10, 7\nF7, 8, 7, 2\nF8, 12, 5, 4'}}
+ frTable:{t:'Oviposition bouts per hour by 8 females offered three substrates in turn',v:{frTable:'Female, Floating leaves, Emergent stems, Submerged plants\nF1, 12, 8, 5\nF2, 10, 9, 4\nF3, 14, 7, 6\nF4, 9, 9, 3\nF5, 11, 6, 5\nF6, 13, 10, 7\nF7, 8, 7, 2\nF8, 12, 5, 4',sl_friedman_m:'bouts per hour'}}
 };
 /* 8 example studies: effect of aquatic vegetation cover on damselfly larval density (Hedges' g) */
 const EX_META=[
