@@ -13,6 +13,7 @@
 **Fixed**
 - The hint in the search box was cut off; cards touched each other or stood alone in a row; messages covered the content.
 - The rank tests describe the direction of the ranks. When two medians are equal, the sentence no longer names a “higher median”.
+- **R scripts of the Mann–Whitney and Wilcoxon signed-rank tests in new versions of R.** From R 4.6, `wilcox.test()` gives an exact p-value also when values are tied; FieldClass uses the normal approximation there, as earlier versions of R do. A script exported from FieldClass 1.68 or earlier and run in R 4.6 could therefore report *DIFFERS* for the p-value. The scripts now state which p-value is used, so that every R version gives the same result. The p-values in FieldClass have not changed.
 - A chart inserted into a manuscript while the app is in dark mode keeps the colours of light mode.
 - The McNemar page’s example fills in the pairs, and the table is counted from them.
 
