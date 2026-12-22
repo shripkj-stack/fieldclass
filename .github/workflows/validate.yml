@@ -122,6 +122,13 @@ jobs:
         env:
           FC_RSCRIPTS: ${{ runner.temp }}/rscripts
         run: npx playwright test features/examples.spec.mjs features/review.spec.mjs --project=chromium
+      - name: Keep the trace of a failed export
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: r-export-failure-trace
+          path: tests/test-results/
+          retention-days: 14
       - name: Run every exported R script; each must end with all values matching the app
         run: Rscript tools/run_rscripts.R "$RUNNER_TEMP/rscripts" --require-all
       - name: Regenerate the reference values in R and compare them with the committed ones
