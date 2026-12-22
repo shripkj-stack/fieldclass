@@ -211,6 +211,18 @@ recorder (`brTap`, `brRows`). The recorder keeps a log of taps with clock times 
 count, so a session survives a closed page. Reference cases start with `c71_` and are run by `valField`
 (`validation/engine/1152-field-method-cases.js`). Pages: `biology/1153-…` and `1154-…`.
 
+### Background calculations and limits (v1.72)
+
+Start a calculation that can take more than about 0.2 s with `fcBusy(outputId, what, job, done, render)`
+(`platform/1125-engine-worker.js`). `job` returns a promise from `fcRunAsync`; `done` keeps the result; `render` draws it if the
+page is still open. It shows a message with Stop, ignores an older run of the same output, and returns a promise, which `rxHook`
+waits for. `tests/limits.json` holds the limits: file size (checked by `check_source.mjs`), and start, page changes, saving and
+the longest pause of the page (`tests/features/limits.spec.mjs`). Raise a limit only on purpose and say so in the changelog. A new
+slow method gets an entry in that test.
+
+`biology/engine/1155-repeated-counts.js` (`nmFit`, `nmStable`, `nmGof`) and `1156-functional-diversity.js` (`fdRead`, `fdRun`,
+`fdNull`); pages `1157-…` and `1158-…`; reference cases `c72_`, run by `valCounts`.
+
 ### Project workflow and exchange files (v1.68)
 
 `engine/1131-project-workflow.js` holds the pure part of the workflow: `pwHolds` (what belongs to a project), `pwSteps`,

@@ -1,11 +1,5 @@
 
-function bpCompute(R){const c=msCfg(),out={all:fcRun('beta-partitioning',{op:'bpMulti',C:fcRun('beta-partitioning',{op:'bpCore',X:R.X}).raw}).raw,pairs:bpPairs(fcRun('beta-partitioning',{op:'bpCore',X:R.X}).raw),groups:null};
- if(R.grp){const lv=[...new Set(R.grp.values)],idx=lv.map(l=>R.grp.values.map((g,i)=>g===l?i:-1).filter(i=>i>=0)).filter(ix=>ix.length>=2);const lvs=lv.filter(l=>R.grp.values.filter(g=>g===l).length>=2);
-  const kmin=Math.min(...idx.map(ix=>ix.length)),nres=100,rnd=msRng(+c.seed||1);
-  out.groups=idx.map((ix,g)=>{const Xg=ix.map(i=>R.X[i]),full=fcRun('beta-partitioning',{op:'bpMulti',C:fcRun('beta-partitioning',{op:'bpCore',X:Xg}).raw}).raw;let res=null;
-   if(idx.some(o=>o.length!==kmin)){const vals=[];for(let t=0;t<nres;t++){const pick=msShuffle(ix,rnd).slice(0,kmin);vals.push(fcRun('beta-partitioning',{op:'bpMulti',C:fcRun('beta-partitioning',{op:'bpCore',X:pick.map(i=>R.X[i])}).raw}).raw)}const m=k=>vals.reduce((s,v)=>s+v[k],0)/nres,sd=k=>{const mu=m(k);return Math.sqrt(vals.reduce((s,v)=>s+(v[k]-mu)**2,0)/(nres-1))};res={k:kmin,n:nres,sor:m('sor'),sim:m('sim'),sne:m('sne'),sdSor:sd('sor'),sdSim:sd('sim'),sdSne:sd('sne')}}
-   return {name:lvs[g],n:ix.length,full,res}})}
- return out}
+function bpCompute(R){const c=msCfg(),r=fcRun('beta-partitioning',{op:'bpGroups',X:R.X,groups:R.grp?R.grp.values:null,seed:+c.seed||1}).raw;return {...r,pairs:bpPairs(r.core)}}
 
 function msViewBeta(){const R=MS.res;if(!R.Bp)R.Bp=bpCompute(R);const B=R.Bp,A=B.all,f=(v,d=4)=>Number.isFinite(v)?v.toFixed(d):'—',pct=(a,b)=>b>0?Math.round(100*a/b)+'%':'—';
  const main=A.sim/A.sor;const interp=`Across all ${R.sites.length} sites, βSOR = ${f(A.sor,3)}: ${pct(A.sim,A.sor)} of the difference in species composition is <b>turnover</b> (species replacing one another) and ${pct(A.sne,A.sor)} is <b>nestedness</b> (poorer sites holding subsets of the species of richer ones). ${main>=0.7?'Species replacement dominates: conserving many sites, not only the richest, keeps the regional species pool.':main<=0.4?'Nestedness is large: the poorer sites mostly hold subsets of the richest sites’ species.':'Both processes contribute.'}`;
@@ -42,7 +36,7 @@ MS_EXAMPLES.islands={"comm": "Site, Pycnonotus cafer, Acridotheres tristis, Corv
 function cjsApplyChat(){const R=CJS.res;if(!R)return 1;const G=R.gof,c=G&&Number.isFinite(G.chat)&&G.chat>1&&CJS.useChat!==false?G.chat:1;
  R.fits.forEach(f=>{f.qaicc=c>1?-2*f.ll/c+2*(f.K+1)+2*(f.K+1)*(f.K+2)/Math.max(1,f.n-f.K-2):f.aicc});const best=Math.min(...R.fits.map(f=>f.qaicc)),ws=R.fits.reduce((s,f)=>s+Math.exp(-(f.qaicc-best)/2),0);
  R.fits.forEach(f=>{f.d=f.qaicc-best;f.w=Math.exp(-f.d/2)/ws});R.top=R.fits.slice().sort((a,b)=>a.qaicc-b.qaicc)[0];R.chatUsed=c;return c}
-function cjsRun(){cjsRunV142();const R=CJS.res;if(!R)return;try{R.gof=fcRun('cjs',{op:'cjsGof',P:R.P}).raw}catch(e){console.warn('gof',e);R.gof=null}cjsApplyChat();CJS.show=cjsLabel(R.top);cjsRender()}
+function cjsRun(){return cjsRunV142()}
 function cjsRender(){const R=CJS.res;if(R&&R.gof===undefined){try{R.gof=fcRun('cjs',{op:'cjsGof',P:R.P}).raw}catch(e){R.gof=null}}const c=R?cjsApplyChat():1;
  cjsRenderV142();const G=R&&R.gof;if(!R||!G)return;const out=document.getElementById('cjsOut');if(!out)return;const T=G.comp,f=v=>Number.isFinite(v)?v.toFixed(3):'—',pp=v=>Number.isFinite(v)?mmFmtP(v):'—';
  const verdict=!Number.isFinite(G.chat)?'The tests could not be computed (too few recaptures).':G.chat<=1?`ĉ = ${G.chat.toFixed(2)} (≤ 1): no sign of overdispersion; the CJS model fits.`:fcPlausMsgs('cjs-overdispersion',{chat:G.chat})[0];

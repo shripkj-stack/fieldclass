@@ -27,4 +27,11 @@ function fcRunAsync(id,input,opt){return new Promise((res,rej)=>{const P={id,inp
  const seq=++FC_WK_SEQ;FC_WK_WAIT.set(seq,P);try{W.postMessage({seq,id,input,opt})}catch(e){FC_WK_WAIT.delete(seq);setTimeout(()=>fcWorkerLocal(P),0)}})}
 /* Stop: end the worker (a new one starts with the next calculation); waiting calls are rejected with {stopped:true} */
 function fcRunStop(){if(!FC_WK)return false;try{FC_WK.terminate()}catch(e){}FC_WK=null;FC_WK_STATE='off';const L=[...FC_WK_WAIT.values()];FC_WK_WAIT.clear();L.forEach(P=>P.rej({stopped:true}));return L.length>0}
+/* v1.72 — a calculation started from a page. job() starts the background work and returns a promise; done(result) keeps the result;
+   render() draws it, only if the page is still open. A message with Stop appears when it takes longer than a moment. When the same
+   output is started again, the older run is ignored. The promise tells whether the result was used. */
+const FC_BUSY=new Map();
+function fcBusy(out,what,job,done,render){const n=(FC_BUSY.get(out)||0)+1,el=()=>document.getElementById(out),cur=()=>FC_BUSY.get(out)===n,say=(h,c)=>{const e=el();if(e)e.innerHTML=`<div class="card fcbusy"><p ${c}>${h}</p></div>`};FC_BUSY.set(out,n);
+ const t=setTimeout(()=>{if(cur())say(`${esc(what)}… <button type="button" class="secondary small" onclick="fcRunStop()">Stop</button><br><span class="muted">You can work on other pages meanwhile.</span>`,'role="status"')},200);
+ return Promise.resolve().then(job).then(v=>{clearTimeout(t);if(!cur())return false;done(v);if(el())render();return true}).catch(e=>{clearTimeout(t);if(!cur())return false;if(e&&e.stopped)say('Stopped. Nothing was changed; start again when you like.','role="status"');else{console.warn(what,e);say(`The calculation could not be finished: ${esc(e&&e.message||'unknown error')}`,'role="alert"')}return false})}
 function fcWorkerStatus(){return {state:FC_WORKER_OFF?'off (turned off)':FC_WK_STATE,waiting:FC_WK_WAIT.size}}

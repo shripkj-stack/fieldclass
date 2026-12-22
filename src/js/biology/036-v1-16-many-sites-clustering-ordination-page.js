@@ -59,7 +59,7 @@ function msRun(){msSave();const c=msCfg(),out=document.getElementById('msOut');c
   try{if(grpF){const ok=msGroupCheck(grpF.values);if(ok)MS.res.tests={err:ok};else{const [perm,pair,anosim,disp]=await Promise.all([A('multivariate-groups',{op:'msPermanova',D:D,groups:grpF.values,perm:pm,seed:seed}),new Set(grpF.values).size>2?A('multivariate-groups',{op:'msPairwisePermanova',args:[D,grpF.values,pm,seed]}):none,A('multivariate-groups',{op:'msAnosim',D:D,groups:grpF.values,perm:pm,seed:seed}),A('multivariate-groups',{op:'msBetadisper',D:D,groups:grpF.values,type:c.disp==='centroid'?'centroid':'median'})]);
     if(!MS.res||MS.res.D!==D)return;MS.res.tests={perm:perm.raw,pair:pair.raw,anosim:anosim.raw,disp:disp.raw}}}
    const [e1,e2,e3]=await Promise.all([env.length?A('multivariate-ordination',{op:'msEnvfit',X:nm.X,env:env,perm:pm,seed:seed}):none,env.length&&pcoa.pts[0].length>=2?A('multivariate-ordination',{op:'msEnvfit',X:pcoa.pts.map(r=>r.slice(0,2)),env:env,perm:pm,seed:seed}):none,env.length?A('multivariate-ordination',{op:'msEnvfit',X:pca.scores.map(r=>r.slice(0,2)),env:env,perm:pm,seed:seed}):none]);
-   if(!MS.res||MS.res.D!==D)return;MS.res.ef={nmds:e1.raw,pcoa:e2.raw,pca:e3.raw}}
+   if(!MS.res||MS.res.D!==D)return;MS.res.ef={nmds:e1.raw,pcoa:e2.raw,pca:e3.raw};await msExtraAsync(MS.res)}
   catch(e){if(!(e&&e.stopped))throw e;if(MS.res&&MS.res.D===D&&!MS.res.ef)MS.res.ef={nmds:[],pcoa:[],pca:[]}}
   MS.busy=false;msRenderOut()})}
 

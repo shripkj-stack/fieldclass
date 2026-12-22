@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.72 — 2026-12-22
+**Slow calculations run in the background, FieldClass has limits on its size and speed, and two new methods: repeated counts and functional diversity.** No earlier result changes. All 2467 R reference values agree (71 of them new).
+
+**For users**
+- **The page stays free during long calculations.** The Mantel test, indicator species, RDA and CCA, beta-diversity groups, occupancy, survival (Cormack–Jolly–Seber), population size (Jolly–Seber), zero-inflated models and the simulated residual checks now run in the background, with a Stop button. You can work on another page meanwhile.
+- **Some are also much faster, with the same results:** the Mantel test with Spearman ranks about 29 times and the permutation tests of RDA and CCA about 8 times on 100 sites.
+- **Repeated counts** (Biology Toolkit). Number of animals from counts repeated at the same sites, allowing for those missed (N-mixture models; Poisson and negative binomial; conditions of sites and visits). Estimated number at each site, comparison of models and a simulated check of the fit. FieldClass tests whether the estimate is stable and tells you not to report it if it is not.
+- **Functional diversity** (Biology Toolkit). Functional richness, evenness, divergence and dispersion, Rao’s Q and average traits, from traits in numbers or words, also with gaps. Each site is compared with random communities, and a chart shows the species in trait space.
+- Both have example data (turtles at ponds, river fish, meadow plants), an R script that checks the numbers, a methods text with references, and sheets in the example workbook.
+
+**For the code and testing**
+- Limits in `tests/limits.json`, checked with every change: file size 8 MB, start 3 s on a computer four times slower, opening a page 0.5 s, saving 100,000 rows 0.25 s, longest pause of the page during a calculation 0.5 s.
+- One helper for background work (`fcBusy`). Multilevel meta-analysis, trim-and-fill and distance sampling were measured too; they take less than 0.2 s with 400 to 600 records and stay on the page.
+- 16 new R reference cases, 11 of them hard cases. The indices equal those of the R package FD, and the counts those of unmarked. The comparison with chance is tested against all possible arrangements of a small example.
+
+**Not in this version:** several conditions at once in the repeated-counts model, open populations, and weights for traits.
+
 ## 1.71 — 2026-12-22
 **Distance sampling, and behaviour from the field to the result: a recorder, time budgets and sequences.** No earlier result changes. All 2396 R reference values agree (132 of them new).
 

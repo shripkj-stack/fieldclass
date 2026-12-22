@@ -246,6 +246,8 @@ src/js/statistics/engine/1140-statistics-lab-results.js
 src/js/biology/engine/1142-tool-findings.js
 src/js/biology/engine/1150-distance-sampling.js
 src/js/biology/engine/1151-behaviour.js
+src/js/biology/engine/1155-repeated-counts.js
+src/js/biology/engine/1156-functional-diversity.js
 src/js/validation/engine/1152-field-method-cases.js
 src/js/platform/1122-analysis-history.js
 src/js/platform/1125-engine-worker.js
@@ -258,4 +260,6 @@ src/js/biology/1143-tool-pages.js
 src/js/platform/1144-page-sections.js
 src/js/biology/1153-distance-sampling.js
 src/js/biology/1154-behaviour.js
+src/js/biology/1157-repeated-counts.js
+src/js/biology/1158-functional-diversity.js
 src/page/19.html

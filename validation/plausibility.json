@@ -759,6 +759,141 @@
      }
     ]
    }
+  },
+  {
+   "id": "nm-unstable",
+   "method": "n-mixture",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "the total changes by 1% or more when the sum over N goes further",
+   "rationale": "The likelihood is flat towards infinite abundance.",
+   "reference": "Dennis EB, Morgan BJT, Ridout MS (2015) Computational aspects of N-mixture models. Biometrics 71: 237–246",
+   "examples": {
+    "trigger": [
+     {
+      "ok": false
+     }
+    ],
+    "ok": [
+     {
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "nm-low-detection",
+   "method": "n-mixture",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "detection below 0.15",
+   "rationale": "With low detection small breaches of the assumptions change the abundance greatly.",
+   "reference": "Barker RJ, Schofield MR, Link WA, Sauer JR (2018) On the reliability of N-mixture models for count data. Biometrics 74: 369–377",
+   "examples": {
+    "trigger": [
+     {
+      "p": 0.08
+     }
+    ],
+    "ok": [
+     {
+      "p": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "nm-few-sites",
+   "method": "n-mixture",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "fewer than 20 sites",
+   "rationale": "The variance between sites is the information about abundance.",
+   "reference": "Royle JA (2004) N-mixture models for estimating population size from spatially replicated counts. Biometrics 60: 108–115",
+   "examples": {
+    "trigger": [
+     {
+      "n": 8
+     }
+    ],
+    "ok": [
+     {
+      "n": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "nm-poor-fit",
+   "method": "n-mixture",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "bootstrap goodness-of-fit p below 0.05",
+   "rationale": "Unmodelled variation biases abundance.",
+   "reference": "Barker RJ, Schofield MR, Link WA, Sauer JR (2018) On the reliability of N-mixture models for count data. Biometrics 74: 369–377",
+   "examples": {
+    "trigger": [
+     {
+      "gp": 0.01,
+      "chat": 1.9
+     }
+    ],
+    "ok": [
+     {
+      "gp": 0.4,
+      "chat": 1
+     },
+     {
+      "gp": null,
+      "chat": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "fd-quality",
+   "method": "functional-diversity",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "two axes hold less than half of the variation",
+   "rationale": "A hull in a poor projection does not describe the traits.",
+   "reference": "Villéger S, Mason NWH, Mouillot D (2008) New multidimensional functional diversity indices. Ecology 89: 2290–2301",
+   "examples": {
+    "trigger": [
+     {
+      "quality": 0.4
+     }
+    ],
+    "ok": [
+     {
+      "quality": 0.7
+     }
+    ]
+   }
+  },
+  {
+   "id": "fd-few-species",
+   "method": "functional-diversity",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "a site with fewer than three different species",
+   "rationale": "A plane needs three points.",
+   "reference": "Villéger S, Mason NWH, Mouillot D (2008) New multidimensional functional diversity indices. Ecology 89: 2290–2301",
+   "examples": {
+    "trigger": [
+     {
+      "few": 1
+     },
+     {
+      "few": 3
+     }
+    ],
+    "ok": [
+     {
+      "few": 0
+     }
+    ]
+   }
   }
  ]
 }

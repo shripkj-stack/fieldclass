@@ -141,6 +141,16 @@
    "sha": "f6e6ca180a547935",
    "first": "92.45 95 65.94 130 0.489 120 0.046 58.6 00.20 40.60 81020406080100120 7.16"
   },
+  "biology > counts > Repeated counts": {
+   "n": 138,
+   "sha": "7eb9d3708f55c86f",
+   "first": "210 40 95 142 311 3.99 95 2.67 5.96 34 22 49"
+  },
+  "biology > functional > Functional diversity": {
+   "n": 169,
+   "sha": "0fd6a0bfe24a91af",
+   "first": "1729 0.6150 8320.2620 071 2771 0.3000 8010.2720 079 3655 0.8160 7090.2860 087"
+  },
   "biology > behaviour > Analyse records": {
    "n": 132,
    "sha": "af2dbca8efb47d1f",

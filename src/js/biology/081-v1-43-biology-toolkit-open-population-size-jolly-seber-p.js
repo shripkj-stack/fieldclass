@@ -3,8 +3,8 @@ var POP={res:null,show:''};
 
 function popRun(){bioSaveInputs();const P=popParse(bioInputs.popText);if(P.err){bioErr('popOut',P.err);return}
  const small=P.groups.map(g=>P.ind.filter(x=>!P.useG||x.g===g).length).some(n=>n<10);if(small){bioErr('popOut','At least 10 animals caught are needed (in each group).');return}
- const fits0=popModels().map(([a,b])=>fcRun('popan',{op:'popFit',args:[P,a,b]}).raw);if(fits0.some(f=>f.error)){bioErr('popOut',fits0.find(f=>f.error).error);return}const fits=fits0,best=Math.min(...fits.map(f=>f.aicc)),ws=fits.reduce((s,f)=>s+Math.exp(-(f.aicc-best)/2),0);fits.forEach(f=>{f.d=f.aicc-best;f.w=Math.exp(-f.d/2)/ws});
- const top=fits.slice().sort((a,b)=>a.aicc-b.aicc)[0];POP.res={P,fits,top};POP.show=popLabel(top);popRender()}
+ POP.res=null;return fcBusy('popOut','Fitting the four models',()=>Promise.all(popModels().map(([a,b])=>fcRunAsync('popan',{op:'popFit',args:[P,a,b]}))),L=>{const fits=L.map(r=>r.raw),bad=fits.find(f=>f.error);if(bad){POP.err=bad.error;return}POP.err='';const best=Math.min(...fits.map(f=>f.aicc)),ws=fits.reduce((s,f)=>s+Math.exp(-(f.aicc-best)/2),0);fits.forEach(f=>{f.d=f.aicc-best;f.w=Math.exp(-f.d/2)/ws});
+ const top=fits.slice().sort((a,b)=>a.aicc-b.aicc)[0];POP.res={P,fits,top};POP.show=popLabel(top)},()=>POP.err?bioErr('popOut',POP.err):popRender())}
 function popRender(){const R=POP.res;if(!R)return;const {P,fits}=R,F=fits.find(f=>popLabel(f)===POP.show)||R.top,T=P.T,f=v=>bf(v,4),n1=v=>Number.isFinite(v)?v.toFixed(1):'—',z=1.959964;
  const sorted=fits.slice().sort((a,b)=>a.aicc-b.aicc),names=popNames(T,F.phi,F.p),gl=g=>P.useG?esc(g)+': ':'';
  const est=[];F.by.forEach((G,gi)=>{const g=P.groups[gi];names.forEach((nm,i)=>{if(nm==='N')return;const v=G.est[i],s=G.se[i];

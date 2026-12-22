@@ -2,9 +2,9 @@
 
 *Generated from `validation/methods.json` by `python tools/methods.py`; checked on every change.*
 
-73 methods · 498 R reference cases · 73 on the engine contract · hard cases: 269 covered, 0 open · 0 of 73 reviewed.
+75 methods · 514 R reference cases · 75 on the engine contract · hard cases: 283 covered, 0 open · 0 of 75 reviewed.
 
-Status ladder: 1 = Implemented (1) · 2 = Benchmarked (0) · 3 = Hard cases complete (53) · 4 = Design checked (19) · 5 = Independently reviewed (0). A level counts only when every level below it is reached; nothing is marked as checked below level 4.
+Status ladder: 1 = Implemented (1) · 2 = Benchmarked (0) · 3 = Hard cases complete (55) · 4 = Design checked (19) · 5 = Independently reviewed (0). A level counts only when every level below it is reached; nothing is marked as checked below level 4.
 
 Each method has a card with its mathematical specification, R reference implementation, assumptions, reference cases, hard cases, design scenarios, plausibility checks and review status.
 
@@ -84,6 +84,8 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Distance sampling (line and point transects)](methods/distance-sampling.md) | 3 | 11 | ✅ | — | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | awaiting review |
 | [Time budgets of behaviour](methods/behaviour-time-budget.md) | 3 | 5 | ✅ | — | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
 | [Sequences of behaviour (transition matrix)](methods/behaviour-sequences.md) | 3 | 5 | ✅ | ✅ | — | ✅ | ✅ | ✅ | ✅ | — | ✅ | awaiting review |
+| [Repeated counts (N-mixture model)](methods/n-mixture.md) | 3 | 10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | awaiting review |
+| [Functional diversity (FRic, FEve, FDiv, FDis, Rao’s Q)](methods/functional-diversity.md) | 3 | 6 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | awaiting review |
 | [Single-season occupancy (MacKenzie)](methods/occupancy.md) | 3 | 6 | ✅ | — | — | ✅ | ✅ | ✅ | — | — | — | awaiting review |
 | [Cormack–Jolly–Seber survival and its goodness of fit (U-CARE tests)](methods/cjs.md) | 3 | 10 | ✅ | — | — | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
 | [Jolly–Seber (POPAN) population size](methods/popan.md) | 3 | 7 | ✅ | — | — | ✅ | ✅ | ✅ | — | — | — | awaiting review |

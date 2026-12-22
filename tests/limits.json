@@ -1,0 +1,10 @@
+{
+  "about": "Limits on the size and speed of FieldClass. The checks fail when one is passed, so that growth is noticed before users notice it. Raise a limit only on purpose, and say why in CHANGELOG.md.",
+  "maxFileBytes": 8000000,
+  "startMs": 3000,
+  "startCpuSlowdown": 4,
+  "openPageMs": 500,
+  "saveMs": 250,
+  "saveRows": 100000,
+  "longestPauseMs": 500
+}

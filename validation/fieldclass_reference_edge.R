@@ -870,6 +870,67 @@ sq_case("c71_sq_three", "Transitions between three behaviours (df = 1)", matrix(
 sq_case("c71_sq_unbal", "Transitions: one common and four rare behaviours", matrix(c(0, 60, 12, 5, 9, 55, 0, 3, 1, 2, 14, 2, 0, 1, 1, 6, 1, 1, 0, 2, 10, 3, 1, 1, 0), 5), c("unbalanced"))
 add("c71_sq_two", MBH, "Only two behaviours: each can only be followed by the other, so nothing can be tested", list(N = list(c(0, 7), c(8, 0))), setNames(list(), character(0)), "df = 0", c("singular"), expect = "error")
 
+## ---------------- Repeated counts and functional diversity (v1.72) ----------------
+MNM <- "Biology Toolkit: repeated counts (N-mixture)"; MFD <- "Biology Toolkit: functional diversity"
+SNM <- "Likelihood in base R (dpois or dnbinom times dbinom); the same model as unmarked::pcount"
+SFD <- "base R (dist, eigen, chull, minimum spanning tree); equal to FD::dbFD(m = 2)"
+## N-mixture model for repeated counts (Royle 2004) in base R; K = highest count + 100 and covariates on log(lambda), logit(p) as in unmarked::pcount
+nm_ref <- function(y, xl = NULL, xp = NULL, nb = FALSE, start = NULL) {
+  K <- max(y, na.rm = TRUE) + 100; a <- 1 + !is.null(xl); b <- 1 + !is.null(xp); if (is.null(xp)) xp <- matrix(0, nrow(y), ncol(y)); if (is.null(xl)) xl <- rep(0, nrow(y))
+  y[is.na(xp)] <- NA; keep <- rowSums(!is.na(y)) > 0
+  parts <- function(th, i) { l <- exp(th[1] + (if (a > 1) th[2] else 0) * xl[i]); p <- plogis(th[a + 1] + (if (b > 1) th[a + 2] else 0) * xp[i, ]); N <- max(y[i, ], na.rm = TRUE):K
+    lw <- if (nb) dnbinom(N, size = exp(th[a + b + 1]), mu = l, log = TRUE) else dpois(N, l, log = TRUE)
+    for (j in which(!is.na(y[i, ]))) lw <- lw + dbinom(y[i, j], N, p[j], log = TRUE)
+    list(N = N, lw = lw) }
+  nll <- function(th) { if (any(abs(th) > 25)) return(1e10); -sum(vapply(which(keep), function(i) { w <- parts(th, i)$lw; max(w) + log(sum(exp(w - max(w)))) }, 0)) }
+  th <- if (is.null(start)) c(log(mean(y, na.rm = TRUE) / 0.4), rep(0, a - 1), qlogis(0.4), rep(0, b - 1), if (nb) 0) else start
+  for (k in 1:3) th <- optim(th, nll, method = "BFGS", control = list(reltol = 1e-15, maxit = 2000))$par
+  for (k in 1:4) th <- th - solve(numDeriv::hessian(nll, th), numDeriv::grad(nll, th))
+  V <- solve(numDeriv::hessian(nll, th)); tot <- function(t) sum(exp(t[1] + (if (a > 1) t[2] else 0) * xl[keep])); g <- numDeriv::grad(tot, th); s <- sqrt(drop(g %*% V %*% g)); T <- tot(th)
+  eb <- vapply(which(keep), function(i) { q <- parts(th, i); w <- exp(q$lw - max(q$lw)); sum(q$N * w) / sum(w) }, 0)
+  list(nm_est = th, nm_se = sqrt(diag(V)), nm_ll = -nll(th), nm_total = c(T, s, T * exp(-qnorm(0.975) * s / T), T * exp(qnorm(0.975) * s / T)), nm_post = eb) }
+nm_rows <- function(m) lapply(seq_len(nrow(m)), function(i) unname(m[i, ]))
+nm_z <- function(v) (v - mean(v, na.rm = TRUE)) / sd(v, na.rm = TRUE)
+## Functional diversity in base R (dist, eigen, chull, a minimum spanning tree); the numbers equal those of FD::dbFD(m = 2)
+fd_ref <- function(x, a) { a <- as.matrix(a); n <- nrow(x)
+  num <- all(vapply(x, is.numeric, TRUE)) && !anyNA(x)
+  D <- if (num) as.matrix(dist(scale(x))) else { s <- w <- matrix(0, n, n); for (v in x) { d <- if (is.numeric(v)) abs(outer(v, v, "-")) / diff(range(v, na.rm = TRUE)) else outer(as.character(v), as.character(v), "!=") * 1; ok <- !is.na(d); s[ok] <- s[ok] + d[ok]; w <- w + ok }; s / w }
+  sp <- function(D) { J <- diag(n) - 1 / n; eigen(-J %*% D^2 %*% J / 2, symmetric = TRUE) }
+  E <- D; e <- sp(D); if (min(e$values) / max(e$values) <= -1e-7) { E <- sqrt(D); e <- sp(E) }
+  pos <- e$values > 1e-9 * e$values[1]; X <- sweep(e$vectors[, pos, drop = FALSE], 2, sqrt(e$values[pos]), "*"); q <- sum(e$values[pos][1:2]) / sum(e$values[pos])
+  area <- function(P) { h <- rev(chull(P)); P <- P[h, , drop = FALSE]; k <- c(2:nrow(P), 1); list(A = abs(sum(P[, 1] * P[k, 2] - P[k, 1] * P[, 2])) / 2, g = colMeans(P)) }
+  one <- function(ab) { i <- which(ab > 0); p <- ab[i] / sum(ab); S <- length(i); d2 <- D[i, i]^2; Q <- drop(p %*% d2 %*% p) / 2; u <- nrow(unique(round(D[i, , drop = FALSE], 9)))
+    fdis <- if (u < 2) 0 else sum(p * sqrt(abs(drop(d2 %*% p) - Q))); feve <- fric <- fdiv <- NA
+    if (u >= 3) { inn <- 1; W <- NULL; F <- E[i, i]; while (length(inn) < S) { out <- setdiff(1:S, inn); m <- F[inn, out, drop = FALSE]; k <- arrayInd(which.min(m), dim(m)); f <- inn[k[1]]; t <- out[k[2]]; W <- c(W, F[f, t] / (p[f] + p[t])); inn <- c(inn, t) }
+      feve <- (sum(pmin(W / sum(W), 1 / (S - 1))) - 1 / (S - 1)) / (1 - 1 / (S - 1))
+      if (ncol(X) > 1) { P <- X[i, 1:2]; h <- area(P); fric <- h$A; r <- sqrt(colSums((t(P) - h$g)^2)); fdiv <- (sum(p * (r - mean(r))) + mean(r)) / (sum(p * abs(r - mean(r))) + mean(r)) } }
+    c(fric, feve, fdiv, fdis, Q) }
+  R <- apply(a, 1, one); num1 <- which(vapply(x, is.numeric, TRUE))
+  list(fd_quality = q, fd_fric = unname(R[1, ]), fd_feve = unname(R[2, ]), fd_fdiv = unname(R[3, ]), fd_fdis = unname(R[4, ]), fd_rao = unname(R[5, ]),
+    fd_cwm = unlist(lapply(num1, function(j) unname(apply(a, 1, function(z) weighted.mean(x[[j]], z, na.rm = TRUE)))), use.names = FALSE)) }
+fd_inp <- function(x, a) list(traits = lapply(seq_along(x), function(j) list(name = names(x)[j], num = is.numeric(x[[j]]), v = x[[j]])), A = nm_rows(as.matrix(a)))
+set.seed(20261223)
+nm_edge <- function(id, label, y, edge, xl = NULL, nb = FALSE) add(id, MNM, label, list(y = nm_rows(y), lam = xl, mix = if (nb) "NB" else "P"), nm_ref(y, if (is.null(xl)) NULL else nm_z(xl), NULL, nb), SNM, edge)
+nm_err <- function(id, label, y, why, edge) add(id, MNM, label, list(y = nm_rows(y), mix = "P"), setNames(list(), character(0)), why, edge, expect = "error")
+nm_edge("c72_nm_small", "8 sites counted twice", matrix(rbinom(16, rep(rpois(8, 7), 2), 0.6), 8), c("small", "ci_df"))
+ym <- matrix(rbinom(150, rep(rpois(30, 5), 5), 0.5), 30); ym[cbind(rep(1:20, each = 3), unlist(lapply(1:20, function(i) sample(5, 3))))] <- NA; ym[30, ] <- NA
+nm_edge("c72_nm_missing", "Two to five visits for each site, one site never visited", ym, c("missing", "unbalanced"))
+nm_edge("c72_nm_ties", "Most counts are 0 or 1", matrix(rbinom(200, rep(rpois(50, 0.7), 4), 0.45), 50), c("ties", "zeros_constant"))
+nm_err("c72_nm_zero", "No animal was ever counted: refused", matrix(0, 6, 3), "lambda * p = 0", c("zeros_constant"))
+nm_err("c72_nm_once", "Every site counted once: refused", matrix(c(3, 5, 2, 8), 4, 1), "lambda and p cannot be separated", c("singular"))
+yi <- matrix(c(3, 5, 4, 6, 2, 5, 6, 4, 3, 5, 5, 2, 6, 4, 4, 5, 3, 7, 2, 6), 10); cv <- mean(yi[, 1] * yi[, 2]) - mean(yi)^2; stopifnot(cv < 0)
+add("c72_nm_infinite", MNM, "Repeated counts that do not vary together: abundance has no finite estimate", list(y = nm_rows(yi), mix = "P", stable = TRUE), list(nm_stable = 0), "covariance diagnostic below 0 (Dennis, Morgan & Ridout 2015)", c("convergence"))
+yf <- matrix(rbinom(160, rep(qpois(ppoints(40), 6), 4), 0.6), 40); rf <- nm_ref(yf)
+add("c72_nm_flat", MNM, "Negative binomial for counts without extra variation: the size becomes infinite and the result is that of the Poisson model", list(y = nm_rows(yf), mix = "NB"), list(nm_ll = rf$nm_ll, nm_total = rf$nm_total), "the Poisson model is the limit of the negative binomial for an infinite size", c("convergence"))
+fd_edge <- function(id, label, x, a, edge) add(id, MFD, label, fd_inp(x, a), fd_ref(x, a), SFD, edge)
+x5 <- data.frame(size = c(3, 8, 5, 12, 20, 7), leaf = c(1.2, 0.4, 2.2, 1.9, 0.3, 1.1)); a5 <- rbind(c(1, 1, 1, 0, 0, 0), c(5, 0, 0, 0, 0, 0), c(4, 6, 0, 0, 0, 0), c(200, 1, 1, 1, 1, 1))
+fd_edge("c72_fd_small", "Sites with one, two and three species, and one species that makes up 98% of a site", x5, a5, c("small", "unbalanced"))
+x6 <- data.frame(size = c(3, NA, 5, 12, 20, 7), diet = c("seed", "seed", "fruit", NA, "insect", "fruit"), wet = c(1, 0, 1, 1, 0, 1)); a6 <- rbind(c(3, 2, 5, 1, 0, 2), c(0, 4, 4, 2, 7, 1), c(1, 1, 1, 1, 1, 1))
+fd_edge("c72_fd_missing", "Missing trait values: Gower distance over the traits that are known", x6, a6, c("missing"))
+x7 <- data.frame(size = c(3, 3, 5, 12, 20, 7), leaf = c(1.2, 1.2, 2.2, 1.9, 0.3, 1.1)); a7 <- rbind(c(3, 2, 5, 0, 0, 0), c(2, 2, 1, 4, 3, 5))
+fd_edge("c72_fd_ties", "Two species with the same traits: they count as one kind", x7, a7, c("ties"))
+add("c72_fd_const", MFD, "All species have the same traits: refused", list(traits = list(list(name = "size", num = TRUE, v = c(5, 5, 5, 5))), A = list(c(1, 2, 3, 4))), setNames(list(), character(0)), "all distances are 0", c("zeros_constant", "singular"), expect = "error")
+
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), "fieldclass_reference_edge.json")

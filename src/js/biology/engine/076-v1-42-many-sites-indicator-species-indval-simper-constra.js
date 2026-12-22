@@ -52,9 +52,13 @@ function msConstrained(R,method,perm=999,seed=1){const S=msConstrSetup(R,method)
     and for each model without one variable, and F = (difference in constrained inertia) / (residual inertia of the full model / df). */
  const totSS=msSS(Ybar),Xred=env.map((_,j)=>Xw.map(r=>r.filter((_,k)=>k!==j))),redObs=Xred.map(Xr=>q>1?msSS(msProj(Xr,Ybar)):0),margObs=env.map((_,j)=>((fit.con-redObs[j])/1)/(fit.res/df2));
  const rnd=msRng(seed),rows=Ybar.map((_,i)=>i);let ge=0;const gm=Array(q).fill(0);
- for(let t=0;t<perm;t++){const take=msShuffle(rows,rnd),Yp=take.map(i=>Ybar[i]),con=msSS(msProj(Xw,Yp)),res=totSS-con;
+ /* v1.72: the same sums of squares from orthonormal directions (Q: all variables; u: each variable after the others), without
+    building the fitted table in every permutation; about ten times faster */
+ const np=Ybar[0].length,YF=Float64Array.from(Ybar.flat()),unit=(v,B)=>{for(let k=0;k<2;k++)B.forEach(b=>{const d=v.reduce((s,x,i)=>s+x*b[i],0);v=v.map((x,i)=>x-d*b[i])});const l=Math.sqrt(v.reduce((s,x)=>s+x*x,0));return v.map(x=>x/l)},basis=cols=>cols.reduce((B,c)=>[...B,unit(c,B)],[]),xc=env.map((_,j)=>Xw.map(r=>r[j])),Q=basis(xc),um=q>1?env.map((_,j)=>unit(xc[j],basis(xc.filter((_,k)=>k!==j)))):[],
+  buf=new Float64Array(np),ssOf=(u,take)=>{buf.fill(0);for(let i=0;i<n;i++){const a=u[i],o=take[i]*np;for(let c=0;c<np;c++)buf[c]+=a*YF[o+c]}let s=0;for(let c=0;c<np;c++)s+=buf[c]*buf[c];return s};
+ for(let t=0;t<perm;t++){const take=msShuffle(rows,rnd);let con=0;for(const u of Q)con+=ssOf(u,take);const res=totSS-con;
   if((con/q)/(res/df2)>=Fobs-1.5e-8)ge++;
-  if(q>1)for(let j=0;j<q;j++){const cr=msSS(msProj(Xred[j],Yp));if(((con-cr)/1)/(res/df2)>=margObs[j]-1.5e-8)gm[j]++}}
+  for(let j=0;j<um.length;j++)if(ssOf(um[j],take)/(res/df2)>=margObs[j]-1.5e-8)gm[j]++}
  const margins=env.map((e,j)=>q===1?{name:e.name,df:1,ss:fit.con,F:Fobs,p:(ge+1)/(perm+1)}:{name:e.name,df:1,ss:fit.con-redObs[j],F:margObs[j],p:(gm[j]+1)/(perm+1)});
  /* scores for the triplot: sites = unit vectors U (scaled up), species = weighted averages direction */
  const spScores=(()=>{const Yt=msT(Ybar);return Yt.map(col=>U.slice(0,2).map((u,a)=>conEig[a]>0?u.reduce((s,v,i)=>s+v*col[i],0)/Math.sqrt(conEig[a]):0))})();

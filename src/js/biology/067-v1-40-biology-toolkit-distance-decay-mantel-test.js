@@ -18,7 +18,7 @@ function mtRun(){bioSaveInputs();const A=mtRead(bioInputs.mtA,'Table 1'),B=mtRea
  if(dB==='haversine'&&(MB[0].length<2||MB.some(r=>Math.abs(r[0])>90||Math.abs(r[1])>180))){xaErr('mtOut','Great-circle distance needs latitude (−90…90) and longitude (−180…180) as the first two numeric columns of table 2.');return}
  if(/bray|jaccard|sorensen/.test(dA)&&MA.some(r=>r.some(v=>v<0))){xaErr('mtOut','Bray–Curtis, Jaccard and Sørensen need non-negative values (counts or cover).');return}
  const D1=dA==='euclidz'?fcRun('mantel',{op:'mtDist',rows:mtZ(MA),method:'euclid'}).raw:fcRun('mantel',{op:'mtDist',rows:MA,method:dA}).raw,D2=dB==='euclidz'?fcRun('mantel',{op:'mtDist',rows:mtZ(MB),method:'euclid'}).raw:fcRun('mantel',{op:'mtDist',rows:dB==='haversine'?MB.map(r=>r.slice(0,2)):MB,method:dB}).raw;if(D1.error||D2.error){xaErr('mtOut',D1.error||D2.error);return}
- const t=fcRun('mantel',{op:'mtTest',D1:D1,D2:D2,o:{method:bioInputs.mtMeth||'pearson',perm:+(bioInputs.mtPerm||999)}}).raw;MT.res={t,D1,D2,names,dA,dB,note,colsA:A.cols,colsB:B.cols};mtRender()}
+ const perm=+(bioInputs.mtPerm||999);MT.res=null;return fcBusy('mtOut',`Running ${perm} permutations`,()=>fcRunAsync('mantel',{op:'mtTest',D1:D1,D2:D2,o:{method:bioInputs.mtMeth||'pearson',perm}}),r=>{MT.res={t:r.raw,D1,D2,names,dA,dB,note,colsA:A.cols,colsB:B.cols}},()=>mtRender())}
 
 function mtRender(){const R=MT.res,out=document.getElementById('mtOut');if(!out)return;const t=R.t,v1=mtVec(R.D1),v2=mtVec(R.D2),sim=/bray|jaccard|sorensen/.test(R.dA);
  const yv=sim?v1.map(v=>1-v):v1;const n=v2.length,mx=v2.reduce((s,v)=>s+v,0)/n,my=yv.reduce((s,v)=>s+v,0)/n,sxy=v2.reduce((s,v,i)=>s+(v-mx)*(yv[i]-my),0),sxx=v2.reduce((s,v)=>s+(v-mx)**2,0),b=sxy/sxx,a=my-b*mx;

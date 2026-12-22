@@ -157,9 +157,10 @@ function mcNemar(t){const b=t[0][1],c=t[1][0],nd=b+c;if(!nd)return {error:'There
 /* ---------- 19. Mantel test (vegan::mantel) ---------- */
 function mtVec(D){const v=[];for(let i=1;i<D.length;i++)for(let j=0;j<i;j++)v.push(D[i][j]);return v}
 function mtCor(a,b,method){if(method==='spearman'){a=rankAvg(a).r||rankAvg(a);b=rankAvg(b).r||rankAvg(b)}const n=a.length,ma=a.reduce((s,v)=>s+v,0)/n,mb=b.reduce((s,v)=>s+v,0)/n;let sab=0,saa=0,sbb=0;for(let i=0;i<n;i++){const x=a[i]-ma,y=b[i]-mb;sab+=x*y;saa+=x*x;sbb+=y*y}return sab/Math.sqrt(saa*sbb)}
-function mtTest(D1,D2,o={}){const n=D1.length,method=o.method||'pearson',perm=o.perm??999,rng=mmRng(o.seed||20240);const v2=mtVec(D2),r=mtCor(mtVec(D1),v2,method);let ge=0;const nulls=[];
- const rk=method==='spearman'?(rankAvg(v2).r||rankAvg(v2)):null;
- for(let k=0;k<perm;k++){const p=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(rng()*(i+1));[p[i],p[j]]=[p[j],p[i]]}const v=[];for(let i=1;i<n;i++)for(let j=0;j<i;j++)v.push(D1[p[i]][p[j]]);const rp=mtCor(v,v2,method);nulls.push(rp);if(rp>=r-1e-12)ge++}
+function mtTest(D1,D2,o={}){const n=D1.length,method=o.method||'pearson',perm=o.perm??999,rng=mmRng(o.seed||20240);let v2=mtVec(D2),v1=mtVec(D1);const r=mtCor(v1,v2,method);let ge=0;const nulls=[];
+ /* v1.72: moving the sites does not change the ranks, so they are worked out once (same result, about 30 times faster) */
+ if(method==='spearman'){v1=rankAvg(v1).r||rankAvg(v1);v2=rankAvg(v2).r||rankAvg(v2);let k=0;D1=D1.map(a=>a.slice());for(let i=1;i<n;i++)for(let j=0;j<i;j++)D1[i][j]=D1[j][i]=v1[k++]}
+ for(let k=0;k<perm;k++){const p=Array.from({length:n},(_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(rng()*(i+1));[p[i],p[j]]=[p[j],p[i]]}const v=[];for(let i=1;i<n;i++)for(let j=0;j<i;j++)v.push(D1[p[i]][p[j]]);const rp=mtCor(v,v2,'pearson');nulls.push(rp);if(rp>=r-1e-12)ge++}
  return {r,p:perm?(ge+1)/(perm+1):NaN,perm,method,n,nulls}}
 function mtHaversine(lat1,lon1,lat2,lon2){const R=6371.0088,toR=Math.PI/180,dl=(lat2-lat1)*toR,dn=(lon2-lon1)*toR,a=Math.sin(dl/2)**2+Math.cos(lat1*toR)*Math.cos(lat2*toR)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(a)))}
 function mtDist(rows,method){if((method==='bray'||method==='jaccard')&&rows.some(r=>!r.some(v=>v>0)))return {error:'A site has no individuals, so its '+(method==='bray'?'Bray-Curtis':'Jaccard')+' dissimilarity is undefined. Remove empty sites.'};const n=rows.length,D=Array.from({length:n},()=>Array(n).fill(0));for(let i=0;i<n;i++)for(let j=0;j<i;j++){const a=rows[i],b=rows[j];let d;

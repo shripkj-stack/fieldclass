@@ -9,4 +9,9 @@ function valField(id,I){const run=(m,i)=>fcRun(m,i).raw;
  const N=I.N||run('behaviour-sequences',{op:'bhSeqCounts',R}).N,q=run('behaviour-sequences',{op:'bhQuasi',N});if(q.error)return {error:q.error};
  /* cells column by column, as R stores a matrix, without the diagonal and the empty rows and columns */
  const L=[];for(let j=0;j<N.length;j++)for(let i=0;i<N.length;i++)if(i!==j&&q.r[i]>0&&q.c[j]>0)L.push([i,j]);const at=M=>L.map(([i,j])=>M[i][j]),o={sq_e:at(q.e),sq_chi:q.chi,sq_g2:q.g2,sq_df:q.df,sq_p:q.pval,sq_z:at(q.z),sq_holm:at(q.ph)};if(I.obs){o.sq_n=[];N.forEach((_,j)=>N.forEach(r=>o.sq_n.push(r[j])))}return o}
+/* v1.72 — repeated counts (c72_nm_) and functional diversity (c72_fd_) */
+function valCounts(id,I){const run=(m,i)=>fcRun(m,i).raw,nul=v=>v===null||v===undefined||v==='NA'?null:v;
+ if(id.startsWith('c72_nm_')){const y=I.y.map(r=>[].concat(r).map(nul)),P={sites:y.map((_,i)=>'s'+i),y,K:y[0].length,siteCov:Array.isArray(I.lam)?{x:I.lam}:{},obs:Array.isArray(I.obs)?I.obs:null},F=run('n-mixture',{op:'nmFit',P,o:{lam:Array.isArray(I.lam)?'x':'',p:P.obs?'visit':'',mix:I.mix}});if(F.error)return {error:F.error};if(I.stable)return {nm_stable:run('n-mixture',{op:'nmStable',P,F}).ok?1:0};
+  return {nm_est:F.est,nm_se:F.se,nm_ll:F.ll,nm_total:[F.total,F.seT,...F.totCI],nm_post:F.post.map(q=>q.mean)}}
+ const T=I.traits.map(t=>({name:t.name,num:t.num,v:t.v.map(nul)})),X={species:T[0].v.map((_,i)=>'sp'+i),traits:T.filter(t=>new Set(t.v.filter(v=>v!==null)).size>1),A:I.A,sites:I.A.map((_,i)=>'s'+i)},R=run('functional-diversity',{op:'fdRun',X});if(R.error)return {error:R.error};const o={fd_quality:R.quality};['fric','feve','fdiv','fdis','rao'].forEach(k=>o['fd_'+k]=R.sites.map(s=>Number.isFinite(s[k])?s[k]:null));o.fd_cwm=[];X.traits.forEach((t,j)=>{if(t.num)R.sites.forEach(s=>o.fd_cwm.push(s.cwm[j]))});return o}
 /*fc-engine:end*/

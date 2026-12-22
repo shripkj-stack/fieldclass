@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.71)
+# FieldClass — User guide (version 1.72)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -150,7 +150,7 @@ FieldClass brings what a biologist needs, from data sheet to published result, i
 | | |
 |---|---|
 | 🔒 **Private by design** | Runs offline from one file, with no account and no upload. Unpublished data, student records and drafts never leave your computer. |
-| ✅ **Checked against R** | 2396 of 2396 reference values agree with R, including 218 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
+| ✅ **Checked against R** | 2467 of 2467 reference values agree with R, including 229 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
 | 🔁 **Repeatable in R** | Every analysis exports an R script that re-runs it and prints MATCH or DIFFERS for each value, so a reviewer can check your numbers. |
 | 📝 **Writes your methods** | Each result comes with a methods paragraph that names the test, its settings and the references to cite. |
 | 🧭 **Helps you choose** | The test guide asks about your design, checks the assumptions and explains why it recommends a test. |
@@ -207,7 +207,9 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 | Richness & accumulation ✓ | Incidence-based richness (Chao2, jackknife, bootstrap) and species-accumulation curves | Biology Toolkit |
 | Mark–recapture & removal ✓ | Lincoln–Petersen/Chapman, Schnabel, Schumacher–Eschmeyer, removal sampling (Carle & Strub, Zippin); Cormack–Jolly–Seber survival with U-CARE goodness-of-fit tests and ĉ; Jolly–Seber (POPAN) population size, numbers present and arrivals | Biology Toolkit |
 | Distance sampling ✓ | Density of animals from line or point transects when some are missed; three detection functions, 95% interval, total number | Biology Toolkit |
+| Repeated counts ✓ | Number of animals from repeated counts at the same sites (N-mixture models), allowing for those missed; number at each site; check of the fit | Biology Toolkit |
 | Occupancy & detection ✓ | Occupancy ψ and detection probability p from repeated visits, with site and visit covariates | Biology Toolkit |
+| Functional diversity ✓ | Functional richness, evenness, divergence and dispersion, Rao’s Q and average traits of communities; comparison with chance | Biology Toolkit |
 | Behaviour ✓ | Field recorder for focal observations; time budgets, bouts and comparison of groups; sequences of behaviour | Biology Toolkit |
 | Population dynamics ✓ | Growth rates, logistic projection, cohort life tables, length–weight relationships | Biology Toolkit |
 | Resource selection & niche ✓ | Resource selection (Neu, Manly, Ivlev), niche breadth and overlap | Biology Toolkit |
@@ -636,6 +638,8 @@ Most tools accept pasted data (**Use example data** fills in an example and show
 | Mark–recapture | Lincoln–Petersen/Chapman, Schnabel, Schumacher–Eschmeyer, removal (Carle & Strub, Zippin); open-population survival (Cormack–Jolly–Seber) with goodness-of-fit tests (U-CARE) and ĉ; open-population size and arrivals (Jolly–Seber, POPAN) |
 | Distance sampling | sightings with their distances from a line or a point: density, detection probability, effective width, total number |
 | Behaviour | a recorder for the field; time budgets with the animal as the unit; bouts per hour; what follows what |
+| Repeated counts | counts of animals at each site and visit: total number, number at each site, chance of being counted |
+| Functional diversity | traits of each species and abundances at each site: how different the species of a site are in what they do |
 | Occupancy & detection | presence/absence from repeated visits: occupancy ψ and detection probability p, with site and visit covariates |
 | Population | growth rates, logistic projection, length–weight relationship, cohort life tables, growing degree-days |
 | Resource selection & niche | use vs availability (Neu, Manly, Ivlev), niche breadth and overlap |
@@ -713,6 +717,26 @@ Use “Out of sight” when you cannot see the animal: that time is left out of 
 
 **What follows what?** counts how often one behaviour is followed by another and compares it with the number expected if the order were random. Because a behaviour cannot follow itself, those cells are left out of the model (quasi-independence). The diagram shows the common transitions, with the unusual ones in orange. Transitions of the same animal are pooled here, so read this p-value as a guide.
 
+### Number of animals from repeated counts (from version 1.72)
+
+Count the animals at the same sites two or more times within a period in which none come, go, are born or die. At every visit some are missed. **Repeated counts** uses the differences between the visits to work out how many are missed, and so how many there are (N-mixture model, Royle 2004). No animal has to be marked.
+
+Give one row for each site and one column for each visit, with whole numbers. Leave a cell empty for a visit that did not take place. You can add conditions of the sites (such as area) for abundance, and conditions of the visits (such as temperature) for detection.
+
+The result gives the total number with its 95% interval, the chance of being counted, the models compared, and the estimated number at each site. **Check the fit** simulates 100 surveys from the model and compares them with yours. It runs in the background, so you can work on.
+
+**Read this estimate with care.** If the chance of being counted is low, the counts cannot tell many hidden animals from few visible ones. FieldClass repeats the calculation with much larger numbers allowed and warns you not to report the abundance if the result changes. Distance sampling or marking animals rests on fewer assumptions where they are possible.
+
+### Functional diversity (from version 1.72)
+
+Two sites with ten species each can be very different: in one all species may be small seed eaters, in the other there may be hunters, grazers and fruit eaters. **Functional diversity** measures this from the traits of the species.
+
+Paste two tables: the traits (one row for each species; numbers or words; unknown values empty) and the abundances (one row for each site, one column for each species). Species are matched by name.
+
+**Richness** is the share of the trait space of all species that a site fills, **evenness** how regularly the individuals are spread over it, **divergence** whether the common species are the extreme ones, and **dispersion** and **Rao’s Q** how different the individuals are on average. The chart shows the species in trait space, for all sites or for one.
+
+A site with more species fills more of the space by chance alone. **Compare with chance** deals the traits out at random among the species, 999 or 9999 times, and shows how far each site is from that. Report this value, not the richness alone, when the numbers of species differ.
+
 ### Occupancy with imperfect detection
 
 When each site was surveyed two or more times in a season (bird point counts, frog call surveys, camera traps, plant or insect searches), a species that was not recorded may still be present. **Occupancy & detection** estimates the true occupancy ψ and the detection probability p per visit (MacKenzie et al. 2002). Paste one row per site with 1/0 for each visit (leave a cell empty if that visit was not made); optionally a site covariate (habitat, measured once) for ψ and a visit covariate (temperature, time of day) for p. The tool fits all combinations, ranks them by AIC, and reports ψ, p, the naive occupancy and the chance of detecting the species at least once with your number of visits — if it is below about 85%, plan more visits. 
@@ -788,7 +812,7 @@ In the question exports, questions without a recorded answer are left out, and y
 
 ### Statistical validation
 
-The **Statistical Validation** page compares FieldClass with values computed in R for 498 reference cases (2396 values, all modules, including 218 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 70 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
+The **Statistical Validation** page compares FieldClass with values computed in R for 514 reference cases (2467 values, all modules, including 229 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 70 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
 
 ### Citing FieldClass
 

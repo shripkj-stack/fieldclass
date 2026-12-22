@@ -3449,6 +3449,118 @@
    }
   },
   {
+   "id": "n-mixture",
+   "name": "Repeated counts (N-mixture model)",
+   "page": "Biology Toolkit → Repeated counts",
+   "app": [
+    "nmFit",
+    "nmStable",
+    "nmGof"
+   ],
+   "cases": [
+    "^c72_nm_"
+   ],
+   "reference": "unmarked::pcount(); likelihood written out in base R",
+   "specification": {
+    "summary": "Maximum likelihood of the binomial N-mixture model: y(i,t) ~ Binomial(N(i), p(i,t)), N(i) ~ Poisson or negative binomial with mean λ(i); one condition on log λ and one on logit p.",
+    "details": "The sum over N ends at the highest count + 100, as in unmarked. BFGS from two starts, then Newton steps; standard errors from the numerical Hessian. Total: Σλ with a delta-method SE and an interval on the log scale. Number at each site: mean and 95% range of N given the counts. The fit is repeated with a sum more than twice as long: a change of 1% or more in the total is reported as unstable. Goodness of fit: parametric bootstrap of the Pearson χ² (simulation, not compared with R).",
+    "references": [
+     "Royle (2004) Biometrics 60: 108–115",
+     "Dennis et al. (2015) Biometrics 71: 237–246",
+     "Barker et al. (2018) Biometrics 74: 369–377"
+    ]
+   },
+   "assumptions": [
+    [
+     "No animals come, go, are born or die between visits",
+     "not checked"
+    ],
+    [
+     "All animals at a site have the same chance of being counted, independently of each other",
+     "goodness-of-fit check"
+    ],
+    [
+     "No animal is counted twice in one visit",
+     "not checked"
+    ],
+    [
+     "Numbers at sites follow the chosen distribution",
+     "both compared by AIC"
+    ]
+   ],
+   "edges_not_applicable": {},
+   "plausibility": [
+    "nm-unstable",
+    "nm-low-detection",
+    "nm-few-sites",
+    "nm-poor-fit"
+   ],
+   "no_reference": null,
+   "notes": null,
+   "edges_open": {},
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "functional-diversity",
+   "name": "Functional diversity (FRic, FEve, FDiv, FDis, Rao’s Q)",
+   "page": "Biology Toolkit → Functional diversity",
+   "app": [
+    "fdRun",
+    "fdNull"
+   ],
+   "cases": [
+    "^c72_fd_"
+   ],
+   "reference": "FD::dbFD(m = 2); written out in base R (dist, eigen, chull, minimum spanning tree)",
+   "specification": {
+    "summary": "Indices of Villéger et al. (2008), functional dispersion of Laliberté & Legendre (2010), Rao’s quadratic entropy and community-weighted means, from species traits and abundances.",
+    "details": "Standardised Euclidean distance when all traits are numeric and complete, otherwise Gower distance with equal weights. Distances that are not Euclidean are square-rooted for FRic, FEve and FDiv; FDis and Q use the original distances, as in FD. If missing traits leave them non-Euclidean even then, FD stops, and FieldClass keeps the axes with positive eigenvalues and says so. FRic and FDiv use two axes. With traits in words only, FRic is the number of trait combinations. Comparison with chance: traits are reassigned at random among all species (simulation, not compared with R).",
+    "references": [
+     "Villéger et al. (2008) Ecology 89: 2290–2301",
+     "Laliberté & Legendre (2010) Ecology 91: 299–305",
+     "Mason et al. (2013) J Veg Sci 24: 794–806"
+    ]
+   },
+   "assumptions": [
+    [
+     "The traits matter for the question",
+     "not checked"
+    ],
+    [
+     "Two axes describe the traits well enough for FRic and FDiv",
+     "share shown; warning below 50%"
+    ],
+    [
+     "Abundances are comparable between sites",
+     "not checked"
+    ]
+   ],
+   "edges_not_applicable": {
+    "convergence": "Nothing is fitted by iteration.",
+    "ci_df": "No interval or degrees of freedom are given."
+   },
+   "plausibility": [
+    "fd-quality",
+    "fd-few-species"
+   ],
+   "no_reference": null,
+   "notes": null,
+   "edges_open": {},
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
    "id": "occupancy",
    "name": "Single-season occupancy (MacKenzie)",
    "page": "Biology Toolkit → Occupancy",
