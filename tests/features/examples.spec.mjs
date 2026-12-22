@@ -9,13 +9,13 @@ import crypto from 'node:crypto';
 
 const GOLD = new URL('../golden/examples.json', import.meta.url);
 const UPDATE = !!process.env.FC_UPDATE_GOLDEN, RDIR = process.env.FC_RSCRIPTS;
-const TABBED = ['teaching', 'biology', 'documents'];
+const TABBED = ['teaching', 'documents'];
 const EX = /Use example|Load example|See an example/;
 const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
 // numbers shown in the result areas; dates and times are left out
 const READ = () => {
   const els = [...document.querySelectorAll('#content [id$="Out"], #content [id$="Output"], #content [id$="out"]')].filter(e => !e.parentElement.closest('[id$="Out"],[id$="Output"],[id$="out"]'));
-  return els.map(e => { const c = e.cloneNode(true); c.querySelectorAll('textarea,input,select,.rxbar,script,style,svg title').forEach(x => x.remove()); return c.innerText; }).join('\n');
+  return els.map(e => { const c = e.cloneNode(true); c.querySelectorAll('textarea,input,select,.tlfound,.rxbar,script,style,svg title').forEach(x => x.remove()); return c.innerText; }).join('\n');
 };
 const numbers = t => (t.replace(/\b\d{4}-\d{2}-\d{2}\b/g, '').replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, '').replace(/\b\d+(\.\d+)?\s?(ms|s|seconds?)\b/g, '').match(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi) || []);
 
@@ -54,7 +54,27 @@ test('every example gives its frozen result', async ({ app, browserName }) => {
     if (recs.some(([k, r]) => gold0[k] && gold0[k].sha !== r.sha)) recs = await one(4);
     keep(recs);
   }
-  for (const P of PAGES.filter(x => x !== 'stats')) {
+  // the Biology Toolkit (v1.70): each tool, each method on its page
+  for (const tab of await page.evaluate(() => BIO_TABS.map(x => x[0]))) {
+    const units = await page.evaluate(k => { go('biology'); bioSetTab(k); return [...document.querySelectorAll('.tlunit')].map(u => u.dataset.t); }, tab);
+    for (let u = 0; u < units.length; u++) {
+      const one = async slow => {
+        out = [];
+        await page.evaluate(() => { let x = 20261218; Math.random = () => ((x = (Math.imul(x, 1664525) + 1013904223) >>> 0) / 4294967296); });
+        await page.evaluate(([k, i]) => { go('biology'); bioSetTab(k); document.querySelectorAll('.tlunit [id$="Out"]').forEach(o => { o.innerHTML = ''; }); tlShow(i); }, [tab, u]);
+        await page.waitForTimeout(120 * slow);
+        const unit = page.locator('.tlunit').nth(u), ex = unit.getByRole('button', { name: 'Use example data', exact: true });
+        if (!(await ex.count())) return out;
+        await ex.first().click({ timeout: 5000 }); await page.waitForTimeout(300 * slow);
+        await page.locator('.tlunit').nth(u).locator('button.main').first().click({ timeout: 5000 }); await page.waitForTimeout(500 * slow);
+        await snap(`biology > ${tab} > ${units[u]}`); return out;
+      };
+      let recs = await one(1);
+      if (recs.some(([k, r]) => gold0[k] && gold0[k].sha !== r.sha)) recs = await one(4);
+      keep(recs);
+    }
+  }
+  for (const P of PAGES.filter(x => x !== 'stats' && x !== 'biology')) {
     await page.evaluate(p => go(p), P); await page.waitForTimeout(250);
     const ntabs = TABBED.includes(P) ? await page.locator('#content .ttab').count() : 0;
     for (let ti = 0; ti < Math.max(1, ntabs); ti++) {

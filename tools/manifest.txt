@@ -243,6 +243,7 @@ src/js/platform/engine/1128-analysis-plan.js
 src/js/platform/engine/1130-interoperability.js
 src/js/platform/engine/1131-project-workflow.js
 src/js/statistics/engine/1140-statistics-lab-results.js
+src/js/biology/engine/1142-tool-findings.js
 src/js/platform/1122-analysis-history.js
 src/js/platform/1125-engine-worker.js
 src/js/platform/1127-result-status.js
@@ -250,4 +251,5 @@ src/js/platform/1129-analysis-plans.js
 src/js/platform/1132-exchange-files.js
 src/js/platform/1133-project-workflow.js
 src/js/statistics/1141-statistics-lab.js
+src/js/biology/1143-tool-pages.js
 src/page/19.html

@@ -13,7 +13,7 @@ function sbSync(){const side=document.querySelector('.sidebar');if(!side)return;
  side.querySelectorAll('.navsub').forEach(box=>{box.hidden=box.dataset.parent!==parent});
  side.querySelectorAll('button[data-page]').forEach(b=>{const inSub=!!b.closest('.navsub'),on=inSub?b.dataset.page===p:b.dataset.page===parent;b.classList.toggle('active',on);if(on&&(inSub||parent===p))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  const a=side.querySelector('.navsub:not([hidden]) button.active')||side.querySelector('.nav > button.active');if(a){const sr=side.getBoundingClientRect(),r=a.getBoundingClientRect();if(r.top<sr.top+8)side.scrollTop-=sr.top+8-r.top;else if(r.bottom>sr.bottom-8)side.scrollTop+=r.bottom-(sr.bottom-8)}}
-function go(p){fcStep('fcTraceReset');goBase(p);sbSync();fcStep('abRenderBarV143');fcStep('pfRenderAvatar');fcStep('fcBkStatus')}
+function go(p){if(p==='biology')bioTab=null;content.classList.remove('toolpage');fcStep('fcTraceReset');goBase(p);sbSync();fcStep('abRenderBarV143');fcStep('pfRenderAvatar');fcStep('fcBkStatus')}
 (function(){try{sbInit()}catch(e){console.warn('sidebar',e)}})();
 
 async function exMetaLoad(){
@@ -40,12 +40,12 @@ function exInject(){const c=document.getElementById('content');if(!c)return;
  [['bioRunMR'],['rmRun'],['grRun'],['lgRun'],['hweRun']].forEach(([f])=>{const btn=[...c.querySelectorAll('button')].find(b=>(b.getAttribute('onclick')||'').startsWith(f+'('));if(btn)targets.push([btn,f])});
  targets.forEach(([btn,key])=>{if(c.querySelector('[data-exkey="'+key+'"]'))return;const card=btn.closest('.card')||btn.parentElement.parentElement;
   const b=exBtn(key==='pw'?'Use example values':'Use example data','Fill the boxes with the example values shown in grey');b.dataset.exkey=key;
-  b.onclick=()=>{exFromPlaceholders(card)};btn.parentElement.insertBefore(b,btn.nextSibling)});
+  b.onclick=()=>{exFromPlaceholders(card)};(card.querySelector('.slrow')||btn.parentElement).append(b);if(b.closest('.slrow'))b.className='fcex'});
  /* Compare communities */
- const ca=document.getElementById('bta_cmpA');if(ca&&!c.querySelector('[data-exkey="cmp"]')){const btn=[...c.querySelectorAll('button')].find(b=>(b.getAttribute('onclick')||'').startsWith('bioRunCompare('));if(btn){const b=exBtn('Use example data','Two example damselfly communities');b.dataset.exkey='cmp';b.onclick=()=>{bioUseExample('cmpA');bioUseExample('cmpB')};btn.parentElement.insertBefore(b,btn.nextSibling)}}
+ const ca=document.getElementById('bta_cmpA');if(ca&&!c.querySelector('[data-exkey="cmp"]')){const btn=[...c.querySelectorAll('button')].find(b=>(b.getAttribute('onclick')||'').startsWith('bioRunCompare('));if(btn){const b=exBtn('Use example data','Two example damselfly communities');b.dataset.exkey='cmp';b.onclick=()=>{bioUseExample('cmpA');bioUseExample('cmpB')};const row=btn.closest('.card').querySelector('.slrow');(row||btn.parentElement).append(b);if(row)b.className='fcex'}}
 }
 function exwbInjectHeads(){const c=document.getElementById('content');if(!c||typeof exwbDownload!=='function'||c.querySelector('[data-exkey="wb"]'))return;
- if(!['stats','biology','meta','help'].includes(typeof current!=='undefined'?current:''))return;const w=c.querySelector('.welcome');if(!w)return;
+ if(!['stats','biology','meta','help'].includes(typeof current!=='undefined'?current:''))return;const w=c.querySelector('.welcome');if(!w||w.querySelector('.slback'))return;
  let bar=[...w.children].find(x=>x.classList.contains('toolbar'));if(!bar){bar=document.createElement('div');bar.className='toolbar';bar.style.margin='0';w.appendChild(bar)}
  const b=exBtn('⤓ Example data (Excel)','Download an Excel workbook with the example data for every statistics tool, one sheet per tool, and the results you should get');b.dataset.exkey='wb';b.onclick=exwbDownload;bar.appendChild(b)}
 
