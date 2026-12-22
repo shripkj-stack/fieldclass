@@ -1594,7 +1594,12 @@
    "no_reference": null,
    "notes": null,
    "plausibility": [],
-   "scenarios": [],
+   "scenarios": [
+    "factorial-two-factors",
+    "ancova-covariate",
+    "blocked-design",
+    "spatial-plots"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,
@@ -1645,7 +1650,9 @@
     "tg-count-model"
    ],
    "scenarios": [
-    "counts-two-groups"
+    "counts-two-groups",
+    "counts-unequal-effort",
+    "time-series-counts"
    ],
    "review": {
     "status": "awaiting review",
@@ -1843,7 +1850,9 @@
    "no_reference": null,
    "notes": null,
    "plausibility": [],
-   "scenarios": [],
+   "scenarios": [
+    "grouped-counts-model"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,

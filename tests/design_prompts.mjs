@@ -8,8 +8,9 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, 'src/js/statistics/engine', f), 
 const S = JSON.parse(fs.readFileSync(path.join(ROOT, 'validation/scenarios.json'), 'utf8')).scenarios, fail = [];
 let asked = 0;
 for (const s of S) {
-  ctx.c = s.answers; const nested = s.answers.design === 'nested', applies = vm.runInContext('fcUnitApplies(c)', ctx);
-  if (applies === nested) { fail.push(`${s.id}: the unit question is ${applies ? 'asked' : 'not asked'}`); continue }
+  // models ask instead whether observations are grouped (mstruct), and about blocks and dependence in space or time
+  ctx.c = s.answers; const own = s.answers.design === 'nested' || s.answers.goal === 'model', applies = vm.runInContext('fcUnitApplies(c)', ctx);
+  if (applies === own) { fail.push(`${s.id}: the unit question is ${applies ? 'asked' : 'not asked'}`); continue }
   if (!applies) continue; asked++;
   const w = vm.runInContext("fcUnitNote({...c,unit:'cluster'})", ctx), u = vm.runInContext("fcUnitNote({...c,unit:'unsure'})", ctx), n = vm.runInContext("fcUnitNote({...c,unit:'same'})", ctx);
   if (!w || w.level !== 'warn' || !/pseudoreplication/.test(w.text)) fail.push(`${s.id}: no pseudoreplication warning`);
@@ -17,4 +18,4 @@ for (const s of S) {
   if (n) fail.push(`${s.id}: a note although every value is an independent individual`);
 }
 if (fail.length) { console.log(fail.join('\n')); process.exit(1) }
-console.log(`Experimental-unit prompts: asked in ${asked} of ${S.length} design scenarios (the rest are nested designs, already a mixed model); each warns of pseudoreplication for a larger unit.`);
+console.log(`Experimental-unit prompts: asked in ${asked} of ${S.length} design scenarios (the rest are nested designs, already a mixed model, or models, which ask about grouping, blocks and dependence); each warns of pseudoreplication for a larger unit.`);

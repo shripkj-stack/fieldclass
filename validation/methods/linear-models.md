@@ -2,7 +2,7 @@
 
 *Method card `linear-models` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Statistics Lab → Linear models & GLMs  
 **Computed by:** `xaFitModel`, `xaTests`, `xaEMM`  
 **Engine contract:** `fcRun('linear-models', …)` — the page, its R script and the R validation all use this one path.  
@@ -50,7 +50,10 @@ Unbalanced designs are the normal case and are tested.
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `factorial-two-factors`: Body length measured in two habitats in two seasons (2 × 2 factorial), every individual measured once → **A linear model with both factors and their interaction**. With two factors the question is often whether one factor’s effect depends on the other; separate one-way tests cannot answer that and inflate the number of tests.
+- `ancova-covariate`: Egg number in two treatments, with female body size measured as a covariate → **ANCOVA: a linear model with the treatment and the covariate, after checking equal slopes**. Adjusting for a covariate removes variation it explains and corrects for unequal covariate values between groups; the adjustment is valid only if the slopes are similar (Quinn & Keough 2002).
+- `blocked-design`: Seedling growth under three watering treatments, each treatment once on each of four benches → **A linear model with the treatment and the block (bench)**. In a randomised block design the block must be in the model; leaving it out puts block-to-block variation into the error and weakens the test of treatments.
+- `spatial-plots`: Plant cover in 40 neighbouring quadrats along two transects with soil moisture measured in each → **A linear model, with a warning about spatial autocorrelation and how to check and model it in R**. Neighbouring quadrats share conditions, so their residuals are correlated; the guide must warn and show how to check (Moran’s I) and model it.
 
 ## Scientific validation (plausibility checks)
 

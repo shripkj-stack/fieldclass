@@ -2,7 +2,7 @@
 
 *Method card `glmm` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Statistics Lab → Mixed models  
 **Computed by:** `mmFitGLMM`, `mmOverdisp`, `mmR2`  
 **Engine contract:** `fcRun('glmm', …)` — the page, its R script and the R validation all use this one path.  
@@ -48,7 +48,7 @@ Laplace approximation (exact, as glmmTMB) or adaptive Gauss–Hermite quadrature
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `grouped-counts-model`: Eggs laid by females, several clutches per female, at three temperatures → **A Poisson or negative binomial mixed model with the female as a random effect**. Clutches from one female are not independent; the female must be a random effect.
 
 ## Scientific validation (plausibility checks)
 

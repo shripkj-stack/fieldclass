@@ -53,3 +53,17 @@ test('the test guide asks for the experimental unit and warns of pseudoreplicati
   expect(await page.evaluate(() => tgCfg().design)).toBe('nested');
   await expect(page.locator('#content')).toContainText(/mixed model/i);
 });
+
+test('the test guide asks about factors, effort, blocks and dependence for a model (v1.67)', async ({ app }) => {
+  const { page } = app;
+  await page.evaluate(() => { go('testguide'); tgSet('goal', 'model'); tgSet('mout', 'count'); tgSet('mstruct', 'none'); });
+  for (const q of ['What explains the outcome?', 'Was the effort the same for every count?', 'Were the treatments laid out in blocks?', 'Were observations made close together in space or time?'])
+    await expect(page.locator('#content')).toContainText(q);
+  await page.locator('#content .tgchip', { hasText: 'Two or more factors' }).click();
+  await page.locator('#content .tgchip', { hasText: 'different trap-nights' }).click();
+  await page.locator('#content .tgchip', { hasText: 'A sequence in time' }).click();
+  await expect(page.locator('#content')).toContainText('offset');
+  await expect(page.locator('#content')).toContainText('FieldClass does not model this yet');
+  await page.locator('#content button', { hasText: 'Open Linear models' }).click();
+  expect(await page.evaluate(() => current)).toBe('models');
+});

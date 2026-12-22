@@ -4,7 +4,7 @@
 
 70 methods · 477 R reference cases · 70 on the engine contract · hard cases: 251 covered, 0 open · 0 of 70 reviewed.
 
-Status ladder: 1 = Implemented (1) · 2 = Benchmarked (0) · 3 = Hard cases complete (52) · 4 = Design checked (17) · 5 = Independently reviewed (0). A level counts only when every level below it is reached; nothing is marked as checked below level 4.
+Status ladder: 1 = Implemented (1) · 2 = Benchmarked (0) · 3 = Hard cases complete (50) · 4 = Design checked (19) · 5 = Independently reviewed (0). A level counts only when every level below it is reached; nothing is marked as checked below level 4.
 
 Each method has a card with its mathematical specification, R reference implementation, assumptions, reference cases, hard cases, design scenarios, plausibility checks and review status.
 
@@ -44,12 +44,12 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Simple linear regression](methods/linear-regression-simple.md) | 4 | 6 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |
 | [McNemar test](methods/mcnemar.md) | 4 | 4 | ✅ | — | — | ✅ | ✅ | — | — | — | — | awaiting review |
 | [Kolmogorov–Smirnov test against the uniform distribution](methods/ks-uniform.md) | 3 | 2 | ✅ | — | — | — | ✅ | — | — | — | — | awaiting review |
-| [Linear models: two-way ANOVA, ANCOVA, Type II and III tests, estimated marginal means](methods/linear-models.md) | 3 | 8 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
+| [Linear models: two-way ANOVA, ANCOVA, Type II and III tests, estimated marginal means](methods/linear-models.md) | 4 | 8 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
 | [Generalised linear models (Poisson, negative binomial, binomial; offsets)](methods/glm.md) | 4 | 13 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | awaiting review |
 | [Zero-inflated and hurdle count models (ZIP, ZINB, hurdle Poisson and NB)](methods/zero-inflated-hurdle.md) | 3 | 12 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | awaiting review |
 | [Power and sample size (t-tests, one-way ANOVA, proportions, correlation)](methods/power.md) | 3 | 12 | ✅ | — | — | — | ✅ | — | — | — | — | awaiting review |
 | [Linear mixed models (REML/ML, Satterthwaite df, R², crossed and nested random effects, random slopes)](methods/lmm.md) | 4 | 9 | ✅ | — | — | ✅ | ✅ | ✅ | ✅ | — | ✅ | awaiting review |
-| [Generalised linear mixed models (binomial, Poisson, negative binomial; Laplace and adaptive quadrature)](methods/glmm.md) | 3 | 7 | ✅ | — | — | ✅ | ✅ | ✅ | ✅ | — | — | awaiting review |
+| [Generalised linear mixed models (binomial, Poisson, negative binomial; Laplace and adaptive quadrature)](methods/glmm.md) | 4 | 7 | ✅ | — | — | ✅ | ✅ | ✅ | ✅ | — | — | awaiting review |
 | [Model selection by AIC and AICc](methods/model-selection.md) | 3 | 2 | ✅ | — | — | — | — | — | — | — | — | awaiting review |
 | [Simulated (DHARMa-style) residual checks for mixed models](methods/mm-residual-simulation.md) | 1 | 0 | ✅ | — | — | — | — | — | — | — | — | awaiting review |
 | [Statistics behind the charts (histogram bins, kernel density, Q–Q, regression band, correlation matrix, summaries, scaling, clustering, axis ticks)](methods/dataviz.md) | 3 | 22 | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | — | ✅ | awaiting review |

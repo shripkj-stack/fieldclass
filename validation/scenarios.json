@@ -574,6 +574,209 @@
     "by": null,
     "date": null
    }
+  },
+  {
+   "id": "factorial-two-factors",
+   "design": "Body length measured in two habitats in two seasons (2 × 2 factorial), every individual measured once",
+   "answers": {
+    "goal": "model",
+    "mout": "meas",
+    "mstruct": "none",
+    "mx": "two",
+    "mblock": "no",
+    "mdep": "no"
+   },
+   "inputs": {},
+   "expect": "model",
+   "expect_label": "A linear model with both factors and their interaction",
+   "method": "linear-models",
+   "rationale": "With two factors the question is often whether one factor’s effect depends on the other; separate one-way tests cannot answer that and inflate the number of tests.",
+   "why_contains": [],
+   "plan_contains": [
+    "interaction",
+    "Interactions between factors"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "ancova-covariate",
+   "design": "Egg number in two treatments, with female body size measured as a covariate",
+   "answers": {
+    "goal": "model",
+    "mout": "meas",
+    "mstruct": "none",
+    "mx": "cov",
+    "mblock": "no",
+    "mdep": "no"
+   },
+   "inputs": {},
+   "expect": "model",
+   "expect_label": "ANCOVA: a linear model with the treatment and the covariate, after checking equal slopes",
+   "method": "linear-models",
+   "rationale": "Adjusting for a covariate removes variation it explains and corrects for unequal covariate values between groups; the adjustment is valid only if the slopes are similar (Quinn & Keough 2002).",
+   "why_contains": [],
+   "plan_contains": [
+    "ANCOVA",
+    "slopes are similar",
+    "adjusted for the covariate"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "counts-unequal-effort",
+   "design": "Larvae counted in traps left for different numbers of hours in two habitats",
+   "answers": {
+    "goal": "model",
+    "mout": "count",
+    "mstruct": "none",
+    "mx": "one",
+    "meff": "differ",
+    "mblock": "no",
+    "mdep": "no"
+   },
+   "inputs": {},
+   "expect": "model",
+   "expect_label": "A Poisson or negative binomial GLM with log(effort) as an offset",
+   "method": "glm",
+   "rationale": "Counts made with different effort must be compared as rates; an offset keeps the count distribution, whereas dividing by effort and using a t-test or ANOVA does not (Zuur et al. 2009).",
+   "why_contains": [],
+   "plan_contains": [
+    "offset",
+    "log(effort)",
+    "Do not divide the counts"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "blocked-design",
+   "design": "Seedling growth under three watering treatments, each treatment once on each of four benches",
+   "answers": {
+    "goal": "model",
+    "mout": "meas",
+    "mstruct": "none",
+    "mx": "one",
+    "mblock": "yes",
+    "mdep": "no"
+   },
+   "inputs": {},
+   "expect": "model",
+   "expect_label": "A linear model with the treatment and the block (bench)",
+   "method": "linear-models",
+   "rationale": "In a randomised block design the block must be in the model; leaving it out puts block-to-block variation into the error and weakens the test of treatments.",
+   "why_contains": [],
+   "plan_contains": [
+    "Blocked design",
+    "include the block"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "time-series-counts",
+   "design": "Dragonfly counts at one pond every week for two seasons, compared before and after restoration",
+   "answers": {
+    "goal": "model",
+    "mout": "count",
+    "mstruct": "none",
+    "mx": "one",
+    "meff": "same",
+    "mblock": "no",
+    "mdep": "time"
+   },
+   "inputs": {},
+   "expect": "model",
+   "expect_label": "A count model, with a warning about temporal autocorrelation and how to check and model it in R",
+   "method": "glm",
+   "rationale": "Successive weekly counts are correlated; treating them as independent gives too-small p-values. FieldClass cannot fit an autocorrelation structure, so the guide must say so and point to the check and the R model.",
+   "why_contains": [],
+   "plan_contains": [
+    "autocorrelation",
+    "does not model this yet",
+    "acf(residuals(fit))"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "spatial-plots",
+   "design": "Plant cover in 40 neighbouring quadrats along two transects with soil moisture measured in each",
+   "answers": {
+    "goal": "model",
+    "mout": "meas",
+    "mstruct": "none",
+    "mx": "cont",
+    "mblock": "no",
+    "mdep": "space"
+   },
+   "inputs": {},
+   "expect": "model",
+   "expect_label": "A linear model, with a warning about spatial autocorrelation and how to check and model it in R",
+   "method": "linear-models",
+   "rationale": "Neighbouring quadrats share conditions, so their residuals are correlated; the guide must warn and show how to check (Moran’s I) and model it.",
+   "why_contains": [],
+   "plan_contains": [
+    "spatial",
+    "Moran",
+    "does not model this yet"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "grouped-counts-model",
+   "design": "Eggs laid by females, several clutches per female, at three temperatures",
+   "answers": {
+    "goal": "model",
+    "mout": "count",
+    "mstruct": "grouped",
+    "mx": "one",
+    "meff": "same",
+    "mdep": "no"
+   },
+   "inputs": {},
+   "expect": "model",
+   "expect_label": "A Poisson or negative binomial mixed model with the female as a random effect",
+   "method": "glmm",
+   "rationale": "Clutches from one female are not independent; the female must be a random effect.",
+   "why_contains": [],
+   "plan_contains": [
+    "mixed model",
+    "random effect",
+    "Open Mixed models"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
   }
  ]
 }

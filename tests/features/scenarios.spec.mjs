@@ -9,7 +9,7 @@ test('the test guide recommends the right method for every design scenario', asy
   const results = await page.evaluate(S => S.map(sc => {
     state.testGuide = { goal: '', outcome: '', ng: '', design: '', aim: '', rtype: '', tdesign: '', mout: '', mstruct: '', src: 'paste', t: {}, ds: '', c: {}, ...sc.answers, t: { ...sc.inputs } };
     TG.res = null; go('testguide');
-    const c = tgCfg(), scn = tgScenario(c), plan = String(tgPlanBase(scn, c) || '').replace(/<[^>]+>/g, '');
+    const c = tgCfg(), scn = tgScenario(c), plan = String(tgPlan(scn, c) || '').replace(/<[^>]+>/g, '');
     if (sc.check === 'scenario') return { id: sc.id, got: scn, why: '', plan };
     tgCheck(); const r = TG.res && TG.res.rec;
     return { id: sc.id, got: r ? r.id : 'no recommendation: ' + (document.getElementById('tgOut')?.innerText || '').slice(0, 120), why: r ? r.why.join(' ').replace(/<[^>]+>/g, '') : '', plan };

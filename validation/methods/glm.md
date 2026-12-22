@@ -57,6 +57,8 @@ Complete separation in a binomial model has no finite estimate: refused with an 
 ## Methodological validation (design scenarios)
 
 - `counts-two-groups`: Counts with many zeros (eggs per female) in two groups → **Count model advised (Poisson or negative binomial GLM); rank test as fallback**. Counts are discrete and their variance grows with the mean; a Poisson or negative binomial GLM models this directly (O’Hara & Kotze 2010). The guide must say so.
+- `counts-unequal-effort`: Larvae counted in traps left for different numbers of hours in two habitats → **A Poisson or negative binomial GLM with log(effort) as an offset**. Counts made with different effort must be compared as rates; an offset keeps the count distribution, whereas dividing by effort and using a t-test or ANOVA does not (Zuur et al. 2009).
+- `time-series-counts`: Dragonfly counts at one pond every week for two seasons, compared before and after restoration → **A count model, with a warning about temporal autocorrelation and how to check and model it in R**. Successive weekly counts are correlated; treating them as independent gives too-small p-values. FieldClass cannot fit an autocorrelation structure, so the guide must say so and point to the check and the R model.
 
 ## Simulation studies
 
