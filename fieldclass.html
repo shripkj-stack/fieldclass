@@ -12187,7 +12187,7 @@ function fcAnalysisMake(o){const sp=o.spec||{},checks=(sp.checks||[]).filter(c=>
  return {id:o.id,at:o.at,kind:o.kind||sp.kind||'',title:sp.title||o.kind||'Analysis',page:o.page||'',
   methods:[...new Set(o.methods||[])],data:o.data||null,
   results:checks.slice(0,6).map(c=>[String(c[0]),c[2]]),nResults:checks.length,
-  methodsText:sp.methods&&sp.methods.t?String(sp.methods.t):'',
+  methodsText:sp.methods&&sp.methods.text?String(sp.methods.text):'',
   specHash:fcHash(specText),spec}}
 /* Add a record to the list; the same analysis run again on the same data only moves the earlier record's time.
    Keeps the newest FC_AN_MAX records and FC_AN_SPEC_TOTAL of kept inputs. Returns a new list. */
@@ -12427,7 +12427,7 @@ function historyPage(){const A=state.analyses||[],S=fcAnStatusAll(),q=AH.q.trim(
   return [`<span style="white-space:nowrap">${fcAnWhen(r.at)}</span>${r.runs>1?`<br><span class="muted">run ${r.runs} times</span>`:''}`,
    `<b>${esc(r.title)}</b>${typeof fcPlanMatch==='function'?(m=>m.status==='none'?'':`<br><span style="font-size:12px;color:${m.status==='planned'?'var(--ok-text)':'var(--warn-text)'}">${m.status==='planned'?'planned':'exploratory'}</span>`)(fcPlanMatch(fcPlans(),r)):''}`,r.methods.length?r.methods.map(m=>`<code>${esc(m)}</code>`).join(' '):'<span class="muted">—</span>',
    `${data}<span style="color:${b[1]}" title="${esc(s.label)}">${b[0]} ${esc(s.label)}</span>`,res||'<span class="muted">—</span>',
-   `<div style="display:flex;flex-wrap:wrap;gap:4px">${r.spec?`<button class="secondary small" onclick="fcAnExport('${r.id}')">⤓ R script</button>`:''}${r.methodsText?`<button class="secondary small" onclick="fcAnMethods('${r.id}')">📝 Methods</button>`:''}${r.data&&r.data.ds!=='meta'&&fcAnSnap(r)&&s.code!=='same'?`<button class="secondary small" onclick="fcAnOpenData('${r.id}')">📂 Data as used</button>`:''}<button class="secondary small" onclick="fcAnDelete('${r.id}')" aria-label="Delete this record">✕</button></div>`]});
+   `<div style="display:flex;flex-wrap:wrap;gap:4px">${r.spec?`<button class="secondary small" onclick="fcAnExport('${r.id}')">⤓ R script</button>`:''}${r.methodsText||(r.spec&&r.spec.methods&&r.spec.methods.text)?`<button class="secondary small" onclick="fcAnMethods('${r.id}')">📝 Methods</button>`:''}${r.data&&r.data.ds!=='meta'&&fcAnSnap(r)&&s.code!=='same'?`<button class="secondary small" onclick="fcAnOpenData('${r.id}')">📂 Data as used</button>`:''}<button class="secondary small" onclick="fcAnDelete('${r.id}')" aria-label="Delete this record">✕</button></div>`]});
  const sel=(id,v,opts)=>`<select id="${id}" onchange="AH.${id.slice(2).toLowerCase()}=this.value;historyPage()">${opts.map(([k,l])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
  content.innerHTML=`<div class="welcome"><div><h2>Analysis history</h2><p>Every analysis you run is kept here: the methods it ran, the data and dataset version it used, its key results, and its R script and methods text. When the data have changed since, the record says so.</p></div></div>
  ${fcAnLogHTML()}
@@ -12510,7 +12510,7 @@ function fcResultStatusHTML(kind){const sp=RX_LAST[kind],rec=sp&&sp._rec;if(!rec
 function fcMultShow(kind){const sp=RX_LAST[kind],rec=sp&&sp._rec,box=document.getElementById('fcmult_'+kind);if(!rec||!box)return;const T=fcTestsOnSameData(state.analyses,rec,RX_CHECK_P),ps=T.map(t=>t.p),H=fcPAdjust(ps,'holm'),B=fcPAdjust(ps,'BH');
  box.innerHTML=bioTable(['Analysis','p','Holm','Benjamini–Hochberg'],T.map((t,i)=>[esc(t.title),fcFmtP(t.p),fcFmtP(H[i]),fcFmtP(B[i])]))+`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="small secondary" onclick="fcMultAdd('${esc(kind)}','holm')">Add Holm to the methods text</button><button class="small secondary" onclick="fcMultAdd('${esc(kind)}','BH')">Add Benjamini–Hochberg to the methods text</button></div><p class="muted" style="font-size:12px;margin:6px 0 0">Holm controls the chance of any false positive (use it for a few confirmatory tests); Benjamini–Hochberg controls the expected share of false positives among the significant results (for many exploratory tests). Same as R's p.adjust().</p>`}
 function fcMultAdd(kind,method){const sp=RX_LAST[kind],rec=sp&&sp._rec;if(!rec)return;const T=fcTestsOnSameData(state.analyses,rec,RX_CHECK_P),s=fcMultSentence(T,method);
- if(!sp.methods)sp.methods={t:''};const t=String(sp.methods.t||'');if(!t.includes('adjusted for multiple testing'))sp.methods.t=(t?t.trimEnd()+'\n\n':'')+s;else sp.methods.t=t.replace(/\n*[^\n]*adjusted for multiple testing[^\n]*/,'\n\n'+s).trimStart();
+ if(!sp.methods)sp.methods={text:'',refs:[]};const t=String(sp.methods.text||'');if(!t.includes('adjusted for multiple testing'))sp.methods.text=(t?t.trimEnd()+'\n\n':'')+s;else sp.methods.text=t.replace(/\n*[^\n]*adjusted for multiple testing[^\n]*/,'\n\n'+s).trimStart();
  tToast&&tToast('Added to the methods text');rxMethodsOpen(kind)}
 /* v1.67 — the locked analysis plan, on the Analysis history page: write the planned analyses, lock the plan before the
    data are analysed, start a dated new version (with a reason) to change it, and see the plan against what was run.
@@ -12559,6 +12559,6 @@ function fcPlanExport(id){const p=fcPlanById(id);if(!p)return;const R=fcPlanRepo
 function fcPlanStatusHTML(rec){const m=fcPlanMatch(fcPlans(),rec);if(m.status==='none')return '';const pl=m.status==='planned';
  return `<div class="fcplan" style="margin-top:6px;font-size:12px"><span style="color:${pl?'var(--ok-text)':'var(--warn-text)'}"><b>${pl?'Planned':'Exploratory'}</b></span> — ${pl?`in “${esc(m.plan.title)}”, version ${m.version.v}, locked ${fcPlanDate(m.version.lockedAt)}`:`not in “${esc(m.plan.title)}” (version ${m.version.v}, locked ${fcPlanDate(m.version.lockedAt)}). Report it as exploratory.`}</div>`}
 /* the methods text of a result gets the plan sentence (called from rxSet once the record exists) */
-function fcPlanMethodsText(spec,rec){const s=fcPlanSentence(fcPlanMatch(fcPlans(),rec));if(!s||!spec.methods)return;const t=String(spec.methods.t||'').replace(/\s*This analysis (was specified in advance in|was exploratory: it was not part of) the analysis plan[^.]*\)\.?/,'');spec.methods.t=(t?t.trimEnd()+' ':'')+s}
+function fcPlanMethodsText(spec,rec){const s=fcPlanSentence(fcPlanMatch(fcPlans(),rec));if(!s||!spec.methods)return;const t=String(spec.methods.text||'').replace(/\s*This analysis (was specified in advance in|was exploratory: it was not part of) the analysis plan[^.]*\)\.?/,'');spec.methods.text=(t?t.trimEnd()+' ':'')+s}
 </script>
 </body></html>

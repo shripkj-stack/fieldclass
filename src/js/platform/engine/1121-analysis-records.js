@@ -42,7 +42,7 @@ function fcAnalysisMake(o){const sp=o.spec||{},checks=(sp.checks||[]).filter(c=>
  return {id:o.id,at:o.at,kind:o.kind||sp.kind||'',title:sp.title||o.kind||'Analysis',page:o.page||'',
   methods:[...new Set(o.methods||[])],data:o.data||null,
   results:checks.slice(0,6).map(c=>[String(c[0]),c[2]]),nResults:checks.length,
-  methodsText:sp.methods&&sp.methods.t?String(sp.methods.t):'',
+  methodsText:sp.methods&&sp.methods.text?String(sp.methods.text):'',
   specHash:fcHash(specText),spec}}
 /* Add a record to the list; the same analysis run again on the same data only moves the earlier record's time.
    Keeps the newest FC_AN_MAX records and FC_AN_SPEC_TOTAL of kept inputs. Returns a new list. */

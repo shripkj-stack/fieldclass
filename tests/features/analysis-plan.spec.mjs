@@ -23,7 +23,7 @@ test('a locked plan marks results planned or exploratory and cannot be changed s
   await page.evaluate(id => { const s = document.getElementById('xads_glmText'); s.value = id; xaDsLoad('glmText'); }, id);
   await page.evaluate(() => glmRun());
   await expect(page.locator('#content .fcplan')).toContainText('Exploratory');
-  expect(await page.evaluate(() => RX_LAST.glm.methods.t)).toMatch(/This analysis was exploratory: it was not part of the analysis plan “Larval counts 2026” \(version 1, locked on/);
+  expect(await page.evaluate(() => RX_LAST.glm.methods.text)).toMatch(/This analysis was exploratory: it was not part of the analysis plan “Larval counts 2026” \(version 1, locked on/);
   // a new version that adds the GLM needs a reason; then the GLM is planned
   await page.evaluate(() => go('history'));
   await page.locator('#content button', { hasText: 'Start a new version' }).click();

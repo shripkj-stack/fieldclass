@@ -38,7 +38,7 @@ test('several tests on one dataset version bring a multiple-testing note with Ho
   await page.locator('#content .fcmult button', { hasText: 'Show adjusted p-values' }).click();
   await expect(page.locator('#content .fcmult table')).toContainText('Holm');
   await page.locator('#content .fcmult button', { hasText: 'Add Holm' }).click();
-  expect(await page.evaluate(() => RX_LAST.glm.methods.t)).toMatch(/2 hypothesis tests were carried out on the same data; their p-values were adjusted for multiple testing with Holm/);
+  expect(await page.evaluate(() => RX_LAST.glm.methods.text)).toMatch(/2 hypothesis tests were carried out on the same data; their p-values were adjusted for multiple testing with Holm/);
 });
 
 test('the test guide asks for the experimental unit and warns of pseudoreplication', async ({ app }) => {
