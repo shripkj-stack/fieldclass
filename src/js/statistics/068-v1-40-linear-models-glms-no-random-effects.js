@@ -7,7 +7,7 @@ function glmPageV142(){content.innerHTML=`<div class="welcome"><div><h2>Linear m
  <div class="toolbar" style="margin-top:6px"><button class="secondary small" onclick="glmExample()">Use example data</button><button class="secondary small" onclick="glmReadCols()">Read columns</button></div>${xaDsLoader('glmText','Load the dataset')}</div>
  <div class="card" id="glmModelCard"></div><div id="glmOut"></div>`;
  const ta=document.getElementById('glmText');ta.addEventListener('input',()=>{GLM.text=ta.value});ta.addEventListener('change',()=>glmReadCols());glmModelCard();if(GLM.res)glmRender()}
-function glmExample(){GLM.text=GLM_EX;GLM.cfg={y:'Larvae',fam:'nbinom',offset:'Effort_h',roles:{Habitat:'factor',Season:'factor',Water_temp:'none',Pond:'none',Effort_h:'none',Body_length_mm:'none'},ff:true};GLM.res=null;glmPage()}
+function glmExample(){GLM.text=GLM_EX;GLM.cfg={y:'Tadpoles',fam:'nbinom',offset:'Effort_h',roles:{Habitat:'factor',Season:'factor',Water_temp:'none',Pond:'none',Effort_h:'none',Body_length_mm:'none'},ff:true};GLM.res=null;glmPage()}
 function glmReadCols(){const ta=document.getElementById('glmText');if(ta)GLM.text=ta.value;glmModelCard()}
 function glmT(){return xaTableParse(GLM.text)}
 

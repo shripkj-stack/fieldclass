@@ -48,4 +48,21 @@ t('the interval column appears only when a row has an interval', () => {
   assert.match($(`slTable([['t','2'],['d','1','0 to 2']])`), /95% interval/); assert.doesNotMatch($(`slTable([['t','2']])`), /interval/);
   assert.match(text($(`slResultHTML({title:'T',h:'H',rows:[['t','2']]})`)), /T\s+H\s+Statistic/);
 });
+t('exact p-values with ties agree with counting every arrangement', () => {
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-12, `${a} / ${b}`), sum = a => a.reduce((x, y) => x + y, 0);
+  const tail = (all, w) => Math.min(1, 2 * Math.min(all.filter(v => v <= w + 1e-9).length, all.filter(v => v >= w - 1e-9).length) / all.length);
+  let seed = 7; const rnd = k => (seed = (seed * 48271) % 2147483647) % k;
+  for (let run = 0; run < 25; run++) {
+    const nx = 2 + rnd(4), ny = 2 + rnd(4), x = Array.from({ length: nx }, () => rnd(5)), y = Array.from({ length: ny }, () => rnd(5)), all = [...x, ...y], rk = v => all.filter(u => u < v).length + (all.filter(u => u === v).length + 1) / 2, r = all.map(rk), S = [];
+    for (let m = 0; m < 2 ** all.length; m++) { const pick = r.filter((_, i) => m >> i & 1); if (pick.length === nx) S.push(sum(pick)); }
+    near($(`exactRankSumTies(${JSON.stringify(r)},${nx})`), tail(S, sum(r.slice(0, nx))));
+    const pos = r.map(() => rnd(2) === 1), V = []; for (let m = 0; m < 2 ** r.length; m++) V.push(sum(r.filter((_, i) => m >> i & 1)));
+    near($(`exactSignedRankTies(${JSON.stringify(r)},${JSON.stringify(pos)})`), tail(V, sum(r.filter((_, i) => pos[i]))));
+  }
+  // the two examples, as R 4.6.2 prints them
+  assert.equal($(`statMannWhitney([42,38,51,47,35,44,49,40,46,39],[31,36,28,33,40,29,34,30,37,32],'exact').p`).toFixed(10), '0.0002273269');
+  assert.equal($(`statSignedRank([14,9,22,17,11,25,8,19,13,16],[21,12,30,19,18,33,10,27,15,24],'exact').p`), 0.001953125);
+  // without ties nothing changes
+  assert.equal($(`statMannWhitney([1,2,3,4],[5,6,7,9],'exact').p`), $(`statMannWhitney([1,2,3,4],[5,6,7,9]).p`));
+});
 console.log(`Statistics Lab results: ${n} checks of the sentences, the escaping and the pictures passed.`);

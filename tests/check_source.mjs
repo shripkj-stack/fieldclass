@@ -87,7 +87,7 @@ for (const f of files.filter(f => /\/engine\/[^/]+\.js$/.test(f))) { const src =
   for (const n of ns) { if (seen.has(n)) problems.push(`${x.f}: ${n} is already declared in ${seen.get(n)}`); else seen.set(n, x.f); } }
   for (const n of Object.keys(defs)) if (seen.has(n)) problems.push(`${n} is both a function and a constant (${seen.get(n)})`); }
 // ---- rule 8 (v1.69): the look: six text sizes, no coloured-emoji markers, and no growth of styles typed into pages ----
-const MAX_INLINE_STYLES = 1810, SIZES = new Set(['12', '13', '14', '16', '20', '28', '40']);
+const MAX_INLINE_STYLES = 1806, SIZES = new Set(['12', '13', '14', '16', '20', '28', '40']);
 let inline = 0;
 for (const f of files.filter(f => /^src\/(js|css)\/.*\.(js|css)$/.test(f))) { const src = fs.readFileSync(path.join(ROOT, f), 'utf8'); inline += (src.match(/style="/g) || []).length;
   if (src.includes('\uFE0F')) problems.push(`${f}: a symbol is followed by U+FE0F, which makes it a coloured emoji: remove the marker and, for a new symbol, add it to tools/icons/map.json`);

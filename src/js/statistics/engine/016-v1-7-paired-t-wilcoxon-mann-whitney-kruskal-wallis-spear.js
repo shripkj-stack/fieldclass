@@ -34,11 +34,18 @@ function qtukeyR(p,rr,cc,df){const qinv=(p,c,v)=>{const p0=0.322232421088,q0=0.9
 function statPairedT(a,b){const d=a.map((x,i)=>x-b[i]),n=d.length,m=statMean(d),sd=Math.sqrt(statVar(d)),se=sd/Math.sqrt(n),t=m/se,df=n-1,tc=tCrit(df);
  /* v1.66: every difference the same: no variation to test (R: "data are essentially constant") */
  if(!(sd>1e-12*Math.max(1,Math.abs(m))))return {error:'Every pair differs by the same amount, so there is no variation to test.'};return {n,meanDiff:m,sdDiff:sd,se,t,df,p:tP(t,df),lo:m-tc*se,hi:m+tc*se,dz:m/sd}}
-function statSignedRank(a,b){let d=a.map((x,i)=>x-b[i]);const zeros=d.filter(x=>x===0).length;d=d.filter(x=>x!==0);const n=d.length;if(!n)return {error:'All differences are zero.'};const {r,ties}=rankAvg(d.map(Math.abs)),V=r.reduce((s,ri,i)=>s+(d[i]>0?ri:0),0),hasTies=ties.length>0;
+/* v1.70 — exact p-values when values are tied (as wilcox.test() of R 4.6 and later): every way of giving out the observed ranks is
+   counted. Ranks are doubled so that average ranks stay whole numbers. p = 2 × the smaller tail, at most 1. */
+function exactTails(P,w){let lo=0,hi=0,t=0;for(let s=0;s<P.length;s++){t+=P[s];if(s<=w)lo+=P[s];if(s>=w)hi+=P[s]}return Math.min(1,2*Math.min(lo,hi)/t)}
+function exactRankSumTies(r,nx){const R=r.map(v=>Math.round(2*v)),max=R.reduce((a,b)=>a+b,0),P=Array.from({length:nx+1},()=>new Float64Array(max+1));P[0][0]=1;let top=0;R.forEach((v,i)=>{top+=v;for(let k=Math.min(nx,i+1);k>=1;k--){const A=P[k],B=P[k-1];for(let s=top;s>=v;s--)A[s]+=B[s-v]}});return exactTails(P[nx],R.slice(0,nx).reduce((a,b)=>a+b,0))}
+function exactSignedRankTies(r,pos){const R=r.map(v=>Math.round(2*v)),max=R.reduce((a,b)=>a+b,0),P=new Float64Array(max+1);P[0]=1;R.forEach(v=>{for(let s=max;s>=v;s--)P[s]+=P[s-v]});return exactTails(P,R.reduce((a,v,i)=>a+(pos[i]?v:0),0))}
+function statSignedRank(a,b,ties0){let d=a.map((x,i)=>x-b[i]);const zeros=d.filter(x=>x===0).length;d=d.filter(x=>x!==0);const n=d.length;if(!n)return {error:'All differences are zero.'};const {r,ties}=rankAvg(d.map(Math.abs)),V=r.reduce((s,ri,i)=>s+(d[i]>0?ri:0),0),hasTies=ties.length>0;
  if(n<50&&!hasTies&&!zeros){const p=V>n*(n+1)/4?psignrankR(V-1,n,false):psignrankR(V,n,true);return {n,zeros,V,p:Math.min(1,2*p),method:'exact',z:NaN,r:NaN}}
+ if(ties0==='exact'&&n<50)return {n,zeros,V,p:exactSignedRankTies(r,d.map(x=>x>0)),method:'exact, allowing for ties',exactTies:true,z:NaN,r:NaN};
  let z=V-n*(n+1)/4;const sigma=Math.sqrt(n*(n+1)*(2*n+1)/24-ties.reduce((s,t)=>s+t*t*t-t,0)/48);z=(z-Math.sign(z)*0.5)/sigma;return {n,zeros,V,z,p:Math.min(1,2*Math.min(pnormAcc(z),pnormAcc(z,0,1,false))),method:'normal approximation with continuity correction',r:Math.abs(z)/Math.sqrt(n)}}
-function statMannWhitney(x,y){const nx=x.length,ny=y.length,{r,ties}=rankAvg([...x,...y]),W=r.slice(0,nx).reduce((s,v)=>s+v,0)-nx*(nx+1)/2,hasTies=ties.length>0,rbc=1-2*W/(nx*ny);
+function statMannWhitney(x,y,ties0){const nx=x.length,ny=y.length,{r,ties}=rankAvg([...x,...y]),W=r.slice(0,nx).reduce((s,v)=>s+v,0)-nx*(nx+1)/2,hasTies=ties.length>0,rbc=1-2*W/(nx*ny);
  if(nx<50&&ny<50&&!hasTies){const p=W>nx*ny/2?pwilcoxR(W-1,nx,ny,false):pwilcoxR(W,nx,ny,true);return {nx,ny,W,p:Math.min(1,2*p),method:'exact',z:NaN,rbc:-rbc}}
+ if(ties0==='exact'&&nx<50&&ny<50)return {nx,ny,W,p:exactRankSumTies(r,nx),method:'exact, allowing for ties',exactTies:true,z:NaN,rbc:-rbc};
  let z=W-nx*ny/2;const N=nx+ny,sigma=Math.sqrt((nx*ny/12)*((N+1)-ties.reduce((s,t)=>s+t*t*t-t,0)/(N*(N-1))));z=(z-Math.sign(z)*0.5)/sigma;return {nx,ny,W,z,p:Math.min(1,2*Math.min(pnormAcc(z),pnormAcc(z,0,1,false))),method:'normal approximation with continuity correction',rbc:-rbc,r:Math.abs(z)/Math.sqrt(N)}}
 function statKruskal(groups){const all=groups.flat(),n=all.length,k=groups.length,{r,ties}=rankAvg(all);let pos=0,S=0;groups.forEach(g=>{const rs=r.slice(pos,pos+g.length).reduce((a,b)=>a+b,0);S+=rs*rs/g.length;pos+=g.length});
  const den=1-ties.reduce((s,t)=>s+t*t*t-t,0)/(n*n*n-n);if(!(den>1e-12))return {error:'Every value is the same, so there is nothing to rank.'};

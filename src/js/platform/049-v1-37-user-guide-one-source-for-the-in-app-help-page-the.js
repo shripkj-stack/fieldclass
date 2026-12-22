@@ -2,7 +2,7 @@
 const UG_TRY={designer:()=>{state.sheetDesigner={f:Object.assign(dsDefaults('labexp'),{title:'Effect of diet on larval growth',purpose:'Does larval mass at day 14 differ between three diets?',factors:'Diet: Standard, Low protein, High protein',reps:6,resp:'Larval_mass, mg, 0, 2000\nDevelopment_time, d, 5, 60',times:'',prefill:true,randomize:true,seed:7}),spec:null};go('sheetdesign');dsBuild()},settings:()=>go('settings'),home:()=>go('home'),data:()=>go('data'),dq:()=>go('dataquality'),meta:()=>go('meta'),research:()=>go('research'),prisma:()=>go('prisma'),documents:()=>go('documents'),validation:()=>go('validation'),
  guide:()=>{state.testGuide=null;const c=tgCfg();Object.assign(c,{goal:'groups',outcome:'meas',ng:'3',design:'ind'});TG.res=null;save();go('testguide');tgExample();tgCheck()},
  ttest:()=>{go('stats');tgSetVal('tt1','31.2, 30.8, 32.5, 29.9, 31.0, 30.4, 31.8, 30.1, 32.0, 31.4');tgSetVal('tt2','29.4, 28.8, 30.1, 29.0, 28.2, 30.6, 28.9, 29.7, 27.8, 29.3');tgSetVal('ttmethod','welch');runTtest();tgScrollTo('ttout')},
- gchart:()=>{const g=gcCfg();g.src='paste';g.text=GC_EXAMPLE;g.ylab=g.ylab||'Eggs per clutch';g.xlab=g.xlab||'Oviposition substrate';save();go('groupchart')},
+ gchart:()=>{const g=gcCfg();g.src='paste';g.text=GC_EXAMPLE;g.ylab=g.ylab||'Clear zone (mm)';g.xlab=g.xlab||'Antibiotic';save();go('groupchart')},
  mixed:()=>{go('mixed');mmExampleDataset()},teachq:()=>{teachTab='questions';go('teaching')},exam:()=>{teachTab='exam';go('teaching')},
  inext:()=>{go('biology');bioInputs.inxType='abundance';bioInputs.inxText=INX_EX.abundance;bioSetTab('inext');inxRun()},diversity:()=>{go('biology');bioSetTab('diversity')},multisite:()=>{go('biology');bioSetTab('multisite')}};
 

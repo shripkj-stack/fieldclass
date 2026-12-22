@@ -189,6 +189,20 @@ and one is shown: `slOpen(key)` shows a page, `slShowFor(element)` the page that
 `engine/1140-statistics-lab-results.js`, and `rows` are `[label, value, interval]`. Text typed by the user must be escaped
 before it goes into `slResult`; the functions of 1140 do this.
 
+### Tool pages and page sections (v1.70)
+
+A Biology Toolkit tool writes cards and an empty `<div id="…Out">` with `bioBody()`, as before. `tlArrange()` in
+`biology/1143-tool-pages.js` puts each card with a Run button beside its result and adds the step headings; several methods
+become a row of tabs (`TL_SHORT` holds their short names). Add a tool to `BIO_TABS`, `BIO_GROUPS`, `TL_WHAT` and the list in
+`biology()`. After writing a result call `tlFind('xOut', fnX(…))`; the sentence functions are in
+`engine/1142-tool-findings.js`, escape typed names, and need a check in `tests/tool_findings.mjs`. `tlSplit(outId)` gives the
+same two columns to a page that writes its own cards (linear and mixed models, power).
+
+Long pages are divided by `platform/1144-page-sections.js`: each section takes the headings that match its pattern in
+`FSEC.defs`. `goSection(id)` opens the section that holds an element.
+
+Charts: `xaSvg` and `bioLinePlot` take their colours from `XA_COL`, and the dash and mark of a series from `chRank`.
+
 ### Project workflow and exchange files (v1.68)
 
 `engine/1131-project-workflow.js` holds the pure part of the workflow: `pwHolds` (what belongs to a project), `pwSteps`,
@@ -287,7 +301,7 @@ request, as three jobs — source checks and validation, the feature tests in Ch
 Firefox and WebKit (Safari's engine); the feature tests' reports (with a screenshot and a trace of any failure) are kept
 as downloads on the workflow run.
 
-- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`, `tests/review.mjs`, `tests/engine_contract.mjs`, `analysis_records.mjs`, `workspace_parts.mjs`, `analysis_log.mjs`, from 1.66 `multiple_testing.mjs`, `design_prompts.mjs`, `lab_calculators.mjs`, and from 1.67 `analysis_plan.mjs`, `simulations.mjs`, `test_reviews.py` and `review_packet.py --check`, and from 1.68 `interop.mjs`, `project_workflow.mjs` and `tools/schema.mjs --check`, and from 1.69 `statistics_lab_results.mjs`) checks the source
+- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`, `tests/review.mjs`, `tests/engine_contract.mjs`, `analysis_records.mjs`, `workspace_parts.mjs`, `analysis_log.mjs`, from 1.66 `multiple_testing.mjs`, `design_prompts.mjs`, `lab_calculators.mjs`, and from 1.67 `analysis_plan.mjs`, `simulations.mjs`, `test_reviews.py` and `review_packet.py --check`, and from 1.68 `interop.mjs`, `project_workflow.mjs` and `tools/schema.mjs --check`, and from 1.69 `statistics_lab_results.mjs`, from 1.70 `tool_findings.mjs`) checks the source
   rules — one definition per function, separate engines, colour tokens, third-party records, one way into each method
   on the engine contract — runs the R validation in Node from the engine files alone (main and hard cases), runs the
   plausibility rules on their examples, checks the review-reproducibility calculations, and runs every method on the

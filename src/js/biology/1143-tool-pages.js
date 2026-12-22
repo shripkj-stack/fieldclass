@@ -7,7 +7,7 @@ const TL_SHORT={markrecap:['Two samples (Chapman)','Several samples (Schnabel)',
 const tlText=s=>String(s||'').replace(/[\u2190-\u2bff\u{1f000}-\u{1faff}\ufe0f]/gu,'').replace(/\s+/g,' ').trim();
 const tlName=k=>(BIO_TABS.find(x=>x[0]===k)||['',''])[1];
 function biology(){content.classList.toggle('toolpage',!!bioTab);
- if(!bioTab){content.innerHTML=`<div class="welcome"><div><h2>Biology Toolkit</h2><p>Field and laboratory methods. Every tool has example data and gives the finding in plain words, the numbers, a methods text and an R script.</p></div></div>
+ if(!bioTab){content.innerHTML=`<div class="welcome"><div><h2>Biology Toolkit</h2><p>Field and laboratory methods, with example data. Each gives the finding in plain words and the numbers; most also give a methods text and an R script.</p></div></div>
   ${BIO_GROUPS.map(([n,ks],i)=>`<div class="sectionhead"${i?'':' style="margin-top:0"'}><h3>${esc(n)}</h3></div><div class="sllist">${ks.map(k=>{const [,l,ic]=BIO_TABS.find(x=>x[0]===k);return slItem(`data-fcx="tlOpen" data-id="${k}"`,`<span class="tlico" aria-hidden="true">${ic}</span>`,esc(l),esc(TL_WHAT[k]||''))}).join('')}</div>`).join('')}`;return}
  const g=(BIO_GROUPS.find(x=>x[1].includes(bioTab))||BIO_GROUPS[0])[1];
  content.innerHTML=`<div class="welcome"><div><button class="linklike slback" data-fcx="tlBack">← Biology Toolkit</button><h2 id="tlTitle" tabindex="-1" style="outline:0">${esc(tlName(bioTab))}</h2><p id="tlLead">${esc(TL_WHAT[bioTab]||'')}</p></div><label class="field tljump">Go to<select id="tlJump">${BIO_GROUPS.map(([n,ks])=>`<optgroup label="${esc(n)}">${ks.map(k=>`<option value="${k}"${k===bioTab?' selected':''}>${esc(tlName(k))}</option>`).join('')}</optgroup>`).join('')}</select></label></div><div id="bioBody"></div>`;

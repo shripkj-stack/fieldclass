@@ -6,17 +6,17 @@ const SB_SUB={research:[['project','🧭','Project workflow'],['prisma','🔀','
 const SB_KEY='fieldclass_sidebar';
 /* ---------- example data for tools that had none ---------- */
 const EX_STATS={
- statvals:{t:'Body length (mm) of 14 adult Ceriagrion cerinorubellum males',v:{statvals:'28.4, 29.1, 27.8, 28.9, 30.2, 28.1, 29.6, 27.5, 28.8, 29.3, 28.0, 29.9, 28.6, 29.0',sl_desc_m:'body length (mm)'}},
- tt1:{t:'Eggs per clutch on two oviposition substrates (independent females)',v:{tt1:'42, 38, 51, 47, 35, 44, 49, 40, 46, 39',tt2:'31, 36, 28, 33, 40, 29, 34, 30, 37, 32',sl_two_a:'Floating leaves',sl_two_b:'Emergent stems',sl_two_m:'eggs per clutch'}},
- pr1:{t:'Damselfly larvae per sweep in the same 10 ponds, pre-monsoon (1) and post-monsoon (2)',v:{pr1:'14, 9, 22, 17, 11, 25, 8, 19, 13, 16',pr2:'21, 12, 30, 19, 18, 33, 10, 27, 15, 24',sl_paired_a:'Pre-monsoon',sl_paired_b:'Post-monsoon',sl_paired_m:'larvae per sweep'}},
- corrx:{t:'Water temperature (°C, X) and larval density per m² (Y) in 12 ponds',v:{corrx:'26.1, 27.4, 28.0, 28.8, 29.5, 30.1, 30.6, 31.2, 31.9, 32.4, 33.0, 33.8',corry:'18, 21, 19, 25, 24, 28, 27, 31, 29, 34, 33, 36',sl_corr_x:'Water temperature (°C)',sl_corr_y:'Larvae per m²'}},
- anovaGroups:{t:'Eggs per clutch on three oviposition substrates',v:{anovaGroups:'Floating leaves: 42, 38, 51, 47, 35, 44, 49, 40\nEmergent stems: 31, 36, 28, 33, 40, 29, 34, 30\nSubmerged plants: 25, 22, 30, 27, 19, 24, 28, 21',sl_anova_m:'eggs per clutch'}},
- chiTable:{t:'Substrate chosen by Ceriagrion coromandelianum (row 1) and Ischnura aurora (row 2); columns: floating leaves, emergent stems, submerged plants',v:{chiTable:'34, 12, 9; 18, 25, 14',sl_chi_r:'C. coromandelianum; I. aurora',sl_chi_c:'Floating leaves; Emergent stems; Submerged plants'}},
- mcnPairs:{t:'Presence of Agriocnemis pygmaea at 20 sites in two surveys (2024, 2025)',v:{mcnPairs:'Survey 2024, Survey 2025\nyes, yes\nyes, no\nno, no\nyes, yes\nno, yes\nyes, no\nyes, yes\nno, no\nyes, no\nyes, yes\nno, no\nyes, no\nyes, yes\nno, yes\nyes, no\nyes, yes\nno, no\nyes, no\nyes, yes\nno, no'}},
- gofText:{t:'Substrate used by 100 ovipositing females against substrate availability (%)',v:{gofText:'Floating leaves, 46, 30\nEmergent stems, 31, 40\nSubmerged plants, 23, 30'}},
- frTable:{t:'Oviposition bouts per hour by 8 females offered three substrates in turn',v:{frTable:'Female, Floating leaves, Emergent stems, Submerged plants\nF1, 12, 8, 5\nF2, 10, 9, 4\nF3, 14, 7, 6\nF4, 9, 9, 3\nF5, 11, 6, 5\nF6, 13, 10, 7\nF7, 8, 7, 2\nF8, 12, 5, 4',sl_friedman_m:'bouts per hour'}}
+ statvals:{t:'Shell length (mm) of 14 pond snails',v:{statvals:'28.4, 29.1, 27.8, 28.9, 30.2, 28.1, 29.6, 27.5, 28.8, 29.3, 28.0, 29.9, 28.6, 29.0',sl_desc_m:'shell length (mm)'}},
+ tt1:{t:'Height (cm) of 20 tomato seedlings grown with compost or with cow dung',v:{tt1:'42, 38, 51, 47, 35, 44, 49, 40, 46, 39',tt2:'31, 36, 28, 33, 40, 29, 34, 30, 37, 32',sl_two_a:'Compost',sl_two_b:'Cow dung',sl_two_m:'seedling height (cm)'}},
+ pr1:{t:'Earthworms per quadrat in the same 10 plots, before (1) and after (2) mulching',v:{pr1:'14, 9, 22, 17, 11, 25, 8, 19, 13, 16',pr2:'21, 12, 30, 19, 18, 33, 10, 27, 15, 24',sl_paired_a:'Before mulching',sl_paired_b:'After mulching',sl_paired_m:'number of earthworms per quadrat'}},
+ corrx:{t:'Soil moisture (%, X) and tree seedlings per m² (Y) in 12 forest plots',v:{corrx:'26.1, 27.4, 28.0, 28.8, 29.5, 30.1, 30.6, 31.2, 31.9, 32.4, 33.0, 33.8',corry:'18, 21, 19, 25, 24, 28, 27, 31, 29, 34, 33, 36',sl_corr_x:'Soil moisture (%)',sl_corr_y:'Seedlings per m²'}},
+ anovaGroups:{t:'Height (cm) of tomato seedlings with three kinds of manure',v:{anovaGroups:'Compost: 42, 38, 51, 47, 35, 44, 49, 40\nCow dung: 31, 36, 28, 33, 40, 29, 34, 30\nNo manure: 25, 22, 30, 27, 19, 24, 28, 21',sl_anova_m:'seedling height (cm)'}},
+ chiTable:{t:'Nests of house crows (row 1) and common mynas (row 2); columns: in trees, on buildings, on poles',v:{chiTable:'34, 12, 9; 18, 25, 14',sl_chi_r:'House crow; Common myna',sl_chi_c:'Trees; Buildings; Poles'}},
+ mcnPairs:{t:'Fishing cat photographed at 20 camera-trap sites in 2024 and in 2025',v:{mcnPairs:'Survey 2024, Survey 2025\nyes, yes\nyes, no\nno, no\nyes, yes\nno, yes\nyes, no\nyes, yes\nno, no\nyes, no\nyes, yes\nno, no\nyes, no\nyes, yes\nno, yes\nyes, no\nyes, yes\nno, no\nyes, no\nyes, yes\nno, no'}},
+ gofText:{t:'Perches used by 100 kingfishers against the perches available (%)',v:{gofText:'Branches, 46, 30\nWires, 31, 40\nPosts, 23, 30'}},
+ frTable:{t:'Visits per hour by 8 caged finches to three seed mixtures offered in turn',v:{frTable:'Bird, Millet, Sunflower, Rice\nF1, 12, 8, 5\nF2, 10, 9, 4\nF3, 14, 7, 6\nF4, 9, 9, 3\nF5, 11, 6, 5\nF6, 13, 10, 7\nF7, 8, 7, 2\nF8, 12, 5, 4',sl_friedman_m:'visits per hour'}}
 };
-/* 8 example studies: effect of aquatic vegetation cover on damselfly larval density (Hedges' g) */
+/* 8 example studies: effect of water plants on the number of young fish (Hedges' g) */
 const EX_META=[
  ['Study A (2012), pond',18.4,5.2,12,13.1,4.8,12,'Pond'],['Study B (2014), pond',22.0,6.1,15,15.8,5.9,14,'Pond'],
  ['Study C (2015), stream',8.6,3.4,10,9.9,3.1,10,'Stream'],['Study D (2017), pond',27.3,7.4,20,15.2,6.8,20,'Pond'],
@@ -60,7 +60,7 @@ const EXWB_EXPECTED=[
  ['McNemar','McNemar (exact)','b; c; p','6; 2; 0.2891','R script ✓ (binom.test, mcnemar.test)'],
  ['Goodness of fit','Chi-square goodness of fit','χ²; df; p','12.192; 2; 0.0023','R script ✓ (chisq.test with p)'],
  ['Friedman','Friedman test','χ²; df; p; Kendall’s W','15.548; 2; 0.0004; 0.972','R script ✓ (friedman.test)'],
- ['Group chart','ANOVA + Tukey letters','F; letters (Emergent, Floating, Submerged, Algal)','69.48; a, b, c, c','R script ✓ (aov, TukeyHSD)'],
+ ['Group chart','ANOVA + Tukey letters','F; letters (Ciprofloxacin, Tetracycline, Ampicillin, Penicillin)','69.48; a, b, c, c','R script ✓ (aov, TukeyHSD)'],
  ['Linear models & GLMs','Negative binomial GLM, offset log(Effort_h), Habitat × Season','LR χ² Habitat; Season; interaction; θ','10.42; 5.68; 0.55; 2.149','R script ✓ (MASS::glm.nb, car::Anova)'],
  ['Mixed models','Poisson GLMM, offset log(Minutes), random Pond / Female','Temp_C slope; SD Pond; SD Female; conditional R²','0.1069; 0.4345; 0.2628; 0.654','R script ✓ (glmmTMB)'],
  ['Power & sample size','Two groups, difference 2.5, SD 3','n per group (power 0.80)','24','R script ✓ (power.t.test)'],

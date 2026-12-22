@@ -10,7 +10,7 @@
 
 ## Specification
 
-V = sum of the ranks of the positive differences; exact distribution for n < 50 without ties or zeros, otherwise the normal approximation with tie correction and continuity correction, as R.
+V = sum of the ranks of the positive differences; exact distribution for n < 50 without ties or zeros, otherwise the normal approximation with tie correction and continuity correction, as R before 4.6. Exact p-values with ties, as R 4.6, can be chosen (v1.70).
 
 Zero differences are dropped before ranking, as R does.
 

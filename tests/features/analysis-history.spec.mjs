@@ -45,12 +45,12 @@ test('an analysis on a dataset records its version and shows when the data chang
   await page.evaluate(() => go('history'));
   await expect(page.locator('#content')).toContainText('Data unchanged since this analysis');
   // a value changes in the Data Laboratory: the record says so, and the data as used can be opened again
-  const before = await page.evaluate(id => { const d = state.datasets.find(x => x.id === id), v = d.rows[0][d.columns.indexOf('Larvae')]; d.rows[0][d.columns.indexOf('Larvae')] = '999'; save(); return v; }, id);
+  const before = await page.evaluate(id => { const d = state.datasets.find(x => x.id === id), v = d.rows[0][d.columns.indexOf('Tadpoles')]; d.rows[0][d.columns.indexOf('Tadpoles')] = '999'; save(); return v; }, id);
   await page.evaluate(() => go('history'));
   await expect(page.locator('#content')).toContainText('The data have changed since this analysis');
   await expect(page.locator('#content')).toContainText('1 on data that have changed since');
   await page.locator('#content button', { hasText: 'Data as used' }).first().click();
-  const copy = await page.evaluate(() => { const d = state.datasets.at(-1); return { name: d.name, v: d.rows[0][d.columns.indexOf('Larvae')] }; });
+  const copy = await page.evaluate(() => { const d = state.datasets.at(-1); return { name: d.name, v: d.rows[0][d.columns.indexOf('Tadpoles')] }; });
   expect(copy.name).toMatch(/Larvae survey — version 1/);
   expect(copy.v).toBe(before);
   // run again on the changed data (loaded again): version 2

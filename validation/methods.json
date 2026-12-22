@@ -945,7 +945,7 @@
    ],
    "reference": "wilcox.test(paired = TRUE)",
    "specification": {
-    "summary": "V = sum of the ranks of the positive differences; exact distribution for n < 50 without ties or zeros, otherwise the normal approximation with tie correction and continuity correction, as R.",
+    "summary": "V = sum of the ranks of the positive differences; exact distribution for n < 50 without ties or zeros, otherwise the normal approximation with tie correction and continuity correction, as R before 4.6. Exact p-values with ties, as R 4.6, can be chosen (v1.70).",
     "details": "Zero differences are dropped before ranking, as R does.",
     "references": [
      "Hollander, Wolfe & Chicken (2014)"
@@ -989,7 +989,7 @@
    ],
    "reference": "wilcox.test()",
    "specification": {
-    "summary": "W = sum of the ranks of group 1 minus n₁(n₁ + 1)/2; exact distribution when both n < 50 and there are no ties, otherwise normal approximation with tie and continuity corrections.",
+    "summary": "W = sum of the ranks of group 1 minus n₁(n₁ + 1)/2; exact distribution when both n < 50 and there are no ties, otherwise normal approximation with tie and continuity corrections, as R before 4.6. Exact p-values with ties, as R 4.6, can be chosen (v1.70).",
     "details": "Missing values are left out.",
     "references": [
      "Hollander, Wolfe & Chicken (2014)"

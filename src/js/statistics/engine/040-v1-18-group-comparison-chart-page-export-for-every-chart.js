@@ -4,10 +4,10 @@ const GC_TESTS=[['tukey','One-way ANOVA + Tukey HSD (equal variances)'],['gh','W
 const GC_TYPES=[['boxpts','Box plot + points'],['box','Box plot'],['barse','Bar: mean ± SE'],['barsd','Bar: mean ± SD'],['dotci','Mean ± 95% CI'],['strip','Points + mean ± 95% CI']];
 const GC_SIZES={single:['Single column (85 mm)',85],onehalf:['1.5 column (114 mm)',114],double:['Double column (174 mm)',174],custom:['Custom width',0]};
 const GC_PALETTES={grey:['#f0f0f0','#bdbdbd','#969696','#d9d9d9','#737373','#e0e0e0','#525252','#cccccc'],okabe:['#E69F00','#56B4E9','#009E73','#F0E442','#0072B2','#D55E00','#CC79A7','#999999'],blue:['#9ecae1'],white:['#ffffff']};
-const GC_EXAMPLE=`Emergent stem: 34, 41, 28, 37, 45, 39, 31, 43, 36, 40
-Floating leaf: 22, 27, 19, 31, 25, 18, 29, 24, 21, 26
-Submerged plant: 15, 11, 19, 9, 17, 13, 21, 12, 16, 14
-Algal mat: 12, 16, 9, 14, 20, 8, 11, 15, 10, 13`;
+const GC_EXAMPLE=`Ciprofloxacin: 34, 41, 28, 37, 45, 39, 31, 43, 36, 40
+Tetracycline: 22, 27, 19, 31, 25, 18, 29, 24, 21, 26
+Ampicillin: 15, 11, 19, 9, 17, 13, 21, 12, 16, 14
+Penicillin: 12, 16, 9, 14, 20, 8, 11, 15, 10, 13`;
 function gcPtxt(p){return p<0.001?'< 0.001':'= '+p.toFixed(3)}
 function gcCaption(c,A){const t={box:'Boxes show the median and interquartile range; whiskers extend to the most extreme values within 1.5 × IQR; points beyond are outliers.',boxpts:'Boxes show the median and interquartile range; whiskers extend to the most extreme values within 1.5 × IQR; points are individual observations.',barse:'Bars show means ± standard error.',barsd:'Bars show means ± standard deviation.',dotci:'Points show means with 95% confidence intervals.',strip:'Small points are individual observations; large points show means with 95% confidence intervals.'}[c.type];const ann=A.letters&&c.annot==='letters'?` Groups sharing a letter do not differ significantly (${GC_TESTS.find(x=>x[0]===c.test)[1].split(' (')[0]}${c.test==='dunn'?', '+{holm:'Holm',BH:'Benjamini–Hochberg',bonferroni:'Bonferroni'}[c.adjust]+'-adjusted':''}, α = ${A.alpha}).`:A.rows.length&&c.annot==='brackets'?` Brackets mark significant pairs (${GC_TESTS.find(x=>x[0]===c.test)[1].split(' (')[0]}): * p < 0.05, ** p < 0.01, *** p < 0.001.`:'';return 'Suggested legend: '+t+ann}
 function gcResultsText(c,A){const sigPairs=A.rows.filter(r=>r.p<A.alpha);const test={tukey:'Tukey’s HSD',gh:'Games–Howell tests',dunn:`Dunn’s tests with ${({holm:'Holm',BH:'Benjamini–Hochberg',bonferroni:'Bonferroni'})[c.adjust]} adjustment`}[c.test];const y=c.ylab||'The response';

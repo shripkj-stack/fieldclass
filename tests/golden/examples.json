@@ -71,6 +71,16 @@
    "sha": "d1b3fe1951a200b8",
    "first": "28.8 0.795 14 95 28.3 29.3 282930 95 95 14 28.800028 3409"
   },
+  "stats > two > exact with ties": {
+   "n": 16,
+   "sha": "6005bb9f3d2bb249",
+   "first": "43.0 32.5 0.0002 3035404550 1 94.5000 0.0002 0.8900 10 43.0000 10 32.5000"
+  },
+  "stats > paired > exact with ties": {
+   "n": 10,
+   "sha": "2fcc8470c5137516",
+   "first": "20.0 15.0 0.0020 1015202530 0.0000 0.0020 10 1 2 4.6"
+  },
   "biology > diversity > Species abundance data": {
    "n": 136,
    "sha": "77fa6aee5daad6e8",
@@ -88,8 +98,8 @@
   },
   "biology > multisite > Sites × species table": {
    "n": 55,
-   "sha": "af84d042f965f8ff",
-   "first": "15 14 -1 -0.500 51 -0.500 5 1 2 1 2 3"
+   "sha": "037f07626a9488e0",
+   "first": "15 12 -1 -0.500 5 -0.500 5 1 2 1 2 3"
   },
   "biology > incidence > Incidence-based richness and species accumulation": {
    "n": 33,
@@ -153,7 +163,7 @@
   },
   "biology > population > Degree-days": {
    "n": 23,
-   "sha": "cdcd1aac16aa628a",
+   "sha": "0c9db841df6c1e64",
    "first": "47.58 5 202.4 12345011.8923 7935.6847 58 1 14.229 812122 1531.113 0525.053 13.127"
   },
   "biology > selection > Use and availability": {
@@ -200,6 +210,26 @@
    "n": 12,
    "sha": "cd0f110abe07855e",
    "first": "0.9633 0.0010 999 8 28 2 1 0.20 40.60 81020304050 1 -0.0157"
+  },
+  "biology > lab > Molarity": {
+   "n": 1,
+   "sha": "88dacd1ff61b6a8b",
+   "first": "1.461"
+  },
+  "biology > lab > Dilution": {
+   "n": 4,
+   "sha": "57c9424d37b3821a",
+   "first": "5 5 95 20"
+  },
+  "biology > lab > Percentage solutions": {
+   "n": 4,
+   "sha": "2d0d5032fa5e240d",
+   "first": "4.5 4.5 500 0.9"
+  },
+  "biology > lab > Centrifuge": {
+   "n": 3,
+   "sha": "ef1892cf12d56eaf",
+   "first": "12000 8.5 13684"
   },
   "biology > lab > Hardy–Weinberg test": {
    "n": 18,

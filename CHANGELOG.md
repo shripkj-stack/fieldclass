@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.70 — 2026-12-22
+**One layout for the field methods, models and meta-analysis, a finding in plain words for each, one chart style, and examples from more parts of biology.** No earlier result changes: all 2264 R reference values agree, and every frozen example gives the numbers of version 1.69.
+
+**For users**
+- **Biology Toolkit.** It opens on a list of tools in three groups. Each tool has its own page: data, options, result, report. Tools with several methods show one at a time.
+- **The finding first.** Nearly every field method, the linear and mixed models, power and meta-analysis now start their result with one sentence and its main caution. The sentence never claims more than the test shows.
+- **Research Hub and Meta-Analysis Studio** are divided into sections, in place of pages about 8,000 pixels long.
+- **One chart style.** Colour-blind-safe colours, and a different dash and mark for each series, so charts also work in grey. Counts beside a fitted line are no longer joined by a line.
+- **Exact p-values with tied values** for the Mann–Whitney and Wilcoxon signed-rank tests, as an option. This is the method of `wilcox.test()` in R 4.6 and later. The normal approximation stays the default.
+- **More varied examples:** seedlings and manure, earthworms and mulching, nests of crows and mynas, camera traps, antibiotic discs, waterbirds, trees, fish, water fleas and seed germination. Most earlier examples were about insects. The example workbook follows.
+- *Use example data* now also fills the molarity, dilution, percentage and centrifuge calculators.
+- Printing leaves out the forms and buttons.
+
+**Fixed**
+- The example of the Mantel test filled only one of its two tables.
+
+**For the code and testing**
+- `biology/1143-tool-pages.js` arranges the cards of a tool; `engine/1142-tool-findings.js` writes the sentences; `platform/1144-page-sections.js` divides long pages.
+- `tests/tool_findings.mjs` (50 checks), an exact test of ties against counting every arrangement, and browser tests of the new pages. All pages and tools are opened at desktop and phone width and in dark mode.
+
+**Not in this version:** about 980 inline event handlers remain, and `unsafe-eval` is still needed by the optional text recognition (OCR). The new page code adds none; they will go as pages are rewritten.
+
 ## 1.69 — 2026-12-22
 **A new look for the whole app, a new Home page and a page for each test in the Statistics Lab.** No calculation, saved record or file format changes. All 2264 R reference values agree, and the numbers of every everyday test were compared with version 1.68 and are the same.
 

@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.69)
+# FieldClass — User guide (version 1.70)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -341,6 +341,10 @@ The Statistics Lab opens on a list of what you may want to do: compare two group
 
 A result that is not statistically significant is worded as “did not differ clearly”: it does not show that the groups are equal. What you typed stays on the page while you look at another test.
 
+### Rank tests with tied values (from version 1.70)
+
+When values are repeated (ties), the Mann–Whitney and Wilcoxon signed-rank tests give the p-value of the **normal approximation**, as R did before version 4.6. Under **Options** you can choose **Exact**, which counts every way of giving out the observed ranks, as `wilcox.test()` does in R 4.6 and later. The exact value is the better one for small samples. The methods text and the R script say which was used. Decide before you look at the results, and use the same choice for all your tests.
+
 ### Not sure which test? Use the guide 
 
 The **Which test should I use?** button at the top of the Statistics Lab asks what you want to find out and about your design, then checks your data and recommends a test. 
@@ -400,6 +404,8 @@ Example: *“Females at ponds were larger than those in paddy fields (31.1 vs 29
 - **Correlation matrix** — Pearson or Spearman coefficients for every pair of variables (pairwise complete observations) as a coloured grid from −1 (red) to +1 (blue), with significance stars after Holm or Benjamini–Hochberg adjustment.
 - **Heatmap** — a table of values as colours: the numeric columns of a table, or a summary (count, mean, sum, median) for two categories such as species × site; optional z-scores by row or column or log₁₀(x + 1), and rows and columns ordered by hierarchical clustering with dendrograms.
 
+**One chart style (from version 1.70).** The charts under a result use the Okabe–Ito colours, which readers with colour-blindness can tell apart. Each series also has its own dash pattern and mark, so a chart still works when it is printed in grey.
+
 Charts are sized for journal columns (85, 114 or 174 mm, or your own width and height) with a font size in points, in colour-blind-safe Okabe–Ito colours or greyscale, and export as SVG, or PNG or TIFF at 300 or 600 dpi. Each chart comes with a suggested **figure legend** (**Copy legend**), **the numbers behind the chart** (bins and counts, group summaries, fitted lines, correlations; **⤓ Numbers (CSV)**), and **⤓ R script**, which contains the data and redraws the chart with ggplot2 (corrplot for the correlation matrix). Histogram bins, kernel densities, Q–Q quantiles, fitted lines and their bands, correlations and adjusted p-values, summaries, scaling and clustering order are part of the validation against R. Box and bar plots of group means with significance letters are drawn by the Group comparison chart.
 
 ### Mixed models 
@@ -443,6 +449,8 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 
 *Effect sizes, random-effects models, forest plots, bias and moderators.* 
 
+From version 1.70 the studio shows one section at a time: **Studies**, **Model and forest plot**, **Publication bias**, **Moderators**, **Several effects per study** and **Reporting guidance**. The result starts with the pooled effect in one sentence, how much the studies differ, and where the effect of a new study may lie.
+
 1. **Effect-size calculator** — choose the measure: log odds ratio or log risk ratio (events/totals), mean difference, Hedges’ g, log response ratio (ratio of means) or log choice ratio (counts). Enter each study’s summary data and click **Calculate and add study**. A moderator (e.g. habitat, region) can be recorded for subgroup analysis. You can also import effect sizes from CSV, or create mean-difference effects from a Data Laboratory dataset. To practise, **Load example studies** (above the effect-size dataset) adds eight invented studies on aquatic vegetation and damselfly larval density. 
 2. **Meta-analysis model** — fixed-effect, or random-effects with DerSimonian–Laird or REML. The **Knapp–Hartung** adjustment (recommended with random effects) gives more honest confidence intervals when there are few studies. **Run meta-analysis** reports the pooled effect, its CI, the prediction interval and heterogeneity (Q, τ², I²). 
 3. **Forest plot** — options for order, subgroups, labels, axis and size; export as SVG. 
@@ -460,6 +468,8 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 ## 9. Research Hub
 
 *Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.* 
+
+From version 1.70 the hub shows one section at a time: **Overview** (counts, projects and links to the workflow, PRISMA and review pages), **References**, **Screening**, **Evidence** and **Manuscripts**.
 
 - **Projects** — title, description, type and status; references can be assigned to a project. 
 - **Literature Library** — add references by hand (title, authors, year, source, DOI, abstract, keywords, tags, the database where you found it) or **Import CSV / RIS / BibTeX** (CSV exports from Scopus or Web of Science; RIS files from Scopus, Web of Science, EndNote, Zotero, Mendeley or Rayyan; BibTeX from Google Scholar, Zotero or JabRef). References already in the library (same DOI, or same title and year) are skipped. Search, tag and export as **CSV**, **RIS** or **BibTeX**. Possible duplicates are detected from DOIs and titles. Long libraries are shown 100 references at a time, with page buttons above and below the list; searching and filtering always cover the whole library. CSV exports put an apostrophe before text that starts with =, +, - or @ (also after leading spaces), so a spreadsheet does not run it as a formula. 
@@ -631,6 +641,12 @@ Most tools accept pasted data (**Use example data** fills in an example and show
 | Units & coordinates | unit conversion (also whole columns), molar ⇄ mass concentration, coordinates and distances between sites |
 
 
+### How the tools are laid out (from version 1.70)
+
+The Biology Toolkit opens on a list of tools in three groups. Each tool has its own page in the same order as the Statistics Lab: **data**, **options**, **result**, **report**. The result starts with the finding in one sentence, then the numbers and a chart. Where a tool has several methods, such as the five for mark–recapture, choose one from the row at the top; what you typed in the others is kept. **Go to** at the top right opens another tool, and **← Biology Toolkit** goes back to the list.
+
+The sentence never says more than the method shows. A test that is not significant is worded as “no clear difference”, and a population estimate is given with its interval and its main assumption.
+
 ### Worked example: comparing diversity fairly 
 
 Two habitats sampled with different effort cannot be compared by their raw species counts. In **Rarefaction & extrapolation**, enter one column of counts per habitat (or click **Use example data** for iNEXT’s spider data) and click **Run analysis**. 
@@ -649,7 +665,7 @@ For toxicity and insecticide bioassays: one row per container or dose with the d
 
 ### Survival & development time
 
-For time to death, emergence, hatching or moulting when some individuals had not reached the event when observation stopped (censored): one row per individual with the time, whether the event happened, and an optional group. You get Kaplan–Meier curves with confidence bands, the median time with its confidence limits, survival at chosen times, and the log-rank test (or Peto–Peto) with pairwise comparisons. 
+For time to death, germination, hatching or recovery when some individuals had not reached the event when observation stopped (censored): one row per individual with the time, whether the event happened, and an optional group. You get Kaplan–Meier curves with confidence bands, the median time with its confidence limits, survival at chosen times, and the log-rank test (or Peto–Peto) with pairwise comparisons. 
 
 ### Activity times & directions
 

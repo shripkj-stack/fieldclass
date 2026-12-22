@@ -1,0 +1,29 @@
+// What a field method found, in one sentence (v1.70, src/js/biology/engine/1142): the sentence must agree with the numbers,
+// never claim more than the test shows, and escape every typed name. Run in Node with the engine files alone.
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const root = new URL('../', import.meta.url), ctx = vm.createContext({ console });
+for (const f of fs.readFileSync(new URL('tools/manifest.txt', root), 'utf8').split('\n').map(l => l.trim()).filter(l => /\/engine\/.*\.js$/.test(l))) vm.runInContext(fs.readFileSync(new URL(f, root), 'utf8'), ctx);
+const $ = c => vm.runInContext(c, ctx); let n = 0; const is = (c, h, m) => { const r = $(c); n++; if (h instanceof RegExp) assert.match(r.h, h, c); else assert.equal(r.h, h, c); if (m) assert.match(r.m, m, c); return r; };
+// direction and significance
+is(`fnDispersion(3,.01,.6)`, /clumped/); is(`fnDispersion(.3,.01,-.6)`, /more evenly/); is(`fnDispersion(3,.2,.1)`, /cannot be told apart/);
+is(`fnCompare({H:1.2},{H:1.5},'A','B',.01)`, 'Shannon diversity was higher at B (1.50) than at A (1.20).'); is(`fnCompare({H:1.2},{H:1.5},'A','B',.05)`, /did not differ clearly/);
+is(`fnGrowthSeries({r:.2,p:.3,lambda:1.2,lo:-.1,hi:.5,n:5})`, 'No clear growth or decline was found.'); is(`fnGrowthSeries({r:-.2,p:.01,lambda:.82,lo:-.3,hi:-.1,n:5})`, /declined by about 18%/);
+is(`fnLengthWeight({b:3.4,p3:.01,blo:3.1,bhi:3.7,r2:.9,n:9})`, /faster.*positive/); is(`fnLengthWeight({b:2.6,p3:.01,blo:2.4,bhi:2.8,r2:.9,n:9})`, /more slowly.*negative/); is(`fnLengthWeight({b:3.4,p3:.2,blo:2.9,bhi:3.9,r2:.9,n:9})`, /cannot be told apart/);
+is(`fnLifeTable({R0:.9,Tc:3,r:-.03,lambda:.97,rows:[{ex:1.7}]})`, /declines/); is(`fnLifeTable({R0:1.2,Tc:3,r:.06,lambda:1.06,rows:[{ex:1.7}]})`, /grows/);
+is(`fnSelection({rows:[{name:'a',verdict:'preferred'},{name:'b',verdict:'avoided'},{name:'c',verdict:'avoided'}],pchi:.01,chi:9,df:2,n:50})`, 'Used more than expected: a. Used less: b and c.'); is(`fnSelection({rows:[{name:'a',verdict:'preferred'}],pchi:.4,chi:1,df:2,n:50})`, /did not differ clearly/);
+is(`fnMantel(.4,.01,'distance')`, /less alike/); is(`fnMantel(-.4,.01,'distance')`, /more alike/); is(`fnMantel(.1,.3,'distance')`, /No clear change/);
+is(`fnHwe({pExact:.01,F:.3,p:.5,n:90})`, /too few heterozygotes/); is(`fnHwe({pExact:.01,F:-.3,p:.5,n:90})`, /too many heterozygotes/); is(`fnHwe({pExact:.6,F:.01,p:.5,n:90})`, /fit Hardy/, /does not prove/);
+is(`fnAssoc({p:.01,a:9,ea:5,n:20},'x','y')`, /more often/); is(`fnAssoc({p:.01,a:2,ea:5,n:20},'x','y')`, /less often/); is(`fnAssoc({p:.5,a:5,ea:5,n:20},'x','y')`, /No clear association/);
+// pooled effects, also on a ratio scale
+is(`fnMeta({k:8,mu:.4,lo:.1,hi:.7,model:'reml',I2:80},false,null,95)`, /positive: 0\.40/, /vary a great deal/); is(`fnMeta({k:8,mu:-.4,lo:-.7,hi:-.1,model:'reml',I2:10},true,null,95)`, /below 1: 0\.67/, /vary little/); is(`fnMeta({k:8,mu:.1,lo:-.1,hi:.3,model:'fixed',I2:70},false,null,95)`, /no clear pooled/, /random-effects model suits/);
+is(`fnModel('Y',[['A',.01],['A:B',.001],['C',.4]],'',' ')`, 'Y was clearly related to A and A × B.', /interaction means/); is(`fnModel('Y',[['A',.5]],'','')`, /No clear relationship/);
+is(`fnDose([{g:'s',dose:5,lo:4,hi:7},{g:'t',dose:2,lo:1,hi:3}],'mg/L',95,'LC50')`, 't was the most sensitive (LC50 2 mg/L) and s the least (5 mg/L).'); is(`fnDose([{g:'',dose:5,lo:4,hi:Infinity}],'',95,'LC50')`, /4 to no upper limit/);
+is(`fnSurvival({fits:[{g:'All',fit:{median:NaN,events:2,n:9}}],unit:''})`, /Fewer than half/); is(`fnMarkRecap(610,393,995,18)`, 'About 610 animals were present (95% interval 393 to 995).'); is(`fnMarkRecap(50,20,300,3)`, /About 50/, /Few marked animals/);
+// typed names
+const x = `'<img src=x onerror=1>'`;
+for (const c of [`fnDiversity({S:2,N:5,ints:true,H:1,gini:.5,J:.9},{name:${x},count:3})`, `fnCompare({H:1},{H:2},${x},${x},.01)`, `fnIVI([{name:${x},IVI:9},{name:${x},IVI:8}],300)`, `fnSelection({rows:[{name:${x},verdict:'preferred'}],pchi:.01,chi:9,df:2,n:50})`, `fnNiche({pianka:.6},{BA:.4},{BA:.3},${x},${x})`, `fnAssoc({p:.01,a:9,ea:5,n:20},${x},${x})`, `fnModel(${x},[[${x},.01],[${x},.4]],'','')`, `fnDose([{g:${x},dose:5},{g:${x},dose:2}],${x},95,'LC50')`, `fnSurvival({fits:[{g:${x},fit:{median:3}},{g:${x},fit:{median:4}}],unit:${x},test:{p:.01}})`, `fnMantel(.4,.01,${x})`, `fnPCQ({tab:[{species:${x},ivi:3}],pollard:9,ciLo:1,ciHi:20,P:20})`]) { const r = $(c); n++; assert.ok(!(r.h + r.m).includes('<img'), c); }
+// every mark of a chart is drawn at finite positions
+for (let k = 0; k < 6; k++) { n++; assert.doesNotMatch($(`chMark(${k},10,10,3,'')`), /NaN|undefined/); }
+console.log(`Findings of the field methods: ${n} checks of direction, wording and escaping passed.`);

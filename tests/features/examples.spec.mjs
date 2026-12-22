@@ -54,6 +54,12 @@ test('every example gives its frozen result', async ({ app, browserName }) => {
     if (recs.some(([k, r]) => gold0[k] && gold0[k].sha !== r.sha)) recs = await one(4);
     keep(recs);
   }
+  // the rank tests again with the exact p-value for tied values (v1.70)
+  for (const [key, sel, btn] of [['two', 'mwties', /Mann/], ['paired', 'srties', /Wilcoxon/]]) {
+    out = []; await page.evaluate(k => { go('stats'); slOpen(k); }, key); const sec = page.locator(`[data-sl="${key}"]`);
+    await sec.getByRole('button', { name: 'Use example data' }).click(); await page.selectOption('#' + sel, 'exact'); await sec.locator('.slrun button', { hasText: btn }).click(); await page.waitForTimeout(400);
+    await snap(`stats > ${key} > exact with ties`); keep(out);
+  }
   // the Biology Toolkit (v1.70): each tool, each method on its page
   for (const tab of await page.evaluate(() => BIO_TABS.map(x => x[0]))) {
     const units = await page.evaluate(k => { go('biology'); bioSetTab(k); return [...document.querySelectorAll('.tlunit')].map(u => u.dataset.t); }, tab);

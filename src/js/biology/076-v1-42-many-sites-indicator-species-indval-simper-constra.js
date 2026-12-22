@@ -60,5 +60,5 @@ function rxMultiV142(){const s=rxMultiBase();const R=MS.res;if(!s||!R)return s;t
   C.env.forEach((e,j)=>{s.checks.push([`${e}: marginal F`,`an_mar[${rxStr(en[j])}, "F"]`,C.margins[j].F],[`${e}: VIF`,`vifs[${rxStr(en[j])}]`,C.vifs[j]],[`${e}: |correlation with axis 1|`,`abs(mod$CCA$biplot[${rxStr(en[j])}, 1])`,Math.abs(C.bp[j][0])])})}
  return s}
 
-function msUseExample(key){key=key||(document.getElementById('msExSel')||{}).value||'odonata';if(key==='odonata'||!MS_EXAMPLES[key]){msCfg().exKey='odonata';msUseExampleBase();return}
+function msUseExample(key){key=key||(document.getElementById('msExSel')||{}).value||'plants';if(key==='odonata'||!MS_EXAMPLES[key]){msCfg().exKey='odonata';msUseExampleBase();return}
  const e=MS_EXAMPLES[key],c=msCfg();c.comm=e.comm;c.info=e.info;c.orient='sites';c.group=e.group;c.exKey=key;MS.res=null;save();bioMultiPage()}

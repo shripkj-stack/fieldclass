@@ -101,3 +101,4 @@ table.sltab{width:100%;min-width:0!important;border-collapse:separate;border-spa
 @media(max-width:720px){.sidebar.fcsb .navlabel{font-size:0}.sidebar.fcsb .fcgroup::after{content:""}.topbar{padding:0 12px}.content{padding:18px 14px 40px}.welcome h2{font-size:20px}.hmcols{grid-template-columns:1fr;gap:20px}.hmsteps{grid-template-columns:1fr 1fr}.slfound,.slbody,.hmproj{padding:16px}.slextra{padding:0 16px 16px}.topright .search{flex:1 1 90px;min-width:0}.topright{gap:2px}.sidebar.fcsb button.ghost{justify-content:center}.fctoasts{left:12px;right:12px;transform:none;max-width:none}.welcome{align-items:flex-start}}
 @media(min-width:721px){html.sb-collapsed .sidebar.fcsb .navlabel{font-size:0}html.sb-collapsed .sidebar.fcsb .fcgroup::after{content:""}}
 @media print{.rxbar,.slform,.tlsub,.tljump,.tlcsv,.fssecs,.slback,.slempty{display:none!important}.slpage,.tlunit>.slpage{display:block}}
+#glmModelCard table select{min-width:124px}

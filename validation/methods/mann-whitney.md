@@ -10,7 +10,7 @@
 
 ## Specification
 
-W = sum of the ranks of group 1 minus n₁(n₁ + 1)/2; exact distribution when both n < 50 and there are no ties, otherwise normal approximation with tie and continuity corrections.
+W = sum of the ranks of group 1 minus n₁(n₁ + 1)/2; exact distribution when both n < 50 and there are no ties, otherwise normal approximation with tie and continuity corrections, as R before 4.6. Exact p-values with ties, as R 4.6, can be chosen (v1.70).
 
 Missing values are left out.
 
