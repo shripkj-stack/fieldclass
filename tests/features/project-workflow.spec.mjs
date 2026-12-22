@@ -81,6 +81,7 @@ test('references, questions, checklist and schema are saved; CSL-JSON is importe
   await page.evaluate(() => { state.questions.push({ id: 1, question: 'Order?', type: 'MCQ', options: ['Odonata', 'Diptera'], correct: 'A', marks: 1, subject: 'Zoology' }, { id: 2, question: 'No key', type: 'MCQ', options: ['a', 'b'], marks: 1 }); save(); go('research'); });
   await page.setInputFiles('input[onchange="importReferences(event)"]', j); await page.waitForFunction(() => state.literature.length === 1);
   expect(await page.evaluate(() => { const r = state.literature[0]; return [r.author, r.year, r.journal, r.doi, r.prov && r.prov.file]; })).toEqual(['Rao, A.', '2019', 'Odonatologica', '10.1/x', 'z.json']);
+  await page.getByRole('tab', { name: /^References/ }).click();
   let f = await dl(page, () => page.getByRole('button', { name: 'Export CSL-JSON' }).click()); expect(JSON.parse(fs.readFileSync(f.path, 'utf8'))[0].DOI).toBe('10.1/x');
   await page.evaluate(() => { teachTab = 'questions'; go('teaching'); });
   f = await dl(page, () => page.getByRole('button', { name: 'Moodle XML' }).click()); expect(fs.readFileSync(f.path, 'utf8')).toContain('<question type="multichoice">'); await expect(page.locator('body')).toContainText('no correct option is recorded'); await page.keyboard.press('Escape');
