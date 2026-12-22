@@ -23,7 +23,7 @@ the browser runs the scripts in manifest order. Python 3 is all that is needed.
 | `src/css/` | `main.css` (layout and components) and `dark.css` (dark mode). Later features add their own CSS from JavaScript. |
 | `src/js/<topic>/` | The scripts, in ten topic folders (`platform`, `research`, `meta-analysis`, `statistics`, `biology`, `data`, `dataviz`, `teaching`, `documents`, `validation`; see `src/js/README.md`). File names start with their place in the build order. |
 | `src/js/<topic>/engine/` | Calculations only: functions and constants that use neither the page nor the workspace (v1.60). |
-| `src/data/` | `r-reference.json` (the R reference values for the Validation page) and `r-reference-script.json` (the R script that computes them, as a JSON string). Both are copies of `validation/`; update them with `python tools/build.py --sync`. |
+| `src/data/` | `r-reference-pack.js`: the R reference values and the R script that computes them, compressed; this is what goes into the app. `r-reference.json` and `r-reference-script.json` are readable copies for the tests. All three come from `validation/`; update them with `python tools/build.py --sync`. |
 | `src/vendor/` | Bundled third-party engines (PDF.js, pdf-lib, SheetJS, OpenJPEG, Little CMS, JBIG2) as base64 — not edited by hand; each is recorded (version, licence, SHA-256) in `tools/vendor.json`, see `src/vendor/README.md`. |
 
 ## One definition per function
@@ -210,6 +210,17 @@ Charts: `xaSvg` and `bioLinePlot` take their colours from `XA_COL`, and the dash
 recorder (`brTap`, `brRows`). The recorder keeps a log of taps with clock times in `state.behaviourRec`, never a running
 count, so a session survives a closed page. Reference cases start with `c71_` and are run by `valField`
 (`validation/engine/1152-field-method-cases.js`). Pages: `biology/1153-…` and `1154-…`.
+
+### Packed reference values, populations, feeding and networks (v1.73)
+
+The reference values take 0.95 MB as text and 0.34 MB compressed, and only the Validation page needs them. `BRTD_REFERENCE` holds
+the versions and the number of cases (`n`) at once; `cases` is empty and `BRTD_R_SCRIPT` is `''` until `await valReady()`
+(`validation/052-reference-values.js`). Call it before you use either. `--sync` writes the packed file and a normal build only
+copies it, because other versions of zlib give other bytes; `--check` unpacks it and compares it with `validation/`.
+
+`biology/engine/1160-matrix-population.js` (`mpAnalyse`, `mpProject`, `mpWhatIf`, `mpBoot`, `mpStoch`, `mpStochSim`),
+`1161-functional-response.js` (`frFit`, `frShape`, `frGroups`), `1162-interaction-network.js` (`niRun`, `niNull`); pages
+`1163-…` to `1165-…`; reference cases `c73_`, run by `valPopFood`.
 
 ### Background calculations and limits (v1.72)
 

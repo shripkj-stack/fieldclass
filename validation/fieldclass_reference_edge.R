@@ -931,6 +931,62 @@ x7 <- data.frame(size = c(3, 3, 5, 12, 20, 7), leaf = c(1.2, 1.2, 2.2, 1.9, 0.3,
 fd_edge("c72_fd_ties", "Two species with the same traits: they count as one kind", x7, a7, c("ties"))
 add("c72_fd_const", MFD, "All species have the same traits: refused", list(traits = list(list(name = "size", num = TRUE, v = c(5, 5, 5, 5))), A = list(c(1, 2, 3, 4))), setNames(list(), character(0)), "all distances are 0", c("zeros_constant", "singular"), expect = "error")
 
+## ---------------- Matrix models, functional response, networks (v1.73) ----------------
+MMP <- "Biology Toolkit: matrix population models"; MFR <- "Biology Toolkit: functional response"; MNI <- "Biology Toolkit: interaction networks"
+SMP <- "base R: eigen, solve; definitions of popbio"
+SFR <- "Likelihood in base R (uniroot, optim); the same models as frair (rogersII, flexpnr)"
+SNI <- "base R; equal to bipartite::H2fun(H2_integer = FALSE), dfun and vegan::nestednodf"
+## Matrix population models in base R (definitions of the package popbio)
+mp_ref <- function(A, first = FALSE) {
+  k <- nrow(A); F <- A * 0; F[1, ] <- A[1, ]; if (!first) F[1, 1] <- 0; T <- A - F
+  dom <- function(M) { e <- eigen(M); i <- which.max(Re(e$values)); w <- Re(e$vectors[, i]); list(l = Re(e$values[i]), w = w / sum(w), all = e$values) }
+  R <- dom(A); L <- dom(t(A)); w <- R$w; v <- L$w; S <- outer(v, w) / sum(v * w); N <- solve(diag(k) - T); R0 <- max(Re(eigen(F %*% N)$values)); m <- sort(Mod(R$all), decreasing = TRUE)
+  list(mp_lambda = R$l, mp_stable = w, mp_repro = v / v[1], mp_sens = as.vector(S), mp_elas = as.vector(S * A / R$l), mp_damp = R$l / m[2], mp_R0 = R0, mp_gen = log(R0) / log(R$l), mp_life = colSums(N)) }
+mp_rows <- function(m) lapply(seq_len(nrow(m)), function(i) unname(m[i, ]))
+mp_stoch <- function(L) { n <- length(L); A <- Reduce(`+`, L) / n; e <- mp_ref(A); s <- e$mp_sens; C <- cov(t(sapply(L, as.vector))); t2 <- drop(s %*% C %*% s); list(mp_years = sapply(L, function(m) max(Re(eigen(m)$values))), mp_tau2 = t2, mp_log = log(e$mp_lambda) - t2 / (2 * e$mp_lambda^2)) }
+## Functional response: likelihood written out, the implicit equation solved with uniroot (the same models as frair: rogersII, flexpnr)
+fr_ref <- function(N, e, type, rep, T) {
+  pred <- function(p) { a <- exp(p[1]) * (if (type == "III") N^p[3] else 1); h <- if (type == "I") 0 else exp(p[2])
+    if (rep) return(a * N * T / (1 + a * h * N)); if (h == 0) return(N * (1 - exp(-a * T))); a <- rep_len(a, length(N))
+    vapply(seq_along(N), function(i) uniroot(function(x) x - N[i] * (1 - exp(-a[i] * (T - h * x))), c(0, N[i]), tol = 1e-14, maxiter = 5000)$root, 0) }
+  nll <- function(p) { if (any(abs(p) > 25)) return(1e10); m <- pred(p); -sum(if (rep) dpois(e, m, log = TRUE) else dbinom(e, N, pmin(pmax(m / N, 1e-12), 1 - 1e-12), log = TRUE)) }
+  s0 <- log(-log(1 - min(0.9, mean((e / N)[N <= quantile(N, 0.3)]))) / T); best <- NULL
+  for (s in switch(type, I = list(s0), II = list(c(s0, log(T / max(e) / 1.3))), III = list(c(s0, log(T / max(e) / 1.3), 0), c(s0 - 1, log(T / max(e) / 1.3), 1)))) { for (i in 1:4) s <- optim(s, nll, method = if (length(s) == 1) "BFGS" else "Nelder-Mead", control = list(reltol = 1e-15, maxit = 5000))$par; if (is.null(best) || nll(s) < nll(best)) best <- s }
+  p <- best; for (i in 1:5) p <- p - solve(numDeriv::hessian(nll, p), numDeriv::grad(nll, p)); m <- pred(p); X2 <- sum((e - m)^2 / (if (rep) m else m * (1 - m / N)))
+  list(fr_par = p, fr_se = sqrt(diag(solve(numDeriv::hessian(nll, p)))), fr_ll = -nll(p), fr_chat = X2 / (length(N) - length(p)), fr_mu = m[!duplicated(N)]) }
+fr_shape <- function(N, e) { a <- summary(glm(cbind(e, N - e) ~ N, binomial, control = list(epsilon = 1e-14, maxit = 100)))$coefficients; b <- summary(glm(cbind(e, N - e) ~ N + I(N^2), binomial, control = list(epsilon = 1e-14, maxit = 100)))$coefficients; list(fr_shape = c(a[2, 1:2], b[2, 1:2], b[3, 1:2])) }
+## Interaction networks: H2' and d' (Bluethgen et al. 2006), NODF (Almeida-Neto et al. 2008); equal to bipartite::H2fun(H2_integer = FALSE), dfun and vegan::nestednodf
+ni_ref <- function(W) { n <- sum(W); r <- rowSums(W); cc <- colSums(W); pl <- function(x) { x <- x[x > 0] / n; -sum(x * log(x)) }
+  mn <- W * 0; a <- r; b <- cc; while (sum(a) > 1e-9) { i <- which.max(a); j <- which.max(b); v <- min(a[i], b[j]); mn[i, j] <- mn[i, j] + v; a[i] <- a[i] - v; b[j] <- b[j] - v }
+  H <- pl(W); lo <- min(pl(mn), H); hi <- max(pl(outer(r, cc) / n), H)
+  dp <- function(W) { r <- rowSums(W); cc <- colSums(W); q <- cc / n; kl <- function(x) { p <- x / sum(x); sum((p * log(p / q))[p > 0]) }
+    vapply(seq_len(nrow(W)), function(i) { x <- floor(q * r[i] + 1e-12); while (sum(x) < r[i]) { k <- which(x < cc); g <- vapply(k, function(j) { y <- x; y[j] <- y[j] + 1; p <- y / (sum(x) + 1); sum((p * log(p / q))[p > 0]) }, 0); j <- k[which(g <= min(g) + 1e-13)[1]]; x[j] <- x[j] + 1 }; d <- kl(W[i, ]); m <- min(d, kl(x)); (d - m) / (log(n / r[i]) - m) }, 0) }
+  nd <- function(B) { f <- rowSums(B); s <- 0; k <- 0; for (i in 2:nrow(B)) for (j in 1:(i - 1)) { k <- k + 1; if (f[i] != f[j] && min(f[i], f[j]) > 0) s <- s + sum(B[i, ] & B[j, ]) / min(f[i], f[j]) }; c(s, k) }
+  B <- W > 0; x <- nd(B); y <- nd(t(B))
+  list(ni_conn = mean(B), ni_H2 = (hi - H) / (hi - lo), ni_ent = c(H, lo, hi), ni_nodf = 100 * c(x[1] / x[2], y[1] / y[2], (x[1] + y[1]) / (x[2] + y[2])), ni_d = unname(dp(W)), ni_d_col = unname(dp(t(W))), ni_strength = unname(rowSums(sweep(W, 2, cc, "/")))) }
+mp_edge <- function(id, label, A, edge, first = FALSE) add(id, MMP, label, list(A = mp_rows(A), first = first), mp_ref(A, first), SMP, edge)
+mp_err <- function(id, label, A, why, edge) add(id, MMP, label, list(A = mp_rows(A)), setNames(list(), character(0)), why, edge, expect = "error")
+mp_edge("c73_mp_small", "Two stages; adults breed in their first cell too", matrix(c(0.6, 0.5, 1.4, 0.8), 2), c("small"), TRUE)
+mp_edge("c73_mp_near1", "A growth rate very close to 1", matrix(c(0, 0.3, 0, 0, 0.4, 0.25, 2.0400001, 0, 0.7), 3), c("convergence"))
+mp_edge("c73_mp_scale", "Values of very different size: a million seeds, one survivor in 100000", matrix(c(0, 1e-5, 0, 0, 0.1, 0.4, 1e6, 0, 0.2), 3), c("unbalanced"))
+ms <- matrix(0, 3, 3); ms[1, 3] <- 60; ms[2, 1] <- 0.1; ms[3, 2] <- 0.3; ls <- (60 * 0.1 * 0.3)^(1 / 3)
+add("c73_mp_cycle", MMP, "Semelparous life cycle: the numbers never settle (three eigenvalues of the same size)", list(A = mp_rows(ms)), list(mp_lambda = ls, mp_damp = 1, mp_R0 = 1.8, mp_stable = { w <- c(1, 0.1 / ls, 0.1 * 0.3 / ls^2); w / sum(w) }), "closed form: lambda = R0^(1/3)", c("ties", "singular"))
+mp_err("c73_mp_dies", "Nothing survives or reproduces: refused", matrix(c(0, 0, 0.5, 0), 2) * c(1, 0), "lambda = 0", c("zeros_constant"))
+set.seed(20261224)
+fr_edge <- function(id, label, N, e, type, T, edge) add(id, MFR, label, list(N = N, e = e, type = type, T = T), fr_ref(N, e, type, FALSE, T), SFR, edge)
+fr_err <- function(id, label, N, e, type, why, edge) add(id, MFR, label, list(N = N, e = e, type = type, T = 1), setNames(list(), character(0)), why, edge, expect = "error")
+fr_edge("c73_fr_small", "Six trials", c(2, 4, 8, 16, 32, 64), c(2, 3, 5, 8, 10, 11), "II", 1, c("small", "ci_df"))
+fr_edge("c73_fr_ties", "Few prey: everything or nothing was eaten in many trials, unequal numbers of trials", c(1, 1, 1, 1, 1, 1, 2, 2, 3, 5, 5, 5, 10, 20, 20, 40), c(1, 0, 1, 1, 1, 0, 2, 0, 3, 4, 2, 0, 6, 9, 5, 8), "II", 1, c("ties", "zeros_constant", "unbalanced"))
+fr_err("c73_fr_one", "One amount of food only: refused", rep(10, 8), c(3, 4, 5, 4, 3, 6, 5, 4), "II", "attack rate and handling time cannot be separated", c("singular"))
+fr_err("c73_fr_none", "Nothing was eaten: refused", c(2, 4, 8, 16, 2, 4, 8, 16), rep(0, 8), "II", "a = 0", c("zeros_constant"))
+xl <- c(5, 10, 20, 40, 80, 5, 10, 20, 40, 80); el <- c(2, 5, 10, 20, 41, 3, 5, 10, 21, 40); ll <- fr_ref(xl, el, "I", FALSE, 1)
+add("c73_fr_nolimit", MFR, "Food eaten in proportion to food offered: no handling time can be found, so type II falls back on type I", list(N = xl, e = el, type = "II", T = 1, limit = TRUE), list(fr_ll = ll$fr_ll, fr_nolimit = 1), "type II tends to type I as h tends to 0", c("convergence"))
+ni_edge <- function(id, label, W, edge) add(id, MNI, label, list(W = mp_rows(W)), ni_ref(W), SNI, edge)
+ni_edge("c73_ni_small", "Two plants and three visitors", matrix(c(5, 1, 0, 4, 2, 3), 2), c("small"))
+ni_edge("c73_ni_special", "Every visitor has its own plant: H2' and d' are 1", diag(c(4, 7, 3, 9)), c("zeros_constant", "ties"))
+ni_edge("c73_ni_unbal", "One pair makes up most of the interactions", rbind(c(300, 2, 1, 0, 4), c(3, 1, 0, 0, 1), c(5, 0, 2, 1, 0), c(1, 0, 0, 1, 0)), c("unbalanced"))
+add("c73_ni_one", MNI, "One plant only: refused", list(W = list(c(4, 2, 7))), setNames(list(), character(0)), "no network", c("singular"), expect = "error")
+
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), "fieldclass_reference_edge.json")

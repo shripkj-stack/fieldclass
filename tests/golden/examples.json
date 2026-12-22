@@ -151,6 +151,21 @@
    "sha": "0fd6a0bfe24a91af",
    "first": "1729 0.6150 8320.2620 071 2771 0.3000 8010.2720 079 3655 0.8160 7090.2860 087"
   },
+  "biology > matrixpop > Matrix population model": {
+   "n": 74,
+   "sha": "3fc8a23f66072c1c",
+   "first": "0.945 17.8 0.37 50 05000100001500001020304050 1 100 874 50 10 0.972 2.9"
+  },
+  "biology > feeding > Functional response": {
+   "n": 48,
+   "sha": "c738925b67ce4623",
+   "first": "01020304001020304050607080 15 22 95 15 0.140 10 0.19 0.320 25 0.42 1"
+  },
+  "biology > network > Interaction networks": {
+   "n": 66,
+   "sha": "d575a3f0c878a5de",
+   "first": "0.36 2 0 1 63.1 0 100 46 41 90 2 0.3550"
+  },
   "biology > behaviour > Analyse records": {
    "n": 132,
    "sha": "af2dbca8efb47d1f",

@@ -108,10 +108,8 @@ src/js/platform/049-v1-37-user-guide-one-source-for-the-in-app-help-page-the.js
 src/js/data/engine/050-v1-38-fieldclass-excel-writer-data-validation-dropdowns.js
 src/js/data/050-v1-38-fieldclass-excel-writer-data-validation-dropdowns.js
 src/js/data/051-v1-38-data-sheet-designer-study-types-generator-ai-promp.js
-src/data/r-reference.json
-src/js/data/052-v1-38-data-sheet-designer-after-reference.js
-src/data/r-reference-script.json
-src/js/validation/052b-validation-r-script-follows.js
+src/data/r-reference-pack.js
+src/js/validation/052-reference-values.js
 src/js/validation/engine/053-statistical-validation-engine.js
 src/js/validation/053-statistical-validation-engine.js
 src/js/validation/engine/054-validation-page.js
@@ -248,6 +246,9 @@ src/js/biology/engine/1150-distance-sampling.js
 src/js/biology/engine/1151-behaviour.js
 src/js/biology/engine/1155-repeated-counts.js
 src/js/biology/engine/1156-functional-diversity.js
+src/js/biology/engine/1160-matrix-population.js
+src/js/biology/engine/1161-functional-response.js
+src/js/biology/engine/1162-interaction-network.js
 src/js/validation/engine/1152-field-method-cases.js
 src/js/platform/1122-analysis-history.js
 src/js/platform/1125-engine-worker.js
@@ -262,4 +263,7 @@ src/js/biology/1153-distance-sampling.js
 src/js/biology/1154-behaviour.js
 src/js/biology/1157-repeated-counts.js
 src/js/biology/1158-functional-diversity.js
+src/js/biology/1163-matrix-population.js
+src/js/biology/1164-functional-response.js
+src/js/biology/1165-interaction-network.js
 src/page/19.html

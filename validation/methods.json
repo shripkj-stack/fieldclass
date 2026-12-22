@@ -3561,6 +3561,180 @@
    }
   },
   {
+   "id": "matrix-population",
+   "name": "Matrix population models",
+   "page": "Biology Toolkit → Matrix population model",
+   "app": [
+    "mpAnalyse",
+    "mpProject",
+    "mpWhatIf",
+    "mpBoot",
+    "mpStoch",
+    "mpStochSim"
+   ],
+   "cases": [
+    "^c73_mp_"
+   ],
+   "reference": "popbio (lambda, stable.stage, reproductive.value, elasticity, generation.time, net.reproductive.rate, damping.ratio, stoch.growth.rate); base R eigen",
+   "specification": {
+    "summary": "Dominant eigenvalue λ of the projection matrix with stable stages, reproductive values, sensitivities, elasticities, R₀, generation time ln R₀ / ln λ and damping ratio; projection; several yearly matrices for a changing environment.",
+    "details": "Reproduction is the first row without its first cell (or with it, as chosen). λ by repeated squaring of A + sI, which also converges for life cycles with one reproduction. Changing environment: Tuljapurkar’s approximation with the covariance of the matrix elements between years, and a simulation of 50,000 years with equally likely, independent matrices; risk of falling below a number from 2000 trajectories (simulations are not compared with R). Interval of λ: parametric bootstrap of the fates of the individuals followed, reproduction held fixed (simulation).",
+    "references": [
+     "Caswell (2001) Matrix Population Models",
+     "Tuljapurkar (1990) Population Dynamics in Variable Environments",
+     "Stubben & Milligan (2007) J Stat Softw 22(11)"
+    ]
+   },
+   "assumptions": [
+    [
+     "Survival and reproduction do not depend on the number of individuals",
+     "stated on the page"
+    ],
+    [
+     "Individuals of a stage are alike",
+     "not checked"
+    ],
+    [
+     "Survival is at most 100%",
+     "warning"
+    ],
+    [
+     "Years are independent and equally likely",
+     "stated on the page"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Empty cells of a matrix are 0; anything that is not a number is refused.",
+    "ci_df": "The interval comes from a simulation."
+   },
+   "plausibility": [
+    "mp-survival",
+    "mp-reducible",
+    "mp-few-years"
+   ],
+   "no_reference": null,
+   "notes": null,
+   "edges_open": {},
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "functional-response",
+   "name": "Functional response (feeding trials)",
+   "page": "Biology Toolkit → Functional response",
+   "app": [
+    "frFit",
+    "frShape",
+    "frGroups"
+   ],
+   "cases": [
+    "^c73_fr_"
+   ],
+   "reference": "frair (rogersII, flexpnr, frair_test); likelihood written out in base R",
+   "specification": {
+    "summary": "Maximum likelihood of type I, II and III curves. Food not replaced: Rogers’ random predator equation with binomial errors. Food replaced: Holling’s disc equation with Poisson errors.",
+    "details": "Type III: a = b N^q. Fitted for log a (or log b), log h and q; intervals on the log scale, widened by √ĉ (Pearson χ²/df over all groups) when ĉ is above 1. Types compared by AIC; type III is chosen only when q is above 0 in at least one group. Groups: separate curves against one curve by a likelihood-ratio test, or an F test with ĉ when ĉ is above 1. Shape of the share eaten: logistic regression on N and N².",
+    "references": [
+     "Holling (1959) Can Entomol 91: 385–398",
+     "Rogers (1972) J Anim Ecol 41: 369–383",
+     "Juliano (2001)",
+     "Pritchard et al. (2017) Methods Ecol Evol 8: 1528–1534"
+    ]
+   },
+   "assumptions": [
+    [
+     "Trials are independent; one animal per trial",
+     "not checked"
+    ],
+    [
+     "Animals are equally hungry and do not become full during the trial",
+     "not checked"
+    ],
+    [
+     "The variation between trials is that of the binomial or Poisson distribution",
+     "ĉ shown and used"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Rows without whole numbers are named and left out by the page."
+   },
+   "plausibility": [
+    "fr-no-limit",
+    "fr-extra-variation",
+    "fr-few-trials"
+   ],
+   "no_reference": null,
+   "notes": null,
+   "edges_open": {},
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "interaction-network",
+   "name": "Interaction networks (H2′, d′, NODF)",
+   "page": "Biology Toolkit → Interaction networks",
+   "app": [
+    "niRun",
+    "niNull"
+   ],
+   "cases": [
+    "^c73_ni_"
+   ],
+   "reference": "bipartite::H2fun(H2_integer = FALSE), bipartite::dfun(), vegan::nestednodf()",
+   "specification": {
+    "summary": "Connectance, links per species, nestedness NODF, specialisation H2′ of the network and d′ of each species, species strength, Shannon diversity of interactions and Chao1 of links.",
+    "details": "H2′ uses the exact highest diversity (independence of rows and columns), as bipartite with H2_integer = FALSE; the default of bipartite rounds to whole numbers. The lowest diversity comes from filling the largest totals first. d′ follows bipartite::dfun. Chance (simulation, not compared with R): H2′ with fixed totals (Patefield), NODF with link probabilities that are the mean of the shares filled in the row and the column (Bascompte et al. 2003).",
+    "references": [
+     "Blüthgen et al. (2006) BMC Ecol 6: 9",
+     "Almeida-Neto et al. (2008) Oikos 117: 1227–1239",
+     "Bascompte et al. (2003) PNAS 100: 9383–9387"
+    ]
+   },
+   "assumptions": [
+    [
+     "All species were watched for a similar time",
+     "not checked"
+    ],
+    [
+     "Interactions are independent observations",
+     "not checked"
+    ],
+    [
+     "Sampling is close to complete",
+     "Chao1 of links; warning below 70%"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Empty cells are 0.",
+    "convergence": "Nothing is fitted by iteration.",
+    "ci_df": "No interval or degrees of freedom are given."
+   },
+   "plausibility": [
+    "ni-few",
+    "ni-incomplete"
+   ],
+   "no_reference": null,
+   "notes": null,
+   "edges_open": {},
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
    "id": "occupancy",
    "name": "Single-season occupancy (MacKenzie)",
    "page": "Biology Toolkit → Occupancy",

@@ -17,7 +17,7 @@ def build():
     if missing: sys.exit('Missing source files:\n  ' + '\n  '.join(missing))
     listed = set(paths)
     unlisted = [os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, '/') for d, _, fs in os.walk(os.path.join(ROOT, 'src')) for f in fs]
-    unlisted = [p for p in unlisted if p not in listed and not p.endswith('README.md')]  # READMEs explain folders; they are not built
+    unlisted = [p for p in unlisted if p not in listed and not p.endswith('README.md') and p not in (EMB_JSON, EMB_R)]  # READMEs explain folders; they are not built
     if unlisted: sys.exit('Files in src/ that are not in tools/manifest.txt:\n  ' + '\n  '.join(sorted(unlisted)))
     out = []
     for p in paths:
@@ -27,6 +27,7 @@ def build():
 # (v1.61) are kept in separate files in validation/ and joined here, in that order.
 REF_JSON = ('validation/fieldclass_reference.json', 'validation/fieldclass_reference_edge.json')
 REF_R = ('validation/fieldclass_reference.R', 'validation/fieldclass_reference_edge.R')
+EMB_PACK = 'src/data/r-reference-pack.js'  # what goes into fieldclass.html: both, compressed
 EMB_JSON, EMB_R = 'src/data/r-reference.json', 'src/data/r-reference-script.json'
 def _joined():
     import json
@@ -35,12 +36,27 @@ def _joined():
     a['edge_generated'] = parts[1].get('generated')
     r = ''.join(open(os.path.join(ROOT, p), encoding='utf-8', newline='').read() + '\n' for p in REF_R)
     return a, r
+def write_pack(a, r):
+    """The compressed copy is written here only, not at every build: other versions of zlib give other bytes."""
+    import json, gzip, base64
+    raw = json.dumps({'reference': a, 'script': r}, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+    meta = {k: v for k, v in a.items() if k != 'cases'}; meta['n'] = len(a['cases'])
+    try:
+        if read_pack() == {'reference': a, 'script': r}: return
+    except Exception: pass
+    with open(os.path.join(ROOT, EMB_PACK), 'w', encoding='utf-8', newline='') as f:
+        f.write('const BRTD_REF_PACK={"meta":' + json.dumps(meta, ensure_ascii=False, separators=(',', ':')) + ',"gz":"' + base64.b64encode(gzip.compress(raw, 9, mtime=0)).decode() + '"};\n')
+def read_pack():
+    import json, gzip, base64
+    s = open(os.path.join(ROOT, EMB_PACK), encoding='utf-8').read()
+    return json.loads(gzip.decompress(base64.b64decode(json.loads(s[s.index('=') + 1:].strip().rstrip(';'))['gz'])).decode('utf-8'))
 def ref_problems():
     """The embedded reference values and R scripts must equal validation/."""
     import json
     out = []; a, r = _joined()
     if json.load(open(os.path.join(ROOT, EMB_JSON), encoding='utf-8')) != a: out.append(EMB_JSON + ' differs from validation/')
     if json.load(open(os.path.join(ROOT, EMB_R), encoding='utf-8')) != r: out.append(EMB_R + ' differs from validation/')
+    if read_pack() != {'reference': a, 'script': r}: out.append(EMB_PACK + ' differs from validation/')
     ids = [c['id'] for c in a['cases']]
     if len(ids) != len(set(ids)): out.append('duplicate case ids: ' + ', '.join(sorted({i for i in ids if ids.count(i) > 1})))
     return out
@@ -49,6 +65,7 @@ def sync():
     a, r = _joined()
     with open(os.path.join(ROOT, EMB_JSON), 'w', encoding='utf-8', newline='') as f: f.write(json.dumps(a, ensure_ascii=False, separators=(',', ':')))
     with open(os.path.join(ROOT, EMB_R), 'w', encoding='utf-8', newline='') as f: f.write(json.dumps(r, ensure_ascii=False))
+    write_pack(a, r)
     print(f"Synced src/data/ from validation/ ({len(a['cases'])} reference cases)")
 if __name__ == '__main__':
     if '--sync' in sys.argv: sync()

@@ -4,7 +4,7 @@ import { test, expect } from './_app.mjs';
 
 test('page, R script and validation all go through fcRun', async ({ app }) => {
   const { page } = app;
-  const calls = await page.evaluate(() => {
+  const calls = await page.evaluate(async () => {
     const seen = [], orig = fcRun;
     window.fcRun = (id, input, opt) => { seen.push(id); return orig(id, input, opt); };
     try {
@@ -13,7 +13,7 @@ test('page, R script and validation all go through fcRun', async ({ app }) => {
       document.getElementById('tt2').value = '6.8, 7.1, 6.4, 7.5, 6.9';
       runTtest(); const page = seen.splice(0);
       const spec = RX_LAST.ttest || Object.values(RX_LAST).find(s => /t-test/i.test(s.title || '')); const rx = seen.splice(0);
-      const v = valCompute(BRTD_REFERENCE.cases.find(c => c.id.startsWith('st_t_'))); const val = seen.splice(0);
+      await valReady(); const v = valCompute(BRTD_REFERENCE.cases.find(c => c.id.startsWith('st_t_'))); const val = seen.splice(0);
       return { page, rx, val, out: document.getElementById('ttout').innerText, spec: !!spec, v: Object.keys(v).includes('p') };
     } finally { window.fcRun = orig; }
   });

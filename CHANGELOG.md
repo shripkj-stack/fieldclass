@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.73 — 2026-12-22
+**Three new methods for populations, feeding and links between species, and a file that is smaller than the last one.** No earlier result changes. All 2591 R reference values agree (124 of them new).
+
+**For users**
+- **Matrix population models** (Biology Toolkit). Growth rate, generation time, stable stages and reproductive values, a projection, and which survival or reproduction matters most. With tables from several years: growth in the long run and the risk of falling below a number. With the numbers of individuals followed: a 95% interval of the growth rate.
+- **Functional response** (Biology Toolkit). How much an animal eats as more food is offered: types I, II and III, food replaced or not, attack rate, handling time and the most that can be eaten, with 95% intervals. Groups are compared, and FieldClass says when the trials do not show a limit.
+- **Interaction networks** (Biology Toolkit). Specialisation (H2′ and d′) and nestedness (NODF) of the links between two groups of species, compared with random networks, with a chart.
+- All three have example data (loggerhead turtles, a woodland herb, perch at two temperatures, birds and fruit trees, fish and their parasites), an R script that checks the numbers, a methods text with references, and sheets in the example workbook.
+- **Smaller file:** 5.6 MB instead of 6.1 MB, although three methods were added.
+
+**For the code and testing**
+- The R reference values and script are stored compressed and unpacked when the Validation page needs them. The PDF and Excel libraries were already compressed.
+- 25 new R reference cases, 14 of them hard cases. The results equal those of the R packages popbio, frair, bipartite and vegan.
+
+**Not in this version:** density dependence in matrix models, functional responses with several predators, and modules (groups) in networks.
+
 ## 1.72 — 2026-12-22
 **Slow calculations run in the background, FieldClass has limits on its size and speed, and two new methods: repeated counts and functional diversity.** No earlier result changes. All 2467 R reference values agree (71 of them new).
 

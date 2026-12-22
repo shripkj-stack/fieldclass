@@ -305,4 +305,3 @@ async function dmImportExcel(f){try{await ensureXLSX()}catch(e){fcErr('The Excel
  const names=wb.SheetNames.filter(n=>!/^(readme|lists|metadata|data_dictionary)$/i.test(n));openForm({title:'Import an Excel sheet',intro:`${f.name} has ${fcPl(wb.SheetNames.length,'sheet')}. Choose the sheet with your data (first row = variable names).`,values:{sheet:names[0]||wb.SheetNames[0]},fields:[{key:'sheet',label:'Sheet',type:'select',full:true,options:wb.SheetNames}],
   onSave:v=>{window._v09Workbook=XLSX.read(buf,{type:'array',cellDates:true});window._v09Filename=f.name;const sel=document.createElement('select');sel.id='v09sheet';sel.innerHTML=`<option>${esc(v.sheet)}</option>`;sel.value=v.sheet;sel.style.display='none';document.body.appendChild(sel);try{v09ImportSelectedSheet()}finally{sel.remove()}}})}
 
-const BRTD_REFERENCE=

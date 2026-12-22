@@ -894,6 +894,194 @@
      }
     ]
    }
+  },
+  {
+   "id": "mp-survival",
+   "method": "matrix-population",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "survival and growth of a stage add up to more than 1",
+   "rationale": "A probability cannot exceed 1.",
+   "reference": "Caswell H (2001) Matrix Population Models, 2nd edn. Sinauer Associates",
+   "examples": {
+    "trigger": [
+     {
+      "over": [
+       "Adults (112%)"
+      ]
+     }
+    ],
+    "ok": [
+     {
+      "over": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "mp-reducible",
+   "method": "matrix-population",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "the life cycle graph is not strongly connected",
+   "rationale": "The dominant eigenvalue then belongs to a part of the life cycle.",
+   "reference": "Caswell H (2001) Matrix Population Models, 2nd edn. Sinauer Associates",
+   "examples": {
+    "trigger": [
+     {
+      "irreducible": false
+     }
+    ],
+    "ok": [
+     {
+      "irreducible": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "mp-few-years",
+   "method": "matrix-population",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "2 to 4 yearly matrices",
+   "rationale": "The variance between years is poorly known from few years.",
+   "reference": "Tuljapurkar S (1990) Population Dynamics in Variable Environments. Springer",
+   "examples": {
+    "trigger": [
+     {
+      "years": 3
+     }
+    ],
+    "ok": [
+     {
+      "years": 0
+     },
+     {
+      "years": 8
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr-no-limit",
+   "method": "functional-response",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "handling time close to 0",
+   "rationale": "The curve does not level off in the range offered.",
+   "reference": "Juliano SA (2001) Nonlinear curve fitting: predation and functional response curves. In: Design and Analysis of Ecological Experiments, 2nd edn. Oxford University Press",
+   "examples": {
+    "trigger": [
+     {
+      "none": true
+     }
+    ],
+    "ok": [
+     {
+      "none": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr-extra-variation",
+   "method": "functional-response",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "variation more than 3 times that expected",
+   "rationale": "Strong overdispersion points to a missing factor or a wrong curve.",
+   "reference": "Juliano SA (2001) Nonlinear curve fitting: predation and functional response curves. In: Design and Analysis of Ecological Experiments, 2nd edn. Oxford University Press",
+   "examples": {
+    "trigger": [
+     {
+      "chat": 4.2
+     }
+    ],
+    "ok": [
+     {
+      "chat": 1.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "fr-few-trials",
+   "method": "functional-response",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "fewer than 5 amounts of food or 15 trials in a group",
+   "rationale": "The types differ mainly at low densities.",
+   "reference": "Juliano SA (2001) Nonlinear curve fitting: predation and functional response curves. In: Design and Analysis of Ecological Experiments, 2nd edn. Oxford University Press",
+   "examples": {
+    "trigger": [
+     {
+      "n": 10,
+      "levels": 5
+     },
+     {
+      "n": 20,
+      "levels": 3
+     }
+    ],
+    "ok": [
+     {
+      "n": 35,
+      "levels": 7
+     }
+    ]
+   }
+  },
+  {
+   "id": "ni-few",
+   "method": "interaction-network",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "fewer than 50 interactions or 4 species in a group",
+   "rationale": "Network indices are unstable in small networks.",
+   "reference": "Blüthgen N, Menzel F, Blüthgen N (2006) Measuring specialization in species interaction networks. BMC Ecology 6: 9",
+   "examples": {
+    "trigger": [
+     {
+      "n": 20,
+      "species": 6
+     },
+     {
+      "n": 200,
+      "species": 3
+     }
+    ],
+    "ok": [
+     {
+      "n": 190,
+      "species": 9
+     }
+    ]
+   }
+  },
+  {
+   "id": "ni-incomplete",
+   "method": "interaction-network",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "less than 70% of the links estimated by Chao1 seen",
+   "rationale": "Undersampling makes species look specialised.",
+   "reference": "Chacoff NP, Vázquez DP, Lomáscolo SB et al. (2012) Evaluating sampling completeness in a desert plant–pollinator network. Journal of Animal Ecology 81: 190–200",
+   "examples": {
+    "trigger": [
+     {
+      "cover": 0.5
+     }
+    ],
+    "ok": [
+     {
+      "cover": 0.9
+     },
+     {
+      "cover": null
+     }
+    ]
+   }
   }
  ]
 }

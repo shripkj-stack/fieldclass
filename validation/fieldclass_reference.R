@@ -3380,6 +3380,54 @@ fd1 <- fd_get("Species, Length_cm, Depth_ratio, Diet, Zone, Air_breathing\nBarb,
 add("c72_fd_fish", MFD, "River fish: numeric traits and traits in words (Gower distance, square-root correction)", fd_inp(fd1$x, fd1$a), fd_ref(fd1$x, fd1$a), SFD)
 add("c72_fd_meadow", MFD, "Meadow plants: three numeric traits (standardised Euclidean distance)", fd_inp(fd2$x, fd2$a), fd_ref(fd2$x, fd2$a), SFD)
 
+## ---- Added analyses (v1.73): matrix population models, functional response, interaction networks ----
+MMP <- "Biology Toolkit: matrix population models"; MFR <- "Biology Toolkit: functional response"; MNI <- "Biology Toolkit: interaction networks"
+SMP <- "base R: eigen, solve; definitions of popbio"
+SFR <- "Likelihood in base R (uniroot, optim); the same models as frair (rogersII, flexpnr)"
+SNI <- "base R; equal to bipartite::H2fun(H2_integer = FALSE), dfun and vegan::nestednodf"
+## Matrix population models in base R (definitions of the package popbio)
+mp_ref <- function(A, first = FALSE) {
+  k <- nrow(A); F <- A * 0; F[1, ] <- A[1, ]; if (!first) F[1, 1] <- 0; T <- A - F
+  dom <- function(M) { e <- eigen(M); i <- which.max(Re(e$values)); w <- Re(e$vectors[, i]); list(l = Re(e$values[i]), w = w / sum(w), all = e$values) }
+  R <- dom(A); L <- dom(t(A)); w <- R$w; v <- L$w; S <- outer(v, w) / sum(v * w); N <- solve(diag(k) - T); R0 <- max(Re(eigen(F %*% N)$values)); m <- sort(Mod(R$all), decreasing = TRUE)
+  list(mp_lambda = R$l, mp_stable = w, mp_repro = v / v[1], mp_sens = as.vector(S), mp_elas = as.vector(S * A / R$l), mp_damp = R$l / m[2], mp_R0 = R0, mp_gen = log(R0) / log(R$l), mp_life = colSums(N)) }
+mp_rows <- function(m) lapply(seq_len(nrow(m)), function(i) unname(m[i, ]))
+mp_stoch <- function(L) { n <- length(L); A <- Reduce(`+`, L) / n; e <- mp_ref(A); s <- e$mp_sens; C <- cov(t(sapply(L, as.vector))); t2 <- drop(s %*% C %*% s); list(mp_years = sapply(L, function(m) max(Re(eigen(m)$values))), mp_tau2 = t2, mp_log = log(e$mp_lambda) - t2 / (2 * e$mp_lambda^2)) }
+## Functional response: likelihood written out, the implicit equation solved with uniroot (the same models as frair: rogersII, flexpnr)
+fr_ref <- function(N, e, type, rep, T) {
+  pred <- function(p) { a <- exp(p[1]) * (if (type == "III") N^p[3] else 1); h <- if (type == "I") 0 else exp(p[2])
+    if (rep) return(a * N * T / (1 + a * h * N)); if (h == 0) return(N * (1 - exp(-a * T))); a <- rep_len(a, length(N))
+    vapply(seq_along(N), function(i) uniroot(function(x) x - N[i] * (1 - exp(-a[i] * (T - h * x))), c(0, N[i]), tol = 1e-14, maxiter = 5000)$root, 0) }
+  nll <- function(p) { if (any(abs(p) > 25)) return(1e10); m <- pred(p); -sum(if (rep) dpois(e, m, log = TRUE) else dbinom(e, N, pmin(pmax(m / N, 1e-12), 1 - 1e-12), log = TRUE)) }
+  s0 <- log(-log(1 - min(0.9, mean((e / N)[N <= quantile(N, 0.3)]))) / T); best <- NULL
+  for (s in switch(type, I = list(s0), II = list(c(s0, log(T / max(e) / 1.3))), III = list(c(s0, log(T / max(e) / 1.3), 0), c(s0 - 1, log(T / max(e) / 1.3), 1)))) { for (i in 1:4) s <- optim(s, nll, method = if (length(s) == 1) "BFGS" else "Nelder-Mead", control = list(reltol = 1e-15, maxit = 5000))$par; if (is.null(best) || nll(s) < nll(best)) best <- s }
+  p <- best; for (i in 1:5) p <- p - solve(numDeriv::hessian(nll, p), numDeriv::grad(nll, p)); m <- pred(p); X2 <- sum((e - m)^2 / (if (rep) m else m * (1 - m / N)))
+  list(fr_par = p, fr_se = sqrt(diag(solve(numDeriv::hessian(nll, p)))), fr_ll = -nll(p), fr_chat = X2 / (length(N) - length(p)), fr_mu = m[!duplicated(N)]) }
+fr_shape <- function(N, e) { a <- summary(glm(cbind(e, N - e) ~ N, binomial, control = list(epsilon = 1e-14, maxit = 100)))$coefficients; b <- summary(glm(cbind(e, N - e) ~ N + I(N^2), binomial, control = list(epsilon = 1e-14, maxit = 100)))$coefficients; list(fr_shape = c(a[2, 1:2], b[2, 1:2], b[3, 1:2])) }
+## Interaction networks: H2' and d' (Bluethgen et al. 2006), NODF (Almeida-Neto et al. 2008); equal to bipartite::H2fun(H2_integer = FALSE), dfun and vegan::nestednodf
+ni_ref <- function(W) { n <- sum(W); r <- rowSums(W); cc <- colSums(W); pl <- function(x) { x <- x[x > 0] / n; -sum(x * log(x)) }
+  mn <- W * 0; a <- r; b <- cc; while (sum(a) > 1e-9) { i <- which.max(a); j <- which.max(b); v <- min(a[i], b[j]); mn[i, j] <- mn[i, j] + v; a[i] <- a[i] - v; b[j] <- b[j] - v }
+  H <- pl(W); lo <- min(pl(mn), H); hi <- max(pl(outer(r, cc) / n), H)
+  dp <- function(W) { r <- rowSums(W); cc <- colSums(W); q <- cc / n; kl <- function(x) { p <- x / sum(x); sum((p * log(p / q))[p > 0]) }
+    vapply(seq_len(nrow(W)), function(i) { x <- floor(q * r[i] + 1e-12); while (sum(x) < r[i]) { k <- which(x < cc); g <- vapply(k, function(j) { y <- x; y[j] <- y[j] + 1; p <- y / (sum(x) + 1); sum((p * log(p / q))[p > 0]) }, 0); j <- k[which(g <= min(g) + 1e-13)[1]]; x[j] <- x[j] + 1 }; d <- kl(W[i, ]); m <- min(d, kl(x)); (d - m) / (log(n / r[i]) - m) }, 0) }
+  nd <- function(B) { f <- rowSums(B); s <- 0; k <- 0; for (i in 2:nrow(B)) for (j in 1:(i - 1)) { k <- k + 1; if (f[i] != f[j] && min(f[i], f[j]) > 0) s <- s + sum(B[i, ] & B[j, ]) / min(f[i], f[j]) }; c(s, k) }
+  B <- W > 0; x <- nd(B); y <- nd(t(B))
+  list(ni_conn = mean(B), ni_H2 = (hi - H) / (hi - lo), ni_ent = c(H, lo, hi), ni_nodf = 100 * c(x[1] / x[2], y[1] / y[2], (x[1] + y[1]) / (x[2] + y[2])), ni_d = unname(dp(W)), ni_d_col = unname(dp(t(W))), ni_strength = unname(rowSums(sweep(W, 2, cc, "/")))) }
+mp_get <- function(t) unname(as.matrix(read.csv(text = t, row.names = 1, strip.white = TRUE)))
+mp_t <- mp_get("From, Hatchlings, Small juveniles, Large juveniles, Subadults, First breeders, Next year, Mature\nHatchlings, 0, 0, 0, 0, 127, 4, 80\nSmall juveniles, 0.6747, 0.737, 0, 0, 0, 0, 0\nLarge juveniles, 0, 0.0486, 0.661, 0, 0, 0, 0\nSubadults, 0, 0, 0.0147, 0.6907, 0, 0, 0\nFirst breeders, 0, 0, 0, 0.0518, 0, 0, 0\nNext year, 0, 0, 0, 0, 0.8091, 0, 0\nMature, 0, 0, 0, 0, 0, 0.8091, 0.8089"); add("c73_mp_turtle", MMP, "Loggerhead turtle, 7 stages (Crouse, Crowder & Caswell 1987)", list(A = mp_rows(mp_t)), mp_ref(mp_t), SMP)
+mp_h <- lapply(c("From, Seedling, Rosette, Flowering\nSeedling, 0, 0, 3.1\nRosette, 0.34, 0.52, 0.05\nFlowering, 0.02, 0.21, 0.44", "From, Seedling, Rosette, Flowering\nSeedling, 0, 0, 1.6\nRosette, 0.21, 0.44, 0.04\nFlowering, 0.01, 0.12, 0.35", "From, Seedling, Rosette, Flowering\nSeedling, 0, 0, 4.2\nRosette, 0.41, 0.57, 0.06\nFlowering, 0.03, 0.29, 0.52", "From, Seedling, Rosette, Flowering\nSeedling, 0, 0, 2.4\nRosette, 0.28, 0.5, 0.05\nFlowering, 0.01, 0.17, 0.41"), mp_get)
+add("c73_mp_years", MMP, "Herb in four years: growth rate in a changing environment (Tuljapurkar)", list(years = lapply(mp_h, mp_rows)), mp_stoch(mp_h), "base R: eigen, cov; equal to popbio::stoch.growth.rate()$approx")
+fr_d <- read.csv(text = "Prey_offered, Prey_eaten, Water\n2, 1, 15 C\n2, 1, 15 C\n2, 1, 15 C\n2, 1, 15 C\n2, 1, 15 C\n4, 1, 15 C\n4, 2, 15 C\n4, 4, 15 C\n4, 2, 15 C\n4, 2, 15 C\n8, 3, 15 C\n8, 4, 15 C\n8, 3, 15 C\n8, 3, 15 C\n8, 3, 15 C\n16, 6, 15 C\n16, 8, 15 C\n16, 9, 15 C\n16, 4, 15 C\n16, 6, 15 C\n30, 17, 15 C\n30, 11, 15 C\n30, 7, 15 C\n30, 8, 15 C\n30, 6, 15 C\n50, 16, 15 C\n50, 15, 15 C\n50, 18, 15 C\n50, 14, 15 C\n50, 11, 15 C\n80, 10, 15 C\n80, 17, 15 C\n80, 12, 15 C\n80, 13, 15 C\n80, 7, 15 C\n2, 2, 22 C\n2, 2, 22 C\n2, 1, 22 C\n2, 2, 22 C\n2, 2, 22 C\n4, 3, 22 C\n4, 3, 22 C\n4, 4, 22 C\n4, 3, 22 C\n4, 3, 22 C\n8, 8, 22 C\n8, 7, 22 C\n8, 6, 22 C\n8, 6, 22 C\n8, 5, 22 C\n16, 13, 22 C\n16, 11, 22 C\n16, 12, 22 C\n16, 11, 22 C\n16, 12, 22 C\n30, 21, 22 C\n30, 23, 22 C\n30, 11, 22 C\n30, 19, 22 C\n30, 18, 22 C\n50, 25, 22 C\n50, 25, 22 C\n50, 27, 22 C\n50, 26, 22 C\n50, 28, 22 C\n80, 28, 22 C\n80, 26, 22 C\n80, 24, 22 C\n80, 26, 22 C\n80, 40, 22 C", strip.white = TRUE); fr_g <- split(fr_d, fr_d$Water)
+for (z in list(c("II", 1), c("III", 1), c("II", 2), c("I", 2))) { x <- fr_g[[as.integer(z[2])]]; add(paste0("c73_fr_", z[1], "_", z[2]), MFR, paste0("Perch feeding for 6 h at ", names(fr_g)[as.integer(z[2])], ", type ", z[1], ", food not replaced"), list(N = x$Prey_offered, e = x$Prey_eaten, type = z[1], T = 6), fr_ref(x$Prey_offered, x$Prey_eaten, z[1], FALSE, 6), SFR) }
+set.seed(733); fr_N <- rep(c(5, 10, 20, 40, 80, 160), each = 4); fr_e <- rpois(24, 0.9 * fr_N * 2 / (1 + 0.9 * 0.05 * fr_N)); add("c73_fr_disc", MFR, "Food replaced as it is eaten: Holling disc equation, Poisson counts", list(N = fr_N, e = fr_e, type = "II", T = 2, rep = TRUE), fr_ref(fr_N, fr_e, "II", TRUE, 2), "Likelihood in base R (dpois, optim)")
+add("c73_fr_shape", MFR, "Share eaten against food offered: linear and quadratic logistic regression", list(N = fr_d$Prey_offered, e = fr_d$Prey_eaten, shape = TRUE), fr_shape(fr_d$Prey_offered, fr_d$Prey_eaten), "glm(binomial), as frair::frair_test")
+{ f <- lapply(fr_g, function(x) fr_ref(x$Prey_offered, x$Prey_eaten, "II", FALSE, 6)); a <- fr_ref(fr_d$Prey_offered, fr_d$Prey_eaten, "II", FALSE, 6); chi <- 2 * (f[[1]]$fr_ll + f[[2]]$fr_ll - a$fr_ll); ch <- sum(sapply(f, function(z) z$fr_chat) * 33) / 66
+add("c73_fr_groups", MFR, "Two temperatures against one common curve", list(N = fr_d$Prey_offered, e = fr_d$Prey_eaten, g = fr_d$Water, type = "II", T = 6), list(fr_chi = chi, fr_p = pchisq(chi, 2, lower.tail = FALSE), fr_F = chi / 2 / ch, fr_pF = pf(chi / 2 / ch, 2, 66, lower.tail = FALSE)), "likelihood ratio and F tests from base R fits") }
+ni_get <- function(t) as.matrix(read.csv(text = t, row.names = 1, strip.white = TRUE, check.names = FALSE))
+ni_f <- ni_get("Bird, Fig, Banyan, Neem, Jamun, Sandalwood, Mistletoe, Lantana, Cinnamon, Date palm, Elaeocarpus\nBarbet, 9, 11, 1, 1, 1, 1, 0, 1, 1, 1\nBulbul, 6, 3, 14, 1, 4, 0, 11, 0, 0, 0\nHornbill, 13, 4, 0, 2, 0, 0, 0, 1, 0, 3\nMyna, 7, 7, 6, 2, 0, 0, 6, 0, 2, 0\nKoel, 3, 2, 2, 4, 0, 0, 0, 0, 1, 0\nPigeon, 6, 5, 0, 0, 0, 0, 0, 1, 0, 0\nOriole, 5, 1, 1, 1, 0, 0, 0, 0, 0, 0\nWhite-eye, 1, 0, 0, 0, 0, 0, 4, 0, 0, 0\nFlowerpecker, 0, 0, 0, 0, 0, 12, 0, 0, 0, 0"); ni_p <- ni_get("Host, Gill fluke, Anchor worm, Fish louse, White spot, Round worm, Tape worm, Leech, Eye fluke\nCarp, 9, 4, 11, 6, 0, 6, 2, 2\nCatla, 7, 7, 10, 3, 0, 1, 0, 2\nRohu, 11, 10, 11, 8, 0, 3, 0, 4\nCatfish, 0, 0, 0, 2, 11, 2, 7, 0\nMurrel, 0, 0, 2, 1, 13, 4, 7, 0\nTilapia, 1, 0, 5, 12, 0, 0, 0, 1\nEel, 0, 0, 0, 0, 5, 7, 9, 0\nBarb, 3, 0, 0, 0, 0, 0, 0, 0")
+add("c73_ni_fruit", MNI, "Birds that eat fruits: 9 birds and 10 trees", list(W = mp_rows(ni_f)), ni_ref(ni_f), SNI)
+add("c73_ni_parasites", MNI, "Fish and their parasites: 8 hosts and 8 parasites", list(W = mp_rows(ni_p)), ni_ref(ni_p), SNI)
+
 out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
             metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, na = "null", pretty = TRUE), "fieldclass_reference.json")

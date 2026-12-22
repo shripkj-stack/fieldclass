@@ -238,7 +238,7 @@ async function rvPackage(){try{
  if(L.length)add('1_references/references_csl.json',JSON.stringify(cslFrom(L),null,1));
  try{add('8_prisma/prisma_flow_diagram.svg',prismaSVG(PR,(prismaCfg().title||'')))}catch(e){}
  // 9 software, log and the project
- const R=(typeof BRTD_REFERENCE!=='undefined'?BRTD_REFERENCE:{}),software={fieldclass:APP_VERSION,exported:new Date().toISOString(),exported_by:fcWho(),browser:navigator.userAgent,validation:{reference_cases:(R.cases||[]).length,R:R.R||'',metafor:R.metafor||'',vegan:R.vegan||''},r_packages_used_by_scripts:sp?[...new Set([...(sp.packages||[]),...(sp.optPackages||[])])]:[],risk_of_bias_plots:'robvis',
+ const R=(typeof BRTD_REFERENCE!=='undefined'?BRTD_REFERENCE:{}),software={fieldclass:APP_VERSION,exported:new Date().toISOString(),exported_by:fcWho(),browser:navigator.userAgent,validation:{reference_cases:R.n||0,R:R.R||'',metafor:R.metafor||'',vegan:R.vegan||''},r_packages_used_by_scripts:sp?[...new Set([...(sp.packages||[]),...(sp.optPackages||[])])]:[],risk_of_bias_plots:'robvis',
   method_references:Object.fromEntries(Object.entries(RV_ROB).filter(([k])=>rvList('robAssessments').some(a=>a.tool===k)).map(([k,o])=>[o.short,o.ref]))};
  add('9_software/software_versions.json',JSON.stringify(software,null,1));add('9_software/change_log.csv',(R2=>rvCsv(R2.cols,R2.rows))(rvLogRows()));
  const proj={app:'FieldClass',kind:'review project',version:APP_VERSION,exported:software.exported,state:{datasets:[]}};RV_REVIEW_KEYS.forEach(k=>{if(state[k]!==undefined)proj.state[k]=state[k]});add('review_project.json',JSON.stringify(proj));

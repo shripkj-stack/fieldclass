@@ -13,8 +13,8 @@ page.on('request', r => { if (!r.url().startsWith('file:') && !r.url().startsWit
 await page.goto(file);
 await page.waitForFunction(() => typeof valRun === 'function' && typeof BRTD_REFERENCE === 'object');
 
-const v = await page.evaluate(() => {
-  const rows = valRun(BRTD_REFERENCE), s = valSummary(rows);
+const v = await page.evaluate(async () => {
+  await valReady(); const rows = valRun(BRTD_REFERENCE), s = valSummary(rows);
   return { version: APP_VERSION, cases: BRTD_REFERENCE.cases.length, checks: s.checks, passed: s.passed,
     failed: rows.filter(r => !r.pass).slice(0, 25).map(r => `${r.case.id} ${r.key}: app ${JSON.stringify(r.app)} vs R ${JSON.stringify(r.ref)}`) };
 });
@@ -29,7 +29,7 @@ for (const t of tabs) { await page.evaluate(tb => { go('biology'); bioSetTab(tb)
 console.log(`Opened ${pages.length} pages and ${tabs.length} Biology Toolkit tabs`);
 
 // Example data (v1.41): the workbook's sheets build, and the Statistics Lab examples still give the results listed on its "Expected results" sheet
-const ex = await page.evaluate(() => {
+const ex = await page.evaluate(async () => {
   const sheets = exwbSheets(), bad = sheets.filter(x => !x.d || x.d.length < 2).map(x => x.n);
   go('stats');
   const want = { statvals: ['calcStats', 'statout', ['28.8000', '0.7952']], tt1: ['runTtest', 'ttout', ['4.9752', '16.5228']], pr1: ['runPaired', 'prout', ['-6.1279']],

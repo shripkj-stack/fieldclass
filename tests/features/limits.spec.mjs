@@ -34,12 +34,14 @@ test('long calculations leave the page free', async ({ app }) => {
     'Population size, 500 animals': () => { bioSetTab('popan'); bioInputs.popText = H; (window.bioPopPage || (() => {}))(); return popRun(); },
     'Functional diversity, 9999 random communities': () => { bioSetTab('functional'); bioInputs.fdTr = table(40, 4, () => (U() * 9).toFixed(2), 'Species', 't'); bioInputs.fdCom = ['Site,' + Array.from({ length: 40 }, (_, i) => 's' + (i + 1)).join(','), ...Array.from({ length: 30 }, (_, i) => 'p' + i + ',' + Array.from({ length: 40 }, () => U() < .4 ? 1 + Math.floor(U() * 9) : 0).join(','))].join('\n'); bioInputs.fdPerm = '9999'; bioFunctionalPage(); return fdGo(); },
     'Many sites, 60 sites and 40 species, 9999 permutations, with every test': async () => { bioSetTab('multisite'); const c = msCfg(); Object.assign(c, { comm: table(60, 40, (i, j) => S.pois((i + j) % 3 ? 2 : 6)), info: ['Site,Habitat,Depth,Cover,pH', ...Array.from({ length: 60 }, (_, i) => `s${i + 1},${['Pond', 'River', 'Marsh'][i % 3]},${(U() * 4).toFixed(2)},${(U() * 90).toFixed(1)},${(6 + U() * 2).toFixed(2)}`)].join('\n'), group: 'Habitat', perm: '9999', orient: 'sites' }); bioMultiPage(); msRun(); await new Promise(r => { const h = setInterval(() => { if (MS.res && !MS.busy) { clearInterval(h); r(); } }, 20); }); if (!MS.res.ind || !MS.res.constr || !MS.res.Bp) throw new Error('a part is missing'); },
+    'Matrix model, four years, 50,000 random years': () => { bioSetTab('matrixpop'); Object.assign(bioInputs, { mpText: MP_EX.herb.m, mpLimit: '20', mpN0: '' }); bioMatrixPage(); return mpRun(); },
+    'Interaction network, 30 × 40 species, 4999 random networks': () => { bioSetTab('network'); Object.assign(bioInputs, { niText: table(30, 40, (i, j) => U() < 8 / (2 + i + j) ? S.pois(6) : 0, 'Bird', 'tree'), niPerm: '4999' }); bioNetworkPage(); return niGo(); },
     'Zero-inflated models, example data': async () => { go('models'); glmZiExample(); await new Promise(r => setTimeout(r, 200)); await glmRun(); if (!GLM.res || !GLM.res.zi) throw new Error('no result'); },
   };
   const out = [];
   for (const [n, f] of Object.entries(jobs)) out.push(await page.evaluate(([n, s]) => { go('biology'); return timed(n, () => (0, eval)('(' + s + ')')()); }, [n, f.toString()]));
   console.log(out.map(r => `${r.name}: ${r.ms} ms, longest pause ${r.gap} ms`).join('\n'));
-  const err = await page.evaluate(() => [MT.res, OCC.res, NM.res, CJS.res, POP.res, FD.res].map(r => !!r)); expect(err).toEqual([true, true, true, true, true, true]);
+  const err = await page.evaluate(() => [MT.res, OCC.res, NM.res, CJS.res, POP.res, FD.res, MP.res, NI.res].map(r => !!r)); expect(err).toEqual(Array(8).fill(true));
   for (const r of out) expect(r.gap, r.name).toBeLessThan(L.longestPauseMs);
 });
 

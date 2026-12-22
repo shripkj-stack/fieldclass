@@ -60,7 +60,7 @@ test('every step of the folded functions still runs', async ({ app }) => {
   // Data: the 📈 Chart button; validation of chart cases goes to data visualisation
   await page.evaluate(() => { go('data'); currentDataset = state.datasets[0].id; datasetEditor(); });
   await expect(page.locator('[data-dvopen]')).toHaveCount(1);
-  expect(await page.evaluate(() => { const c = BRTD_REFERENCE.cases.find(c => String(c.id).startsWith('dv_')); return !!valCompute(c); })).toBe(true);
+  expect(await page.evaluate(async () => { await valReady(); const c = BRTD_REFERENCE.cases.find(c => String(c.id).startsWith('dv_')); return !!valCompute(c); })).toBe(true);
 
   // Storage information lists attached files
   await page.evaluate(async () => { const fid = tUid(); await t152FilePut(fid, new File(['%PDF'], 'a.pdf', { type: 'application/pdf' })); state.teachingMaterials.push({ id: 'r1', title: 'A', fileId: fid, topicIds: [] }); save(); go('settings'); });

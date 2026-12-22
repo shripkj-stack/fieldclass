@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.72)
+# FieldClass — User guide (version 1.73)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -150,7 +150,7 @@ FieldClass brings what a biologist needs, from data sheet to published result, i
 | | |
 |---|---|
 | 🔒 **Private by design** | Runs offline from one file, with no account and no upload. Unpublished data, student records and drafts never leave your computer. |
-| ✅ **Checked against R** | 2467 of 2467 reference values agree with R, including 229 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
+| ✅ **Checked against R** | 2591 of 2591 reference values agree with R, including 243 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
 | 🔁 **Repeatable in R** | Every analysis exports an R script that re-runs it and prints MATCH or DIFFERS for each value, so a reviewer can check your numbers. |
 | 📝 **Writes your methods** | Each result comes with a methods paragraph that names the test, its settings and the references to cite. |
 | 🧭 **Helps you choose** | The test guide asks about your design, checks the assumptions and explains why it recommends a test. |
@@ -208,6 +208,9 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 | Mark–recapture & removal ✓ | Lincoln–Petersen/Chapman, Schnabel, Schumacher–Eschmeyer, removal sampling (Carle & Strub, Zippin); Cormack–Jolly–Seber survival with U-CARE goodness-of-fit tests and ĉ; Jolly–Seber (POPAN) population size, numbers present and arrivals | Biology Toolkit |
 | Distance sampling ✓ | Density of animals from line or point transects when some are missed; three detection functions, 95% interval, total number | Biology Toolkit |
 | Repeated counts ✓ | Number of animals from repeated counts at the same sites (N-mixture models), allowing for those missed; number at each site; check of the fit | Biology Toolkit |
+| Matrix population model ✓ | Growth rate of a population with stages or ages; generation time; which survival or reproduction matters most; good and bad years; risk of falling below a number | Biology Toolkit |
+| Functional response ✓ | How the food eaten rises with the food offered: attack rate, handling time and the most an animal can eat; types I, II and III; comparison of groups | Biology Toolkit |
+| Interaction networks ✓ | How specialised and how nested the links between two groups of species are (pollinators, seed dispersers, parasites, predators), compared with chance | Biology Toolkit |
 | Occupancy & detection ✓ | Occupancy ψ and detection probability p from repeated visits, with site and visit covariates | Biology Toolkit |
 | Functional diversity ✓ | Functional richness, evenness, divergence and dispersion, Rao’s Q and average traits of communities; comparison with chance | Biology Toolkit |
 | Behaviour ✓ | Field recorder for focal observations; time budgets, bouts and comparison of groups; sequences of behaviour | Biology Toolkit |
@@ -640,6 +643,9 @@ Most tools accept pasted data (**Use example data** fills in an example and show
 | Behaviour | a recorder for the field; time budgets with the animal as the unit; bouts per hour; what follows what |
 | Repeated counts | counts of animals at each site and visit: total number, number at each site, chance of being counted |
 | Functional diversity | traits of each species and abundances at each site: how different the species of a site are in what they do |
+| Matrix population model | survival, growth and reproduction of each stage (a square matrix; one for each year if you have several) |
+| Functional response | for each trial: food offered, food eaten and, if wanted, a group |
+| Interaction networks | how often each species of one group was seen with each species of the other |
 | Occupancy & detection | presence/absence from repeated visits: occupancy ψ and detection probability p, with site and visit covariates |
 | Population | growth rates, logistic projection, length–weight relationship, cohort life tables, growing degree-days |
 | Resource selection & niche | use vs availability (Neu, Manly, Ivlev), niche breadth and overlap |
@@ -737,6 +743,32 @@ Paste two tables: the traits (one row for each species; numbers or words; unknow
 
 A site with more species fills more of the space by chance alone. **Compare with chance** deals the traits out at random among the species, 999 or 9999 times, and shows how far each site is from that. Report this value, not the richness alone, when the numbers of species differ.
 
+### Matrix population models (from version 1.73)
+
+Young and old animals, or seedlings and trees, do not survive and reproduce equally. A **matrix population model** (Caswell 2001) puts this into a square table: the stages of this year in the columns, those of next year in the rows. Each cell says how many individuals of the row one individual of the column gives after a year, by surviving, growing or reproducing.
+
+Paste the table and press **Analyse the population**. The result gives the growth rate λ (above 1 the population grows, below 1 it falls), the generation time, the proportions of the stages that the population approaches, and a projection from the numbers you have now.
+
+**What would change the growth rate most?** shows λ if each survival or reproduction were 10% higher. This helps to choose where protection would do most. For the loggerhead turtles of the example (Crouse and others 1987) it is the survival of the larger animals, not that of eggs and hatchlings.
+
+If you have a table for each of several years, paste them one below the other with an empty line between them, and start each with # and its name (# 2021). FieldClass then draws years at random, gives the growth rate in the long run, and the risk of falling below a number you choose. If you give the number of individuals followed in each stage, it adds a 95% interval for λ. The model has no limit from food or space, so read a projection as what the table implies, not as a forecast.
+
+### Functional response: how much does an animal eat? (from version 1.73)
+
+Offer an animal different amounts of food and count what it has eaten after a fixed time. The curve of food eaten against food offered is its **functional response** (Holling 1959). Paste one row for each trial, choose the columns, and give the length of a trial.
+
+Three curves are compared: **type I** has no limit, **type II** levels off because each item takes time to handle, and **type III** is S-shaped, because little is eaten when food is scarce. The result gives the attack rate, the handling time and the most that can be eaten, with 95% intervals.
+
+**Say whether food was replaced.** If it was not, the food runs down during the trial and Rogers’ equation is used; using the other equation would give a wrong attack rate. With a column of groups (temperature, sex, species) FieldClass tests whether they differ. It warns you if the largest amounts offered were too small to show a limit.
+
+### Interaction networks (from version 1.73)
+
+Which birds eat the fruit of which trees, which parasites live on which fish, which bats visit which flowers? **Interaction networks** takes a table with one group of species in the rows, the other in the columns, and in each cell how often the two were seen together (or 0 and 1).
+
+**Specialisation** (H2′, and d′ for each species; Blüthgen and others 2006) runs from 0, no choice, to 1, each species with its own partners. **Nestedness** (NODF; Almeida-Neto and others 2008) says whether the partners of species with few links are also partners of species with many links.
+
+Both depend on the size of the table, so the values alone say little. FieldClass compares them with random networks and tells you whether they differ from chance. Species seen only a few times look like specialists; do not interpret their d′.
+
 ### Occupancy with imperfect detection
 
 When each site was surveyed two or more times in a season (bird point counts, frog call surveys, camera traps, plant or insect searches), a species that was not recorded may still be present. **Occupancy & detection** estimates the true occupancy ψ and the detection probability p per visit (MacKenzie et al. 2002). Paste one row per site with 1/0 for each visit (leave a cell empty if that visit was not made); optionally a site covariate (habitat, measured once) for ψ and a visit covariate (temperature, time of day) for p. The tool fits all combinations, ranks them by AIC, and reports ψ, p, the naive occupancy and the chance of detecting the species at least once with your number of visits — if it is below about 85%, plan more visits. 
@@ -812,7 +844,7 @@ In the question exports, questions without a recorded answer are left out, and y
 
 ### Statistical validation
 
-The **Statistical Validation** page compares FieldClass with values computed in R for 514 reference cases (2467 values, all modules, including 229 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 70 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
+The **Statistical Validation** page compares FieldClass with values computed in R for 539 reference cases (2591 values, all modules, including 243 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 70 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
 
 ### Citing FieldClass
 
