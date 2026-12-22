@@ -12,7 +12,7 @@ Every method is described in one place, the method registry (section 4), and eve
 
 `fieldclass_reference.R` computes 273 reference cases with R and established packages; `fieldclass_reference.json` holds the results (R version 4.3.3 (2024-02-29), metafor 4.4.0, vegan 2.6.4, generated 2026-11-26; data visualisation cases added 2026-12-16). The same reference values are embedded in the app, so anyone can re-run the comparison offline: **Statistical Validation** page → *Run all checks*.
 
-Result for version 1.66: **all 2222 compared values agree** with R within the stated tolerances (1444 in the main cases, 778 in the 183 hard cases of section 2).
+Result for version 1.67: **all 2264 compared values agree** with R within the stated tolerances (1444 in the main cases, 820 in the 204 hard cases of section 2).
 
 | Module | Cases |
 |---|---|
@@ -70,7 +70,7 @@ The same job regenerates both reference files in R and compares them with the co
 
 ## 2. Hard cases (`fieldclass_reference_edge.R`)
 
-`fieldclass_reference_edge.R` adds 183 cases computed in R for the situations where software most often goes wrong: missing values, ties, zeros and constant data, the smallest possible samples, very unbalanced groups, singular fits and convergence failures, and confidence intervals and degrees of freedom at their limits. Some cases check that FieldClass **refuses** to give a result where R gives none, or a meaningless one (`"expect": "error"`): a t-test on constant data, a chi-square test with an empty row, Levene's test with two values per group, a GLM with complete separation, and others. The build joins the two reference files; both run in the app and in Node.
+`fieldclass_reference_edge.R` adds 204 cases computed in R for the situations where software most often goes wrong: missing values, ties, zeros and constant data, the smallest possible samples, very unbalanced groups, singular fits and convergence failures, and confidence intervals and degrees of freedom at their limits. Some cases check that FieldClass **refuses** to give a result where R gives none, or a meaningless one (`"expect": "error"`): a t-test on constant data, a chi-square test with an empty row, Levene's test with two values per group, a GLM with complete separation, and others. The build joins the two reference files; both run in the app and in Node.
 
 **Every method, every kind of hard case (v1.66).** Each of the 70 methods now has each of the eight kinds of hard case either checked by a case here or recorded in `methods.json` (`edges_not_applicable`) with the reason it does not apply — for example Wald z intervals that use no degrees of freedom, or a likelihood whose maximum lies on the boundary, where R and FieldClass both stop at arbitrary values. None is left open. The 121 cases added in 1.66 found and fixed real problems: RDA with a variable that is a combination of others gave a wrong constrained variance (such a variable is now left out as *aliased*, as vegan does); trim-and-fill failed when one study was left after trimming; and more than a dozen methods gave numbers where R gives none (a paired t-test with identical differences, Kruskal–Wallis or Friedman on identical values, McNemar with no discordant pairs, similarity or a Mantel test with an empty site, occupancy without a detection, CJS and POPAN without a recapture), which now refuse with a message. Friedman, kappa and the GLM page now leave out incomplete rows as R does.
 
@@ -102,6 +102,24 @@ the Analysis history can be traced to the validated methods and their reference 
 ## 6. Scientific validation (`plausibility.json`)
 
 20 plausibility checks, each with its condition, rationale and reference. Since 1.66 all twenty are rules in `src/js/validation/engine/1100-plausibility.js`, each with examples that must trigger it and examples that must not; `tests/plausibility.mjs` runs them and checks that a page uses each rule. A rule of kind *refusal* (a dilution that would raise the concentration) stops the calculation instead of warning.
+
+## 6b. Simulation studies (v1.67)
+
+`tests/simulations.mjs` draws data from a known truth with fixed seeds, analyses them through `fcRun` and reports Type I
+error, power, bias, 95% CI coverage and convergence for 12 methods in 22 scenarios (results in `simulations.json`, on
+each method card). Every rate has a band from theory or the literature; a band may record a known shortfall rather
+than a pass — Student's t and the classical ANOVA under unequal variances, DerSimonian–Laird and REML z intervals with
+few studies, the conservative Poisson interval for Chapman's estimator when a fifth of the population is caught — so the
+table shows how each method behaves, good or bad. CI re-runs the simulations and fails if a rate leaves its band or
+drifts from the committed value. The Wilson and Clopper–Pearson intervals for a proportion are checked by their exact
+coverage over p = 0.01 … 0.99.
+
+## 6c. Review packets and signed reviews (v1.67)
+
+`tools/review_packet.py` writes a packet for a method (`review-packets/`; the ten most-used methods are there): its card,
+every reference case with inputs and R values, its simulations, a checklist of ten items and a review form carrying the
+packet's SHA-256. A returned, signed form goes in `reviews/` and is the only way a method reaches level 5 (see
+`reviews/README.md`; `tests/test_reviews.py`). As of 1.67 no method has been reviewed; none is invented.
 
 ## 6a. Laboratory calculators and the multiple-testing safeguard (v1.66)
 

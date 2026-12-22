@@ -154,6 +154,20 @@ main p-value: its first check labelled as a p-value that is not an assumption te
 `rxSet` keeps the analysis record on the spec as a non-enumerable `_rec`. The test guide's experimental-unit question
 (`unit`: same, cluster, unsure) is decided by `fcUnitApplies` and `fcUnitNote` in the guide's engine file.
 
+### Analysis plans, simulations and reviews (v1.67)
+
+Analysis plans are `state.analysisPlans` (a kind in `FC_WORKSPACE`). The pure part is `engine/1128-analysis-plan.js`:
+`fcPlanEdit`, `fcPlanLock` (hashes `fcPlanCanon` with `fcSha256`, chained by `prevHash`), `fcPlanNewVersion`,
+`fcPlanVerify`, `fcPlanMatch` (the version locked before a record ran, for its dataset) and `fcPlanReport`; the page is
+`platform/1129-analysis-plans.js`, on the Analysis history page. `rxSet` adds the plan sentence to the methods text
+once the record exists; reopening a record's methods text recomputes it.
+
+`tests/simulations.mjs` runs the simulation studies through `fcRun` with seeded generators; `--write` regenerates
+`validation/simulations.json`, and without it the run must reproduce the file (within 0.005) and stay inside every band.
+`tools/methods.py` puts the tables on the cards and in the app. Review packets come from `tools/review_packet.py`
+(`--check` in CI); `tools/methods.py` sets each method's review status from the signed forms in `validation/reviews/`
+(`load_reviews`, `apply_reviews`; tested by `tests/test_reviews.py`), never from `methods.json`.
+
 ### Hard cases without the R package (v1.66)
 
 The machine that writes `fieldclass_reference_edge.json` may lack a CRAN package. Then write the case from the
@@ -236,7 +250,7 @@ request, as three jobs — source checks and validation, the feature tests in Ch
 Firefox and WebKit (Safari's engine); the feature tests' reports (with a screenshot and a trace of any failure) are kept
 as downloads on the workflow run.
 
-- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`, `tests/review.mjs`, `tests/engine_contract.mjs`, `analysis_records.mjs`, `workspace_parts.mjs`, `analysis_log.mjs`, and from 1.66 `multiple_testing.mjs`, `design_prompts.mjs`, `lab_calculators.mjs`) checks the source
+- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`, `tests/review.mjs`, `tests/engine_contract.mjs`, `analysis_records.mjs`, `workspace_parts.mjs`, `analysis_log.mjs`, from 1.66 `multiple_testing.mjs`, `design_prompts.mjs`, `lab_calculators.mjs`, and from 1.67 `analysis_plan.mjs`, `simulations.mjs`, `test_reviews.py` and `review_packet.py --check`) checks the source
   rules — one definition per function, separate engines, colour tokens, third-party records, one way into each method
   on the engine contract — runs the R validation in Node from the engine files alone (main and hard cases), runs the
   plausibility rules on their examples, checks the review-reproducibility calculations, and runs every method on the
@@ -273,6 +287,8 @@ as downloads on the workflow run.
 | `analysis-history.spec.mjs` | an analysis is kept with its methods, data, dataset version and R script; a change to the data is shown, the data as used can be opened again, and the history survives a reload; the log shows deletions, finds changes made outside FieldClass and checks an earlier export |
 | `result-status.spec.mjs` | under a result, the status of each method it ran (level, green only from 4) links to the method card; several tests on one dataset version bring the multiple-testing note, adjusted p-values and a methods-text sentence; the test guide asks for the experimental unit and warns of pseudoreplication |
 | `lab-calculators.spec.mjs` | percentage solutions, buffer recipe and dissolved-oxygen saturation give hand-checked answers; a dilution above the stock and a temperature outside 0–40 °C are refused |
+| `analysis-plan.spec.mjs` | a plan is written, locked and versioned with a reason; results on its dataset are marked exploratory, then planned, in the page and the methods text; a change to a locked version is detected |
+| `proportions.spec.mjs` | two categories get a Wilson interval by default with Clopper–Pearson for comparison; choosing Clopper–Pearson changes the result and the R script |
 | `engine-contract.spec.mjs` | the Statistics Lab page, its R script and the R validation reach a method through the same `fcRun` call; the method registry marks exactly the methods on the contract |
 | `review.spec.mjs` | review reproducibility: provenance of imports, likely duplicates and PRISMA counts, the change log, conflict resolution, versioned extraction, risk of bias, GRADE, the reproducibility package (checksums, restore) and HTML injection on every tab |
 | `examples.spec.mjs` | every *Use example* gives its frozen result (`tests/golden/examples.json`, Chromium only); with `FC_RSCRIPTS=<folder>` it also saves every R script offered |

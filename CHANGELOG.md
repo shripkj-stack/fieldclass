@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.67 — 2026-12-22
+**Locked analysis plans, a Wilson interval for proportions, simulation studies, review packets and a wider test guide.** Every frozen example result is unchanged; the R reference values rise from 2222 to **2264 (477 cases)**, all agreeing.
+
+**For users**
+- **Locked analysis plans** (Analysis history). Write down the analyses you plan, with the significance level and aim, and lock the plan before analysing the data. A locked version gets the date and a SHA-256 fingerprint (to copy into a protocol or registration); it cannot be edited, and a change needs a new, dated version with a reason. Every result on those data is marked **planned** or **exploratory**, its methods text says so, and the plan shows what was run, what was planned but not run, and what was exploratory. Editing a locked version afterwards is detected.
+- **Wilson score interval for a proportion**, now the default for two categories in the goodness-of-fit card (as R's `prop.test(correct = FALSE)`), with Wilson with continuity correction and Clopper–Pearson exact available. The R script and the methods text follow the choice.
+- **Wider test guide for models.** It asks what explains the outcome (one factor, factorial, factor and covariate, measured predictors), whether counts were made with the same effort, whether treatments were in blocks, and whether observations were close in space or time. The recommendation covers interactions, ANCOVA and equal slopes, offsets and blocks, and says plainly that FieldClass does not model spatial or temporal autocorrelation yet, with how to check for it and the R code to model it.
+- **Simulation tables on the method cards** (Validation → method registry): how 12 methods behave over many simulated datasets.
+
+**For validation**
+- **Simulation studies** (`tests/simulations.mjs`, `validation/simulations.json`): 22 scenarios for 12 methods — t-tests, ANOVA and Welch ANOVA, Mann–Whitney, Kruskal–Wallis, Pearson correlation, chi-square, Poisson and negative binomial GLMs, random-effects and multilevel meta-analysis, Chapman's estimator and the proportion intervals — with Type I error, power, bias, coverage and convergence against bands from theory and the literature, run in CI. Known shortfalls are shown as such (Student's t and the classical ANOVA with unequal variances; DL and REML z intervals with five studies; the conservative Poisson interval for Chapman's estimator when much of the population is caught).
+- **Review packets** for the ten most-used methods (`validation/review-packets/`, `tools/review_packet.py`) with a checklist and a review form carrying the packet's SHA-256. Signed reviews go in `validation/reviews/` and are the only way to level 5; none has been received yet, and none is invented.
+- 21 R cases for the proportion intervals (including 0 of n, n of n and n = 1); 7 new design scenarios (30 in all); new checks `tests/analysis_plan.mjs`, `tests/test_reviews.py`, `tests/features/analysis-plan.spec.mjs`, `tests/features/proportions.spec.mjs`; the design-scenario test now reads the recommendation exactly as the page shows it. 62 browser tests.
+
 ## 1.66 — 2026-12-20
 **How far each method is checked, hard cases complete, and safeguards against misleading results.** Every result now shows how far its method has been checked; every method has each kind of hard case checked against R or shown not to apply; and FieldClass warns when many tests are run on one dataset or when measurements from one unit are treated as independent. Every frozen example result is unchanged; the R reference values rise from 1705 to 2222 (456 cases), all agreeing.
 
