@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.67)
+# FieldClass — User guide (version 1.68)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -48,7 +48,7 @@ The sidebar on the left opens each module, grouped in the order of a study, each
 | Module | Use it for |
 |---|---|
 | Home Dashboard | Overview, tasks and deadlines, quick access |
-| Research Hub | Projects, literature, screening, evidence extraction, manuscripts, PRISMA 2020 diagram, review reproducibility |
+| Research Hub | Projects, literature, screening, evidence extraction, manuscripts with linked results, project workflow, PRISMA 2020 diagram and checklist, review reproducibility |
 | Data Laboratory | Design data sheets (Excel with drop-downs and checks), datasets: enter, validate, import, export, archive |
 | Data Quality & Excel | Excel import/export, data dictionary, cleaning with undo, outliers, validation rules |
 | Statistics Lab | Test-choice guide, tests, mixed models, publication-quality group charts |
@@ -469,6 +469,26 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 
 
 
+### 🧭 Project workflow (from version 1.68)
+
+**Research Hub → Project workflow** has one page for each study, in five steps: **Question** (aim, hypotheses, design, experimental unit, registered protocol, analysis plan), **Data or evidence**, **Analysis**, **Result** and **Report**. Each step shows what it holds, whether it is in place, and what to do next. It also says when something needs a look, for example an analysis run on data that have changed since.
+
+Link the datasets, and analyses of those datasets appear by themselves. With **Make active**, every analysis you run is added to the project. Mark the analyses that answer your question with ☆; they are listed under *Result*. A review project (tick the box in **Edit**) also shows the searches, screening, extraction and effect sizes kept in this workspace. Linked courses show their path from syllabus to question bank, papers, quizzes and quiz results.
+
+### 🔗 Manuscripts with linked results (from version 1.68)
+
+Under every analysis, **→ Manuscript** inserts the result into a manuscript as a sentence, a table or the figure shown with it. The inserted result stays linked to its analysis. The manuscript tells you when:
+
+- the analysis was run again and gave **different numbers**: see both and choose **Take the new numbers**, or **Keep these** if the later run was a different analysis (another variable, say);
+- the **dataset has changed** since the analysis;
+- the analysis was **deleted**, so its numbers can no longer be checked.
+
+Write the text parts on the same page, and save the manuscript as Word or Markdown. FieldClass asks first if a linked result needs a look. Figures are saved beside the Word file as SVG, to place where the text says. For analyses on data typed into a page, a new run is not compared with the old one, because FieldClass cannot tell whether it is the same analysis.
+
+### 📄 Quarto report (from version 1.68)
+
+**⤓ Quarto report** on the project page saves a folder with `report.qmd`, the data with their dictionary, the references and the figures. Rendered with [Quarto](https://quarto.org) and R, it repeats every analysis of the project in R, prints MATCH or DIFFERS for each value, and gives one HTML or Word report with the question, the data, the analyses, the methods and your manuscript text. An analysis whose inputs were too large to keep is listed without its script.
+
 ## 10. Teaching Studio
 
 *Syllabus manager, lecture planner, study materials, presentations, diagrams and infographics, resource library, schedule, question bank, exam papers and student quizzes.* 
@@ -689,6 +709,23 @@ When the data came from a Data Laboratory dataset — through the dataset settin
 **Interval for a proportion (from version 1.67).** With two categories, the goodness-of-fit card gives the exact binomial test and a 95% interval for the proportion: the **Wilson score interval** by default, which stays close to 95% coverage even in small samples (Newcombe 1998); **Clopper–Pearson exact**, which never covers less than 95% and so is wider; or Wilson with continuity correction. The R script and the methods text follow your choice.
 
 **🔗 A history you can vouch for (from version 1.65).** Beside the history, FieldClass keeps a log: an entry for every record added, updated, deleted or brought in from a backup, each sealed with a SHA-256 fingerprint of the record and of the entry before it. Deleting a record is allowed, but it is logged. If a record or the log is changed outside FieldClass — for example in a backup file edited by hand — the history page says **The history was changed outside FieldClass** and lists what does not match; otherwise it shows **History intact** with the log's fingerprint. An exported history (JSON) carries that fingerprint: **Check an earlier export…** confirms that everything recorded then is still here and every change since is logged — useful for a supervisor who keeps the export a student sent earlier.
+
+### 🔄 Files for other programs (from version 1.68)
+
+All of these are made and read on your computer; nothing is uploaded.
+
+| For | Where | What it is |
+|---|---|---|
+| Sharing a dataset | Data Laboratory → open the dataset → **📦 Data Package**; **📦 Import Data Package** reads one back | CSV and `datapackage.json` with the data dictionary, units and allowed values (Frictionless Data Package) |
+| Species records for GBIF | open the dataset → **🌍 Darwin Core (GBIF)** | Darwin Core Archive with EML metadata. Match your variables to the terms; the dialog lists what GBIF would not accept. Publishing needs a registered GBIF publisher |
+| Zotero, Pandoc, Quarto | Research Hub → Literature Library → **Export CSL-JSON**, and Import | references as CSL-JSON |
+| Moodle | Teaching Studio → Question bank → **Moodle XML** | the selected questions, or all, with key, marks, picture, tags and categories |
+| Canvas, Blackboard, TAO | Question bank → **QTI 2.1** | the same questions as an IMS QTI 2.1 package |
+| A journal's PRISMA form | Review reproducibility → PRISMA audit trail → **PRISMA 2020 checklist** | the 27 items with what your records already say; add the page of each, save as Word or CSV |
+| Repositories | **⤓ Reproducibility package** | now also has `ro-crate-metadata.json` (RO-Crate 1.1), the checklist and CSL-JSON references |
+| Your own scripts | Settings & Backup → **JSON Schema of a backup** | what every kind of record in a backup file holds |
+
+In the question exports, questions without a recorded answer are left out, and you are told which.
 
 ### Statistical validation
 

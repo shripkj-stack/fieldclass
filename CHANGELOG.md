@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.68 — 2026-12-22
+**One page for each study, results linked into manuscripts, and files that other programs read.** No statistical method or result changes; all 2264 R reference values agree.
+
+**For users**
+- **Project workflow** (Research Hub). One page for each study: question, data or evidence, analysis, result, report — what each step holds, whether it is in place, what to do next, and what needs a look because the data have changed. With *Make active*, new analyses are added to the project. Projects have new fields: aim, hypotheses, design, experimental unit, registered protocol. A recent-work list; linked courses show their path from syllabus to quiz results.
+- **Manuscripts with linked results.** *→ Manuscript* under any analysis, in the Analysis history and on the project page inserts a sentence, a table or the figure. The manuscript says when a re-run gave different numbers (take the new ones or keep these), when the dataset has changed, and when the analysis was deleted. Text parts; saved as Word or Markdown.
+- **Quarto report** of a project: `report.qmd` with the data, references and figures, which repeats every analysis in R and compares the values.
+- **Files for other programs**, all made offline: Frictionless Data Package (in and out), Darwin Core Archive with EML for GBIF (says what GBIF would not accept), CSL-JSON (in and out), Moodle XML and QTI 2.1 for the question bank, a PRISMA 2020 checklist filled from the review records (Word, CSV), RO-Crate metadata in the reproducibility package, and a JSON Schema of the backup file.
+- **Workspace search** also finds analyses and analysis plans.
+
+**Fixed**
+- **Sentences that did not reach the methods text.** In 1.66 and 1.67, *Add Holm / Benjamini–Hochberg to the methods text* changed nothing visible. In 1.67, the sentence saying that an analysis was planned or exploratory was missing from the methods text and the R script; the label under the result was right. From 1.64, the *📝 Methods* button was missing from the Analysis history. No calculated value was affected. **If you copied a methods paragraph from 1.66 or 1.67 and relied on one of these sentences, copy it again**; analyses kept in the history give the full text now. The tests had checked an internal field; they now read the dialog, the script and the history.
+- The *Edit* and *Delete* buttons of the sample project did nothing.
+
+**For the code and testing**
+- `engine/1130-interoperability.js`, `engine/1131-project-workflow.js`, pages `1132`, `1133`; `tools/schema.mjs` writes `docs/schema/fieldclass-workspace.schema.json` (checked in CI).
+- The exports are checked in CI by other people's software and the official schemas: frictionless, python-dwca-reader, the TDWG and GBIF EML schemas, the 1EdTech QTI 2.1 and content-packaging schemas, ro-crate-py, jsonschema and Pandoc (`tests/interop_external.py`).
+- New checks `tests/interop.mjs`, `tests/project_workflow.mjs`, `tests/features/project-workflow.spec.mjs`, `methods-text.spec.mjs`; the source rules now also refuse a second top-level constant of the same name. 71 browser tests.
+- A workspace of 10,000 references (16 MB) saves in about 0.15 seconds on the test machine.
+
+**Not in this version** (planned for it, moved on): removing inline event handlers and `unsafe-eval` from the page, and one page layout for every analysis. Both mean rewriting nearly every page.
+
 ## 1.67 — 2026-12-22
 **Locked analysis plans, a Wilson interval for proportions, simulation studies, review packets and a wider test guide.** Every frozen example result is unchanged; the R reference values rise from 2222 to **2264 (477 cases)**, all agreeing.
 

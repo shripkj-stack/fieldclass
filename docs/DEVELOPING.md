@@ -168,6 +168,22 @@ once the record exists; reopening a record's methods text recomputes it.
 (`--check` in CI); `tools/methods.py` sets each method's review status from the signed forms in `validation/reviews/`
 (`load_reviews`, `apply_reviews`; tested by `tests/test_reviews.py`), never from `methods.json`.
 
+### Project workflow and exchange files (v1.68)
+
+`engine/1131-project-workflow.js` holds the pure part of the workflow: `pwHolds` (what belongs to a project), `pwSteps`,
+`pwRecent`, `pwBlock` / `pwBlockState` (a result in a manuscript and whether it still agrees with the history),
+`prismaChecklist` / `prismaFacts` and `pwQuarto`. The page is `platform/1133-project-workflow.js`. Links are kept in
+`project.links`, never on analysis records: those are fingerprinted in the analysis log. A result block compares itself
+with later records of the same kind, title, methods, labels and dataset; analyses of typed data are compared only with
+their own record.
+
+`engine/1130-interoperability.js` writes and reads the exchange formats as text (`[name, text]` files); buttons, dialogs
+and zipping are in `platform/1132-exchange-files.js`. New buttons use `data-fcx="action"` with a handler in `FCX`, not an
+inline `onclick`; use this for all new buttons, so that inline handlers can be removed later. After a change to a format:
+`node tests/interop.mjs --write /tmp/io && sh tests/interop_schemas.sh /tmp/xsd && python3 tests/interop_external.py
+/tmp/io /tmp/xsd`. When a kind of record gains a field worth documenting, add it to `FC_WS_FIELDS` and run
+`node tools/schema.mjs`; run it at every version change too.
+
 ### Hard cases without the R package (v1.66)
 
 The machine that writes `fieldclass_reference_edge.json` may lack a CRAN package. Then write the case from the
@@ -250,7 +266,7 @@ request, as three jobs — source checks and validation, the feature tests in Ch
 Firefox and WebKit (Safari's engine); the feature tests' reports (with a screenshot and a trace of any failure) are kept
 as downloads on the workflow run.
 
-- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`, `tests/review.mjs`, `tests/engine_contract.mjs`, `analysis_records.mjs`, `workspace_parts.mjs`, `analysis_log.mjs`, from 1.66 `multiple_testing.mjs`, `design_prompts.mjs`, `lab_calculators.mjs`, and from 1.67 `analysis_plan.mjs`, `simulations.mjs`, `test_reviews.py` and `review_packet.py --check`) checks the source
+- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`, `tests/review.mjs`, `tests/engine_contract.mjs`, `analysis_records.mjs`, `workspace_parts.mjs`, `analysis_log.mjs`, from 1.66 `multiple_testing.mjs`, `design_prompts.mjs`, `lab_calculators.mjs`, and from 1.67 `analysis_plan.mjs`, `simulations.mjs`, `test_reviews.py` and `review_packet.py --check`, and from 1.68 `interop.mjs`, `project_workflow.mjs` and `tools/schema.mjs --check`) checks the source
   rules — one definition per function, separate engines, colour tokens, third-party records, one way into each method
   on the engine contract — runs the R validation in Node from the engine files alone (main and hard cases), runs the
   plausibility rules on their examples, checks the review-reproducibility calculations, and runs every method on the
@@ -288,6 +304,8 @@ as downloads on the workflow run.
 | `result-status.spec.mjs` | under a result, the status of each method it ran (level, green only from 4) links to the method card; several tests on one dataset version bring the multiple-testing note, adjusted p-values and a methods-text sentence; the test guide asks for the experimental unit and warns of pseudoreplication |
 | `lab-calculators.spec.mjs` | percentage solutions, buffer recipe and dissolved-oxygen saturation give hand-checked answers; a dilution above the stock and a temperature outside 0–40 °C are refused |
 | `analysis-plan.spec.mjs` | a plan is written, locked and versioned with a reason; results on its dataset are marked exploratory, then planned, in the page and the methods text; a change to a locked version is detected |
+| `project-workflow.spec.mjs` | the five steps and their warnings; a result inserted into a manuscript is flagged when a later run differs; figures; Data Package out and in; the Darwin Core dialog; CSL-JSON, Moodle, QTI, checklist, RO-Crate and schema downloads; search |
+| `methods-text.spec.mjs` | the multiple-testing and planned/exploratory sentences appear in the methods dialog, the R script and the history |
 | `proportions.spec.mjs` | two categories get a Wilson interval by default with Clopper–Pearson for comparison; choosing Clopper–Pearson changes the result and the R script |
 | `engine-contract.spec.mjs` | the Statistics Lab page, its R script and the R validation reach a method through the same `fcRun` call; the method registry marks exactly the methods on the contract |
 | `review.spec.mjs` | review reproducibility: provenance of imports, likely duplicates and PRISMA counts, the change log, conflict resolution, versioned extraction, risk of bias, GRADE, the reproducibility package (checksums, restore) and HTML injection on every tab |

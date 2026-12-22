@@ -1,0 +1,1362 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/shripkj-stack/fieldclass/blob/main/docs/schema/fieldclass-workspace.schema.json",
+  "title": "FieldClass workspace backup",
+  "description": "The file made by FieldClass 1.68 under Settings & Backup (without a password). “state” holds every kind of record. Fields not listed here may be present: programs should keep what they do not know.",
+  "type": "object",
+  "required": [
+    "app",
+    "version",
+    "state"
+  ],
+  "properties": {
+    "app": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "exported": {
+      "type": "string"
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "projects": {
+          "description": "Projects",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/projects"
+          }
+        },
+        "literature": {
+          "description": "Literature records",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/literature"
+          }
+        },
+        "screening": {
+          "description": "Screening records",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/screening"
+          }
+        },
+        "extractions": {
+          "description": "Extraction records",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/extractions"
+          }
+        },
+        "manuscripts": {
+          "description": "Manuscripts",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/manuscripts"
+          }
+        },
+        "tasks": {
+          "description": "Tasks",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tasks"
+          }
+        },
+        "activeProject": {
+          "description": "Active project",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prisma": {
+          "description": "PRISMA flow counts",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "screenHL": {
+          "description": "Screening highlights",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "screenDual": {
+          "description": "Two-reviewer screening",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "searchStrategies": {
+          "description": "Search strategies",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/searchStrategies"
+          }
+        },
+        "importBatches": {
+          "description": "Imported reference files",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/importBatches"
+          }
+        },
+        "reviewLog": {
+          "description": "Review change log",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reviewLog"
+          }
+        },
+        "extractionVersions": {
+          "description": "Earlier versions of extraction records",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/extractionVersions"
+          }
+        },
+        "robAssessments": {
+          "description": "Risk-of-bias assessments",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/robAssessments"
+          }
+        },
+        "gradeAssessments": {
+          "description": "Certainty (GRADE) ratings",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/gradeAssessments"
+          }
+        },
+        "reviewCfg": {
+          "description": "Review settings",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "metaStudies": {
+          "description": "Meta-analysis effects",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/metaStudies"
+          }
+        },
+        "metaHistory": {
+          "description": "Saved meta-analyses",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/metaHistory"
+          }
+        },
+        "metaAnalysis": {
+          "description": "Last meta-analysis",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "metaAnalysisProject": {
+          "description": "Meta-analysis project",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metaML": {
+          "description": "Multilevel model settings",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "metaRegCfg": {
+          "description": "Meta-regression settings",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "forestOpts": {
+          "description": "Forest plot settings",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "datasets": {
+          "description": "Datasets",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/datasets"
+          }
+        },
+        "dataQualityLogs": {
+          "description": "Data-quality logs",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dataQualityLogs"
+          }
+        },
+        "dataValidationRules": {
+          "description": "Data validation rules",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dataValidationRules"
+          }
+        },
+        "auditLog": {
+          "description": "Audit log",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/auditLog"
+          }
+        },
+        "datasetVersions": {
+          "description": "Dataset versions",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/datasetVersions"
+          }
+        },
+        "sheetDesigner": {
+          "description": "Data sheet designer",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "testGuide": {
+          "description": "Test guide answers",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "mixedCfg": {
+          "description": "Mixed model settings",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "groupChart": {
+          "description": "Group chart settings",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "multiSite": {
+          "description": "Many-sites settings",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "analyses": {
+          "description": "Analysis history",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/analyses"
+          }
+        },
+        "analysisLog": {
+          "description": "Analysis log (tamper-evident)",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "analysisPlans": {
+          "description": "Analysis plans",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/analysisPlans"
+          }
+        },
+        "dvCfg": {
+          "description": "Data visualisation settings",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "questions": {
+          "description": "Question bank",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/questions"
+          }
+        },
+        "courses": {
+          "description": "Courses",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/courses"
+          }
+        },
+        "courseTopics": {
+          "description": "Syllabus topics",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/courseTopics"
+          }
+        },
+        "programmes": {
+          "description": "Programmes",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/programmes"
+          }
+        },
+        "syllabusVersions": {
+          "description": "Syllabus versions",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/syllabusVersions"
+          }
+        },
+        "lectures": {
+          "description": "Lectures",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lectures"
+          }
+        },
+        "teachingMaterials": {
+          "description": "Teaching resources",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/teachingMaterials"
+          }
+        },
+        "teachingSchedule": {
+          "description": "Classes",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/teachingSchedule"
+          }
+        },
+        "assignments": {
+          "description": "Assignments",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/assignments"
+          }
+        },
+        "studyMaterials": {
+          "description": "Study materials",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/studyMaterials"
+          }
+        },
+        "decks": {
+          "description": "Presentations",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/decks"
+          }
+        },
+        "graphics": {
+          "description": "Diagrams",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/graphics"
+          }
+        },
+        "paperDrafts": {
+          "description": "Saved exam papers",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/paperDrafts"
+          }
+        },
+        "paperLog": {
+          "description": "Question usage history",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/paperLog"
+          }
+        },
+        "quizzes": {
+          "description": "Quizzes",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/quizzes"
+          }
+        },
+        "quizResults": {
+          "description": "Quiz results",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/quizResults"
+          }
+        },
+        "examWorking": {
+          "description": "Exam paper being written",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "coverageCfg": {
+          "description": "Syllabus coverage settings",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "lecUI": {
+          "description": "Lecture planner view",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "questionPromptCfg": {
+          "description": "AI question prompt settings",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "profile": {
+          "description": "Your profile",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "trash": {
+          "description": "Recently deleted",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trash"
+          }
+        },
+        "welcomeDone": {
+          "description": "Welcome card hidden",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "appVersion": {
+          "description": "FieldClass version",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "_savedAt": {
+          "description": "Last saved",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "projects": {
+      "type": "object",
+      "description": "One record of “Projects”.",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "aim": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hypotheses": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "design": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "registration": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "links": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "additionalProperties": true
+    },
+    "literature": {
+      "type": "object",
+      "description": "One record of “Literature records”.",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "year": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "journal": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "abstract": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "keywords": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tags": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "project": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prov": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "additionalProperties": true
+    },
+    "screening": {
+      "type": "object",
+      "description": "One record of “Screening records”.",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "litId": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "referenceTitle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "extractions": {
+      "type": "object",
+      "description": "One record of “Extraction records”.",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "study": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "species": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "design": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "habitat": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "methods": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "findings": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limitations": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "manuscripts": {
+      "type": "object",
+      "description": "One record of “Manuscripts”.",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "journal": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deadline": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "blocks": {
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "additionalProperties": true
+    },
+    "tasks": {
+      "type": "object",
+      "description": "One record of “Tasks”.",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "due": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "priority": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "area": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "done": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "searchStrategies": {
+      "type": "object",
+      "description": "One record of “Search strategies”.",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "database": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "query": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "importBatches": {
+      "type": "object",
+      "description": "One record of “Imported reference files”.",
+      "additionalProperties": true
+    },
+    "reviewLog": {
+      "type": "object",
+      "description": "One record of “Review change log”.",
+      "additionalProperties": true
+    },
+    "extractionVersions": {
+      "type": "object",
+      "description": "One record of “Earlier versions of extraction records”.",
+      "additionalProperties": true
+    },
+    "robAssessments": {
+      "type": "object",
+      "description": "One record of “Risk-of-bias assessments”.",
+      "additionalProperties": true
+    },
+    "gradeAssessments": {
+      "type": "object",
+      "description": "One record of “Certainty (GRADE) ratings”.",
+      "additionalProperties": true
+    },
+    "metaStudies": {
+      "type": "object",
+      "description": "One record of “Meta-analysis effects”.",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "study": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "measure": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "yi": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "vi": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "mods": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "raw": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "yi",
+        "vi"
+      ],
+      "additionalProperties": true
+    },
+    "metaHistory": {
+      "type": "object",
+      "description": "One record of “Saved meta-analyses”.",
+      "additionalProperties": true
+    },
+    "datasets": {
+      "type": "object",
+      "description": "One record of “Datasets”.",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "columns": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "rows": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "schema": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "meta": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "columns",
+        "rows"
+      ],
+      "additionalProperties": true
+    },
+    "dataQualityLogs": {
+      "type": "object",
+      "description": "One record of “Data-quality logs”.",
+      "additionalProperties": true
+    },
+    "dataValidationRules": {
+      "type": "object",
+      "description": "One record of “Data validation rules”.",
+      "additionalProperties": true
+    },
+    "auditLog": {
+      "type": "object",
+      "description": "One record of “Audit log”.",
+      "additionalProperties": true
+    },
+    "datasetVersions": {
+      "type": "object",
+      "description": "One record of “Dataset versions”.",
+      "properties": {
+        "ds": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "v": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "at": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rows": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cols": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "analyses": {
+      "type": "object",
+      "description": "One record of “Analysis history”.",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "at": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "methods": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "results": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "methodsText": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "app": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "at",
+        "kind",
+        "methods"
+      ],
+      "additionalProperties": true
+    },
+    "analysisPlans": {
+      "type": "object",
+      "description": "One record of “Analysis plans”.",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ds": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "versions": {
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "versions"
+      ],
+      "additionalProperties": true
+    },
+    "questions": {
+      "type": "object",
+      "description": "One record of “Question bank”.",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "question": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "topic": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "marks": {
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "difficulty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bloom": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "options": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "correct": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "answer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "question"
+      ],
+      "additionalProperties": true
+    },
+    "courses": {
+      "type": "object",
+      "description": "One record of “Courses”.",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "courseTopics": {
+      "type": "object",
+      "description": "One record of “Syllabus topics”.",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "courseId": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "topic": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "programmes": {
+      "type": "object",
+      "description": "One record of “Programmes”.",
+      "additionalProperties": true
+    },
+    "syllabusVersions": {
+      "type": "object",
+      "description": "One record of “Syllabus versions”.",
+      "additionalProperties": true
+    },
+    "lectures": {
+      "type": "object",
+      "description": "One record of “Lectures”.",
+      "additionalProperties": true
+    },
+    "teachingMaterials": {
+      "type": "object",
+      "description": "One record of “Teaching resources”.",
+      "additionalProperties": true
+    },
+    "teachingSchedule": {
+      "type": "object",
+      "description": "One record of “Classes”.",
+      "additionalProperties": true
+    },
+    "assignments": {
+      "type": "object",
+      "description": "One record of “Assignments”.",
+      "additionalProperties": true
+    },
+    "studyMaterials": {
+      "type": "object",
+      "description": "One record of “Study materials”.",
+      "additionalProperties": true
+    },
+    "decks": {
+      "type": "object",
+      "description": "One record of “Presentations”.",
+      "additionalProperties": true
+    },
+    "graphics": {
+      "type": "object",
+      "description": "One record of “Diagrams”.",
+      "additionalProperties": true
+    },
+    "paperDrafts": {
+      "type": "object",
+      "description": "One record of “Saved exam papers”.",
+      "additionalProperties": true
+    },
+    "paperLog": {
+      "type": "object",
+      "description": "One record of “Question usage history”.",
+      "additionalProperties": true
+    },
+    "quizzes": {
+      "type": "object",
+      "description": "One record of “Quizzes”.",
+      "additionalProperties": true
+    },
+    "quizResults": {
+      "type": "object",
+      "description": "One record of “Quiz results”.",
+      "additionalProperties": true
+    },
+    "trash": {
+      "type": "object",
+      "description": "One record of “Recently deleted”.",
+      "additionalProperties": true
+    }
+  }
+}

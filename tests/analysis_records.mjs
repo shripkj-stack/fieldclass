@@ -36,7 +36,7 @@ t('dataset versions', () => {
   r = step(big, 30); assert.equal(r.entry.snap, undefined, 'a dataset larger than 2 MB keeps its fingerprint only');
 });
 t('analysis records', () => {
-  const spec = { title: 'Welch t-test', kind: 'ttest', checks: [['t', 'r$statistic', 2.5], ['p', 'r$p.value', 0.03], ['note', 'x', 'text']], methods: { t: 'A Welch t-test was used.' } };
+  const spec = { title: 'Welch t-test', kind: 'ttest', checks: [['t', 'r$statistic', 2.5], ['p', 'r$p.value', 0.03], ['note', 'x', 'text']], methods: { text: 'A Welch t-test was used.' } };
   const data = { ds: 7, name: 'Eggs 7', v: 2, hash: 'h2', how: 'loaded' };
   const rec = run('fcAnalysisMake({id:"a1",at:1,kind:"ttest",spec,methods:["t-test-two-sample","descriptive","descriptive"],data})', { spec, data });
   assert.deepEqual(rec.methods, ['t-test-two-sample', 'descriptive']);

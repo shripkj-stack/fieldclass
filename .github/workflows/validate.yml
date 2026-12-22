@@ -25,6 +25,13 @@ jobs:
       - name: "Source rules: one definition per function, separate engines, colour tokens, third-party records; R validation in Node"
         working-directory: tests
         run: npm run checks
+      - name: "Exports read by other software and checked against the official schemas"
+        run: |
+          sudo apt-get install -y -qq pandoc
+          python3 -m pip install -q --break-system-packages frictionless==5.21.0 python-dwca-reader==0.17.1 rocrate==0.17.0 jsonschema==4.26.0 lxml==6.2.1
+          node tests/interop.mjs --write /tmp/io
+          sh tests/interop_schemas.sh /tmp/xsd
+          python3 tests/interop_external.py /tmp/io /tmp/xsd
       - name: R validation and page check in the browser
         working-directory: tests
         run: npm run validate
