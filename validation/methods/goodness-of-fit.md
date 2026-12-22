@@ -70,6 +70,22 @@ X² = Σ(O − E)²/E on k − 1 df against expected proportions; binomial test 
 - `fit-large`: Counts in 4 categories against expected ratios, all expected counts ≥ 5 → **Chi-square goodness-of-fit test**. Goodness of fit with adequate expected counts.
 - `fit-two-small`: Counts in 2 categories with an expected count below 5 → **Exact binomial test**. Two categories with small counts: the exact binomial test.
 
+## Simulation studies
+
+Data drawn from a known truth with a fixed seed and analysed through `fcRun` (`tests/simulations.mjs`; results in `validation/simulations.json`, checked in CI).
+
+| Scenario | Runs | Rate | Value | Band | |
+|---|---|---|---|---|---|
+| Wilson score 95% interval for a proportion, n = 10: exact coverage over p = 0.01 … 0.99 | exact | Mean coverage over p | 0.955 | 0.935–0.965 | ✅ |
+| Wilson score 95% interval for a proportion, n = 30: exact coverage over p = 0.01 … 0.99 | exact | Mean coverage over p | 0.952 | 0.94–0.96 | ✅ |
+| Clopper–Pearson 95% interval for a proportion, n = 10: exact coverage over p = 0.01 … 0.99 | exact | Minimum coverage over p | 0.962 | 0.95–1 | ✅ |
+| Clopper–Pearson 95% interval for a proportion, n = 30: exact coverage over p = 0.01 … 0.99 | exact | Minimum coverage over p | 0.954 | 0.95–1 | ✅ |
+
+- *Wilson score 95% interval for a proportion, n = 10: exact coverage over p = 0.01 … 0.99:* Wilson’s mean coverage over p is close to 95% (Newcombe 1998; Brown, Cai & DasGupta 2001); its minimum can dip, near p = 0 or 1.
+- *Wilson score 95% interval for a proportion, n = 30: exact coverage over p = 0.01 … 0.99:* As above.
+- *Clopper–Pearson 95% interval for a proportion, n = 10: exact coverage over p = 0.01 … 0.99:* Clopper–Pearson never covers less than 95% (by construction), so it is wider (Newcombe 1998).
+- *Clopper–Pearson 95% interval for a proportion, n = 30: exact coverage over p = 0.01 … 0.99:* As above.
+
 ## Scientific validation (plausibility checks)
 
 None yet.

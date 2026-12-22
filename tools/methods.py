@@ -79,6 +79,9 @@ def analyse(reg, cases, scen, plaus, fns):
             if not ids and not na and op is None: problems.append(f'{tag}: edge kind {k} has no case and is not declared not applicable or open')
             cov[k] = ('covered', ids) if ids else ('n/a', na) if na else ('open', op)
         m['_cov'] = cov
+    for x in SIMS:
+        if x['method'] not in {m['id'] for m in reg['methods']}: problems.append(f"simulation {x['id']}: unknown method {x['method']}")
+        elif not x['pass']: problems.append(f"simulation {x['id']}: outside its band")
     # v1.66: the status ladder. A level counts only if every level below it is reached too.
     for m in reg['methods']:
         prs = [rids[r] for r in (m.get('plausibility') or []) if r in rids]
@@ -101,6 +104,18 @@ def analyse(reg, cases, scen, plaus, fns):
 SYM = {'covered': '✅', 'n/a': '—', 'open': '⬜'}
 LEVELS = ['Not yet implemented', 'Implemented', 'Benchmarked', 'Hard cases complete', 'Design checked', 'Independently reviewed']
 def level_line(m): return f"**Status:** level {m['_level']} of 5 — {LEVELS[m['_level']]}" + (f" (next: {m['_next']})" if m['_next'] else '') + '.  '
+SIMS = json.load(open(P('validation/simulations.json'), encoding='utf-8'))['scenarios'] if os.path.exists(P('validation/simulations.json')) else []
+RATE = {'typeI': 'Type I error', 'power': 'Power', 'coverage': '95% CI coverage', 'coverageNormal': 'Coverage, normal interval', 'bias': 'Bias', 'relBias': 'Relative bias', 'convergence': 'Convergence', 'meanCoverage': 'Mean coverage over p', 'minCoverage': 'Minimum coverage over p'}
+def sim_lines(m):
+    ss = [x for x in SIMS if x['method'] == m['id']]
+    if not ss: return []
+    L = ['', '## Simulation studies', '', f"Data drawn from a known truth with a fixed seed and analysed through `fcRun` (`tests/simulations.mjs`; results in `validation/simulations.json`, checked in CI).", '',
+         '| Scenario | Runs | Rate | Value | Band | |', '|---|---|---|---|---|---|']
+    for x in ss:
+        for i, c in enumerate(x['checks']):
+            L.append(f"| {x['label'] if i == 0 else ''} | {x['runs'] if i == 0 else ''} | {RATE.get(c['rate'], c['rate'])} | {c['value']:.3f} | {c['band'][0]}–{c['band'][1]} | {'✅' if c['pass'] else '❌'} |")
+    L += [''] + [f"- *{x['label']}:* {x['note']}" for x in ss]
+    return L
 def card(m, reg, scen, plaus):
     sp = m['specification']; L = [f"# {m['name']}", '', f"*Method card `{m['id']}` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*", '',
          level_line(m), f"**In FieldClass:** {m['page']}  ",  f"**Computed by:** {', '.join('`'+f+'`' for f in m['app'])}  ",
@@ -123,6 +138,7 @@ def card(m, reg, scen, plaus):
     sc = [s for s in scen['scenarios'] if s.get('method') == m['id']]
     L += ['', '## Methodological validation (design scenarios)', '']
     L += [f"- `{s['id']}`: {s['design']} → **{s['expect_label']}**. {s['rationale']}" for s in sc] or ['None yet.']
+    L += sim_lines(m)
     pr = [r for r in plaus['rules'] if r['id'] in (m.get('plausibility') or [])]
     L += ['', '## Scientific validation (plausibility checks)', '']
     L += [f"- `{r['id']}` ({'refuses' if r.get('kind') == 'refusal' else 'warns'} when {r['condition']}): {r['rationale']} *{r['reference']}*" for r in pr] or ['None yet.']
@@ -154,7 +170,8 @@ def appdata(reg, scen, plaus):
            'edges': {k: [st[0], v if st != 'covered' else v[:3]] for k, (st, v) in m['_cov'].items()},
            'scen': [[S[i]['design'], S[i]['expect_label']] for i in m.get('scenarios') or []],
            'plaus': [[R[i]['condition'], R[i].get('kind', 'warning')] for i in m.get('plausibility') or []],
-           'run': bool(m.get('_run')), 'review': m['review']['status'], 'level': m['_level'], 'next': m['_next']} for m in reg['methods']]
+           'run': bool(m.get('_run')), 'review': m['review']['status'], 'level': m['_level'], 'next': m['_next'],
+           'sims': [[x['label'], x['runs'], [[RATE.get(c['rate'], c['rate']), round(c['value'], 4), c['band'][0], c['band'][1], c['pass']] for c in x['checks']], x['note']] for x in SIMS if x['method'] == m['id']]} for m in reg['methods']]
     data = {'kinds': reg['edge_kinds'], 'levels': LEVELS, 'methods': ms}
     return ('/* v1.61 — the method registry, generated from validation/methods.json by tools/methods.py: do not edit by hand. */\n'
             'const FC_METHODS=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')

@@ -50,6 +50,16 @@ H = 12/(N(N + 1))·Σ Rᵢ²/nᵢ − 3(N + 1), divided by the tie correction 1 
 - `three-groups-skewed`: Three independent groups of 8, two with extreme outliers → **Kruskal–Wallis + Dunn test (Holm)**. Outliers in small groups make means unreliable; rank-based tests are robust to them.
 - `three-groups-scores`: Three independent groups, scores → **Kruskal–Wallis + Dunn test (Holm)**. Ordinal outcome.
 
+## Simulation studies
+
+Data drawn from a known truth with a fixed seed and analysed through `fcRun` (`tests/simulations.mjs`; results in `validation/simulations.json`, checked in CI).
+
+| Scenario | Runs | Rate | Value | Band | |
+|---|---|---|---|---|---|
+| Kruskal–Wallis, 3 groups of 8 from one skewed (exponential) distribution | 3000 | Type I error | 0.044 | 0.035–0.06 | ✅ |
+
+- *Kruskal–Wallis, 3 groups of 8 from one skewed (exponential) distribution:* The chi-square approximation is close to 5%, slightly conservative with small groups (Kruskal & Wallis 1952).
+
 ## Scientific validation (plausibility checks)
 
 None yet.

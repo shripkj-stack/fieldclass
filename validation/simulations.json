@@ -1,0 +1,741 @@
+{
+ "generated_by": "tests/simulations.mjs",
+ "description": "Simulation studies of FieldClass methods, run through fcRun with fixed seeds. Each rate is checked against its band (validation/README.md, section 6b).",
+ "scenarios": [
+  {
+   "id": "t-student-null",
+   "method": "t-test-two-sample",
+   "label": "Student t, equal variances, n = 15 + 15, no difference",
+   "runs": 4000,
+   "seed": 20261221,
+   "results": {
+    "runs": 4000,
+    "convergence": 1,
+    "typeI": 0.0415,
+    "coverage": 0.9585,
+    "bias": 0.0011864048819999957
+   },
+   "checks": [
+    {
+     "rate": "typeI",
+     "value": 0.0415,
+     "band": [
+      0.04,
+      0.06
+     ],
+     "pass": true
+    },
+    {
+     "rate": "coverage",
+     "value": 0.9585,
+     "band": [
+      0.94,
+      0.96
+     ],
+     "pass": true
+    },
+    {
+     "rate": "bias",
+     "value": 0.0011864048819999957,
+     "band": [
+      -0.03,
+      0.03
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "Assumptions hold: exact by theory.",
+   "seconds": 3.7
+  },
+  {
+   "id": "t-student-hetero",
+   "method": "t-test-two-sample",
+   "label": "Student t, SD 3 in the smaller group (n = 10) and 1 in the larger (n = 30), no difference",
+   "runs": 4000,
+   "seed": 20269140,
+   "results": {
+    "runs": 4000,
+    "convergence": 1,
+    "typeI": 0.20775
+   },
+   "checks": [
+    {
+     "rate": "typeI",
+     "value": 0.20775,
+     "band": [
+      0.1,
+      0.3
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "Known failure: with the larger variance in the smaller group, Student t rejects far too often (Welch 1947; Ruxton 2006). The band is where it is expected to fall, not a pass.",
+   "seconds": 3.9
+  },
+  {
+   "id": "t-welch-hetero",
+   "method": "t-test-two-sample",
+   "label": "Welch t, the same unequal SDs and sizes, no difference",
+   "runs": 4000,
+   "seed": 20277059,
+   "results": {
+    "runs": 4000,
+    "convergence": 1,
+    "typeI": 0.0535,
+    "coverage": 0.9465,
+    "bias": 0.002137868253336247
+   },
+   "checks": [
+    {
+     "rate": "typeI",
+     "value": 0.0535,
+     "band": [
+      0.04,
+      0.06
+     ],
+     "pass": true
+    },
+    {
+     "rate": "coverage",
+     "value": 0.9465,
+     "band": [
+      0.94,
+      0.96
+     ],
+     "pass": true
+    },
+    {
+     "rate": "bias",
+     "value": 0.002137868253336247,
+     "band": [
+      -0.06,
+      0.06
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "Welch’s correction keeps the error rate near 5% (Ruxton 2006).",
+   "seconds": 2.7
+  },
+  {
+   "id": "t-welch-power",
+   "method": "t-test-two-sample",
+   "label": "Welch t, n = 15 + 15, true difference 1 SD",
+   "runs": 4000,
+   "seed": 20284978,
+   "results": {
+    "runs": 4000,
+    "convergence": 1,
+    "power": 0.74725,
+    "coverage": 0.953
+   },
+   "checks": [
+    {
+     "rate": "power",
+     "value": 0.74725,
+     "band": [
+      0.72,
+      0.78
+     ],
+     "pass": true
+    },
+    {
+     "rate": "coverage",
+     "value": 0.953,
+     "band": [
+      0.94,
+      0.96
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "Power by theory (R power.t.test(n = 15, delta = 1) = 0.753).",
+   "seconds": 3.6
+  },
+  {
+   "id": "anova-null",
+   "method": "anova-one-way",
+   "label": "One-way ANOVA, 3 groups of 10, equal variances, no difference",
+   "runs": 3000,
+   "seed": 20292897,
+   "results": {
+    "runs": 3000,
+    "convergence": 1,
+    "typeI": 0.051666666666666666
+   },
+   "checks": [
+    {
+     "rate": "typeI",
+     "value": 0.051666666666666666,
+     "band": [
+      0.04,
+      0.06
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "Assumptions hold: exact by theory.",
+   "seconds": 0.1
+  },
+  {
+   "id": "anova-hetero",
+   "method": "anova-one-way",
+   "label": "One-way ANOVA, groups of 6, 12, 24 with SD 3, 1.5, 1, no difference",
+   "runs": 3000,
+   "seed": 20300816,
+   "results": {
+    "runs": 3000,
+    "convergence": 1,
+    "typeI": 0.22033333333333333
+   },
+   "checks": [
+    {
+     "rate": "typeI",
+     "value": 0.22033333333333333,
+     "band": [
+      0.1,
+      0.3
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "Known failure of the classical F test when the smallest group has the largest variance; use Welch’s ANOVA (Welch 1951).",
+   "seconds": 0.1
+  },
+  {
+   "id": "welch-anova-hetero",
+   "method": "welch-anova-posthoc",
+   "label": "Welch ANOVA, groups of 6, 12, 24 with SD 3, 1.5, 1, no difference",
+   "runs": 3000,
+   "seed": 20308735,
+   "results": {
+    "runs": 3000,
+    "convergence": 1,
+    "typeI": 0.05633333333333333
+   },
+   "checks": [
+    {
+     "rate": "typeI",
+     "value": 0.05633333333333333,
+     "band": [
+      0.035,
+      0.07
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "Welch’s F keeps close to 5%, slightly liberal with groups as small as 6 (Welch 1951; Delacre et al. 2019).",
+   "seconds": 6.8
+  },
+  {
+   "id": "mw-null",
+   "method": "mann-whitney",
+   "label": "Mann–Whitney (exact), 12 + 12 from one normal distribution",
+   "runs": 3000,
+   "seed": 20316654,
+   "results": {
+    "runs": 3000,
+    "convergence": 1,
+    "typeI": 0.051666666666666666
+   },
+   "checks": [
+    {
+     "rate": "typeI",
+     "value": 0.051666666666666666,
+     "band": [
+      0.03,
+      0.055
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "The exact test cannot exceed 5% beyond Monte Carlo error; it is slightly conservative because the statistic is discrete.",
+   "seconds": 1.8
+  },
+  {
+   "id": "glm-poisson-null",
+   "method": "glm",
+   "label": "Poisson GLM, 2 groups of 20, mean 3, no difference (likelihood-ratio test)",
+   "runs": 1500,
+   "seed": 20324573,
+   "results": {
+    "runs": 1500,
+    "convergence": 1,
+    "typeI": 0.042666666666666665,
+    "coverage": 0.9606666666666667
+   },
+   "checks": [
+    {
+     "rate": "typeI",
+     "value": 0.042666666666666665,
+     "band": [
+      0.035,
+      0.065
+     ],
+     "pass": true
+    },
+    {
+     "rate": "coverage",
+     "value": 0.9606666666666667,
+     "band": [
+      0.935,
+      0.965
+     ],
+     "pass": true
+    },
+    {
+     "rate": "convergence",
+     "value": 1,
+     "band": [
+      0.999,
+      1
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "Large-sample theory; close to nominal at this size (McCullagh & Nelder 1989).",
+   "seconds": 1.3
+  },
+  {
+   "id": "glm-nb-null",
+   "method": "glm",
+   "label": "Negative binomial GLM, 2 groups of 25, mean 5, θ = 2, no difference",
+   "runs": 500,
+   "seed": 20332492,
+   "results": {
+    "runs": 500,
+    "convergence": 1,
+    "typeI": 0.05,
+    "coverage": 0.944
+   },
+   "checks": [
+    {
+     "rate": "typeI",
+     "value": 0.05,
+     "band": [
+      0.025,
+      0.085
+     ],
+     "pass": true
+    },
+    {
+     "rate": "coverage",
+     "value": 0.944,
+     "band": [
+      0.915,
+      0.975
+     ],
+     "pass": true
+    },
+    {
+     "rate": "convergence",
+     "value": 1,
+     "band": [
+      0.98,
+      1
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "Likelihood-ratio tests with θ estimated are slightly liberal in small samples (Lloyd-Smith 2007); the band allows for that.",
+   "seconds": 1.2
+  },
+  {
+   "id": "meta-dl-k5",
+   "method": "meta-random-effects",
+   "label": "Random effects, DerSimonian–Laird, 5 studies, τ² = 0.1",
+   "runs": 2000,
+   "seed": 20340411,
+   "results": {
+    "runs": 2000,
+    "convergence": 1,
+    "coverage": 0.913,
+    "bias": 0.006179799207073138
+   },
+   "checks": [
+    {
+     "rate": "coverage",
+     "value": 0.913,
+     "band": [
+      0.84,
+      0.94
+     ],
+     "pass": true
+    },
+    {
+     "rate": "bias",
+     "value": 0.006179799207073138,
+     "band": [
+      -0.03,
+      0.03
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "Known shortfall: the DL interval is too narrow with few studies (IntHout et al. 2014); its coverage is expected below 95%.",
+   "seconds": 0
+  },
+  {
+   "id": "meta-reml-k5",
+   "method": "meta-random-effects",
+   "label": "Random effects, REML, 5 studies, τ² = 0.1",
+   "runs": 2000,
+   "seed": 20348330,
+   "results": {
+    "runs": 2000,
+    "convergence": 1,
+    "coverage": 0.9025,
+    "bias": -0.0021382465469688486
+   },
+   "checks": [
+    {
+     "rate": "coverage",
+     "value": 0.9025,
+     "band": [
+      0.84,
+      0.95
+     ],
+     "pass": true
+    },
+    {
+     "rate": "bias",
+     "value": -0.0021382465469688486,
+     "band": [
+      -0.03,
+      0.03
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "Like DL, REML with a z interval undercovers with few studies (IntHout et al. 2014).",
+   "seconds": 0.5
+  },
+  {
+   "id": "meta-reml-kh-k5",
+   "method": "meta-random-effects",
+   "label": "Random effects, REML with Knapp–Hartung, 5 studies, τ² = 0.1",
+   "runs": 2000,
+   "seed": 20356249,
+   "results": {
+    "runs": 2000,
+    "convergence": 1,
+    "coverage": 0.9745,
+    "bias": -0.0041444918065841494
+   },
+   "checks": [
+    {
+     "rate": "coverage",
+     "value": 0.9745,
+     "band": [
+      0.935,
+      0.985
+     ],
+     "pass": true
+    },
+    {
+     "rate": "bias",
+     "value": -0.0041444918065841494,
+     "band": [
+      -0.03,
+      0.03
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "The Knapp–Hartung t interval restores coverage to about 95%, and is often slightly conservative with few studies (IntHout et al. 2014; Röver et al. 2015).",
+   "seconds": 1.5
+  },
+  {
+   "id": "ml-few-clusters",
+   "method": "meta-multilevel",
+   "label": "Three-level meta-analysis, 5 clusters of 3 effects, t test with k − p df",
+   "runs": 400,
+   "seed": 20364168,
+   "results": {
+    "runs": 400,
+    "convergence": 1,
+    "coverage": 0.95,
+    "bias": 0.011339947333646516
+   },
+   "checks": [
+    {
+     "rate": "coverage",
+     "value": 0.95,
+     "band": [
+      0.9,
+      0.985
+     ],
+     "pass": true
+    },
+    {
+     "rate": "bias",
+     "value": 0.011339947333646516,
+     "band": [
+      -0.05,
+      0.05
+     ],
+     "pass": true
+    },
+    {
+     "rate": "convergence",
+     "value": 1,
+     "band": [
+      0.99,
+      1
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "With few clusters a t-based interval is close to nominal (Van den Noortgate et al. 2013); the band is wide because of Monte Carlo error at 400 runs.",
+   "seconds": 2.3
+  },
+  {
+   "id": "kw-null",
+   "method": "kruskal-wallis",
+   "label": "Kruskal–Wallis, 3 groups of 8 from one skewed (exponential) distribution",
+   "runs": 3000,
+   "seed": 20372087,
+   "results": {
+    "runs": 3000,
+    "convergence": 1,
+    "typeI": 0.044
+   },
+   "checks": [
+    {
+     "rate": "typeI",
+     "value": 0.044,
+     "band": [
+      0.035,
+      0.06
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "The chi-square approximation is close to 5%, slightly conservative with small groups (Kruskal & Wallis 1952).",
+   "seconds": 0
+  },
+  {
+   "id": "pearson-ci",
+   "method": "correlation-pearson",
+   "label": "Pearson correlation, n = 20 bivariate normal with ρ = 0.5: Fisher-z 95% interval",
+   "runs": 3000,
+   "seed": 20380006,
+   "results": {
+    "runs": 3000,
+    "convergence": 1,
+    "coverage": 0.9493333333333334,
+    "bias": -0.016024548891235002
+   },
+   "checks": [
+    {
+     "rate": "coverage",
+     "value": 0.9493333333333334,
+     "band": [
+      0.935,
+      0.965
+     ],
+     "pass": true
+    },
+    {
+     "rate": "bias",
+     "value": -0.016024548891235002,
+     "band": [
+      -0.04,
+      0.01
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "The Fisher-z interval is close to nominal for bivariate normal data; r is slightly biased towards 0 (Fisher 1921; bias about −ρ(1−ρ²)/2n = −0.009).",
+   "seconds": 0
+  },
+  {
+   "id": "chisq-null",
+   "method": "chi-square-independence",
+   "label": "Chi-square test of independence, 2 × 3 table, n = 120, independent margins",
+   "runs": 3000,
+   "seed": 20387925,
+   "results": {
+    "runs": 3000,
+    "convergence": 1,
+    "typeI": 0.051
+   },
+   "checks": [
+    {
+     "rate": "typeI",
+     "value": 0.051,
+     "band": [
+      0.04,
+      0.06
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "With every expected count above 5 the chi-square approximation is close to 5% (Cochran 1954).",
+   "seconds": 0
+  },
+  {
+   "id": "chapman-n400",
+   "method": "mark-recapture-closed",
+   "label": "Lincoln–Petersen (Chapman), N = 400, 80 marked, 80 caught: relative bias and Poisson-interval coverage",
+   "runs": 3000,
+   "seed": 20395844,
+   "results": {
+    "runs": 3000,
+    "convergence": 1,
+    "coverage": 0.9883333333333333,
+    "relBias": 0.0002297476995945089,
+    "coverageNormal": 0.9236666666666666
+   },
+   "checks": [
+    {
+     "rate": "relBias",
+     "value": 0.0002297476995945089,
+     "band": [
+      -0.03,
+      0.03
+     ],
+     "pass": true
+    },
+    {
+     "rate": "coverage",
+     "value": 0.9883333333333333,
+     "band": [
+      0.95,
+      1
+     ],
+     "pass": true
+    },
+    {
+     "rate": "coverageNormal",
+     "value": 0.9236666666666666,
+     "band": [
+      0.92,
+      0.97
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "Chapman’s estimator is nearly unbiased when M·C exceeds 4N (Robson & Regier 1964). The interval from Poisson limits on recaptures ignores that a fifth of the population was caught, so it is conservative here (Seber 1982 advises it only when fewer than a tenth of the catch are recaptures); the normal-approximation interval is a little too narrow (about 92%). Neither is ideal at this design.",
+   "seconds": 9
+  },
+  {
+   "id": "propci-wilson-n10",
+   "method": "goodness-of-fit",
+   "label": "Wilson score 95% interval for a proportion, n = 10: exact coverage over p = 0.01 … 0.99",
+   "runs": "exact",
+   "seed": 20403763,
+   "results": {
+    "meanCoverage": 0.9553187318676364,
+    "minCoverage": 0.9043820750088045
+   },
+   "checks": [
+    {
+     "rate": "meanCoverage",
+     "value": 0.9553187318676364,
+     "band": [
+      0.935,
+      0.965
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "Wilson’s mean coverage over p is close to 95% (Newcombe 1998; Brown, Cai & DasGupta 2001); its minimum can dip, near p = 0 or 1.",
+   "seconds": 0
+  },
+  {
+   "id": "propci-wilson-n30",
+   "method": "goodness-of-fit",
+   "label": "Wilson score 95% interval for a proportion, n = 30: exact coverage over p = 0.01 … 0.99",
+   "runs": "exact",
+   "seed": 20411682,
+   "results": {
+    "meanCoverage": 0.9524138150599586,
+    "minCoverage": 0.9297925092157737
+   },
+   "checks": [
+    {
+     "rate": "meanCoverage",
+     "value": 0.9524138150599586,
+     "band": [
+      0.94,
+      0.96
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "As above.",
+   "seconds": 0.2
+  },
+  {
+   "id": "propci-cp-n10",
+   "method": "goodness-of-fit",
+   "label": "Clopper–Pearson 95% interval for a proportion, n = 10: exact coverage over p = 0.01 … 0.99",
+   "runs": "exact",
+   "seed": 20419601,
+   "results": {
+    "meanCoverage": 0.983474490291757,
+    "minCoverage": 0.9622744383611161
+   },
+   "checks": [
+    {
+     "rate": "minCoverage",
+     "value": 0.9622744383611161,
+     "band": [
+      0.95,
+      1
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "Clopper–Pearson never covers less than 95% (by construction), so it is wider (Newcombe 1998).",
+   "seconds": 1.6
+  },
+  {
+   "id": "propci-cp-n30",
+   "method": "goodness-of-fit",
+   "label": "Clopper–Pearson 95% interval for a proportion, n = 30: exact coverage over p = 0.01 … 0.99",
+   "runs": "exact",
+   "seed": 20427520,
+   "results": {
+    "meanCoverage": 0.973533481131104,
+    "minCoverage": 0.9538418681262039
+   },
+   "checks": [
+    {
+     "rate": "minCoverage",
+     "value": 0.9538418681262039,
+     "band": [
+      0.95,
+      1
+     ],
+     "pass": true
+    }
+   ],
+   "pass": true,
+   "note": "As above.",
+   "seconds": 6.2
+  }
+ ]
+}

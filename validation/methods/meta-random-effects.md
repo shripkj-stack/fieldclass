@@ -62,6 +62,23 @@
 
 None yet.
 
+## Simulation studies
+
+Data drawn from a known truth with a fixed seed and analysed through `fcRun` (`tests/simulations.mjs`; results in `validation/simulations.json`, checked in CI).
+
+| Scenario | Runs | Rate | Value | Band | |
+|---|---|---|---|---|---|
+| Random effects, DerSimonian–Laird, 5 studies, τ² = 0.1 | 2000 | 95% CI coverage | 0.913 | 0.84–0.94 | ✅ |
+|  |  | Bias | 0.006 | -0.03–0.03 | ✅ |
+| Random effects, REML, 5 studies, τ² = 0.1 | 2000 | 95% CI coverage | 0.902 | 0.84–0.95 | ✅ |
+|  |  | Bias | -0.002 | -0.03–0.03 | ✅ |
+| Random effects, REML with Knapp–Hartung, 5 studies, τ² = 0.1 | 2000 | 95% CI coverage | 0.975 | 0.935–0.985 | ✅ |
+|  |  | Bias | -0.004 | -0.03–0.03 | ✅ |
+
+- *Random effects, DerSimonian–Laird, 5 studies, τ² = 0.1:* Known shortfall: the DL interval is too narrow with few studies (IntHout et al. 2014); its coverage is expected below 95%.
+- *Random effects, REML, 5 studies, τ² = 0.1:* Like DL, REML with a z interval undercovers with few studies (IntHout et al. 2014).
+- *Random effects, REML with Knapp–Hartung, 5 studies, τ² = 0.1:* The Knapp–Hartung t interval restores coverage to about 95%, and is often slightly conservative with few studies (IntHout et al. 2014; Röver et al. 2015).
+
 ## Scientific validation (plausibility checks)
 
 - `meta-tau-zero` (warns when random-effects model and τ² estimated at 0): An estimate on the boundary does not show homogeneity; with few studies the test for heterogeneity has little power. *Viechtbauer W (2007) Stat Med 26: 37–52*

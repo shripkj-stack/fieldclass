@@ -50,6 +50,17 @@ Pairs with a missing value are left out.
 
 - `association-normal`: Two measurements on the same 20 animals, both roughly normal: how strongly related? → **Pearson correlation**. Linear association between two roughly normal measurements.
 
+## Simulation studies
+
+Data drawn from a known truth with a fixed seed and analysed through `fcRun` (`tests/simulations.mjs`; results in `validation/simulations.json`, checked in CI).
+
+| Scenario | Runs | Rate | Value | Band | |
+|---|---|---|---|---|---|
+| Pearson correlation, n = 20 bivariate normal with ρ = 0.5: Fisher-z 95% interval | 3000 | 95% CI coverage | 0.949 | 0.935–0.965 | ✅ |
+|  |  | Bias | -0.016 | -0.04–0.01 | ✅ |
+
+- *Pearson correlation, n = 20 bivariate normal with ρ = 0.5: Fisher-z 95% interval:* The Fisher-z interval is close to nominal for bivariate normal data; r is slightly biased towards 0 (Fisher 1921; bias about −ρ(1−ρ²)/2n = −0.009).
+
 ## Scientific validation (plausibility checks)
 
 None yet.

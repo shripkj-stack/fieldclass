@@ -52,6 +52,18 @@ Variance components may be estimated at 0 (boundary); the likelihood-ratio test 
 
 None yet.
 
+## Simulation studies
+
+Data drawn from a known truth with a fixed seed and analysed through `fcRun` (`tests/simulations.mjs`; results in `validation/simulations.json`, checked in CI).
+
+| Scenario | Runs | Rate | Value | Band | |
+|---|---|---|---|---|---|
+| Three-level meta-analysis, 5 clusters of 3 effects, t test with k − p df | 400 | 95% CI coverage | 0.950 | 0.9–0.985 | ✅ |
+|  |  | Bias | 0.011 | -0.05–0.05 | ✅ |
+|  |  | Convergence | 1.000 | 0.99–1 | ✅ |
+
+- *Three-level meta-analysis, 5 clusters of 3 effects, t test with k − p df:* With few clusters a t-based interval is close to nominal (Van den Noortgate et al. 2013); the band is wide because of Monte Carlo error at 400 runs.
+
 ## Scientific validation (plausibility checks)
 
 None yet.

@@ -52,6 +52,18 @@ Missing values are left out within each group.
 
 - `three-groups-normal`: Three independent groups, roughly normal with similar spread (n = 12 each) → **One-way ANOVA + Tukey HSD**. Classical ANOVA is optimal when its assumptions hold; Tukey HSD controls the family-wise error rate for all pairs.
 
+## Simulation studies
+
+Data drawn from a known truth with a fixed seed and analysed through `fcRun` (`tests/simulations.mjs`; results in `validation/simulations.json`, checked in CI).
+
+| Scenario | Runs | Rate | Value | Band | |
+|---|---|---|---|---|---|
+| One-way ANOVA, 3 groups of 10, equal variances, no difference | 3000 | Type I error | 0.052 | 0.04–0.06 | ✅ |
+| One-way ANOVA, groups of 6, 12, 24 with SD 3, 1.5, 1, no difference | 3000 | Type I error | 0.220 | 0.1–0.3 | ✅ |
+
+- *One-way ANOVA, 3 groups of 10, equal variances, no difference:* Assumptions hold: exact by theory.
+- *One-way ANOVA, groups of 6, 12, 24 with SD 3, 1.5, 1, no difference:* Known failure of the classical F test when the smallest group has the largest variance; use Welch’s ANOVA (Welch 1951).
+
 ## Scientific validation (plausibility checks)
 
 None yet.

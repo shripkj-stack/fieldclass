@@ -48,6 +48,18 @@ With R = 0 only Chapman's estimate exists (Lincoln–Petersen is infinite).
 
 None yet.
 
+## Simulation studies
+
+Data drawn from a known truth with a fixed seed and analysed through `fcRun` (`tests/simulations.mjs`; results in `validation/simulations.json`, checked in CI).
+
+| Scenario | Runs | Rate | Value | Band | |
+|---|---|---|---|---|---|
+| Lincoln–Petersen (Chapman), N = 400, 80 marked, 80 caught: relative bias and Poisson-interval coverage | 3000 | Relative bias | 0.000 | -0.03–0.03 | ✅ |
+|  |  | 95% CI coverage | 0.988 | 0.95–1 | ✅ |
+|  |  | Coverage, normal interval | 0.924 | 0.92–0.97 | ✅ |
+
+- *Lincoln–Petersen (Chapman), N = 400, 80 marked, 80 caught: relative bias and Poisson-interval coverage:* Chapman’s estimator is nearly unbiased when M·C exceeds 4N (Robson & Regier 1964). The interval from Poisson limits on recaptures ignores that a fifth of the population was caught, so it is conservative here (Seber 1982 advises it only when fewer than a tenth of the catch are recaptures); the normal-approximation interval is a little too narrow (about 92%). Neither is ideal at this design.
+
 ## Scientific validation (plausibility checks)
 
 - `mr-few-recaptures` (warns when R < 7 recaptures): Lincoln–Petersen and Chapman estimates are biased and imprecise with few recaptures. *Robson DS, Regier HA (1964) Trans Am Fish Soc 93: 215–226*

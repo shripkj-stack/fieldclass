@@ -58,6 +58,22 @@ Complete separation in a binomial model has no finite estimate: refused with an 
 
 - `counts-two-groups`: Counts with many zeros (eggs per female) in two groups → **Count model advised (Poisson or negative binomial GLM); rank test as fallback**. Counts are discrete and their variance grows with the mean; a Poisson or negative binomial GLM models this directly (O’Hara & Kotze 2010). The guide must say so.
 
+## Simulation studies
+
+Data drawn from a known truth with a fixed seed and analysed through `fcRun` (`tests/simulations.mjs`; results in `validation/simulations.json`, checked in CI).
+
+| Scenario | Runs | Rate | Value | Band | |
+|---|---|---|---|---|---|
+| Poisson GLM, 2 groups of 20, mean 3, no difference (likelihood-ratio test) | 1500 | Type I error | 0.043 | 0.035–0.065 | ✅ |
+|  |  | 95% CI coverage | 0.961 | 0.935–0.965 | ✅ |
+|  |  | Convergence | 1.000 | 0.999–1 | ✅ |
+| Negative binomial GLM, 2 groups of 25, mean 5, θ = 2, no difference | 500 | Type I error | 0.050 | 0.025–0.085 | ✅ |
+|  |  | 95% CI coverage | 0.944 | 0.915–0.975 | ✅ |
+|  |  | Convergence | 1.000 | 0.98–1 | ✅ |
+
+- *Poisson GLM, 2 groups of 20, mean 3, no difference (likelihood-ratio test):* Large-sample theory; close to nominal at this size (McCullagh & Nelder 1989).
+- *Negative binomial GLM, 2 groups of 25, mean 5, θ = 2, no difference:* Likelihood-ratio tests with θ estimated are slightly liberal in small samples (Lloyd-Smith 2007); the band allows for that.
+
 ## Scientific validation (plausibility checks)
 
 - `glm-overdispersion` (warns when Pearson χ²/df well above 1 in a Poisson or binomial GLM): Overdispersion makes p-values too small; use a negative binomial or quasi model. *O’Hara RB, Kotze DJ (2010) Methods Ecol Evol 1: 118–122*

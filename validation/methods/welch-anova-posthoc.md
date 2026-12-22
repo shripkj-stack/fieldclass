@@ -49,6 +49,16 @@ Welch's F with Welch–Satterthwaite denominator df; Games–Howell pairwise tes
 
 - `three-groups-unequal-spread`: Three independent groups, roughly normal, one group about 7 times as variable → **Welch’s ANOVA + Games–Howell**. Unequal variances inflate the error rate of classical ANOVA, most when group sizes differ; Welch’s ANOVA and Games–Howell do not assume equal variances.
 
+## Simulation studies
+
+Data drawn from a known truth with a fixed seed and analysed through `fcRun` (`tests/simulations.mjs`; results in `validation/simulations.json`, checked in CI).
+
+| Scenario | Runs | Rate | Value | Band | |
+|---|---|---|---|---|---|
+| Welch ANOVA, groups of 6, 12, 24 with SD 3, 1.5, 1, no difference | 3000 | Type I error | 0.056 | 0.035–0.07 | ✅ |
+
+- *Welch ANOVA, groups of 6, 12, 24 with SD 3, 1.5, 1, no difference:* Welch’s F keeps close to 5%, slightly liberal with groups as small as 6 (Welch 1951; Delacre et al. 2019).
+
 ## Scientific validation (plausibility checks)
 
 None yet.

@@ -55,6 +55,16 @@ Missing values are left out.
 - `two-groups-outlier`: Two independent groups of 8 with an extreme outlier in one group → **Mann–Whitney U test**. With small samples and an extreme value, a mean-based test is distorted; a rank test is not.
 - `two-groups-scores`: Two independent groups, a damage score from 1 to 5 → **Mann–Whitney U test**. Scores are ordinal: differences between steps are not equal, so means are not meaningful.
 
+## Simulation studies
+
+Data drawn from a known truth with a fixed seed and analysed through `fcRun` (`tests/simulations.mjs`; results in `validation/simulations.json`, checked in CI).
+
+| Scenario | Runs | Rate | Value | Band | |
+|---|---|---|---|---|---|
+| Mann–Whitney (exact), 12 + 12 from one normal distribution | 3000 | Type I error | 0.052 | 0.03–0.055 | ✅ |
+
+- *Mann–Whitney (exact), 12 + 12 from one normal distribution:* The exact test cannot exceed 5% beyond Monte Carlo error; it is slightly conservative because the statistic is discrete.
+
 ## Scientific validation (plausibility checks)
 
 None yet.

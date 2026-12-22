@@ -52,6 +52,16 @@ A row or column with no observations makes E = 0 and the test undefined: it is r
 - `table-large`: A 2 × 2 table of counts, all expected counts at least 5 → **Chi-square test of independence**. The χ² approximation is good when expected counts are ≥ 5.
 - `table-sparse-large`: A 3 × 3 table with many expected counts below 5 → **Chi-square test, with a warning to combine categories**. With more than 20% of expected counts below 5, the χ² test is unreliable: combine sparse categories or use an exact test (Cochran 1954).
 
+## Simulation studies
+
+Data drawn from a known truth with a fixed seed and analysed through `fcRun` (`tests/simulations.mjs`; results in `validation/simulations.json`, checked in CI).
+
+| Scenario | Runs | Rate | Value | Band | |
+|---|---|---|---|---|---|
+| Chi-square test of independence, 2 × 3 table, n = 120, independent margins | 3000 | Type I error | 0.051 | 0.04–0.06 | ✅ |
+
+- *Chi-square test of independence, 2 × 3 table, n = 120, independent margins:* With every expected count above 5 the chi-square approximation is close to 5% (Cochran 1954).
+
 ## Scientific validation (plausibility checks)
 
 None yet.
