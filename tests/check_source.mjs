@@ -18,7 +18,7 @@ import crypto from 'node:crypto';
 import * as acorn from 'acorn'; import * as walk from 'acorn-walk';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const files = fs.readFileSync(path.join(ROOT, 'tools/manifest.txt'), 'utf8').split('\n').map(s => s.trim()).filter(s => s.endsWith('.js'));
-const BUILTIN = new Set('Math Number String Array Object JSON Set Map WeakMap WeakSet Date RegExp Infinity NaN undefined isFinite isNaN parseFloat parseInt Float64Array Float32Array Int32Array Uint8Array Uint8ClampedArray Uint16Array Uint32Array Int8Array Int16Array ArrayBuffer DataView Error TypeError RangeError SyntaxError Symbol BigInt Boolean Promise console encodeURIComponent decodeURIComponent escape unescape TextEncoder TextDecoder btoa atob Intl Reflect Proxy arguments structuredClone'.split(' '));
+const BUILTIN = new Set('encodeURI Math Number String Array Object JSON Set Map WeakMap WeakSet Date RegExp Infinity NaN undefined isFinite isNaN parseFloat parseInt Float64Array Float32Array Int32Array Uint8Array Uint8ClampedArray Uint16Array Uint32Array Int8Array Int16Array ArrayBuffer DataView Error TypeError RangeError SyntaxError Symbol BigInt Boolean Promise console encodeURIComponent decodeURIComponent escape unescape TextEncoder TextDecoder btoa atob Intl Reflect Proxy arguments structuredClone'.split(' '));
 const parse = src => acorn.parse(src, { ecmaVersion: 'latest', allowReturnOutsideFunction: true, locations: true });
 const engineNames = new Set(), problems = [];
 const topNames = ast => ast.body.flatMap(st => st.type === 'FunctionDeclaration' ? [st.id.name] : st.type === 'VariableDeclaration' ? st.declarations.filter(d => d.id.type === 'Identifier').map(d => d.id.name) : []);
@@ -82,6 +82,10 @@ let marked = 0;
 for (const f of files.filter(f => /\/engine\/[^/]+\.js$/.test(f))) { const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
   if (src.startsWith('/*fc-engine:begin*/\n') && src.endsWith('/*fc-engine:end*/\n') && src.split('/*fc-engine:').length === 3) marked++;
   else problems.push(`${f} must begin with /*fc-engine:begin*/ and end with /*fc-engine:end*/ (once each): the background worker copies engine code by these markers`); }
+// ---- rule 7 (v1.68): one top-level const, let or class per name: a second one stops the whole page from starting ----
+{ const seen = new Map(); for (const x of all) for (const st of x.ast.body) { const ns = st.type === 'VariableDeclaration' && st.kind !== 'var' ? st.declarations.filter(d => d.id.type === 'Identifier').map(d => d.id.name) : st.type === 'ClassDeclaration' ? [st.id.name] : [];
+  for (const n of ns) { if (seen.has(n)) problems.push(`${x.f}: ${n} is already declared in ${seen.get(n)}`); else seen.set(n, x.f); } }
+  for (const n of Object.keys(defs)) if (seen.has(n)) problems.push(`${n} is both a function and a constant (${seen.get(n)})`); }
 if (problems.length) { problems.forEach(p => console.log(p)); console.log(`\n${problems.length} problem(s). Fold a second definition into a step (fcStep); move engine code that needs the page into the file beside engine/, or pass what it needs as arguments.`); process.exit(1); }
 console.log(`Every function is defined once (${Object.keys(defs).length} functions).`);
 console.log(`Colours typed into style attributes: ${typed} (limit ${MAX_TYPED_COLOURS}).`);

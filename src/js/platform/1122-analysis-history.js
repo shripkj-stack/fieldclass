@@ -49,7 +49,7 @@ function fcAnRecord(kind,spec){try{const at=Date.now(),src=fcAnData(kind);let da
     drawing step reporting again), so that record is updated rather than a new one added */
  const L=state.analyses||[];let j=-1;for(let i=L.length-1;i>=Math.max(0,L.length-5);i--)if(L[i].kind===kind){j=i;break}
  if(!rec.methods.length&&j>=0&&JSON.stringify(L[j].data)===JSON.stringify(rec.data)){const u={...rec,id:L[j].id,methods:L[j].methods,runs:L[j].runs};state.analyses=L.map((r,i)=>i===j?u:r);fcAnLogSync('run');save();return u}
- state.analyses=fcAnalysisAdd(state.analyses,rec);fcAnLogSync('run');FC_RUN_TRACE=new Set();save();return rec}catch(e){console.warn('analysis record',kind,e);return null}}
+ state.analyses=fcAnalysisAdd(state.analyses,rec);fcAnLogSync('run');FC_RUN_TRACE=new Set();const kept=state.analyses[state.analyses.length-1];pwAutoLink(kept.id,kept.data);save();return rec}catch(e){console.warn('analysis record',kind,e);return null}}
 
 /* ---------- the tamper-evident log (v1.65; pure part in engine/1124-analysis-log.js) ---------- */
 const FC_AN_DIG=new WeakMap();
@@ -94,7 +94,7 @@ function historyPage(){const A=state.analyses||[],S=fcAnStatusAll(),q=AH.q.trim(
   return [`<span style="white-space:nowrap">${fcAnWhen(r.at)}</span>${r.runs>1?`<br><span class="muted">run ${r.runs} times</span>`:''}`,
    `<b>${esc(r.title)}</b>${typeof fcPlanMatch==='function'?(m=>m.status==='none'?'':`<br><span style="font-size:12px;color:${m.status==='planned'?'var(--ok-text)':'var(--warn-text)'}">${m.status==='planned'?'planned':'exploratory'}</span>`)(fcPlanMatch(fcPlans(),r)):''}`,r.methods.length?r.methods.map(m=>`<code>${esc(m)}</code>`).join(' '):'<span class="muted">—</span>',
    `${data}<span style="color:${b[1]}" title="${esc(s.label)}">${b[0]} ${esc(s.label)}</span>`,res||'<span class="muted">—</span>',
-   `<div style="display:flex;flex-wrap:wrap;gap:4px">${r.spec?`<button class="secondary small" onclick="fcAnExport('${r.id}')">⤓ R script</button>`:''}${r.methodsText||(r.spec&&r.spec.methods&&r.spec.methods.text)?`<button class="secondary small" onclick="fcAnMethods('${r.id}')">📝 Methods</button>`:''}${r.data&&r.data.ds!=='meta'&&fcAnSnap(r)&&s.code!=='same'?`<button class="secondary small" onclick="fcAnOpenData('${r.id}')">📂 Data as used</button>`:''}<button class="secondary small" onclick="fcAnDelete('${r.id}')" aria-label="Delete this record">✕</button></div>`]});
+   `<div style="display:flex;flex-wrap:wrap;gap:4px">${r.spec?`<button class="secondary small" onclick="fcAnExport('${r.id}')">⤓ R script</button>`:''}${r.methodsText||(r.spec&&r.spec.methods&&r.spec.methods.text)?`<button class="secondary small" onclick="fcAnMethods('${r.id}')">📝 Methods</button>`:''}${r.results.length?fcxBtn('msInsertRec','→ Manuscript',r.id):''}${r.data&&r.data.ds!=='meta'&&fcAnSnap(r)&&s.code!=='same'?`<button class="secondary small" onclick="fcAnOpenData('${r.id}')">📂 Data as used</button>`:''}<button class="secondary small" onclick="fcAnDelete('${r.id}')" aria-label="Delete this record">✕</button></div>`]});
  const sel=(id,v,opts)=>`<select id="${id}" onchange="AH.${id.slice(2).toLowerCase()}=this.value;historyPage()">${opts.map(([k,l])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
  content.innerHTML=`<div class="welcome"><div><h2>Analysis history</h2><p>Every analysis you run is kept here: the methods it ran, the data and dataset version it used, its key results, and its R script and methods text. When the data have changed since, the record says so.</p></div></div>
  ${fcAnLogHTML()}

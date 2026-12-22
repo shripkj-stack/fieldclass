@@ -86,15 +86,18 @@ function addExtraction(id){const r=id?state.extractions.find(x=>x.id===id):null;
  {key:'species',label:'Species / study system',placeholder:'e.g. Ceriagrion cerinorubellum'},{key:'design',label:'Study design',type:'datalist',options:['Observational field study','Experiment (field)','Experiment (laboratory)','Survey / inventory','Mark–recapture','Review']},
  {key:'habitat',label:'Habitat / context',full:true},{key:'methods',label:'Methods',type:'textarea',full:true,rows:3},{key:'findings',label:'Main findings',type:'textarea',full:true,rows:3},{key:'limitations',label:'Evidence limitations / notes',type:'textarea',full:true,rows:2}],
  onSave:v=>{if(r)Object.assign(r,v);else state.extractions.push({id:Date.now(),...v});save();research()}})}
-function addManuscript(id){const r=id?state.manuscripts.find(x=>x.id===id):null;openForm({title:r?'Edit manuscript':'Add manuscript',values:r||{status:'Drafting'},fields:[
+function addManuscript(id){const r=id?state.manuscripts.find(x=>String(x.id)===String(id)):null;openForm({title:r?'Edit manuscript':'Add manuscript',values:r||{status:'Drafting'},fields:[
  {key:'title',label:'Manuscript title',required:true,full:true},{key:'journal',label:'Target journal',type:'datalist',options:[...new Set(state.manuscripts.map(x=>x.journal).concat(state.literature.map(x=>x.journal)).filter(Boolean))]},
  {key:'status',label:'Status',type:'select',options:RH_MS_STATUS},{key:'deadline',label:'Target deadline',type:'date'},{key:'notes',label:'Notes',type:'textarea',full:true,rows:3}],
- onSave:v=>{if(r)Object.assign(r,v);else state.manuscripts.push({id:Date.now(),...v});save();research()}})}
-function addProject(id){const r=id?state.projects.find(x=>x.id===id):null;openForm({title:r?'Edit project':'New research project',values:r?{...r,desc:r.description}:{type:'Field study',status:'Planning'},fields:[
+ onSave:v=>{if(r)Object.assign(r,v,{updated:Date.now()});else state.manuscripts.push({id:Date.now(),...v,updated:Date.now()});save();if(current==='project')projectPage();else research()}})}
+function addProject(id){const r=id?state.projects.find(x=>String(x.id)===String(id)):null;openForm({title:r?'Edit project':'New research project',values:r?{...r,desc:r.description}:{type:'Field study',status:'Planning'},fields:[
  {key:'title',label:'Project title',required:true,full:true},{key:'desc',label:'Short description',type:'textarea',full:true,rows:2},
- {key:'type',label:'Project type',type:'datalist',options:['Field study','Review','Experiment','Survey / inventory','Teaching project','Other']},{key:'status',label:'Status',type:'select',options:['Planning','In progress','Data analysis','Writing','Completed','Paused']}],
+ {key:'type',label:'Project type',type:'datalist',options:['Field study','Review','Experiment','Survey / inventory','Teaching project','Other']},{key:'status',label:'Status',type:'select',options:['Planning','In progress','Data analysis','Writing','Completed','Paused']},
+ {key:'aim',label:'Aim or question',type:'textarea',full:true,rows:2},{key:'hypotheses',label:'Hypotheses or predictions (optional)',type:'textarea',full:true,rows:2},{key:'design',label:'Study design (optional)',full:true,placeholder:'e.g. 12 ponds, 6 shaded and 6 open, counted weekly'},
+ {key:'unit',label:'Experimental unit (optional)',placeholder:'e.g. pond',help:'What was treated or sampled independently.'},{key:'registration',label:'Registered protocol (optional)',placeholder:'e.g. https://osf.io/… or PROSPERO CRD…'},
+ {key:'review',label:'This project uses the systematic review and meta-analysis kept in this workspace',type:'checkbox',full:true}],
  validate:v=>!r&&state.projects.some(p=>p.title.toLowerCase()===v.title.toLowerCase())?'A project with this title already exists.':'',
- onSave:v=>{const rec={title:v.title,description:v.desc,type:v.type||'Project',status:v.status};if(r){const old=r.title;Object.assign(r,rec);if(old!==rec.title)state.literature.forEach(x=>{if(x.project===old)x.project=rec.title})}else state.projects.push({id:Date.now(),...rec});save();research()}})}
+ onSave:v=>{const rec={title:v.title,description:v.desc,type:v.type||'Project',status:v.status,aim:v.aim,hypotheses:v.hypotheses,design:v.design,unit:v.unit,registration:v.registration,review:!!v.review};if(r){const old=r.title;Object.assign(r,rec);if(old!==rec.title)state.literature.forEach(x=>{if(x.project===old)x.project=rec.title})}else state.projects.push({id:Date.now(),...rec});save();research()}})}
 
 /* ---------- Data Laboratory ---------- */
 function dlCur(){return state.datasets.find(x=>x.id===currentDataset)}

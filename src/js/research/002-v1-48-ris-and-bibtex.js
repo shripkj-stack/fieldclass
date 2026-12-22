@@ -3,7 +3,8 @@
 function importReferences(e){const f=e.target.files[0];if(!f)return;const name=f.name.toLowerCase();
  if(name.endsWith('.csv')){importLiteratureCSV(e);return}
  const rd=new FileReader();rd.onload=()=>{const t=String(rd.result);let recs,kind;
-  if(name.endsWith('.bib')||(/^\s*@\s*[A-Za-z]+\s*[({]/m.test(t)&&!/^TY  - /m.test(t))){recs=refParseBib(t);kind='BibTeX'}else{recs=refParseRIS(t);kind='RIS'}
+   if(name.endsWith('.json')){const R=cslTo(t);if(R.error){appAlert(R.error);return}recs=R.recs;kind='CSL-JSON'}
+  else if(name.endsWith('.bib')||(/^\s*@\s*[A-Za-z]+\s*[({]/m.test(t)&&!/^TY  - /m.test(t))){recs=refParseBib(t);kind='BibTeX'}else{recs=refParseRIS(t);kind='RIS'}
   if(!recs.length){appAlert(`No references were found in this ${kind} file.`);return}
   const have=new Map(state.literature.map(l=>[refKey(l),l.id]).filter(x=>x[0])),seen=new Map();let added=0,dup=0;
   // v1.62: each reference keeps the file and record number it came from; skipped duplicates are kept for the PRISMA audit trail
@@ -30,7 +31,7 @@ function screeningTable(){if(!state.screening.length)return '<div class="empty">
 
 function extractionTable(){if(!state.extractions.length)return '<div class="empty">No extraction records yet.</div>';return `<div class="tablewrap"><table><thead><tr><th>Study</th><th>Species / system</th><th>Study design</th><th>Habitat / context</th><th>Methods</th><th>Key findings</th><th>Evidence limitations</th><th>Action</th></tr></thead><tbody>${state.extractions.map(x=>`<tr>${['study','species','design','habitat','methods','findings','limitations'].map(k=>`<td style="white-space:normal;min-width:130px">${esc(x[k]||'')}</td>`).join('')}<td><button class="secondary small" onclick="addExtraction(${x.id})">Edit</button> <button class="secondary small" onclick="deleteExtraction(${x.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`}
 
-function manuscriptTable(){if(!state.manuscripts.length)return '<div class="empty">No manuscript records yet.</div>';return `<div class="tablewrap"><table><thead><tr><th>Title</th><th>Journal</th><th>Status</th><th>Deadline</th><th>Notes</th><th>Action</th></tr></thead><tbody>${state.manuscripts.map(m=>`<tr><td>${esc(m.title)}</td><td>${esc(m.journal||'')}</td><td>${esc(m.status)}</td><td>${esc(m.deadline||'')}</td><td>${esc(m.notes||'')}</td><td><button class="secondary small" onclick="addManuscript(${m.id})">Edit</button> <button class="secondary small" onclick="deleteManuscript(${m.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`}
+function manuscriptTable(){if(!state.manuscripts.length)return '<div class="empty">No manuscript records yet.</div>';return `<div class="tablewrap"><table><thead><tr><th>Title</th><th>Journal</th><th>Status</th><th>Deadline</th><th>Notes</th><th>Action</th></tr></thead><tbody>${state.manuscripts.map(m=>`<tr><td>${esc(m.title)}</td><td>${esc(m.journal||'')}</td><td>${esc(m.status)}</td><td>${esc(m.deadline||'')}</td><td>${esc(m.notes||'')}</td><td><button class="secondary small" data-fcx="msOpen" data-id="${m.id}">Open</button> <button class="secondary small" onclick="addManuscript(${m.id})">Edit</button> <button class="secondary small" onclick="deleteManuscript(${m.id})">Delete</button></td></tr>`).join('')}</tbody></table></div>`}
 
 function openDataset(id){currentDataset=id;go('data')}
 

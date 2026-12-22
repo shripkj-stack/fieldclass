@@ -59,8 +59,10 @@ function wsFlash(text){setTimeout(()=>{const want=wsFoldT(text).trim().slice(0,6
 function wsSources(){const S=state,lit=id=>S.literature.find(x=>String(x.id)===String(id)),out=[],add=(type,r,title,sub,open,extra)=>out.push({type,r,title:String(title||'(untitled)'),sub:sub||'',open,extra});
  S.questions.forEach(q=>add('question',q,q.question,[q.subject,q.topic,q.type,q.marks!=null&&q.marks!==''?`${q.marks} mark${+q.marks===1?'':'s'}`:''].filter(Boolean).join(' · '),()=>wsTeach('questions',()=>teachEditQuestion(q.id))));
  S.literature.forEach(r=>add('literature',r,r.title,[r.author,r.year,r.journal].filter(Boolean).join(' · '),()=>{go('research');addLiterature(r.id)}));
- S.projects.forEach(r=>add('project',r,r.title,[r.type,r.status].filter(Boolean).join(' · '),()=>{go('research');addProject(r.id)}));
- S.manuscripts.forEach(r=>add('manuscript',r,r.title,[r.journal,r.status,r.deadline&&'due '+r.deadline].filter(Boolean).join(' · '),()=>{go('research');addManuscript(r.id)}));
+ S.projects.forEach(r=>add('project',r,r.title,[r.type,r.status].filter(Boolean).join(' · '),()=>pwOpen(r.id)));
+ S.manuscripts.forEach(r=>add('manuscript',r,r.title,[r.journal,r.status,r.deadline&&'due '+r.deadline].filter(Boolean).join(' · '),()=>pwOpenMs(r.id)));
+ (S.analyses||[]).forEach(r=>add('analysis',{methods:(r.methods||[]).join(' · '),dataset:r.data?r.data.name:'',results:r.results.map(x=>x[0]).join(' · '),text:r.methodsText||''},r.title,[r.data&&r.data.name,fcAnWhen(r.at)].filter(Boolean).join(' · '),()=>FCX.pwGo(r.id,{dataset:{kind:'analysis'}})));
+ (S.analysisPlans||[]).forEach(r=>add('plan',{plan:fcPlanCur(r)},r.title,[r.dsName,fcPlanLocked(r).length?'locked':'draft'].filter(Boolean).join(' · '),()=>FCX.pwGo(r.id,{dataset:{kind:'plan'}})));
  S.extractions.forEach(r=>add('extraction',r,r.study,[r.species,r.design].filter(Boolean).join(' · '),()=>{go('research');addExtraction(r.id)}));
  S.screening.forEach(r=>{const l=lit(r.litId);add('screening',r,l?l.title:'(reference removed)',[r.stage,r.decision].filter(Boolean).join(' · '),()=>{go('research');addScreening(r.id)})});
  S.metaStudies.forEach(r=>add('meta',r,r.study,[r.measure||r.type,r.moderator].filter(Boolean).join(' · '),()=>{go('meta');wsFlash(r.study)}));

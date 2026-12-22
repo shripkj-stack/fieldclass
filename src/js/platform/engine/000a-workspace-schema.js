@@ -8,7 +8,7 @@
 const FC_WORKSPACE=[
  // Research Hub and literature
  ['projects','list','Projects',{mine:1}],['literature','list','Literature records',{mine:1}],['screening','list','Screening records'],
- ['extractions','list','Extraction records'],['manuscripts','list','Manuscripts',{mine:1}],['tasks','list','Tasks',{mine:1}],
+ ['extractions','list','Extraction records'],['manuscripts','list','Manuscripts',{mine:1}],['tasks','list','Tasks',{mine:1}],['activeProject','value','Active project',{type:'string',def:''}],
  ['prisma','settings','PRISMA flow counts'],['screenHL','settings','Screening highlights'],['screenDual','settings','Two-reviewer screening'],
  // Review reproducibility (v1.62)
  ['searchStrategies','list','Search strategies',{mine:1,lazy:1}],['importBatches','list','Imported reference files',{lazy:1}],['reviewLog','list','Review change log',{lazy:1}],

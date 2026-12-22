@@ -196,7 +196,7 @@ function rvPrismaHTML(){const R=rvPrismaRows(),n=prismaCounts().n,box={};R.rows.
  return `<div class="card"><p style="margin:0 0 8px;font-size:13px">Every reference, its source and import file, and the decision that placed it in each box of the PRISMA 2020 flow diagram. Download it as a table to show how each number was obtained.</p>
  ${bioTable(['PRISMA box (by reference)','References'],Object.entries(box).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[esc(k),v]))}
  <p class="muted" style="font-size:12px">Diagram: identified ${n.databases+n.registers} · duplicates removed ${n.duplicates} · screened ${n.screened} · excluded ${n.excludedTA} · assessed ${n.assessed} · excluded ${n.excludedFT} · included ${n.included}. Numbers typed over on the PRISMA page are not traced here.</p>
- <div class="toolbar"><button class="secondary small" onclick="rvPrismaCSV()">Audit trail (CSV)</button><button class="secondary small" onclick="go('prisma')">Open the diagram</button></div></div>`}
+ <div class="toolbar"><button class="secondary small" onclick="rvPrismaCSV()">Audit trail (CSV)</button><button class="secondary small" onclick="go('prisma')">Open the diagram</button></div></div>${ioPrismaHTML()}`}
 function rvPrismaCSV(){const R=rvPrismaRows();download(rvCsv(R.cols,R.rows),'prisma_audit_trail.csv','text/csv')}
 
 /* ---------- change log ---------- */
@@ -234,7 +234,8 @@ async function rvPackage(){try{
  if(state.metaAnalysis)add('7_analysis/meta_analysis_results_fieldclass.json',JSON.stringify(state.metaAnalysis,null,1));
  if(rvList('robAssessments').length)add('7_analysis/risk_of_bias_plots.R',rvRobvisScript());
  // 8 PRISMA
- const PR=prismaCounts(),T=rvPrismaRows();add('8_prisma/prisma_counts.json',JSON.stringify({counts:PR.n,other_methods:PR.other||null,exclusion_reasons:PR.reasons||ex,warnings:PR.warn||[]},null,1));add('8_prisma/prisma_audit_trail.csv',rvCsv(T.cols,T.rows));
+ const PR=prismaCounts(),T=rvPrismaRows();add('8_prisma/prisma_counts.json',JSON.stringify({counts:PR.n,other_methods:PR.other||null,exclusion_reasons:PR.reasons||ex,warnings:PR.warn||[]},null,1));add('8_prisma/prisma_audit_trail.csv',rvCsv(T.cols,T.rows));{const K=ioPrismaTable();add('8_prisma/prisma_2020_checklist.csv',rvCsv(K.cols,K.rows))}
+ if(L.length)add('1_references/references_csl.json',JSON.stringify(cslFrom(L),null,1));
  try{add('8_prisma/prisma_flow_diagram.svg',prismaSVG(PR,(prismaCfg().title||'')))}catch(e){}
  // 9 software, log and the project
  const R=(typeof BRTD_REFERENCE!=='undefined'?BRTD_REFERENCE:{}),software={fieldclass:APP_VERSION,exported:new Date().toISOString(),exported_by:fcWho(),browser:navigator.userAgent,validation:{reference_cases:(R.cases||[]).length,R:R.R||'',metafor:R.metafor||'',vegan:R.vegan||''},r_packages_used_by_scripts:sp?[...new Set([...(sp.packages||[]),...(sp.optPackages||[])])]:[],risk_of_bias_plots:'robvis',
@@ -244,6 +245,7 @@ async function rvPackage(){try{
  // manifest and README
  const enc=new TextEncoder(),man=[];for(const [n,t] of F){const b=enc.encode(t);man.push([n,b.length,await rvSha256(b)])}
  add('README.md',rvReadme(software,PR.n,man.length));add('MANIFEST-SHA256.txt',rvManifest(man));
+ {const rm=F.find(f=>f[0]==='README.md')[1],mt=F.find(f=>f[0]==='MANIFEST-SHA256.txt')[1];add('ro-crate-metadata.json',ioReviewCrate([...man,['README.md',enc.encode(rm).length,await rvSha256(rm)],['MANIFEST-SHA256.txt',enc.encode(mt).length,await rvSha256(mt)]]))}
  const zip=fxZip(F);download(zip,`review_reproducibility_package_${day}.zip`,'application/zip');rvLog('workspace','exported','Reproducibility package',{files:F.length});save();fcToast(`Reproducibility package: ${F.length} files`)}
  catch(e){(window.fcErr||console.error)(e);appAlert('The package could not be made: '+e.message)}}
 function rvRobvisScript(){const tools=Object.keys(RV_ROB).filter(t=>rvList('robAssessments').some(a=>a.tool===t)),map={rob2:'ROB2',robins:'ROBINS-I',syrcle:'Generic',cee:'Generic'};
