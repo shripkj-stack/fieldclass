@@ -198,6 +198,8 @@ const FC_ENGINES={
   ops:{mpAnalyse:I=>mpAnalyse(I.A,I.o),mpProject:I=>mpProject(I.A,I.n0,I.t),mpWhatIf:I=>mpWhatIf(I.R,I.f),mpBoot:I=>mpBoot(I.A,I.o,I.n,I.reps,I.seed),mpStoch:I=>mpStoch(I.Y,I.o),mpStochSim:I=>mpStochSim(I.Y,I.A,I.o)}},
  'functional-response':{fn:['frFit','frShape','frGroups'],cases:/(?:^c73_fr_)/,
   ops:{frFit:I=>frFit(I.D,I.o),frShape:I=>frShape(I.D),frGroups:I=>frGroups(I.L,I.all,I.F)}},
+ 'biotic-index':{fn:['biRun'],cases:/(?:^c75_bi_)/,
+  ops:{biRun:I=>biRun(I)}},
  'interaction-network':{fn:['niRun','niNull'],cases:/(?:^c73_ni_)/,
   ops:{niRun:I=>niRun(I.W),niNull:I=>niNull(I.W,I.perm,I.seed)}},
  'cjs':{fn:['cjsFit','cjsGof'],cases:/(?:^c42_cjs_)|(?:^c43_gof_)/,

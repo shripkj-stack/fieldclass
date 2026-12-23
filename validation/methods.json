@@ -3871,6 +3871,59 @@
     "date": null,
     "version": null
    }
+  },
+  {
+   "id": "biotic-index",
+   "name": "Water quality from invertebrates (CPCB saprobic score, BMWP and ASPT, family biotic index, EPT)",
+   "page": "Biology Toolkit → Water quality (invertebrates)",
+   "app": [
+    "biRun"
+   ],
+   "cases": [
+    "^c75_bi_"
+   ],
+   "reference": "base R with the score tables; BMWP, number of taxa and ASPT equal to biotic::calcindex()",
+   "specification": {
+    "summary": "Mean of the family scores (CPCB 2021; ASPT of BMWP) or mean tolerance of the animals (Hilsenhoff 1988), with classes, the range when any one family is left out, and the number and share of EPT families.",
+    "details": "Family names are matched after common spelling variants and older names (also those printed in the CPCB table) are replaced. BMWP: worm families count as Oligochaeta, and of the paired families only one counts, as in the R package biotic. In the CPCB table Hirudinidae has the score 4 and the entry printed “Hirudidae” 3; 4 is used. The table was read from the published report and checked by eye, not by CPCB. Users can replace or add scores.",
+    "references": [
+     "CPCB (2021) An Introduction to Aquatic Bio-monitoring using Macro-invertebrates",
+     "Armitage et al. (1983) Water Research 17: 333–347",
+     "Hawkes (1998) Water Research 32: 964–968",
+     "Hilsenhoff (1988) J N Am Benthol Soc 7: 65–68"
+    ]
+   },
+   "assumptions": [
+    [
+     "All sites were sampled in the same way, season and habitat",
+     "not checked"
+    ],
+    [
+     "Names are families",
+     "names without a score are listed"
+    ],
+    [
+     "The scores suit the region",
+     "choice of the user; warning when many families have no score"
+    ]
+   ],
+   "edges_not_applicable": {
+    "convergence": "A closed-form calculation: nothing is fitted by iteration."
+   },
+   "plausibility": [
+    "bi-few-families",
+    "bi-unscored"
+   ],
+   "no_reference": null,
+   "notes": null,
+   "edges_open": {},
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
   }
  ]
 }

@@ -7636,3 +7636,129 @@ c73_ni_unbal,W,4.5,0
 c73_ni_one,W,1.1,4
 c73_ni_one,W,1.2,2
 c73_ni_one,W,1.3,7
+c75_bi_names,names,1,Helodidae
+c75_bi_names,names,2,hydrobiidae
+c75_bi_names,names,3,Agriidae
+c75_bi_names,names,4,Elminthidae
+c75_bi_names,names,5,Elmidae
+c75_bi_names,names,6,Pilidae
+c75_bi_names,names,7,Hirudinidae
+c75_bi_names,V,1.1,3
+c75_bi_names,V,1.2,0
+c75_bi_names,V,2.1,9
+c75_bi_names,V,2.2,4
+c75_bi_names,V,3.1,1
+c75_bi_names,V,3.2,0
+c75_bi_names,V,4.1,4
+c75_bi_names,V,4.2,1
+c75_bi_names,V,5.1,2
+c75_bi_names,V,5.2,1
+c75_bi_names,V,6.1,6
+c75_bi_names,V,6.2,0
+c75_bi_names,V,7.1,1
+c75_bi_names,V,7.2,2
+c75_bi_names,sites,1,Site 1
+c75_bi_names,sites,2,Site 2
+c75_bi_names,system,,cpcb
+c75_bi_groups,names,1,Tubificidae
+c75_bi_groups,names,2,Naididae
+c75_bi_groups,names,3,Ancylidae
+c75_bi_groups,names,4,Acroloxidae
+c75_bi_groups,names,5,Hydrobiidae
+c75_bi_groups,names,6,Bithyniidae
+c75_bi_groups,names,7,Baetidae
+c75_bi_groups,V,1.1,50
+c75_bi_groups,V,1.2,0
+c75_bi_groups,V,2.1,3
+c75_bi_groups,V,2.2,2
+c75_bi_groups,V,3.1,2
+c75_bi_groups,V,3.2,5
+c75_bi_groups,V,4.1,1
+c75_bi_groups,V,4.2,0
+c75_bi_groups,V,5.1,7
+c75_bi_groups,V,5.2,3
+c75_bi_groups,V,6.1,9
+c75_bi_groups,V,6.2,0
+c75_bi_groups,V,7.1,4
+c75_bi_groups,V,7.2,1
+c75_bi_groups,sites,1,Site 1
+c75_bi_groups,sites,2,Site 2
+c75_bi_groups,system,,bmwp
+c75_bi_one,names,1,Chironomidae
+c75_bi_one,names,2,Baetidae
+c75_bi_one,V,1.1,40
+c75_bi_one,V,1.2,0
+c75_bi_one,V,2.1,0
+c75_bi_one,V,2.2,0
+c75_bi_one,sites,1,Site 1
+c75_bi_one,sites,2,Site 2
+c75_bi_one,system,,cpcb
+c75_bi_presence,names,1,Perlidae
+c75_bi_presence,names,2,Baetidae
+c75_bi_presence,names,3,Hyalellidae
+c75_bi_presence,names,4,Tubificidae
+c75_bi_presence,V,1.1,1
+c75_bi_presence,V,1.2,0
+c75_bi_presence,V,2.1,1
+c75_bi_presence,V,2.2,1
+c75_bi_presence,V,3.1,1
+c75_bi_presence,V,3.2,1
+c75_bi_presence,V,4.1,0
+c75_bi_presence,V,4.2,1
+c75_bi_presence,sites,1,Site 1
+c75_bi_presence,sites,2,Site 2
+c75_bi_presence,system,,cpcb
+c75_bi_red,names,1,Chironomidae (red)
+c75_bi_red,names,2,Chironomidae
+c75_bi_red,names,3,Viviparidae
+c75_bi_red,names,4,Simuliidae
+c75_bi_red,V,1.1,300
+c75_bi_red,V,1.2,2
+c75_bi_red,V,2.1,12
+c75_bi_red,V,2.2,2
+c75_bi_red,V,3.1,5
+c75_bi_red,V,3.2,2
+c75_bi_red,V,4.1,1
+c75_bi_red,V,4.2,2
+c75_bi_red,sites,1,Site 1
+c75_bi_red,sites,2,Site 2
+c75_bi_red,system,,fbi
+c75_bi_red,own.Viviparidae,,6
+c75_bi_border,names,1,Heptageniidae
+c75_bi_border,names,2,Baetidae
+c75_bi_border,names,3,Lymnaeidae
+c75_bi_border,names,4,Tubificidae
+c75_bi_border,V,1.1,3
+c75_bi_border,V,1.2,0
+c75_bi_border,V,1.3,0
+c75_bi_border,V,2.1,3
+c75_bi_border,V,2.2,0
+c75_bi_border,V,2.3,0
+c75_bi_border,V,3.1,0
+c75_bi_border,V,3.2,2
+c75_bi_border,V,3.3,0
+c75_bi_border,V,4.1,0
+c75_bi_border,V,4.2,0
+c75_bi_border,V,4.3,4
+c75_bi_border,sites,1,Site 1
+c75_bi_border,sites,2,Site 2
+c75_bi_border,sites,3,Site 3
+c75_bi_border,system,,cpcb
+c75_bi_fbi01,names,1,Baetidae
+c75_bi_fbi01,names,2,Perlidae
+c75_bi_fbi01,V,1.1,1
+c75_bi_fbi01,V,1.2,1
+c75_bi_fbi01,V,2.1,1
+c75_bi_fbi01,V,2.2,0
+c75_bi_fbi01,sites,1,Site 1
+c75_bi_fbi01,sites,2,Site 2
+c75_bi_fbi01,system,,fbi
+c75_bi_unknown,names,1,Mayfly
+c75_bi_unknown,names,2,Snail
+c75_bi_unknown,V,1.1,3
+c75_bi_unknown,V,1.2,2
+c75_bi_unknown,V,2.1,1
+c75_bi_unknown,V,2.2,5
+c75_bi_unknown,sites,1,Site 1
+c75_bi_unknown,sites,2,Site 2
+c75_bi_unknown,system,,cpcb

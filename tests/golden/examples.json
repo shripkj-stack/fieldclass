@@ -166,6 +166,11 @@
    "sha": "d575a3f0c878a5de",
    "first": "0.36 2 0 1 63.1 0 100 46 41 90 2 0.3550"
   },
+  "biology > waterquality > Water quality from invertebrates": {
+   "n": 76,
+   "sha": "ad60fefb5292fd63",
+   "first": "0246810 6.6 5.5 2.9 12 5.1 6.62 6.33 78613 13 5.47 5.19"
+  },
   "biology > behaviour > Analyse records": {
    "n": 132,
    "sha": "af2dbca8efb47d1f",

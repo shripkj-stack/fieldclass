@@ -1,8 +1,19 @@
 # Changelog
 
-## 1.75 — not released yet
+## 1.75 — 2026-12-23
+**Back and Reset everywhere, and water quality from the animals that live in the water.** No earlier result changes. All 2663 R reference values agree (72 of them new).
+
 **For users**
-- **Desktop shortcut on Windows:** Settings & Backup now shows every step after the download, including **Unblock**, which Windows often needs. If the file stays blocked, the page gives a line to paste, to make the shortcut by hand.
+- **Back** goes to the previous page of FieldClass. Before, the Back button of the browser or phone left FieldClass. A ← button at the top does the same, which helps in the desktop window that has no browser buttons. All inner pages have a link to the page above them.
+- **Reset** in every calculation: it empties the boxes, puts the options back and removes the result, with **Undo**. Saved data, manuscripts and the analysis history stay.
+- Values typed in the Statistics Lab stay when you open another page and come back.
+- **Water quality from invertebrates** (Biology Toolkit): the saprobic score and classes of the Central Pollution Control Board of India (2021), BMWP and ASPT, the family biotic index of Hilsenhoff, and EPT families, for any number of sites. It says when the class is uncertain, knows older family names, and accepts your own scores.
+- **Desktop shortcut on Windows:** Settings & Backup now shows every step after the download, including **Unblock**, which Windows often needs. If the file stays blocked, the page gives a line to paste, to make the shortcut by hand. It also tells how to pin FieldClass to the taskbar with its own logo.
+
+**For the code and testing**
+- 11 new R reference cases, 8 of them hard cases. BMWP and ASPT equal those of the R package biotic, also in 300 random communities.
+- A test presses Reset and Undo in every calculation.
+
 
 ## 1.74 — 2026-12-23
 **Easier on phones, and a report for every calculation of the Biology Toolkit that tests or estimates something.** No result changes. All 2591 R reference values agree.

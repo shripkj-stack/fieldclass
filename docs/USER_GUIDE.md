@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.74)
+# FieldClass — User guide (version 1.75)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -108,6 +108,12 @@ FieldClass is normally opened from the file on your computer. If someone puts it
 
 Download the new `fieldclass.html` and replace the old file *in the same place* with the same name. Your workspace stays. If the name or folder changes, restore a backup. 
 
+### Going back, and starting again
+
+**Back.** The ← button at the top, the Back button of the browser and the back gesture of a phone all show the previous page of FieldClass. Inner pages also have a link to the page above them, such as **← Statistics Lab**.
+
+**Reset.** Every calculation has a **Reset** button beside **Use example data**. It empties the boxes, puts the options back to their first values and removes the result. **Undo** brings everything back for ten seconds. Your datasets, manuscripts, analysis history and the other calculations are not touched.
+
 ### On Windows: a shortcut on the desktop
 
 FieldClass does not need to be installed. If you want it on the desktop and in the Start menu, in a window of its own, open **Settings & Backup → Install & offline use** and click **Create desktop app shortcut…**. Then:
@@ -164,7 +170,7 @@ FieldClass brings what a biologist needs, from data sheet to published result, i
 | | |
 |---|---|
 | 🔒 **Private by design** | Runs offline from one file, with no account and no upload. Unpublished data, student records and drafts never leave your computer. |
-| ✅ **Checked against R** | 2591 of 2591 reference values agree with R, including 243 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
+| ✅ **Checked against R** | 2663 of 2663 reference values agree with R, including 251 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
 | 🔁 **Repeatable in R** | Every analysis exports an R script that re-runs it and prints MATCH or DIFFERS for each value, so a reviewer can check your numbers. |
 | 📝 **Writes your methods** | Each result comes with a methods paragraph that names the test, its settings and the references to cite. |
 | 🧭 **Helps you choose** | The test guide asks about your design, checks the assumptions and explains why it recommends a test. |
@@ -224,6 +230,7 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 | Repeated counts ✓ | Number of animals from repeated counts at the same sites (N-mixture models), allowing for those missed; number at each site; check of the fit | Biology Toolkit |
 | Matrix population model ✓ | Growth rate of a population with stages or ages; generation time; which survival or reproduction matters most; good and bad years; risk of falling below a number | Biology Toolkit |
 | Functional response ✓ | How the food eaten rises with the food offered: attack rate, handling time and the most an animal can eat; types I, II and III; comparison of groups | Biology Toolkit |
+| Water quality (invertebrates) ✓ | How clean a stream, river or pond is, from the families of invertebrates in it: scores for India (CPCB), Britain (BMWP, ASPT) and North America (family biotic index), and the share of mayflies, stoneflies and caddisflies | Biology Toolkit |
 | Interaction networks ✓ | How specialised and how nested the links between two groups of species are (pollinators, seed dispersers, parasites, predators), compared with chance | Biology Toolkit |
 | Occupancy & detection ✓ | Occupancy ψ and detection probability p from repeated visits, with site and visit covariates | Biology Toolkit |
 | Functional diversity ✓ | Functional richness, evenness, divergence and dispersion, Rao’s Q and average traits of communities; comparison with chance | Biology Toolkit |
@@ -659,6 +666,7 @@ Most tools accept pasted data (**Use example data** fills in an example and show
 | Functional diversity | traits of each species and abundances at each site: how different the species of a site are in what they do |
 | Matrix population model | survival, growth and reproduction of each stage (a square matrix; one for each year if you have several) |
 | Functional response | for each trial: food offered, food eaten and, if wanted, a group |
+| Water quality (invertebrates) | the families found and how many animals of each at every site (or 1 and 0) |
 | Interaction networks | how often each species of one group was seen with each species of the other |
 | Occupancy & detection | presence/absence from repeated visits: occupancy ψ and detection probability p, with site and visit covariates |
 | Population | growth rates, logistic projection, length–weight relationship, cohort life tables, growing degree-days |
@@ -756,6 +764,16 @@ Paste two tables: the traits (one row for each species; numbers or words; unknow
 **Richness** is the share of the trait space of all species that a site fills, **evenness** how regularly the individuals are spread over it, **divergence** whether the common species are the extreme ones, and **dispersion** and **Rao’s Q** how different the individuals are on average. The chart shows the species in trait space, for all sites or for one.
 
 A site with more species fills more of the space by chance alone. **Compare with chance** deals the traits out at random among the species, 999 or 9999 times, and shows how far each site is from that. Report this value, not the richness alone, when the numbers of species differ.
+
+### Water quality from invertebrates (from version 1.75)
+
+Mayflies and stoneflies need clean, well-aerated water; red midge larvae and tubifex worms live where few others can. The families that live in a stream, river or pond therefore tell how polluted it has been in the past weeks. Paste one row for each family and one column for each site, with the numbers of animals (or 1 and 0), and choose a list of scores.
+
+**India: CPCB 2021.** The saprobic score is the mean of the family scores adopted by the Central Pollution Control Board, from 10 (needs clean water) to 1. Class I is clean (7 or more), II lightly, III moderately, IV heavily and V severely polluted. **Britain: BMWP and ASPT** uses the original British scores. **North America: family biotic index** (Hilsenhoff 1988) is the mean tolerance of the animals; here a low value means clean water, and it needs the numbers of animals.
+
+FieldClass knows common spelling variants and older family names, and lists every name without a score. You can add your own scores, or replace those of the list. The column **Without any one family** shows how far the result would move if one family had been missed; when it crosses the border of a class, the result says that the class is uncertain.
+
+Compare sites only when they were sampled in the same way, for the same time, in the same season and kind of habitat. A list made for another region can mislead, and slow or still waters hold fewer mayflies and stoneflies even when they are clean.
 
 ### Matrix population models (from version 1.73)
 
@@ -858,7 +876,7 @@ In the question exports, questions without a recorded answer are left out, and y
 
 ### Statistical validation
 
-The **Statistical Validation** page compares FieldClass with values computed in R for 539 reference cases (2591 values, all modules, including 243 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 70 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
+The **Statistical Validation** page compares FieldClass with values computed in R for 550 reference cases (2663 values, all modules, including 251 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 70 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
 
 ### Citing FieldClass
 

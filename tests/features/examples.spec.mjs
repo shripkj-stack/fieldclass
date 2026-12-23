@@ -43,7 +43,7 @@ test('every example gives its frozen result', async ({ app, browserName }) => {
   for (const key of await page.evaluate(() => SL_PAGES.map(x => x[0]))) {
     const one = async slow => {
       out = [];
-      await page.evaluate(k => { go('stats'); slOpen(k); }, key);
+      await page.evaluate(k => { go('home'); RS_SL = null; go('stats'); slOpen(k); }, key);
       const sec = page.locator(`[data-sl="${key}"]`);
       await sec.getByRole('button', { name: 'Use example data' }).click(); await page.waitForTimeout(200 * slow);
       const runs = sec.locator('button.main, button.secondary:not(.small)', { hasNotText: /Chart with letters/ }), m = await runs.count();
@@ -56,7 +56,7 @@ test('every example gives its frozen result', async ({ app, browserName }) => {
   }
   // the rank tests again with the exact p-value for tied values (v1.70)
   for (const [key, sel, btn] of [['two', 'mwties', /Mann/], ['paired', 'srties', /Wilcoxon/]]) {
-    out = []; await page.evaluate(k => { go('stats'); slOpen(k); }, key); const sec = page.locator(`[data-sl="${key}"]`);
+    out = []; await page.evaluate(k => { go('home'); RS_SL = null; go('stats'); slOpen(k); }, key); const sec = page.locator(`[data-sl="${key}"]`);
     await sec.getByRole('button', { name: 'Use example data' }).click(); await page.selectOption('#' + sel, 'exact'); await sec.locator('.slrun button', { hasText: btn }).click(); await page.waitForTimeout(400);
     await snap(`stats > ${key} > exact with ties`); keep(out);
   }
@@ -81,11 +81,11 @@ test('every example gives its frozen result', async ({ app, browserName }) => {
     }
   }
   for (const P of PAGES.filter(x => x !== 'stats' && x !== 'biology')) {
-    await page.evaluate(p => go(p), P); await page.waitForTimeout(250);
+    await page.evaluate(p => { go(p); RS_SL = null; }, P); await page.waitForTimeout(250);
     const ntabs = TABBED.includes(P) ? await page.locator('#content .ttab').count() : 0;
     for (let ti = 0; ti < Math.max(1, ntabs); ti++) {
       let name = '';
-      const open = async () => { await page.evaluate(p => go(p), P); if (ntabs) { const tb = page.locator('#content .ttab').nth(ti); name = (await tb.innerText()).trim().replace(/\s+\d+$/, '').slice(0, 30); await tb.click(); await page.waitForTimeout(250); } };
+      const open = async () => { await page.evaluate(p => { go(p); RS_SL = null; }, P); if (ntabs) { const tb = page.locator('#content .ttab').nth(ti); name = (await tb.innerText()).trim().replace(/\s+\d+$/, '').slice(0, 30); await tb.click(); await page.waitForTimeout(250); } };
       await open();
       const n = await page.locator('#content button', { hasText: EX }).count();
       const one = async (k, slow) => {

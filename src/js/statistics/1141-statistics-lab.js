@@ -42,7 +42,7 @@ function stats(){SL.key=null;const F=slForms();content.classList.add('statspage'
    <div class="slpage"><div class="card slform"><div class="slrow"><h3>1. Data</h3><button type="button" class="fcex" data-exkey="${ex}" data-ex="1" title="${esc(EX_STATS[ex].t)}" data-fcx="slExample" data-id="${ex}">Use example data</button></div>${form}</div>
    <div class="slout" id="${out}" aria-live="polite"><div class="slempty">The result appears here: what was found, a chart, the numbers, and the text and R script for your report.</div></div></div></section>`}).join('')}`}
 /* show one page (or the list) */
-function slOpen(key,quiet){const S=[...content.querySelectorAll(':scope > [data-sl]')];if(!S.some(s=>s.dataset.sl===(key||'list')))return;const was=SL.key;SL.key=key||null;S.forEach(s=>{s.hidden=s.dataset.sl!==(key||'list')});if(was===SL.key)return;if(!quiet){window.scrollTo(0,0);const h=content.querySelector(`[data-sl="${key||'list'}"] h2`);h&&h.focus({preventScroll:true})}}
+function slOpen(key,quiet){const S=[...content.querySelectorAll(':scope > [data-sl]')];if(!S.some(s=>s.dataset.sl===(key||'list')))return;const was=SL.key;SL.key=key||null;S.forEach(s=>{s.hidden=s.dataset.sl!==(key||'list')});if(was===SL.key)return;fcStep('navSoon');if(!quiet){window.scrollTo(0,0);const h=content.querySelector(`[data-sl="${key||'list'}"] h2`);h&&h.focus({preventScroll:true})}}
 /* a box or a result of a page that is not shown: show the page */
 function slShowFor(el){const s=el&&el.closest&&el.closest('[data-sl]');if(s&&s.hidden)slOpen(s.dataset.sl,true);tlShowFor(el)}
 FCX.slOpen=k=>slOpen(k);FCX.slBack=()=>slOpen(null);FCX.slGo=k=>go(k);FCX.slExample=k=>exStats(k);

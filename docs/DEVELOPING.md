@@ -211,6 +211,17 @@ recorder (`brTap`, `brRows`). The recorder keeps a log of taps with clock times 
 count, so a session survives a closed page. Reference cases start with `c71_` and are run by `valField`
 (`validation/engine/1152-field-method-cases.js`). Pages: `biology/1153-…` and `1154-…`.
 
+### Back, Reset and water quality (v1.75)
+
+`platform/1168-back-reset.js`. **Back:** `navCheck()` runs after each change of the page and pushes one step (`navWhere()`: page, tool,
+test, project) to the browser's history; the address stays the same. `navPop()` closes an open dialog or menu first. A new kind of
+page state that Back should know goes into `navWhere()` and `navShow()`. **Reset:** `rsPlace()` adds the button to each `.tlunit` of
+the Biology Toolkit, each test of the Statistics Lab and the pages in `RS_PAGE`. A new Biology tool only has to add its result object
+to `RS_RES`; first values come from `RS_BIO`, the copy of `bioInputs` made at the start. `back-reset.spec.mjs` presses Reset and Undo in every calculation.
+
+`biology/engine/1169-biotic-index.js` holds the score lists (`BI_SCORE`), other spellings (`BI_ALIAS`) and `biRun`; the page is
+`1170-…`. The BMWP list equals that of the R package biotic, also for 300 random communities.
+
 ### Phones and the reports of the smaller tools (v1.74)
 
 Up to 720 px wide the menu is a panel that `#navBtn` opens (`platform/1167-phone.js`, `phNav`; styles at the end of `look.css`);
@@ -381,6 +392,7 @@ as downloads on the workflow run.
 | `lab-calculators.spec.mjs` | percentage solutions, buffer recipe and dissolved-oxygen saturation give hand-checked answers; a dilution above the stock and a temperature outside 0–40 °C are refused |
 | `analysis-plan.spec.mjs` | a plan is written, locked and versioned with a reason; results on its dataset are marked exploratory, then planned, in the page and the methods text; a change to a locked version is detected |
 | `look.spec.mjs` | the Statistics Lab list and its pages, a result of every test in light and dark, the Home page, the app’s own icons and no text under 12 px |
+| `back-reset.spec.mjs`, `water-quality.spec.mjs`, `shortcut.spec.mjs` | Back and Forward, links to the page above, Reset with Undo in every calculation; water quality; steps for the Windows shortcut |
 | `phone.spec.mjs` | at 360 px: the menu panel and the keyboard in it, nothing wider than the screen, fields of 16 px, results brought into view; the reports of the smaller tools |
 | `project-workflow.spec.mjs` | the five steps and their warnings; a result inserted into a manuscript is flagged when a later run differs; figures; Data Package out and in; the Darwin Core dialog; CSL-JSON, Moodle, QTI, checklist, RO-Crate and schema downloads; search |
 | `methods-text.spec.mjs` | the multiple-testing and planned/exploratory sentences appear in the methods dialog, the R script and the history |

@@ -1082,6 +1082,56 @@
      }
     ]
    }
+  },
+  {
+   "id": "bi-few-families",
+   "method": "biotic-index",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "fewer than 5 scored families at a site",
+   "rationale": "A mean of very few family scores changes greatly with one family.",
+   "reference": "Armitage PD, Moss D, Wright JF, Furse MT (1983) The performance of a new biological water quality score system. Water Research 17: 333–347",
+   "examples": {
+    "trigger": [
+     {
+      "few": [
+       "A"
+      ]
+     },
+     {
+      "few": [
+       "A",
+       "B"
+      ]
+     }
+    ],
+    "ok": [
+     {
+      "few": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "bi-unscored",
+   "method": "biotic-index",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "more than 25% of the families of a site without a score",
+   "rationale": "Score lists are made for a region; families that are missing from the list do not contribute.",
+   "reference": "Mandaville SM (2002) Benthic Macroinvertebrates in Freshwaters. Soil & Water Conservation Society of Metro Halifax",
+   "examples": {
+    "trigger": [
+     {
+      "share": 0.4
+     }
+    ],
+    "ok": [
+     {
+      "share": 0.1
+     }
+    ]
+   }
   }
  ]
 }
