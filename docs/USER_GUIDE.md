@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.73)
+# FieldClass — User guide (version 1.74)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -111,6 +111,8 @@ Download the new `fieldclass.html` and replace the old file *in the same place* 
 ### On a phone 
 
 Download the file to the phone and open it from the Files app in Chrome. For a phone or tablet installation from a web address, see **Settings & Backup → Install & offline use**.
+
+The menu opens from the ☰ button at the top left, so the page has the whole width of the screen. When you press a Run button, the page moves to the result. Swipe a wide chart or table sideways to see all of it.
 
 
 ## 2. Video tutorials

@@ -2459,7 +2459,7 @@
   {
    "id": "degree-days",
    "name": "Degree-days (single sine method)",
-   "page": "Biology Toolkit → Insect development",
+   "page": "Biology Toolkit → Population dynamics",
    "app": [
     "degreeDays"
    ],

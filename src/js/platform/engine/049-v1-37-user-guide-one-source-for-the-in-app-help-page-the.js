@@ -42,7 +42,7 @@ const UG=[
 <h3>Updating to a new version</h3>
 <p>Download the new <code>fieldclass.html</code> and replace the old file <i>in the same place</i> with the same name. Your workspace stays. If the name or folder changes, restore a backup.</p>
 <h3>On a phone</h3>
-<p>Download the file to the phone and open it from the Files app in Chrome. For a phone or tablet installation from a web address, see <b>Settings &amp; Backup → Install &amp; offline use</b>.</p>`,
+<p>Download the file to the phone and open it from the Files app in Chrome. For a phone or tablet installation from a web address, see <b>Settings &amp; Backup → Install &amp; offline use</b>.</p><p>The menu opens from the ☰ button at the top left, so the page has the whole width of the screen. When you press a Run button, the page moves to the result. Swipe a wide chart or table sideways to see all of it.</p>`,
  tr:[['Open Settings & Backup','settings']]},
 {id:'features',icon:'🗂',title:'What FieldClass can do',sum:'Why use FieldClass, how it helps keep results honest, and every module and analysis on one page.',body:`
 <h3>Why FieldClass</h3>

@@ -67,7 +67,7 @@ html .sidebar.fcsb{background:#14243b;border-right:0;padding:18px 12px;gap:8px}h
 .sidebar.fcsb .navsub button.ghost{font-size:13px;min-height:32px;color:#c3cfdf}.sidebar.fcsb .sidebarbottom{font-size:12px;color:#a9b8ce}.sidebar.fcsb .fcver{color:#a9b8ce;font-size:12px}.sidebar.fcsb .fcstat{font-weight:400}.sidebar.fcsb .fcdot{animation:none;box-shadow:none}
 /* ---------- result layout: what was found, the picture, the numbers, the report ---------- */
 .slpage{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:20px;align-items:start}
-.slback{padding:0;margin:0 0 2px;min-height:0;font-size:14px}
+.slback{padding:4px 0;margin:0 0 2px;min-height:28px;font-size:14px}
 .slform{display:flex;flex-direction:column;gap:14px}.slform h3,.slh{margin:0;font-size:16px!important;font-weight:600}.slform textarea{width:100%;min-height:92px}.slform>hr{border:0;border-top:1px solid var(--line);width:100%;margin:2px 0}.slform>p{margin:0}
 .slrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.slrun{display:flex;flex-direction:column;gap:8px}.slrun button{width:100%}
 .slout{min-width:0}.slempty{border:1px dashed var(--ctl);border-radius:12px;padding:32px 24px;color:var(--muted);text-align:center}
@@ -98,7 +98,7 @@ table.sltab{width:100%;min-width:0!important;border-collapse:separate;border-spa
 .hmcols .listrow{border-bottom:1px solid var(--line);padding:10px 0}.hmcols .empty{padding:18px 0;text-align:left}
 @media(max-width:1020px){.slpage,.tlunit>.slpage{grid-template-columns:minmax(0,1fr)}.tljump{width:100%}.hmsteps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1180px){.slbody{grid-template-columns:1fr}}
-@media(max-width:720px){.sidebar.fcsb .navlabel{font-size:0}.sidebar.fcsb .fcgroup::after{content:""}.topbar{padding:0 12px}.content{padding:18px 14px 40px}.welcome h2{font-size:20px}.hmcols{grid-template-columns:1fr;gap:20px}.hmsteps{grid-template-columns:1fr 1fr}.slfound,.slbody,.hmproj{padding:16px}.slextra{padding:0 16px 16px}.topright .search{flex:1 1 90px;min-width:0}.topright{gap:2px}.sidebar.fcsb button.ghost{justify-content:center}.fctoasts{left:12px;right:12px;transform:none;max-width:none}.welcome{align-items:flex-start}}
+@media(max-width:720px){.topbar{padding:0 12px}.content{padding:18px 14px 40px}.welcome h2{font-size:20px}.hmcols{grid-template-columns:1fr;gap:20px}.hmsteps{grid-template-columns:1fr 1fr}.slfound,.slbody,.hmproj{padding:16px}.slextra{padding:0 16px 16px}.topright .search{flex:1 1 90px;min-width:0}.topright{gap:2px}.fctoasts{left:12px;right:12px;transform:none;max-width:none}.welcome{align-items:flex-start}}
 @media(min-width:721px){html.sb-collapsed .sidebar.fcsb .navlabel{font-size:0}html.sb-collapsed .sidebar.fcsb .fcgroup::after{content:""}}
 .slform textarea.tlta{font-family:ui-monospace,Consolas,monospace;font-size:13px;min-height:14em}
 /* field recorder (v1.71): large targets, so that it can be used without looking */
@@ -106,3 +106,16 @@ table.sltab{width:100%;min-width:0!important;border-collapse:separate;border-spa
 @media(max-width:900px){.brkey,.brkeys,.tlunit:has(.brlive)>.tllead{display:none}.brform.brbusy{display:none}.brgrid{grid-template-columns:1fr 1fr}.brbtn{min-height:76px}}
 @media print{.rxbar,.slform,.tlsub,.tljump,.tlcsv,.fssecs,.slback,.slempty{display:none!important}.slpage,.tlunit>.slpage{display:block}}
 #glmModelCard table select{min-width:124px}
+
+/* v1.74 — phones: the menu opens from a button and covers the page, so that the page has the full width */
+#navBtn,.navback{display:none}summary{min-height:24px}
+@media screen and (max-width:720px){#navBtn{display:inline-grid;place-items:center;flex:0 0 44px;height:44px;padding:0;margin-left:-8px}#navBtn svg{width:22px;height:22px}
+ html .sidebar.fcsb{position:fixed;z-index:60;top:0;bottom:0;left:0;height:auto;width:min(280px,84vw);transform:translateX(-102%);visibility:hidden;transition:transform .18s,visibility 0s .18s}
+ html.nav-open .sidebar.fcsb{transform:none;visibility:visible;transition:transform .18s}html.nav-open .navback{display:block;position:fixed;inset:0;z-index:59;background:rgba(9,16,28,.5)}html.nav-open body{overflow:hidden}
+ .sidebar.fcsb button.ghost{min-height:44px}.sidebar.fcsb .navsub button.ghost{min-height:40px}
+ #content :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea),#tModal :is(input:not([type=checkbox]):not([type=radio]),select,textarea),.topright .search{font-size:16px!important}
+ table.sltab :is(th,td){white-space:normal;overflow-wrap:anywhere;padding-right:6px}table.sltab th:not(:first-child),table.sltab td{overflow-wrap:normal}}
+@media(prefers-reduced-motion:reduce){html .sidebar.fcsb{transition:none!important}}
+@media screen and (max-width:720px){.tablewrap table:not(:has(th:nth-child(6))) thead th{overflow-wrap:break-word}}
+@media(hover:none){.figx-btn.figx-btn{position:static;display:block;margin:4px 0 4px auto;width:36px;height:36px;opacity:1}}
+@media screen and (max-width:480px){.xaplot{overflow-x:auto}.xaplot :not(button)>svg,.xaplot>svg{min-width:430px}.xaplot::before{content:"Swipe sideways to see the whole chart";position:sticky;left:0;display:block;width:max-content;font-size:12px;color:var(--muted);margin-bottom:4px}}

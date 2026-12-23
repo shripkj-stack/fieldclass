@@ -1,0 +1,50 @@
+// v1.74: phones (menu, field size, results in view, nothing wider than the screen) and the reports of the smaller tools.
+import { test, expect } from './_app.mjs';
+const phone = page => page.setViewportSize({ width: 360, height: 740 });
+
+test('phone: the menu opens from a button, closes by itself and keeps the keyboard inside', async ({ app }) => {
+  const { page } = app; await phone(page); const side = page.locator('.sidebar'), btn = page.getByRole('button', { name: 'Menu', exact: true });
+  await expect(side).toBeHidden(); expect(await page.evaluate(() => document.querySelector('.main').getBoundingClientRect().width)).toBeGreaterThan(355);
+  await btn.click(); await expect(side).toBeVisible(); await expect(side.getByText('Biology Toolkit')).toBeVisible(); await expect(page.locator('#navBtn')).toHaveAttribute('aria-expanded', 'true');
+  for (let i = 0; i < 25; i++) await page.keyboard.press('Tab'); expect(await page.evaluate(() => !!document.activeElement.closest('.sidebar'))).toBe(true);
+  await page.keyboard.press('Escape'); await expect(side).toBeHidden(); expect(await page.evaluate(() => document.activeElement.id)).toBe('navBtn');
+  await btn.click(); await page.locator('.navback').click({ position: { x: 340, y: 400 } }); await expect(side).toBeHidden();
+  await btn.click(); await side.getByRole('button', { name: 'Biology Toolkit' }).click(); await expect(side).toBeHidden(); expect(await page.evaluate(() => current + document.querySelector('.main').inert)).toBe('biologyfalse');
+  await btn.click(); await page.setViewportSize({ width: 1200, height: 800 }); await expect(side).toBeVisible(); await expect(btn).toBeHidden(); expect(await page.evaluate(() => document.querySelector('.main').inert)).toBe(false);
+});
+
+test('phone: every page and tool fits the screen, with fields that do not make the page zoom', async ({ app }) => {
+  test.setTimeout(180_000); const { page } = app; await phone(page);
+  const bad = await page.evaluate(async () => {
+    const out = [], look = n => { const W = innerWidth; if (document.documentElement.scrollWidth > W + 1) out.push(n + ': wider than the screen');
+      for (const e of document.querySelectorAll('#content input, #content select, #content textarea')) if (e.offsetParent && !/checkbox|radio|range|color|file/.test(e.type) && parseFloat(getComputedStyle(e).fontSize) < 16) { out.push(n + ': small field ' + (e.id || e.name || e.className)); break; }
+      for (const e of document.querySelectorAll('#content button, #content summary')) { const r = e.getBoundingClientRect(); if (e.offsetParent && r.width && (r.height < 24 || r.width < 24)) { out.push(n + ': small button ' + e.textContent.trim().slice(0, 30)); break; } } };
+    for (const [k] of WS_TOOLS) { go(k); await new Promise(r => setTimeout(r, 60)); look(k); }
+    for (const [k] of SL_PAGES) { go('stats'); slOpen(k); look('stats ' + k); }
+    for (const [k] of BIO_TABS) { go('biology'); bioSetTab(k); look('biology ' + k); }
+    return out; });
+  expect(bad).toEqual([]);
+});
+
+test('phone: a Run button brings the result into view', async ({ app }) => {
+  const { page } = app; await phone(page); const seen = () => page.evaluate(() => { const f = [...document.querySelectorAll('.slfound')].find(x => x.offsetParent); if (!f) return -1; return f.getBoundingClientRect().top; });
+  await page.evaluate(() => { go('biology'); bioSetTab('diversity'); }); await page.locator('#content').getByRole('button', { name: 'Use example data' }).first().click(); await page.getByRole('button', { name: 'Calculate indices' }).click();
+  await expect.poll(seen).toBeGreaterThan(50); await expect.poll(seen).toBeLessThan(270);
+  await page.evaluate(() => { go('stats'); slOpen('two'); }); const s = page.locator('[data-sl=two]'); await s.getByRole('button', { name: 'Use example data' }).click(); await s.locator('button.main').first().click(); await expect.poll(seen).toBeGreaterThan(50); await expect.poll(seen).toBeLessThan(270);
+});
+
+test('the smaller tools give a methods text with references and an R script', async ({ app }) => {
+  const { page } = app;
+  const r = await page.evaluate(() => {
+    const go1 = (tab, inp, fn, kind) => { go('biology'); Object.assign(bioInputs, inp); bioSetTab(tab); window[fn](); const s = RX_LAST[kind]; return s ? { t: s.methods.text, refs: s.methods.refs.length, n: s.checks.length, r: rxScript(s), files: (s.files || []).map(f => f.name) } : null; };
+    return {
+      schnabel: go1('markrecap', { snText: EXD.snText }, 'snRun', 'schnabel'), removal: go1('markrecap', { rmText: '38, 26, 12', rmMethod: 'Zippin' }, 'rmRun', 'removal'), two: go1('population', { grN0: '120', grNt: '410', grT: '3' }, 'grRun', 'growthtwo'),
+      logistic: go1('population', { lgN0: '20', lgR: '0.6', lgK: '800', lgT: '15' }, 'lgRun', 'logistic'), dd: go1('population', { ddText: EXD.ddText, ddTL: '10', ddTU: '', ddTarget: '', ddMethod: 'sine' }, 'ddRun', 'degreedays'),
+      hwe: go1('lab', { hwAA: '298', hwAa: '489', hwaa: '213' }, 'hweRun', 'hwe'), pcq: go1('ivi', { pcqText: '1, Sal "x", 2.5\n1, Teak, 3\n2, Sal "x", 1.5\n2, Teak, 4' }, 'pcqRun', 'pcq'),
+      bad: go1('markrecap', { rmText: '38', rmMethod: 'Zippin' }, 'rmRun', 'removal'), badDD: go1('population', { ddText: 'x, 5' }, 'ddRun', 'degreedays') };
+  });
+  expect(r.schnabel.t).toContain('Schnabel 1938'); expect(r.removal.t).toContain('Zippin 1958'); expect(r.removal.r).toContain('FSA::removal'); expect(r.two.t).toContain('no measure of uncertainty'); expect(r.logistic.t).toContain('K = 800');
+  expect(r.dd.t).toContain('single-sine'); expect(r.dd.files).toEqual(['temperatures.csv']); expect(r.hwe.t).toContain('Wigginton'); expect(r.pcq.t).toContain('Pollard 1971'); expect(r.pcq.r).toContain('Sal \\"x\\"'); expect(r.bad).toBeNull(); expect(r.badDD).toBeNull();
+  for (const k of ['schnabel', 'removal', 'two', 'logistic', 'dd', 'hwe', 'pcq']) { expect(r[k].n, k).toBeGreaterThan(1); expect(r[k].refs, k).toBeGreaterThan(1); }
+  await page.evaluate(() => { bioSetTab('lab'); hweRun(); }); await expect(page.locator('#hweOut').getByRole('button', { name: 'Methods text' })).toBeVisible();
+});

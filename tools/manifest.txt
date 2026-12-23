@@ -266,4 +266,6 @@ src/js/biology/1158-functional-diversity.js
 src/js/biology/1163-matrix-population.js
 src/js/biology/1164-functional-response.js
 src/js/biology/1165-interaction-network.js
+src/js/biology/1166-small-tool-reports.js
+src/js/platform/1167-phone.js
 src/page/19.html

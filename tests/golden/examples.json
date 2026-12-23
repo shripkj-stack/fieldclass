@@ -102,8 +102,8 @@
    "first": "15 12 -1 -0.500 5 -0.500 5 1 2 1 2 3"
   },
   "biology > incidence > Incidence-based richness and species accumulation": {
-   "n": 33,
-   "sha": "603c9b095845adfa",
+   "n": 31,
+   "sha": "77ec99088280b17e",
    "first": "6 6.8 1.9 2 87.8 2 6 6 2 6.831 885 7.671"
   },
   "biology > markrecap > Two samples (Chapman)": {
@@ -113,7 +113,7 @@
   },
   "biology > markrecap > Several samples (Schnabel)": {
    "n": 28,
-   "sha": "c167e0f7dd46e499",
+   "sha": "7d1493dc4fa5bd41",
    "first": "433 295 66195 428 1 432.895 294.8 660.7 450.9 428.295 12 302.6"
   },
   "biology > markrecap > Removal": {
@@ -127,13 +127,13 @@
    "first": "142 96 67.6 7 0.35 81.5 65.8 8 -268.436552 87553.9500 353 3"
   },
   "biology > markrecap > Size and arrivals (POPAN)": {
-   "n": 178,
-   "sha": "cec59da9c13d557c",
+   "n": 176,
+   "sha": "4ba1f2745be0ed9b",
    "first": "193 247.7 12.9 7 1.00 248 193 78 86 64 18 -166.909369"
   },
   "biology > occupancy > Occupancy with imperfect detection (single season)": {
-   "n": 60,
-   "sha": "ba9e6c6657a800a7",
+   "n": 58,
+   "sha": "22ccc151063344ba",
    "first": "58.5 95 37.8 76.6 50.0 20 40 41.8 95 28.5 56.3 57.9"
   },
   "biology > distance > Distance sampling": {
@@ -142,8 +142,8 @@
    "first": "92.45 95 65.94 130 0.489 120 0.046 58.6 00.20 40.60 81020406080100120 7.16"
   },
   "biology > counts > Repeated counts": {
-   "n": 138,
-   "sha": "7eb9d3708f55c86f",
+   "n": 133,
+   "sha": "bd3747e2a0d87275",
    "first": "210 40 95 142 311 3.99 95 2.67 5.96 34 22 49"
   },
   "biology > functional > Functional diversity": {
@@ -182,13 +182,13 @@
    "first": "0.38221 0.00456 95 0.36955 0.39486 0 0.0001 1.4655 1.814 0.9994 6012345101001000 2009"
   },
   "biology > population > Logistic projection": {
-   "n": 19,
-   "sha": "9b5e4068e1a01570",
-   "first": "15 796.17 2 4 120 6.106 95 11.01303 757.511 3150200400600800 020135.71262 763107.434176"
+   "n": 17,
+   "sha": "07e330b4831fb167",
+   "first": "15 796.17 2 4 120 6.106 95 11.013024681012140200400600800 020135.71262 763107.434176 295271.956387 297504.798605"
   },
   "biology > population > Length and weight": {
-   "n": 28,
-   "sha": "8646366e7e412a62",
+   "n": 27,
+   "sha": "4e807790b6d6c5e3",
    "first": "28.1 36.2 1.5 2006 1.4127e-6 2.9933 -5.84996 2.9933 0.0708 95 2.7967 3.1899"
   },
   "biology > population > Life table": {
@@ -197,9 +197,9 @@
    "first": "0.9300 3.148 -0.02299 0.9773 0100014000.400080017261 7260.22180016000 60002600.43334709261 5430.24670023400 34001600.47062604561 3410.27620 6000.204031800 18001000.55561301961"
   },
   "biology > population > Degree-days": {
-   "n": 23,
-   "sha": "0c9db841df6c1e64",
-   "first": "47.58 5 202.4 12345011.8923 7935.6847 58 1 14.229 812122 1531.113 0525.053 13.127"
+   "n": 21,
+   "sha": "53926e48b82f58f7",
+   "first": "47.58 5 202.4 1234501020304050 1 14.229 812122 1531.113 0525.053 13.127 510.3035 354"
   },
   "biology > selection > Use and availability": {
    "n": 74,

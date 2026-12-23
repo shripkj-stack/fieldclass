@@ -211,6 +211,16 @@ recorder (`brTap`, `brRows`). The recorder keeps a log of taps with clock times 
 count, so a session survives a closed page. Reference cases start with `c71_` and are run by `valField`
 (`validation/engine/1152-field-method-cases.js`). Pages: `biology/1153-…` and `1154-…`.
 
+### Phones and the reports of the smaller tools (v1.74)
+
+Up to 720 px wide the menu is a panel that `#navBtn` opens (`platform/1167-phone.js`, `phNav`; styles at the end of `look.css`);
+while it is open `.main` is `inert`. Fields have 16 px text there, because iPhones zoom the page for smaller text. Up to 1020 px a
+Run button scrolls to the new `.slfound`. `phone.spec.mjs` checks every page at 360 px.
+
+`biology/1166-small-tool-reports.js` holds the R script (`rx…`), the methods text (`RXM`) and the hooks of Schnabel, removal, two
+counts, logistic projection, degree-days, Hardy–Weinberg and point-centred quarters. `bioLinePlot` now takes its axis numbers from
+`xaTicks`.
+
 ### Packed reference values, populations, feeding and networks (v1.73)
 
 The reference values take 0.95 MB as text and 0.34 MB compressed, and only the Validation page needs them. `BRTD_REFERENCE` holds
@@ -371,6 +381,7 @@ as downloads on the workflow run.
 | `lab-calculators.spec.mjs` | percentage solutions, buffer recipe and dissolved-oxygen saturation give hand-checked answers; a dilution above the stock and a temperature outside 0–40 °C are refused |
 | `analysis-plan.spec.mjs` | a plan is written, locked and versioned with a reason; results on its dataset are marked exploratory, then planned, in the page and the methods text; a change to a locked version is detected |
 | `look.spec.mjs` | the Statistics Lab list and its pages, a result of every test in light and dark, the Home page, the app’s own icons and no text under 12 px |
+| `phone.spec.mjs` | at 360 px: the menu panel and the keyboard in it, nothing wider than the screen, fields of 16 px, results brought into view; the reports of the smaller tools |
 | `project-workflow.spec.mjs` | the five steps and their warnings; a result inserted into a manuscript is flagged when a later run differs; figures; Data Package out and in; the Darwin Core dialog; CSL-JSON, Moodle, QTI, checklist, RO-Crate and schema downloads; search |
 | `methods-text.spec.mjs` | the multiple-testing and planned/exploratory sentences appear in the methods dialog, the R script and the history |
 | `proportions.spec.mjs` | two categories get a Wilson interval by default with Clopper–Pearson for comparison; choosing Clopper–Pearson changes the result and the R script |

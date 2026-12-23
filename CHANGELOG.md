@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.74 — 2026-12-23
+**Easier on phones, and a report for every calculation of the Biology Toolkit that tests or estimates something.** No result changes. All 2591 R reference values agree.
+
+**For users**
+- **Methods text and R script** for seven more tools: several samples (Schnabel; Schumacher and Eschmeyer), removal sampling, growth from two counts, logistic projection, degree-days, Hardy–Weinberg, and point-centred quarters. Their results can now also be added to a manuscript and are kept in the analysis history.
+- **Phones:** the menu opens from a ☰ button and shows names, not only icons; the page has the full width of the screen. After pressing a Run button the page moves to the result. Fields no longer make an iPhone zoom in, small buttons are easier to press, and charts can be read by swiping.
+- **Charts** of the older Biology Toolkit tools have round numbers on their axes (0, 10, 20 instead of 0, 9.34, 18.68).
+
+**For the code and testing**
+- Every page and tool is checked at the width of a small phone (360 px).
+- Every page and every example was timed on a simulated computer six times slower: it starts in about 1.6 s and no step stops the page for more than 0.45 s.
+
 ## 1.73 — 2026-12-22
 **Three new methods for populations, feeding and links between species, and a file that is smaller than the last one.** No earlier result changes. All 2591 R reference values agree (124 of them new).
 
