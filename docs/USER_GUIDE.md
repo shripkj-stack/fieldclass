@@ -115,7 +115,8 @@ FieldClass does not need to be installed. If you want it on the desktop and in t
 1. Open your **Downloads** folder and find **Create FieldClass shortcut.cmd**.
 2. Right-click it, choose **Properties**, tick **Unblock** at the bottom and click **OK**. Without this step Windows may say “These files can’t be opened”, because it blocks scripts that were downloaded.
 3. Double-click the file. If Windows shows “Windows protected your PC”, click **More info → Run anyway**.
-4. Open **FieldClass** from the desktop or the Start menu. Right-click its taskbar icon and choose **Pin to taskbar** if you wish.
+4. Open **FieldClass** from the desktop or the Start menu. 
+5. To have it on the taskbar, close it, type **FieldClass** in the Start menu, right-click the result and choose **Pin to taskbar**. Do not pin it while it is open, because the taskbar then shows the logo of the browser.
 
 If Windows still blocks the file, the same box in Settings shows how to make the shortcut by hand, with the line to paste. Keep `fieldclass.html` in one place and save each new version over it with the same name.
 
