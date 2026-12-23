@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.75 — not released yet
+**For users**
+- **Desktop shortcut on Windows:** Settings & Backup now shows every step after the download, including **Unblock**, which Windows often needs. If the file stays blocked, the page gives a line to paste, to make the shortcut by hand.
+
 ## 1.74 — 2026-12-23
 **Easier on phones, and a report for every calculation of the Biology Toolkit that tests or estimates something.** No result changes. All 2591 R reference values agree.
 

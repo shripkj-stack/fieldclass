@@ -108,6 +108,17 @@ FieldClass is normally opened from the file on your computer. If someone puts it
 
 Download the new `fieldclass.html` and replace the old file *in the same place* with the same name. Your workspace stays. If the name or folder changes, restore a backup. 
 
+### On Windows: a shortcut on the desktop
+
+FieldClass does not need to be installed. If you want it on the desktop and in the Start menu, in a window of its own, open **Settings & Backup → Install & offline use** and click **Create desktop app shortcut…**. Then:
+
+1. Open your **Downloads** folder and find **Create FieldClass shortcut.cmd**.
+2. Right-click it, choose **Properties**, tick **Unblock** at the bottom and click **OK**. Without this step Windows may say “These files can’t be opened”, because it blocks scripts that were downloaded.
+3. Double-click the file. If Windows shows “Windows protected your PC”, click **More info → Run anyway**.
+4. Open **FieldClass** from the desktop or the Start menu. Right-click its taskbar icon and choose **Pin to taskbar** if you wish.
+
+If Windows still blocks the file, the same box in Settings shows how to make the shortcut by hand, with the line to paste. Keep `fieldclass.html` in one place and save each new version over it with the same name.
+
 ### On a phone 
 
 Download the file to the phone and open it from the Files app in Chrome. For a phone or tablet installation from a web address, see **Settings & Backup → Install & offline use**.
