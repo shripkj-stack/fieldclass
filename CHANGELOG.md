@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.76 — 2026-12-23
+**Paste from Excel into every data box.** The calculations have not changed. All 2663 R reference values agree.
+
+**Corrected**
+- **Two groups side by side** pasted from Excel into “Compare three or more groups” or the group charts were read as a group column and a value column, which gave wrong groups. The box showed them as such. Three or more columns were read correctly. If you pasted two columns there, check that analysis.
+- **1,234** pasted from Excel into a list of values was read as the two values 1 and 234.
+- A heading with a number, such as “Plot 1”, above a list of values added the value 1.
+
+**For users**
+- Headings can be copied with the data in every tool. Before, nine tools refused them.
+- Paste two columns into the first of two boxes and both are filled, with their names. A group column beside a value column works too.
+- Each data box says how to paste, and then what was read: the numbers of values, groups, rows and columns, and any cells that are not numbers.
+- **Desktop shortcut on Windows:** a new shortcut script gives the pinned icon and the open window the same identity, so that the taskbar shows one icon. Settings names the file that the shortcut opens.
+- The results table of the Statistics Lab is no longer cut off in windows between 1180 and 1380 pixels wide.
+- Names with commas, empty corner cells, Indian grouping (1,23,456) and decimal commas in pasted cells are understood.
+
+**For the code and testing**
+- Every example is pasted as spreadsheet cells, with and without a heading row, and must give the same result.
+
 ## 1.75 — 2026-12-23
 **Back and Reset everywhere, and water quality from the animals that live in the water.** No earlier result changes. All 2663 R reference values agree (72 of them new).
 

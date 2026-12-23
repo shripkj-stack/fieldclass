@@ -61,9 +61,9 @@ function csvCell(v){return '"'+csvSafeText(v).replace(/"/g,'""')+'"'}
 function csvRow(line){return parseCSV(String(line??''))[0]||[]}
 function safeUrl(u){u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:''}
 function fmtP(p){return !Number.isFinite(p)?'—':p<0.0001?'< 0.0001':p.toFixed(4)}
-function parseNumList(text){return String(text||'').split(/[\s,;]+/).filter(t=>t!=='').map(Number).filter(v=>Number.isFinite(v))}
+function parseNumList(text){return pbList(text).split(/[\s,;]+/).filter(t=>t!=='').map(Number).filter(v=>Number.isFinite(v))}
 /* v1.47: entries that are not numbers are reported, and paired boxes stay aligned */
-function numTokens(text){return String(text||'').split(/[\s,;]+/).filter(t=>t!=='')}
+function numTokens(text){return pbList(text).split(/[\s,;]+/).filter(t=>t!=='')}
 function numIsFin(t){return t!==''&&Number.isFinite(Number(t))}
 function numQ(list){const u=[...new Set(list)];return u.slice(0,5).map(t=>'“'+esc(String(t).slice(0,20))+'”').join(', ')+(u.length>5?` and ${u.length-5} more`:'')}
 /* one entry per pair in both boxes: a pair with a missing or non-numeric entry is left out; if the boxes differ in length and contain non-numbers, the pairing is unknown */

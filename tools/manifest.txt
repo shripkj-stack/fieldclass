@@ -151,6 +151,7 @@ src/js/statistics/072-v1-40-r-scripts-and-methods-text-for-the-added-analyses.js
 src/js/validation/engine/073-v1-40-validation-page-added-analyses.js
 src/js/validation/073-v1-40-validation-page-added-analyses.js
 src/js/platform/074-v1-40-user-guide-try-it-actions.js
+src/js/platform/engine/1171-paste.js
 src/js/platform/engine/075-sidebar-fixed-while-scrolling-section-sub-pages-collapse.js
 src/js/platform/075-sidebar-fixed-while-scrolling-section-sub-pages-collapse.js
 src/js/biology/engine/076-v1-42-many-sites-indicator-species-indval-simper-constra.js
@@ -271,4 +272,5 @@ src/js/biology/1170-biotic-index.js
 src/js/biology/1166-small-tool-reports.js
 src/js/platform/1167-phone.js
 src/js/platform/1168-back-reset.js
+src/js/platform/1172-paste.js
 src/page/19.html

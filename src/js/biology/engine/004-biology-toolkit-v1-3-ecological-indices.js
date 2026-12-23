@@ -11,7 +11,7 @@ function chiInv(p,df){if(p<=0)return 0;let lo=0,hi=Math.max(10,df+200*Math.sqrt(
 /* ---------- parsing ---------- */
 function parseAbundance(text){
  const out=[],notes=[],raw=String(text||'').replace(/\r/g,'');
- const lines=raw.split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('#'));
+ const lines=pbLines(raw.split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('#')));
  if(!lines.length)return {items:[],notes,named:false};
  const hasLetters=/[A-Za-zÀ-ɏ]/.test(raw);
  if(!hasLetters){parseNumList(raw).forEach((v,i)=>out.push({name:`Species ${i+1}`,count:v}));return finishAbundance(out,notes,false)}

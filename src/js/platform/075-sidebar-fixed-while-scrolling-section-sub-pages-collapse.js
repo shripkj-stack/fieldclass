@@ -112,7 +112,4 @@ async function exwbDownload(){try{const X=await ensureXLSX(),wb=X.utils.book_new
   if(typeof EXWB_EXPECTED!=='undefined'){const e=[['Sheet','Analysis','Result','Value','Checked in R'],...EXWB_EXPECTED];const ws=X.utils.aoa_to_sheet(e);ws['!cols']=[{wch:26},{wch:34},{wch:40},{wch:16},{wch:30}];X.utils.book_append_sheet(wb,ws,'Expected results')}
   X.writeFile(wb,'FieldClass_example_data_v'+APP_VERSION+'.xlsx')}catch(e){console.error(e);fcErr('The example workbook could not be made.',e)}}
 
-document.addEventListener('paste',e=>{const t=e.target;if(!t||t.tagName!=='TEXTAREA'||!(['anovaGroups','chiTable'].includes(t.id)||t.dataset.gc==='text'))return;
- const txt=(e.clipboardData||window.clipboardData).getData('text');if(!txt||!txt.includes('\t'))return;
- const out=t.id==='chiTable'?exwbToMatrix(txt):exwbToGroups(txt);if(!out)return;
- e.preventDefault();t.value=out;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}))},true);
+

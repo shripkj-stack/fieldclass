@@ -1,4 +1,4 @@
-# FieldClass — User guide (version 1.75)
+# FieldClass — User guide (version 1.76)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -108,6 +108,18 @@ FieldClass is normally opened from the file on your computer. If someone puts it
 
 Download the new `fieldclass.html` and replace the old file *in the same place* with the same name. Your workspace stays. If the name or folder changes, restore a backup. 
 
+### Pasting from Excel
+
+You never have to type your data. Select the cells in Excel, LibreOffice or Google Sheets, copy them (**Ctrl+C**), click in the data box and paste (**Ctrl+V**). Headings can be copied too. The commas in the examples are only another way to write a table.
+
+The line under each box says what was read, for example “Read: 21 rows and 5 columns, and the headings”, and names cells that are not numbers. Look at it before you run the calculation.
+
+**Two boxes at once.** In tests with two boxes, such as Group 1 and Group 2, copy both columns and paste them into the first box; FieldClass fills both and takes the names from the headings. A column of groups beside a column of values also works.
+
+**Three or more groups.** Paste one column for each group with the names in the first row, or a group column and a value column, or one row for each group with its name first.
+
+**Numbers.** 1,234 and 1,23,456 are read as whole numbers when they are pasted from a spreadsheet, and decimal commas (12,5) are changed to points. If you type numbers yourself, a comma separates two values, so write 1234 and 12.5.
+
 ### Going back, and starting again
 
 **Back.** The ← button at the top, the Back button of the browser and the back gesture of a phone all show the previous page of FieldClass. Inner pages also have a link to the page above them, such as **← Statistics Lab**.
@@ -124,7 +136,7 @@ FieldClass does not need to be installed. If you want it on the desktop and in t
 4. Open **FieldClass** from the desktop or the Start menu. 
 5. To have it on the taskbar, close it, type **FieldClass** in the Start menu, right-click the result and choose **Pin to taskbar**. Do not pin it while it is open, because the taskbar then shows the logo of the browser.
 
-If Windows still blocks the file, the same box in Settings shows how to make the shortcut by hand, with the line to paste. Keep `fieldclass.html` in one place and save each new version over it with the same name.
+If Windows still blocks the file, the same box in Settings shows how to make the shortcut by hand, with the line to paste. The shortcut always opens the same file. A copy of FieldClass in another folder opens in an ordinary browser tab and has its own saved work, so keep one `fieldclass.html` and save each new version over it with the same name.
 
 ### On a phone 
 

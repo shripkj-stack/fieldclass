@@ -2,7 +2,7 @@
 let bioTab=null,/* the open tool; null: the list */ bioLast={},bioInputs={divText:'',divBase:'e',divRare:'',cmpA:'',cmpB:'',cmpNameA:'Site A',cmpNameB:'Site B',mrM:'',mrC:'',mrR:'',dispText:'',iviText:'',iviQ:'',iviArea:''};
 
 /* ---------- page shell ---------- */
-function bioSetTab(t){bioSaveInputs();bioTab=t;biology()}
+function bioSetTab(t){fcStep('rsBlur');bioSaveInputs();bioTab=t;biology()}
 function bioSaveInputs(){document.querySelectorAll('[data-bio]').forEach(el=>{bioInputs[el.dataset.bio]=el.value})}
 function bioTA(key,ph,rows=8){return `<textarea data-bio="${key}" id="bta_${key}" placeholder="${esc(ph)}" style="width:100%;min-height:${rows*1.6}em;font-family:ui-monospace,Consolas,monospace;font-size:13px">${esc(bioInputs[key]||'')}</textarea>${/…/.test(ph)?'':`<div style="margin-top:6px"><button type="button" class="secondary fcex" onclick="bioUseExample('${key}')">Use example data</button></div>`}`}
 function bioIn(key,ph,type='number',extra=''){return `<input data-bio="${key}" type="${type}" value="${esc(bioInputs[key]||'')}" placeholder="${esc(ph)}" ${extra}>`}
@@ -100,7 +100,7 @@ function bioIVIPageV16(){
 function bioRunIVI(){
  bioSaveInputs();const Q=Number(bioInputs.iviQ),area=Number(bioInputs.iviArea)||0,errs=[],sp=[];
  if(!(Number.isInteger(Q)&&Q>0)){bioErr('iviOut','Enter the total number of quadrats (a whole number ≥ 1).');return}
- String(bioInputs.iviText||'').split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('#')).forEach((l,i)=>{let parts=l.split(/[,\t;]+/).map(s=>s.trim()).filter(s=>s!=='');let nums=[];while(parts.length&&/^-?\d+(\.\d+)?$/.test(parts[parts.length-1]))nums.unshift(Number(parts.pop()));let name=parts.join(', ');if(!name||nums.length<2||nums.length>3){errs.push(`Line ${i+1}: expected “name, individuals, quadrats[, basal area]”.`);return}let [n,q,ba]=nums;if(n<0||q<0||q>Q||!Number.isInteger(q))errs.push(`Line ${i+1} (${name}): quadrats must be a whole number between 0 and ${Q}.`);if(q===0&&n>0)errs.push(`Line ${i+1} (${name}): individuals recorded but present in 0 quadrats.`);if(n>0&&q>n)errs.push(`Line ${i+1} (${name}): present in more quadrats (${q}) than individuals counted (${n}).`);sp.push({name,n,q,ba})});
+ pbLines(bioLines(bioInputs.iviText)).forEach((l,i)=>{let parts=l.split(/[,\t;]+/).map(s=>s.trim()).filter(s=>s!=='');let nums=[];while(parts.length&&/^-?\d+(\.\d+)?$/.test(parts[parts.length-1]))nums.unshift(Number(parts.pop()));let name=parts.join(', ');if(!name||nums.length<2||nums.length>3){errs.push(`Line ${i+1}: expected “name, individuals, quadrats[, basal area]”.`);return}let [n,q,ba]=nums;if(n<0||q<0||q>Q||!Number.isInteger(q))errs.push(`Line ${i+1} (${name}): quadrats must be a whole number between 0 and ${Q}.`);if(q===0&&n>0)errs.push(`Line ${i+1} (${name}): individuals recorded but present in 0 quadrats.`);if(n>0&&q>n)errs.push(`Line ${i+1} (${name}): present in more quadrats (${q}) than individuals counted (${n}).`);sp.push({name,n,q,ba})});
  if(errs.length){document.getElementById('iviOut').innerHTML=bioNotes(errs);return}
  if(!sp.length){bioErr('iviOut','Enter at least one species.');return}
  const withBA=sp.filter(s=>s.ba!==undefined).length;if(withBA&&withBA<sp.length){bioErr('iviOut','Basal area is given for some species but not others. Provide it for all species, or for none.');return}

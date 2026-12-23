@@ -2,7 +2,7 @@
 /* Computation from 018-v1-8-biology-toolkit-ui.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 function bioMetric(items){return `<div class="grid grid3" style="margin-top:15px">${items.map(([l,v])=>`<div class="card metric"><div><h3 style="font-size:20px">${v}</h3><p>${l}</p></div></div>`).join('')}</div>`}
 function bioLines(text){return String(text||'').replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('#'))}
-function bioSplit(line){return line.split(/\t|,|;/).map(x=>x.trim())}
+function bioSplit(line){return line.split(line.includes('\t')?/\t/:/,|;/).map(x=>x.trim())}
 function bioCSVrows(rows){return rows.map(r=>r.map(x=>String(x).replace(/<[^>]+>/g,'')))}
 function bioLinePlot(series,{xl,yl,logY=false,W=520,H=250,band=null,yMin=null}){const m={l:56,r:14,t:12,b:42},xs=series.flatMap(s=>s.pts.map(p=>p[0])),ysRaw=series.flatMap(s=>s.pts.map(p=>p[1])).concat(band?band.flatMap(b=>[b[1],b[2]]):[]),ys=logY?ysRaw.filter(v=>v>0).map(Math.log10):ysRaw;if(!xs.length||!ys.length)return '';
  let x0=Math.min(...xs),x1=Math.max(...xs),y0=yMin!==null?yMin:Math.min(0,...ys),y1=Math.max(...ys);if(logY){y0=Math.floor(Math.min(...ys));y1=Math.ceil(Math.max(...ys));if(y1===y0)y1=y0+1}if(x1===x0)x1=x0+1;if(y1===y0)y1=y0+1;let yk=[];if(!logY){yk=xaTicks(y0,y1);const st=yk[1]-yk[0];if(st>0&&y1>yk[yk.length-1]+st*1e-9){y1=yk[yk.length-1]+st;yk=xaTicks(y0,y1)}}

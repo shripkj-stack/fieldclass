@@ -58,7 +58,9 @@ let RS_SL=null;
 function rsKeepStats(){RS_SL=[...content.querySelectorAll(':scope > section[data-sl]')].map(S=>[S.dataset.sl,rsRead(S),[...S.querySelector('.slout').childNodes]])}
 function rsGiveStats(){const L=RS_SL;RS_SL=null;(L||[]).forEach(([k,V,N])=>{const S=content.querySelector(`:scope > section[data-sl="${k}"]`);if(!S)return;rsWrite(S,V);S.querySelector('.slout').replaceChildren(...N)})}
 /* steps of go() and slOpen() */
-function rsBeforeGo(){if(current==='stats'&&content.querySelector(':scope > section[data-sl]'))rsKeepStats()}
+/* a box that still has the focus reports its change now, not while the page is being replaced */
+function rsBlur(){const a=document.activeElement;if(a&&a!==document.body&&content.contains(a)&&/^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName))a.blur()}
+function rsBeforeGo(){rsBlur();if(current==='stats'&&content.querySelector(':scope > section[data-sl]'))rsKeepStats()}
 function rsAfterGo(){if(current==='stats')rsGiveStats()}
 function navSoon(){queueMicrotask(navCheck)}
 (function(){try{

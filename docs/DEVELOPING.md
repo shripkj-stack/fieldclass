@@ -211,6 +211,15 @@ recorder (`brTap`, `brRows`). The recorder keeps a log of taps with clock times 
 count, so a session survives a closed page. Reference cases start with `c71_` and are run by `valField`
 (`validation/engine/1152-field-method-cases.js`). Pages: `biology/1153-…` and `1154-…`.
 
+### Pasting from a spreadsheet (v1.76)
+
+`platform/engine/1171-paste.js` reads tab-separated cells (`pbTsv`), cleans numbers (`pbNums`: thousands, decimal commas), finds a
+heading (`pbHasHead`, `pbListHead`) and splits two columns (`pbSplit`). `platform/1172-paste.js` is the only paste handler of the data
+boxes and writes the note under each box; `pbKind()` says what a box holds. A new data box in a Biology tool is a `table` without
+further work; a box for a list of values goes into `PB_LIST`. A tool that needs no heading reads its lines with
+`pbLines(bioLines(text))`. Text that is not from a spreadsheet is not changed, because a comma then separates values.
+`paste.spec.mjs` pastes every example as cells, with and without a heading row.
+
 ### Back, Reset and water quality (v1.75)
 
 `platform/1168-back-reset.js`. **Back:** `navCheck()` runs after each change of the page and pushes one step (`navWhere()`: page, tool,
@@ -392,6 +401,7 @@ as downloads on the workflow run.
 | `lab-calculators.spec.mjs` | percentage solutions, buffer recipe and dissolved-oxygen saturation give hand-checked answers; a dilution above the stock and a temperature outside 0–40 °C are refused |
 | `analysis-plan.spec.mjs` | a plan is written, locked and versioned with a reason; results on its dataset are marked exploratory, then planned, in the page and the methods text; a change to a locked version is detected |
 | `look.spec.mjs` | the Statistics Lab list and its pages, a result of every test in light and dark, the Home page, the app’s own icons and no text under 12 px |
+| `paste.spec.mjs` | every example pasted as spreadsheet cells gives the same result; thousands, headings, two columns, refusals, the notes |
 | `back-reset.spec.mjs`, `water-quality.spec.mjs`, `shortcut.spec.mjs` | Back and Forward, links to the page above, Reset with Undo in every calculation; water quality; steps for the Windows shortcut |
 | `phone.spec.mjs` | at 360 px: the menu panel and the keyboard in it, nothing wider than the screen, fields of 16 px, results brought into view; the reports of the smaller tools |
 | `project-workflow.spec.mjs` | the five steps and their warnings; a result inserted into a manuscript is flagged when a later run differs; figures; Data Package out and in; the Darwin Core dialog; CSL-JSON, Moodle, QTI, checklist, RO-Crate and schema downloads; search |

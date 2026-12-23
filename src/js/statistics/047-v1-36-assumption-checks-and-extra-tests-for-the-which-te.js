@@ -1,6 +1,6 @@
 
 /* ---- v1.36 Statistics Lab cards: Fisher's exact test, goodness of fit, Friedman test, linear regression ---- */
-function tgParseTable(id){const txt=(document.getElementById(id)||{}).value||'';return txt.trim().split(';').map(r=>r.trim()).filter(Boolean).map(r=>r.split(',').map(x=>x.trim()).filter(x=>x!=='').map(Number))}
+function tgParseTable(id){return pbCounts((document.getElementById(id)||{}).value).M}
 function runFisher(){const rows=tgParseTable('chiTable'),o=document.getElementById('chiout');if(rows.length!==2||rows.some(r=>r.length!==2)){o.innerHTML='<div class="notice">Fisher’s exact test here needs a 2 × 2 table, e.g. <code>3, 9; 10, 2</code>. For larger tables with small expected counts, combine categories or use R (<code>fisher.test</code>).</div>';return}
  const r=fcRun('fisher-exact',{op:'tgFisher2',t:rows}).raw;if(r.error){o.innerHTML=`<div class="notice">${esc(r.error)}</div>`;return}const f=v=>v===Infinity?'∞':fmt(v);
  slResult(o,{title:'Result: Fisher’s exact test (2 × 2)',h:r.p<.05?'The rows and the columns are associated.':'No clear association was found between the rows and the columns.',m:`The association is ${r.p<.05?'':'not '}statistically significant (${slP(r.p)}).${r.p<.05?'':' This does not show that there is none.'}`,...slTablePic(rows),

@@ -36,15 +36,14 @@ const EXWB_STATS='Statistics Lab',EXWB_BIO='Biology Toolkit';
 /* Paste from Excel: boxes that expect "Group: values" lines or "a, b; c, d" tables also accept a table copied from a spreadsheet */
 function exwbTable(t){return String(t).replace(/\r/g,'').split('\n').filter(l=>l.trim()).map(l=>l.split('\t').map(x=>x.trim()))}
 const exwbIsNum=x=>x!==''&&Number.isFinite(Number(String(x).replace(',','.')));
-function exwbToGroups(t){const R=exwbTable(t);if(R.length<2||R.every(r=>r.length<2))return null;
- const w=Math.max(...R.map(r=>r.length));
- /* long format: group, value (optional heading) */
- if(w===2){const body=R.filter(r=>exwbIsNum(r[1]));if(body.length>=R.length-1&&body.every(r=>!exwbIsNum(r[0])||r[0]!=='')){const m=new Map();body.forEach(r=>{const k=r[0]||'Group';if(!m.has(k))m.set(k,[]);m.get(k).push(r[1])});if(m.size>=2)return [...m].map(([k,v])=>k+': '+v.join(', ')).join('\n')}}
- /* wide format: one column per group, first row = group names */
- const head=R[0].some(x=>x!==''&&!exwbIsNum(x)),labs=head?R[0]:Array.from({length:w},(_,j)=>'Group '+(j+1)),body=head?R.slice(1):R;
- const cols=labs.map((l,j)=>({l:l||'Group '+(j+1),v:body.map(r=>r[j]).filter(exwbIsNum)})).filter(c=>c.v.length);
- return cols.length>=2?cols.map(c=>c.l+': '+c.v.join(', ')).join('\n'):null}
-function exwbToMatrix(t){let R=exwbTable(t);if(R.length<2)return null;if(R[0].some(x=>x!==''&&!exwbIsNum(x)))R=R.slice(1);if(R.length&&R.every(r=>!exwbIsNum(r[0])))R=R.map(r=>r.slice(1));R=R.map(r=>r.filter(x=>x!==''));if(R.length<2||R.some(r=>!r.length||!r.every(exwbIsNum)))return null;return R.map(r=>r.join(', ')).join('; ')}
+/* v1.76: groups in columns (names in the first row), or a group column and a value column, or one group in each row */
+function exwbToGroups(t){const R=pbNums(pbTsv(t)).rows.filter(r=>r.some(x=>x!==''));if(R.length<2||R[0].length<2)return null;const head=pbHasHead(R)?R[0]:null,B=head?R.slice(1):R,w=B[0].length,first=B.map(r=>r[0]),text=first.every(x=>x!==''&&!pbIsNum(x)),nm=x=>String(x).replace(/\s*:\s*/g,' '),out=G=>G.filter(g=>g[1].length).length>=2?G.filter(g=>g[1].length).map(([k,v])=>nm(k)+': '+v.join(', ')).join('\n'):null;
+ const long=()=>{const m=new Map();B.forEach(r=>{if(r[0]===''||!pbIsNum(r[1]))return;if(!m.has(r[0]))m.set(r[0],[]);m.get(r[0]).push(r[1])});return out([...m])};
+ if(w===2&&text)return long();
+ if(w===2&&head&&/^(group|treat|site|habitat|code|categ|level|class|type|plot|block)/i.test(head[0])&&new Set(first).size<=B.length/2)return long();
+ if(text&&!head)return out(B.map(r=>[r[0],r.slice(1).filter(pbIsNum)]));
+ return out(Array.from({length:w},(_,j)=>j).slice(text?1:0).map(j=>[head&&head[j]||'Group '+(j+1-(text?1:0)),B.map(r=>r[j]).filter(pbIsNum)]))}
+function exwbToMatrix(t){const R=pbNums(pbTsv(t)).rows,C=pbCounts(R.map(r=>r.join('\t')).join('\n')).M;return C.length<2||C.some(r=>!r.length||r.length!==C[0].length||r.some(v=>!Number.isFinite(v)))?null:C.map(r=>r.join(', ')).join('; ')}
 /* Main results for each example (FieldClass v1.41); every value was reproduced in R — with the app's own "⤓ R script" export, or with the R code named */
 const EXWB_EXPECTED=[
  ['Descriptive','Descriptive statistics','Mean; SD; 95% CI for the mean','28.80; 0.7952; 28.34 – 29.26','R script ✓ (mean, sd, t.test)'],
