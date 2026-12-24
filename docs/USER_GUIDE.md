@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.78)
+# FieldClass: Biology Research & Teaching — User guide (version 1.79)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -212,7 +212,7 @@ Correct arithmetic is only part of a trustworthy result. FieldClass also guards 
 |---|---|
 | A test that does not suit the data | The test guide checks normality, equal variances, outliers and expected counts, and recommends a test with its reasons. |
 | A wrong number from the software | Every method is validated against R, and each analysis carries its own R cross-check. |
-| A result that cannot be true | 20 plausibility checks flag results that are computed correctly but unlikely to be true: a length–weight exponent outside the usual range, an LC50 extrapolated beyond the tested doses, a survival estimate stuck at its boundary, or a pooled ratio on the wrong scale. |
+| A result that cannot be true | 46 plausibility checks flag results that are computed correctly but unlikely to be true: a length–weight exponent outside the usual range, an LC50 extrapolated beyond the tested doses, a survival estimate stuck at its boundary, or a pooled ratio on the wrong scale. |
 | A methods section that leaves things out | The methods text records the test, its options, the software and the references. |
 | A result computed on data that later changed | The Analysis history marks it “changed since”, and 📂 Data as used opens the data exactly as analysed. |
 | Many tests, one of them “significant” | When several tests have been run on the same dataset version, the result says how many and what that does to the chance of a false positive, and offers Holm or Benjamini–Hochberg adjusted p-values for the methods text. |
@@ -281,7 +281,7 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 | Research Hub | Research projects and tasks, literature library, title/abstract screening (one or two reviewers, with Cohen’s kappa ✓), data extraction, manuscripts, PRISMA 2020 flow diagrams; review reproducibility (search documentation, provenance, likely duplicates, screening history and conflict resolution, versioned extraction, RoB 2 / ROBINS-I / SYRCLE / CEE risk of bias, GRADE, audit trail, reproducibility package) | Research Hub |
 | Data Laboratory | Datasets with CSV and Excel import/export; data-sheet designer for 16 study types (Excel sheets with drop-downs, range checks, data dictionary, randomised layouts) that suggests the analyses for the design | Data Laboratory |
 | Data Quality | Validation rules, quality reports, Excel round-trip | Data Quality & Excel |
-| Teaching Studio | Programmes and syllabus (units, topics, subtopics, course and programme outcomes, versions, import from PDF/Word/Excel), lecture planner with lesson plans and progress reports, study materials at four academic levels (Word, PDF), lecture presentations with diagrams (PowerPoint, PDF, present mode), diagram and infographic studio with templates (PNG 300 dpi, SVG, PDF), resource library linked to topics, schedule, question bank with Bloom’s levels and AI-assisted questions, exam papers (Bengali/bilingual, Word export), offline student quizzes with item analysis | Teaching Studio |
+| Teaching Studio | Programmes and syllabus (units, topics, subtopics, course and programme outcomes, versions, import from PDF/Word/Excel), lecture planner with lesson plans and progress reports, study materials at four academic levels (Word, PDF), lecture presentations with diagrams (import from PowerPoint, PDF, Word; presenter view; export to PowerPoint and PDF), diagram and infographic studio with templates (PNG 300 dpi, SVG, PDF), resource library linked to topics, schedule, question bank with Bloom’s levels and AI-assisted questions, exam papers (Bengali/bilingual, Word export), offline student quizzes with item analysis | Teaching Studio |
 | Document Studio | Merge, split, reorder, rotate and compress PDFs; images ↔ PDF; watermarks and page numbers; offline OCR | Document Studio |
 
 
@@ -617,13 +617,51 @@ The editor shows the text on the left and a live preview on the right. Formattin
 
 ### Presentations
 
-**＋ New presentation**: **from a study material** (each section becomes slides, tables stay tables, questions become discussion slides — no AI needed), **from the syllabus** (title, objectives from the course outcomes, a slide per subtopic to fill in, questions from your bank), **with an AI chat** (copy the prompt, paste the reply: bullets, flowcharts, tables and discussion questions are recognised), or **blank**.
+**📥 Import slides** brings in the lectures you already have (see below). **＋ New presentation** makes one: **from a study material** (each section becomes slides, tables stay tables, questions become discussion slides — no AI needed), **from the syllabus** (title, objectives from the course outcomes, a slide per subtopic to fill in, questions from your bank), **with an AI chat** (copy the prompt, paste the reply: bullets, flowcharts, tables and discussion questions are recognised), **blank**, or **from a file**.
 
-- Slide layouts: title, section divider, bullet points (two levels), two columns or comparison, table, **diagram**, picture with caption, and discussion question. Diagrams are drawn from a few lines of text: a **flowchart** (steps in order, or "A -> B -> C"), a **cycle** (e.g. a life cycle), a **hierarchy** (indented lines, e.g. a classification) or a **comparison** (A vs B).
+- Slide layouts: title, section divider, bullet points (two levels), two columns or comparison, table, **diagram**, picture with caption, discussion question, and **free slide**, on which you place things yourself. Diagrams are drawn from a few lines of text: a **flowchart** (steps in order, or "A -> B -> C"), a **cycle** (e.g. a life cycle), a **hierarchy** (indented lines, e.g. a classification) or a **comparison** (A vs B).
 - Pictures: add your own photographs or drawings (or pictures you may reuse, with credit in the caption) to picture or bullet slides. They are kept in the browser and included in backup files.
-- Four themes, speaker notes, reorder, duplicate and delete slides; the preview updates as you type.
-- **▶ Present** shows the slides full screen: → or click for the next slide, ← back, **N** shows the speaker notes, **Esc** ends.
+- Four themes, speaker notes, duplicate and delete slides; the preview updates as you type.
+- **Order:** drag a slide in the list, or press Alt + ↑ or ↓ on it.
+- **↩ Undo** and **↪ Redo** (Ctrl+Z, Ctrl+Y) go back up to 60 changes while the presentation is open.
 - **⤓ PowerPoint** saves a .pptx file in which every text box, shape, arrow, table and picture is a normal PowerPoint object you can edit, with the speaker notes. **🖨️ PDF** prints one slide per page.
+
+#### Import slides (from version 1.79)
+
+**📥 Import slides** reads a file on your computer; nothing is uploaded. FieldClass shows all slides first: choose the ones you want, and read the note on what was left out.
+
+| File | What you get |
+|---|---|
+| PowerPoint (.pptx) | Every text, picture, shape, table and chart at its place, with speaker notes. Google Slides: **File → Download → PowerPoint** first. |
+| PDF | Each page as a picture. You can draw on it while presenting. |
+| Word (.docx) or text | Headings become slides, lists become points, tables stay tables, and longer text goes to the speaker notes. |
+
+- **Keep the look** leaves everything where it was. **Text only, in a FieldClass theme** takes the title, points, tables and the largest picture; this suits slides with much text.
+- **What changes:** animations, videos and sounds are left out. Charts are redrawn from their numbers, SmartArt becomes ordinary shapes, and equations become plain text. Pictures are made as small as the slide needs, so a large file takes little space. A font that is not on your computer is replaced by a similar one.
+- Old .ppt files and files with a password must first be saved as .pptx without a password.
+- In an open presentation, **📥 From a file** and **From another presentation** add slides after the open one.
+
+#### Free slides
+
+Imported slides, and slides with the layout **Free slide**, can be changed on the slide itself. Click a text or a picture to select it. Drag it to move it (it stops at the middle of the slide), drag its corner to resize it, or use the arrow keys. Below the slide you change the text, size, colour and alignment, or add a text box or a picture. In a text, the lines you do not change keep their colours and fonts. Choose **Free slide** as the layout of any other slide to move its parts too.
+
+#### Present
+
+- **▶ Present** shows the slides full screen on this screen.
+- **🖥 Presenter view** is for a computer with a projector. Your screen shows the slide, the next slide, your notes, the clock and a timer (type the planned minutes to see the time left). A second window shows only the slide: move it to the projector and click its yellow button for full screen. If it does not open, allow pop-up windows for FieldClass in your browser.
+- **Show points one by one** (under the slide) hides the points, or the rows of a table, until you go on. **Hide while presenting** skips a slide.
+
+| Key | What it does |
+|---|---|
+| → Space, ← | Next, back |
+| Number and Enter; G | Go to that slide; show all slides |
+| P, M, L | Pen, highlighter, pointer |
+| Z, C | Remove the last line, clear the drawing |
+| W, B | White page to write on, black screen |
+| N | Speaker notes (in the full-screen show) |
+| Esc | Puts the pen away, then ends |
+
+Drawings last until you end the show; they are not saved on the slides.
 
 ### Diagrams and infographics
 
@@ -923,7 +961,7 @@ In the question exports, questions without a recorded answer are left out, and y
 
 ### Statistical validation
 
-The **Statistical Validation** page compares FieldClass with values computed in R for 572 reference cases (2788 values, all modules, including 260 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 70 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
+The **Statistical Validation** page compares FieldClass with values computed in R for 572 reference cases (2788 values, all modules, including 260 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 80 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
 
 ### Citing FieldClass
 

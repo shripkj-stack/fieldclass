@@ -41,7 +41,7 @@ const DK_THEMES={classic:{name:'Classic blue',bg:'FFFFFF',fg:'1F2937',title:'1F3
  nature:{name:'Field green',bg:'F7FBF8',fg:'1C2B22',title:'14532D',accent:'15803D',accent2:'B45309',soft:'E2F1E7',muted:'5B6B60',line:'C6DCCD'},
  night:{name:'Night lab',bg:'0F1C2F',fg:'E5EDF7',title:'FFFFFF',accent:'5EEAD4',accent2:'93C5FD',soft:'1B2B44',muted:'A3B4C8',line:'33476A'},
  paper:{name:'Warm paper',bg:'FFFBF2',fg:'2A2118',title:'7C2D12',accent:'C2410C',accent2:'1D4ED8',soft:'FBEBD6',muted:'78716C',line:'E7D3B8'}};
-const DK_LAYOUTS=[['title','Title slide'],['section','Section divider'],['bullets','Bullet points'],['two','Two columns / comparison'],['table','Table'],['diagram','Diagram or flowchart'],['image','Picture with caption'],['question','Discussion question']];
+const DK_LAYOUTS=[['title','Title slide'],['section','Section divider'],['bullets','Bullet points'],['two','Two columns / comparison'],['table','Table'],['diagram','Diagram or flowchart'],['image','Picture with caption'],['question','Discussion question'],['free','Free slide (place things yourself)']];
 const DK_DIAGRAMS=[['flow','Flowchart (steps in order)'],['cycle','Cycle (e.g. life cycle)'],['hierarchy','Hierarchy / classification'],['compare','Comparison (A vs B)']];
 const DK_HELP={title:'Line 1: subtitle. Further lines: course, teacher, institution or date.',section:'Optional subtitle.',bullets:'One point per line. Start a line with two spaces (or "- -") for a sub-point. **bold**, *italic*, CO~2~ and 10^3^ work.',
  two:'Left column, then a line with only || , then the right column. A first line starting with # is the column heading.',table:'One row per line, cells separated by | . The first row is the header.',

@@ -277,4 +277,8 @@ src/js/platform/1167-phone.js
 src/js/platform/1168-back-reset.js
 src/js/platform/1172-paste.js
 src/js/platform/1175-two-windows.js
+src/js/teaching/engine/1178-slide-elements.js
+src/js/teaching/1178-slide-import.js
+src/js/teaching/1179-slide-show.js
+src/js/teaching/1180-slide-editing.js
 src/page/19.html

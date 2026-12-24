@@ -448,3 +448,11 @@ backups need a web address (the browser's private file system is not available t
 `backup-status-recovery` runs against a small local server that the test runner starts by itself.
 
 To run the tests with a Chromium you already have, set `CHROMIUM_PATH` to its executable.
+
+### Slides (v1.79)
+
+A slide with `layout: 'free'` holds its elements in `els` (`{k: 'text'|'img'|'path'|'tbl', x, y, w, h, rot, …}`, units of 1600 × 900) and its background in `bg`.
+`dkFreeHTML` and `dkFreeXML` draw one element as HTML and as a native PowerPoint object; `dkToFree` turns any other layout into elements. Elements with `m: 1`
+come from the slide master and cannot be selected. `t154ReadPptx` reads a .pptx: placeholders inherit place, size and colour from layout, master and theme (`pxChain`).
+Colours in slides are written `color: #…` with a space, because `dark.css` changes `color:#…` of pages. Pictures are named by `dkSlideFiles(slide)`; use it wherever files are counted or exported.
+The show keeps its state in `T154S` and draws every place in `S.stages` (the main slide and the projector window), so both always agree.

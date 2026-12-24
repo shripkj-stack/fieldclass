@@ -12,7 +12,7 @@ Every method is described in one place, the method registry (section 4), and eve
 
 `fieldclass_reference.R` computes 312 reference cases with R and established packages; `fieldclass_reference.json` holds the results (R version 4.3.3 (2024-02-29), metafor 4.4.0, vegan 2.6.4, generated 2026-11-26; data visualisation cases added 2026-12-16, distance sampling, behaviour, repeated counts, functional diversity, matrix population models, functional response and interaction networks 2026-12-22, water quality 2026-12-23, enzyme kinetics and growth curves 2026-12-24). The same reference values are embedded in the app, so anyone can re-run the comparison offline: **Statistical Validation** page → *Run all checks*.
 
-Result for version 1.78: **all 2788 compared values agree** with R within the stated tolerances (1694 in the main cases, 1094 in the 260 hard cases of section 2).
+Result for version 1.79: **all 2788 compared values agree** with R within the stated tolerances (1694 in the main cases, 1094 in the 260 hard cases of section 2).
 
 | Module | Cases |
 |---|---|
@@ -81,7 +81,7 @@ The same job regenerates both reference files in R and compares them with the co
 
 `fieldclass_reference_edge.R` adds 260 cases computed in R for the situations where software most often goes wrong: missing values, ties, zeros and constant data, the smallest possible samples, very unbalanced groups, singular fits and convergence failures, and confidence intervals and degrees of freedom at their limits. Some cases check that FieldClass **refuses** to give a result where R gives none, or a meaningless one (`"expect": "error"`): a t-test on constant data, a chi-square test with an empty row, Levene's test with two values per group, a GLM with complete separation, and others. The build joins the two reference files; both run in the app and in Node.
 
-**Every method, every kind of hard case (v1.66).** Each of the 70 methods now has each of the eight kinds of hard case either checked by a case here or recorded in `methods.json` (`edges_not_applicable`) with the reason it does not apply — for example Wald z intervals that use no degrees of freedom, or a likelihood whose maximum lies on the boundary, where R and FieldClass both stop at arbitrary values. None is left open. The 121 cases added in 1.66 found and fixed real problems: RDA with a variable that is a combination of others gave a wrong constrained variance (such a variable is now left out as *aliased*, as vegan does); trim-and-fill failed when one study was left after trimming; and more than a dozen methods gave numbers where R gives none (a paired t-test with identical differences, Kruskal–Wallis or Friedman on identical values, McNemar with no discordant pairs, similarity or a Mantel test with an empty site, occupancy without a detection, CJS and POPAN without a recapture), which now refuse with a message. Friedman, kappa and the GLM page now leave out incomplete rows as R does.
+**Every method, every kind of hard case (v1.66).** Each of the methods (80 in 1.79) has each of the eight kinds of hard case either checked by a case here or recorded in `methods.json` (`edges_not_applicable`) with the reason it does not apply — for example Wald z intervals that use no degrees of freedom, or a likelihood whose maximum lies on the boundary, where R and FieldClass both stop at arbitrary values. None is left open. The 121 cases added in 1.66 found and fixed real problems: RDA with a variable that is a combination of others gave a wrong constrained variance (such a variable is now left out as *aliased*, as vegan does); trim-and-fill failed when one study was left after trimming; and more than a dozen methods gave numbers where R gives none (a paired t-test with identical differences, Kruskal–Wallis or Friedman on identical values, McNemar with no discordant pairs, similarity or a Mantel test with an empty site, occupancy without a detection, CJS and POPAN without a recapture), which now refuse with a message. Friedman, kappa and the GLM page now leave out incomplete rows as R does.
 
 Where an R package cannot be installed on the machine that writes the hard cases (vegan, circular, indicspecies, betapart), the case is computed from the published formula in base R, says so in its `source`, and the script first checks that formula against the real package's value on a case of the main script (PERMANOVA, ANOSIM, PERMDISP, RDA, `specpool`, Watson–Williams); CI regenerates every case with the real packages and compares.
 
@@ -90,7 +90,7 @@ Where an R package cannot be installed on the machine that writes the hard cases
 For a method on the engine contract, the R validation does not call the engine its own way: it calls `fcRun` with the
 reference case's inputs, exactly as the page and the R-script export do. A check in `tests/check_source.mjs` stops any
 page from calling those engine functions directly, so agreement with R certifies the calculation users actually run.
-Since 1.64 all 70 methods are on the contract (1.63 moved the 11 Statistics Lab methods; 1.64 the Meta-Analysis
+Since 1.64 all methods are on the contract (1.63 moved the 11 Statistics Lab methods; 1.64 the Meta-Analysis
 Studio, the Biology Toolkit, models, mixed models and the rest). Methods built from several engine functions are
 reached as operations (`fcRun('<id>', {op: …})`), and a check runs every reference case and confirms it reaches its
 method through `fcRun`. Since 1.64 each analysis a user runs is also kept with the method ids it ran, so a result in
@@ -98,7 +98,7 @@ the Analysis history can be traced to the validated methods and their reference 
 
 ## 4. The method registry (`methods.json`)
 
-`methods.json` describes each of the 70 statistical methods in FieldClass: its mathematical specification with references, its R reference implementation, the FieldClass functions that compute it, its assumptions and how the app handles each, its reference cases, its coverage of the eight kinds of hard case, the design scenarios that should lead to it, the plausibility checks on its results, and a review record. `python3 tools/methods.py` writes a card for each method in [`methods/`](methods/) and the overview [`METHODS.md`](METHODS.md); `--check` (run by GitHub Actions) fails if a reference case belongs to no method, a named function does not exist, a part is missing, a card is out of date, or a hard case is neither covered by a case, declared not applicable with a reason, nor declared open. The open ones are listed, so the gaps are visible. The registry is also shown on the app's **Statistical Validation** page and in its downloadable report.
+`methods.json` describes each of the 80 statistical methods in FieldClass: its mathematical specification with references, its R reference implementation, the FieldClass functions that compute it, its assumptions and how the app handles each, its reference cases, its coverage of the eight kinds of hard case, the design scenarios that should lead to it, the plausibility checks on its results, and a review record. `python3 tools/methods.py` writes a card for each method in [`methods/`](methods/) and the overview [`METHODS.md`](METHODS.md); `--check` (run by GitHub Actions) fails if a reference case belongs to no method, a named function does not exist, a part is missing, a card is out of date, or a hard case is neither covered by a case, declared not applicable with a reason, nor declared open. The open ones are listed, so the gaps are visible. The registry is also shown on the app's **Statistical Validation** page and in its downloadable report.
 
 **Status ladder (v1.66).** `tools/methods.py` gives each method a level: 1 *Implemented* (runs through `fcRun`, has a card), 2 *Benchmarked* (at least one R reference case), 3 *Hard cases complete* (no kind open), 4 *Design checked* (at least one design scenario leads to it, and its plausibility rules run in the engine with examples), 5 *Independently reviewed*. A level counts only when every level below it is reached. The level and what is missing for the next one are on each card, in `METHODS.md`, on the registry page and under every result in the app, where only levels 4 and 5 are shown in green.
 
@@ -110,7 +110,7 @@ the Analysis history can be traced to the validated methods and their reference 
 
 ## 6. Scientific validation (`plausibility.json`)
 
-20 plausibility checks, each with its condition, rationale and reference. Since 1.66 all twenty are rules in `src/js/validation/engine/1100-plausibility.js`, each with examples that must trigger it and examples that must not; `tests/plausibility.mjs` runs them and checks that a page uses each rule. A rule of kind *refusal* (a dilution that would raise the concentration) stops the calculation instead of warning.
+46 plausibility checks, each with its condition, rationale and reference. Since 1.66 all are rules in `src/js/validation/engine/1100-plausibility.js`, each with examples that must trigger it and examples that must not; `tests/plausibility.mjs` runs them and checks that a page uses each rule. A rule of kind *refusal* (a dilution that would raise the concentration) stops the calculation instead of warning.
 
 ## 6b. Simulation studies (v1.67)
 
@@ -128,7 +128,7 @@ coverage over p = 0.01 … 0.99.
 `tools/review_packet.py` writes a packet for a method (`review-packets/`; the ten most-used methods are there): its card,
 every reference case with inputs and R values, its simulations, a checklist of ten items and a review form carrying the
 packet's SHA-256. A returned, signed form goes in `reviews/` and is the only way a method reaches level 5 (see
-`reviews/README.md`; `tests/test_reviews.py`). As of 1.78 no method has been reviewed; none is invented.
+`reviews/README.md`; `tests/test_reviews.py`). As of 1.79 no method has been reviewed; none is invented.
 
 ## 6a. Laboratory calculators and the multiple-testing safeguard (v1.66)
 

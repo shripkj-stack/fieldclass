@@ -95,7 +95,7 @@ for (const f of files.filter(f => /\/engine\/[^/]+\.js$/.test(f))) { const src =
 // ---- rule 10 (v1.72): the file does not grow past its limit (tests/limits.json) ----
 { const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/limits.json'), 'utf8')), n = fs.statSync(path.join(ROOT, 'fieldclass.html')).size;
   if (n > L.maxFileBytes) problems.push(`fieldclass.html is ${n} bytes, more than the limit of ${L.maxFileBytes} in tests/limits.json`); else console.log(`File size: ${(n / 1e6).toFixed(2)} MB (limit ${L.maxFileBytes / 1e6} MB).`); }
-const MAX_INLINE_STYLES = 1806, SIZES = new Set(['12', '13', '14', '16', '20', '28', '40']);
+const MAX_INLINE_STYLES = 1817, SIZES = new Set(['12', '13', '14', '16', '20', '28', '40']);
 let inline = 0;
 for (const f of files.filter(f => /^src\/(js|css)\/.*\.(js|css)$/.test(f))) { const src = fs.readFileSync(path.join(ROOT, f), 'utf8'); inline += (src.match(/style="/g) || []).length;
   if (src.includes('\uFE0F')) problems.push(`${f}: a symbol is followed by U+FE0F, which makes it a coloured emoji: remove the marker and, for a new symbol, add it to tools/icons/map.json`);

@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.79 — 2026-12-24
+**Import your slides, and present with notes and a pen.** No statistical result changes.
+
+**For users**
+- **Import slides** (Teaching Studio → Presentations): PowerPoint files keep their look (texts, pictures, shapes, tables, charts, notes); PDF pages, Word files and text become slides. Choose the slides you want, and see what was left out. Pictures are made as small as the slide needs.
+- **Free slides:** move, resize and rewrite texts and pictures on the slide. Any layout can be turned into a free slide.
+- **Presenter view:** your screen shows the notes, the next slide and a timer; a second window for the projector shows only the slide.
+- **While presenting:** pen, highlighter, pointer, white page, black screen, all slides at a glance, points one by one, hidden slides.
+- **Undo and Redo,** dragging slides into order, and slides from your other presentations.
+
+**Corrected**
+- **Dark mode** changed the colours of some texts on slides.
+- The presentation editor was too wide for a phone.
+- Distance sampling and Repeated counts now have line icons like the other tools.
+- Outdated counts of test cases and methods in the README and the guide.
+
+**For developers**
+- `src/js/teaching/engine/1178-slide-elements.js` (pure drawing and PowerPoint XML of free elements), `1178-slide-import.js`, `1179-slide-show.js`, `1180-slide-editing.js`; `tests/features/presentations.spec.mjs` with two files in `tests/fixtures/`.
+
 ## 1.78 — 2026-12-24
 **Enzyme kinetics and growth curves.** No earlier result changes. All 2788 R reference values agree (125 of them new).
 
