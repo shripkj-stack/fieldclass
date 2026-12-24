@@ -204,6 +204,9 @@ src/js/teaching/1031-v1-53-teaching-studio-study-material-generator-presentat.js
 src/page/14.html
 src/js/teaching/1040-v1-54-teaching-studio-infographic-diagram-studio.js
 src/js/teaching/engine/1041-v1-54-teaching-studio-infographic-diagram-studio.js
+src/js/teaching/engine/1182-diagram-icons.js
+src/js/teaching/engine/1183-diagram-drawings.js
+src/js/teaching/engine/1184-diagram-templates.js
 src/js/teaching/1041-v1-54-teaching-studio-infographic-diagram-studio.js
 src/page/15.html
 src/js/teaching/engine/1050-v1-54-1-teaching-studio-polish.js
@@ -283,4 +286,6 @@ src/js/teaching/1178-slide-import.js
 src/js/teaching/1179-slide-show.js
 src/js/teaching/1180-slide-editing.js
 src/js/teaching/1181-slide-design.js
+src/js/teaching/engine/1185-diagram-tools.js
+src/js/teaching/1185-diagram-studio.js
 src/page/19.html

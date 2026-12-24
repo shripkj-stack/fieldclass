@@ -321,20 +321,82 @@ ${BIO_TABS.map(([k,l])=>`<tr><td style="white-space:normal">${l} ✓</td><td sty
 <h4>Handouts</h4>
 <p><b>🖨 Handouts</b> prints on A4 paper: <b>3 slides on a page</b> with lines for notes beside them, <b>2 slides</b> with lines below, <b>6 slides</b>, or <b>your own notes</b> (one slide on a page with your speaker notes). You can choose a white background to save ink, a place for the name of the student, and whether the answers of questions are shown. In the print window choose <b>Save as PDF</b> to send the handout.</p>
 <h3>Diagrams and infographics</h3>
-<p>Teaching Studio → Create → <b>🖼 Diagrams &amp; infographics</b> draws teaching graphics on a page you can edit freely. <b>＋ New diagram or infographic</b> opens a gallery of templates; each is filled with a worked example that you replace with your own words:</p>
-<ul><li><b>Biological process</b> — numbered steps in a row or column, with icons (protein synthesis, digestion, ecological succession).</li>
-<li><b>Cycle</b> — a life cycle or any repeating process, with an optional label in the centre.</li>
-<li><b>Scientific flowchart</b> — steps and yes/no decisions, written as indented lines: <code>? Is the data normal?</code> then <code>Yes:</code> and <code>No:</code> branches (choosing a statistical test, an identification key).</li>
-<li><b>Labelled illustration</b> — your own photograph or drawing with labels and leader lines (anatomy, morphology, apparatus). Drag each dot onto the right part of the picture.</li>
-<li><b>Experimental procedure</b> — materials, numbered steps with laboratory icons, and precautions.</li>
-<li><b>Comparative chart</b> — a comparison table of two or more groups, or a column, bar or pie chart from your numbers (<code>label, value</code> per line).</li>
-<li><b>Concept map / classification</b> — a hierarchy from indented lines, drawn as a tree or a mind map.</li>
-<li><b>Educational poster</b> (A3) — a title banner, key facts as large numbers, sections in cards and a footer.</li>
-<li><b>Practical class infographic</b> (A4) — aim, requirements, procedure, an observation table, result and precautions on one page.</li>
-<li><b>Blank canvas</b>.</li></ul>
-<p>Each template also has <b>📋 Copy prompt for an AI chat</b>: paste the reply back and the fields are filled in. FieldClass itself never connects to an AI.</p>
-<p><b>The editor.</b> Tools on the left add boxes (rectangle, rounded, pill, ellipse, diamond, hexagon, parallelogram), text, arrows (click two boxes to connect them — the arrow follows when a box moves; straight or right-angled), labels with leader lines, 27 scientific icons (cell, DNA, microscope, flask, leaf, insect …), pictures, numbered badges, tables and charts. Drag to move, use the corner handles to resize, drag across the page to select several. The panel on the right changes the text, colours (a colour-blind-safe palette), outline, font size, alignment and layering, and aligns or spreads several elements. <b>Keys:</b> Delete, arrow keys (Shift ×10), Ctrl+Z / Ctrl+Y, Ctrl+D duplicates, Ctrl+C / Ctrl+V. Page sizes: slide (16 : 9), A4 portrait or landscape, A3 poster and square.</p>
-<p><b>Exports:</b> <b>PNG at 300 dpi</b> (for print, Word or a slide), <b>SVG</b> (editable in Inkscape or Illustrator), <b>PDF</b> at the page size, and <b>🖥 Put on a slide</b>, which adds the graphic to a new or existing presentation. On a picture slide, <b>🖼 Use a diagram</b> does the same from the presentation side. Diagrams are listed in the resource library as <i>Infographic</i> under their course and topics, each syllabus topic links to them, pictures used in them are included in backups, and <i>Export teaching data</i> includes them. The sample workspace has three: a life cycle, a comparison table and a practical procedure.</p>
+<p>Teaching Studio → Create → <b>🖼 Diagrams &amp; infographics</b> draws teaching graphics on a page that you can change freely. <b>＋ New diagram or infographic</b> opens a gallery of 22 templates. Each is filled with a worked example that you replace with your own words.</p>
+<h4>Biology templates</h4>
+<table>
+<thead>
+<tr>
+<th>Template</th>
+<th>What you write</th>
+<th>What FieldClass works out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>Drawing to label</b></td>
+<td>Choose animal cell, plant cell, bacterial cell, nerve cell, leaf, flower, heart or eye</td>
+<td>The labels at their places; also with numbers or empty lines for a test, and in black lines for photocopies</td>
+</tr>
+<tr>
+<td><b>Food web or food chain</b></td>
+<td><code>Grass -&gt; Rabbit, Grasshopper</code></td>
+<td>The rows, with producers at the bottom</td>
+</tr>
+<tr>
+<td><b>Ecological pyramid</b></td>
+<td><code>Producers | 20000</code> from the bottom</td>
+<td>The share that passes to the next level; steps, triangle or widths to scale</td>
+</tr>
+<tr>
+<td><b>Pedigree</b></td>
+<td>One line per person (<code>II-3 female carrier</code>), one per family (<code>I-1 x I-2 = II-1, II-2</code>)</td>
+<td>The places and symbols; a double line if the partners are related</td>
+</tr>
+<tr>
+<td><b>Punnett square</b></td>
+<td>The parents: <code>Aa</code>, <code>AaBb</code>, <code>X^A X^a</code> and <code>X^A Y</code>, or <code>I^A i</code></td>
+<td>Offspring and ratios of phenotypes and genotypes</td>
+</tr>
+<tr>
+<td><b>Phylogenetic tree</b></td>
+<td>Newick text from MEGA, IQ-TREE and others, or indented names</td>
+<td>Cladogram, or branch lengths to scale with a scale bar; support values</td>
+</tr>
+<tr>
+<td><b>Pathway</b></td>
+<td><code>Glucose -&gt; Glucose 6-phosphate : Hexokinase</code>, and <code>ATP -| Phosphofructokinase</code> for inhibition</td>
+<td>The arrangement with branches</td>
+</tr>
+<tr>
+<td><b>Identification key</b></td>
+<td><code>1a Leaves like needles -&gt; 2</code></td>
+<td>The branching chart; missing or repeated numbers are reported</td>
+</tr>
+<tr>
+<td><b>Layout of a field experiment</b></td>
+<td>Treatments and the number of blocks</td>
+<td>The draw by lot: randomised blocks, completely randomised, or Latin square. The same draw number gives the same plan.</td>
+</tr>
+</tbody>
+</table>
+<p>Also for biology: <b>cycle</b>, <b>labelled illustration</b> (your own photograph), <b>experimental procedure</b> and <b>practical class infographic</b>.</p>
+<h4>General templates</h4>
+<p><b>Process</b>, <b>flowchart</b> with yes/no decisions, <b>comparison</b> (table or chart), <b>concept map or classification</b>, <b>Venn diagram</b> for two or three groups, <b>timeline</b> (even or to scale), <b>graphical abstract</b>, <b>poster</b> (A3) and <b>blank canvas</b>. Most templates have <b>Copy a prompt for this topic</b> for an AI chat: paste the reply back and the fields are filled in. FieldClass itself never connects to an AI. Check what an AI wrote.</p>
+<p>The drawings are schematic and not to scale.</p>
+<h4>The editor</h4>
+<ul>
+<li><b>Tools on the left:</b> boxes (12 shapes), text, arrows, labels with leader lines, 172 icons in groups with a search box, drawings to label, pictures, number badges, tables, charts and scale bars. Click two boxes with the arrow tool to connect them; the arrow follows when a box moves.</li>
+<li><b>Move and resize:</b> drag things; use the handles to resize. When several things are selected, the blue handle at the lower right resizes them together, with their text.</li>
+<li><b>⛓ Group</b> (Ctrl+G) keeps things together; double-click selects one part of a group. <b>🔒 Lock</b> protects a thing from being moved or deleted; select it in the list of layers to unlock it.</li>
+<li><b>Pictures:</b> choose <b>Crop</b> and move the four sliders. Under <b>Scale bar</b> write how wide the whole picture is in reality; the bar gets the right length and keeps it when you resize or crop the picture.</li>
+<li><b>The whole page</b> (when nothing is selected): show the labels as names, numbers or lines to fill in, with the answers listed beside it; use the colours of a slide theme; and set the steps.</li>
+<li><b>Keys:</b> Delete, arrow keys (Shift ×10), Ctrl+Z / Ctrl+Y, Ctrl+D duplicates, Ctrl+C / Ctrl+V.</li>
+</ul>
+<h4>Step by step on a slide</h4>
+<p>Choose <b>One after another</b> to let the parts appear in their order: a pedigree by generation, a Punnett square by cell, a process by step. Or select a part and set <b>Appears at step</b>. <b>🖥 Put on a slide</b> takes the steps along: each click shows the next part. The diagram can also take the colours of the presentation. In PowerPoint and PDF the complete diagram is shown.</p>
+<h4>Save and open</h4>
+<p><b>PNG at 300 dpi</b> (for print, Word or a slide), <b>PDF</b> at the page size, and <b>SVG</b>. An SVG saved by FieldClass can be opened again with <b>📂 Open an SVG file</b> and changed in every part, so you can send a diagram to a colleague. An SVG from another program opens as one picture that you can crop and label. Page sizes: slide (16 : 9), A4 portrait or landscape, A3 poster and square.</p>
+<p>Diagrams are listed in the resource library as <i>Infographic</i> under their course and topics, each syllabus topic links to them, pictures used in them are included in backups, and <i>Export teaching data</i> includes them.</p>
 <h3>Resource library</h3>
 <p>Study materials, presentations, infographics, question papers, videos, websites, practical manuals, reference documents and worksheets — <b>each linked to its course and to one or more topics</b> (or to the whole course). A resource can be a <b>web link</b>, a <b>file attached</b> to FieldClass (up to 10 MB; kept in this browser and included in backup files), or the <b>location</b> of a file on your computer or a drive. PDFs, pictures, plain text, audio and video open in a new tab; web pages (HTML), SVG and XML files are always downloaded instead, because they can contain code that would otherwise run inside FieldClass. Search by title, topic, notes or tags; filter by course, topic and type; view by course and topic or as one list. Saved exam papers and student quizzes appear automatically as question papers. Each topic in the syllabus links to its resources.</p>
 <div class="ugnote"><b>Attached files and backups.</b> <i>Download backup</i> includes attached files. Automatic folder backups write them once to a separate file, <code>fieldclass_attachments.json</code>, in the backup folder; restore that file (Settings &amp; Backup → Restore) to bring the attachments back on another computer.</div>

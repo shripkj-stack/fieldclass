@@ -50,7 +50,7 @@ test('a question from the bank hides its answer until the next click', async ({ 
 
 test('a diagram and a chart on a slide know where they came from', async ({ app }) => {
   const { page } = app; await open(page, [['image', 'Cycle', '']]);
-  await page.evaluate(() => { grNorm(); const e = { id: 'e1', t: 'rect', x: 100, y: 100, w: 400, h: 200, fill: '#1d4ed8', text: 'Leaf', fs: 40 }; state.graphics.push({ id: 'g1', title: 'Leaf', size: 'slide', bg: '#FFFFFF', els: [e], topicIds: [], courseId: '' }); t155PickForSlide(); });
+  await page.evaluate(() => { grNorm(); const e = { id: 'e1', t: 'box', x: 100, y: 100, w: 400, h: 200, fill: '#1d4ed8', text: 'Leaf', fs: 40 }; state.graphics.push({ id: 'g1', title: 'Leaf', size: 'slide', bg: '#FFFFFF', els: [e], topicIds: [], courseId: '' }); t155PickForSlide(); });
   await page.locator('[data-ok]').click(); await expect(page.locator('.t154link')).toContainText('This is the current drawing'); const f = await deck(page, d => d.slides[0].image.fileId);
   await page.evaluate(() => { state.graphics[0].els[0].fill = '#b91c1c'; t154EditorRender(); }); await expect(page.locator('.t154link')).toContainText('was changed'); await page.getByRole('button', { name: 'Take the current drawing' }).click(); await expect(page.locator('.t154link')).toContainText('This is the current drawing'); expect(await deck(page, d => d.slides[0].image.fileId)).not.toBe(f);
   // a chart of an analysis

@@ -1,8 +1,8 @@
 {
  "method": "glm",
  "method_name": "Generalised linear models (Poisson, negative binomial, binomial; offsets)",
- "fieldclass_version": "1.80",
- "packet_sha256": "09d27d707557d9428a0c704ed2dd751125462653a512b9da35722a129aaad9c1",
+ "fieldclass_version": "1.81",
+ "packet_sha256": "5dce378491855d9c5fa246167095fc37041960bfdc296edce6016ab6e85d7613",
  "reviewer": {
   "name": "",
   "affiliation": "",
@@ -54,5 +54,5 @@
  },
  "verdict": "",
  "comments": "",
- "statement": "I, [name], reviewed the method Generalised linear models (Poisson, negative binomial, binomial; offsets) in FieldClass 1.80 using the packet with SHA-256 09d27d707557d942…, and the answers above are my own."
+ "statement": "I, [name], reviewed the method Generalised linear models (Poisson, negative binomial, binomial; offsets) in FieldClass 1.81 using the packet with SHA-256 5dce378491855d9c…, and the answers above are my own."
 }

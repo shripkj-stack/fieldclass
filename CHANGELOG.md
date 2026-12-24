@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.81 — 2026-12-24
+**Richer diagrams for biology.** No statistical result changes.
+
+**For users** (Teaching Studio → Diagrams & infographics)
+- **Twelve new templates:** drawing to label, food web, ecological pyramid, pedigree, Punnett square, phylogenetic tree, pathway, identification key, layout of a field experiment, Venn diagram, timeline and graphical abstract. Ratios of crosses, shares in a pyramid, places in a pedigree and random field plans are worked out for you.
+- **Eight drawings with labels:** animal, plant and bacterial cell, nerve cell, leaf, flower, heart and eye. Labels as names, numbers or lines to fill in; in colour or in black lines.
+- **172 icons** in groups with a search box (before: 28).
+- **Group, lock, crop,** resizing several things together, five more shapes, and arrows that mean "inhibits".
+- **Scale bars** that keep the right length when the picture is resized or cropped.
+- **Step by step on a slide:** the parts of a diagram appear with your clicks.
+- **Colours of a slide theme** for the whole diagram.
+- **Open an SVG file:** a diagram saved by FieldClass can be changed again in every part; a drawing from another program opens as a picture.
+
+**Corrected**
+- Labels now follow their picture when both are moved, and stay on their parts when the picture is resized.
+- Diagrams from files and backups are checked more strictly when they are opened.
+
+**For developers**
+- `src/js/teaching/engine/1182-diagram-icons.js` (made by `tools/diagram_icons.py`), `1183-diagram-drawings.js`, `1184-diagram-templates.js`, `1185-diagram-tools.js`, and the page side `1185-diagram-studio.js`; `tests/features/diagram-studio.spec.mjs`.
+
 ## 1.80 — 2026-12-24
 **Design your slides, and print handouts.** No statistical result changes.
 

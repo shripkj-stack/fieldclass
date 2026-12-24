@@ -8,7 +8,7 @@
 | [pdf-lib](https://github.com/Hopding/pdf-lib) | 1.17.1 | MIT | Merging, splitting and editing PDFs |
 | [SheetJS Community Edition](https://sheetjs.com) (`xlsx`) | 0.20.3 | Apache-2.0 | Excel (.xlsx/.xls) import and export |
 | [Noto Serif Bengali](https://github.com/notofonts/bengali) via `@fontsource/noto-serif-bengali` (Bengali subset) | 5.3.0 | SIL Open Font License 1.1 | Bengali text on screen, in printed papers and in Word exports |
-| [Lucide](https://lucide.dev) icons via `lucide-static`, converted to a font by `tools/icons.py` | 1.94.0 | ISC; some icons MIT (Feather) | Icons on every page |
+| [Lucide](https://lucide.dev) icons via `lucide-static`, converted to a font by `tools/icons.py` | 1.94.0 | ISC; some icons MIT (Feather) | Icons on every page and in diagrams (`tools/diagram_icons.py`) |
 
 Not bundled, downloaded only if the user chooses to install them (from registry.npmjs.org, checked against the registry's SHA-512 values, then used offline):
 

@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.80)
+# FieldClass: Biology Research & Teaching — User guide (version 1.81)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -685,24 +685,48 @@ Drawings last until you end the show; they are not saved on the slides.
 
 ### Diagrams and infographics
 
-Teaching Studio → Create → **🖼️ Diagrams & infographics** draws teaching graphics on a page you can edit freely. **＋ New diagram or infographic** opens a gallery of templates; each is filled with a worked example that you replace with your own words:
+Teaching Studio → Create → **🖼 Diagrams & infographics** draws teaching graphics on a page that you can change freely. **＋ New diagram or infographic** opens a gallery of 22 templates. Each is filled with a worked example that you replace with your own words.
 
-- **Biological process** — numbered steps in a row or column, with icons (protein synthesis, digestion, ecological succession).
-- **Cycle** — a life cycle or any repeating process, with an optional label in the centre.
-- **Scientific flowchart** — steps and yes/no decisions, written as indented lines: `? Is the data normal?` then `Yes:` and `No:` branches (choosing a statistical test, an identification key).
-- **Labelled illustration** — your own photograph or drawing with labels and leader lines (anatomy, morphology, apparatus). Drag each dot onto the right part of the picture.
-- **Experimental procedure** — materials, numbered steps with laboratory icons, and precautions.
-- **Comparative chart** — a comparison table of two or more groups, or a column, bar or pie chart from your numbers (`label, value` per line).
-- **Concept map / classification** — a hierarchy from indented lines, drawn as a tree or a mind map.
-- **Educational poster** (A3) — a title banner, key facts as large numbers, sections in cards and a footer.
-- **Practical class infographic** (A4) — aim, requirements, procedure, an observation table, result and precautions on one page.
-- **Blank canvas**.
+#### Biology templates
 
-Each template also has **📋 Copy prompt for an AI chat**: paste the reply back and the fields are filled in. FieldClass itself never connects to an AI.
+| Template | What you write | What FieldClass works out |
+|---|---|---|
+| **Drawing to label** | Choose animal cell, plant cell, bacterial cell, nerve cell, leaf, flower, heart or eye | The labels at their places; also with numbers or empty lines for a test, and in black lines for photocopies |
+| **Food web or food chain** | `Grass -> Rabbit, Grasshopper` | The rows, with producers at the bottom |
+| **Ecological pyramid** | `Producers \| 20000` from the bottom | The share that passes to the next level; steps, triangle or widths to scale |
+| **Pedigree** | One line per person (`II-3 female carrier`), one per family (`I-1 x I-2 = II-1, II-2`) | The places and symbols; a double line if the partners are related |
+| **Punnett square** | The parents: `Aa`, `AaBb`, `X^A X^a` and `X^A Y`, or `I^A i` | Offspring and ratios of phenotypes and genotypes |
+| **Phylogenetic tree** | Newick text from MEGA, IQ-TREE and others, or indented names | Cladogram, or branch lengths to scale with a scale bar; support values |
+| **Pathway** | `Glucose -> Glucose 6-phosphate : Hexokinase`, and `ATP -\| Phosphofructokinase` for inhibition | The arrangement with branches |
+| **Identification key** | `1a Leaves like needles -> 2` | The branching chart; missing or repeated numbers are reported |
+| **Layout of a field experiment** | Treatments and the number of blocks | The draw by lot: randomised blocks, completely randomised, or Latin square. The same draw number gives the same plan. |
 
-**The editor.** Tools on the left add boxes (rectangle, rounded, pill, ellipse, diamond, hexagon, parallelogram), text, arrows (click two boxes to connect them — the arrow follows when a box moves; straight or right-angled), labels with leader lines, 27 scientific icons (cell, DNA, microscope, flask, leaf, insect …), pictures, numbered badges, tables and charts. Drag to move, use the corner handles to resize, drag across the page to select several. The panel on the right changes the text, colours (a colour-blind-safe palette), outline, font size, alignment and layering, and aligns or spreads several elements. **Keys:** Delete, arrow keys (Shift ×10), Ctrl+Z / Ctrl+Y, Ctrl+D duplicates, Ctrl+C / Ctrl+V. Page sizes: slide (16 : 9), A4 portrait or landscape, A3 poster and square.
+Also for biology: **cycle**, **labelled illustration** (your own photograph), **experimental procedure** and **practical class infographic**.
 
-**Exports:** **PNG at 300 dpi** (for print, Word or a slide), **SVG** (editable in Inkscape or Illustrator), **PDF** at the page size, and **🖥️ Put on a slide**, which adds the graphic to a new or existing presentation. On a picture slide, **🖼️ Use a diagram** does the same from the presentation side. Diagrams are listed in the resource library as *Infographic* under their course and topics, each syllabus topic links to them, pictures used in them are included in backups, and *Export teaching data* includes them. The sample workspace has three: a life cycle, a comparison table and a practical procedure.
+#### General templates
+
+**Process**, **flowchart** with yes/no decisions, **comparison** (table or chart), **concept map or classification**, **Venn diagram** for two or three groups, **timeline** (even or to scale), **graphical abstract**, **poster** (A3) and **blank canvas**. Most templates have **Copy a prompt for this topic** for an AI chat: paste the reply back and the fields are filled in. FieldClass itself never connects to an AI. Check what an AI wrote.
+
+The drawings are schematic and not to scale.
+
+#### The editor
+
+- **Tools on the left:** boxes (12 shapes), text, arrows, labels with leader lines, 172 icons in groups with a search box, drawings to label, pictures, number badges, tables, charts and scale bars. Click two boxes with the arrow tool to connect them; the arrow follows when a box moves.
+- **Move and resize:** drag things; use the handles to resize. When several things are selected, the blue handle at the lower right resizes them together, with their text.
+- **⛓ Group** (Ctrl+G) keeps things together; double-click selects one part of a group. **🔒 Lock** protects a thing from being moved or deleted; select it in the list of layers to unlock it.
+- **Pictures:** choose **Crop** and move the four sliders. Under **Scale bar** write how wide the whole picture is in reality; the bar gets the right length and keeps it when you resize or crop the picture.
+- **The whole page** (when nothing is selected): show the labels as names, numbers or lines to fill in, with the answers listed beside it; use the colours of a slide theme; and set the steps.
+- **Keys:** Delete, arrow keys (Shift ×10), Ctrl+Z / Ctrl+Y, Ctrl+D duplicates, Ctrl+C / Ctrl+V.
+
+#### Step by step on a slide
+
+Choose **One after another** to let the parts appear in their order: a pedigree by generation, a Punnett square by cell, a process by step. Or select a part and set **Appears at step**. **🖥 Put on a slide** takes the steps along: each click shows the next part. The diagram can also take the colours of the presentation. In PowerPoint and PDF the complete diagram is shown.
+
+#### Save and open
+
+**PNG at 300 dpi** (for print, Word or a slide), **PDF** at the page size, and **SVG**. An SVG saved by FieldClass can be opened again with **📂 Open an SVG file** and changed in every part, so you can send a diagram to a colleague. An SVG from another program opens as one picture that you can crop and label. Page sizes: slide (16 : 9), A4 portrait or landscape, A3 poster and square.
+
+Diagrams are listed in the resource library as *Infographic* under their course and topics, each syllabus topic links to them, pictures used in them are included in backups, and *Export teaching data* includes them.
 
 ### Resource library
 
