@@ -44,7 +44,7 @@ test('symbols are drawn with the app\'s own icons, and no text is smaller than 1
 
 test('the Biology Toolkit lists its tools, and each method has its own page with a finding first', async ({ app }) => {
   const { page } = app; await page.evaluate(() => go('biology'));
-  await expect(page.locator('.slitem')).toHaveCount(25); await page.getByRole('button', { name: /^Mark–recapture/ }).click();
+  await expect(page.locator('.slitem')).toHaveCount(27); await page.getByRole('button', { name: /^Mark–recapture/ }).click();
   await expect(page.getByRole('heading', { name: 'Mark–recapture & removal' })).toBeVisible(); await expect(page.locator('.tlunit:visible')).toHaveCount(1);
   await page.getByRole('tab', { name: 'Removal' }).click(); await expect(page.locator('#mrOut')).toBeHidden();
   await page.locator('.tlunit:visible').getByRole('button', { name: 'Use example data' }).click(); await page.locator('.tlunit:visible button.main').click();
@@ -56,7 +56,7 @@ test('the Biology Toolkit lists its tools, and each method has its own page with
   await page.evaluate(() => { bioSetTab('compare'); document.querySelector('[data-bio=cmpNameA]').value = '<img src=x onerror=window.__x=1>'; bioUseExample('cmpA'); bioUseExample('cmpB'); bioRunCompare(); });
   await expect(page.locator('#cmpOut .tlfound')).toContainText('<img src=x'); expect(await page.evaluate(() => window.__x)).toBeUndefined();
   await page.selectOption('#tlJump', 'dispersion'); await expect(page.getByRole('heading', { name: 'Dispersion pattern' })).toBeVisible();
-  await page.getByRole('button', { name: '← Biology Toolkit' }).click(); await expect(page.locator('.slitem')).toHaveCount(25);
+  await page.getByRole('button', { name: '← Biology Toolkit' }).click(); await expect(page.locator('.slitem')).toHaveCount(27);
 });
 
 test('the Research Hub and the Meta-Analysis Studio show one section at a time, and links open the right one', async ({ app }) => {

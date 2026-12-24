@@ -1013,6 +1013,33 @@ bi_edge("c75_bi_border", "Scores exactly on the border of two classes", c("Hepta
 add("c75_bi_fbi01", MBI, "Family biotic index from presence and absence: refused", bi_in(c("Baetidae", "Perlidae"), cbind(c(1, 1), c(1, 0)), "fbi"), setNames(list(), character(0)), "needs numbers of animals", c("zeros_constant"), expect = "error")
 add("c75_bi_unknown", MBI, "No name is a known family: refused", bi_in(c("Mayfly", "Snail"), cbind(c(3, 1), c(2, 5)), "cpcb"), setNames(list(), character(0)), "no score", c("missing"), expect = "error")
 
+## ---- Added analyses (v1.78): enzyme kinetics and growth curves ----
+MCV <- "Biology Toolkit: enzyme kinetics and growth curves"
+SCV <- "nls(); ends of the intervals where the profile of the sum of squares crosses the t limit (the definition of confint.nls, solved with uniroot)"
+cv_m <- list(mm = "V * x / (K + x)", hill = "V * x^n / (K^n + x^n)", subin = "V * x / (K + x + x^2 / Ks)", comp = "V * x / (K * (1 + i / Ki) + x)", noncomp = "V * x / ((K + x) * (1 + i / Ki))", uncomp = "V * x / (K + x * (1 + i / Ki))", mixed = "V * x / (K * (1 + i / Kc) + x * (1 + i / Ku))",
+  vb = "L * (1 - exp(-k * (x - t0)))", vbw = "L * (1 - exp(-k * (x - t0)))^3", gomp = "L * exp(-exp(-k * (x - ti)))", logis = "L / (1 + exp(-k * (x - ti)))")
+cv_ctl <- nls.control(maxiter = 1000, tol = 1e-8, minFactor = 1e-12, warnOnly = TRUE)
+cv_fm <- function(m, err) as.formula(paste(if (err == "mult") "log(y) ~ log(" else "y ~ (", cv_m[[m]], ")"))
+cv_ref <- function(x, y, m, st, i = 0, err = "add", ci = TRUE) { d <- data.frame(x = x, y = y, i = i); fm <- cv_fm(m, err); f <- suppressWarnings(nls(fm, d, start = st, control = cv_ctl)); cf <- coef(f); S0 <- deviance(f); df <- df.residual(f); goal <- S0 + qt(.975, df)^2 * S0 / df
+  o <- list(cv_par = num(cf), cv_se = num(summary(f)$coefficients[, 2]), cv_ll = num(logLik(f)), cv_mu = num(if (err == "mult") exp(fitted(f)) else fitted(f))); if (!ci) return(o)
+  end <- function(j, sg) { pos <- !(names(cf)[j] %in% c("t0", "ti")); warm <- cf[-j]; g <- function(u) { L <- c(as.list(d), setNames(list(if (pos) exp(u) else u), names(cf)[j])); rs <- function(p) { r <- with(c(L, as.list(p)), eval(fm[[2]]) - eval(fm[[3]])); if (all(is.finite(r))) sum(r^2) else 1e300 }
+      z <- tryCatch(suppressWarnings(nls(fm, L, start = as.list(warm), control = cv_ctl)), error = function(e) NULL); p <- if (is.null(z)) warm else coef(z); for (q in 1:2) { w <- optim(p, rs, method = "Nelder-Mead", control = list(parscale = pmax(abs(p), 1e-6), reltol = 1e-15, maxit = 4000)); if (w$value < rs(p)) p <- w$par }; warm <<- p; rs(p) - goal }
+    a <- if (pos) log(cf[[j]]) else cf[[j]]; s <- summary(f)$coefficients[j, 2] / (if (pos) cf[[j]] else 1); lim <- if (pos) log(1e4) else 100 * diff(range(x)); h <- s; lo <- a; repeat { b <- a + sg * h; if (g(b) >= 0) break; lo <- b; h <- h * 1.4; if (h > lim) return(sg * Inf) }; r <- uniroot(g, sort(c(lo, b)), tol = 1e-12)$root; if (pos) exp(r) else r }
+  lo <- sapply(seq_along(cf), end, sg = -1); hi <- sapply(seq_along(cf), end, sg = 1); nul <- function(v) I(ifelse(is.finite(v), v, NA)); o$cv_lo <- nul(ifelse(lo == -Inf & !(names(cf) %in% c("t0", "ti")), 0, lo)); o$cv_hi <- nul(hi); o$cv_open <- sum(!is.finite(c(lo, hi))); o }
+cv_in <- function(x, y, m, i = NULL, err = "add", ci = TRUE) { o <- list(x = x, y = y, model = m, err = err, ci = ci); if (!is.null(i)) o$i <- i; o }
+cv_s <- function(...) list(...)
+cv_edge <- function(id, label, x, y, m, st, edge, i = NULL, err = "add", ci = TRUE) add(id, MCV, label, cv_in(x, y, m, i, err, ci), cv_ref(x, y, m, st, if (is.null(i)) 0 else i, err, ci), SCV, edge)
+cv_err <- function(id, label, x, y, m, why, edge, i = NULL) add(id, MCV, label, cv_in(x, y, m, i), setNames(list(), character(0)), why, edge, expect = "error")
+cv_edge("c78_cv_small", "Five measurements for two parameters", c(1, 2, 5, 10, 20), c(9.2, 15.1, 24.3, 32.5, 37.6), "mm", cv_s(V = 45, K = 4), c("small", "ci_df"))
+cv_edge("c78_cv_zero", "Rates at a concentration of 0, and equal values", c(0, 0, 1, 1, 3, 3, 9, 9, 27, 27), c(0, 0, 12, 12, 24, 25, 34, 34, 38, 38), "mm", cv_s(V = 42, K = 2.5), c("zeros_constant", "ties"))
+cv_edge("c78_cv_unbalanced", "Twenty young fish, one old one", c(rep(1:4, each = 5), 12), c(18, 20, 21, 19, 22, 33, 35, 36, 32, 34, 45, 44, 47, 43, 46, 52, 55, 54, 51, 56, 78), "vb", cv_s(L = 82, k = .25, t0 = -.1), c("unbalanced"))
+o <- datasets::Orange; cv_edge("c78_cv_open", "Orange trees by von Bertalanffy: the final size has no upper limit", o$age, o$circumference, "vb", cv_s(L = 440, k = .0004, t0 = 0), c("convergence", "ci_df"))
+cv_edge("c78_cv_order", "Times below 0 and not in order: logistic", c(5, -3, 1, 9, -6, 3, 7, -1, 12, -9), c(71, 9, 33, 92, 3, 52, 85, 18, 98, 1), "logis", cv_s(L = 100, k = .45, ti = 2.8), c("convergence"))
+cv_err("c78_cv_line", "Rate rises in a straight line: refused", c(1, 2, 3, 4, 5, 6, 7, 8), c(2, 4, 6.1, 8, 10, 12.1, 14, 16), "mm", "V and K tend to infinity", c("singular", "convergence"))
+cv_err("c78_cv_same", "All rates equal: refused", c(1, 2, 4, 8, 16, 32), rep(7, 6), "mm", "no curve", c("zeros_constant"))
+cv_err("c78_cv_two", "Two concentrations only: refused", rep(c(1, 5), each = 4), c(3, 4, 3, 4, 9, 10, 9, 11), "hill", "not identified", c("singular", "ties"))
+cv_err("c78_cv_noinh", "The other substance does nothing: refused", rep(c(1, 2, 4, 8, 16), 2), c(10.1, 16.6, 25.1, 33.2, 40.1, 10.2, 16.8, 25.0, 33.4, 40.0), "comp", "Ki tends to infinity", c("singular"), i = rep(c(0, 5), each = 5))
+
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), "fieldclass_reference_edge.json")

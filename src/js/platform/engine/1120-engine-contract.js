@@ -200,6 +200,8 @@ const FC_ENGINES={
   ops:{frFit:I=>frFit(I.D,I.o),frShape:I=>frShape(I.D),frGroups:I=>frGroups(I.L,I.all,I.F)}},
  'biotic-index':{fn:['biRun'],cases:/(?:^c75_bi_)/,
   ops:{biRun:I=>biRun(I)}},
+ 'nonlinear-curves':{fn:['cvFit','cvGroups'],cases:/(?:^c78_cv_)/,
+  ops:{cvFit:I=>cvFit(I.D,I.o),cvGroups:I=>cvGroups(I.D,I.o,I.F)}},
  'interaction-network':{fn:['niRun','niNull'],cases:/(?:^c73_ni_)/,
   ops:{niRun:I=>niRun(I.W),niNull:I=>niNull(I.W,I.perm,I.seed)}},
  'cjs':{fn:['cjsFit','cjsGof'],cases:/(?:^c42_cjs_)|(?:^c43_gof_)/,

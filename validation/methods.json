@@ -3924,6 +3924,67 @@
     "date": null,
     "version": null
    }
+  },
+  {
+   "id": "nonlinear-curves",
+   "name": "Enzyme kinetics and growth curves (nonlinear least squares)",
+   "page": "Biology Toolkit → Enzyme kinetics; Growth curves",
+   "app": [
+    "cvFit",
+    "cvGroups"
+   ],
+   "cases": [
+    "^c78_cv_"
+   ],
+   "reference": "R: nls(), anova() of nested fits; intervals from the profile of the sum of squares (definition of confint.nls, solved with uniroot)",
+   "specification": {
+    "summary": "Nonlinear least squares of 11 curves: Michaelis–Menten, Hill, inhibition by the substrate; competitive, non-competitive, uncompetitive and mixed inhibition; von Bertalanffy for length and for weight, Gompertz and logistic. Scatter about the same everywhere, or in proportion to the value (log scale).",
+    "details": "Levenberg–Marquardt from several starting points; positive parameters on the log scale. Standard errors from s²(JᵀJ)⁻¹ at the solution. 95% limits: the value of a parameter at which the sum of squares, with the other parameters fitted again, has risen by t²s². Curves compared by AICc (the variance counts as a parameter); among enzyme models the simplest within 2 units of the best is used. Groups: F tests of the extra sum of squares for the whole curve and for each parameter shared in turn. A fit is refused when the values do not begin to level off (Km above 100 times the highest concentration, or a final size above 50 times the largest value) or do not determine the curve.",
+    "references": [
+     "Michaelis & Menten (1913) Biochem Z 49: 333–369",
+     "von Bertalanffy (1938) Hum Biol 10: 181–213",
+     "Winsor (1932) PNAS 18: 1–8",
+     "Bates & Watts (1988) Nonlinear Regression Analysis and Its Applications",
+     "Hurvich & Tsai (1989) Biometrika 76: 297–307"
+    ]
+   },
+   "assumptions": [
+    [
+     "The measurements are independent; repeated measurements of the same animal or plant are not",
+     "not checked; stated in the guide"
+    ],
+    [
+     "The scatter is the same everywhere, or proportional to the value",
+     "choice of the user; warning when the residuals grow with the fitted value"
+    ],
+    [
+     "Enzyme: initial rates, with much more substrate than enzyme",
+     "not checked; stated in the guide"
+    ],
+    [
+     "The data reach far enough for the curve to level off",
+     "warning below 75% of the final level; refused when nothing levels off"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Rows without all values are named and left out by the page."
+   },
+   "plausibility": [
+    "cv-not-level",
+    "cv-open",
+    "cv-spread",
+    "cv-high-only"
+   ],
+   "no_reference": null,
+   "notes": null,
+   "edges_open": {},
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
   }
  ]
 }

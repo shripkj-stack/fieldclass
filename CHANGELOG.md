@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.78 — 2026-12-24
+**Enzyme kinetics and growth curves.** No earlier result changes. All 2788 R reference values agree (125 of them new).
+
+**For users**
+- **Enzyme kinetics** (Biology Toolkit): Vmax and Km from the curve itself, with 95% intervals; the Hill curve and inhibition by the substrate; and, with an inhibitor, which kind of inhibition fits best and its constant Ki. A double-reciprocal plot is shown for teaching.
+- **Growth curves** (Biology Toolkit): von Bertalanffy (length or weight), Gompertz and logistic curves for animals, plants and cultures, with the final size, the time of the fastest growth, and tests of differences between groups.
+- Both say so when the data do not reach far enough, instead of giving a number that means nothing.
+
+**Corrected**
+- **Side menu:** when it was closed to icons, the Home button covered the button that opens it again. That button now has its own place and is larger.
+
+**For the code and testing**
+- 22 new R reference cases, 9 of them hard cases, among them Puromycin, orange trees and loblolly pine.
+
 ## 1.77 — 2026-12-24
 **Two windows are safe, and a new logo.** The calculations have not changed. All 2663 R reference values agree.
 

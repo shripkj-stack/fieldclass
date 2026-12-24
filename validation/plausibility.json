@@ -1132,6 +1132,96 @@
      }
     ]
    }
+  },
+  {
+   "id": "cv-not-level",
+   "method": "nonlinear-curves",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "the curve reaches less than 75% of its final level within the data",
+   "rationale": "The final level is then an extrapolation and depends on the chosen curve.",
+   "reference": "Bates DM, Watts DG (1988) Nonlinear Regression Analysis and Its Applications. Wiley",
+   "examples": {
+    "trigger": [
+     {
+      "cover": 0.5,
+      "grow": true
+     },
+     {
+      "cover": 0.6,
+      "grow": false
+     }
+    ],
+    "ok": [
+     {
+      "cover": 0.9,
+      "grow": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "cv-open",
+   "method": "nonlinear-curves",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "an end of a 95% interval is infinite",
+   "rationale": "The data do not limit the parameter on that side, so the estimate alone misleads.",
+   "reference": "Bates DM, Watts DG (1988) Nonlinear Regression Analysis and Its Applications. Wiley",
+   "examples": {
+    "trigger": [
+     {
+      "open": true
+     }
+    ],
+    "ok": [
+     {
+      "open": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "cv-spread",
+   "method": "nonlinear-curves",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "the size of the residuals rises with the fitted value (p < 0.01) while equal scatter is assumed",
+   "rationale": "Least squares then gives the largest values too much weight, and the standard errors are wrong.",
+   "reference": "Bates DM, Watts DG (1988) Nonlinear Regression Analysis and Its Applications. Wiley",
+   "examples": {
+    "trigger": [
+     {
+      "spread": true
+     }
+    ],
+    "ok": [
+     {
+      "spread": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "cv-high-only",
+   "method": "nonlinear-curves",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "every concentration is above Km",
+   "rationale": "Km is determined by rates below half of Vmax.",
+   "reference": "Cornish-Bowden A (2012) Fundamentals of Enzyme Kinetics, 4th edn. Wiley-Blackwell",
+   "examples": {
+    "trigger": [
+     {
+      "above": true
+     }
+    ],
+    "ok": [
+     {
+      "above": false
+     }
+    ]
+   }
   }
  ]
 }

@@ -23,7 +23,7 @@ FCX.navUp=k=>{go(k);window.scrollTo(0,0)};
 /* ---------- Reset ---------- */
 const RS_BIO={...bioInputs};/* the first values of the Biology Toolkit */
 /* where a tool keeps its last result, by the id of its result area */
-const RS_RES={mpOut:MP,frOut:FR,niOut:NI,nmOut:NM,fdOut:FD,dsOut:DS,bhOut:BH,occOut:OCC,cjsOut:CJS,popOut:POP,inxOut:INX,drOut:DR,svOut:SV,ciOut:CI,mtOut:MT,msOut:MS,bwOut:BW};
+const RS_RES={mpOut:MP,frOut:FR,niOut:NI,nmOut:NM,fdOut:FD,dsOut:DS,bhOut:BH,occOut:OCC,cjsOut:CJS,popOut:POP,inxOut:INX,drOut:DR,svOut:SV,ciOut:CI,mtOut:MT,msOut:MS,bwOut:BW,ezOut:EZ,gwOut:GW};
 /* pages that keep their settings in the workspace or in an object: read, clear and draw them */
 const rsOf=(o,k)=>({get:()=>({set:structuredClone(state[k]??null),res:{...o}}),clear:()=>{delete state[k];Object.keys(o).forEach(x=>{o[x]=x==='tab'?'fixed':x==='tkey'?'':typeof o[x]==='boolean'?false:null})},put:s=>{if(s.set)state[k]=s.set;else delete state[k];Object.assign(o,s.res)}});
 const PW0=structuredClone(PW),RS_PAGE={

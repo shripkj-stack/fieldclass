@@ -22,4 +22,8 @@ function valPopFood(id,I){const run=(m,i)=>fcRun(m,i).raw,col=M=>M[0].flatMap((_
  const R=run('interaction-network',{op:'niRun',W:I.W});if(R.error)return {error:R.error};return {ni_conn:R.conn,ni_H2:R.h2.H2,ni_ent:[R.h2.H,R.h2.min,R.h2.max],ni_nodf:[R.nodf.rows,R.nodf.cols,R.nodf.all],ni_d:R.rows.d,ni_d_col:R.cols.d,ni_strength:R.rows.strength}}
 /* v1.75 — freshwater indices (c75_bi_) */
 function valWater(id,I){const r=fcRun('biotic-index',{op:'biRun',names:I.names,V:I.V,sites:I.sites,system:I.system,own:I.own||{}}).raw;if(r.error)return {error:r.error};const q=k=>r.S.map(s=>s[k]);return {bi_value:q('value'),...(I.system==='fbi'?{}:{bi_sum:q('sum')}),bi_n:q('scored'),bi_lo:q('lo'),bi_hi:q('hi'),bi_class:r.S.map(s=>s.cls+1),bi_ept:q('ept'),bi_share:q('eptShare')}}
+/* v1.78 — enzyme kinetics and growth curves (c78_cv_) */
+function valCurve(id,I){const D=I.x.map((x,n)=>({x,y:I.y[n],i:I.i?I.i[n]:0,g:I.g?I.g[n]-1:0})),run=(D,ci)=>fcRun('nonlinear-curves',{op:'cvFit',D,o:{model:I.model,err:I.err||'add',ci}}).raw;
+ if(I.g){const F=[...new Set(I.g)].map((_,g)=>run(D.filter(d=>d.g===g)));const r=fcRun('nonlinear-curves',{op:'cvGroups',D,o:{model:I.model,err:I.err||'add'},F}).raw;return {cv_F:[r.all.F,...r.par.map(q=>q.F)],cv_p:[r.all.p,...r.par.map(q=>q.p)]}}
+ const F=run(D,!!I.ci);if(F.error)return {error:F.error};const nul=v=>Number.isFinite(v)?v:null;return {cv_par:F.par,cv_se:F.se,cv_ll:F.ll,cv_mu:F.mu,...(I.ci?{cv_lo:F.ci.map(c=>nul(c[0])),cv_hi:F.ci.map(c=>nul(c[1])),cv_open:cvOpen(F)}:{})}}
 /*fc-engine:end*/

@@ -211,6 +211,12 @@ recorder (`brTap`, `brRows`). The recorder keeps a log of taps with clock times 
 count, so a session survives a closed page. Reference cases start with `c71_` and are run by `valField`
 (`validation/engine/1152-field-method-cases.js`). Pages: `biology/1153-…` and `1154-…`.
 
+### Enzyme kinetics and growth curves (v1.78)
+
+`biology/engine/1176-curve-fitting.js`: the curves are listed in `CV_M` and written in `cvF()`. `cvFit()` fits one group, `cvGroups()` tests
+the groups, `cvProfile()` finds the intervals. `biology/1177-…` is one page program for both tools (`CV_K`). A new curve needs an entry in
+`CV_M`, a line in `cvF()`, first guesses in `cvStarts()`, its R formula in `CV_R` and a reference case (`c78_cv_…`).
+
 ### Two windows, long lists and the logo (v1.77)
 
 - **Two windows.** Every save writes a new mark (`rev`) in `ws:meta`. `idbWriteParts()` reads that mark in the same transaction; when it is
@@ -412,6 +418,7 @@ as downloads on the workflow run.
 | `lab-calculators.spec.mjs` | percentage solutions, buffer recipe and dissolved-oxygen saturation give hand-checked answers; a dilution above the stock and a temperature outside 0–40 °C are refused |
 | `analysis-plan.spec.mjs` | a plan is written, locked and versioned with a reason; results on its dataset are marked exploratory, then planned, in the page and the methods text; a change to a locked version is detected |
 | `look.spec.mjs` | the Statistics Lab list and its pages, a result of every test in light and dark, the Home page, the app’s own icons and no text under 12 px |
+| `curves.spec.mjs` | enzyme kinetics and growth curves: the examples, groups, inhibitors, refusals, warnings; the button of the narrow side menu |
 | `two-windows.spec.mjs` | two windows keep the work of both; 200,000 rows; the logo, the name and the faults of the v1.76 audit |
 | `paste.spec.mjs` | every example pasted as spreadsheet cells gives the same result; thousands, headings, two columns, refusals, the notes |
 | `back-reset.spec.mjs`, `water-quality.spec.mjs`, `shortcut.spec.mjs` | Back and Forward, links to the page above, Reset with Undo in every calculation; water quality; steps for the Windows shortcut |

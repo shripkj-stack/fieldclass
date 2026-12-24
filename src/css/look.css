@@ -124,3 +124,6 @@ table.sltab{width:100%;min-width:0!important;border-collapse:separate;border-spa
 #backBtn{display:inline-grid;place-items:center;flex:0 0 40px;padding:0}#backBtn svg{width:20px;height:20px}#backBtn:disabled{opacity:.35;cursor:default}
 .slrow>h3{margin-right:auto}@media(max-width:720px){#backBtn{display:none}}
 .pbnote{margin:4px 0 8px;font-size:13px}
+/* v1.78: the button that opens and closes the side menu has its own place in the narrow menu; before, the Home button covered it */
+.sbtoggle{color:#d5e0ef;border-color:#3d5475;font-size:16px}.sidebar.fcsb .sbtoggle{top:-4px;height:24px}.sbtoggle:hover{border-color:#7f9cc4}
+@media(min-width:721px){html.sb-collapsed .sidebar.fcsb .brand{padding:2px 0 50px;justify-content:center;margin-bottom:6px}html.sb-collapsed .sidebar.fcsb .sbtoggle{top:50px;width:44px;height:34px;background:var(--nav2);color:#fff;font-size:20px;z-index:2}}

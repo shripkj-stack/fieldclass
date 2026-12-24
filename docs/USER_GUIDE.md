@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.77)
+# FieldClass: Biology Research & Teaching — User guide (version 1.78)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -195,7 +195,7 @@ FieldClass brings what a biologist needs, from data sheet to published result, i
 | | |
 |---|---|
 | 🔒 **Private by design** | Runs offline from one file, with no account and no upload. Unpublished data, student records and drafts never leave your computer. |
-| ✅ **Checked against R** | 2663 of 2663 reference values agree with R, including 251 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
+| ✅ **Checked against R** | 2788 of 2788 reference values agree with R, including 260 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
 | 🔁 **Repeatable in R** | Every analysis exports an R script that re-runs it and prints MATCH or DIFFERS for each value, so a reviewer can check your numbers. |
 | 📝 **Writes your methods** | Each result comes with a methods paragraph that names the test, its settings and the references to cite. |
 | 🧭 **Helps you choose** | The test guide asks about your design, checks the assumptions and explains why it recommends a test. |
@@ -256,6 +256,8 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 | Matrix population model ✓ | Growth rate of a population with stages or ages; generation time; which survival or reproduction matters most; good and bad years; risk of falling below a number | Biology Toolkit |
 | Functional response ✓ | How the food eaten rises with the food offered: attack rate, handling time and the most an animal can eat; types I, II and III; comparison of groups | Biology Toolkit |
 | Water quality (invertebrates) ✓ | How clean a stream, river or pond is, from the families of invertebrates in it: scores for India (CPCB), Britain (BMWP, ASPT) and North America (family biotic index), and the share of mayflies, stoneflies and caddisflies | Biology Toolkit |
+| Enzyme kinetics ✓ | Vmax and Km by nonlinear least squares, Hill coefficient, inhibition by the substrate, and the kind and constant of an inhibitor | Biology Toolkit |
+| Growth curves ✓ | von Bertalanffy, Gompertz and logistic curves of length, weight or numbers against age or time, with a test of differences between groups | Biology Toolkit |
 | Interaction networks ✓ | How specialised and how nested the links between two groups of species are (pollinators, seed dispersers, parasites, predators), compared with chance | Biology Toolkit |
 | Occupancy & detection ✓ | Occupancy ψ and detection probability p from repeated visits, with site and visit covariates | Biology Toolkit |
 | Functional diversity ✓ | Functional richness, evenness, divergence and dispersion, Rao’s Q and average traits of communities; comparison with chance | Biology Toolkit |
@@ -692,6 +694,8 @@ Most tools accept pasted data (**Use example data** fills in an example and show
 | Matrix population model | survival, growth and reproduction of each stage (a square matrix; one for each year if you have several) |
 | Functional response | for each trial: food offered, food eaten and, if wanted, a group |
 | Water quality (invertebrates) | the families found and how many animals of each at every site (or 1 and 0) |
+| Enzyme kinetics | the concentration of the substrate and the rate; optional: concentration of an inhibitor, or a group |
+| Growth curves | age or time, and size; optional: a group |
 | Interaction networks | how often each species of one group was seen with each species of the other |
 | Occupancy & detection | presence/absence from repeated visits: occupancy ψ and detection probability p, with site and visit covariates |
 | Population | growth rates, logistic projection, length–weight relationship, cohort life tables, growing degree-days |
@@ -789,6 +793,24 @@ Paste two tables: the traits (one row for each species; numbers or words; unknow
 **Richness** is the share of the trait space of all species that a site fills, **evenness** how regularly the individuals are spread over it, **divergence** whether the common species are the extreme ones, and **dispersion** and **Rao’s Q** how different the individuals are on average. The chart shows the species in trait space, for all sites or for one.
 
 A site with more species fills more of the space by chance alone. **Compare with chance** deals the traits out at random among the species, 999 or 9999 times, and shows how far each site is from that. Report this value, not the richness alone, when the numbers of species differ.
+
+### Enzyme kinetics (from version 1.78)
+
+Paste one row for each measurement: the concentration of the substrate and the initial rate. Write units in brackets in the headings, for example “Substrate (mM)”; the result uses them. FieldClass fits the curve itself and gives the highest rate **Vmax** and the Michaelis constant **Km** with 95% intervals.
+
+**With an inhibitor.** Add a column with its concentration (0 where there was none). Competitive, non-competitive, uncompetitive and mixed inhibition are compared by AICc, and the inhibition constant Ki is given. Use at least two concentrations besides 0 if you can, because the kinds are hard to tell apart with one.
+
+**Without an inhibitor** the Michaelis–Menten curve is compared with the S-shaped Hill curve and with a curve that falls again at high concentrations. A simpler curve is used when it is about as good. A column of groups, such as treated and untreated cells, is tested for differences in Vmax and in Km.
+
+The double-reciprocal (Lineweaver–Burk) plot is shown for teaching. Do not take Vmax and Km from it: it gives the smallest and least exact rates the greatest weight. Choose concentrations on both sides of Km, from about a fifth to five times its value.
+
+### Growth curves (from version 1.78)
+
+Paste age or time and size, and choose what was measured. Lengths are fitted with the **von Bertalanffy**, **Gompertz** and **logistic** curves, weights with the von Bertalanffy curve for weight, and numbers or biomass of a culture with the logistic and Gompertz curves. The best curve by AICc is shown with the final size, the growth constant, and the age or time at which growth is fastest.
+
+**Groups**, such as sexes or sites, are compared as whole curves and then for each quantity. The quantities depend on each other, so look at the picture as well as at the table.
+
+**The final size is an estimate.** When the oldest animals are far from it, FieldClass warns, or refuses when nothing levels off yet. Weights and numbers usually scatter more where they are larger; choose that under Options. Each animal or plant should be measured once: repeated measurements of the same individuals are not independent, and the intervals are then too narrow.
 
 ### Water quality from invertebrates (from version 1.75)
 
@@ -901,7 +923,7 @@ In the question exports, questions without a recorded answer are left out, and y
 
 ### Statistical validation
 
-The **Statistical Validation** page compares FieldClass with values computed in R for 550 reference cases (2663 values, all modules, including 251 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 70 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
+The **Statistical Validation** page compares FieldClass with values computed in R for 572 reference cases (2788 values, all modules, including 260 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 70 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
 
 ### Citing FieldClass
 

@@ -2,9 +2,9 @@
 
 *Generated from `validation/methods.json` by `python tools/methods.py`; checked on every change.*
 
-79 methods · 550 R reference cases · 79 on the engine contract · hard cases: 308 covered, 0 open · 0 of 79 reviewed.
+80 methods · 572 R reference cases · 80 on the engine contract · hard cases: 315 covered, 0 open · 0 of 80 reviewed.
 
-Status ladder: 1 = Implemented (1) · 2 = Benchmarked (0) · 3 = Hard cases complete (59) · 4 = Design checked (19) · 5 = Independently reviewed (0). A level counts only when every level below it is reached; nothing is marked as checked below level 4.
+Status ladder: 1 = Implemented (1) · 2 = Benchmarked (0) · 3 = Hard cases complete (60) · 4 = Design checked (19) · 5 = Independently reviewed (0). A level counts only when every level below it is reached; nothing is marked as checked below level 4.
 
 Each method has a card with its mathematical specification, R reference implementation, assumptions, reference cases, hard cases, design scenarios, plausibility checks and review status.
 
@@ -93,3 +93,4 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Cormack–Jolly–Seber survival and its goodness of fit (U-CARE tests)](methods/cjs.md) | 3 | 10 | ✅ | — | — | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
 | [Jolly–Seber (POPAN) population size](methods/popan.md) | 3 | 7 | ✅ | — | — | ✅ | ✅ | ✅ | — | — | — | awaiting review |
 | [Water quality from invertebrates (CPCB saprobic score, BMWP and ASPT, family biotic index, EPT)](methods/biotic-index.md) | 3 | 11 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | ✅ | awaiting review |
+| [Enzyme kinetics and growth curves (nonlinear least squares)](methods/nonlinear-curves.md) | 3 | 22 | ✅ | — | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | awaiting review |
