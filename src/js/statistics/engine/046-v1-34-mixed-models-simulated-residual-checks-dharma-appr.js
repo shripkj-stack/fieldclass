@@ -37,7 +37,7 @@ function mmSimCheck(M,nsim=250,seed=1){const D=M.D,n=D.n,y=D.y,S=mmSimulate(M,ns
  const outl=res.filter(r=>r===0||r===1).length;return {res,ks,disp,zero,outliers:outl,nsim,seed,fit,ev:Array.from(ev),family:M.family}}
 /* ---------- model selection (AIC / AICc) ---------- */
 function mmIC(M,n){const k=M.npar,aic=-2*M.logLik+2*k,aicc=n-k-1>0?aic+2*k*(k+1)/(n-k-1):Infinity;return {k,ll:M.logLik,aic,aicc}}
-function mmICTable(list,n){const ic=list.map(x=>({...x,...mmIC(x.M,n)})),best=Math.min(...ic.map(r=>r.aicc)),w=ic.map(r=>Math.exp(-(r.aicc-best)/2)),sw=w.reduce((s,v)=>s+v,0);ic.forEach((r,i)=>{r.delta=r.aicc-best;r.weight=w[i]/sw});return ic}
+function mmICTable(list,n){const ic=list.map(x=>({...x,...mmIC(x.M,n)})),best=fcMin(ic.map(r=>r.aicc)),w=ic.map(r=>Math.exp(-(r.aicc-best)/2)),sw=w.reduce((s,v)=>s+v,0);ic.forEach((r,i)=>{r.delta=r.aicc-best;r.weight=w[i]/sw});return ic}
 function mmSelCandidates(R,withFam){const c=R.c,preds=c.preds.slice(),inter=R.spec.inter,out=[],fams=withFam&&(c.fam==='poisson'||c.fam==='nbinom')?['poisson','nbinom']:[c.fam];
  const P=preds.length;for(let mask=0;mask<(1<<P);mask++){const sub=preds.filter((_,i)=>mask&(1<<i));const vars=[{sub,inter:null}];if(inter&&inter.every(t=>sub.includes(t)))vars.push({sub,inter});vars.forEach(v=>fams.forEach(f=>out.push({...v,fam:f})))}
  return out.sort((a,b)=>a.sub.length+(a.inter?1:0)-(b.sub.length+(b.inter?1:0)))}
@@ -126,7 +126,7 @@ function inxParse(type,text){const lines=String(text||'').replace(/\r/g,'').spli
   for(let i=0;i<body.length;i++){const r=body[i],v=r.slice(off).map(x=>x===''?0:Number(x));if(v.length!==ns)return {error:`Row ${i+2} has ${v.length} values but there are ${ns} species.`};if(v.some(x=>!(x>=0)))return {error:`Row ${i+2} contains a non-numeric or negative value.`};const g=gi>0?(r[1]||'(blank)'):'All sampling units';if(!groups.has(g))groups.set(g,{T:0,y:new Array(ns).fill(0)});const G=groups.get(g);G.T++;v.forEach((x,j)=>{if(x>0)G.y[j]++})}
   return {inc:true,species:sp,asm:[...groups].map(([name,G])=>({name,raw:G.y,nT:G.T})),notes}}
  let head=null;const first=rows[0];if(first.slice(1).some(v=>v!==''&&!inxIsNum(v))||(first.length===1&&!inxIsNum(first[0])&&rows.length>1&&rows.slice(1).every(r=>r.length>1)))head=first;
- const body=head?rows.slice(1):rows,named=body.filter(r=>!inxIsNum(r[0])).length>=body.length/2,k=Math.max(...body.map(r=>r.length-(named?1:0)));if(!(k>=1))return {error:'No counts found.'};
+ const body=head?rows.slice(1):rows,named=body.filter(r=>!inxIsNum(r[0])).length>=body.length/2,k=fcMax(body.map(r=>r.length-(named?1:0)));if(!(k>=1))return {error:'No counts found.'};
  let names=head?(head.length===k+1?head.slice(1):head.length===k?head:null):null;if(!names||names.some(n=>!n))names=k===1?['Sample']:Array.from({length:k},(_,i)=>'Assemblage '+(i+1));
  const data=[],sp=[];let nT=null;const isT=s=>/^(sampling units?|units?|t|nt|number of (sampling )?units|no\.? of (sampling )?units|plots|traps|samples|surveys)$/i.test(String(s).trim());
  for(let i=0;i<body.length;i++){const r=body[i],nm=named?r[0]:'',v=(named?r.slice(1):r).map(x=>x===''||x===undefined?0:Number(x));while(v.length<k)v.push(0);
@@ -146,8 +146,8 @@ function inxTicks(lo,hi,n=5){if(!(hi>lo)){hi=lo+1}const raw=(hi-lo)/n,p=Math.pow
 function inxSeries(S,kind,q){return S.R.map((r,i)=>{const a=r.a,se=r.se;const pts=r.ms.map((m,j)=>{let x,y,s;if(kind==='comp'){x=m;y=r.sc[j];s=se?se.sc[j]:NaN}else if(kind==='size'){x=m;y=r.qd[j][q];s=se?se.qd[j][q]:NaN}else{x=r.sc[j];y=r.qd[j][q];s=se?se.cov[j][q]:NaN}
   const ci=inxCI(y,s,S.z,0,kind==='comp'?1:undefined);return {x,y,lo:ci[0],hi:ci[1],m}});return {name:a.name,col:INX_COL[i%INX_COL.length],N:a.N,pts}})}
 function inxPlot(S,kind,q,W=380,H=270){const ser=inxSeries(S,kind,q),m={l:50,r:12,t:24,b:42},all=ser.flatMap(s=>s.pts);if(!all.length)return '';
- let x0=kind==='cov'?Math.min(...all.map(p=>p.x)):0,x1=Math.max(...all.map(p=>p.x));if(kind==='cov'){x0=Math.max(0,Math.floor(x0*20)/20);x1=Math.min(1,Math.ceil(x1*100)/100)}
- const yv=all.flatMap(p=>[p.y,Number.isFinite(p.hi)?p.hi:p.y]).filter(Number.isFinite),y1=kind==='comp'?1:Math.max(...yv)*1.04||1,y0=0,X=v=>m.l+(v-x0)/(x1-x0||1)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0||1)*(H-m.t-m.b);
+ let x0=kind==='cov'?fcMin(all.map(p=>p.x)):0,x1=fcMax(all.map(p=>p.x));if(kind==='cov'){x0=Math.max(0,Math.floor(x0*20)/20);x1=Math.min(1,Math.ceil(x1*100)/100)}
+ const yv=all.flatMap(p=>[p.y,Number.isFinite(p.hi)?p.hi:p.y]).filter(Number.isFinite),y1=kind==='comp'?1:fcMax(yv)*1.04||1,y0=0,X=v=>m.l+(v-x0)/(x1-x0||1)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0||1)*(H-m.t-m.b);
  const xt=inxTicks(x0,x1,kind==='cov'?4:5).filter(v=>v>=x0-1e-9&&v<=x1+1e-9).map(v=>[X(v),kind==='cov'?bf(100*v,0)+'%':(v>=1e4?v.toExponential(0):String(v))]),yt=inxTicks(y0,y1,5).filter(v=>v<=y1+1e-9).map(v=>[Y(v),kind==='comp'?bf(100*v,0)+'%':String(v)]);
  const pl=p=>p.map(v=>`${X(v.x).toFixed(1)},${Y(v.y).toFixed(1)}`).join(' ');let g='';
  ser.forEach(s=>{const ok=s.pts.filter(p=>Number.isFinite(p.lo));if(ok.length>1)g+=`<polygon points="${ok.map(p=>`${X(p.x).toFixed(1)},${Y(p.hi).toFixed(1)}`).join(' ')} ${ok.slice().reverse().map(p=>`${X(p.x).toFixed(1)},${Y(p.lo).toFixed(1)}`).join(' ')}" fill="${s.col}" fill-opacity="0.13" stroke="none"/>`});
@@ -165,6 +165,6 @@ function inxCSV(S){const f=x=>Number.isFinite(x)?+x.toPrecision(10):'',rows=[['S
 function inxValCompute(I){const ar=v=>Array.isArray(v)?v:[v],names=ar(I.names),data=I.data.map(ar),A=data.map((v,i)=>inxPrep(v,I.inc,I.inc?ar(I.T)[i]:null,names[i])),o={};
  o.SC_ref=A.map(a=>inxC(a,a.N));o.D_obs=A.flatMap(a=>a.obs);o.D_asy=A.flatMap(a=>a.asy);
  if(I.m){const M=I.m.map(ar),D=A.flatMap((a,i)=>M[i].map(m=>inxD(a,m)));o.D0_m=D.map(d=>d[0]);o.D1_m=D.map(d=>d[1]);o.D2_m=D.map(d=>d[2]);o.SC_m=A.flatMap((a,i)=>M[i].map(m=>inxC(a,m)));o.knots_m=A.flatMap(a=>inxKnots(a.N,I.end||2*a.N,40))}
- const dS=Math.min(...A.map(a=>2*a.N)),dC=Math.min(...A.map(a=>inxC(a,2*a.N))),size=I.size==='default'?dS:I.size,cov=I.cov==='default'?dC:I.cov;o.levels_std=[dS,dC];
+ const dS=fcMin(A.map(a=>2*a.N)),dC=fcMin(A.map(a=>inxC(a,2*a.N))),size=I.size==='default'?dS:I.size,cov=I.cov==='default'?dC:I.cov;o.levels_std=[dS,dC];
  if(size!==undefined&&size!==null)o.D_size=A.flatMap(a=>inxD(a,size));if(cov!==undefined&&cov!==null){const m=A.map(a=>inxMforC(a,cov));o.m_cov=m;o.D_cov=A.flatMap((a,i)=>inxD(a,m[i]))}return o}
 /*fc-engine:end*/

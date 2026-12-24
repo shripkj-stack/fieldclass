@@ -28,7 +28,7 @@ function dvHist(x,opt={}){x=x.filter(Number.isFinite);const n=x.length;if(n<1)th
  if(opt.width>0){const w=+opt.width,s0=Math.floor(a[0]/w)*w;br=[];for(let v=s0;br.length<2||br[br.length-1]<a[n-1];v=s0+br.length*w)br.push(+v.toPrecision(12));if(br.length>2001)throw new Error('That bin width makes too many bins.')}
  else if(Array.isArray(opt.breaks))br=opt.breaks;
  else{const k=opt.bins>0?Math.round(opt.bins):dvNclass(x,opt.rule||'sturges');if(k>2000&&!opt.unlimited)throw new Error(`That rule gives about ${k} bins because of extreme values; choose “Number of bins” or “Bin width” instead.`);br=dvPretty(a[0],a[n-1],k,1)}
- if(br.length>2001&&!opt.unlimited)throw new Error(`That rule gives ${br.length-1} bins because of extreme values; choose “Number of bins” or “Bin width” instead.`);const nB=br.length,h=br.slice(1).map((v,i)=>v-br[i]);const pos=h.filter(v=>v>0),dd=1e-7*(nB>5?dvQ7(dvSorted(h),.5):nB<=3?(a[n-1]-a[0]):Math.min(...pos));
+ if(br.length>2001&&!opt.unlimited)throw new Error(`That rule gives ${br.length-1} bins because of extreme values; choose “Number of bins” or “Bin width” instead.`);const nB=br.length,h=br.slice(1).map((v,i)=>v-br[i]);const pos=h.filter(v=>v>0),dd=1e-7*(nB>5?dvQ7(dvSorted(h),.5):nB<=3?(a[n-1]-a[0]):fcMin(pos));
  const fb=br.map((v,i)=>i===0?v-dd:v+dd),counts=Array(nB-1).fill(0);
  for(const v of x){if(fb[0]<=v&&v<=fb[nB-1]){let lo=0,hi=nB-1;while(hi-lo>=2){const m=(hi+lo)>>1;if(v>fb[m])lo=m;else hi=m}counts[lo]++}}
  return {breaks:br,counts,density:counts.map((c,i)=>c/(n*h[i])),mids:br.slice(1).map((v,i)=>(v+br[i])/2),n,mean:x.reduce((s,v)=>s+v,0)/n,sd:Math.sqrt(dvVar(x))}}

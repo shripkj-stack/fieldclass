@@ -6,7 +6,7 @@ function xaNum(s){if(s===null||s===undefined)return NaN;let t=String(s).trim();i
 function xaTableParse(text){const lines=String(text||'').replace(/\r/g,'').split('\n').map(l=>l.replace(/\s+$/,'')).filter(l=>l.trim()&&!/^\s*#/.test(l));if(!lines.length)return {cols:[],rows:[]};
  const t=lines.slice(0,20).join('\n'),dl=t.includes('\t')?'\t':(t.split(';').length>t.split(',').length?';':(t.includes(',')?',':null));
  const split=l=>{if(!dl)return l.trim().split(/\s+/);if(dl!==',')return l.split(dl).map(c=>c.trim());const out=[];let cur='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(ch==='"'){if(q&&l[i+1]==='"'){cur+='"';i++}else q=!q}else if(ch===','&&!q){out.push(cur.trim());cur=''}else cur+=ch}out.push(cur.trim());return out};
- let rows=lines.map(split);const w=Math.max(...rows.map(r=>r.length));rows=rows.map(r=>{while(r.length<w)r.push('');return r});
+ let rows=lines.map(split);const w=fcMax(rows.map(r=>r.length));rows=rows.map(r=>{while(r.length<w)r.push('');return r});
  const isN=v=>Number.isFinite(dl===';'?xaNum(v):Number(String(v).trim()))&&String(v).trim()!=='';let header=false;
  if(rows.length>1){const f=rows[0];const nonNum=f.filter(v=>!isN(v)).length;if(nonNum===f.length)header=true;else if(nonNum>0)header=f.some((v,j)=>!isN(v)&&rows.slice(1).some(r=>isN(r[j])))}
  const cols=header?rows[0].map((c,j)=>c||('Column '+(j+1))):rows[0].map((_,j)=>'V'+(j+1));return {cols,rows:header?rows.slice(1):rows,header,delim:dl}}
@@ -34,7 +34,7 @@ function xaLogTicks(a,b){const out=[];for(let e=Math.floor(Math.log10(a));e<=Mat
 function xaTickLab(v){const a=Math.abs(v);if(a!==0&&(a<1e-3||a>=1e5))return v.toExponential(0);return String(+v.toPrecision(6))}
 function xaSvg(o){const W=o.W||520,H=o.H||330,m={l:58,r:16,t:o.title?28:14,b:46},S=o.series||[];const xs=[],ys=[];S.forEach(s=>{(s.pts||[]).forEach(p=>{xs.push(p[0]);ys.push(p[1])});(s.band||[]).forEach(p=>{xs.push(p[0]);ys.push(p[1],p[2])})});(o.hlines||[]).forEach(v=>ys.push(v));
  const fx=xs.filter(v=>Number.isFinite(v)&&(!o.xlog||v>0)),fy=ys.filter(v=>Number.isFinite(v)&&(!o.ylog||v>0));if(!fx.length||!fy.length)return '';
- let [x0,x1]=o.xlim||[Math.min(...fx),Math.max(...fx)],[y0,y1]=o.ylim||[Math.min(...fy),Math.max(...fy)];if(!o.xlim&&!o.xlog){const px=(x1-x0)*0.04||1;x0-=o.x0zero&&x0>=0?0:px;x1+=px;if(o.x0zero&&x0>0)x0=0}if(!o.ylim&&!o.ylog){const py=(y1-y0)*0.06||1;y0-=py;y1+=py}
+ let [x0,x1]=o.xlim||[fcMin(fx),fcMax(fx)],[y0,y1]=o.ylim||[fcMin(fy),fcMax(fy)];if(!o.xlim&&!o.xlog){const px=(x1-x0)*0.04||1;x0-=o.x0zero&&x0>=0?0:px;x1+=px;if(o.x0zero&&x0>0)x0=0}if(!o.ylim&&!o.ylog){const py=(y1-y0)*0.06||1;y0-=py;y1+=py}
  const tx=v=>o.xlog?Math.log10(v):v,ty=v=>o.ylog?Math.log10(v):v;const X=v=>m.l+(tx(v)-tx(x0))/((tx(x1)-tx(x0))||1)*(W-m.l-m.r),Y=v=>H-m.b-(ty(v)-ty(y0))/((ty(y1)-ty(y0))||1)*(H-m.t-m.b);
  const xt=o.xticks||(o.xlog?xaLogTicks(x0,x1):xaTicks(x0,x1,o.nx||6)),yt=o.yticks||(o.ylog?xaLogTicks(y0,y1):xaTicks(y0,y1,5));const fmtX=o.xfmt||xaTickLab,fmtY=o.yfmt||xaTickLab;
  let g=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="${esc(o.aria||o.title||'Plot')}" font-family="Arial, Helvetica, sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>`;

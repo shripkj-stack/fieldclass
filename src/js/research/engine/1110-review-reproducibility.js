@@ -36,7 +36,7 @@ function litFuzzyDuplicates(list,opt){opt=opt||{};const min=opt.min??0.85,notDup
   const a=list[i],b=list[j],pk=[String(a.id),String(b.id)].sort().join('|');if(notDup.has(pk))continue;const r=rvDupScore(a,b);if(r.score>=min)pairs.push({a:i,b:j,score:r.score,why:r.why})}});
  const par=list.map((_,i)=>i),f=x=>par[x]===x?x:(par[x]=f(par[x]));pairs.forEach(p=>{par[f(p.a)]=f(p.b)});
  const G=new Map();pairs.forEach(p=>{const g=f(p.a);if(!G.has(g))G.set(g,{ix:new Set(),pairs:[]});const o=G.get(g);o.ix.add(p.a);o.ix.add(p.b);o.pairs.push(p)});
- return [...G.values()].map(o=>({ids:[...o.ix].sort((x,y)=>x-y).map(i=>list[i].id),pairs:o.pairs.map(p=>({a:list[p.a].id,b:list[p.b].id,score:p.score,why:p.why})),score:Math.max(...o.pairs.map(p=>p.score))})).sort((x,y)=>y.score-x.score)}
+ return [...G.values()].map(o=>({ids:[...o.ix].sort((x,y)=>x-y).map(i=>list[i].id),pairs:o.pairs.map(p=>({a:list[p.a].id,b:list[p.b].id,score:p.score,why:p.why})),score:fcMax(o.pairs.map(p=>p.score))})).sort((x,y)=>y.score-x.score)}
 
 /* ---------- risk-of-bias tools ---------- */
 /* Domains with short prompts (paraphrased; consult each tool's full guidance). cls maps a judgement to low / some / high / unclear. */

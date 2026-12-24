@@ -1,4 +1,6 @@
-# FieldClass — User guide (version 1.76)
+<img src="logo.svg" alt="" width="72">
+
+# FieldClass: Biology Research & Teaching — User guide (version 1.77)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -7,7 +9,7 @@
 ## Contents
 
 1. [Getting started](#1-getting-started) — What FieldClass is, opening it, where your work is kept, backups, privacy and removing your data.
-2. [Video tutorials](#2-video-tutorials) — Ten short narrated videos (2–4 minutes each) that show FieldClass step by step.
+2. [Video tutorials](#2-video-tutorials) — Eleven short narrated videos (2–4 minutes each) that show FieldClass step by step.
 3. [What FieldClass can do](#3-what-fieldclass-can-do) — Why use FieldClass, how it helps keep results honest, and every module and analysis on one page.
 4. [Home Dashboard](#4-home-dashboard) — Overview of your workspace, tasks and deadlines, and your profile.
 5. [Data Laboratory (Scientific Data Manager)](#5-data-laboratory-scientific-data-manager) — Design data sheets for your study, enter and check data, export documented Excel and CSV files.
@@ -40,6 +42,16 @@
 
 From version 1.65 the workspace is kept in the browser's database in parts, one per kind of record, and a change saves only the part it touched, so saving stays quick in a large workspace. The first time 1.65 opens a workspace saved by an earlier version it reorganises it, after keeping a safety copy (Settings & Backup → Safety copies). Once a workspace has been opened in 1.65, open it in 1.65 or later; to go back to an earlier version, restore a backup there.
 
+
+### Two windows at once
+
+You can open FieldClass in two windows or tabs, for example to read a result beside your data. From version 1.77 each window takes over what the other one saves. In earlier versions the window that saved last could overwrite the datasets of the other, so keep one window open there.
+
+A message tells you when something came from the other window. Click **Show on this page** to see it; the page is not redrawn by itself, because you may be filling in a form.
+
+If the same record was changed in both windows, both versions are kept. The other one has “(from the other window)” after its name. Compare them and delete the one that you do not need.
+
+This works for the same file in the same browser on one computer. It does not connect two computers or two browsers.
 
 ### Finding your way 
 
@@ -147,14 +159,14 @@ The menu opens from the ☰ button at the top left, so the page has the whole wi
 
 ## 2. Video tutorials
 
-*Ten short narrated videos (2–4 minutes each) that show FieldClass step by step.* 
+*Eleven short narrated videos (2–4 minutes each) that show FieldClass step by step.* 
 
 The videos are on YouTube, so watching them needs an internet connection; FieldClass itself keeps working offline. On pages that have a video, a **▶ Video** button appears in the top bar next to **📖 Help**.
 
 | # | Video | Length |
 |---|---|---|
-| 1 | [FieldClass in 3 minutes](https://youtu.be/DXxtDwFjAFc) — A tour of the whole app<br>*In FieldClass: Home Dashboard* | 2:50 |
-| 2 | [Getting started: download, open and back up your work](https://youtu.be/XGPOJJsRXnU) — Where to keep the file, where your work is stored, backups and updating<br>*In FieldClass: Settings & Backup* | 2:53 |
+| 1 | [FieldClass in 3 minutes](https://youtu.be/Lvbu7LDZWoA) — A tour of the whole app<br>*In FieldClass: Home Dashboard* | 2:40 |
+| 2 | [Getting started: download, back up and open from your desktop](https://youtu.be/VmqKOH0DvGo) — Where to keep the file, backups, and an icon on the desktop<br>*In FieldClass: Settings & Backup* | 2:41 |
 | 3 | [Which statistical test should I use?](https://youtu.be/Uin0JPhuasY) — The step-by-step test guide, from question to result<br>*In FieldClass: Statistics Lab → Which test should I use?* | 3:08 |
 | 4 | [Species diversity indices and comparing communities](https://youtu.be/RmQq1QQqL3A) — Shannon, Simpson, evenness, the Hutcheson t-test and similarity<br>*In FieldClass: Biology Toolkit → Diversity indices, Compare communities* | 3:10 |
 | 5 | [Mark–recapture: population size and survival](https://youtu.be/XBDlxNWAxBw) — Lincoln–Petersen, Schnabel, Cormack–Jolly–Seber and POPAN<br>*In FieldClass: Biology Toolkit → Mark–recapture & removal* | 3:22 |
@@ -163,12 +175,13 @@ The videos are on YouTube, so watching them needs an internet connection; FieldC
 | 8 | [From result to paper](https://youtu.be/EellQ23JNqk) — R script, Methods text and validation against R<br>*In FieldClass: Statistical Validation; R script and Methods text buttons* | 2:13 |
 | 9 | [Exam papers and offline student quizzes](https://youtu.be/HABzwpMZ6tY) — Question bank, bilingual (English / বাংলা) papers, phone quizzes and item analysis<br>*In FieldClass: Teaching Studio* | 3:38 |
 | 10 | [Systematic reviews: fast screening, two reviewers and multilevel meta-analysis](https://youtu.be/IlUYxs-_WKI) — One-key screening, Cohen’s kappa between two reviewers, and three-level models for several effect sizes per study<br>*In FieldClass: Research Hub; Meta-Analysis Studio* | 3:30 |
+| 11 | [Paste data from Excel into FieldClass](https://youtu.be/l0cS7jkQxyY) — A t-test, an ANOVA and a chi-square test without typing the data<br>*In FieldClass: Data Laboratory; Statistics Lab* | 2:28 |
 
-The videos were recorded before version 1.69, so the colours, icons and the position of some buttons differ from what you see now. The steps are the same.
+Videos 1, 2 and 11 show version 1.76. Videos 3 to 10 were recorded before version 1.69, so the colours, icons and the position of some buttons differ from what you see now; the steps are the same.
 
-All ten in order: [FieldClass tutorials playlist](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
+All eleven: [FieldClass tutorials playlist](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
 
-The videos are screen recordings of FieldClass with its example data (video 9 uses a demo course, question bank and simulated class results). The narration uses an AI-generated voice. They were recorded with version 1.45; later versions may look slightly different.
+The videos are screen recordings of FieldClass with its example data (video 9 uses a demo course, question bank and simulated class results). The narration uses an AI-generated voice.
 
 
 ## 3. What FieldClass can do

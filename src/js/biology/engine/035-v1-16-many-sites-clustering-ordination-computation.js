@@ -7,7 +7,7 @@ function msShuffle(a,rnd){const b=a.slice();for(let i=b.length-1;i>0;i--){const 
 const MS_TRANSFORMS=[['none','None (raw values)'],['auto','Automatic, as vegan metaMDS (√ if max > 50, Wisconsin if max > 9)'],['sqrt','Square root'],['wis','Square root + Wisconsin double standardisation'],['log','log(x + 1)'],['pa','Presence / absence'],['rel','Relative abundance (row proportions)'],['hel','Hellinger'],['std','Standardise columns (z-scores) — PCA of measurements']];
 function msWisconsin(X){const p=X[0].length,cm=Array(p).fill(0);X.forEach(r=>r.forEach((v,j)=>{if(v>cm[j])cm[j]=v}));const Y=X.map(r=>r.map((v,j)=>cm[j]>0?v/cm[j]:0));return Y.map(r=>{const s=r.reduce((a,b)=>a+b,0);return r.map(v=>s>0?v/s:0)})}
 function msTransform(X,t){
- const max=Math.max(...X.flat());let note='';
+ const max=fcMax(X.flat());let note='';
  if(t==='auto'){let Y=X;const steps=[];if(max>50){Y=Y.map(r=>r.map(Math.sqrt));steps.push('square root')}if(max>9){Y=msWisconsin(Y);steps.push('Wisconsin double standardisation')}return {Y,note:steps.length?'Automatic transformation applied: '+steps.join(' + ')+'.':'Automatic transformation: values are small (max ≤ 9), so none was applied.'}}
  const f={none:r=>r,sqrt:r=>r.map(Math.sqrt),log:r=>r.map(v=>Math.log1p(v)),pa:r=>r.map(v=>v>0?1:0),rel:r=>{const s=r.reduce((a,b)=>a+b,0);return r.map(v=>s>0?v/s:0)},hel:r=>{const s=r.reduce((a,b)=>a+b,0);return r.map(v=>s>0?Math.sqrt(v/s):0)}};
  if(t==='wis')return {Y:msWisconsin(X.map(r=>r.map(Math.sqrt))),note};
@@ -58,7 +58,7 @@ function msEigenSym(A){const n=A.length,a=A.map(r=>r.slice()),V=Array.from({leng
  const idx=Array.from({length:n},(_,i)=>i).sort((x,y)=>a[y][y]-a[x][x]);return {values:idx.map(i=>a[i][i]),vectors:idx.map(i=>V.map(r=>r[i]))}/* vectors[k] = k-th eigenvector */
 }
 function msGower(D){const n=D.length,A=D.map(r=>r.map(v=>-0.5*v*v)),rm=A.map(r=>r.reduce((s,v)=>s+v,0)/n),gm=rm.reduce((s,v)=>s+v,0)/n;return A.map((r,i)=>r.map((v,j)=>v-rm[i]-rm[j]+gm))}
-function msPCoA(D){const n=D.length,E=msEigenSym(msGower(D)),tol=1e-10*Math.max(...E.values.map(Math.abs));const vals=E.values.map(v=>Math.abs(v)<tol?0:v),pos=vals.filter(v=>v>0),sp=pos.reduce((a,b)=>a+b,0),sneg=vals.filter(v=>v<0).reduce((a,b)=>a-b,0);
+function msPCoA(D){const n=D.length,E=msEigenSym(msGower(D)),tol=1e-10*fcMax(E.values.map(Math.abs));const vals=E.values.map(v=>Math.abs(v)<tol?0:v),pos=vals.filter(v=>v>0),sp=pos.reduce((a,b)=>a+b,0),sneg=vals.filter(v=>v<0).reduce((a,b)=>a-b,0);
  const pts=Array.from({length:n},(_,i)=>vals.map((v,k)=>v>0?E.vectors[k][i]*Math.sqrt(v):0).slice(0,pos.length));return {eig:vals,pts,pct:pos.map(v=>100*v/sp),negShare:sp>0?sneg/sp:0,E}}
 function msPCA(Y){const n=Y.length,p=Y[0].length,m=Array(p).fill(0);Y.forEach(r=>r.forEach((v,j)=>m[j]+=v/n));const Xc=Y.map(r=>r.map((v,j)=>v-m[j]));
  /* eigen of the smaller cross-product */
@@ -72,7 +72,7 @@ function msPCA(Y){const n=Y.length,p=Y[0].length,m=Array(p).fill(0);Y.forEach(r=
 function msIso(y){/* PAVA, returns fitted non-decreasing sequence */const v=[],w=[],len=[];for(const x of y){v.push(x);w.push(1);len.push(1);while(v.length>1&&v[v.length-2]>v[v.length-1]){const b=v.pop(),wb=w.pop(),lb=len.pop(),a=v.pop(),wa=w.pop(),la=len.pop();v.push((a*wa+b*wb)/(wa+wb));w.push(wa+wb);len.push(la+lb)}}const out=[];v.forEach((x,i)=>{for(let k=0;k<len[i];k++)out.push(x)});return out}
 function msNmdsSetup(D){const n=D.length,pairs=[];for(let j=0;j<n;j++)for(let i=j+1;i<n;i++)pairs.push([i,j,D[i][j]]);pairs.sort((a,b)=>a[2]-b[2]);const blocks=[];let s=0;for(let t=1;t<=pairs.length;t++){if(t===pairs.length||pairs[t][2]>pairs[s][2]+1e-12){blocks.push([s,t]);s=t}}return {n,pairs,blocks}}
 function msConfDist(X,pairs){return pairs.map(([i,j])=>{let s=0;for(let k=0;k<X[i].length;k++)s+=(X[i][k]-X[j][k])**2;return Math.sqrt(s)})}
-function msDisparities(S,d){d=Array.from(d);/* primary approach: within tied dissimilarities order by current distance */const ord=[];S.blocks.forEach(([a,b])=>{const idx=[];for(let t=a;t<b;t++)idx.push(t);if(b-a>1)idx.sort((x,y)=>d[x]-d[y]);ord.push(...idx)});const fit=msIso(ord.map(t=>d[t])),dh=Array(d.length);ord.forEach((t,k)=>dh[t]=fit[k]);return dh}
+function msDisparities(S,d){d=Array.from(d);/* primary approach: within tied dissimilarities order by current distance */const ord=[];S.blocks.forEach(([a,b])=>{const idx=[];for(let t=a;t<b;t++)idx.push(t);if(b-a>1)idx.sort((x,y)=>d[x]-d[y]);fcPush(ord,idx)});const fit=msIso(ord.map(t=>d[t])),dh=Array(d.length);ord.forEach((t,k)=>dh[t]=fit[k]);return dh}
 function msStress1(d,dh){let a=0,b=0;for(let t=0;t<d.length;t++){a+=(d[t]-dh[t])**2;b+=d[t]*d[t]}return b>0?Math.sqrt(a/b):0}
 function msNmdsRun(S,X0,maxit=1000,tol=1e-7){const n=S.n,k=X0[0].length,P=S.pairs,m=P.length,pi=P.map(p=>p[0]),pj=P.map(p=>p[1]);let X=X0.map(r=>r.slice()),prev=Infinity,stress=1,it=0,dh,d;const norm0=Math.sqrt(m);
  const dist=()=>{const o=new Float64Array(m);for(let t=0;t<m;t++){const a=X[pi[t]],b=X[pj[t]];let s=0;for(let c=0;c<k;c++){const z=a[c]-b[c];s+=z*z}o[t]=Math.sqrt(s)}return o};
@@ -105,7 +105,7 @@ function msSpatialMedian(P){/* geometric median (Weiszfeld with the Vardi-Zhang 
  for(let it=0;it<10000;it++){const num=Array(m).fill(0),R=Array(m).fill(0);let den=0,eta=0;for(const p of P){let d=0;for(let q=0;q<m;q++)d+=(p[q]-y[q])**2;d=Math.sqrt(d);if(d<1e-15){eta++;continue}den+=1/d;for(let q=0;q<m;q++){num[q]+=p[q]/d;R[q]+=(p[q]-y[q])/d}}
   if(den===0)break;const r=Math.sqrt(R.reduce((s,v)=>s+v*v,0));if(eta&&r<=eta)break;const g=eta?eta/r:0,ny=num.map((v,q)=>(1-g)*v/den+g*y[q]);let step=0,sz=0;for(let q=0;q<m;q++){step+=(ny[q]-y[q])**2;sz+=ny[q]**2}y=ny;if(Math.sqrt(step)<=1e-14*(1+Math.sqrt(sz)))break}
  return y}
-function msBetadisper(D,groups,type='centroid'){/* Anderson (2006): distances to group centroids or spatial medians in full PCoA space; negative eigenvalues handled as in vegan::betadisper */const {levels,idx}=msGroupIdx(groups),a=levels.length,pc=msPCoA(D),E=pc.E,n=D.length,tol=1e-10*Math.max(...E.values.map(Math.abs));
+function msBetadisper(D,groups,type='centroid'){/* Anderson (2006): distances to group centroids or spatial medians in full PCoA space; negative eigenvalues handled as in vegan::betadisper */const {levels,idx}=msGroupIdx(groups),a=levels.length,pc=msPCoA(D),E=pc.E,n=D.length,tol=1e-10*fcMax(E.values.map(Math.abs));
  const axes=E.values.map((v,k)=>({v,k})).filter(o=>Math.abs(o.v)>tol),vec=Array.from({length:n},(_,i)=>axes.map(o=>E.vectors[o.k][i]*Math.sqrt(Math.abs(o.v)))),pos=axes.map((o,q)=>q).filter(q=>axes[q].v>0),neg=axes.map((o,q)=>q).filter(q=>axes[q].v<0);
  const cen=levels.map((_,g)=>{const rows=vec.filter((_,i)=>idx[i]===g);if(type==='median'){const c=Array(axes.length).fill(0),mp=msSpatialMedian(rows.map(r=>pos.map(q=>r[q]))),mn=msSpatialMedian(rows.map(r=>neg.map(q=>r[q])));pos.forEach((q,k)=>c[q]=mp[k]);neg.forEach((q,k)=>c[q]=mn[k]);return c}const m=axes.map(()=>0);rows.forEach(r=>r.forEach((v,q)=>m[q]+=v/rows.length));return m});
  const dist=vec.map((r,i)=>{let ps=0,ng=0;r.forEach((v,q)=>{const s=(v-cen[idx[i]][q])**2;if(axes[q].v>0)ps+=s;else ng+=s});return Math.sqrt(Math.max(0,ps-ng))});

@@ -57,7 +57,7 @@ function dkItems(text){const ls=dkLines(text).map(l=>l.trim()).filter(Boolean);i
 function dkBox(E,x,y,w,h,text,o){E.push({k:'rect',x,y,w,h,fill:o.fill,line:o.line,round:o.round??true});const paras=[{text,align:'c',bold:o.bold,color:o.color}];E.push({k:'text',x:x+6,y:y+4,w:w-12,h:h-8,paras,size:dkFit(paras,w-12,h-8,o.max||30,12),valign:'ctr'})}
 function dkArrow(E,x1,y1,x2,y2,color){E.push({k:'line',x1,y1,x2,y2,color,arrow:true,w:3})}
 function dkDiagram(E,s,T,X,Y,W,H){const type=s.diagram||'flow';
- if(type==='hierarchy'){const roots=dkHier(s.text);if(!roots.length)return;const depth=n=>1+Math.max(0,...n.c.map(depth)),D=Math.max(...roots.map(depth)),leaves=[];const walk=(n,d)=>{n.depth=d;if(!n.c.length)leaves.push(n);n.c.forEach(c=>walk(c,d+1))};roots.forEach(r=>walk(r,0));
+ if(type==='hierarchy'){const roots=dkHier(s.text);if(!roots.length)return;const depth=n=>1+Math.max(0,fcMax(n.c.map(depth))),D=fcMax(roots.map(depth)),leaves=[];const walk=(n,d)=>{n.depth=d;if(!n.c.length)leaves.push(n);n.c.forEach(c=>walk(c,d+1))};roots.forEach(r=>walk(r,0));
   const N=leaves.length,bw=Math.min(300,W/N-24),bh=Math.min(110,H/D-50),rowH=H/D;leaves.forEach((n,i)=>n.cx=X+(i+.5)*W/N);const place=n=>{if(n.c.length){n.c.forEach(place);n.cx=n.c.reduce((a,c)=>a+c.cx,0)/n.c.length}};roots.forEach(place);
   const draw=n=>{const cy=Y+n.depth*rowH+bh/2+10;n.cy=cy;n.c.forEach(c=>{draw(c);E.push({k:'line',x1:n.cx,y1:cy+bh/2,x2:c.cx,y2:c.cy-bh/2,color:T.muted,w:2.5})});dkBox(E,n.cx-bw/2,cy-bh/2,bw,bh,n.t,{fill:n.depth===0?T.accent:n.c.length?T.soft:T.bg,line:n.depth===0?null:T.accent,color:n.depth===0?(T.bg==='0F1C2F'?'0F1C2F':'FFFFFF'):T.fg,bold:n.depth<2,max:28})};
   /* lines are pushed before child boxes so boxes sit on top */const order=[];roots.forEach(draw);return}

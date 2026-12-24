@@ -23,9 +23,9 @@ function tgOutliers(x){const s=x.slice().sort((a,b)=>a-b);if(s.length<4)return {
 /* Fisher's exact test for a 2 × 2 table (as R fisher.test): two-sided and one-sided p, conditional MLE odds ratio and exact CI */
 function tgFisher2(t,conf=0.95){const [[a,b],[c,d]]=t;if([a,b,c,d].some(v=>!(Number.isInteger(v)&&v>=0)))return {error:'Fisher’s exact test needs whole-number counts.'};
  const m=a+c,n=b+d,k=a+b,lo=Math.max(0,k-n),hi=Math.min(k,m);if(m===0||n===0||k===0||k===m+n)return {error:'A row or column total is zero.'};const sup=[],ld=[];for(let x=lo;x<=hi;x++){sup.push(x);ld.push(lnChoose(m,x)+lnChoose(n,k-x))}
- const mx=Math.max(...ld),d0=ld.map(v=>Math.exp(v-mx)),tot=d0.reduce((s,v)=>s+v,0),dn=d0.map(v=>v/tot),io=a-lo;const pTwo=Math.min(1,dn.reduce((s,v)=>s+(v<=dn[io]*(1+1e-7)?v:0),0));
- const pnh=(psi,upper)=>{const l=sup.map((x,i)=>ld[i]+x*Math.log(psi)),M=Math.max(...l),w=l.map(v=>Math.exp(v-M)),W=w.reduce((s,v)=>s+v,0);let s=0;sup.forEach((x,i)=>{if(upper?x>=a:x<=a)s+=w[i]});return s/W};
- const mnh=psi=>{if(psi===0)return lo;if(!Number.isFinite(psi))return hi;const l=sup.map((x,i)=>ld[i]+x*Math.log(psi)),M=Math.max(...l),w=l.map(v=>Math.exp(v-M)),W=w.reduce((s,v)=>s+v,0);return sup.reduce((s,x,i)=>s+x*w[i],0)/W};
+ const mx=fcMax(ld),d0=ld.map(v=>Math.exp(v-mx)),tot=d0.reduce((s,v)=>s+v,0),dn=d0.map(v=>v/tot),io=a-lo;const pTwo=Math.min(1,dn.reduce((s,v)=>s+(v<=dn[io]*(1+1e-7)?v:0),0));
+ const pnh=(psi,upper)=>{const l=sup.map((x,i)=>ld[i]+x*Math.log(psi)),M=fcMax(l),w=l.map(v=>Math.exp(v-M)),W=w.reduce((s,v)=>s+v,0);let s=0;sup.forEach((x,i)=>{if(upper?x>=a:x<=a)s+=w[i]});return s/W};
+ const mnh=psi=>{if(psi===0)return lo;if(!Number.isFinite(psi))return hi;const l=sup.map((x,i)=>ld[i]+x*Math.log(psi)),M=fcMax(l),w=l.map(v=>Math.exp(v-M)),W=w.reduce((s,v)=>s+v,0);return sup.reduce((s,x,i)=>s+x*w[i],0)/W};
  const solve=(f,target)=>{let L=-60,H=60;for(let i=0;i<200;i++){const M=(L+H)/2;if(f(Math.exp(M))<target)L=M;else H=M}return Math.exp((L+H)/2)};
  const est=a===lo?0:a===hi?Infinity:solve(mnh,a),al=(1-conf)/2;
  const ciLo=a===lo?0:solve(psi=>pnh(psi,true),al),ciHi=a===hi?Infinity:(()=>{let L=-60,H=60;for(let i=0;i<200;i++){const M=(L+H)/2;if(pnh(Math.exp(M),false)>al)L=M;else H=M}return Math.exp((L+H)/2)})();
@@ -33,7 +33,7 @@ function tgFisher2(t,conf=0.95){const [[a,b],[c,d]]=t;if([a,b,c,d].some(v=>!(Num
 /* chi-square goodness of fit against expected proportions (as R chisq.test(x, p = )) */
 function tgGof(obs,pr){const k=obs.length;if(k<2||pr.length!==k)return {error:'Give at least two categories, with one expected value for each.'};if(obs.some(v=>!(v>=0))||pr.some(v=>!(v>0)))return {error:'Counts must be ≥ 0 and expected values > 0.'};
  const N=obs.reduce((s,v)=>s+v,0),P=pr.reduce((s,v)=>s+v,0);if(!(N>0))return {error:'All counts are zero.'};const E=pr.map(v=>N*v/P);let chi=0;obs.forEach((o,i)=>chi+=(o-E[i])**2/E[i]);const df=k-1;
- return {N,k,E,chi,df,p:chiSurvival(chi,df),minE:Math.min(...E),lowE:E.filter(e=>e<5).length,resid:obs.map((o,i)=>(o-E[i])/Math.sqrt(E[i])),G:2*obs.reduce((s,o,i)=>s+(o>0?o*Math.log(o/E[i]):0),0)}}
+ return {N,k,E,chi,df,p:chiSurvival(chi,df),minE:fcMin(E),lowE:E.filter(e=>e<5).length,resid:obs.map((o,i)=>(o-E[i])/Math.sqrt(E[i])),G:2*obs.reduce((s,o,i)=>s+(o>0?o*Math.log(o/E[i]):0),0)}}
 /* exact binomial test (as R binom.test): two-sided p and Clopper–Pearson interval */
 /* v1.67 — confidence interval for a proportion x/n. 'wilson': Wilson (1927) score interval, as R's
    prop.test(correct = FALSE)$conf.int; 'wilsoncc': with continuity correction, as prop.test(correct = TRUE), whose
@@ -63,7 +63,7 @@ function tgParseGof(text){const lines=pbLines(String(text||'').split(/\n/).map(l
 function tgParseWide(text){const lines=String(text||'').replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(l=>l&&!l.startsWith('#'));if(!lines.length)return {error:'Enter the data.'};const d=lines.some(l=>l.includes('\t'))?'\t':lines.some(l=>l.includes(','))?',':lines.some(l=>l.includes(';'))?';':/\s+/;
  let rows=lines.map(l=>l.split(d).map(x=>x.trim()));let head=null;if(rows[0].slice(1).some(x=>x!==''&&!Number.isFinite(Number(x))))head=rows.shift();const named=rows.every(r=>!Number.isFinite(Number(r[0]))||r[0]==='')||(head&&head.length===rows[0].length&&/^(subjects?|subj|ids?|individuals?|ind|females?|males?|animals?|plots?|sites?|blocks?|units?|pairs?|s|no\.?|#|nr\.?)$/i.test(head[0]||''));
  const isNA=x=>x===''||/^(na|n\/a|nan|\.|-)$/i.test(x);
- let ids=rows.map((r,i)=>named?r[0]:'S'+(i+1)),M=rows.map(r=>(named?r.slice(1):r).map(x=>isNA(x)?NaN:Number(x)));const raw=rows.map(r=>named?r.slice(1):r);const k=Math.max(...M.map(r=>r.length));let cond=head?(head.length===k+1?head.slice(1):head.length===k?head:null):null;if(!cond)cond=Array.from({length:k},(_,i)=>'Condition '+(i+1));
+ let ids=rows.map((r,i)=>named?r[0]:'S'+(i+1)),M=rows.map(r=>(named?r.slice(1):r).map(x=>isNA(x)?NaN:Number(x)));const raw=rows.map(r=>named?r.slice(1):r);const k=fcMax(M.map(r=>r.length));let cond=head?(head.length===k+1?head.slice(1):head.length===k?head:null):null;if(!cond)cond=Array.from({length:k},(_,i)=>'Condition '+(i+1));
  /* v1.66: a subject with a missing value (blank or NA) is left out, as R's friedman.test drops incomplete blocks; other
     text is still an error, so a typing slip is not mistaken for a missing value */
  const bad=M.findIndex((r,i)=>r.some((v,j)=>!Number.isFinite(v)&&!isNA(raw[i][j])));if(bad>=0)return {error:`Subject “${ids[bad]}” has a value that is not a number.`};

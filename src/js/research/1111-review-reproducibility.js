@@ -29,6 +29,8 @@ function rvAuditStep(){
  if(!ev.length)return;const log=rvList('reviewLog');
  if(ev.length>500){const c={};ev.forEach(e=>{const k=e.coll+' '+e.act;c[k]=(c[k]||0)+1});log.push({id:rvId(),at,by,coll:'workspace',act:'bulk',rid:'',label:'Many records changed at once (import, restore or merge)',detail:c});return}
  ev.forEach(e=>log.push({id:rvId(),at,by,...e}))}
+/* v1.77: after the work of another window was taken over, it is not logged a second time here */
+function rvAuditReset(){RV_SNAP=null;rvAuditStep()}
 function rvLog(coll,act,label,detail){rvList('reviewLog').push({id:rvId(),at:new Date().toISOString(),by:fcWho(),coll,act,rid:'',label,detail:detail||null})}
 
 /* ---------- provenance of references ---------- */

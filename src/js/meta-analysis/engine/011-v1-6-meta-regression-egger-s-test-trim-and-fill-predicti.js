@@ -2,7 +2,7 @@
 /* Computation from 011-v1-6-meta-regression-egger-s-test-trim-and-fill-predicti.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.6 — meta-regression, Egger's test, trim-and-fill, prediction interval ===================== */
 /* Small dense linear algebra (p is the number of model coefficients, typically < 10). */
-function laInv(A){const n=A.length,M=A.map((r,i)=>[...r,...Array.from({length:n},(_,j)=>+(i===j))]),scale=Math.max(1e-300,...A.map((r,i)=>Math.abs(r[i])));
+function laInv(A){const n=A.length,M=A.map((r,i)=>[...r,...Array.from({length:n},(_,j)=>+(i===j))]),scale=Math.max(1e-300,fcMax(A.map((r,i)=>Math.abs(r[i]))));
  for(let c=0;c<n;c++){let piv=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[piv][c]))piv=r;if(Math.abs(M[piv][c])<1e-11*scale)return null;[M[c],M[piv]]=[M[piv],M[c]];const d=M[c][c];for(let j=0;j<2*n;j++)M[c][j]/=d;for(let r=0;r<n;r++)if(r!==c){const f=M[r][c];if(f)for(let j=0;j<2*n;j++)M[r][j]-=f*M[c][j]}}
  return M.map(r=>r.slice(n))}
 function laLogDetSPD(A){const n=A.length,L=Array.from({length:n},()=>Array(n).fill(0));let ld=0;for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let s=A[i][j];for(let k=0;k<j;k++)s-=L[i][k]*L[j][k];if(i===j){if(s<=0)return NaN;L[i][i]=Math.sqrt(s);ld+=2*Math.log(L[i][i])}else L[i][j]=s/L[j][j]}return ld}
@@ -22,7 +22,7 @@ function metaReg(y,v,X,opt={}){const method=opt.method||'reml',kh=!!opt.kh&&meth
  let tau2=0;
  if(method==='random')tau2=Math.max(0,(QE-dfQE)/trP0);
  else if(method==='reml'){const obj=t=>{const w=v.map(x=>1/(x+t)),f=laWLS(y,X,w);if(!f)return Infinity;return v.reduce((s,x)=>s+Math.log(x+t),0)+laLogDetSPD(f.A)+f.Q};
-  let hi=Math.max(1,10*statVar(y),100*Math.max(...v));const gs=(a,b)=>{const g=(Math.sqrt(5)-1)/2;let c=b-g*(b-a),d=a+g*(b-a),fc=obj(c),fd=obj(d);for(let i=0;i<220;i++){if(fc<fd){b=d;d=c;fd=fc;c=b-g*(b-a);fc=obj(c)}else{a=c;c=d;fc=fd;d=a+g*(b-a);fd=obj(d)}}return (a+b)/2};
+  let hi=Math.max(1,10*statVar(y),100*fcMax(v));const gs=(a,b)=>{const g=(Math.sqrt(5)-1)/2;let c=b-g*(b-a),d=a+g*(b-a),fc=obj(c),fd=obj(d);for(let i=0;i<220;i++){if(fc<fd){b=d;d=c;fd=fc;c=b-g*(b-a);fc=obj(c)}else{a=c;c=d;fc=fd;d=a+g*(b-a);fd=obj(d)}}return (a+b)/2};
   let t=gs(0,hi);for(let e=0;e<8&&t>0.98*hi;e++){hi*=10;t=gs(0,hi)}tau2=obj(0)<=obj(t)?0:t;tau2=metaRemlPolish(y,v,X,tau2)}
  const w=v.map(x=>1/(x+tau2)),f=laWLS(y,X,w);if(!f)return {error:'Model could not be estimated.'};
  let vb=f.vb.map(r=>r.slice()),s2=1;if(kh){s2=Math.max(1,f.Q/dfQE);vb=vb.map(r=>r.map(x=>x*s2))}
@@ -48,7 +48,7 @@ function trimFill(y,v,opt={}){const method=opt.method||'reml',est=opt.estimator|
  while(k0!==k0s){k0s=k0;if(++iter>100)return {error:'Trim-and-fill did not converge.'};
   const keepN=k-k0;if(keepN<1)return {error:'Trim-and-fill would trim every study.'};/* v1.66: one study left after trimming: its own effect is the estimate (as rma() on k = 1) */const f=keepN>1?metaFit(Y.slice(0,keepN).map((yy,i)=>({yi:yy,vi:V[i]})),method==='fixed'?'fixed':method,false,META_Z[95]):null;beta=f?f.mu:Y[0];
   const c=Y.map(yy=>yy-beta),ord=c.map((_,i)=>i).sort((a,b)=>Math.abs(c[a])-Math.abs(c[b])||a-b),rk=Array(k);ord.forEach((i,r)=>rk[i]=r+1);const rs=c.map((x,i)=>Math.sign(x)*rk[i]);
-  if(est==='R0'){const neg=rs.filter(x=>x<0).map(x=>-x);k0=(k-(neg.length?Math.max(...neg):-Infinity))-1;seK0=Math.sqrt(2*Math.max(0,k0)+2)}
+  if(est==='R0'){const neg=rs.filter(x=>x<0).map(x=>-x);k0=(k-(neg.length?fcMax(neg):-Infinity))-1;seK0=Math.sqrt(2*Math.max(0,k0)+2)}
   else{const Sr=rs.filter(x=>x>0).reduce((a,b)=>a+b,0);k0=(4*Sr-k*(k+1))/(2*k-1);const varSr=1/24*(k*(k+1)*(2*k+1)+10*k0**3+27*k0**2+17*k0-18*k*k0**2-18*k*k0+6*k**2*k0);seK0=4*Math.sqrt(varSr)/(2*k-1)}
   if(!Number.isFinite(k0))return {error:'Trim-and-fill estimator is undefined for these data.'};k0=Math.max(0,roundHalfEven(k0));seK0=Math.max(0,seK0)}
  const yAll=y.slice(),vAll=v.slice(),filled=[];if(k0>0){const bOrig=side==='right'?-beta:beta;for(let j=k-k0;j<k;j++){const yo=side==='right'?-Y[j]:Y[j];filled.push({yi:2*bOrig-yo,vi:V[j]})}}

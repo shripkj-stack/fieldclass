@@ -58,6 +58,8 @@ function fcAnDig(r){let h=FC_AN_DIG.get(r);if(!h){h=fcAnDigest(r);FC_AN_DIG.set(
    it restarts with an entry that says so */
 function fcAnLogStart(){if(state.analysisLog&&Array.isArray(state.analysisLog.entries))return;const A=state.analyses||[];if(!A.length)return;
  state.analysisLog=fcAnLogAppend(null,A,Date.now(),A.some(r=>r.app)?'restart':'adopt',fcAnDig)}
+/* v1.77: after combining two windows, a record without its own log entry gets one */
+function fcAnLogAfterWindows(){if(state.analysisLog&&!fcAnLogVerify(state.analysisLog,state.analyses||[],fcAnDig).ok)fcAnLogSync('import')}
 function fcAnLogSync(why){fcAnLogStart();if(!(state.analyses||[]).length&&!state.analysisLog)return;state.analysisLog=fcAnLogAppend(state.analysisLog,state.analyses||[],Date.now(),why,fcAnDig)}
 function fcAnLogAfterMerge(){if((state.analyses||[]).length)fcAnLogSync('import')}
 function fcAnLogCheck(){return fcAnLogVerify(state.analysisLog,state.analyses||[],fcAnDig)}

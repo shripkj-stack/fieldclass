@@ -4,8 +4,8 @@
    unmarked::pcount: the sum over N ends at K = highest count + 100, covariates act on log(λ) and logit(p). */
 const NM_MIX={P:'Poisson',NB:'Negative binomial'};
 /* P: {sites, y (null = not visited), K (visits), siteCov, obs}; o: {lam, p: covariate names or '' ('visit' = visit covariate), mix, Kmax} */
-function nmSetup(P,o){const n=P.y.length,V=P.K,zl=o.lam?occZ(P.siteCov[o.lam]):null,zp=o.p==='visit'?occZ(P.obs.flat()):o.p?occZ(P.siteCov[o.p]):null,xp=(i,j)=>o.p==='visit'?zp.z[i*V+j]:o.p?zp.z[i]:0,top=Math.max(...P.y.flat().map(v=>v||0)),Kmax=o.Kmax||top+100,nb=o.mix==='NB';
- const S=P.y.map((r,i)=>{const J=r.map((v,j)=>j).filter(j=>r[j]!==null&&(o.p!=='visit'||Number.isFinite(xp(i,j)))),y=J.map(j=>r[j]),lo=Math.max(0,...y);if(lo>Kmax)return {error:1};const A=new Float64Array(Kmax-lo+1);for(let N=lo;N<=Kmax;N++){let a=-lnFact(N);for(const v of y)a+=lnChoose(N,v);A[N-lo]=a}return {y,x:J.map(j=>xp(i,j)),J,lo,A,z:zl?zl.z[i]:0,i}}).filter(s=>s.error||s.y.length);
+function nmSetup(P,o){const n=P.y.length,V=P.K,zl=o.lam?occZ(P.siteCov[o.lam]):null,zp=o.p==='visit'?occZ(P.obs.flat()):o.p?occZ(P.siteCov[o.p]):null,xp=(i,j)=>o.p==='visit'?zp.z[i*V+j]:o.p?zp.z[i]:0,top=fcMax(P.y.flat().map(v=>v||0)),Kmax=o.Kmax||top+100,nb=o.mix==='NB';
+ const S=P.y.map((r,i)=>{const J=r.map((v,j)=>j).filter(j=>r[j]!==null&&(o.p!=='visit'||Number.isFinite(xp(i,j)))),y=J.map(j=>r[j]),lo=Math.max(0,fcMax(y));if(lo>Kmax)return {error:1};const A=new Float64Array(Kmax-lo+1);for(let N=lo;N<=Kmax;N++){let a=-lnFact(N);for(const v of y)a+=lnChoose(N,v);A[N-lo]=a}return {y,x:J.map(j=>xp(i,j)),J,lo,A,z:zl?zl.z[i]:0,i}}).filter(s=>s.error||s.y.length);
  return {n,V,zl,zp,Kmax,nb,S,a:o.lam?2:1,b:o.p?2:1,top}}
 function nmNll(M){const {S,a,b,nb,Kmax}=M,gt=new Float64Array(Kmax+1);return par=>{if(par.some(v=>Math.abs(v)>25))return 1e10;const r=nb?Math.exp(par[a+b]):0;/* log Γ(N+r)/(Γ(r) rᴺ) as a sum, exact also for a very large r */if(nb){let g=0;for(let N=0;N<=Kmax;N++){gt[N]=g;g+=Math.log1p(N/r)}}let s=0;
   for(const q of S){const ll=par[0]+(a>1?par[1]*q.z:0),lam=Math.exp(ll);let sq=0,sy=0;for(let j=0;j<q.y.length;j++){const e=par[a]+(b>1?par[a+1]*q.x[j]:0);sq-=e>0?e+Math.log1p(Math.exp(-e)):Math.log1p(Math.exp(e));sy+=q.y[j]*e}
@@ -14,14 +14,14 @@ function nmNll(M){const {S,a,b,nb,Kmax}=M,gt=new Float64Array(Kmax+1);return par
 /* second derivatives, extrapolated from two step sizes */
 function nmHess(f,x){const a=mmNumHess(f,x,2e-3),b=mmNumHess(f,x,1e-3);return b.map((r,i)=>r.map((v,j)=>(4*v-a[i][j])/3))}
 function nmFit(P,o){o={lam:'',p:'',mix:'P',...o};if(!P.y.some(r=>r.some(v=>v>0)))return {error:'No animal was counted at any site, so abundance cannot be estimated.'};if(!P.y.some(r=>r.filter(v=>v!==null).length>1))return {error:'Every site was counted once only. Repeated counts at the same sites are needed to separate abundance from detection.'};
- const M=nmSetup(P,o);if(M.S.some(s=>s.error))return {error:'The highest N to sum over must be at least as large as the highest count.'};const nll=nmNll(M),q=M.a+M.b+(M.nb?1:0),mean=P.y.flat().filter(v=>v!==null).reduce((s,v,_,z)=>s+v/z.length,0);let best=null;
+ const M=nmSetup(P,o);if(M.S.some(s=>s.error))return {error:'The highest N to sum over must be at least as large as the highest count.'};if(!M.S.some(s=>s.y.length>1))return {error:'The visit condition has no value for these counts, so detection cannot depend on it. Check that its table has the same site names as the counts.'};if(!M.S.some(s=>s.y.some(v=>v>0)))return {error:'No animal was counted at the visits that have a visit condition.'};const nll=nmNll(M),q=M.a+M.b+(M.nb?1:0),mean=P.y.flat().filter(v=>v!==null).reduce((s,v,_,z)=>s+v/z.length,0);let best=null;
  for(const p0 of o.start?[0]:[.5,.2]){const s=o.start?o.start.slice():[Math.log(mean/p0+.01),...(M.a>1?[0]:[]),Math.log(p0/(1-p0)),...(M.b>1?[0]:[]),...(M.nb?[0]:[])];let r=mmBFGS(nll,s,{maxit:300});r=mmBFGS(nll,r.x,{maxit:300});if(!best||r.f<best.f-1e-7)best=r}
  /* without extra variation the best size is infinite: the result is then that of the Poisson model */
  let pois=null;
  if(M.nb&&!o.start){const q0=nmFit(P,{...o,mix:'P'});if(!q0.error){if(best.f>-q0.ll-1e-6)pois={x:[...q0.est,22]};if(pois)best={x:pois.x,f:nll(pois.x)}}}
  let x=best.x.slice(),Vi=mmInvGen(nmHess(nll,x));
  /* Newton steps to the exact maximum */
- for(let k=0;k<4&&Vi&&!pois;k++){const g=x.map((_,i)=>{const h=1e-3,v=[-2,-1,1,2].map(m=>{const u=x.slice();u[i]+=m*h;return nll(u)});return (v[0]-8*v[1]+8*v[2]-v[3])/(12*h)}),st=x.map((_,i)=>Vi[i].reduce((a,v,j)=>a+v*g[j],0)),nx=x.map((v,i)=>v-st[i]);if(!st.every(v=>Math.abs(v)<.5)||nll(nx)>best.f+1e-7)break;x=nx;if(Math.max(...st.map(Math.abs))<1e-9)break}
+ for(let k=0;k<4&&Vi&&!pois;k++){const g=x.map((_,i)=>{const h=1e-3,v=[-2,-1,1,2].map(m=>{const u=x.slice();u[i]+=m*h;return nll(u)});return (v[0]-8*v[1]+8*v[2]-v[3])/(12*h)}),st=x.map((_,i)=>Vi[i].reduce((a,v,j)=>a+v*g[j],0)),nx=x.map((v,i)=>v-st[i]);if(!st.every(v=>Math.abs(v)<.5)||nll(nx)>best.f+1e-7)break;x=nx;if(fcMax(st.map(Math.abs))<1e-9)break}
  best={...best,x,f:nll(x)};Vi=mmInvGen(nmHess(nll,x));
  /* no extra variation: the size has no finite estimate, and the other standard errors are those with it held fixed */
  const flat=M.nb&&x[q-1]>Math.log(1000);if(flat){const f=u=>nll([...u,x[q-1]]),W=mmInvGen(nmHess(f,x.slice(0,-1)));Vi=W&&[...W.map(r=>[...r,0]),Array(q).fill(0)]}const se=x.map((_,i)=>Vi&&Vi[i]&&Vi[i][i]>0?Math.sqrt(Vi[i][i]):NaN),ll=-best.f;

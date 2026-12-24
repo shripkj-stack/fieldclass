@@ -12,6 +12,8 @@
 // 5. One way into a calculation (v1.63): a method registered on the engine contract (FC_ENGINES in
 //    src/js/platform/engine/1120-engine-contract.js) is called through fcRun everywhere outside engine/. Its engine
 //    functions may be called directly only by other engine code, so pages, R export and validation share one path.
+// 6. Lists of any length (v1.77): fcMax(list), fcMin(list) and fcPush(to, list) instead of Math.max(...list) and push(...list),
+//    which stop with an error above about 125,000 values. The quiz runtime (032) is copied out of the app and is left out.
 // Exit code 1 if a rule is broken.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
@@ -57,6 +59,9 @@ for (const a of all) walk.ancestor(a.ast, {
     defs[name].push(a.f + ' (' + name + ' = …)');
   } });
 for (const [n, where] of Object.entries(defs)) if (where.length > 1) problems.push(`${n} is defined or replaced ${where.length} times: ${where.join(', ')}`);
+// ---- rule 6: long lists ----
+for (const a of all) if (!/\/03[23]-/.test(a.f)) walk.simple(a.ast, { CallExpression(n) { const c = n.callee, long = x => x.type === 'SpreadElement' && x.argument.type !== 'ArrayExpression';
+  if (c.type === 'MemberExpression' && ((c.object.name === 'Math' && /^(max|min)$/.test(c.property.name) && n.arguments.some(long)) || (c.property.name === 'push' && n.arguments.length === 1 && long(n.arguments[0])))) problems.push(`${a.f}:${n.loc.start.line} uses ${c.property.name}(...list): use fcMax, fcMin or fcPush`); } });
 // ---- rule 3: typed-in colours ----
 const MAX_TYPED_COLOURS = 58;
 let typed = 0;

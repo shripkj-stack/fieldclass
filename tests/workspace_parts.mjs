@@ -1,8 +1,7 @@
 // Storage split (v1.65): engine/1123-workspace-parts.js, run in Node.
 import fs from 'node:fs'; import vm from 'node:vm'; import assert from 'node:assert/strict';
 const ctx = vm.createContext({});
-const f = 'src/js/platform/engine/1123-workspace-parts.js';
-vm.runInContext(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx, { filename: f });
+for (const f of ['000a-workspace-schema', '1124-analysis-log', '1123-workspace-parts']) vm.runInContext(fs.readFileSync(new URL(`../src/js/platform/engine/${f}.js`, import.meta.url), 'utf8'), ctx, { filename: f });
 const run = (code, vars = {}) => { Object.assign(ctx, vars); const r = vm.runInContext(code, ctx); return r === undefined ? r : JSON.parse(JSON.stringify(r)); };
 const st = { projects: [{ id: 1, title: 'A “quoted” ünïcode\n' }], datasets: [], gone: undefined, fn: () => 1, n: 3, s: 'x', _savedAt: 5 };
 const parts = run('fcWsParts(st)', { st });
@@ -21,4 +20,27 @@ const g2 = { ...parts, datasets: '{oops' }; delete g2.n;
 const R2 = run('fcWsRestore(m,g)', { m: meta, g: g2 });
 assert.deepEqual([R2.missing, R2.bad], [['n'], ['datasets']], 'a missing or damaged part is reported');
 assert.equal(R2.state.datasets, undefined, 'and never replaced by an empty one');
-console.log('Workspace parts: split, join, plan and restore agree with JSON of the whole workspace.');
+// Two windows (v1.77): both copies are combined
+const J = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, JSON.stringify(v)]));
+const merge = (b, m, t) => { const r = run('fcWsMerge(b,m,t,i=>i+"_copy")', { b: b && J(b), m: J(m), t: J(t) }); r.st = Object.fromEntries(Object.entries(r.parts).map(([k, v]) => [k, JSON.parse(v)])); return r; };
+const d = (id, x, name = 'd' + id) => ({ id, name, x });
+let q = merge({ datasets: [d(1, 0)] }, { datasets: [d(1, 0), d(2, 0)] }, { datasets: [d(1, 0), d(3, 0)] });
+assert.deepEqual(q.st.datasets.map(r => r.id).sort(), [1, 2, 3], 'additions of both windows are kept'); assert.equal(q.added, 1);
+q = merge({ datasets: [d(1, 0), d(2, 0), d(3, 0)] }, { datasets: [d(1, 0), d(3, 0)] }, { datasets: [d(2, 0), d(3, 9)] });
+assert.deepEqual(q.st.datasets, [d(3, 9)], 'deletions of both windows count, and a change made there is taken');
+q = merge({ datasets: [d(1, 0), d(2, 0)] }, { datasets: [d(1, 5)] }, { datasets: [d(2, 7)] });
+assert.deepEqual(q.st.datasets.map(r => [r.id, r.x]).sort(), [[1, 5], [2, 7]], 'a record changed on one side and deleted on the other is kept');
+q = merge({ datasets: [d(1, 0)] }, { datasets: [d(1, 5)] }, { datasets: [d(1, 7)] });
+assert.deepEqual(q.st.datasets, [d(1, 5), { id: '1_copy', name: 'd1 (from the other window)', x: 7 }], 'changed in both: both versions are kept'); assert.equal(q.copies, 1);
+q = merge(null, { datasets: [d(1, 0)] }, { datasets: [d(2, 0)], tasks: [{ id: 9, title: 't' }] });
+assert.equal(q.st.datasets.length, 2, 'nothing is known of the start: nothing counts as deleted'); assert.equal(q.st.tasks.length, 1);
+q = merge({ dvCfg: { a: 1, b: 1 }, profile: { name: '' } }, { dvCfg: { a: 2, b: 1 }, profile: { name: '' } }, { dvCfg: { a: 1, b: 3 }, profile: { name: 'P' } });
+assert.deepEqual(q.st, { dvCfg: { a: 2, b: 3 }, profile: { name: 'P' } }, 'settings are combined choice by choice');
+q = merge({ dataQualityLogs: [{ t: 1 }] }, { dataQualityLogs: [{ t: 1 }, { t: 2 }] }, { dataQualityLogs: [{ t: 1 }, { t: 3 }] });
+assert.deepEqual(q.st.dataQualityLogs.map(r => r.t).sort(), [1, 2, 3], 'records without an id');
+// the tamper-evident log stays a valid chain
+Object.assign(ctx, { A: [{ id: 'a', title: 'a' }], M: [{ id: 'm', title: 'm' }], T: [{ id: 't', title: 't' }] });
+const L = run(`(()=>{const l0=fcAnLogAppend(null,A,1,'run',fcAnDigest),lm=fcAnLogAppend(l0,[...A,...M],2,'run',fcAnDigest),lt=fcAnLogAppend(l0,[...A,...T],3,'run',fcAnDigest),P=(a,l)=>({analyses:JSON.stringify(a),analysisLog:JSON.stringify(l)});
+ const R=fcWsMerge(P(A,l0),P([...A,...M],lm),P([...A,...T],lt),x=>x).parts;return fcAnLogVerify(JSON.parse(R.analysisLog),JSON.parse(R.analyses),fcAnDigest)})()`);
+assert.deepEqual([L.ok, L.n], [true, 3], JSON.stringify(L.issues));
+console.log('Workspace parts: split, join, plan and restore agree with JSON of the whole workspace; two windows are combined without loss.');

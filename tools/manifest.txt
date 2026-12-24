@@ -10,6 +10,7 @@ src/css/app.css
 src/css/look.css
 src/page/03.html
 src/js/platform/engine/000a-workspace-schema.js
+src/js/platform/engine/000b-lists.js
 src/js/platform/engine/000-start.js
 src/js/platform/000-start.js
 src/js/platform/engine/001-v1-5-storage-indexeddb-primary-localstorage-mirror.js
@@ -273,4 +274,5 @@ src/js/biology/1166-small-tool-reports.js
 src/js/platform/1167-phone.js
 src/js/platform/1168-back-reset.js
 src/js/platform/1172-paste.js
+src/js/platform/1175-two-windows.js
 src/page/19.html

@@ -3,7 +3,7 @@
 const PB_NA=/^(na|n\/a|nan|nd|null|none|missing|\.|-|–)?$/i;
 /* tab-separated text with the quotes that a spreadsheet adds to cells with line breaks, tabs or quotes; empty rows and columns at the end go */
 function pbTsv(text){const t=String(text||'').replace(/\r\n?/g,'\n'),R=[[]];let c='',q=false,start=true;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch==='\n'?' ':ch}else if(ch==='"'&&start&&/"(\t|\n|$)/.test(t.slice(i+1))){q=true;start=false}else if(ch==='\t'||ch==='\n'){R[R.length-1].push(c);c='';start=true;if(ch==='\n')R.push([])}else{c+=ch;start=false}}R[R.length-1].push(c);
- let L=R.map(r=>r.map(x=>x.replace(/[\u00a0\u2007\u202f]/g,' ').trim()));while(L.length&&L[L.length-1].every(x=>x===''))L.pop();let w=Math.max(0,...L.map(r=>{let k=r.length;while(k&&r[k-1]==='')k--;return k}));return L.map(r=>Array.from({length:w},(_,j)=>r[j]??''))}
+ let L=R.map(r=>r.map(x=>x.replace(/[\u00a0\u2007\u202f]/g,' ').trim()));while(L.length&&L[L.length-1].every(x=>x===''))L.pop();let w=Math.max(0,fcMax(L.map(r=>{let k=r.length;while(k&&r[k-1]==='')k--;return k})));return L.map(r=>Array.from({length:w},(_,j)=>r[j]??''))}
 const pbIsNum=x=>x!==''&&Number.isFinite(Number(x));
 /* 1,234 and 1,23,456 are thousands; 12,5 and 0,25 are decimals. When the table holds clear decimals with a comma, all commas in numbers are decimals. */
 const PB_TH=/^[+-]?[1-9]\d{0,2}(,\d{2,3})*,\d{3}(\.\d+)?$/,PB_DEC=/^[+-]?(\d+,\d{1,2}|0,\d+|\d{4,},\d+|\d+,\d{4,})$/;

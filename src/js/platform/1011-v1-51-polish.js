@@ -69,10 +69,9 @@ const svg=(k,n=19)=>`<svg data-fc-icon viewBox="0 0 24 24" width="${n}" height="
 window.fcIcon=function(k,n){return svg(k,n)};
 const GROUP={home:'core',research:'res',prisma:'res',review:'res',project:'res',data:'res',sheetdesign:'res',dataquality:'res',stats:'ana',testguide:'ana',models:'ana',mixed:'ana',power:'ana',groupchart:'ana',dataviz:'ana',history:'ana',meta:'ana',biology:'ana',teaching:'tch',documents:'tch',help:'sys',validation:'sys',settings:'sys',tasks:'core',projects:'res'};
 const LABEL={res:'Research & data',ana:'Analysis',tch:'Teaching & documents'};
-const HELIX='<svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 4c0 6 12 6 12 12s-12 6-12 12"/><path d="M22 4c0 6-12 6-12 12s12 6 12 12" opacity=".75"/><path d="M12 8.5h8M12.5 23.5h7M14 16h4" stroke-width="1.6" opacity=".9"/></svg>';
 window.fcSidebar=function(){const side=document.querySelector('.sidebar');if(!side||side.dataset.fcsb)return;if(!side.dataset.sb)return setTimeout(fcSidebar,50);side.dataset.fcsb='1';side.classList.add('fcsb');
- const bi=side.querySelector('.brandicon');if(bi)bi.innerHTML=HELIX;
- const sm=side.querySelector('.brand small');if(sm)sm.textContent='Research · Teaching';
+ const bi=side.querySelector('.brandicon');if(bi)bi.innerHTML=fcLogoSVG(38,'menu');
+ const sm=side.querySelector('.brand small');if(sm)sm.textContent='Biology Research & Teaching';
  side.querySelectorAll('button[data-page]').forEach(b=>{const k=b.dataset.page,ico=b.querySelector('.ico');if(IC[k]&&ico){ico.innerHTML=svg(k);ico.classList.add('fcico')}b.dataset.g=GROUP[k]||'core'});
  const nav=document.getElementById('nav');
  if(nav){const btn=p=>nav.querySelector(`:scope > button[data-page="${p}"]`),sub=p=>nav.querySelector(`:scope > .navsub[data-parent="${p}"]`);

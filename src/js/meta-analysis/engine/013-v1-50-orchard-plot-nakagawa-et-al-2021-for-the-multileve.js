@@ -5,10 +5,10 @@ const ML_OI=['#0072B2','#D55E00','#009E73','#CC79A7','#E69F00','#56B4E9','#7A7A7
 /* deterministic jitter, so the same data always give the same figure */
 function mlJit(i){const x=Math.sin((i+1)*12.9898)*43758.5453;return x-Math.floor(x)}
 function mlOrchardSVG(D,o={}){const font='Arial, Helvetica, sans-serif',W=820,left=230,right=110,rowH=D.grp.length>1?96:150,top=24,plotH=rowH*D.grp.length,H=top+plotH+64;
- const all=D.grp.flatMap(g=>[...g.pts.map(p=>p.y),g.pilo,g.pihi,g.lo,g.hi]).filter(Number.isFinite),mn0=Math.min(0,...all),mx0=Math.max(0,...all),pad=(mx0-mn0)*0.04||0.1,mn=mn0-pad,mx=mx0+pad;
+ const all=D.grp.flatMap(g=>[...g.pts.map(p=>p.y),g.pilo,g.pihi,g.lo,g.hi]).filter(Number.isFinite),mn0=Math.min(0,fcMin(all)),mx0=Math.max(0,fcMax(all)),pad=(mx0-mn0)*0.04||0.1,mn=mn0-pad,mx=mx0+pad;
  const X=v=>left+(v-mn)/(mx-mn)*(W-left-right),num=v=>(Math.abs(v)<1e-12?0:v).toFixed(2).replace('-','−');
  const ticks=(()=>{const span=mx-mn,st=[0.1,0.2,0.25,0.5,1,2,2.5,5,10].find(s=>span/s<=8)||Math.pow(10,Math.ceil(Math.log10(span/8)));const t=[];for(let v=Math.ceil(mn/st)*st;v<=mx+1e-9;v+=st)t.push(+v.toFixed(10));return t})();
- const maxPrec=Math.max(...D.grp.flatMap(g=>g.pts.map(p=>1/Math.sqrt(p.v))));
+ const maxPrec=fcMax(D.grp.flatMap(g=>g.pts.map(p=>1/Math.sqrt(p.v))));
  let h=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${font}" role="img" aria-label="Orchard plot of ${D.grp.length} group${D.grp.length>1?'s':''}"><rect width="${W}" height="${H}" fill="#fff"/>`;
  ticks.forEach(t=>{h+=`<line x1="${X(t)}" x2="${X(t)}" y1="${top}" y2="${top+plotH}" stroke="#e5e7eb"/><text x="${X(t)}" y="${top+plotH+18}" font-size="12" text-anchor="middle" fill="#111">${num(t)}</text>`});
  h+=`<line x1="${X(0)}" x2="${X(0)}" y1="${top}" y2="${top+plotH}" stroke="#111" stroke-dasharray="5 4"/>`;

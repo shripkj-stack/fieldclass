@@ -22,7 +22,7 @@ function mlRun(){const out=document.getElementById('metaMLOut');if(!out)return;c
  const exp=metaIsRatio(),sn=f.test==='t'?'t':'z',dropped=all.length-use.length;mlLast={f,d,mods,c,S,exp,use};
  const coefRows=d.names.map((n,i)=>[esc(n),fmt(f.b[i]),fmt(f.se[i]),fmt(f.stat[i]),fmtP(f.pval[i]),`${fmt(f.lo[i])} to ${fmt(f.hi[i])}`,...(exp?[`${fmtMeta(Math.exp(f.b[i]))} [${fmtMeta(Math.exp(f.lo[i]))}, ${fmtMeta(Math.exp(f.hi[i]))}]`]:[])]);
  const gN=c.cluster==='__study'?null:c.cluster,gU=gN?`groups of “${esc(gN)}”`:'studies',gS=gN?'group':'study';
- const mn=Math.min(...f.sizes),mx=Math.max(...f.sizes),tv=100-f.I2total;
+ const mn=fcMin(f.sizes),mx=fcMax(f.sizes),tv=100-f.I2total;
  const vcRows=[[gN?`Between groups of “${esc(gN)}” (level 3)`:'Between studies (level 3)',fmt(f.sigma2[0]),fmt(Math.sqrt(f.sigma2[0])),fmtMeta(f.I2[0])+'%',String(f.J)],[gN?'Within groups (level 2)':'Within studies (level 2)',fmt(f.sigma2[1]),fmt(Math.sqrt(f.sigma2[1])),fmtMeta(f.I2[1])+'%',String(f.k)],['Sampling error (level 1)','—','—',fmtMeta(tv)+'%','—']];
  const rb2Rows=f.rb2?d.names.map((n,i)=>[esc(n),fmt(f.b[i]),fmt(f.rb2.se[i]),fmtMeta(f.rb2.df[i]),fmt(f.rb2.t[i]),fmtP(f.rb2.p[i]),`${fmt(f.rb2.lo[i])} to ${fmt(f.rb2.hi[i])}`,...(exp?[`${fmtMeta(Math.exp(f.b[i]))} [${fmtMeta(Math.exp(f.rb2.lo[i]))}, ${fmtMeta(Math.exp(f.rb2.hi[i]))}]`]:[])]):[];
  const rbRows=f.rb?d.names.map((n,i)=>[esc(n),fmt(f.b[i]),fmt(f.rb.se[i]),fmt(f.rb.t[i]),fmtP(f.rb.p[i]),`${fmt(f.rb.lo[i])} to ${fmt(f.rb.hi[i])}`,...(exp?[`${fmtMeta(Math.exp(f.b[i]))} [${fmtMeta(Math.exp(f.rb.lo[i]))}, ${fmtMeta(Math.exp(f.rb.hi[i]))}]`]:[])]):[];

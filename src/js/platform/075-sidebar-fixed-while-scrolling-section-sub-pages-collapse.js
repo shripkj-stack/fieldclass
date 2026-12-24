@@ -105,7 +105,7 @@ function exwbSheetsBase(){const S=k=>EX_STATS[k].v,BT=(t)=>EXWB_BIO+' → '+t,ST
  {n:'Hardy-Weinberg',t:BT('Lab & genetics → Hardy–Weinberg test'),q:'Genotype counts at one locus',h:'Type the three counts.',d:exwbParams([['AA',EXN.hwAA],['Aa',EXN.hwAa],['aa',EXN.hwaa]])}
  ]}
 async function exwbDownload(){try{const X=await ensureXLSX(),wb=X.utils.book_new(),L=exwbSheets();
-  const width=d=>Array.from({length:Math.max(...d.map(r=>r.length))},(_,j)=>({wch:Math.min(48,Math.max(8,...d.map(r=>String(r[j]??'').length+2)))}));
+  const width=d=>Array.from({length:fcMax(d.map(r=>r.length))},(_,j)=>({wch:Math.min(48,Math.max(8,fcMax(d.map(r=>String(r[j]??'').length+2))))}));
   const readme=[['FieldClass example data','v'+APP_VERSION],[''],['The same example data as the “Use example data” buttons in FieldClass, one sheet per tool. All data are invented or simulated for practice, except the spider counts on the Rarefaction (abundance) sheet, which come from the iNEXT package.'],['How to use: open the tool in FieldClass, select the cells described in “How to use”, copy (Ctrl+C) and paste (Ctrl+V) into the box, then run. The sheet “Expected results” lists the main numbers you should get.'],[''],['Sheet','Where in FieldClass','Example','How to use'],...L.map(x=>[x.n,x.t,x.q,x.h])];
   const ws0=X.utils.aoa_to_sheet(readme);ws0['!cols']=[{wch:28},{wch:46},{wch:60},{wch:80}];X.utils.book_append_sheet(wb,ws0,'Read me');
   L.forEach(x=>{const ws=X.utils.aoa_to_sheet(x.d);ws['!cols']=width(x.d);X.utils.book_append_sheet(wb,ws,x.n.slice(0,31))});

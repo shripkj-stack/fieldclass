@@ -34,7 +34,7 @@ MS_EXAMPLES.islands={"comm": "Site, Pycnonotus cafer, Acridotheres tristis, Corv
 
 /* ---- add the test and ĉ to the CJS results ---- */
 function cjsApplyChat(){const R=CJS.res;if(!R)return 1;const G=R.gof,c=G&&Number.isFinite(G.chat)&&G.chat>1&&CJS.useChat!==false?G.chat:1;
- R.fits.forEach(f=>{f.qaicc=c>1?-2*f.ll/c+2*(f.K+1)+2*(f.K+1)*(f.K+2)/Math.max(1,f.n-f.K-2):f.aicc});const best=Math.min(...R.fits.map(f=>f.qaicc)),ws=R.fits.reduce((s,f)=>s+Math.exp(-(f.qaicc-best)/2),0);
+ R.fits.forEach(f=>{f.qaicc=c>1?-2*f.ll/c+2*(f.K+1)+2*(f.K+1)*(f.K+2)/Math.max(1,f.n-f.K-2):f.aicc});const best=fcMin(R.fits.map(f=>f.qaicc)),ws=R.fits.reduce((s,f)=>s+Math.exp(-(f.qaicc-best)/2),0);
  R.fits.forEach(f=>{f.d=f.qaicc-best;f.w=Math.exp(-f.d/2)/ws});R.top=R.fits.slice().sort((a,b)=>a.qaicc-b.qaicc)[0];R.chatUsed=c;return c}
 function cjsRun(){return cjsRunV142()}
 function cjsRender(){const R=CJS.res;if(R&&R.gof===undefined){try{R.gof=fcRun('cjs',{op:'cjsGof',P:R.P}).raw}catch(e){R.gof=null}}const c=R?cjsApplyChat():1;
@@ -63,7 +63,7 @@ function rxCjs(){const S=rxCjsV142();const R=CJS.res;if(!S||!R||!R.gof)return S;
   '  for (g in seq_len(G)) { Xg <- H[grp == g, , drop = FALSE]; if (nrow(Xg) < 2) next; fr <- rep(1, nrow(Xg))',
   '    print(R2ucare::overall_CJS(Xg, fr)); print(R2ucare::test3sr(Xg, fr)$test3sr); print(R2ucare::test3sm(Xg, fr)$test3sm)',
   '    print(R2ucare::test2ct(Xg, fr)$test2ct); print(R2ucare::test2cl(Xg, fr)$test2cl) }','}',''];
- if(at>=0)body.splice(at,0,...add);else body.push(...add);
+ if(at>=0)body.splice(at,0,...add);else fcPush(body,add);
  const checks=S.checks.concat([['TEST 3.SR chi-square','comp["sr", "stat"]',T.sr.stat,2e-3],['TEST 3.SM chi-square','comp["sm", "stat"]',T.sm.stat,2e-3],['TEST 2.CT chi-square','comp["ct", "stat"]',T.ct.stat,2e-3],['TEST 2.CL chi-square','comp["cl", "stat"]',T.cl.stat,2e-3],
   ['Goodness of fit: total chi-square','gof_total[["stat"]]',T.total.stat,2e-3],['Goodness of fit: total df','gof_total[["df"]]',T.total.df,0]]);
  if(Number.isFinite(G.chat))checks.push(['c-hat (chi-square / df)','chat',G.chat,1e-3]);

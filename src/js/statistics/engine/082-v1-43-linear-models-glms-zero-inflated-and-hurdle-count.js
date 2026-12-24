@@ -29,7 +29,7 @@ function glmZiFitAll(R){const M=R.M,y=R.fit.y,n=y.length,off=M.o.offset||null,D=
  fits.hp=glmZiFit('hp',y,X,Z,off,[...b0,...hStart]);fits.hnb=glmZiFit('hnb',y,X,Z,off,[...fits.hp.beta,...fits.hp.gam,Math.log(nbFit.th&&Number.isFinite(nbFit.th)?Math.min(nbFit.th,50):1)]);
  /* expected zeros under each model */
  fits.pois.e0=expP0;if(fits.nb)fits.nb.e0=fits.nb.mu.reduce((s,m)=>s+Math.exp(glmZiLf0(m,fits.nb.th)),0);['zip','zinb','hp','hnb'].forEach(k=>fits[k].e0=glmZiP0(k,fits[k],X,Z,off).reduce((s,v)=>s+v,0));
- const list=Object.values(fits).filter(Boolean),best=Math.min(...list.map(f=>f.aic));list.forEach(f=>f.d=f.aic-best);
+ const list=Object.values(fits).filter(Boolean),best=fcMin(list.map(f=>f.aic));list.forEach(f=>f.d=f.aic-best);
  return {fits,X,Z,names:D.names,znames:Dz.names,zv,obs0,n,off,best:list.slice().sort((a,b)=>a.aic-b.aic)[0].kind}}
 /* predicted mean count and P(0) at each level of a factor: covariates at their mean, other factors averaged over their levels */
 function glmZiPred(R,fac){const M=R.M,Z=R.zi,F=Z.fits[R.fam],facs=R.facs,covs=R.covs,lev=k=>M.vars[k].levels;let grid=[{}];facs.forEach(k=>{const g=[];grid.forEach(c=>lev(k).forEach((l,i)=>g.push({...c,[k]:i})));grid=g});

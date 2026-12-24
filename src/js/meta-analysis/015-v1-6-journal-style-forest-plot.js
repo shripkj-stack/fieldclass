@@ -30,10 +30,10 @@ function forestSVG(D){const {S,o,fit,wById,exp}=D,size=FOREST_SIZES[o.size]||FOR
  rows.push({t:'total',label:`${S.model==='fixed'?'Fixed-effect':'Random-effects'} model (k = ${fit.k})`,mu:fit.mu,lo:fit.lo,hi:fit.hi,w:1});
  if(D.pi&&fit.k>=3)rows.push({t:'pi',label:'Prediction interval',lo:D.pi.lo,hi:D.pi.hi});
  // layout with automatic font fitting
- let f=size.f,lay,showW=o.showWeights,lwCap=0.36;for(let iter=0;iter<12;iter++){const M=f*0.75,nf=Math.max(6,f*0.85),lw=Math.min(W*lwCap,Math.max(forestTW('Study',f,font,true),...rows.filter(r=>r.label).map(r=>forestTW(r.label,r.t==='note'?nf:f,font,r.t!=='study'&&r.t!=='note')+(D.groups&&r.t==='study'?f*0.8:0))))+f,ww=showW?forestTW('100.0%',f,font)+f:0,tw=Math.max(forestTW(effHead,f,font,true),...rows.filter(r=>r.t!=='note'&&r.t!=='group'&&r.t!=='gap').map(r=>forestTW(r.t==='pi'?ci(fit.mu,r.lo,r.hi):ci(r.yi??r.mu,r.lo,r.hi),f,font,r.t==='total')))+f*0.8,pw=W-2*M-lw-ww-tw;lay={lw,ww,tw,pw,M,nf,showW};if(pw>=W*0.3)break;if(f>7)f=Math.max(7,f-0.5);else if(showW)showW=false;else if(lwCap>0.26)lwCap-=0.05;else break}
+ let f=size.f,lay,showW=o.showWeights,lwCap=0.36;for(let iter=0;iter<12;iter++){const M=f*0.75,nf=Math.max(6,f*0.85),lw=Math.min(W*lwCap,Math.max(forestTW('Study',f,font,true),fcMax(rows.filter(r=>r.label).map(r=>forestTW(r.label,r.t==='note'?nf:f,font,r.t!=='study'&&r.t!=='note')+(D.groups&&r.t==='study'?f*0.8:0)))))+f,ww=showW?forestTW('100.0%',f,font)+f:0,tw=Math.max(forestTW(effHead,f,font,true),fcMax(rows.filter(r=>r.t!=='note'&&r.t!=='group'&&r.t!=='gap').map(r=>forestTW(r.t==='pi'?ci(fit.mu,r.lo,r.hi):ci(r.yi??r.mu,r.lo,r.hi),f,font,r.t==='total'))))+f*0.8,pw=W-2*M-lw-ww-tw;lay={lw,ww,tw,pw,M,nf,showW};if(pw>=W*0.3)break;if(f>7)f=Math.max(7,f-0.5);else if(showW)showW=false;else if(lwCap>0.26)lwCap-=0.05;else break}
  const {lw,ww,tw,pw,M,nf,showW:showW2}=lay,sw=Math.max(0.45,f*0.075),rh=f*1.75,xL=M+lw,xR=xL+pw,titleH=o.title?f*2.2:0,top=titleH+rh*1.6;
  // x scale
- const vals=rows.flatMap(r=>[r.lo,r.hi]).filter(Number.isFinite);let d0=Math.min(...vals,0),d1=Math.max(...vals,0);const pad=(d1-d0)*0.05||0.5;d0-=pad;d1+=pad;
+ const vals=rows.flatMap(r=>[r.lo,r.hi]).filter(Number.isFinite);let d0=Math.min(fcMin(vals),0),d1=Math.max(fcMax(vals),0);const pad=(d1-d0)*0.05||0.5;d0-=pad;d1+=pad;
  const toA=v=>{const n=Number(v);if(String(v).trim()===''||!Number.isFinite(n))return null;return exp?(n>0?Math.log(n):null):n},mn=toA(o.xmin),mx=toA(o.xmax);if(mn!==null)d0=mn;if(mx!==null)d1=mx;if(d1<=d0){d1=d0+1}
  const sx=v=>xL+(Math.min(d1,Math.max(d0,v))-d0)/(d1-d0)*pw;
  let ticks;if(exp){const cand=[0.01,0.02,0.05,0.1,0.2,0.25,0.5,1,2,4,5,10,20,50,100].filter(r=>Math.log(r)>=d0-1e-9&&Math.log(r)<=d1+1e-9);ticks=cand.length>7?cand.filter((r,i)=>[0.01,0.1,0.5,1,2,10,100,0.2,5].includes(r)):cand;if(ticks.length<2)ticks=[Math.exp(d0),1,Math.exp(d1)].map(v=>+v.toPrecision(2));ticks=ticks.map(r=>({v:Math.log(r),l:String(r)}))}
@@ -41,7 +41,7 @@ function forestSVG(D){const {S,o,fit,wById,exp}=D,size=FOREST_SIZES[o.size]||FOR
  // draw
  let y=top,body='';const T=(x,yy,t,opt={})=>`<text x="${x}" y="${yy}" font-size="${opt.fs||f}" ${opt.anchor?`text-anchor="${opt.anchor}"`:''} ${opt.bold?'font-weight="bold"':''} ${opt.italic?'font-style="italic"':''} fill="${opt.fill||ink}">${esc(t)}</text>`;
  const head=`${o.title?T(M,f*1.4,o.title,{bold:true,fs:f+1.5}):''}${T(M,titleH+rh,'Study',{bold:true})}${showW2?T(xR+ww-f*0.5,titleH+rh,'Weight',{bold:true,anchor:'end'}):''}${T(W-M,titleH+rh,effHead,{bold:true,anchor:'end'})}<line x1="${M}" x2="${W-M}" y1="${titleH+rh*1.3}" y2="${titleH+rh*1.3}" stroke="${ink}" stroke-width="${sw}"/>`;
- const wmax=Math.max(...rows.filter(r=>r.t==='study').map(r=>r.w));let rowsTop=top-rh*0.2;
+ const wmax=fcMax(rows.filter(r=>r.t==='study').map(r=>r.w));let rowsTop=top-rh*0.2;
  rows.forEach(r=>{const cy=y+rh*0.5,ty=cy+f*0.35;
   if(r.t==='gap'){y+=rh*(r.h||0.6);return}
   if(r.t==='group'){body+=T(M,ty,r.label,{bold:true});y+=rh;return}

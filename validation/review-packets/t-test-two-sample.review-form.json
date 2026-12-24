@@ -1,8 +1,8 @@
 {
  "method": "t-test-two-sample",
  "method_name": "Two-sample t-test (Student and Welch) with effect sizes",
- "fieldclass_version": "1.76",
- "packet_sha256": "2c8886a50dcad1b2f2e80c22b9a848148baca170c25b7990c00a228f4727d2a9",
+ "fieldclass_version": "1.77",
+ "packet_sha256": "d8c5dc77cf195c19ba822cab4560017a59ca9c3faec243c60c46288a12f9d440",
  "reviewer": {
   "name": "",
   "affiliation": "",
@@ -54,5 +54,5 @@
  },
  "verdict": "",
  "comments": "",
- "statement": "I, [name], reviewed the method Two-sample t-test (Student and Welch) with effect sizes in FieldClass 1.76 using the packet with SHA-256 2c8886a50dcad1b2…, and the answers above are my own."
+ "statement": "I, [name], reviewed the method Two-sample t-test (Student and Welch) with effect sizes in FieldClass 1.77 using the packet with SHA-256 d8c5dc77cf195c19…, and the answers above are my own."
 }

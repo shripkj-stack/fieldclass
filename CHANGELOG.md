@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.77 — 2026-12-24
+**Two windows are safe, and a new logo.** The calculations have not changed. All 2663 R reference values agree.
+
+**Corrected**
+- **Two windows open at once.** The window that saved last could overwrite the datasets of the other window without a warning. Each window now takes over what the other one saves. If the same record was changed in both, both versions are kept.
+- **Large data files.** A CSV file with more than about 125,000 rows was not read, and no message appeared. A file of 400,000 rows is now read.
+- **Repeated counts** stopped with a raw program message when the visit conditions named other sites than the counts. It now says what to check.
+- “1 species were found” is now “1 species was found”.
+
+**For users**
+- **New logo:** the letters F and C, with the F as a young plant in a green field under a blue sky. It is in the menu, the browser tab, the desktop icon, the student quizzes and the user guide. To get it on the desktop and the taskbar, make the shortcut again in Settings & Backup.
+- **Full name:** FieldClass: Biology Research & Teaching. FieldClass is not connected with FieldClass AI or Fieldglass.
+- **Videos:** the new videos 1 and 2, and video 11 on pasting from Excel, which the Data Laboratory now links to.
+- The boxes of “Many sites” also say what was read after you paste.
+
+**For the code and testing**
+- New tests open two windows, save in both at the same moment and check that nothing is lost, also in the tamper-evident analysis log.
+
 ## 1.76 — 2026-12-23
 **Paste from Excel into every data box.** The calculations have not changed. All 2663 R reference values agree.
 

@@ -84,7 +84,7 @@ FCX.msDocx=async id=>{const m=tById(state.manuscripts,id);if(!m||!await pwCheckF
 
 /* ---------- the Quarto report of a project ---------- */
 function pwQuartoFiles(p){const H=pwHolds(p,state),st=pwStatus(),ctx=ioCtx(p.title),files=[],pr=state.profile||{},ds=H.datasets.map(ioDataset);
- let dsInfo=[];if(ds.length){const F=ioDataPackage(ds,ctx),pk=JSON.parse(F[F.length-1][1]);files.push(...F);dsInfo=pk.resources.map((r,i)=>({name:ds[i].name,file:r.path,rows:ds[i].rows.length,cols:ds[i].columns.length,v:ds[i]._v}))}
+ let dsInfo=[];if(ds.length){const F=ioDataPackage(ds,ctx),pk=JSON.parse(F[F.length-1][1]);fcPush(files,F);dsInfo=pk.resources.map((r,i)=>({name:ds[i].name,file:r.path,rows:ds[i].rows.length,cols:ds[i].columns.length,v:ds[i]._v}))}
  const an=H.analyses.map((r,i)=>{let script=null;if(r.spec){script=rxScript(r.spec);(r.spec.files||[]).forEach(f=>{const n=`analysis-${i+1}/${f.name}`;files.push([n,f.content]);script=script.split(`"${f.name}"`).join(`"${n}"`)})}const s=st(r);return {rec:r,script,status:s.code==='typed'?'':s.label,plan:fcPlanSentence(fcPlanMatch(fcPlans(),r))}});
  if(H.literature.length)files.push(['references.json',JSON.stringify(cslFrom(H.literature),null,1)]);const fig=new Map();H.manuscripts.forEach(m=>(m.blocks||[]).filter(b=>b.form==='figure'&&b.svg).forEach(b=>{const n=`figure-${fig.size+1}.svg`;fig.set(b.id,n);files.push(['figures/'+n,b.svg])}));
  const pk=[...new Set(H.analyses.flatMap(r=>(r.spec&&r.spec.packages)||[]))];

@@ -8,18 +8,53 @@ function idbGet(key){return new Promise((res,rej)=>{try{const q=idbDB.transactio
 function idbPut(key,val){return new Promise((res,rej)=>{try{const tx=idbDB.transaction(IDB_STORE,'readwrite');tx.objectStore(IDB_STORE).put(val,key);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error||new Error('IndexedDB write aborted'))}catch(e){rej(e)}})}
 function idbDel(key){return new Promise(res=>{try{const tx=idbDB.transaction(IDB_STORE,'readwrite');tx.objectStore(IDB_STORE).delete(key);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)}catch(e){res(false)}})}
 function storageWarn(msg){if(saveWarned)return;saveWarned=true;(typeof appAlert==='function'&&document.body?appAlert:alert)('WARNING: '+msg+' Export a backup now (Settings & Backup) to avoid losing work.')}
-/* v1.65: one entry per kind of record; a save writes only the entries that changed, with the index, in one transaction */
-function idbWriteParts(parts,meta){return new Promise((res,rej)=>{try{const plan=fcWsPlan(idbWritten,parts),tx=idbDB.transaction(IDB_STORE,'readwrite'),os=tx.objectStore(IDB_STORE);let bytes=0;
- for(const k of plan.put){os.put(parts[k],FC_WS_PREFIX+k);bytes+=parts[k].length}for(const k of plan.del)os.delete(FC_WS_PREFIX+k);os.put(meta,FC_WS_META);if(idbLegacy)os.delete('state');
- tx.oncomplete=()=>{idbWritten=parts;idbLegacy=false;idbLastWrite={parts:Object.keys(parts).length,put:plan.put.length,bytes};res()};tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error||new Error('IndexedDB write aborted'))}catch(e){rej(e)}})}
+/* v1.65: one entry per kind of record; a save writes only the entries that changed, with the index, in one transaction.
+   v1.77: the same transaction first reads the index. When another window saved since this one last read or wrote, its
+   entries are read too and both copies are combined (fcWsMerge), so neither window writes over the other. */
+let idbRev='';/* the mark of the last save this window knows of */
+const FC_REV_KEY=KEY+'_rev',FC_BASE_KEY=KEY+'_base';
+function fcWsNewId(old){return typeof old==='number'?Date.now()+Math.floor(Math.random()*1e6)+Math.random():String(old)+'_w'+Math.random().toString(36).slice(2,8)}
+function fcRevNew(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function idbWriteParts(parts,savedAt,sync){return new Promise((res,rej)=>{try{const tx=idbDB.transaction(IDB_STORE,'readwrite'),os=tx.objectStore(IDB_STORE);let done=null;
+ const write=(known,out,merged)=>{const plan=fcWsPlan(known,out),real=[...plan.put,...plan.del].some(k=>k!=='_savedAt'&&k!=='appVersion');if(sync&&!real){done={parts:known,merged};return}
+  const rev=fcRevNew();let bytes=0;for(const k of plan.put){os.put(out[k],FC_WS_PREFIX+k);bytes+=out[k].length}for(const k of plan.del)os.delete(FC_WS_PREFIX+k);os.put(fcWsMeta(out,savedAt,APP_VERSION,rev),FC_WS_META);if(idbLegacy)os.delete('state');
+  done={parts:out,merged,rev,put:plan.put.length,bytes}};
+ const q=os.get(FC_WS_META);q.onsuccess=()=>{const meta=q.result,rev=fcWsRev(meta);
+  if(!meta||!(meta.format>=FC_WS_FORMAT)||rev===idbRev){try{write(idbWritten,parts,null)}catch(e){tx.abort()}return}
+  const keys=meta.keys||[],got={};let n=keys.length;const go2=()=>{try{const M=fcWsMerge(idbWritten,parts,got,fcWsNewId);write(got,M.parts,M);done.rev=done.rev||rev}catch(e){console.error('FieldClass: combining two windows',e);tx.abort()}};if(!n)return go2();
+  for(const k of keys){const g=os.get(FC_WS_PREFIX+k);g.onsuccess=()=>{if(g.result!==undefined)got[k]=g.result;if(!--n)go2()}}};
+ tx.oncomplete=()=>{idbLegacy=false;if(done.parts){idbWritten=done.parts}if(done.rev)idbRev=done.rev;if(done.put!==undefined)idbLastWrite={parts:Object.keys(done.parts).length,put:done.put,bytes:done.bytes};
+  if(done.rev)try{localStorage.setItem(FC_REV_KEY,done.rev)}catch(e){}
+  if(done.merged&&done.merged.foreign.length)fcWsTake(parts,done.merged);
+  if(done.put!==undefined)fcWsTell();res()};tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error||new Error('IndexedDB write aborted'))}catch(e){rej(e)}})}
+/* Take over what the other window changed. Records are updated in place, so that an open form keeps its record; work done
+   in this window while the save was running is kept (second fcWsMerge) and saved again. */
+function fcWsTake(was,R){let now;try{now=fcWsParts(state)}catch(e){idbWritten=null;idbRev='';return}const X=fcWsMerge(was,now,R.parts,fcWsNewId);
+ for(const k of new Set([...Object.keys(now),...Object.keys(X.parts)])){if(k==='_savedAt'||k==='appVersion'||now[k]===X.parts[k])continue;if(!(k in X.parts)){delete state[k];continue}
+  const v=JSON.parse(X.parts[k]),old=state[k];
+  if(Array.isArray(v)&&Array.isArray(old)&&k!=='analyses'){const by=new Map(old.filter(r=>r&&r.id!==undefined).map(r=>[String(r.id),r]));
+   const next=v.map(r=>{const o=r&&r.id!==undefined?by.get(String(r.id)):null;if(!o)return r;if(JSON.stringify(o)!==JSON.stringify(r)){for(const q of Object.keys(o))if(!(q in r))delete o[q];Object.assign(o,r)}return o});old.length=0;fcPush(old,next)}
+  else state[k]=v}
+ normalizeState(false);fcStep('fcAnLogAfterWindows');fcStep('rvAuditReset');
+ if(idbPending!==null||fcWsPlan(R.parts,fcWsParts(state)).put.some(k=>k!=='_savedAt'&&k!=='appVersion'))save();else fcMirror(fcWsParts(state));
+ fcStep('fcWsTold',R)}
+/* The other open windows are told about a save, and take it over at once */
+let fcWsChan=null;try{fcWsChan=new BroadcastChannel(KEY)}catch(e){}
+function fcWsTell(){try{if(fcWsChan)fcWsChan.postMessage('saved')}catch(e){}}
+let fcWsTimer=null;
+function fcWsSync(){if(!storageReady||!idbDB)return;clearTimeout(fcWsTimer);fcWsTimer=setTimeout(()=>{if(!storageReady||!idbDB||idbPending!==null)return;let parts;try{parts=fcWsParts(state)}catch(e){return}idbQueue({parts,savedAt:state._savedAt,sync:true})},60)}
+if(fcWsChan)fcWsChan.onmessage=fcWsSync;
+window.addEventListener('storage',e=>{if(e.key===FC_REV_KEY&&e.newValue&&e.newValue!==idbRev)fcWsSync()});
+window.addEventListener('focus',()=>{let r='';try{r=localStorage.getItem(FC_REV_KEY)||''}catch(e){}if(r&&r!==idbRev)fcWsSync()});
 function idbGetParts(keys){return new Promise((res,rej)=>{try{const os=idbDB.transaction(IDB_STORE,'readonly').objectStore(IDB_STORE),got={};let n=keys.length;if(!n)return res(got);
  for(const k of keys){const q=os.get(FC_WS_PREFIX+k);q.onsuccess=()=>{if(q.result!==undefined)got[k]=q.result;if(!--n)res(got)};q.onerror=()=>rej(q.error)}}catch(e){rej(e)}})}
-function idbQueue(job){idbPending=job;if(idbBusy)return;idbBusy=true;(async()=>{while(idbPending!==null){const j=idbPending;idbPending=null;try{await idbWriteParts(j.parts,j.meta);idbLastOK=Date.now();if(lsMirrorOK)saveWarned=false}catch(e){idbWritten=null;storageEngine='localStorage (IndexedDB failed)';if(!lsMirrorOK)storageWarn('changes could not be saved ('+(e&&e.name||e)+'). Browser storage may be full or blocked.')}}idbBusy=false})()}
+function idbQueue(job){idbPending=job;if(idbBusy)return;idbBusy=true;(async()=>{while(idbPending!==null){const j=idbPending;idbPending=null;try{await idbWriteParts(j.parts,j.savedAt,j.sync);idbLastOK=Date.now();if(lsMirrorOK)saveWarned=false}catch(e){idbWritten=null;storageEngine='localStorage (IndexedDB failed)';if(!lsMirrorOK)storageWarn('changes could not be saved ('+(e&&e.name||e)+'). Browser storage may be full or blocked.')}}idbBusy=false})()}
 function save(){if(!storageReady)return true;fcStep('rvAuditStep');state._savedAt=Date.now();state.appVersion=APP_VERSION;backupDirty=true;let parts;try{parts=fcWsParts(state)}catch(e){storageWarn('the workspace could not be serialised ('+e.message+').');return false}
- /* the second copy in basic browser storage: the whole workspace, when it fits */
- if(fcWsLength(parts)<=FC_LS_MIRROR_MAX){try{localStorage.setItem(KEY,fcWsJoin(parts));lsMirrorOK=true}catch(e){lsMirrorOK=false}}else lsMirrorOK=false;
- if(idbDB)idbQueue({parts,meta:fcWsMeta(parts,state._savedAt,APP_VERSION)});else if(!lsMirrorOK){storageWarn('changes could not be saved to browser storage. Storage may be full or blocked.');return false}
+ if(idbDB){/* not when another window has just saved: the second copy follows when both are combined */let r='';try{r=localStorage.getItem(FC_REV_KEY)||''}catch(e){}if(!r||!idbRev||r===idbRev)fcMirror(parts);idbQueue({parts,savedAt:state._savedAt})}
+ else{fcMirror(parts);if(!lsMirrorOK){storageWarn('changes could not be saved to browser storage. Storage may be full or blocked.');return false}}
  return true}
+/* The second copy in basic browser storage: the whole workspace, when it fits, with the mark of the save it goes with */
+function fcMirror(parts){if(fcWsLength(parts)<=FC_LS_MIRROR_MAX){try{localStorage.setItem(KEY,fcWsJoin(parts));if(idbRev)localStorage.setItem(FC_BASE_KEY,idbRev);lsMirrorOK=true}catch(e){lsMirrorOK=false}}else lsMirrorOK=false}
 function storageFlush(){return new Promise(res=>{const t=()=>(!idbBusy&&idbPending===null)?res():setTimeout(t,20);t()})}
 function storageReadOnlyBar(e){let bar=document.getElementById('bkBar');if(!bar){bar=document.createElement('div');bar.id='bkBar';document.querySelector('.main').insertBefore(bar,document.getElementById('content'))}bar.className='bkbar';bar.style.background='#fdecec';bar.innerHTML=`⚠ The stored workspace could not be read (${esc(e&&e.name||'error')}). To protect it, changes are <b>not being saved</b> in this session. Close other tabs of this app and <button class="small" onclick="location.reload()">Reload</button>`}
 async function bootStorage(){
@@ -32,7 +67,9 @@ async function bootStorage(){
    if(R.missing.length||R.bad.length){const lost=[...R.missing,...R.bad];try{await idbPut('ws_damaged_'+Date.now(),{meta,got})}catch(_){}
     const lsNewer=(Number(state._savedAt)||0)>=(Number(meta.savedAt)||0);alert('Part of the stored workspace could not be read ('+lost.join(', ')+'). A copy was kept'+(lsNewer?', and the browser-storage copy is loaded instead.':'; the rest is loaded. Restore those parts from a backup (Settings & Backup).'));
     if(!lsNewer){idbState=R.state;idbState._savedAt=meta.savedAt}}
-   else{idbState=R.state;if(idbState._savedAt===undefined)idbState._savedAt=meta.savedAt;idbWritten=got}}
+   else{idbState=R.state;if(idbState._savedAt===undefined)idbState._savedAt=meta.savedAt;idbWritten=got;idbRev=fcWsRev(meta);
+    /* v1.77: the second copy is newer, but was made from an older save than the one in the database (two windows were open): keep both */
+    let from='';try{from=localStorage.getItem(FC_BASE_KEY)||''}catch(e){}if(from&&from!==idbRev&&(Number(state._savedAt)||0)>(Number(idbState._savedAt)||0)){const at=Number(state._savedAt);idbState=fcWsRestore({keys:[]},{}).state;Object.assign(idbState,JSON.parse(fcWsJoin(fcWsMerge({},fcWsParts(state),got,fcWsNewId).parts)));idbState._savedAt=at}}}
   else if(typeof raw==='string'){idbLegacy=true;try{idbState=JSON.parse(raw)}catch(e){try{await idbPut('state_corrupt_'+Date.now(),raw)}catch(_){}alert('The IndexedDB copy of your workspace could not be read. A copy was kept, and the browser-storage copy is loaded instead.')}}
   const lsTime=Number(state._savedAt)||0,idbTime=Number(idbState&&idbState._savedAt)||0;
   if(idbState&&idbTime>=lsTime){state=idbState;normalizeState(false)}else idbWritten=null;

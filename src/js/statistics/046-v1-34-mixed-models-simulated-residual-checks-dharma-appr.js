@@ -106,7 +106,7 @@ function inxRun(){bioSaveInputs();const type=bioInputs.inxType||'abundance',P=in
  if(!asm.length){INX.res=null;bioErr('inxOut','No assemblage has enough data.');return}
  const int=(v,d,lo,hi)=>{const x=Math.round(Number(v));return v!==''&&v!==undefined&&Number.isFinite(x)?Math.min(hi,Math.max(lo,x)):d};
  const knots=int(bioInputs.inxKnots,40,6,200),B=int(bioInputs.inxBoot,100,0,1000),conf=Number(bioInputs.inxConf)||95,end=int(bioInputs.inxEnd,NaN,2,1e7);
- let size=int(bioInputs.inxSize,NaN,1,1e7),cov=Number(bioInputs.inxCov);const defSize=Math.min(...asm.map(a=>2*a.N)),defCov=Math.min(...asm.map(a=>fcRun('hill-numbers',{op:'inxC',args:[a,2*a.N]}).raw));
+ let size=int(bioInputs.inxSize,NaN,1,1e7),cov=Number(bioInputs.inxCov);const defSize=fcMin(asm.map(a=>2*a.N)),defCov=fcMin(asm.map(a=>fcRun('hill-numbers',{op:'inxC',args:[a,2*a.N]}).raw));
  if(!Number.isFinite(size))size=defSize;if(bioInputs.inxCov===''||!Number.isFinite(cov))cov=defCov;else{if(cov>=1)cov/=100;if(!(cov>0&&cov<1)){bioErr('inxOut','Coverage must be between 0 and 100%.');return}}
  out.innerHTML=`<div class="card"><p class="muted" aria-live="polite">⏳ Calculating${B>1?` (${B} bootstrap replicates × ${asm.length} assemblage${asm.length>1?'s':''})`:''}… <button class="secondary small" onclick="fcRunStop()">Stop</button></p></div>`;
  return new Promise(res=>(async()=>{try{const t0=performance.now(),R=[];for(const a of asm)R.push((await fcRunAsync('hill-numbers',{op:'inxAnalyse',args:[a,{endpoint:Number.isFinite(end)?end:null,knots,nboot:B,seed:1,levels:{size,cov}}]})).raw);

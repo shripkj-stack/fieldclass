@@ -28,9 +28,9 @@ function exwbCellBase(v){v=String(v).trim();if(v==='')return '';if(/^-?\d+(\.\d+
 /* text with one record per line, values separated by tab or comma; '#' comment lines and '…' lines are skipped */
 function exwbRows(txt){return String(txt).split('\n').map(l=>l.replace(/\r$/,'')).filter(l=>l.trim()&&!/^\s*(#|…)/.test(l)).map(l=>(l.includes('\t')?l.split('\t'):l.split(',')).map(exwbCell))}
 /* "Label: v1, v2, …" lines -> one column per group */
-function exwbGroups(txt){const G=String(txt).split('\n').filter(l=>l.trim()).map(l=>{const m=l.match(/^([^:]*):(.*)$/);return {lab:m[1].trim(),v:m[2].split(/[,\s]+/).filter(Boolean).map(Number)}});const n=Math.max(...G.map(g=>g.v.length));return [G.map(g=>g.lab),...Array.from({length:n},(_,i)=>G.map(g=>g.v[i]??''))]}
+function exwbGroups(txt){const G=String(txt).split('\n').filter(l=>l.trim()).map(l=>{const m=l.match(/^([^:]*):(.*)$/);return {lab:m[1].trim(),v:m[2].split(/[,\s]+/).filter(Boolean).map(Number)}});const n=fcMax(G.map(g=>g.v.length));return [G.map(g=>g.lab),...Array.from({length:n},(_,i)=>G.map(g=>g.v[i]??''))]}
 function exwbList(txt){return String(txt).split(/[,\s]+/).filter(Boolean).map(Number)}
-function exwbCols(heads,...cols){const n=Math.max(...cols.map(c=>c.length));return [heads,...Array.from({length:n},(_,i)=>cols.map(c=>c[i]??''))]}
+function exwbCols(heads,...cols){const n=fcMax(cols.map(c=>c.length));return [heads,...Array.from({length:n},(_,i)=>cols.map(c=>c[i]??''))]}
 function exwbParams(list){return [['Input','Example value'],...list.map(([a,b])=>[a,b])]}
 const EXWB_STATS='Statistics Lab',EXWB_BIO='Biology Toolkit';
 /* Paste from Excel: boxes that expect "Group: values" lines or "a, b; c, d" tables also accept a table copied from a spreadsheet */

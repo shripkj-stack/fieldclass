@@ -2,7 +2,7 @@
 import fs from 'node:fs'; import vm from 'node:vm'; import assert from 'node:assert/strict';
 const ROOT = new URL('../', import.meta.url);
 const ctx = vm.createContext({});
-for (const f of ['src/js/research/engine/009-v1-5-prisma-2020-flow-diagram.js', 'src/js/research/engine/1110-review-reproducibility.js'])
+for (const f of ['src/js/platform/engine/000b-lists.js', 'src/js/research/engine/009-v1-5-prisma-2020-flow-diagram.js', 'src/js/research/engine/1110-review-reproducibility.js'])
   vm.runInContext(fs.readFileSync(new URL(f, ROOT), 'utf8'), ctx, { filename: f });
 const run = code => vm.runInContext(code, ctx);
 const checks = [];

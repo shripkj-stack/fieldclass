@@ -59,7 +59,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--blue)}
 .muted{color:var(--muted)}
 /* sidebar: flat, in the three area colours */
 html .sidebar.fcsb{background:#14243b;border-right:0;padding:18px 12px;gap:8px}html[data-theme=dark] .sidebar.fcsb{background:#0b1220}
-.sidebar.fcsb .brand{border-bottom:0;padding:2px 8px 12px}.sidebar.fcsb .brandicon{background:#2f62cc!important;box-shadow:none;border-radius:8px;width:36px;height:36px}.sidebar.fcsb .brand small{font-size:12px;color:#a9b8ce}
+.sidebar.fcsb .brand{border-bottom:0;padding:2px 8px 12px}.sidebar.fcsb .brandicon{background:none!important;box-shadow:none;border-radius:0;width:38px;height:38px;flex:none}.brandicon svg{display:block}.sidebar.fcsb .brand{gap:9px}.sidebar.fcsb .brand small{font-size:12px;letter-spacing:-.012em;white-space:nowrap;color:#a9b8ce}
 .sidebar.fcsb button[data-g=res],.sidebar.fcsb .fcgroup[data-g=res]{--g:#5fd0a5}.sidebar.fcsb button[data-g=ana],.sidebar.fcsb .fcgroup[data-g=ana]{--g:#9dbbff}.sidebar.fcsb button[data-g=tch],.sidebar.fcsb .fcgroup[data-g=tch]{--g:#f2be62}.sidebar.fcsb button[data-g=core],.sidebar.fcsb button[data-g=sys]{--g:#d5deec}
 .sidebar.fcsb .fcgroup,.sidebar.fcsb .navlabel{font-size:12px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--g,#a9b8ce);margin:12px 10px 2px}.sidebar.fcsb .fcgroup::after,.sidebar.fcsb .navlabel::after,.sidebar.fcsb .fcgroup span::before{content:none}
 .sidebar.fcsb button.ghost{color:#d5deec;font-size:14px;font-weight:400;border-radius:8px;padding:5px 8px;min-height:38px}.sidebar.fcsb button.ghost .fcico,.sidebar.fcsb button.ghost.active .fcico,.sidebar.fcsb button.ghost:hover .fcico{background:none;box-shadow:none;width:26px;height:26px}

@@ -211,6 +211,17 @@ recorder (`brTap`, `brRows`). The recorder keeps a log of taps with clock times 
 count, so a session survives a closed page. Reference cases start with `c71_` and are run by `valField`
 (`validation/engine/1152-field-method-cases.js`). Pages: `biology/1153-…` and `1154-…`.
 
+### Two windows, long lists and the logo (v1.77)
+
+- **Two windows.** Every save writes a new mark (`rev`) in `ws:meta`. `idbWriteParts()` reads that mark in the same transaction; when it is
+  not the one this window knows, another window saved, and `fcWsMerge(base, mine, theirs)` in `platform/engine/1123-workspace-parts.js`
+  combines both copies before anything is written. `fcWsTake()` then updates `state` in place, so an open form keeps its record. Windows
+  tell each other with a `BroadcastChannel`; the `storage` event and `focus` are the fallback. `1175-two-windows.js` shows the message.
+  A new kind of record needs nothing extra, but records of a list should have an `id`.
+- **Long lists.** Use `fcMax(list)`, `fcMin(list)` and `fcPush(to, list)` (`platform/engine/000b-lists.js`), not `Math.max(...list)` or `push(...list)`: a browser stops
+  with an error above about 125,000 values. `check_source.mjs` refuses the old form.
+- **Logo.** `brtdDrawIcon()` (canvas) and `fcLogoSVG()` in `platform/engine/031-…js` draw the same picture; `docs/logo.svg` is a copy.
+
 ### Pasting from a spreadsheet (v1.76)
 
 `platform/engine/1171-paste.js` reads tab-separated cells (`pbTsv`), cleans numbers (`pbNums`: thousands, decimal commas), finds a
@@ -401,6 +412,7 @@ as downloads on the workflow run.
 | `lab-calculators.spec.mjs` | percentage solutions, buffer recipe and dissolved-oxygen saturation give hand-checked answers; a dilution above the stock and a temperature outside 0–40 °C are refused |
 | `analysis-plan.spec.mjs` | a plan is written, locked and versioned with a reason; results on its dataset are marked exploratory, then planned, in the page and the methods text; a change to a locked version is detected |
 | `look.spec.mjs` | the Statistics Lab list and its pages, a result of every test in light and dark, the Home page, the app’s own icons and no text under 12 px |
+| `two-windows.spec.mjs` | two windows keep the work of both; 200,000 rows; the logo, the name and the faults of the v1.76 audit |
 | `paste.spec.mjs` | every example pasted as spreadsheet cells gives the same result; thousands, headings, two columns, refusals, the notes |
 | `back-reset.spec.mjs`, `water-quality.spec.mjs`, `shortcut.spec.mjs` | Back and Forward, links to the page above, Reset with Undo in every calculation; water quality; steps for the Windows shortcut |
 | `phone.spec.mjs` | at 360 px: the menu panel and the keyboard in it, nothing wider than the screen, fields of 16 px, results brought into view; the reports of the smaller tools |
