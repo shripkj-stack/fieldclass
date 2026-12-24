@@ -10,6 +10,7 @@
 
 **Corrected**
 - **Side menu:** when it was closed to icons, the Home button covered the button that opens it again. That button now has its own place and is larger.
+- **Reset during a calculation, then Undo** left the message “Fitting…” on the page for ever. The calculation now starts again.
 
 **For the code and testing**
 - 22 new R reference cases, 9 of them hard cases, among them Puromycin, orange trees and loblolly pine.
