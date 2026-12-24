@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/shripkj-stack/fieldclass/blob/main/docs/schema/fieldclass-workspace.schema.json",
   "title": "FieldClass workspace backup",
-  "description": "The file made by FieldClass 1.79 under Settings & Backup (without a password). “state” holds every kind of record. Fields not listed here may be present: programs should keep what they do not know.",
+  "description": "The file made by FieldClass 1.80 under Settings & Backup (without a password). “state” holds every kind of record. Fields not listed here may be present: programs should keep what they do not know.",
   "type": "object",
   "required": [
     "app",

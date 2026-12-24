@@ -224,12 +224,23 @@ ${BIO_TABS.map(([k,l])=>`<tr><td style="white-space:normal">${l} ✓</td><td sty
 <p>The editor shows the text on the left and a live preview on the right. Formatting buttons add bold, italic, headings, bullets, numbered points, sub- and superscripts (CO~2~, 10^3^), tables and question–answer pairs; <b>＋ Questions from the bank</b> and <b>＋ References from the library</b> add those at the end. Export to <b>Word</b> or <b>PDF</b>, or <b>🖥 Make slides</b>. Study materials appear in the resource library under their topics, and each topic in the syllabus has <b>📝 Notes</b> and <b>🖥 Slides</b> links.</p>
 <h3>Presentations</h3>
 <p><b>📥 Import slides</b> brings in the lectures you already have (see below). <b>＋ New presentation</b> makes one: <b>from a study material</b> (each section becomes slides, tables stay tables, questions become discussion slides — no AI needed), <b>from the syllabus</b> (title, objectives from the course outcomes, a slide per subtopic to fill in, questions from your bank), <b>with an AI chat</b> (copy the prompt, paste the reply: bullets, flowcharts, tables and discussion questions are recognised), <b>blank</b>, or <b>from a file</b>.</p>
-<ul><li>Slide layouts: title, section divider, bullet points (two levels), two columns or comparison, table, <b>diagram</b>, picture with caption, discussion question, and <b>free slide</b>, on which you place things yourself. Diagrams are drawn from a few lines of text: a <b>flowchart</b> (steps in order, or "A -&gt; B -&gt; C"), a <b>cycle</b> (e.g. a life cycle), a <b>hierarchy</b> (indented lines, e.g. a classification) or a <b>comparison</b> (A vs B).</li>
+<ul>
+<li>Slide layouts: title, section divider, bullet points (two levels), two columns or comparison, table, <b>diagram</b>, picture with caption, discussion question, <b>question with hidden answer</b>, <b>several pictures</b> (up to 6, with captions), <b>big number</b>, <b>quotation</b>, <b>timeline</b>, <b>equation</b> (with buttons for symbols), <b>references</b> (from your library), and <b>free slide</b>, on which you place things yourself. Diagrams are drawn from a few lines of text: a <b>flowchart</b> (steps in order, or "A -&gt; B -&gt; C"), a <b>cycle</b> (e.g. a life cycle), a <b>hierarchy</b> (indented lines, e.g. a classification) or a <b>comparison</b> (A vs B).</li>
 <li>Pictures: add your own photographs or drawings (or pictures you may reuse, with credit in the caption) to picture or bullet slides. They are kept in the browser and included in backup files.</li>
-<li>Four themes, speaker notes, duplicate and delete slides; the preview updates as you type.</li>
+<li><b>🎨 Design</b> chooses the look (see below). Speaker notes, duplicate and delete slides; the preview updates as you type.</li>
 <li><b>Order:</b> drag a slide in the list, or press Alt + ↑ or ↓ on it.</li>
 <li><b>↩ Undo</b> and <b>↪ Redo</b> (Ctrl+Z, Ctrl+Y) go back up to 60 changes while the presentation is open.</li>
-<li><b>⤓ PowerPoint</b> saves a .pptx file in which every text box, shape, arrow, table and picture is a normal PowerPoint object you can edit, with the speaker notes. <b>🖨 PDF</b> prints one slide per page.</li></ul>
+<li><b>⤓ PowerPoint</b> saves a .pptx file in which every text box, shape, arrow, table and picture is a normal PowerPoint object you can edit, with the speaker notes. <b>🖨 PDF</b> prints one slide per page. In both, a slide with a hidden answer comes twice: first without the answer, then with it. <b>🖨 Handouts</b> prints several slides on a page (see below).</li>
+</ul>
+<h4>Design (from version 1.80)</h4>
+<p><b>🎨 Design</b> has 13 themes, light and dark, and <b>Your own colours</b>: choose the colour of the page, a main and a second colour, and a decoration (a line at the top or left, a coloured title, a short line under the title, or a frame). The colour of the text is chosen for you, so that it can be read. You can also change the font.</p>
+<p><b>Name and logo of your college</b> puts both on the slides. Add the logo once; it is kept with your profile and used in every presentation where you switch it on. Free and imported slides keep their own colours; the logo can be shown on them too.</p>
+<h4>Questions, charts and diagrams on slides</h4>
+<ul>
+<li><b>Question with hidden answer:</b> write the question, an empty line, one option per line with <code>*</code> before the right one, an empty line, and <code>Answer:</code> with a short explanation. <b>＋ From the question bank</b> makes one slide for each question you choose, with its picture. While you present, the answer appears with the next click. In presenter view the answer stands in your notes.</li>
+<li><b>Chart to slide</b> is under the result of an analysis that has a chart, under the charts of Data Visualisation and Group comparison chart, and in the small ⤓ menu of every other chart. The slide can show the numbers beside the chart. A chart under an analysis stays linked to it: if you run the analysis again and the numbers differ, the slide says so while you edit it.</li>
+<li><b>🖼 Use a diagram</b> puts a drawing from Diagrams &amp; infographics on the slide. If you change the drawing later, the slide offers <b>Take the current drawing</b>.</li>
+</ul>
 <h4>Import slides (from version 1.79)</h4>
 <p><b>📥 Import slides</b> reads a file on your computer; nothing is uploaded. FieldClass shows all slides first: choose the ones you want, and read the note on what was left out.</p>
 <table>
@@ -254,16 +265,20 @@ ${BIO_TABS.map(([k,l])=>`<tr><td style="white-space:normal">${l} ✓</td><td sty
 </tr>
 </tbody>
 </table>
-<ul><li><b>Keep the look</b> leaves everything where it was. <b>Text only, in a FieldClass theme</b> takes the title, points, tables and the largest picture; this suits slides with much text.</li>
+<ul>
+<li><b>Keep the look</b> leaves everything where it was. <b>Text only, in a FieldClass theme</b> takes the title, points, tables and the largest picture; this suits slides with much text.</li>
 <li><b>What changes:</b> animations, videos and sounds are left out. Charts are redrawn from their numbers, SmartArt becomes ordinary shapes, and equations become plain text. Pictures are made as small as the slide needs, so a large file takes little space. A font that is not on your computer is replaced by a similar one.</li>
 <li>Old .ppt files and files with a password must first be saved as .pptx without a password.</li>
-<li>In an open presentation, <b>📥 From a file</b> and <b>From another presentation</b> add slides after the open one.</li></ul>
+<li>In an open presentation, <b>📥 From a file</b> and <b>From another presentation</b> add slides after the open one.</li>
+</ul>
 <h4>Free slides</h4>
-<p>Imported slides, and slides with the layout <b>Free slide</b>, can be changed on the slide itself. Click a text or a picture to select it. Drag it to move it (it stops at the middle of the slide), drag its corner to resize it, or use the arrow keys. Below the slide you change the text, size, colour and alignment, or add a text box or a picture. In a text, the lines you do not change keep their colours and fonts. Choose <b>Free slide</b> as the layout of any other slide to move its parts too.</p>
+<p>Imported slides, and slides with the layout <b>Free slide</b>, can be changed on the slide itself. Click a text or a picture to select it. Drag it to move it, drag its corner to resize it, or use the arrow keys. Red lines show when its edges or its middle are level with the slide or with another thing; hold Alt to switch this off. Below the slide you change the text, size, colour and alignment, turn the thing, or add a text box, a picture, a diagram or one of 20 shapes. <b>Hidden until the last click</b> keeps something back while you present, such as an answer. In a text, the lines you do not change keep their colours and fonts. <b>✥ Move things on this slide</b> turns any other slide into a free slide, with everything at its place.</p>
 <h4>Present</h4>
-<ul><li><b>▶ Present</b> shows the slides full screen on this screen.</li>
+<ul>
+<li><b>▶ Present</b> shows the slides full screen on this screen.</li>
 <li><b>🖥 Presenter view</b> is for a computer with a projector. Your screen shows the slide, the next slide, your notes, the clock and a timer (type the planned minutes to see the time left). A second window shows only the slide: move it to the projector and click its yellow button for full screen. If it does not open, allow pop-up windows for FieldClass in your browser.</li>
-<li><b>Show points one by one</b> (under the slide) hides the points, or the rows of a table, until you go on. <b>Hide while presenting</b> skips a slide.</li></ul>
+<li><b>Show points one by one</b> (under the slide) hides the points, or the rows of a table, until you go on. <b>Hide while presenting</b> skips a slide.</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -303,6 +318,8 @@ ${BIO_TABS.map(([k,l])=>`<tr><td style="white-space:normal">${l} ✓</td><td sty
 </tbody>
 </table>
 <p>Drawings last until you end the show; they are not saved on the slides.</p>
+<h4>Handouts</h4>
+<p><b>🖨 Handouts</b> prints on A4 paper: <b>3 slides on a page</b> with lines for notes beside them, <b>2 slides</b> with lines below, <b>6 slides</b>, or <b>your own notes</b> (one slide on a page with your speaker notes). You can choose a white background to save ink, a place for the name of the student, and whether the answers of questions are shown. In the print window choose <b>Save as PDF</b> to send the handout.</p>
 <h3>Diagrams and infographics</h3>
 <p>Teaching Studio → Create → <b>🖼 Diagrams &amp; infographics</b> draws teaching graphics on a page you can edit freely. <b>＋ New diagram or infographic</b> opens a gallery of templates; each is filled with a worked example that you replace with your own words:</p>
 <ul><li><b>Biological process</b> — numbered steps in a row or column, with icons (protein synthesis, digestion, ecological succession).</li>

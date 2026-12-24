@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.80 — 2026-12-24
+**Design your slides, and print handouts.** No statistical result changes.
+
+**For users**
+- **Design** (in an open presentation): 13 themes, your own colours, five decorations, six fonts, and the name and logo of your college on the slides.
+- **New slides:** question with hidden answer, several pictures, big number, quotation, timeline, equation, and references from your library.
+- **Questions from the bank** become slides whose answer appears with the next click.
+- **Chart to slide:** a chart from an analysis or from any chart page goes on a slide, with its numbers. The slide says so when a later run gives other numbers. Diagrams on slides offer the new drawing when you change them.
+- **Handouts:** 2, 3 or 6 slides on a page with lines for notes, or your own notes.
+- **Free slides:** lines show when things are level; 20 shapes to add; things can be turned, coloured, or kept hidden until the last click.
+
+**Corrected**
+- **Imported shapes:** suns, moons, drops, hearts, lightning, frames, arcs, waves and rectangles with cut or round corners are drawn in their own form. Some of them became plain circles or rectangles without a word; every shape that is still simplified is now counted in the import note.
+- **The search box** in the list of references for study materials did not hide what did not match.
+- The number of the selected slide could not be seen in the list.
+
+**For developers**
+- `src/js/teaching/engine/1181-slide-design.js` (themes, contrast, layouts, snapping) and `1181-slide-design.js`; `dkT(deck)` is the one place that resolves a theme; `tests/features/slide-design.spec.mjs`.
+
 ## 1.79 — 2026-12-24
 **Import your slides, and present with notes and a pen.** No statistical result changes.
 

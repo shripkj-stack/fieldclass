@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.79)
+# FieldClass: Biology Research & Teaching — User guide (version 1.80)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -623,12 +623,24 @@ The editor shows the text on the left and a live preview on the right. Formattin
 
 **📥 Import slides** brings in the lectures you already have (see below). **＋ New presentation** makes one: **from a study material** (each section becomes slides, tables stay tables, questions become discussion slides — no AI needed), **from the syllabus** (title, objectives from the course outcomes, a slide per subtopic to fill in, questions from your bank), **with an AI chat** (copy the prompt, paste the reply: bullets, flowcharts, tables and discussion questions are recognised), **blank**, or **from a file**.
 
-- Slide layouts: title, section divider, bullet points (two levels), two columns or comparison, table, **diagram**, picture with caption, discussion question, and **free slide**, on which you place things yourself. Diagrams are drawn from a few lines of text: a **flowchart** (steps in order, or "A -> B -> C"), a **cycle** (e.g. a life cycle), a **hierarchy** (indented lines, e.g. a classification) or a **comparison** (A vs B).
+- Slide layouts: title, section divider, bullet points (two levels), two columns or comparison, table, **diagram**, picture with caption, discussion question, **question with hidden answer**, **several pictures** (up to 6, with captions), **big number**, **quotation**, **timeline**, **equation** (with buttons for symbols), **references** (from your library), and **free slide**, on which you place things yourself. Diagrams are drawn from a few lines of text: a **flowchart** (steps in order, or "A -> B -> C"), a **cycle** (e.g. a life cycle), a **hierarchy** (indented lines, e.g. a classification) or a **comparison** (A vs B).
 - Pictures: add your own photographs or drawings (or pictures you may reuse, with credit in the caption) to picture or bullet slides. They are kept in the browser and included in backup files.
-- Four themes, speaker notes, duplicate and delete slides; the preview updates as you type.
+- **🎨 Design** chooses the look (see below). Speaker notes, duplicate and delete slides; the preview updates as you type.
 - **Order:** drag a slide in the list, or press Alt + ↑ or ↓ on it.
 - **↩ Undo** and **↪ Redo** (Ctrl+Z, Ctrl+Y) go back up to 60 changes while the presentation is open.
-- **⤓ PowerPoint** saves a .pptx file in which every text box, shape, arrow, table and picture is a normal PowerPoint object you can edit, with the speaker notes. **🖨️ PDF** prints one slide per page.
+- **⤓ PowerPoint** saves a .pptx file in which every text box, shape, arrow, table and picture is a normal PowerPoint object you can edit, with the speaker notes. **🖨️ PDF** prints one slide per page. In both, a slide with a hidden answer comes twice: first without the answer, then with it. **🖨 Handouts** prints several slides on a page (see below).
+
+#### Design (from version 1.80)
+
+**🎨 Design** has 13 themes, light and dark, and **Your own colours**: choose the colour of the page, a main and a second colour, and a decoration (a line at the top or left, a coloured title, a short line under the title, or a frame). The colour of the text is chosen for you, so that it can be read. You can also change the font.
+
+**Name and logo of your college** puts both on the slides. Add the logo once; it is kept with your profile and used in every presentation where you switch it on. Free and imported slides keep their own colours; the logo can be shown on them too.
+
+#### Questions, charts and diagrams on slides
+
+- **Question with hidden answer:** write the question, an empty line, one option per line with `*` before the right one, an empty line, and `Answer:` with a short explanation. **＋ From the question bank** makes one slide for each question you choose, with its picture. While you present, the answer appears with the next click. In presenter view the answer stands in your notes.
+- **Chart to slide** is under the result of an analysis that has a chart, under the charts of Data Visualisation and Group comparison chart, and in the small ⤓ menu of every other chart. The slide can show the numbers beside the chart. A chart under an analysis stays linked to it: if you run the analysis again and the numbers differ, the slide says so while you edit it.
+- **🖼 Use a diagram** puts a drawing from Diagrams & infographics on the slide. If you change the drawing later, the slide offers **Take the current drawing**.
 
 #### Import slides (from version 1.79)
 
@@ -647,7 +659,7 @@ The editor shows the text on the left and a live preview on the right. Formattin
 
 #### Free slides
 
-Imported slides, and slides with the layout **Free slide**, can be changed on the slide itself. Click a text or a picture to select it. Drag it to move it (it stops at the middle of the slide), drag its corner to resize it, or use the arrow keys. Below the slide you change the text, size, colour and alignment, or add a text box or a picture. In a text, the lines you do not change keep their colours and fonts. Choose **Free slide** as the layout of any other slide to move its parts too.
+Imported slides, and slides with the layout **Free slide**, can be changed on the slide itself. Click a text or a picture to select it. Drag it to move it, drag its corner to resize it, or use the arrow keys. Red lines show when its edges or its middle are level with the slide or with another thing; hold Alt to switch this off. Below the slide you change the text, size, colour and alignment, turn the thing, or add a text box, a picture, a diagram or one of 20 shapes. **Hidden until the last click** keeps something back while you present, such as an answer. In a text, the lines you do not change keep their colours and fonts. **✥ Move things on this slide** turns any other slide into a free slide, with everything at its place.
 
 #### Present
 
@@ -666,6 +678,10 @@ Imported slides, and slides with the layout **Free slide**, can be changed on th
 | Esc | Puts the pen away, then ends |
 
 Drawings last until you end the show; they are not saved on the slides.
+
+#### Handouts
+
+**🖨 Handouts** prints on A4 paper: **3 slides on a page** with lines for notes beside them, **2 slides** with lines below, **6 slides**, or **your own notes** (one slide on a page with your speaker notes). You can choose a white background to save ink, a place for the name of the student, and whether the answers of questions are shown. In the print window choose **Save as PDF** to send the handout.
 
 ### Diagrams and infographics
 
