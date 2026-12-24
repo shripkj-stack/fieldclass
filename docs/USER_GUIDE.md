@@ -181,6 +181,10 @@ Videos 1, 2 and 11 show version 1.76. Videos 3 to 10 were recorded before versio
 
 All eleven: [FieldClass tutorials playlist](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
 
+### News of new versions
+
+FieldClass works offline, so it cannot tell you that a new version is out. The [FieldClass channel on WhatsApp](https://whatsapp.com/channel/0029Vb9TvfGGehEPOzVdm31r) announces each version and gives short tips.
+
 The videos are screen recordings of FieldClass with its example data (video 9 uses a demo course, question bank and simulated class results). The narration uses an AI-generated voice.
 
 

@@ -15,6 +15,8 @@ try{UG.splice(1,0,{id:'videos',icon:'🎬',title:'Video tutorials',sum:'Eleven s
 <p>The videos are on YouTube, so watching them needs an internet connection; FieldClass itself keeps working offline. On pages that have a video, a <b>▶ Video</b> button appears in the top bar next to <b>📖 Help</b>.</p>
 <p>Videos 1, 2 and 11 show version 1.76. Videos 3 to 10 were recorded before version 1.69, so the colours, icons and the position of some buttons differ from what you see now; the steps are the same.</p><table><thead><tr><th>#</th><th>Video</th><th>Length</th></tr></thead><tbody>${FC_VIDEOS.map(v=>`<tr><td>${v.n}</td><td><a href="${v.url}">${esc(v.title)}</a> — ${esc(v.what)}<br><span style="color:var(--muted)">In FieldClass: ${esc(v.where)}</span></td><td>${v.len}</td></tr>`).join('')}</tbody></table>
 <p>All eleven: <a href="${FC_PLAYLIST}">FieldClass tutorials playlist</a> (${FC_PLAYLIST}).</p>
+<h3>News of new versions</h3>
+<p>FieldClass works offline, so it cannot tell you that a new version is out. The <a href="${FC_CHANNEL}">FieldClass channel on WhatsApp</a> (${FC_CHANNEL}) announces each version and gives short tips.</p>
 <p>The videos are screen recordings of FieldClass with its example data (video 9 uses a demo course, question bank and simulated class results). The narration uses an AI-generated voice.</p>`,tr:[]})}catch(e){console.warn('videos chapter',e)}
 /* one example button per card: keep the first "Use example data" button and drop exact duplicates */
 function fcDedupeExamples(root){(root||document).querySelectorAll('.card').forEach(card=>{const bs=[...card.querySelectorAll('button')].filter(b=>b.textContent.trim()==='Use example data'&&!b.dataset.fckeep);if(bs.length<2)return;

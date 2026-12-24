@@ -22,6 +22,8 @@ The guide is built into the app (**📖 Help** in the top bar) and is also avail
 
 Short narrated tutorials on the [**FieldClass YouTube channel**](https://www.youtube.com/@FieldClass), all in one playlist: [**FieldClass tutorials**](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE). From version 1.46, FieldClass links to them itself: a **▶ Video** button appears in the top bar on pages that have a tutorial, and the guide has a *Video tutorials* chapter.
 
+**News of new versions and short tips:** follow the [**FieldClass channel on WhatsApp**](https://whatsapp.com/channel/0029Vb9TvfGGehEPOzVdm31r).
+
 | # | Video | Length |
 |---|---|---|
 | 1 | [FieldClass in 3 minutes: an overview of the whole app](https://youtu.be/Lvbu7LDZWoA) | 2:40 |

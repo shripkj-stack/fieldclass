@@ -103,6 +103,10 @@ for (const f of files.filter(f => /^src\/(js|css)\/.*\.(js|css)$/.test(f))) { co
   if (/engine\/(003|032|043|049)-|data\/005-|teaching\/033-/.test(f)) continue;
   src.split('\n').forEach((l, i) => { if (/<!DOCTYPE|@page|t152Print\(|printDoc|<svg/.test(l)) return; for (const m of l.matchAll(/font-size:\s?([\d.]+)px/g)) if (!SIZES.has(m[1])) problems.push(`${f}:${i + 1}: font-size ${m[1]}px: use 12, 13, 14, 16, 20 or 28`); }); }
 if (inline > MAX_INLINE_STYLES) problems.push(`${inline} style="…" attributes (at most ${MAX_INLINE_STYLES}): put the style into a class in src/css/look.css`);
+// 7. The guide in the app has every section of docs/USER_GUIDE.md (v1.79).
+{ const plain = t => t.replace(/<[^>]+>|&\w+;/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), app = files.filter(f => /\/(049|085)-/.test(f)).map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
+  const have = new Set([...app.matchAll(/<h[34][^>]*>(.*?)<\/h[34]>/g)].map(m => plain(m[1]))); for (const m of fs.readFileSync(path.join(ROOT, 'docs/USER_GUIDE.md'), 'utf8').matchAll(/^#{3,4} (.*)$/gm)) if (!have.has(plain(m[1]))) problems.push(`the guide in the app has no section “${m[1].trim()}” (docs/USER_GUIDE.md has)`); }
+
 if (problems.length) { problems.forEach(p => console.log(p)); console.log(`\n${problems.length} problem(s). Fold a second definition into a step (fcStep); move engine code that needs the page into the file beside engine/, or pass what it needs as arguments.`); process.exit(1); }
 console.log(`Every function is defined once (${Object.keys(defs).length} functions).`);
 console.log(`Colours typed into style attributes: ${typed} (limit ${MAX_TYPED_COLOURS}).`);

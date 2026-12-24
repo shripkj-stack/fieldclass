@@ -2,6 +2,7 @@
 /* Computation from 000-start.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 const APP_VERSION='1.79';
 /* v1.46: video tutorials (defined early: the Home page uses them on first render) */
+const FC_CHANNEL='https://whatsapp.com/channel/0029Vb9TvfGGehEPOzVdm31r';
 const FC_PLAYLIST='https://www.youtube.com/playlist?list=PLO2b0mnKBkYE';
 const FC_VIDEOS=[
  {n:1,title:'FieldClass in 3 minutes',what:'A tour of the whole app',len:'2:40',url:'https://youtu.be/Lvbu7LDZWoA',where:'Home Dashboard'},

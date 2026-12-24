@@ -9,12 +9,13 @@
 - **Presenter view:** your screen shows the notes, the next slide and a timer; a second window for the projector shows only the slide.
 - **While presenting:** pen, highlighter, pointer, white page, black screen, all slides at a glance, points one by one, hidden slides.
 - **Undo and Redo,** dragging slides into order, and slides from your other presentations.
+- **News on WhatsApp:** the guide and the README link to the FieldClass channel, which announces new versions.
 
 **Corrected**
 - **Dark mode** changed the colours of some texts on slides.
 - The presentation editor was too wide for a phone.
 - Distance sampling and Repeated counts now have line icons like the other tools.
-- Outdated counts of test cases and methods in the README and the guide.
+- Outdated counts of test cases and methods in the README and the guide. The tests now also check that the guide in the app has every section of the online guide.
 
 **For developers**
 - `src/js/teaching/engine/1178-slide-elements.js` (pure drawing and PowerPoint XML of free elements), `1178-slide-import.js`, `1179-slide-show.js`, `1180-slide-editing.js`; `tests/features/presentations.spec.mjs` with two files in `tests/fixtures/`.
