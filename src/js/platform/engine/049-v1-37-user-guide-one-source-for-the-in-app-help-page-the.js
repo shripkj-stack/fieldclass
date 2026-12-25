@@ -423,22 +423,33 @@ ${BIO_TABS.map(([k,l])=>`<tr><td style="white-space:normal">${l} ✓</td><td sty
 <h3>Blackboard</h3>
 <p>Teaching Studio → <b>🖍 Blackboard</b> (the button at the top, or Create → Blackboard) opens a board over the whole screen. It is made for a classroom touch screen, a pen tablet and online classes, and works with a mouse too. Everything is saved while you write. Close the board with <b>✕</b> and open it again next week.</p>
 <ul>
-<li><b>Write:</b> pen, highlighter, eight chalk colours and any other colour, four thicknesses. A pen that measures pressure gives thicker and thinner lines. <b>Two fingers</b> zoom and move the page. When you use a pen, your hand on the screen does not write; <i>More → Fingers write too</i> changes this.</li>
+<li><b>Write:</b> pen, highlighter, eight chalk colours and any other colour, four thicknesses. A pen that measures pressure gives thicker and thinner lines. When you use a pen, your hand on the screen does not write; <i>More → Fingers write too</i> changes this.</li>
 <li><b>Graph lines:</b> a new board has the lines of graph paper. Under the board button you can choose lines, squares, dots, axes or a plain board, and the colour: green, black, blue, whiteboard or cream. The chalk colours change with the board, so your writing stays readable.</li>
 <li><b>Shapes:</b> line, arrow, double arrow, rectangle, circle, triangle, axes of a graph and table; filled or dashed. <b>Snap to the lines</b> makes corners meet the graph paper. Hold Shift for level lines, squares and circles.</li>
 <li><b>Text:</b> tap and type. <code>H~2~O</code> gives H₂O and <code>x^2^</code> gives x². Tap the text again with the text tool to change it.</li>
 <li><b>Eraser:</b> rubs out like a duster, or takes whole lines (tap the eraser again to choose, also its size). It does not touch pictures.</li>
 <li><b>Select:</b> tap a thing, or draw a box around several; then move, resize, recolour, copy or delete.</li>
-<li><b>Pointer</b> (a red dot) and <b>curtain</b> (<i>More → Curtain</i>), which you pull down to show the page little by little.</li>
+<li><b>Pointer:</b> a <b>trail</b> that follows your movement and goes away by itself, a <b>dot</b>, or a <b>spotlight</b> that darkens the rest of the page. Press while you move and the trail stays about two seconds: underline or circle something, and nothing has to be rubbed out. Tap the pointer again to choose the kind and its colour.</li>
+<li><b>Curtain</b> (<i>More → Curtain</i>): pull it down to show the page little by little.</li>
+<li><b>Neat lines:</b> hold the pen still for a moment at the end of a line or a circle, and it becomes straight or round. Letters are not changed. You can switch this off under <i>More</i>.</li>
 <li><b>Pages:</b> ‹ and › turn the page, <b>＋</b> adds one, and the page number opens all pages, where you copy, move or delete them.</li>
 <li><b>Reset</b> clears this page or resets the whole board. Both can be taken back with <b>Undo</b>.</li>
 <li><b>Clock and timer</b> are in the tools; a running timer is shown on the board.</li>
+<li><b>More room:</b> press <b>H</b> to hide or show the tools and <b>F</b> for full screen on or off, or use the two buttons at the end of the zoom bar. While the tools are hidden, a small button at the lower right brings them back.</li>
 </ul>
 <p><b>Write on your pictures and PDF files.</b> <i>＋ Write on a PDF or pictures</i> on the Blackboard page, or the picture button on the board, opens each picture or PDF page as a page to write on: a figure, a photograph, a question paper or your lecture slides. You can also put a picture, one of the drawings without labels (cell, heart, flower…) or one of your own diagrams on the page and label it with the class. Paste with Ctrl+V or drop files on the board.</p>
+<p><b>Zoom.</b> The bar at the lower right shows the zoom. <b>−</b> and <b>＋</b> change it, and a click on the number shows the whole page again.</p>
+<ul>
+<li><b>Enlarge a part:</b> tap the magnifying glass and draw a box round the part that the class must see.</li>
+<li><b>Page as wide as the screen:</b> for a PDF or picture in portrait form. The next pages open the same way, and Page Down goes through the page and then to the next one.</li>
+<li><b>Move the page:</b> tap the four arrows and drag, or hold the space bar while you drag.</li>
+<li><b>On a touch screen</b> use two fingers. <b>With a mouse</b> turn the wheel; when the page is enlarged, the wheel moves it, and Ctrl + wheel zooms.</li>
+</ul>
+<p>Zooming changes only what you see. The PDF always holds the whole page.</p>
 <p><b>Save as PDF.</b> The <b>PDF</b> button saves all pages or only this one; on white paper with dark lines to save ink, and with or without the graph lines. A page with your picture or PDF keeps the size of the original. <i>More → Save this page as a picture</i> gives a PNG file.</p>
 <p><b>A folder on this computer.</b> <i>📁 Also save boards in a folder on this computer…</i> (Chrome and Edge on a computer) lets you choose a folder. Each board that you changed is then saved there as PDF when you close it. Your original files are never changed. The board itself, with everything still changeable, is kept in this browser and in your full backups; <i>Export teaching data</i> does not hold boards.</p>
 <p><b>Online classes.</b> <i>More → Window to share in an online class</i> opens a second window with the board only. Share that window in Google Meet, Zoom or Teams: your students see the writing, and your tools stay out of sight.</p>
-<p>Keys: P pen, M highlighter, E eraser, S shapes, T text, V select, L pointer, 1–8 colours, N new page, arrows to turn the page, G all pages, H hide the tools, + − 0 zoom, Ctrl+Z undo, Ctrl+Y redo.</p>
+<p>Keys: P pen, M highlighter, E eraser, S shapes, T text, V select, L pointer, Z enlarge a part, space bar + drag to move, 1–8 colours, N new page, arrows to turn the page, G all pages, H hide or show the tools, F full screen, + − 0 zoom, Ctrl+Z undo, Ctrl+Y redo, <b>?</b> a list of all keys.</p>
 <h3>Resource library</h3>
 <p>Study materials, presentations, infographics, question papers, videos, websites, practical manuals, reference documents and worksheets — <b>each linked to its course and to one or more topics</b> (or to the whole course). A resource can be a <b>web link</b>, a <b>file attached</b> to FieldClass (up to 10 MB; kept in this browser and included in backup files), or the <b>location</b> of a file on your computer or a drive. PDFs, pictures, plain text, audio and video open in a new tab; web pages (HTML), SVG and XML files are always downloaded instead, because they can contain code that would otherwise run inside FieldClass. Search by title, topic, notes or tags; filter by course, topic and type; view by course and topic or as one list. Saved exam papers and student quizzes appear automatically as question papers. Each topic in the syllabus links to its resources.</p>
 <div class="ugnote"><b>Attached files and backups.</b> <i>Download backup</i> includes attached files. Automatic folder backups write them once to a separate file, <code>fieldclass_attachments.json</code>, in the backup folder; restore that file (Settings &amp; Backup → Restore) to bring the attachments back on another computer.</div>

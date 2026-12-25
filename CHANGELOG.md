@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.84 — 2026-12-25
+**A better blackboard: pointer with a trail, spotlight, easy zoom and neat lines.** No statistical result changes.
+
+**For users** (Teaching Studio → Blackboard)
+- **Pointer with a trail** that goes away by itself. Press while you move and it stays about two seconds, to underline or circle something. Four colours.
+- **Spotlight:** the page is dark except round the pointer, in four sizes.
+- **Zoom bar:** larger, smaller, whole page; **enlarge a part** by drawing a box round it; **page as wide as the screen** for PDF pages; and a hand to move the page. The space bar, Page Down and the arrows work too.
+- **Neat lines:** hold the pen still at the end of a line or a circle and it becomes straight or round. Letters are not changed.
+- **More room:** H hides or shows the tools and F switches full screen on or off; both have a button too. **?** shows all keyboard shortcuts.
+- **Sharper PDF pages** when you enlarge them (for PDF files that you open from now on).
+
+**For developers**
+- `bdTrail` and `bdNeat` in `src/js/teaching/engine/1186-blackboard.js`; four more tests in `tests/features/blackboard.spec.mjs`.
+
 ## 1.83 — 2026-12-25
 **An easy start for teachers, researchers and students, and a form for your opinion.** No statistical result changes.
 

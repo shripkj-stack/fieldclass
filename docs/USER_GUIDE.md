@@ -765,18 +765,30 @@ Diagrams are listed in the resource library as *Infographic* under their course 
 
 Teaching Studio → **🖍 Blackboard** (the button at the top, or Create → Blackboard) opens a board over the whole screen. It is made for a classroom touch screen, a pen tablet and online classes, and works with a mouse too. Everything is saved while you write. Close the board with **✕** and open it again next week.
 
-- **Write:** pen, highlighter, eight chalk colours and any other colour, four thicknesses. A pen that measures pressure gives thicker and thinner lines. **Two fingers** zoom and move the page. When you use a pen, your hand on the screen does not write; *More → Fingers write too* changes this.
+- **Write:** pen, highlighter, eight chalk colours and any other colour, four thicknesses. A pen that measures pressure gives thicker and thinner lines. When you use a pen, your hand on the screen does not write; *More → Fingers write too* changes this.
 - **Graph lines:** a new board has the lines of graph paper. Under the board button you can choose lines, squares, dots, axes or a plain board, and the colour: green, black, blue, whiteboard or cream. The chalk colours change with the board, so your writing stays readable.
 - **Shapes:** line, arrow, double arrow, rectangle, circle, triangle, axes of a graph and table; filled or dashed. **Snap to the lines** makes corners meet the graph paper. Hold Shift for level lines, squares and circles.
 - **Text:** tap and type. `H~2~O` gives H₂O and `x^2^` gives x². Tap the text again with the text tool to change it.
 - **Eraser:** rubs out like a duster, or takes whole lines (tap the eraser again to choose, also its size). It does not touch pictures.
 - **Select:** tap a thing, or draw a box around several; then move, resize, recolour, copy or delete.
-- **Pointer** (a red dot) and **curtain** (*More → Curtain*), which you pull down to show the page little by little.
+- **Pointer:** a **trail** that follows your movement and goes away by itself, a **dot**, or a **spotlight** that darkens the rest of the page. Press while you move and the trail stays about two seconds: underline or circle something, and nothing has to be rubbed out. Tap the pointer again to choose the kind and its colour.
+- **Curtain** (*More → Curtain*): pull it down to show the page little by little.
+- **Neat lines:** hold the pen still for a moment at the end of a line or a circle, and it becomes straight or round. Letters are not changed. You can switch this off under *More*.
 - **Pages:** ‹ and › turn the page, **＋** adds one, and the page number opens all pages, where you copy, move or delete them.
 - **Reset** clears this page or resets the whole board. Both can be taken back with **Undo**.
 - **Clock and timer** are in the tools; a running timer is shown on the board.
+- **More room:** press **H** to hide or show the tools and **F** for full screen on or off, or use the two buttons at the end of the zoom bar. While the tools are hidden, a small button at the lower right brings them back.
 
 **Write on your pictures and PDF files.** *＋ Write on a PDF or pictures* on the Blackboard page, or the picture button on the board, opens each picture or PDF page as a page to write on: a figure, a photograph, a question paper or your lecture slides. You can also put a picture, one of the drawings without labels (cell, heart, flower…) or one of your own diagrams on the page and label it with the class. Paste with Ctrl+V or drop files on the board.
+
+**Zoom.** The bar at the lower right shows the zoom. **−** and **＋** change it, and a click on the number shows the whole page again.
+
+- **Enlarge a part:** tap the magnifying glass and draw a box round the part that the class must see.
+- **Page as wide as the screen:** for a PDF or picture in portrait form. The next pages open the same way, and Page Down goes through the page and then to the next one.
+- **Move the page:** tap the four arrows and drag, or hold the space bar while you drag.
+- **On a touch screen** use two fingers. **With a mouse** turn the wheel; when the page is enlarged, the wheel moves it, and Ctrl + wheel zooms.
+
+Zooming changes only what you see. The PDF always holds the whole page.
 
 **Save as PDF.** The **PDF** button saves all pages or only this one; on white paper with dark lines to save ink, and with or without the graph lines. A page with your picture or PDF keeps the size of the original. *More → Save this page as a picture* gives a PNG file.
 
@@ -784,7 +796,7 @@ Teaching Studio → **🖍 Blackboard** (the button at the top, or Create → Bl
 
 **Online classes.** *More → Window to share in an online class* opens a second window with the board only. Share that window in Google Meet, Zoom or Teams: your students see the writing, and your tools stay out of sight.
 
-Keys: P pen, M highlighter, E eraser, S shapes, T text, V select, L pointer, 1–8 colours, N new page, arrows to turn the page, G all pages, H hide the tools, + − 0 zoom, Ctrl+Z undo, Ctrl+Y redo.
+Keys: P pen, M highlighter, E eraser, S shapes, T text, V select, L pointer, Z enlarge a part, space bar + drag to move, 1–8 colours, N new page, arrows to turn the page, G all pages, H hide or show the tools, F full screen, + − 0 zoom, Ctrl+Z undo, Ctrl+Y redo, **?** a list of all keys.
 
 ### Resource library
 
