@@ -301,6 +301,9 @@ ${BIO_TABS.map(([k,l])=>`<tr><td style="white-space:normal">${l} ✓</td><td sty
 <li><b>▶ Present</b> shows the slides full screen on this screen.</li>
 <li><b>🖥 Presenter view</b> is for a computer with a projector. Your screen shows the slide, the next slide, your notes, the clock and a timer (type the planned minutes to see the time left). A second window shows only the slide: move it to the projector and click its yellow button for full screen. If it does not open, allow pop-up windows for FieldClass in your browser.</li>
 <li><b>Show points one by one</b> (under the slide) hides the points, or the rows of a table, until you go on. <b>Hide while presenting</b> skips a slide.</li>
+<li><b>Pointer:</b> a trail that goes away by itself, a dot, or a spotlight, in four colours. Click the pointer button to choose. Press while you move and the trail stays about two seconds.</li>
+<li><b>Zoom:</b> click the magnifying glass and draw a box round the part that the class must see, or use <b>+</b> and <b>−</b>. Drag the slide to move it, and press <b>0</b> for the whole slide. On a touch screen use two fingers. The projector window shows the same part. The next slide is shown whole again.</li>
+<li><b>Pen:</b> hold it still at the end of a line or a circle and it becomes straight or round. The eraser takes whole lines. The drawings are not saved when you end; for writing that you want to keep, use the blackboard, where you can also open your slides as PDF.</li>
 </ul>
 <table>
 <thead>
@@ -319,8 +322,20 @@ ${BIO_TABS.map(([k,l])=>`<tr><td style="white-space:normal">${l} ✓</td><td sty
 <td>Go to that slide; show all slides</td>
 </tr>
 <tr>
-<td>P, M, L</td>
-<td>Pen, highlighter, pointer</td>
+<td>P, M, E, L</td>
+<td>Pen, highlighter, eraser, pointer</td>
+</tr>
+<tr>
+<td>+ − 0, A</td>
+<td>Larger, smaller, whole slide; enlarge a part</td>
+</tr>
+<tr>
+<td>H, F</td>
+<td>Hide or show the tools; full screen on or off (in the full-screen show)</td>
+</tr>
+<tr>
+<td>?</td>
+<td>A list of all keys</td>
 </tr>
 <tr>
 <td>Z, C</td>
@@ -336,7 +351,7 @@ ${BIO_TABS.map(([k,l])=>`<tr><td style="white-space:normal">${l} ✓</td><td sty
 </tr>
 <tr>
 <td>Esc</td>
-<td>Puts the pen away, then ends</td>
+<td>Puts the pen away, shows the whole slide, then ends</td>
 </tr>
 </tbody>
 </table>
@@ -449,7 +464,7 @@ ${BIO_TABS.map(([k,l])=>`<tr><td style="white-space:normal">${l} ✓</td><td sty
 <p><b>Save as PDF.</b> The <b>PDF</b> button saves all pages or only this one; on white paper with dark lines to save ink, and with or without the graph lines. A page with your picture or PDF keeps the size of the original. <i>More → Save this page as a picture</i> gives a PNG file.</p>
 <p><b>A folder on this computer.</b> <i>📁 Also save boards in a folder on this computer…</i> (Chrome and Edge on a computer) lets you choose a folder. Each board that you changed is then saved there as PDF when you close it. Your original files are never changed. The board itself, with everything still changeable, is kept in this browser and in your full backups; <i>Export teaching data</i> does not hold boards.</p>
 <p><b>Online classes.</b> <i>More → Window to share in an online class</i> opens a second window with the board only. Share that window in Google Meet, Zoom or Teams: your students see the writing, and your tools stay out of sight.</p>
-<p>Keys: P pen, M highlighter, E eraser, S shapes, T text, V select, L pointer, Z enlarge a part, space bar + drag to move, 1–8 colours, N new page, arrows to turn the page, G all pages, H hide or show the tools, F full screen, + − 0 zoom, Ctrl+Z undo, Ctrl+Y redo, <b>?</b> a list of all keys.</p>
+<p>Keys: P pen, M highlighter, E eraser, S shapes, T text, V select, L pointer, Z or A enlarge a part, space bar + drag to move, 1–8 colours, N new page, arrows to turn the page, G all pages, H hide or show the tools, F full screen, + − 0 zoom, Ctrl+Z undo, Ctrl+Y redo, <b>?</b> a list of all keys.</p>
 <h3>Resource library</h3>
 <p>Study materials, presentations, infographics, question papers, videos, websites, practical manuals, reference documents and worksheets — <b>each linked to its course and to one or more topics</b> (or to the whole course). A resource can be a <b>web link</b>, a <b>file attached</b> to FieldClass (up to 10 MB; kept in this browser and included in backup files), or the <b>location</b> of a file on your computer or a drive. PDFs, pictures, plain text, audio and video open in a new tab; web pages (HTML), SVG and XML files are always downloaded instead, because they can contain code that would otherwise run inside FieldClass. Search by title, topic, notes or tags; filter by course, topic and type; view by course and topic or as one list. Saved exam papers and student quizzes appear automatically as question papers. Each topic in the syllabus links to its resources.</p>
 <div class="ugnote"><b>Attached files and backups.</b> <i>Download backup</i> includes attached files. Automatic folder backups write them once to a separate file, <code>fieldclass_attachments.json</code>, in the backup folder; restore that file (Settings &amp; Backup → Restore) to bring the attachments back on another computer.</div>

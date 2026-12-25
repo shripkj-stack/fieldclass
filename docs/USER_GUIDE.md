@@ -699,16 +699,22 @@ Imported slides, and slides with the layout **Free slide**, can be changed on th
 - **▶ Present** shows the slides full screen on this screen.
 - **🖥 Presenter view** is for a computer with a projector. Your screen shows the slide, the next slide, your notes, the clock and a timer (type the planned minutes to see the time left). A second window shows only the slide: move it to the projector and click its yellow button for full screen. If it does not open, allow pop-up windows for FieldClass in your browser.
 - **Show points one by one** (under the slide) hides the points, or the rows of a table, until you go on. **Hide while presenting** skips a slide.
+- **Pointer:** a trail that goes away by itself, a dot, or a spotlight, in four colours. Click the pointer button to choose. Press while you move and the trail stays about two seconds.
+- **Zoom:** click the magnifying glass and draw a box round the part that the class must see, or use **+** and **−**. Drag the slide to move it, and press **0** for the whole slide. On a touch screen use two fingers. The projector window shows the same part. The next slide is shown whole again.
+- **Pen:** hold it still at the end of a line or a circle and it becomes straight or round. The eraser takes whole lines. The drawings are not saved when you end; for writing that you want to keep, use the blackboard, where you can also open your slides as PDF.
 
 | Key | What it does |
 |---|---|
 | → Space, ← | Next, back |
 | Number and Enter; G | Go to that slide; show all slides |
-| P, M, L | Pen, highlighter, pointer |
+| P, M, E, L | Pen, highlighter, eraser, pointer |
+| + − 0, A | Larger, smaller, whole slide; enlarge a part |
+| H, F | Hide or show the tools; full screen on or off (in the full-screen show) |
+| ? | A list of all keys |
 | Z, C | Remove the last line, clear the drawing |
 | W, B | White page to write on, black screen |
 | N | Speaker notes (in the full-screen show) |
-| Esc | Puts the pen away, then ends |
+| Esc | Puts the pen away, shows the whole slide, then ends |
 
 Drawings last until you end the show; they are not saved on the slides.
 
@@ -796,7 +802,7 @@ Zooming changes only what you see. The PDF always holds the whole page.
 
 **Online classes.** *More → Window to share in an online class* opens a second window with the board only. Share that window in Google Meet, Zoom or Teams: your students see the writing, and your tools stay out of sight.
 
-Keys: P pen, M highlighter, E eraser, S shapes, T text, V select, L pointer, Z enlarge a part, space bar + drag to move, 1–8 colours, N new page, arrows to turn the page, G all pages, H hide or show the tools, F full screen, + − 0 zoom, Ctrl+Z undo, Ctrl+Y redo, **?** a list of all keys.
+Keys: P pen, M highlighter, E eraser, S shapes, T text, V select, L pointer, Z or A enlarge a part, space bar + drag to move, 1–8 colours, N new page, arrows to turn the page, G all pages, H hide or show the tools, F full screen, + − 0 zoom, Ctrl+Z undo, Ctrl+Y redo, **?** a list of all keys.
 
 ### Resource library
 

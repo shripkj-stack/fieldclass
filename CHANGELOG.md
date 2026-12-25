@@ -1,7 +1,7 @@
 # Changelog
 
 ## 1.84 — 2026-12-25
-**A better blackboard: pointer with a trail, spotlight, easy zoom and neat lines.** No statistical result changes.
+**Pointer with a trail, spotlight, easy zoom and neat lines, on the blackboard and on your slides.** No statistical result changes.
 
 **For users** (Teaching Studio → Blackboard)
 - **Pointer with a trail** that goes away by itself. Press while you move and it stays about two seconds, to underline or circle something. Four colours.
@@ -11,8 +11,13 @@
 - **More room:** H hides or shows the tools and F switches full screen on or off; both have a button too. **?** shows all keyboard shortcuts.
 - **Sharper PDF pages** when you enlarge them (for PDF files that you open from now on).
 
+**For users** (Teaching Studio → Presentations, while presenting)
+- The same **pointer** (trail, dot, spotlight, four colours), also in the projector window.
+- **Zoom:** enlarge a part of a slide by drawing a box round it, with + and −, with two fingers or Ctrl + wheel; drag the slide to move it.
+- **Eraser** and **neat lines** for the pen; **H** hides the tools, **F** switches full screen, **?** shows all keys.
+
 **For developers**
-- `bdTrail` and `bdNeat` in `src/js/teaching/engine/1186-blackboard.js`; four more tests in `tests/features/blackboard.spec.mjs`.
+- `bdTrail` and `bdNeat` in `src/js/teaching/engine/1186-blackboard.js`; four more tests in `tests/features/blackboard.spec.mjs` and one file `tests/features/present-tools.spec.mjs`.
 
 ## 1.83 — 2026-12-25
 **An easy start for teachers, researchers and students, and a form for your opinion.** No statistical result changes.
