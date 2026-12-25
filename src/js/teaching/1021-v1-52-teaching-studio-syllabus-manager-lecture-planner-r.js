@@ -408,7 +408,7 @@ function t152DeleteRes(id){const m=tById(state.teachingMaterials,id);if(!m)retur
 async function t152FilePut(fid,f){const buf=await f.arrayBuffer();await idbPut('fcfile:'+fid,{name:f.name,type:f.type||'application/octet-stream',size:f.size,data:buf,saved:Date.now()})}
 async function t152FileGet(fid){try{return await idbGet('fcfile:'+fid)}catch(e){return null}}
 function t152FileDel(fid){/* kept until no resource (or trashed resource) refers to it; see t152FileSweep */setTimeout(t152FileSweep,1500)}
-function t152FileRefs(){const ids=new Set();state.teachingMaterials.forEach(m=>{if(m.fileId)ids.add(m.fileId)});(state.trash||[]).forEach(t=>(t.items||[]).forEach(it=>{if(it.obj&&it.obj.fileId)ids.add(it.obj.fileId)}));fcStep('t153FileRefs',ids);fcStep('grFileRefs',ids);return ids}
+function t152FileRefs(){const ids=new Set();state.teachingMaterials.forEach(m=>{if(m.fileId)ids.add(m.fileId)});(state.trash||[]).forEach(t=>(t.items||[]).forEach(it=>{if(it.obj&&it.obj.fileId)ids.add(it.obj.fileId)}));fcStep('t153FileRefs',ids);fcStep('grFileRefs',ids);fcStep('bdFileRefs',ids);return ids}
 async function t152FileKeys(){if(!idbDB)return [];return new Promise(res=>{try{const r=idbDB.transaction(IDB_STORE,'readonly').objectStore(IDB_STORE).getAllKeys();r.onsuccess=()=>res((r.result||[]).filter(k=>/^fcfile:/.test(String(k))));r.onerror=()=>res([])}catch(e){res([])}})}
 
 async function t152FilesExport(){const out={};for(const fid of t152FileRefs()){const f=await t152FileGet(fid);if(f)out[fid]={name:f.name,type:f.type,size:f.size,data:t152B64(f.data)}}return out}

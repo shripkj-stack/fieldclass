@@ -288,4 +288,10 @@ src/js/teaching/1180-slide-editing.js
 src/js/teaching/1181-slide-design.js
 src/js/teaching/engine/1185-diagram-tools.js
 src/js/teaching/1185-diagram-studio.js
+src/js/platform/engine/1187-timer.js
+src/js/platform/1187-clock-timer.js
+src/js/teaching/engine/1186-blackboard.js
+src/js/teaching/1186-blackboard.js
+src/js/platform/engine/1188-app-update.js
+src/js/platform/1188-app-update.js
 src/page/19.html

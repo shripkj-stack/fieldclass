@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.81)
+# FieldClass: Biology Research & Teaching — User guide (version 1.82)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -69,8 +69,13 @@ The sidebar on the left opens each module, grouped in the order of a study, each
 | Biology Toolkit | Diversity, rarefaction (iNEXT), multivariate community analysis, population and field methods, lab calculators |
 | Document Studio | Private PDF tools: merge, split, compress, convert, OCR |
 | Statistical Validation | Re-run the comparison of FieldClass’s calculations with R |
-| Settings & Backup | Backups, storage, offline use, component updates |
+| Update & install | New versions, desktop shortcut, offline use, component updates |
+| Settings & Backup | Backups, storage, appearance, profile |
 
+
+### Clock and timer
+
+The bar at the top shows the time on every page. Click it for a **timer** (1 to 60 minutes, or your own number up to 600) or a **stopwatch**. The time that is left stays in the bar while you work on other pages, and also after you load the file again. At the end the timer blinks and gives a sound, which you can switch off. The same timer is shown on the blackboard.
 
 ### Try the sample workspace
 
@@ -100,9 +105,9 @@ The 🌙 button in the top bar switches to dark mode; **Settings → Appearance*
 
 ### Privacy 
 
-All calculations, documents and data stay on your computer. FieldClass never uploads anything. The only optional internet actions are ones you start yourself: downloading the OCR engine once (Document Studio), checking for component updates (Settings), and copying a prompt to an AI assistant of your choice when creating questions, tidying an imported syllabus, drafting lecture objectives, or writing study materials and slides (Teaching Studio) — in that case you decide what to paste. 
+All calculations, documents and data stay on your computer. FieldClass never uploads anything. The only optional internet actions are ones you start yourself: downloading the OCR engine once (Document Studio), checking for a new version of FieldClass or its components (Update & install), and copying a prompt to an AI assistant of your choice when creating questions, tidying an imported syllabus, drafting lecture objectives, or writing study materials and slides (Teaching Studio) — in that case you decide what to paste. 
 
-This is enforced by the browser, not only by how FieldClass is written: the file carries a **Content Security Policy** that lets the page connect to nothing except the npm registry used for the optional engine downloads and updates. Pictures, forms and data cannot be sent anywhere else, even by a damaged or tampered page. Student quizzes return their results only as a code the student gives you.
+This is enforced by the browser, not only by how FieldClass is written: the file carries a **Content Security Policy** that lets the page connect to nothing except the npm registry, used for the optional engine downloads and updates, and the FieldClass releases on GitHub, used for new versions. Pictures, forms and data cannot be sent anywhere else, even by a damaged or tampered page. Student quizzes return their results only as a code the student gives you.
 
 ### Removing your data
 
@@ -118,7 +123,17 @@ FieldClass is normally opened from the file on your computer. If someone puts it
 
 ### Updating to a new version 
 
-Download the new `fieldclass.html` and replace the old file *in the same place* with the same name. Your workspace stays. If the name or folder changes, restore a backup. 
+FieldClass is improved all the time, so look for a new version now and then. Open **Update & install** in the side menu, under System:
+
+1. Click **Check for a new version**. If there is one, you see what is new.
+2. Click **Download backup**, to be safe.
+3. Click **Download**. FieldClass fetches the new version and checks that it is the released file, unchanged. If the check fails, the file is thrown away.
+4. Click **Save over my file…**, choose the `fieldclass.html` that you use now (its folder is shown on the page) and answer **Yes** when it asks to replace it.
+5. Click **Load version …**. Your work stays where it is.
+
+Step 4 needs Chrome or Edge on a computer. In Firefox and on a phone the file goes to Downloads; move it to the folder of the old file with the same name. If the file that you open is still the old one, the page tells you so and shows where that file is.
+
+FieldClass looks for new versions only when you click. Tick **Look for a new version once a week** to have it done by itself; the side menu then shows **New**. You can always download the file yourself from the [latest release](https://github.com/shripkj-stack/fieldclass/releases/latest) and replace the old file *in the same place* with the same name. If the name or folder changes, restore a backup.
 
 ### Pasting from Excel
 
@@ -140,7 +155,7 @@ The line under each box says what was read, for example “Read: 21 rows and 5 c
 
 ### On Windows: a shortcut on the desktop
 
-FieldClass does not need to be installed. If you want it on the desktop and in the Start menu, in a window of its own, open **Settings & Backup → Install & offline use** and click **Create desktop app shortcut…**. Then:
+FieldClass does not need to be installed. If you want it on the desktop and in the Start menu, in a window of its own, open **Update & install → Install & offline use** and click **Create desktop app shortcut…**. Then:
 
 1. Open your **Downloads** folder and find **Create FieldClass shortcut.cmd**.
 2. Right-click it, choose **Properties**, tick **Unblock** at the bottom and click **OK**. Without this step Windows may say “These files can’t be opened”, because it blocks scripts that were downloaded.
@@ -148,11 +163,11 @@ FieldClass does not need to be installed. If you want it on the desktop and in t
 4. Open **FieldClass** from the desktop or the Start menu. 
 5. To have it on the taskbar, close it, type **FieldClass** in the Start menu, right-click the result and choose **Pin to taskbar**. Do not pin it while it is open, because the taskbar then shows the logo of the browser.
 
-If Windows still blocks the file, the same box in Settings shows how to make the shortcut by hand, with the line to paste. The shortcut always opens the same file. A copy of FieldClass in another folder opens in an ordinary browser tab and has its own saved work, so keep one `fieldclass.html` and save each new version over it with the same name.
+If Windows still blocks the file, the same box shows how to make the shortcut by hand, with the line to paste. The shortcut always opens the same file. A copy of FieldClass in another folder opens in an ordinary browser tab and has its own saved work, so keep one `fieldclass.html` and save each new version over it with the same name.
 
 ### On a phone 
 
-Download the file to the phone and open it from the Files app in Chrome. For a phone or tablet installation from a web address, see **Settings & Backup → Install & offline use**.
+Download the file to the phone and open it from the Files app in Chrome. For a phone or tablet installation from a web address, see **Update & install → Install & offline use**.
 
 The menu opens from the ☰ button at the top left, so the page has the whole width of the screen. When you press a Run button, the page moves to the result. Swipe a wide chart or table sideways to see all of it.
 
@@ -575,7 +590,7 @@ Write the text parts on the same page, and save the manuscript as Word or Markdo
 
 *Syllabus manager, lecture planner, study materials, presentations, diagrams and infographics, resource library, schedule, question bank, exam papers and student quizzes.* 
 
-The Teaching Studio has four sections: **Overview** (next classes, deadlines, syllabus progress and the question bank at a glance), **Plan** (Syllabus, Lecture planner, Schedule & assignments), **Create** (Study materials, Presentations, Diagrams & infographics, Resource library) and **Assess** (Question bank, Question coverage, Exam builder, Saved papers, Student quizzes). Each section remembers the page you last opened in it.
+The Teaching Studio has four sections: **Overview** (next classes, deadlines, syllabus progress and the question bank at a glance), **Plan** (Syllabus, Lecture planner, Schedule & assignments), **Create** (Study materials, Presentations, Diagrams & infographics, Blackboard, Resource library) and **Assess** (Question bank, Question coverage, Exam builder, Saved papers, Student quizzes). Each section remembers the page you last opened in it.
 
 ### Syllabus manager
 
@@ -727,6 +742,31 @@ Choose **One after another** to let the parts appear in their order: a pedigree 
 **PNG at 300 dpi** (for print, Word or a slide), **PDF** at the page size, and **SVG**. An SVG saved by FieldClass can be opened again with **📂 Open an SVG file** and changed in every part, so you can send a diagram to a colleague. An SVG from another program opens as one picture that you can crop and label. Page sizes: slide (16 : 9), A4 portrait or landscape, A3 poster and square.
 
 Diagrams are listed in the resource library as *Infographic* under their course and topics, each syllabus topic links to them, pictures used in them are included in backups, and *Export teaching data* includes them.
+
+### Blackboard
+
+Teaching Studio → **🖍 Blackboard** (the button at the top, or Create → Blackboard) opens a board over the whole screen. It is made for a classroom touch screen, a pen tablet and online classes, and works with a mouse too. Everything is saved while you write. Close the board with **✕** and open it again next week.
+
+- **Write:** pen, highlighter, eight chalk colours and any other colour, four thicknesses. A pen that measures pressure gives thicker and thinner lines. **Two fingers** zoom and move the page. When you use a pen, your hand on the screen does not write; *More → Fingers write too* changes this.
+- **Graph lines:** a new board has the lines of graph paper. Under the board button you can choose lines, squares, dots, axes or a plain board, and the colour: green, black, blue, whiteboard or cream. The chalk colours change with the board, so your writing stays readable.
+- **Shapes:** line, arrow, double arrow, rectangle, circle, triangle, axes of a graph and table; filled or dashed. **Snap to the lines** makes corners meet the graph paper. Hold Shift for level lines, squares and circles.
+- **Text:** tap and type. `H~2~O` gives H₂O and `x^2^` gives x². Tap the text again with the text tool to change it.
+- **Eraser:** rubs out like a duster, or takes whole lines (tap the eraser again to choose, also its size). It does not touch pictures.
+- **Select:** tap a thing, or draw a box around several; then move, resize, recolour, copy or delete.
+- **Pointer** (a red dot) and **curtain** (*More → Curtain*), which you pull down to show the page little by little.
+- **Pages:** ‹ and › turn the page, **＋** adds one, and the page number opens all pages, where you copy, move or delete them.
+- **Reset** clears this page or resets the whole board. Both can be taken back with **Undo**.
+- **Clock and timer** are in the tools; a running timer is shown on the board.
+
+**Write on your pictures and PDF files.** *＋ Write on a PDF or pictures* on the Blackboard page, or the picture button on the board, opens each picture or PDF page as a page to write on: a figure, a photograph, a question paper or your lecture slides. You can also put a picture, one of the drawings without labels (cell, heart, flower…) or one of your own diagrams on the page and label it with the class. Paste with Ctrl+V or drop files on the board.
+
+**Save as PDF.** The **PDF** button saves all pages or only this one; on white paper with dark lines to save ink, and with or without the graph lines. A page with your picture or PDF keeps the size of the original. *More → Save this page as a picture* gives a PNG file.
+
+**A folder on this computer.** *📁 Also save boards in a folder on this computer…* (Chrome and Edge on a computer) lets you choose a folder. Each board that you changed is then saved there as PDF when you close it. Your original files are never changed. The board itself, with everything still changeable, is kept in this browser and in your full backups; *Export teaching data* does not hold boards.
+
+**Online classes.** *More → Window to share in an online class* opens a second window with the board only. Share that window in Google Meet, Zoom or Teams: your students see the writing, and your tools stay out of sight.
+
+Keys: P pen, M highlighter, E eraser, S shapes, T text, V select, L pointer, 1–8 colours, N new page, arrows to turn the page, G all pages, H hide the tools, + − 0 zoom, Ctrl+Z undo, Ctrl+Y redo.
 
 ### Resource library
 

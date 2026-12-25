@@ -1,7 +1,7 @@
 /*fc-engine:begin*/
 /* Computation from 003-teaching-studio-v1-2.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== Teaching Studio v1.2 ===================== */
-const TEACH_TABS=[['overview','Overview','📋'],['courses','Syllabus','🎓'],['planner','Lecture planner','🗓'],['studymat','Study materials','📝'],['decks','Presentations','🖥'],['graphics','Diagrams & infographics','🖼'],['materials','Resource library','📚'],['coverage','Question coverage','🧭'],['schedule','Schedule & assignments','🗓'],['questions','Question bank','❓'],['exam','Exam builder','📝'],['papers','Saved papers','🗂'],['quizzes','Student quizzes','📱']];
+const TEACH_TABS=[['overview','Overview','📋'],['courses','Syllabus','🎓'],['planner','Lecture planner','🗓'],['studymat','Study materials','📝'],['decks','Presentations','🖥'],['graphics','Diagrams & infographics','🖼'],['boards','Blackboard','🖍'],['materials','Resource library','📚'],['coverage','Question coverage','🧭'],['schedule','Schedule & assignments','🗓'],['questions','Question bank','❓'],['exam','Exam builder','📝'],['papers','Saved papers','🗂'],['quizzes','Student quizzes','📱']];
 const Q_TYPES=['MCQ','True/False','Fill in the blank','Short answer','Long answer','Diagram','Practical','Case-based'];
 const Q_DIFFS=['Easy','Moderate','Difficult'];
 const Q_BLOOM=['Remember','Understand','Apply','Analyse','Evaluate','Create'];

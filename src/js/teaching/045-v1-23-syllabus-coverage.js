@@ -75,6 +75,7 @@ function wsSources(){const S=state,lit=id=>S.literature.find(x=>String(x.id)===S
  (S.quizzes||[]).forEach(r=>add('quiz',r,r.title,[r.course,(r.questions||r.items||[]).length?(r.questions||r.items).length+' questions':''].filter(Boolean).join(' · '),()=>wsTeach('quizzes',()=>quizResultsView(r.id))));
  (S.quizResults||[]).forEach(r=>{const z=(S.quizzes||[]).find(x=>x.id===r.quizId);add('result',r,[r.name,r.roll&&`(${r.roll})`].filter(Boolean).join(' ')||'Student',[z&&z.title,r.pct!=null&&Math.round(r.pct)+'%'].filter(Boolean).join(' · '),()=>wsTeach('quizzes',()=>{if(z)quizResultsView(z.id);wsFlash(r.name||r.roll)}))});
  S.tasks.forEach(r=>add('task',r,r.title,[r.done?'done':'open',r.due&&'due '+r.due,r.area].filter(Boolean).join(' · '),()=>{go('home');taskEdit(r.id)}));
+ (S.boards||[]).forEach(r=>add('tool',{kw:'blackboard '+String(r.title||'')},r.title||'Blackboard','Blackboard',()=>bdOpen(r.id)));add('tool',{kw:'blackboard whiteboard board work write draw chalk pen touch screen online class'},'Blackboard: new board','Teaching Studio',()=>bdStart());add('tool',{kw:'clock timer stopwatch countdown alarm time'},'Clock and timer','Top banner',()=>setTimeout(()=>ftPanel(),0));
  WS_TOOLS.forEach(([p,label,kw])=>add('tool',{kw},label,pages[p]||'',()=>go(p)));
  return out}
 let WS_CACHE={at:-1,list:null};

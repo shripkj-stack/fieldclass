@@ -1,0 +1,102 @@
+// v1.82: the blackboard (drawing, pages, undo, saving, PDF, files from outside) and the clock with timer in the top banner.
+import { test, expect, answer, axe } from './_app.mjs';
+import fs from 'node:fs';
+const PNG = 'iVBORw0KGgoAAAANSUhEUgAAACgAAAAeCAIAAADRv8uKAAAALElEQVR4nO3NMQ0AAAgDsMlBBP6DLGTA0aR/M10nIhaLxWKxWCwWi8Xiv/ECXGd+jLiIbqkAAAAASUVORK5CYII=';
+const start = async p => { await p.evaluate(() => { go('teaching'); teachSetTab('boards'); }); await p.getByRole('button', { name: 'New blackboard' }).first().click(); await expect(p.locator('.bd')).toBeVisible(); await p.waitForTimeout(150); };
+const at = (p, x, y) => p.evaluate(([x, y]) => { const r = BD.cv[2].getBoundingClientRect(); return [r.left + (x - BD.v.x) * BD.k * BD.v.z, r.top + (y - BD.v.y) * BD.k * BD.v.z]; }, [x, y]);
+const drag = async (p, ...L) => { await p.mouse.move(...await at(p, ...L[0])); await p.mouse.down(); for (const q of L.slice(1)) await p.mouse.move(...await at(p, ...q), { steps: 6 }); await p.mouse.up(); };
+const items = p => p.evaluate(() => bdP().it.map(i => i.k + (i.s && i.k === 'shape' ? ':' + i.s : '')));
+const ptr = (p, type, id, kind, x, y, o = {}) => p.evaluate(([type, id, kind, x, y, o]) => BD.cv[2].dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: kind, clientX: x, clientY: y, button: type === 'pointermove' ? -1 : 0, buttons: 1, bubbles: true, cancelable: true, ...o })), [type, id, kind, x, y, o]);
+
+test('write, rub out, shapes, text, undo and redo', async ({ app }) => {
+  const { page } = app; await start(page);
+  await drag(page, [100, 200], [700, 200]); expect(await items(page)).toEqual(['pen']);
+  await page.keyboard.press('e'); await drag(page, [400, 100], [400, 300]); expect(await items(page)).toEqual(['pen', 'pen']);
+  await page.keyboard.press('Control+z'); expect(await items(page)).toEqual(['pen']); await page.keyboard.press('Control+y'); expect(await items(page)).toEqual(['pen', 'pen']);
+  await page.locator('[data-t=shape]').click(); await page.locator('[data-a="sh:axes"]').click(); await drag(page, [100, 800], [500, 500]);
+  expect(await page.evaluate(() => { const a = bdP().it.at(-1); return [a.y1 < a.y2, a.x1 < a.x2]; })).toEqual([true, true]);
+  await page.keyboard.press('t'); await page.mouse.click(...await at(page, 900, 200)); await page.keyboard.type('H~2~O, then 3 e'); await page.keyboard.press('Control+Enter');
+  expect(await page.evaluate(() => [bdP().it.at(-1).t, bdP().it.at(-1).w > 100, BD.tool, BD.ov.className])).toEqual(['H~2~O, then 3 e', true, 'text', 'bd']);
+  // text is changed again with a click; an emptied text is removed
+  await page.mouse.click(...await at(page, 930, 205)); await expect(page.locator('.bdtext')).toHaveValue('H~2~O, then 3 e'); await page.locator('.bdtext').fill(''); await page.keyboard.press('Escape'); expect((await items(page)).includes('text')).toBe(false);
+  // select, move, copy, colour, delete
+  await page.keyboard.press('v'); await page.keyboard.press('Control+a'); expect(await page.evaluate(() => BD.sel.length)).toBe(3); const x0 = await page.evaluate(() => bdUnion(BD.sel).x);
+  await drag(page, [300, 600], [360, 600]); expect(Math.abs(await page.evaluate(() => bdUnion(BD.sel).x) - x0 - 60)).toBeLessThan(3);
+  await page.getByRole('button', { name: 'Copy', exact: true }).last().click(); expect((await items(page)).length).toBe(6); await page.keyboard.press('3'); expect(await page.evaluate(() => BD.sel.every(i => i.c === 2))).toBe(true); await page.keyboard.press('Delete'); expect((await items(page)).length).toBe(3);
+});
+
+test('pages, reset with undo, saving, closing and opening again', async ({ app }) => {
+  const { page } = app; await start(page); await drag(page, [100, 200], [600, 300]); await page.keyboard.press('n'); await drag(page, [100, 500], [600, 600]); await page.locator('.bdbar [data-a=add]').click(); await expect(page.locator('[data-no]')).toHaveText('3 / 3');
+  await page.keyboard.press('g'); await expect(page.locator('.bdone')).toHaveCount(3); await page.getByRole('button', { name: 'Delete page 3' }).click(); await expect(page.locator('.bdone')).toHaveCount(2); await page.getByRole('button', { name: 'Move page 2 forward' }).click();
+  expect(await page.evaluate(() => BD.pages.map(p => p.it[0].p[1] > 400))).toEqual([true, false]); await page.getByRole('button', { name: 'Page 2', exact: true }).click(); await expect(page.locator('[data-no]')).toHaveText('2 / 2');
+  await page.locator('[data-p=clear]').click(); await page.getByRole('button', { name: 'Reset the board (all pages)' }).click(); await answer(page, 'Reset'); await expect(page.locator('[data-no]')).toHaveText('1 / 1'); expect(await items(page)).toEqual([]);
+  await page.locator('[data-a=undo]').click(); await expect(page.locator('[data-no]')).toHaveText('2 / 2');
+  await page.locator('[data-a=close]').click(); await expect(page.locator('.bd')).toHaveCount(0); await expect(page.locator('.bdthumb img')).toHaveCount(1); await page.waitForTimeout(1200);
+  await page.reload(); await page.waitForFunction(() => storageReady === true); await page.evaluate(() => bdOpen(state.boards[0].id)); await expect(page.locator('.bd')).toBeVisible(); expect(await page.evaluate(() => BD.pages.map(p => p.it.length))).toEqual([1, 1]);
+  // a board that was only opened and closed is not changed; an empty new one is not kept
+  const u = await page.evaluate(() => state.boards[0].updated); await page.locator('[data-a=close]').click(); expect(await page.evaluate(() => state.boards[0].updated)).toBe(u); await start(page); await page.locator('[data-a=close]').click(); expect(await page.evaluate(() => state.boards.length)).toBe(1);
+  // delete and bring back; the clean-up of files keeps the writing
+  await page.evaluate(() => bdDelete(state.boards[0].id)); const id = await page.evaluate(() => { const s = t152FileRefs(); return [...s].some(x => /^b/.test(x)); }); expect(id).toBe(true);
+});
+
+test('PDF: all pages, white paper, empty pages left out, one page', async ({ app }) => {
+  const { page } = app; await start(page); await drag(page, [100, 200], [600, 300]); await page.keyboard.press('n'); await page.keyboard.press('n'); await drag(page, [100, 500], [600, 600]);
+  const pdf = async set => { await page.locator('.bdbar [data-a=pdf]').click(); await set(); const [d] = await Promise.all([page.waitForEvent('download'), page.locator('.tmodal-back [data-ok]').click()]); expect(d.suggestedFilename()).toMatch(/\.pdf$/); const b = fs.readFileSync(await d.path()); return page.evaluate(async a => { const { PDFLib } = await pdftLoad(), q = await PDFLib.PDFDocument.load(new Uint8Array(a)); return [q.getPageCount(), q.getPage(0).getWidth()]; }, [...b]); };
+  expect(await pdf(async () => {})).toEqual([2, 960]); expect(await pdf(async () => { await page.locator('#bp_e').uncheck(); await page.locator('#bp_w').check(); })).toEqual([3, 960]); expect(await pdf(async () => page.locator('[name=bp_p][value=one]').check())).toEqual([1, 960]);
+  expect(await page.evaluate(() => { const f = o => [...bdPicture(BD.pages[0], 160, o).getContext('2d').getImageData(2, 2, 1, 1).data.slice(0, 3)]; return [f({}).join() !== '255,255,255', f({ bg: 'white', nl: 1 }).join()]; })).toEqual([true, '255,255,255']);
+  // pages of a PDF become pages to write on
+  await page.evaluate(async () => { const b = await bdPdfBytes(BD.pages, {}); await bdAddPages([new File([b], 'x.pdf', { type: 'application/pdf' })]); }); await expect(page.locator('[data-no]')).toHaveText('4 / 6'); expect(await page.evaluate(() => !!bdP().im && BD_IM[bdP().im].naturalWidth > 1000)).toBe(true);
+});
+
+test('touch: a finger writes, two fingers zoom without a stray line, a pen shuts out the hand', async ({ app }) => {
+  const { page } = app; await start(page); const [x, y] = await at(page, 400, 400);
+  await ptr(page, 'pointerdown', 11, 'touch', x, y); await ptr(page, 'pointermove', 11, 'touch', x + 80, y + 10); await ptr(page, 'pointerup', 11, 'touch', x + 80, y + 10); expect(await items(page)).toEqual(['pen']);
+  await ptr(page, 'pointerdown', 12, 'touch', x, y); await ptr(page, 'pointermove', 12, 'touch', x + 6, y); await ptr(page, 'pointerdown', 13, 'touch', x + 100, y); await ptr(page, 'pointermove', 13, 'touch', x + 306, y); await ptr(page, 'pointerup', 13, 'touch', x + 306, y); await ptr(page, 'pointermove', 12, 'touch', x + 90, y + 50); await ptr(page, 'pointerup', 12, 'touch', x + 90, y + 50);
+  expect(await items(page)).toEqual(['pen']); expect(await page.evaluate(() => [BD.v.z > 2.5, BD.tp.size, BD.pinch])).toEqual([true, 0, null]); await page.keyboard.press('0'); expect(await page.evaluate(() => BD.v.z)).toBe(1);
+  await ptr(page, 'pointerdown', 21, 'pen', x, y + 60, { pressure: .3 }); await ptr(page, 'pointermove', 21, 'pen', x + 90, y + 60, { pressure: .9 }); await ptr(page, 'pointerup', 21, 'pen', x + 90, y + 60); expect(await page.evaluate(() => bdP().it[1].q.length === bdP().it[1].p.length / 2)).toBe(true);
+  await ptr(page, 'pointerdown', 22, 'touch', x, y + 90); await ptr(page, 'pointermove', 22, 'touch', x + 90, y + 90); await ptr(page, 'pointerup', 22, 'touch', x + 90, y + 90); expect((await items(page)).length).toBe(2);
+  await page.evaluate(() => { BD.finger = true; }); await ptr(page, 'pointerdown', 23, 'touch', x, y + 90); await ptr(page, 'pointermove', 23, 'touch', x + 90, y + 90); await ptr(page, 'pointerup', 23, 'touch', x + 90, y + 90); expect((await items(page)).length).toBe(3);
+});
+
+test('board colours change the chalk; pictures, drawings, curtain and the window for sharing', async ({ app }) => {
+  const { page } = app; await start(page); const c = () => page.evaluate(() => bdColour(0, bdP().bg)); const a = await c(); await page.locator('[data-p=board]').click(); await page.locator('[data-a="bg:white"]').click(); await page.locator('[data-a="pat:grid"]').click(); expect(await c()).not.toBe(a); expect(await page.evaluate(() => bdP().pat)).toBe('grid'); await page.keyboard.press('Escape');
+  await page.locator('[data-p=ins]').click(); await page.locator('.bdpop [data-f=pic]').setInputFiles({ name: 'a.png', mimeType: 'image/png', buffer: Buffer.from(PNG, 'base64') }); await expect.poll(() => items(page)).toEqual(['img']);
+  await page.locator('[data-p=ins]').click(); await page.locator('[data-a=diag]').click(); await page.locator('input[value="d:heart"]').check({ force: true }); await page.locator('.tmodal-back [data-ok]').click(); await expect.poll(() => items(page)).toEqual(['img', 'img']);
+  await page.locator('[data-p=more]').click(); const [w] = await Promise.all([page.waitForEvent('popup'), page.locator('[data-a=share]').click()]); await expect.poll(() => w.evaluate(() => document.getElementById('c').width)).toBeGreaterThan(300);
+  await page.evaluate(() => ftDo('set', 5)); await expect(w.locator('.bdtime')).toBeVisible(); await page.locator('[data-p=more]').click(); await page.locator('[data-a=cur]').click(); expect(await page.evaluate(() => BD.cur)).toBe(120); await drag(page, [800, 140], [800, 540]); expect(await page.evaluate(() => Math.round(BD.cur / 10))).toBe(52); expect((await items(page)).length).toBe(2);
+  await page.locator('[data-a=close]').click(); await expect.poll(() => w.isClosed()).toBe(true);
+});
+
+test('write on pictures; the PDF has the size of the picture; graph lines, snapping; a folder on the computer', async ({ app }) => {
+  const { page } = app; await page.evaluate(() => { go('teaching'); teachSetTab('boards'); });
+  const big = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 600; c.height = 800; const g = c.getContext('2d'); g.fillStyle = '#8cf'; g.fillRect(0, 0, 600, 800); return c.toDataURL('image/png').split(',')[1]; });
+  const f = n => ({ name: n, mimeType: 'image/png', buffer: Buffer.from(big, 'base64') }); await page.locator('.tfilebtn input[multiple]').setInputFiles([f('Mitosis slide.png'), f('b.png')]); await expect(page.locator('[data-no]')).toHaveText('1 / 2'); expect(await page.evaluate(() => [BD.b.title, !!bdP().im])).toEqual(['Mitosis slide', true]);
+  await page.waitForTimeout(300); await drag(page, [700, 300], [900, 300]); const size = () => page.evaluate(async () => { const { PDFLib } = await pdftLoad(), q = await PDFLib.PDFDocument.load(await bdPdfBytes(BD.pages, {})), s = q.getPage(0).getSize(); return [Math.round(s.width), Math.round(s.height)]; });
+  expect(await size()).toEqual([632, 842]); await drag(page, [100, 300], [300, 300]); expect((await size())[0]).toBeGreaterThan(1000 * .8);
+  await page.evaluate(() => { window.F = {}; BD_DIR = { name: 'Lessons', queryPermission: async () => 'granted', getFileHandle: async (n, o) => { if (!F[n] && !(o && o.create)) throw new Error('none'); return { createWritable: async () => ({ write: async d => { F[n] = d.length; }, close: async () => {} }) }; } }; F['Mitosis slide.pdf'] = 5; });
+  await page.locator('[data-a=close]').click(); await expect.poll(() => page.evaluate(() => Object.keys(F).length)).toBe(2); expect(await page.evaluate(() => [F['Mitosis slide.pdf'], F[state.boards[0].dirName] > 1000])).toEqual([5, true]); await expect(page.locator('.bddir')).toContainText('Lessons');
+  await page.evaluate(() => bdOpen(state.boards[0].id)); await expect(page.locator('.bd')).toBeVisible(); await drag(page, [700, 500], [900, 500]); await page.locator('[data-a=close]').click(); await page.waitForTimeout(800); expect(await page.evaluate(() => Object.keys(F).length)).toBe(2);
+  await start(page); expect(await page.evaluate(() => bdP().pat)).toBe('graph'); await page.locator('[data-t=shape]').click(); await page.locator('[data-a="sh:rect"]').click(); await drag(page, [203, 206], [497, 411]); expect(await page.evaluate(() => { const i = bdP().it[0]; return [i.x1, i.y1, i.x2, i.y2]; })).toEqual([200, 200, 500, 420]);
+});
+
+test('a crafted file cannot do harm', async ({ app }) => {
+  const { page } = app; const r = await page.evaluate(async () => { const evil = [{ bg: 'constructor', pat: '<b>', im: '../x', it: [{ k: 'pen', c: '"><img src=x onerror=alert(1)>', w: 1e9, p: [1, 'x', NaN, 4, 1e99, 5] }, { k: 'shape', s: '__proto__', x1: 1, y1: 1, x2: 5, y2: 5 }, { k: 'text', t: '<img src=x onerror="window.HIT=1">', x: 5, y: 5, s: 1e9 }, { k: 'img', id: 'a"b', x: 1, y: 1, w: -5, h: 5 }, null, 7] }, null, 'x'];
+    const b = { ...bdMake(), id: '"><img src=x onerror="window.HIT=1">', title: '<img src=x onerror="window.HIT=1">', thumb: 'data:image/svg+xml,<svg onload=alert(1)>' }; await bdWrite(b, evil); state.boards = [b, null, 5]; go('teaching'); teachSetTab('boards'); const id = state.boards[0].id; await bdOpen(id); const ok = !!BD && BD.pages.length >= 1; if (BD) { bdDraw(); await bdPdfBytes(BD.pages, {}); } return [ok, /^[\w-]+$/.test(id), state.boards.length, state.boards[0].thumb, window.HIT]; });
+  expect(r).toEqual([true, true, 1, '', undefined]); await page.locator('[data-a=close]').click(); await page.waitForTimeout(200); expect(await page.evaluate(() => window.HIT)).toBeUndefined();
+});
+
+test('clock and timer: on every page, after a reload, stopwatch, end of time', async ({ app }) => {
+  const { page } = app; const c = page.locator('#clockBtn'); await expect(c.locator('[data-ftc]')).toHaveText(/\d{1,2}:\d\d/); await expect(c.locator('[data-ftt]')).toBeHidden();
+  await c.click(); await page.locator('#ftPanel').getByRole('button', { name: '10 min' }).click(); await expect(c.locator('[data-ftt]')).toHaveText(/09:5\d|10:00/); await page.keyboard.press('Escape'); await expect(page.locator('#ftPanel')).toHaveCount(0);
+  await page.evaluate(() => go('stats')); await expect(c.locator('[data-ftt]')).toBeVisible(); await page.reload(); await page.waitForFunction(() => storageReady === true); await expect(c.locator('[data-ftt]')).toHaveText(/09:\d\d/);
+  await c.click(); const P = page.locator('#ftPanel'); await P.getByRole('button', { name: 'Pause' }).click(); const t = await c.locator('[data-ftt]').textContent(); await page.waitForTimeout(1200); await expect(c.locator('[data-ftt]')).toHaveText(t); await P.getByRole('button', { name: 'Go on' }).click();
+  await page.evaluate(() => { FTM.at = Date.now() - 9.99e5; FTM.acc = 0; FTM.total = 1e6; ftStore(); }); await expect(c.locator('[data-ftt]')).toHaveClass(/done/, { timeout: 4000 }); await expect(page.locator('body')).toContainText('Time is up'); await P.getByRole('button', { name: '1 min', exact: true }).last().click();
+  await P.getByRole('button', { name: 'Stopwatch' }).click(); await expect(c.locator('[data-ftt]')).toBeHidden(); await P.getByRole('button', { name: 'Start' }).click(); await expect(c.locator('[data-ftt]')).toHaveText('00:01', { timeout: 3000 }); await P.getByRole('button', { name: 'Reset' }).click(); await expect(c.locator('[data-ftt]')).toBeHidden();
+  expect(await page.evaluate(() => [ftText(3661000, true), ftText(59001), ftClean({ m: 'x', total: -5, acc: 'a', at: 1e99 }).total, ftClean(null).run])).toEqual(['1:01:01', '01:00', 0, false]);
+});
+
+test('phone, dark mode and accessibility', async ({ app }) => {
+  const { page } = app; await page.setViewportSize({ width: 390, height: 844 }); await page.evaluate(() => ftDo('set', 60)); expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true); await page.locator('#clockBtn').click(); expect(await page.evaluate(() => { const r = document.getElementById('ftPanel').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; })).toBe(true);
+  expect(await axe(page, '#ftPanel')).toEqual([]); await page.keyboard.press('Escape'); await start(page); expect(await page.evaluate(() => { const r = BD.ov.querySelector('.bdbar').getBoundingClientRect(); return [BD.ov.scrollWidth <= innerWidth, r.bottom <= innerHeight + 1, BD.k > .2]; })).toEqual([true, true, true]); expect(await axe(page, '.bd')).toEqual([]);
+  await page.locator('[data-a=close]').click(); await page.setViewportSize({ width: 1366, height: 768 }); await page.evaluate(() => document.getElementById('themeBtn').click()); await page.locator('#clockBtn').click(); await page.waitForTimeout(300); expect(await axe(page, '#ftPanel')).toEqual([]); expect(await axe(page, '.topbar')).toEqual([]);
+});

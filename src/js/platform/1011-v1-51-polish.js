@@ -62,12 +62,13 @@ const IC={
  help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.7"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/>',
  validation:'<path d="M12 3.2 19 6v5.5c0 4.3-3 7.6-7 9.3-4-1.7-7-5-7-9.3V6z"/><path d="m8.8 12 2.3 2.3 4.3-4.6"/>',
  settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9"/><circle cx="12" cy="12" r="6.6"/>',
+ update:'<path d="M12 4v10M8 10.5l4 4 4-4"/><path d="M4.5 15.5v2.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2.5"/>',
  tasks:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 2.7 2.7L16.5 9"/>',
  projects:'<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>'
 };
 const svg=(k,n=19)=>`<svg data-fc-icon viewBox="0 0 24 24" width="${n}" height="${n}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${IC[k]}</svg>`;
 window.fcIcon=function(k,n){return svg(k,n)};
-const GROUP={home:'core',research:'res',prisma:'res',review:'res',project:'res',data:'res',sheetdesign:'res',dataquality:'res',stats:'ana',testguide:'ana',models:'ana',mixed:'ana',power:'ana',groupchart:'ana',dataviz:'ana',history:'ana',meta:'ana',biology:'ana',teaching:'tch',documents:'tch',help:'sys',validation:'sys',settings:'sys',tasks:'core',projects:'res'};
+const GROUP={home:'core',research:'res',prisma:'res',review:'res',project:'res',data:'res',sheetdesign:'res',dataquality:'res',stats:'ana',testguide:'ana',models:'ana',mixed:'ana',power:'ana',groupchart:'ana',dataviz:'ana',history:'ana',meta:'ana',biology:'ana',teaching:'tch',documents:'tch',help:'sys',validation:'sys',settings:'sys',update:'sys',tasks:'core',projects:'res'};
 const LABEL={res:'Research & data',ana:'Analysis',tch:'Teaching & documents'};
 window.fcSidebar=function(){const side=document.querySelector('.sidebar');if(!side||side.dataset.fcsb)return;if(!side.dataset.sb)return setTimeout(fcSidebar,50);side.dataset.fcsb='1';side.classList.add('fcsb');
  const bi=side.querySelector('.brandicon');if(bi)bi.innerHTML=fcLogoSVG(38,'menu');

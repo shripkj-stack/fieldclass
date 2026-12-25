@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.82 — 2026-12-25
+**A blackboard for your classroom, updates inside FieldClass, and a clock with timer.** No statistical result changes.
+
+**For users**
+- **Blackboard** (Teaching Studio → 🖍 Blackboard): a full-screen board for touch screens, pen tablets and online classes. Pen, highlighter, eraser, shapes, text with sub- and superscripts, pointer, curtain, eight chalk colours, zoom with two fingers, undo.
+- **Graph paper** and other lines on five kinds of board; shapes can snap to the lines.
+- **Pages:** add, copy, move, delete and see all pages at once. **Reset** clears a page or the whole board, and can be undone.
+- **Write on pictures and PDF files:** each picture or PDF page becomes a page to write on. Pictures, the drawings without labels and your own diagrams can be put on the board.
+- **Save as PDF:** all pages or one, on white paper to save ink, with or without the lines. In Chrome and Edge, boards can also be saved in a folder of your computer each time you close them.
+- **Window for online classes:** share only the board in Meet, Zoom or Teams, without your tools.
+- **Update & install** (side menu → System): look for a new version, read what is new, download it, and put it over your file without leaving FieldClass. The download is checked against the released file. FieldClass looks only when you click, or once a week if you switch that on. How to install and start, the desktop shortcut, offline use and component updates moved here from Settings.
+- **Clock and timer** in the bar at the top of every page, with a stopwatch. The timer keeps running when you change the page, and is shown on the blackboard.
+
+**For developers**
+- `src/js/platform/engine/1188-app-update.js`, `src/js/platform/1188-app-update.js`; the Content Security Policy now also allows the releases and files of this repository on GitHub, and no other address there; `tests/features/app-update.spec.mjs`. The release must keep the asset name `fieldclass.html`, and the file in the tagged commit must be the same as the asset.
+- `src/js/teaching/engine/1186-blackboard.js`, `src/js/teaching/1186-blackboard.js`, `src/js/platform/engine/1187-timer.js`, `src/js/platform/1187-clock-timer.js`; `state.boards` in the workspace; `tests/features/blackboard.spec.mjs`.
+
 ## 1.81 — 2026-12-24
 **Richer diagrams for biology.** No statistical result changes.
 

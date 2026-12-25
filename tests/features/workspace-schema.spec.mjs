@@ -11,8 +11,8 @@ test('every kind of record the app writes is described in FC_WORKSPACE', async (
   for (const t of ['hist', 'scatter', 'heat']) await page.evaluate(t => { go('dataviz'); dvSetType(t); }, t);
   const unknown = await page.evaluate(() => Object.keys(state).filter(k => !FC_WS[k]));
   expect(unknown).toEqual([]);
-  // the old lists are all derived from it (v1.62: 3 more kinds of your own work — searches, risk of bias, GRADE; v1.64: the analysis history; v1.65: its log; v1.67: analysis plans)
-  expect(await page.evaluate(() => [FC_DATA_KEYS.length, FC_RECORD_LISTS.includes('quizzes'), STATE_LABELS.metaStudies])).toEqual([22, true, 'Meta-analysis effects']);
+  // the old lists are all derived from it (v1.62: 3 more kinds of your own work — searches, risk of bias, GRADE; v1.64: the analysis history; v1.65: its log; v1.67: analysis plans; v1.82: blackboards)
+  expect(await page.evaluate(() => [FC_DATA_KEYS.length, FC_RECORD_LISTS.includes('quizzes'), STATE_LABELS.metaStudies])).toEqual([23, true, 'Meta-analysis effects']);
 });
 
 test('a damaged backup is repaired on restore and FieldClass keeps working', async ({ app }, info) => {

@@ -28,7 +28,7 @@ const FC_WORKSPACE=[
  ['questions','list','Question bank',{mine:1}],['courses','list','Courses',{mine:1}],['courseTopics','list','Syllabus topics'],
  ['programmes','list','Programmes'],['syllabusVersions','list','Syllabus versions'],['lectures','list','Lectures',{mine:1}],
  ['teachingMaterials','list','Teaching resources',{mine:1}],['teachingSchedule','list','Classes'],['assignments','list','Assignments',{mine:1}],
- ['studyMaterials','list','Study materials',{mine:1}],['decks','list','Presentations',{mine:1}],['graphics','list','Diagrams',{mine:1}],
+ ['studyMaterials','list','Study materials',{mine:1}],['decks','list','Presentations',{mine:1}],['graphics','list','Diagrams',{mine:1}],['boards','list','Blackboards',{mine:1,lazy:1}],
  ['paperDrafts','list','Saved exam papers',{mine:1}],['paperLog','list','Question usage history',{lazy:1}],
  ['quizzes','list','Quizzes',{mine:1,lazy:1}],['quizResults','list','Quiz results',{mine:1,lazy:1}],['examWorking','record','Exam paper being written'],
  ['coverageCfg','settings','Syllabus coverage settings'],['lecUI','settings','Lecture planner view'],['questionPromptCfg','settings','AI question prompt settings'],

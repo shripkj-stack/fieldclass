@@ -41,7 +41,7 @@ add one line that calls it to the earlier function:
 
 ```js
 // src/js/platform/061-…js — the function lists its steps, in the order they run
-function settings(){settingsBase();safetyCardFill();compSettingsPanel();installSettingsCard();fcStep('fcSampleSettingsCard');
+function settings(){settingsBase();safetyCardFill();upSettingsCard();fcStep('fcSampleSettingsCard');
   fcStep('pfSettingsCard');fcStep('fcEraseSettingsButton');fcStep('fcProtSettingsCard')}
 
 // src/js/platform/1092-backup-status-recovery.js — the step lives with its feature
