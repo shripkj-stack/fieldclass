@@ -28,3 +28,9 @@ test('the projector window shows the same pointer and the same part; a finger ta
   const t = (type, id, x, y) => page.evaluate(([type, id, x, y]) => { const el = document.querySelector('[data-main]'), r = el.getBoundingClientRect(); el.dispatchEvent(new PointerEvent(type, { pointerId: id, pointerType: 'touch', button: type === 'pointermove' ? -1 : 0, clientX: r.left + x * r.width / 1600, clientY: r.top + y * r.height / 900, bubbles: true, cancelable: true })); }, [type, id, x, y]);
   await t('pointerdown', 5, 600, 400); await t('pointerdown', 6, 800, 400); await t('pointermove', 6, 1000, 400); await t('pointerup', 6, 1000, 400); await t('pointerup', 5, 600, 400); expect(await S(page, () => [Math.round(T154S.v.z * 10) / 10, T154S.i])).toEqual([2, 0]);
 });
+
+test('a press on a picture does not drag the picture: trail and enlarging go on', async ({ app }) => {
+  const { page } = app; await open(page); const pic = () => S(page, () => { const m = document.querySelector('[data-main] .dkslide'), i = new Image(); i.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500"><rect width="800" height="500" fill="teal"/></svg>'); i.style.cssText = 'position:absolute;left:40%;top:30%;width:50%;height:50%'; m.append(i); return i.decode(); });
+  await page.keyboard.press('l'); await pic(); await drag(page, [[800, 400], [900, 450], [1000, 500], [1200, 520]]); expect(await S(page, () => T154S.tr.at(-1).x)).toBeGreaterThan(1150);
+  await page.keyboard.press('a'); await pic(); await drag(page, [[800, 400], [1000, 480], [1200, 625]]); expect(await S(page, () => Math.round(T154S.v.z))).toBe(4);
+});
