@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.84.1 — 2026-12-25
+**A repair for presenting slides.** No statistical result changes.
+
+**For users** (Teaching Studio → Presentations, while presenting)
+- **Repaired:** when you pressed the mouse on a picture, the browser started to drag the picture, and the pointer trail, "enlarge a part" and moving an enlarged slide stopped. They now work on pictures too. The pen was not affected.
+- **New video:** [Digital blackboard and presentations for teachers](https://youtu.be/AQta8DUGECc) (3:22). The ▶ Video button opens it on the Blackboard and Presentations pages.
+
+**For developers**
+- One more test in `tests/features/present-tools.spec.mjs`; it fails without the repair.
+
 ## 1.84 — 2026-12-25
 **Pointer with a trail, spotlight, easy zoom and neat lines, on the blackboard and on your slides.** No statistical result changes.
 

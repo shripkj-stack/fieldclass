@@ -1,8 +1,8 @@
 {
  "method": "mark-recapture-closed",
  "method_name": "Lincoln–Petersen and Chapman estimates",
- "fieldclass_version": "1.84",
- "packet_sha256": "30fe1adf41a7f1628b9d63fa98e0abd4612d4f33e67b98534560fedd00e149e6",
+ "fieldclass_version": "1.84.1",
+ "packet_sha256": "59b321dd4cf8c75cc8d6c4c037d00ad82d9b8d608825147b113563aee85b4a4f",
  "reviewer": {
   "name": "",
   "affiliation": "",
@@ -54,5 +54,5 @@
  },
  "verdict": "",
  "comments": "",
- "statement": "I, [name], reviewed the method Lincoln–Petersen and Chapman estimates in FieldClass 1.84 using the packet with SHA-256 30fe1adf41a7f162…, and the answers above are my own."
+ "statement": "I, [name], reviewed the method Lincoln–Petersen and Chapman estimates in FieldClass 1.84.1 using the packet with SHA-256 59b321dd4cf8c75c…, and the answers above are my own."
 }

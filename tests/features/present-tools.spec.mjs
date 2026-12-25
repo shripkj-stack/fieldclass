@@ -34,3 +34,8 @@ test('a press on a picture does not drag the picture: trail and enlarging go on'
   await page.keyboard.press('l'); await pic(); await drag(page, [[800, 400], [900, 450], [1000, 500], [1200, 520]]); expect(await S(page, () => T154S.tr.at(-1).x)).toBeGreaterThan(1150);
   await page.keyboard.press('a'); await pic(); await drag(page, [[800, 400], [1000, 480], [1200, 625]]); expect(await S(page, () => Math.round(T154S.v.z))).toBe(4);
 });
+
+test('the video button on the blackboard and presentation pages opens video 12', async ({ app }) => {
+  const { page } = app; const n = t => S(page, `(()=>{go('teaching');teachSetTab('${t}');return fcVidFor().n})()`); expect([await n('boards'), await n('decks'), await n('questions')]).toEqual([12, 12, 9]);
+  await page.evaluate(() => teachSetTab('boards')); await expect(page.locator('#vidBtn')).toHaveAttribute('title', /Video tutorial 12/);
+});

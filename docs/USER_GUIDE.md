@@ -9,7 +9,7 @@
 ## Contents
 
 1. [Getting started](#1-getting-started) — What FieldClass is, opening it, where your work is kept, backups, privacy and removing your data.
-2. [Video tutorials](#2-video-tutorials) — Eleven short narrated videos (2–4 minutes each) that show FieldClass step by step.
+2. [Video tutorials](#2-video-tutorials) — Twelve short narrated videos (2–4 minutes each) that show FieldClass step by step.
 3. [What FieldClass can do](#3-what-fieldclass-can-do) — Why use FieldClass, how it helps keep results honest, and every module and analysis on one page.
 4. [Home Dashboard](#4-home-dashboard) — Overview of your workspace, tasks and deadlines, and your profile.
 5. [Data Laboratory (Scientific Data Manager)](#5-data-laboratory-scientific-data-manager) — Design data sheets for your study, enter and check data, export documented Excel and CSV files.
@@ -192,7 +192,7 @@ The menu opens from the ☰ button at the top left, so the page has the whole wi
 
 ## 2. Video tutorials
 
-*Eleven short narrated videos (2–4 minutes each) that show FieldClass step by step.* 
+*Twelve short narrated videos (2–4 minutes each) that show FieldClass step by step.* 
 
 The videos are on YouTube, so watching them needs an internet connection; FieldClass itself keeps working offline. On pages that have a video, a **▶ Video** button appears in the top bar next to **📖 Help**.
 
@@ -209,10 +209,11 @@ The videos are on YouTube, so watching them needs an internet connection; FieldC
 | 9 | [Exam papers and offline student quizzes](https://youtu.be/HABzwpMZ6tY) — Question bank, bilingual (English / বাংলা) papers, phone quizzes and item analysis<br>*In FieldClass: Teaching Studio* | 3:38 |
 | 10 | [Systematic reviews: fast screening, two reviewers and multilevel meta-analysis](https://youtu.be/IlUYxs-_WKI) — One-key screening, Cohen’s kappa between two reviewers, and three-level models for several effect sizes per study<br>*In FieldClass: Research Hub; Meta-Analysis Studio* | 3:30 |
 | 11 | [Paste data from Excel into FieldClass](https://youtu.be/l0cS7jkQxyY) — A t-test, an ANOVA and a chi-square test without typing the data<br>*In FieldClass: Data Laboratory; Statistics Lab* | 2:28 |
+| 12 | [Digital blackboard and presentations for teachers](https://youtu.be/AQta8DUGECc) — Write on a PDF or a picture, zoom, point, save the board, import slides and present them<br>*In FieldClass: Teaching Studio: Blackboard and Presentations* | 3:22 |
 
-Videos 1, 2 and 11 show version 1.76. Videos 3 to 10 were recorded before version 1.69, so the colours, icons and the position of some buttons differ from what you see now; the steps are the same.
+Videos 1, 2 and 11 show version 1.76, and video 12 shows version 1.84. Videos 3 to 10 were recorded before version 1.69, so the colours, icons and the position of some buttons differ from what you see now; the steps are the same.
 
-All eleven: [FieldClass tutorials playlist](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
+All twelve: [FieldClass tutorials playlist](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
 
 ### News of new versions
 
