@@ -34,6 +34,7 @@ const FC_WORKSPACE=[
  ['coverageCfg','settings','Syllabus coverage settings'],['lecUI','settings','Lecture planner view'],['questionPromptCfg','settings','AI question prompt settings'],
  // You and the app
  ['profile','settings','Your profile'],['trash','list','Recently deleted',{lazy:1}],['welcomeDone','value','Welcome card hidden',{type:'boolean',def:false}],
+ ['useAs','value','How you use FieldClass',{type:'string',def:''}],
  ['appVersion','value','FieldClass version',{type:'string',def:''}],['_savedAt','value','Last saved',{type:'number',def:0}]];
 const FC_WS=Object.fromEntries(FC_WORKSPACE.map(([key,kind,label,o])=>[key,{key,kind,label,...(o||{})}]));
 const FC_WS_LISTS=FC_WORKSPACE.filter(x=>x[1]==='list').map(x=>x[0]);

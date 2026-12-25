@@ -69,13 +69,31 @@ The sidebar on the left opens each module, grouped in the order of a study, each
 | Biology Toolkit | Diversity, rarefaction (iNEXT), multivariate community analysis, population and field methods, lab calculators |
 | Document Studio | Private PDF tools: merge, split, compress, convert, OCR |
 | Statistical Validation | Re-run the comparison of FieldClass’s calculations with R |
+| Give your opinion | A short form about what works and what is missing |
 | Update & install | New versions, desktop shortcut, offline use, component updates |
 | Settings & Backup | Backups, storage, appearance, profile |
 
 
+### Pages for your work
+
+On the first visit, Home asks how you will use FieldClass: as a **teacher**, a **researcher**, a **student**, or for teaching and research. Home then shows the first steps for that work, and the side menu shows its pages first. Nothing is removed: **More pages** in the menu and the search find all the others. Change your choice on Home or in Settings & Backup → *How you use FieldClass*.
+
 ### Clock and timer
 
 The bar at the top shows the time on every page. Click it for a **timer** (1 to 60 minutes, or your own number up to 600) or a **stopwatch**. The time that is left stays in the bar while you work on other pages, and also after you load the file again. At the end the timer blinks and gives a sound, which you can switch off. The same timer is shown on the blackboard.
+
+### Give your opinion
+
+System → **Give your opinion** has a form of about five minutes for teachers, researchers and students. Your answers decide what is improved next. It asks for no name.
+
+1. Say who you are, and tick only the parts that you have used.
+2. For each of these parts, tell whether it worked, how useful it is and how easy it is.
+3. Answer the ten statements about FieldClass as a whole, and write what was hardest and what is missing.
+4. Send your answers. **Send online** opens a Google Form in your browser with your answers filled in: read them and click **Submit** there. No account is needed. **Without internet**, click **Save as Excel file** and give the file to the person who asked you.
+
+FieldClass itself sends nothing. Your answers are kept in this browser, so you can stop and go on later, and you can clear them at any time. After five days of use FieldClass asks once whether you want to give your opinion, and never again.
+
+**If you collect the answers** of a class or a workshop, open *For the person who collects the answers* at the end of the page, and choose the Excel files or the table of the online form. You see the number of people, the usability score with its 95% interval, the ratings of each part and all comments, and can save everything as one Excel file.
 
 ### Try the sample workspace
 

@@ -25,7 +25,7 @@ async function fcEraseAll(){const n=k=>(state[k]||[]).length,L=await safetyList(
  onOpen:r=>{const ok=r.closest('.tmodal')?.querySelector('[data-ok]')||document.querySelector('#tModal [data-ok]');if(ok){ok.disabled=true;ok.classList.add('danger');r.querySelector('#fe_ok').addEventListener('change',e=>ok.disabled=!e.target.checked)}},
  onOk:async r=>{if(!r.querySelector('#fe_ok').checked)return 'Tick the box to confirm.';return await fcEraseNow()}})}
 async function fcEraseNow(){storageReady=false;window.__fcErasing=true;
- try{[KEY,SB_KEY,FC_THEME_KEY].forEach(k=>localStorage.removeItem(k));Object.keys(localStorage).filter(k=>k.startsWith(KEY+'_corrupt_')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+ try{[KEY,SB_KEY,FC_THEME_KEY].forEach(k=>localStorage.removeItem(k));Object.keys(localStorage).filter(k=>k.startsWith(KEY+'_corrupt_')||k.startsWith('fieldclass_')).forEach(k=>localStorage.removeItem(k))}catch(e){}
  try{sessionStorage.clear()}catch(e){}
  try{if(idbDB){idbDB.close();idbDB=null}}catch(e){}
  const res=await new Promise(res=>{try{const q=indexedDB.deleteDatabase(IDB_NAME);q.onsuccess=()=>res('ok');q.onerror=()=>res('error');q.onblocked=()=>setTimeout(()=>res('blocked'),4000)}catch(e){res('error')}});

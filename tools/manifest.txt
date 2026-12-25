@@ -294,4 +294,7 @@ src/js/teaching/engine/1186-blackboard.js
 src/js/teaching/1186-blackboard.js
 src/js/platform/engine/1188-app-update.js
 src/js/platform/1188-app-update.js
+src/js/platform/engine/1190-opinion.js
+src/js/platform/1190-opinion.js
+src/js/platform/1191-use-as.js
 src/page/19.html

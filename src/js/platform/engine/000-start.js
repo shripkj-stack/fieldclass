@@ -1,6 +1,6 @@
 /*fc-engine:begin*/
 /* Computation from 000-start.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
-const APP_VERSION='1.82';
+const APP_VERSION='1.83';
 /* v1.46: video tutorials (defined early: the Home page uses them on first render) */
 const FC_CHANNEL='https://whatsapp.com/channel/0029Vb9TvfGGehEPOzVdm31r';
 const FC_PLAYLIST='https://www.youtube.com/playlist?list=PLO2b0mnKBkYE';

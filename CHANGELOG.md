@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.83 — 2026-12-25
+**An easy start for teachers, researchers and students, and a form for your opinion.** No statistical result changes.
+
+**For users**
+- **How will you use FieldClass?** Home asks this on the first visit and then shows the first steps for a teacher, a researcher or a student. The side menu shows the pages for that work first; all other pages are under *More pages*. Change it on Home or in Settings.
+- **Give your opinion** (System): a form of about five minutes. You rate only the parts that you used, answer the ten statements of the System Usability Scale, and write what is missing. It asks for no name and works without internet. Send it as an Excel file, or online with a Google Form that opens with your answers filled in.
+- **For people who collect opinions**, for example after a workshop: open all answer files at once and see the usability score, the ratings of each part and all comments.
+- *Erase everything* now also removes the small settings of the timer, the blackboard and the update check.
+
+**For developers**
+- `src/js/platform/engine/1190-opinion.js`, `src/js/platform/1190-opinion.js`, `src/js/platform/1191-use-as.js`; `state.useAs` in the workspace; `tests/features/opinion.spec.mjs`. The Content Security Policy is unchanged: the online form is opened as a page of its own.
+
 ## 1.82 — 2026-12-25
 **A blackboard for your classroom, updates inside FieldClass, and a clock with timer.** No statistical result changes.
 

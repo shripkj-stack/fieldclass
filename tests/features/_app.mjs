@@ -66,7 +66,7 @@ export async function axe(page, selector = 'document') {
 
 /** Pages reachable from go(), used by several tests. */
 export const PAGES = ['home', 'research', 'project', 'prisma', 'review', 'data', 'sheetdesign', 'dataquality', 'stats', 'testguide', 'models', 'mixed',
-  'power', 'groupchart', 'dataviz', 'history', 'meta', 'teaching', 'biology', 'documents', 'help', 'validation', 'settings', 'update'];
+  'power', 'groupchart', 'dataviz', 'history', 'meta', 'teaching', 'biology', 'documents', 'help', 'validation', 'settings', 'update', 'opinion'];
 
 /** Text that should never appear on a page (a sign of a missing value). */
 export const BAD_TEXT = /\bNaN\b|\bundefined\b|\[object Object\]|\bnull\b|Infinity/;

@@ -12,7 +12,7 @@ test('every step of the folded functions still runs', async ({ app }) => {
   await expect(page.locator('.pfcard')).toHaveCount(1);
   await expect(page.locator('#feBtn')).toHaveCount(1);
   await expect(page.locator('#fcProtCard')).toHaveCount(1);
-  await expect(page.locator('.upset')).toHaveCount(1); await page.evaluate(() => go('update'));
+  await expect(page.locator('.upset')).toHaveCount(2); await page.evaluate(() => go('update'));
   await expect(page.locator('#compPanel')).toHaveCount(1);
   await expect(page.locator('#installCard')).toHaveCount(1);
   // pages that earlier releases extended by reassignment (folded in v1.60)

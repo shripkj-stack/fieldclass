@@ -1,8 +1,8 @@
 {
  "method": "correlation-pearson",
  "method_name": "Pearson correlation",
- "fieldclass_version": "1.82",
- "packet_sha256": "b1fa0b9b70402ff5d78f3983e4e4b7898fa9d359a46dca3480e541ec31e54477",
+ "fieldclass_version": "1.83",
+ "packet_sha256": "70e342cb389d02ac6113438ded5a8607d77ae35f4f110416ea94f8218ba91bea",
  "reviewer": {
   "name": "",
   "affiliation": "",
@@ -54,5 +54,5 @@
  },
  "verdict": "",
  "comments": "",
- "statement": "I, [name], reviewed the method Pearson correlation in FieldClass 1.82 using the packet with SHA-256 b1fa0b9b70402ff5…, and the answers above are my own."
+ "statement": "I, [name], reviewed the method Pearson correlation in FieldClass 1.83 using the packet with SHA-256 70e342cb389d02ac…, and the answers above are my own."
 }
