@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.88.1 — 2026-12-26
+**A repair of the start.** No statistical result changes.
+- Version 1.88 showed the message "This page could not be shown. Part of the saved workspace seems to be damaged" for a moment at every start, on a slow computer for a second or longer. Nothing was damaged: the first page was drawn before all of the program was read. A test now watches the start for this.
+
 ## 1.88 — 2026-12-26
 **Go on working while a large analysis runs.** No statistical result changes: all 2788 compared values agree with R as before.
 

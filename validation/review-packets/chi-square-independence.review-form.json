@@ -1,8 +1,8 @@
 {
  "method": "chi-square-independence",
  "method_name": "Chi-square test of independence with Cramér's V",
- "fieldclass_version": "1.88",
- "packet_sha256": "4dcc2d0d531f21a541122201804616ab433b651205980824947401d6058c2870",
+ "fieldclass_version": "1.88.1",
+ "packet_sha256": "1f848c45c46accfe91e7c18fa69cada7df55ec9dd3a46b7335aad0ee4f5381c6",
  "reviewer": {
   "name": "",
   "affiliation": "",
@@ -54,5 +54,5 @@
  },
  "verdict": "",
  "comments": "",
- "statement": "I, [name], reviewed the method Chi-square test of independence with Cramér's V in FieldClass 1.88 using the packet with SHA-256 4dcc2d0d531f21a5…, and the answers above are my own."
+ "statement": "I, [name], reviewed the method Chi-square test of independence with Cramér's V in FieldClass 1.88.1 using the packet with SHA-256 1f848c45c46accfe…, and the answers above are my own."
 }

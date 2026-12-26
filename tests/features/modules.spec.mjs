@@ -1,5 +1,5 @@
 // v1.88: modules, several calculations at the same time, and large data that does not freeze the page.
-import { test, expect } from './_app.mjs';
+import { test, expect, FILE_URL } from './_app.mjs';
 import fs from 'node:fs';
 const T = n => fs.readFileSync(new URL('../../examples/module-template/' + n, import.meta.url), 'utf8');
 
@@ -44,4 +44,11 @@ test('large data: the same numbers from the page and from the background, and a 
   await page.evaluate(() => { go('stats'); slOpen('two'); document.getElementById('tt1').value = Array.from({ length: 20000 }, (_, i) => i * 37 % 1009).join('\n'); document.getElementById('tt2').value = Array.from({ length: 20000 }, (_, i) => i * 41 % 1013).join('\n'); runTtest(); });
   await expect(page.locator('.slthin')).toContainText('of 40,000 values'); expect(await page.locator('.slres svg circle').count()).toBeLessThan(2600);
   await page.evaluate(() => { slOpen('chi'); document.getElementById('chiTable').value = '9000,8000\n8000,9500'; return runFisher(); }); await expect(page.locator('#chiout')).toContainText('Odds ratio'); expect(await page.evaluate(() => fcRun('fisher-exact', { op: 'tgFisher2', t: [[3, 9], [10, 2]] }).raw.or)).toBeCloseTo(0.077368717, 8);
+});
+
+test('at the start the recovery page is never shown, also not for a moment', async ({ page }) => {
+  const caught = []; page.on('console', m => { if (m.type() === 'error') caught.push(m.text().slice(0, 200)); });
+  await page.addInitScript(() => { window.__seen = []; new MutationObserver(() => { const c = document.getElementById('content'); if (c && /could not be shown|damaged/i.test(c.textContent)) window.__seen.push(c.textContent.slice(0, 80)); }).observe(document, { childList: true, subtree: true }); });
+  await page.goto(FILE_URL); await page.waitForFunction(() => storageReady === true); await page.waitForTimeout(500);
+  expect(await page.evaluate(() => window.__seen)).toEqual([]); expect(caught).toEqual([]);
 });
