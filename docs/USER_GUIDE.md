@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.85)
+# FieldClass: Biology Research & Teaching — User guide (version 1.85.1)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -1060,7 +1060,9 @@ The **Open population: size and arrivals** card in Mark–recapture uses the sam
 
 *Private PDF tools that never upload your files.* 
 
-Merge PDFs (and images as pages), organise pages (reorder, rotate, delete), split or extract pages, images → PDF (e.g. photographed field sheets), PDF → images, compress, add watermarks and page numbers, inspect and remove metadata, and extract text. The PDF engines are built into the app; files are held in memory only and nothing is uploaded. 
+Merge PDFs (and images as pages), organise pages (reorder, rotate, delete), split or extract pages, images → PDF (e.g. photographed field sheets), PDF → images, compress, add watermarks and page numbers, inspect and remove metadata, and extract text. The PDF engines are built into the app; files are held in memory only and nothing is uploaded. The original file is never changed; every tool saves a new copy. Merge, organise and split do not keep the bookmarks of the original or fillable form fields, and tell you so. A PDF that is protected against changes can be turned into images, read, or compressed with the strong method, but not edited. 
+
+**🛡 Metadata & privacy** shows what a PDF carries besides its pages: author, software and dates, attached files, scripts, form data and comments. Tick what you want to remove and save a cleaned copy; from version 1.85.1 the finished copy is searched before you get it. Copies that were cleaned with an earlier version can still store removed attachments and comments: clean the original again. Names in the text or pictures of the pages are not removed.
 
 **🔎 Read scanned pages (OCR)** turns scans and photos of pages into searchable text with the Tesseract engine. It needs a one-time download of the engine and language models (English and Bengali); after that it works offline, and during recognition the engine has no network access.
 
