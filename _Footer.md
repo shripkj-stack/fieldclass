@@ -1,0 +1,1 @@
+FieldClass · free and open source ([MIT](https://github.com/shripkj-stack/fieldclass/blob/main/LICENSE)) · [DOI 10.5281/zenodo.24728987](https://doi.org/10.5281/zenodo.24728987) · This wiki summarises the [full user guide](https://github.com/shripkj-stack/fieldclass/blob/main/docs/USER_GUIDE.md), which is the reference.
