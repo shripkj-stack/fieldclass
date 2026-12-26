@@ -41,12 +41,13 @@ test('page numbers and footer stand in the visible part of cropped, shifted and 
 test('merge, extract and compress say what they do; bookmarks keep every script', async ({ app }) => {
   const { page } = app; const a = await make(page, 'কোষ বিভাজন.pdf', PAGES(2)), b = await make(page, 'notes) a.pdf', PAGES(1) + `const f = d.getForm().createTextField('n'); f.setText('Rina'); f.addToPage(d.getPage(0), { x: 60, y: 600 });`);
   await tool(page, 'merge'); await page.setInputFiles('#pdftMergeDrop input', [a, b]); await expect(page.locator('#pdftBody tbody tr')).toHaveCount(2);
-  const m = await save(page, '#pdftBody button:text-matches("^Merge ")'); await expect(page.locator('#pdftMergeOut')).toContainText('fillable form fields are not kept');
+  const m = await save(page, '#pdftBody button:text-matches("^Merge ")'); await expect(page.locator('#pdftMergeOut')).toContainText('1 fillable field');
+  expect(await page.evaluate(async u => (await pdftOpenLib(new Uint8Array(u), 'x')).getForm().getTextField('n').getText(), m.u)).toBe('Rina');
   expect(await page.evaluate(async u => (await (await pdftOpenJS(new Uint8Array(u))).getOutline()).map(o => o.title), m.u)).toEqual(['কোষ বিভাজন', 'notes) a']);
   await load(page, 'split', await make(page, 'five.pdf', PAGES(5))); await page.selectOption('#pdftSplitMode', 'extract'); await page.fill('#pdftSplitRanges', '1; 4-5'); expect((await texts(page, (await save(page, '#pdftBody button:has-text("Split")')).u)).map(p => p[0].s)).toEqual(['Page text 1', 'Page text 4', 'Page text 5']);
   await load(page, 'split', a); await expect(page.locator('#pdftSplitRanges')).toHaveValue('');
   const pic = await make(page, 'pic.pdf', `const c = document.createElement('canvas'); c.width = c.height = 500; const g = c.getContext('2d'), im = g.createImageData(500, 500); for (let i = 0; i < im.data.length; i++) im.data[i] = i % 4 === 3 ? 255 : (i * 7919) % 251; g.putImageData(im, 0, 0); const j = await d.embedJpg(c.toDataURL('image/jpeg', .95)); d.addPage([500, 500]).drawImage(j, { x: 0, y: 0 });`);
-  let n = 0; page.on('download', () => n++); await load(page, 'compress', pic); await page.locator('#pdftBody button:has-text("Compress")').click(); await expect(page.locator('#pdftCompOut')).toContainText('no new file was made'); expect(n).toBe(0);
+  let n = 0; page.on('download', () => n++); await load(page, 'compress', pic); await page.selectOption('#pdftCompMode', 'lossless'); await page.locator('#pdftBody button:has-text("Compress")').click(); await expect(page.locator('#pdftCompOut')).toContainText('no new file was made'); expect(n).toBe(0);
 });
 
 test('text read from one scan is never put on another PDF', async ({ app }) => {
@@ -60,4 +61,41 @@ test('files and pages can be reached with the keyboard; a selected page is reada
   await load(page, 'organize', await make(page, 'k.pdf', PAGES(4))); await expect(page.locator('.pdftthumb')).toHaveCount(4); await expect.poll(() => page.evaluate(() => PDFT.busy)).toBe(false);
   await page.locator('.pdftthumb').first().focus(); await page.keyboard.press('ArrowRight'); await page.keyboard.press('Enter'); await expect(page.locator('.pdftthumb').nth(1)).toHaveAttribute('aria-pressed', 'true'); await expect(page.locator('.pdftthumb').nth(1)).toBeFocused();
   await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; }); expect(await page.locator('.pdftthumb').nth(1).evaluate(e => getComputedStyle(e).backgroundColor)).not.toBe('rgb(238, 245, 255)');
+});
+
+// v1.86
+const LINKED = PAGES(5) + `const c = d.context, N = L.PDFName.of, P = d.getPages(); P[0].node.set(N('Annots'), c.obj([1, 3].map(k => c.register(c.obj({ Type: 'Annot', Subtype: 'Link', Rect: [0, 0, 50, 50 + k], Dest: [P[k].ref, 'Fit'] })))));
+  const f = d.getForm().createTextField('name'); f.setText('Rina'); f.addToPage(P[1], { x: 60, y: 600 }); f.addToPage(P[4], { x: 60, y: 600 }); pdftAddOutline(d, [{ title: 'পর্ব ১', page: 0, kids: [{ title: 'Second', page: 1 }, { title: 'Fourth', page: 3 }] }, { title: 'Last', page: 4 }]);`;
+const facts = (page, u) => page.evaluate(async u => { const d = await pdftOpenLib(new Uint8Array(u), 'x'), ix = pdftPageIndex(d), links = []; d.getPages().forEach((p, i) => pdftLinks(p.node, (a, k, o, A) => links.push([i, pdftDest(d, (A || o).get(PDFLib.PDFName.of(A ? 'D' : 'Dest')), ix)?.page]))); const flat = L => L.flatMap(b => [[b.title, b.page], ...flat(b.kids)]); return { pages: d.getPageCount(), ghosts: pdftGhosts(d).length, links, marks: flat(pdftReadOutline(d)), fields: d.getForm().getFields().map(f => [f.getName(), f.acroField.getWidgets().length]) }; }, u);
+
+test('pages that are left out are not stored in the new file; links, bookmarks and fields go with their pages', async ({ app }) => {
+  const { page } = app; const f = await make(page, 'linked.pdf', LINKED);
+  await load(page, 'split', f); await page.selectOption('#pdftSplitMode', 'extract'); await page.fill('#pdftSplitRanges', '1-2'); const r = await save(page, '#pdftBody button:has-text("Split 5")');
+  expect(await facts(page, r.u)).toEqual({ pages: 2, ghosts: 0, links: [[0, 1]], marks: [['পর্ব ১', 0], ['Second', 1]], fields: [['name', 1]] }); await expect(page.locator('#pdftSplitOut')).toContainText('2 bookmarks to pages that are not in the new file');
+  // a file that still hides a page, as earlier versions made it: found, and taken out
+  const old = await make(page, 'old.pdf', PAGES(2) + `const c = d.context, N = L.PDFName.of, P = d.getPages(); P[0].node.set(N('Annots'), c.obj([c.register(c.obj({ Type: 'Annot', Subtype: 'Link', Rect: [0, 0, 9, 9], Dest: [P[1].ref, 'Fit'] }))])); d.removePage(1);`);
+  expect((await facts(page, [...old.buffer])).ghosts).toBe(1); await load(page, 'privacy', old); await page.getByRole('button', { name: 'Inspect this PDF' }).click(); await expect(page.locator('#pdftPrivOut')).toContainText('Hidden pages (1)');
+  const c = await facts(page, (await save(page, 'button:has-text("Save cleaned copy")')).u); expect([c.pages, c.ghosts, c.links.length]).toEqual([1, 0, 0]);
+  // two files with a field of the same name
+  await tool(page, 'merge'); await page.setInputFiles('#pdftMergeDrop input', [f, { ...f, name: 'b.pdf' }]); await expect(page.locator('#pdftBody tbody tr')).toHaveCount(2); const m = await facts(page, (await save(page, '#pdftBody button:text-matches("^Merge ")')).u); expect(m.fields).toEqual([['name', 2], ['name_2', 2]]); expect(m.links).toHaveLength(4); expect(m.marks).toContainEqual(['b', 5]); expect(m.marks).toContainEqual(['Last', 9]);
+});
+
+test('smaller pictures: the file shrinks, colours and text stay', async ({ app }) => {
+  const { page } = app; const f = await make(page, 'photo.pdf', PAGES(1) + `const k = document.createElement('canvas'); k.width = 2000; k.height = 1000; const g = k.getContext('2d'), im = g.createImageData(2000, 1000); let s = 5; for (let i = 0; i < im.data.length; i += 4) { s = s * 16807 % 2147483647; const n = s % 30; im.data[i] = 180 + n; im.data[i + 1] = 60 + n; im.data[i + 2] = 20 + n; im.data[i + 3] = 255; } g.putImageData(im, 0, 0);
+    const p = d.getPage(0); p.drawImage(await d.embedJpg(k.toDataURL('image/jpeg', .95)), { x: 60, y: 400, width: 400, height: 200 }); p.drawImage(await d.embedPng(k.toDataURL('image/png')), { x: 60, y: 100, width: 400, height: 200 });`);
+  await load(page, 'compress', f); const r = await save(page, '#pdftBody button:text-is("Compress")'); await expect(page.locator('#pdftCompOut')).toContainText('2 of 2 pictures made smaller'); expect(r.u.length).toBeLessThan(f.buffer.length / 10); expect((await texts(page, r.u))[0][0].s).toBe('Page text 1');
+  const [a, b] = await page.evaluate(async L => { const out = []; for (const u of L) { const d = await pdftOpenJS(new Uint8Array(u)), c = await createImageBitmap(await pdftRender(await d.getPage(1), 1)), k = document.createElement('canvas'); k.width = c.width; k.height = c.height; const g = k.getContext('2d'); g.drawImage(c, 0, 0); const mean = y => { const q = g.getImageData(100, y, 200, 60).data, s = [0, 0, 0]; for (let i = 0; i < q.length; i += 4) for (let j = 0; j < 3; j++) s[j] += q[i + j]; return s.map(x => x / (q.length / 4)); }; out.push([...mean(300), ...mean(600)]); } return out; }, [[...f.buffer], r.u]); a.forEach((v, i) => expect(Math.abs(v - b[i])).toBeLessThan(4));
+});
+
+test('handouts and booklet: every page is on the sheets, in the right order', async ({ app }) => {
+  const { page } = app; await load(page, 'sheets', await make(page, 'nine.pdf', PAGES(9) + `d.getPage(2).setRotation(L.degrees(90)); d.getPage(3).setCropBox(50, 300, 400, 500);`)); const T = async u => (await texts(page, u)).map(p => p.filter(x => /^Page text/.test(x.s)).map(x => +x.s.slice(10)));
+  await page.selectOption('#pdftSh_kind', '4'); await page.fill('#pdftSh_head', 'উদ্ভিদবিদ্যা'); let r = await save(page, 'text=Save handout'); expect(r.name).toBe('nine_handout.pdf'); expect(await T(r.u)).toEqual([[1, 2, 3, 4], [5, 6, 7, 8], [9]]); expect((await texts(page, r.u)).flat().every(x => x.in)).toBe(true); expect((await facts(page, r.u)).ghosts).toBe(0);
+  await page.selectOption('#pdftSh_kind', 'book'); r = await save(page, 'text=Save handout'); expect(r.name).toBe('nine_booklet.pdf'); expect(await T(r.u)).toEqual([[1], [2], [3], [4, 9], [8, 5], [6, 7]]);
+});
+
+test('preview saves nothing; the result goes on to the next tool and to the blackboard', async ({ app }) => {
+  const { page } = app; let n = 0; page.on('download', () => n++); await tool(page, 'stamp'); await page.getByRole('button', { name: 'Try it with a practice PDF' }).click(); await expect(page.locator('#pdftBody')).toContainText('8 pages');
+  await page.locator('#pdftBody').getByRole('button', { name: 'Preview first' }).click(); await expect(page.locator('.pdftpeek [data-n]')).toContainText('page 1 of 8'); expect(n).toBe(0); await page.getByRole('button', { name: 'Next page' }).click(); await expect(page.locator('.pdftpeek [data-n]')).toContainText('page 2 of 8');
+  await save(page, 'text=Save this PDF'); await page.locator('.pdftnext select').selectOption('organize'); await expect(page.locator('.pdftthumb')).toHaveCount(8); expect(await page.evaluate(() => PDFT.one.name)).toBe('practice lesson_stamped.pdf');
+  await page.locator('#pdftBody').getByRole('button', { name: 'Open on the blackboard' }).click(); await page.getByRole('button', { name: 'Open', exact: true }).click(); await expect(page.locator('.bd .bdtabs')).toContainText('practice lesson'); await page.locator('.bd [data-a="close"]').click(); await expect(page.locator('.bd')).toHaveCount(0); await expect(page.locator('.pdftthumb')).toHaveCount(8);
 });

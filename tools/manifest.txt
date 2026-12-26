@@ -273,6 +273,8 @@ src/js/research/1195-reviews.js
 src/js/research/1196-evidence.js
 src/js/research/1197-cite.js
 src/js/research/1198-example-review.js
+src/js/documents/engine/1200-handouts-pictures.js
+src/js/documents/1200-handouts-pictures.js
 src/js/biology/1153-distance-sampling.js
 src/js/biology/1154-behaviour.js
 src/js/biology/1157-repeated-counts.js

@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.86 — 2026-12-26
+**Document Studio: handouts, smaller files, and nothing lost on the way.** No statistical result changes.
+
+**Please read, if you shared part of a PDF:** in earlier versions a PDF made with *Split / extract*, *Organise pages* or *Merge* could secretly still store pages that you had left out, when a link (for example in a contents page) or a form field led to them. They were not shown, but they could be found in the file. This is repaired. If you shared such a file, for example some pages of an exam paper with answers, make it again with this version. *Metadata & privacy → Inspect this PDF* now shows hidden pages, and *Save cleaned copy* takes them out.
+
+**New**
+- **Handouts & booklet:** 2, 4, 6 or 9 slides on a sheet, or 1 to 3 with lines for notes; a heading in any language; or a booklet to print on both sides and fold.
+- **Compress → Smaller pictures:** only the pictures become smaller; the text stays text and can be searched.
+- **Bookmarks, links and fillable fields are kept** when you merge, organise or split. You are told what could not be kept.
+- **Preview first**, before a file is saved.
+- **Go on with this new file:** use the result in the next tool, or open it on the blackboard. Any PDF in the Document Studio can be opened on the blackboard.
+- **A practice PDF** (an invented lesson about mangroves) to try the tools.
+
+**Smaller changes**
+- Video 13, a literature review step by step, is linked from the Research Hub and the guide.
+- Meta-Analysis Studio: a short help on choosing the model; the heading of the forest plot is no longer covered by the download button.
+- Fast screening: the example words are about general biology.
+
+**For developers**
+- `pdftTake` copies pages between PDFs without following links to other pages; `pdftKeep` rebuilds bookmarks and forms; `pdftGhosts` finds pages that are stored but not shown.
+
 ## 1.85.1 — 2026-12-26
 **Repairs in the Document Studio.** No statistical result changes.
 

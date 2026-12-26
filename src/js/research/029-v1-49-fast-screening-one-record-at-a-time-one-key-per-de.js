@@ -15,8 +15,8 @@ function fastScreen(stage){if(!state.literature.length){appAlert('Import referen
  openForm({title:'⚡ Fast screening',submitLabel:'Start screening',values:{stage,which:'todo',inc:fsHL().inc,exc:fsHL().exc},fields:[
   {key:'stage',label:'Stage',type:'select',options:[['Title/Abstract',`Title/abstract — ${ta.todo} of ${ta.n} still to screen`],['Full text',`Full text — ${ft.todo} of ${ft.n} still to screen${ft.n?'':' (none passed title/abstract yet)'}`]],full:true},
   {key:'which',label:'Records',type:'select',options:[['todo','Only records I have not screened at this stage'],['all','All records at this stage (to review or change decisions)']],full:true},
-  {key:'inc',label:'Highlight in green (words suggesting inclusion)',full:true,placeholder:'e.g. oviposition, egg, substrate, Zygoptera',help:'Comma-separated. A word also matches longer forms: “larva” marks “larvae”.'},
-  {key:'exc',label:'Highlight in red (words suggesting exclusion)',full:true,placeholder:'e.g. review, mosquito, Anisoptera'}],
+  {key:'inc',label:'Highlight in green (words suggesting inclusion)',full:true,placeholder:'e.g. seedling, shade, growth, field experiment',help:'Comma-separated. A word also matches longer forms: “larva” marks “larvae”.'},
+  {key:'exc',label:'Highlight in red (words suggesting exclusion)',full:true,placeholder:'e.g. review, greenhouse, marine'}],
   validate:v=>{const k=fsCounts(v.stage);return !k.n?(v.stage==='Full text'?'No record has passed title/abstract screening yet (Include or Maybe).':'There are no references to screen.'):v.which==='todo'&&!k.todo?`Every record at this stage already has ${c.on?scName(c.me)+'’s':'a'} decision. Choose “All records” to review them.`:''},
   onSave:v=>{state.screenHL={inc:v.inc||'',exc:v.exc||''};save();setTimeout(()=>fsStart(v.stage,v.which),30)}})}
 function fsStart(stage,which){const mine=fsMine(stage),ids=fsEligible(stage).filter(l=>{if(which==='all')return true;const d=mine.get(String(l.id));return !d||d.decision==='Awaiting'}).map(l=>String(l.id));

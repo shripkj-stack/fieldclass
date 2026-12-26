@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.85.1)
+# FieldClass: Biology Research & Teaching — User guide (version 1.86)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -9,7 +9,7 @@
 ## Contents
 
 1. [Getting started](#1-getting-started) — What FieldClass is, opening it, where your work is kept, backups, privacy and removing your data.
-2. [Video tutorials](#2-video-tutorials) — Twelve short narrated videos (2–4 minutes each) that show FieldClass step by step.
+2. [Video tutorials](#2-video-tutorials) — Thirteen short narrated videos (2–4 minutes each) that show FieldClass step by step.
 3. [What FieldClass can do](#3-what-fieldclass-can-do) — Why use FieldClass, how it helps keep results honest, and every module and analysis on one page.
 4. [Home Dashboard](#4-home-dashboard) — Overview of your workspace, tasks and deadlines, and your profile.
 5. [Data Laboratory (Scientific Data Manager)](#5-data-laboratory-scientific-data-manager) — Design data sheets for your study, enter and check data, export documented Excel and CSV files.
@@ -192,7 +192,7 @@ The menu opens from the ☰ button at the top left, so the page has the whole wi
 
 ## 2. Video tutorials
 
-*Twelve short narrated videos (2–4 minutes each) that show FieldClass step by step.* 
+*Thirteen short narrated videos (2–4 minutes each) that show FieldClass step by step.* 
 
 The videos are on YouTube, so watching them needs an internet connection; FieldClass itself keeps working offline. On pages that have a video, a **▶ Video** button appears in the top bar next to **📖 Help**.
 
@@ -210,10 +210,11 @@ The videos are on YouTube, so watching them needs an internet connection; FieldC
 | 10 | [Systematic reviews: fast screening, two reviewers and multilevel meta-analysis](https://youtu.be/IlUYxs-_WKI) — One-key screening, Cohen’s kappa between two reviewers, and three-level models for several effect sizes per study<br>*In FieldClass: Research Hub; Meta-Analysis Studio* | 3:30 |
 | 11 | [Paste data from Excel into FieldClass](https://youtu.be/l0cS7jkQxyY) — A t-test, an ANOVA and a chi-square test without typing the data<br>*In FieldClass: Data Laboratory; Statistics Lab* | 2:28 |
 | 12 | [Digital blackboard and presentations for teachers](https://youtu.be/AQta8DUGECc) — Write on a PDF or a picture, zoom, point, save the board, import slides and present them<br>*In FieldClass: Teaching Studio: Blackboard and Presentations* | 3:22 |
+| 13 | [Literature review step by step: import, screening, PRISMA, meta-analysis and citations](https://youtu.be/ALt5p8HqV_A) — Import references, screen them, collect the data, make a forest plot, and write with citations<br>*In FieldClass: Research Hub* | 3:04 |
 
-Videos 1, 2 and 11 show version 1.76, and video 12 shows version 1.84. Videos 3 to 10 were recorded before version 1.69, so the colours, icons and the position of some buttons differ from what you see now; the steps are the same.
+Videos 1, 2 and 11 show version 1.76, video 12 shows version 1.84, and video 13 shows version 1.85. Videos 3 to 10 were recorded before version 1.69, so the colours, icons and the position of some buttons differ from what you see now; the steps are the same.
 
-All twelve: [FieldClass tutorials playlist](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
+All thirteen: [FieldClass tutorials playlist](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
 
 ### News of new versions
 
@@ -545,7 +546,7 @@ For yes/no data measured twice on the same individuals (before/after, or two met
 From version 1.70 the studio shows one section at a time: **Studies**, **Model and forest plot**, **Publication bias**, **Moderators**, **Several effects per study** and **Reporting guidance**. The result starts with the pooled effect in one sentence, how much the studies differ, and where the effect of a new study may lie.
 
 1. **Effect-size calculator** — choose the measure: log odds ratio or log risk ratio (events/totals), mean difference, Hedges’ g, log response ratio (ratio of means) or log choice ratio (counts). Enter each study’s summary data and click **Calculate and add study**. A moderator (e.g. habitat, region) can be recorded for subgroup analysis. You can also import effect sizes from CSV, or create mean-difference effects from a Data Laboratory dataset. To practise, **Load example studies** (above the effect-size dataset) adds eight invented studies on aquatic vegetation and damselfly larval density. 
-2. **Meta-analysis model** — fixed-effect, or random-effects with DerSimonian–Laird or REML. The **Knapp–Hartung** adjustment (recommended with random effects) gives more honest confidence intervals when there are few studies. **Run meta-analysis** reports the pooled effect, its CI, the prediction interval and heterogeneity (Q, τ², I²). 
+2. **Meta-analysis model** — fixed-effect, or random-effects with DerSimonian–Laird or REML. The **Knapp–Hartung** adjustment (recommended with random effects) gives more honest confidence intervals when there are few studies. Biological studies usually differ in species, place and method, so random-effects is the usual choice; decide before you see the result. **Run meta-analysis** reports the pooled effect, its CI, the prediction interval and heterogeneity (Q, τ², I²). 
 3. **Forest plot** — options for order, subgroups, labels, axis and size; export as SVG. 
 4. **Sensitivity** — leave-one-out, DL vs REML comparison, subgroup analysis. 
 5. **Publication bias** — funnel plot, Egger’s regression test and Duval & Tweedie trim-and-fill. 
@@ -1060,9 +1061,15 @@ The **Open population: size and arrivals** card in Mark–recapture uses the sam
 
 *Private PDF tools that never upload your files.* 
 
-Merge PDFs (and images as pages), organise pages (reorder, rotate, delete), split or extract pages, images → PDF (e.g. photographed field sheets), PDF → images, compress, add watermarks and page numbers, inspect and remove metadata, and extract text. The PDF engines are built into the app; files are held in memory only and nothing is uploaded. The original file is never changed; every tool saves a new copy. Merge, organise and split do not keep the bookmarks of the original or fillable form fields, and tell you so. A PDF that is protected against changes can be turned into images, read, or compressed with the strong method, but not edited. 
+Merge PDFs (and images as pages), organise pages (reorder, rotate, delete), split or extract pages, images → PDF (e.g. photographed field sheets), PDF → images, compress, make handouts and booklets, add watermarks and page numbers, inspect and remove metadata, and extract text. The PDF engines are built into the app; files are held in memory only and nothing is uploaded. The original file is never changed; every tool saves a new copy. Merge, organise and split keep the bookmarks, links and fillable fields that belong to the pages you use, and tell you what could not be kept. A PDF that is protected against changes can be turned into images, read, or compressed with the strong method, but not edited. 
 
-**🛡 Metadata & privacy** shows what a PDF carries besides its pages: author, software and dates, attached files, scripts, form data and comments. Tick what you want to remove and save a cleaned copy; from version 1.85.1 the finished copy is searched before you get it. Copies that were cleaned with an earlier version can still store removed attachments and comments: clean the original again. Names in the text or pictures of the pages are not removed.
+**👁 Preview first** shows the result page by page before anything is saved. After saving, **Go on with this new file** takes the result straight into another tool, or opens it on the blackboard. No PDF at hand? **Try it with a practice PDF** makes an invented lesson of 8 slides.
+
+**🗜 Compress** has three methods. **Smaller pictures** makes only the pictures smaller: the text stays text and can still be searched. It suits slides and reports with photos. **Clean-up only** changes nothing in the look and saves little. **Strong** turns every page into a picture; it suits scans, but the text can no longer be searched.
+
+**🖨 Handouts & booklet** puts 2, 4, 6 or 9 pages or slides on one sheet of paper, or 1 to 3 with lines for notes, with a heading in any language. To print PowerPoint slides this way, save them as a PDF first. **Booklet** puts the pages in the right order for folding: print on both sides, choose “flip on short edge”, and fold the pile in the middle.
+
+**🛡 Metadata & privacy** shows what a PDF carries besides its pages: author, software and dates, attached files, scripts, form data and comments. Tick what you want to remove and save a cleaned copy; from version 1.85.1 the finished copy is searched before you get it. Copies that were cleaned with an earlier version can still store removed attachments and comments: clean the original again. **Hidden pages** are pages that are stored in the file but not shown. Versions before 1.86 could leave them in a PDF made with Split / extract, Organise pages or Merge, when a link or a form field led to a page that was not taken. If you shared such a file, make it again. Names in the text or pictures of the pages are not removed.
 
 **🔎 Read scanned pages (OCR)** turns scans and photos of pages into searchable text with the Tesseract engine. It needs a one-time download of the engine and language models (English and Bengali); after that it works offline, and during recognition the engine has no network access.
 
