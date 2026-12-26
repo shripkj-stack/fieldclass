@@ -91,7 +91,7 @@ async function rvMerge(gi,keepId){const G=litFuzzyDuplicates(state.literature,{n
  if(!await appConfirm(`Keep “${rvLitLabel(keep).slice(0,120)}” and remove ${others.length} duplicate${others.length===1?'':'s'}? They go to Recently deleted, and their screening decisions move to the kept record where it has none for that stage and reviewer.`,{title:'Merge duplicates',ok:'Merge'}))return;
  keep.mergedFrom=keep.mergedFrom||[];
  others.forEach(o=>{keep.mergedFrom.push({id:o.id,title:o.title,author:o.author,year:o.year,doi:o.doi,source:o.source,prov:o.prov||null,mergedAt:new Date().toISOString(),by:fcWho()});
-  ['doi','abstract','journal','keywords','volume','issue','pages','url','publisher'].forEach(k=>{if(!keep[k]&&o[k])keep[k]=o[k]});
+  ['doi','abstract','journal','keywords','volume','issue','pages','url','publisher','pdf'].forEach(k=>{if(!keep[k]&&o[k])keep[k]=o[k]});
   state.screening.filter(s=>String(s.litId)===String(o.id)).forEach(s=>{const clash=state.screening.some(t=>String(t.litId)===String(keep.id)&&t.stage===s.stage&&(t.reviewer||'')===(s.reviewer||''));if(clash)state.screening.splice(state.screening.indexOf(s),1);else{s.litId=keep.id;s.referenceTitle=keep.title}});
   trashPut('Literature record (merged duplicate)',o.title||'reference',trashTake('literature',x=>x===o))});
  rvLog('literature','merged',rvLitLabel(keep),{kept:keep.id,removed:others.map(o=>o.id)});save();reviewPage();fcToast(`Merged: ${others.length} duplicate${others.length===1?'':'s'} removed`)}
@@ -209,8 +209,8 @@ function rvLogCSV(){const R=rvLogRows();download(rvCsv(R.cols,R.rows),'review_ch
 
 /* ---------- the Review Reproducibility Package ---------- */
 const RV_REVIEW_KEYS=['projects','literature','screening','screenDual','screenHL','prisma','extractions','extractCfg','extractionVersions','searchStrategies','importBatches','robAssessments','gradeAssessments','reviewLog','reviewCfg','metaStudies','metaAnalysis','metaHistory','metaAnalysisProject','metaML','metaRegCfg'];
-async function rvPackage(){try{
- const F=[],add=(n,t)=>F.push([n,t]),day=new Date().toISOString().slice(0,10),L=state.literature,B=rvList('importBatches');
+/* every file of the package: [name, text] */
+async function rvPackageFiles(){const F=[],add=(n,t)=>F.push([n,t]),day=new Date().toISOString().slice(0,10),L=state.literature,B=rvList('importBatches');
  // 1 original records
  B.forEach(b=>{if(b.raw)add(`1_references/original_files/${String(b.id).slice(-6)}_${b.file.replace(/[^\w.\- ]+/g,'_')}`,b.raw)});
  add('1_references/references.csv',rvCsv(['id','author','year','title','journal','doi','source','abstract','keywords','import_file','record_in_file','imported','imported_by','merged_duplicates'],L.map(r=>[r.id,r.author,r.year,r.title,r.journal,r.doi,r.source,r.abstract,r.keywords,r.prov&&r.prov.file||(r.prov&&r.prov.manual?'(added by hand)':''),r.prov&&r.prov.rec||'',r.prov&&r.prov.at||r.added||'',r.prov&&r.prov.by||'',(r.mergedFrom||[]).map(m=>m.id).join(' ')])));
@@ -248,7 +248,8 @@ async function rvPackage(){try{
  const enc=new TextEncoder(),man=[];for(const [n,t] of F){const b=enc.encode(t);man.push([n,b.length,await rvSha256(b)])}
  add('README.md',rvReadme(software,PR.n,man.length));add('MANIFEST-SHA256.txt',rvManifest(man));
  {const rm=F.find(f=>f[0]==='README.md')[1],mt=F.find(f=>f[0]==='MANIFEST-SHA256.txt')[1];add('ro-crate-metadata.json',ioReviewCrate([...man,['README.md',enc.encode(rm).length,await rvSha256(rm)],['MANIFEST-SHA256.txt',enc.encode(mt).length,await rvSha256(mt)]]))}
- const zip=fxZip(F);download(zip,`review_reproducibility_package_${day}.zip`,'application/zip');rvLog('workspace','exported','Reproducibility package',{files:F.length});save();fcToast(`Reproducibility package: ${F.length} files`)}
+ return F}
+async function rvPackage(){try{const F=await rvPackageFiles(),day=new Date().toISOString().slice(0,10),zip=fxZip(F);download(zip,`review_reproducibility_package_${day}.zip`,'application/zip');rvLog('workspace','exported','Reproducibility package',{files:F.length});save();fcToast(`Reproducibility package: ${F.length} files`)}
  catch(e){(window.fcErr||console.error)(e);appAlert('The package could not be made: '+e.message)}}
 function rvRobvisScript(){const tools=Object.keys(RV_ROB).filter(t=>rvList('robAssessments').some(a=>a.tool===t)),map={rob2:'ROB2',robins:'ROBINS-I',syrcle:'Generic',cee:'Generic'};
  // robvis colours judgements by name: the CEE tool's "Medium" is drawn as "Some concerns". The generic template is

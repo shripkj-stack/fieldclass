@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.86)
+# FieldClass: Biology Research & Teaching — User guide (version 1.87)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -112,6 +112,25 @@ Browsers can clear stored data (for example when you “clear browsing data”).
 **Backup status.** A small indicator in the top bar shows when you last backed up — green (recent), amber (more than a day ago, many changes since, or automatic backups paused) or red (never, or more than a week ago); click it to go to the backup settings. A yellow bar at the top of the window also reminds you when the workspace has never been backed up or a lot of work has been added since the last backup.
 
 **Opened FieldClass and found it empty?** The Home Dashboard then offers to bring your work back: **Find the newest backup in a folder…** (Chrome and Edge) looks through a backup folder you choose and restores the most recent backup, then its attached files; **Restore a backup file…** opens any backup file. 
+
+### 📁 One folder for your files (from version 1.87)
+
+From version 1.87 FieldClass can keep your files in one folder, on this computer or on a USB drive. Click **Settings & Backup → FieldClass folder → Choose a place…** once. FieldClass makes the folder “FieldClass” there with everything in it, and makes any folder again that is missing. This needs Chrome or Edge on a computer.
+
+| Folder | What is in it |
+|---|---|
+| Projects | One folder for each project, with *1 Data*, *2 Literature PDFs*, *3 Manuscripts*, *4 Results and figures* and *5 Reproducibility* |
+| Literature PDFs | Papers that belong to no project |
+| Teaching | Blackboards, saved as PDF when you close them |
+| Backups | Automatic backups, unless you chose another folder for them |
+
+**Save a project.** Open it under **Research Hub → Project workflow** and click **💾 Save to its folders**. The datasets, the list of references, the manuscripts as Word files, every recorded result, the figures and the reproducibility files go to their folders. Save again whenever you like. **A file that you changed yourself, for example in Word, is not written over:** the new version is put beside it. **⤓ ZIP** makes the same folders in one file, in every browser, without the PDFs of papers.
+
+**PDFs of papers.** On the **References** page click **＋ Add PDFs…** and choose many files at once. FieldClass reads the first two pages, finds the reference by its DOI, its title or the file name, and shows you the list to check. Each PDF is copied to the folder with a clear name, such as *Rahman 2021 Shade and the growth of tree seedlings.pdf*; your original file is not changed. **📄 PDF** opens the paper from the list and from Fast screening. If you put PDFs into the folders yourself, click **Look in the folder**.
+
+**With a USB drive.** The browser asks for permission each time you open FieldClass: click **Allow access** in Settings, or any PDF button. Your work itself still stays in the browser of the computer. To go on at another computer, download a backup to the drive before you leave, and restore it there. A USB drive can be lost or break, so keep a second copy elsewhere.
+
+The folder holds ordinary files that anyone with the drive can read. Backup protection covers only the backups. Before you share or archive a project folder, take out the PDFs that you may not share.
 
 ### Deleted something by mistake?
 

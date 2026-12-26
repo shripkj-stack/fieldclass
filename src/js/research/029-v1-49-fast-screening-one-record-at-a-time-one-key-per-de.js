@@ -35,7 +35,7 @@ function fsRender(){const o=document.getElementById('fsOverlay');if(!o||!FS)retu
  <div class="fs-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${FS.ids.length}" aria-valuenow="${FS.i}" aria-label="Progress"><i style="width:${pct}%"></i></div>
  <div class="fs-rec">
   <h2 id="fsTitle">${fsMark(l.title||'(no title)')}</h2>
-  <p class="fs-meta">${esc(l.author||'Unknown authors')}${l.year?` · ${esc(l.year)}`:''}${l.journal?` · <i>${esc(l.journal)}</i>`:''}${href?` · <a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(doi.length>60?doi.slice(0,60)+'…':doi)} ↗</a>`:''}</p>
+  <p class="fs-meta">${esc(l.author||'Unknown authors')}${l.year?` · ${esc(l.year)}`:''}${l.journal?` · <i>${esc(l.journal)}</i>`:''}${href?` · <a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(doi.length>60?doi.slice(0,60)+'…':doi)} ↗</a>`:''} ${fcdPdfBtns(l)}</p>
   ${l.keywords?`<p class="fs-kw"><b>Keywords:</b> ${fsMark(l.keywords)}</p>`:''}
   <div class="fs-abs">${l.abstract?fsMark(l.abstract):'<span class="muted">No abstract for this record. Import references as RIS or BibTeX from Scopus, Web of Science or Zotero to get abstracts.</span>'}</div>
   ${mine&&mine.decision!=='Awaiting'?`<p class="fs-prev">Your current decision: <b>${esc(mine.decision)}</b>${mine.reason?` — ${esc(mine.reason)}`:''}. Choose again to change it.</p>`:''}
@@ -92,7 +92,7 @@ function addProject(id){const r=id?state.projects.find(x=>String(x.id)===String(
  {key:'unit',label:'Experimental unit (optional)',placeholder:'e.g. pond',help:'What was treated or sampled independently.'},{key:'registration',label:'Registered protocol (optional)',placeholder:'e.g. https://osf.io/… or PROSPERO CRD…'},
  {key:'review',label:'This project uses the systematic review and meta-analysis kept in this workspace',type:'checkbox',full:true},...(rvwList(state).length>1?[{key:'reviewId',label:'Which review',type:'select',options:rvwList(state).map(x=>[String(x.id),x.title]),full:true,showIf:v=>v.review}]:[])],
  validate:v=>!r&&state.projects.some(p=>p.title.toLowerCase()===v.title.toLowerCase())?'A project with this title already exists.':'',
- onSave:v=>{const rec={title:v.title,description:v.desc,type:v.type||'Project',status:v.status,aim:v.aim,hypotheses:v.hypotheses,design:v.design,unit:v.unit,registration:v.registration,review:!!v.review,...(v.review&&v.reviewId?{reviewId:v.reviewId}:{})};if(r){const old=r.title;Object.assign(r,rec);if(old!==rec.title)state.literature.forEach(x=>{if(x.project===old)x.project=rec.title})}else state.projects.push({id:Date.now(),...rec});save();research()}})}
+ onSave:v=>{const rec={title:v.title,description:v.desc,type:v.type||'Project',status:v.status,aim:v.aim,hypotheses:v.hypotheses,design:v.design,unit:v.unit,registration:v.registration,review:!!v.review,...(v.review&&v.reviewId?{reviewId:v.reviewId}:{})};if(r){const old=r.title;Object.assign(r,rec);if(old!==rec.title)state.literature.forEach(x=>{if(x.project===old)x.project=rec.title})}else state.projects.push({id:Date.now(),...rec});save();fcStep('fcdProjectSaved',r||state.projects[state.projects.length-1]);research()}})}
 
 /* ---------- Data Laboratory ---------- */
 function dlCur(){return state.datasets.find(x=>x.id===currentDataset)}

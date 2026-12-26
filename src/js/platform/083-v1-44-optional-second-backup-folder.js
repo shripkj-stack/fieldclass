@@ -5,7 +5,7 @@ let abDir2=null,ab2State='off',ab2Hidden=false;
 
 async function abLoadCfg(){await abLoadCfgV143();abCfg={...AB2_DEFAULT,...abCfg};if(!idbDB)return;try{abDir2=(await idbGet('backupDir2'))||null}catch(e){abDir2=null}}
 async function ab2Perm(ask){if(!abDir2)return 'off';let p='prompt';try{p=await abDir2.queryPermission({mode:'readwrite'});if(p!=='granted'&&ask)p=await abDir2.requestPermission({mode:'readwrite'})}catch(e){if(e&&e.name==='NotFoundError')return 'missing';p='prompt'}return p==='granted'?'on':'paused'}
-async function autoBackupInit(){await autoBackupInitV143();if(abDir2&&abSupported()){ab2State=await ab2Perm(false);abRenderBar();if(current==='settings')settings()}}
+async function autoBackupInit(){await autoBackupInitV143();if(abDir2&&abSupported()){ab2State=await ab2Perm(false);abRenderBar();if(current==='settings')settings()}await fcStep('fcdInit');if(current==='settings')settings()}
 /* write one backup file into a folder and keep only the most recent abCfg.keep files */
 async function abWriteTo(dir,name,payload){const fh=await dir.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(await fcSeal(payload));await w.close();
  const names=[];for await(const [n,h] of dir.entries())if(h.kind==='file'&&/^(brtd|fieldclass)_autobackup_.*\.json$/.test(n))names.push(n);names.sort();
@@ -29,9 +29,9 @@ async function ab2Choose(){if(!abSupported()){appAlert('This browser cannot writ
 async function ab2Allow(){if(!abDir2)return;ab2State=await ab2Perm(true);abRenderBar();if(ab2State==='on')await abBackupNow(true);else{if(ab2State==='missing')appAlert('The second backup folder cannot be found. Plug in the drive, or choose another folder in Settings & Backup.');if(current==='settings')settings()}}
 async function ab2Remove(){if(!await appConfirm('Stop writing backups to the second folder? Files already there stay.',{title:'Second backup folder',ok:'Remove second folder'}))return;
  abDir2=null;ab2State='off';abCfg.last2Error=null;try{await idbDel('backupDir2')}catch(e){}await abSaveCfg();abRenderBar();settings()}
-async function abResume(){await abResumeV143();if(abDir2&&ab2State!=='on'){ab2State=await ab2Perm(true);if(ab2State==='on'&&abState==='on')await abBackupNow(false);abRenderBar();if(current==='settings')settings()}}
+async function abResume(){if(abCfg.inFolder&&FCD.dir)FCD.st=await fcdPerm(true);await abResumeV143();if(abDir2&&ab2State!=='on'){ab2State=await ab2Perm(true);if(ab2State==='on'&&abState==='on')await abBackupNow(false);abRenderBar();if(current==='settings')settings()}}
 async function abStop(){const had=!!abDir;await abStopV143();if(had&&!abDir&&abDir2){abDir2=null;ab2State='off';try{await idbDel('backupDir2')}catch(e){}abRenderBar();settings()}}
-async function abChooseFolder(){await abChooseFolderV143();if(abDir&&abDir2){try{if(await abDir.isSameEntry(abDir2)){abDir2=null;ab2State='off';try{await idbDel('backupDir2')}catch(e){}appAlert('The first folder is now the same as the second one, so the second folder was removed.');settings()}}catch(e){}}}
+async function abChooseFolder(){const was=abDir;await abChooseFolderV143();if(abDir!==was){abCfg.inFolder=false;await abSaveCfg()}if(abDir&&abDir2){try{if(await abDir.isSameEntry(abDir2)){abDir2=null;ab2State='off';try{await idbDel('backupDir2')}catch(e){}appAlert('The first folder is now the same as the second one, so the second folder was removed.');settings()}}catch(e){}}}
 function abRenderBarV144(){abRenderBarV143();const bar=document.getElementById('bkBar');if(!bar||bar.innerHTML||!abDir2||abState!=='on'||ab2Hidden)return;let h='';
  if(ab2State==='paused')h=`⏸ The second backup folder needs permission again. Backups continue in the first folder. <button class="small" onclick="ab2Allow()">Allow second folder</button> <button class="secondary small" onclick="ab2Hidden=true;abRenderBar()">Hide</button>`;
  else if(ab2State==='missing')h=`💾 Second backup folder not available (drive unplugged?). Backups continue in the first folder. <button class="small" onclick="ab2Allow()">Try again</button> <button class="secondary small" onclick="ab2Hidden=true;abRenderBar()">Hide</button>`;

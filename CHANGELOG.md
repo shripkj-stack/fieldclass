@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.87 — 2026-12-26
+**One folder for your files, on this computer or on a USB drive.** No statistical result changes.
+
+**For users** (Chrome or Edge on a computer)
+- **Settings & Backup → FieldClass folder:** choose a place once. FieldClass makes the folder and everything in it, for new projects too, and makes any folder again that is missing. Automatic backups and blackboards go there as well, unless you chose other folders for them.
+- **Each project in its own folders:** *1 Data*, *2 Literature PDFs*, *3 Manuscripts*, *4 Results and figures*, *5 Reproducibility*. Click **💾 Save to its folders** on the project page. A file that you changed yourself is never written over.
+- **PDFs of papers:** add many at once. FieldClass finds the reference of each PDF by its DOI, title or file name, shows the list to check, and saves each file with a clear name. Open a paper from the list of references or from Fast screening; show only the references with or without a PDF.
+- **Look in the folder** finds PDFs that you put into the folders yourself, or renamed.
+
+**In every browser**
+- **⤓ ZIP** on the project page saves the same folders in one file. PDFs of papers are left out, because most are under copyright.
+
+**Good to know**
+- Your work itself still stays in the browser; the folder holds copies, PDFs and backups. Working directly from a USB drive on several computers is planned for the next version.
+- Project files and PDFs in the folder are ordinary files. Backup protection covers only the backups.
+
+**For developers**
+- `engine/1201-folder.js` (names, matching of PDFs), `platform/1201-folder.js` (folder access). `rvPackageFiles`, `msDocxFile` and `refRis` return files without downloading them.
+
 ## 1.86 — 2026-12-26
 **Document Studio: handouts, smaller files, and nothing lost on the way.** No statistical result changes.
 

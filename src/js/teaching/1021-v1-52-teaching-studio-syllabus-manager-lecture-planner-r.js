@@ -51,7 +51,7 @@ function t152Docx(title,blocks,fname){const X=s=>String(s??'').replace(/&/g,'&am
   ['docProps/core.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${X(title)}</dc:title><dc:creator>FieldClass</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">${new Date().toISOString().slice(0,19)}Z</dcterms:created></cp:coreProperties>`],
   ['word/document.xml',doc],['word/styles.xml',styles],['word/numbering.xml',numbering]];
  if(pics.length){files[0][1]=files[0][1].replace('<Default Extension="xml"','<Default Extension="png" ContentType="image/png"/><Default Extension="xml"');const R0=files.find(f=>f[0]==='word/_rels/document.xml.rels');R0[1]=R0[1].replace('</Relationships>',pics.map((_,i)=>`<Relationship Id="rIdP${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/figure-${i+1}.png"/>`).join('')+'</Relationships>');pics.forEach((p,i)=>files.push([`word/media/figure-${i+1}.png`,p]))}
- const blob=fxZip(files);const blob2=new Blob([blob],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});download(blob2,fname,blob2.type);return blob2}
+ const blob=fxZip(files);const blob2=new Blob([blob],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});if(fname)download(blob2,fname,blob2.type);return blob2}
 
 /* ---------- Syllabus Manager ---------- */
 function teachCourses(){t152Norm();
