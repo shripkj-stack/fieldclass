@@ -9,15 +9,27 @@ const BD_W=[3,6,11,20],BD_TS=[34,48,68,96];
 function bdDark(bg){return bg!=='white'&&bg!=='cream'}
 function bdColour(c,bg){return typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)?c:(bdDark(bg)?BD_COL.dark:BD_COL.light)[c]||(bdDark(bg)?'#FFFFFF':'#111827')}
 let BD_N=0;
-function bdPage(o={}){return {id:'p'+Date.now().toString(36)+(++BD_N).toString(36),bg:o.bg||'green',pat:o.pat||'none',it:[],...(o.im?{im:o.im}:{})}}
+function bdPage(o={}){return {id:'p'+Date.now().toString(36)+(++BD_N).toString(36),bg:o.bg||'green',pat:o.pat||'none',it:[],...(o.im?{im:o.im}:{}),...(o.pg?{pg:o.pg}:{}),...(o.pw?{pw:o.pw,ph:o.ph}:{}),...(o.t?{t:o.t}:{})}}
 /* a board from a file: only known things with values of the right kind */
 function bdClean(b){const N=(v,d=0,a=-5000,z=5000)=>{v=+v;return Number.isFinite(v)?Math.max(a,Math.min(z,v)):d},C=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)?c:Math.round(N(c,0,0,7)),F=f=>typeof f==='string'&&/^[\w-]{1,60}$/.test(f)?f:'';
  const item=i=>{if(!i||typeof i!=='object')return null;if((i.k==='pen'||i.k==='mark')&&Array.isArray(i.p)){const p=i.p.slice(0,40000).map(v=>Math.round(N(v)*10)/10);if(p.length%2)p.pop();if(p.length<2)return null;const o={k:i.k,c:C(i.c),w:N(i.w,6,1,200),p};if(Array.isArray(i.q)&&i.q.length===p.length/2)o.q=i.q.map(v=>Math.round(N(v,50,0,100)));return o}
   if(i.k==='shape'&&BD_SHAPES.some(s=>s[0]===i.s))return {k:'shape',s:i.s,c:C(i.c),w:N(i.w,6,1,200),x1:N(i.x1),y1:N(i.y1),x2:N(i.x2),y2:N(i.y2),...(i.f?{f:1}:{}),...(i.d?{d:1}:{}),...(i.s==='table'?{r:Math.round(N(i.r,3,1,20)),n:Math.round(N(i.n,3,1,20))}:{})};
   if(i.k==='text'&&String(i.t||'').trim())return {k:'text',c:C(i.c),s:N(i.s,48,8,400),x:N(i.x),y:N(i.y),w:N(i.w,100,1),h:N(i.h,50,1),t:String(i.t).slice(0,5000)};
   if(i.k==='img'&&F(i.id))return {k:'img',id:F(i.id),x:N(i.x),y:N(i.y),w:N(i.w,100,1),h:N(i.h,100,1)};return null};
- const P=(Array.isArray(b&&b.pages)?b.pages:[]).filter(p=>p&&typeof p==='object').slice(0,500).map(p=>({...bdPage({bg:Object.hasOwn(BD_BOARDS,String(p.bg))?p.bg:'green',pat:BD_PATS.some(x=>x[0]===p.pat)?p.pat:'none'}),...(F(p.im)?{im:F(p.im)}:{}),it:(Array.isArray(p.it)?p.it:[]).slice(0,20000).map(item).filter(Boolean)}));return P.length?P:[bdPage()]}
+ const T=new Map(),tab=t=>{if(!t||typeof t!=='object'||!F(t.id))return null;if(!T.has(t.id))T.set(t.id,{id:t.id,n:String(t.n||'PDF').slice(0,120),s:t.s?1:0});return T.get(t.id)};
+ const P=(Array.isArray(b&&b.pages)?b.pages:[]).filter(p=>p&&typeof p==='object').slice(0,BD_MAX).map(p=>({...bdPage({bg:Object.hasOwn(BD_BOARDS,String(p.bg))?p.bg:'green',pat:BD_PATS.some(x=>x[0]===p.pat)?p.pat:'none'}),...(F(p.im)?{im:F(p.im)}:{}),...(F(p.im)&&+p.pg>0?{pg:Math.round(N(p.pg,1,1))}:{}),...(F(p.im)&&(+p.pg>0||+p.pw>0)?{pw:N(p.pw,595,1),ph:N(p.ph,842,1)}:{}),...(tab(p.t)?{t:tab(p.t)}:{}),it:(Array.isArray(p.it)?p.it:[]).slice(0,20000).map(item).filter(Boolean)}));return P.length?bdSorted(P):[bdPage()]}
 function bdFiles(pages){const s=new Set();pages.forEach(p=>{if(p.im)s.add(p.im);p.it.forEach(i=>{if(i.k==='img')s.add(i.id)})});return [...s]}
+/* v1.85 tabs: a page with t={id,n:name,s:scroll} belongs to the tab of a PDF, the others to the board. The pages of a tab stand together. */
+const BD_MAX=2000,BD_GAP=26,BD_STEPY=900+BD_GAP;
+const bdTid=p=>p&&p.t?p.t.id:'';
+function bdSorted(P){const G=new Map();P.forEach(p=>{const k=bdTid(p);if(!G.has(k))G.set(k,[]);G.get(k).push(p)});return [...G.values()].flat()}
+function bdTabsOf(P){const L=[];P.forEach((p,i)=>{const k=bdTid(p),l=L[L.length-1];if(l&&l.id===k)l.c++;else L.push({id:k,n:k?p.t.n:'Board',s:!!(k&&p.t.s),a:i,c:1})});return L}
+/* the first page and the number of pages of the tab that page i is in */
+function bdRange(P,i){const k=bdTid(P[i]);let a=i,z=i;while(a>0&&bdTid(P[a-1])===k)a--;while(z<P.length-1&&bdTid(P[z+1])===k)z++;return {a,c:z-a+1}}
+/* new pages go after page i, but never between two pages of the same PDF */
+function bdAfter(P,i){let j=i;while(j+1<P.length&&P[j].pg&&P[j+1].im===P[j].im&&bdTid(P[j+1])===bdTid(P[j]))j++;return j+1}
+/* "1-3, 8" → [1,2,3,8]; an error is a text */
+function bdPick(t,n){t=String(t||'').trim();if(!t)return Array.from({length:n},(_,i)=>i+1);const o=[];for(const s of t.split(/[,;\s]+(?![-–])/).filter(Boolean)){const m=/^(\d+)(?:\s*[-–]\s*(\d+))?$/.exec(s.trim());if(!m)return 'Write the pages like this: 1-5, 8';const a=+m[1],z=m[2]?+m[2]:a;if(a<1||z>n||a>z)return `This PDF has pages 1 to ${n}.`;for(let k=a;k<=z;k++)if(!o.includes(k))o.push(k)}return o}
 /* ---------- geometry ---------- */
 const BD_BOX=new WeakMap();
 function bdBox(i){let b=BD_BOX.get(i);if(b)return b;if(i.p){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let k=0;k<i.p.length;k+=2){x0=Math.min(x0,i.p[k]);x1=Math.max(x1,i.p[k]);y0=Math.min(y0,i.p[k+1]);y1=Math.max(y1,i.p[k+1])}const h=i.w/2;b={x:x0-h,y:y0-h,w:x1-x0+i.w,h:y1-y0+i.w}}else if(i.k==='shape')b={x:Math.min(i.x1,i.x2)-i.w/2,y:Math.min(i.y1,i.y2)-i.w/2,w:Math.abs(i.x2-i.x1)+i.w,h:Math.abs(i.y2-i.y1)+i.w};else b={x:i.x,y:i.y,w:i.w,h:i.h};BD_BOX.set(i,b);return b}

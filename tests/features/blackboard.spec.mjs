@@ -45,7 +45,7 @@ test('PDF: all pages, white paper, empty pages left out, one page', async ({ app
   expect(await pdf(async () => {})).toEqual([2, 960]); expect(await pdf(async () => { await page.locator('#bp_e').uncheck(); await page.locator('#bp_w').check(); })).toEqual([3, 960]); expect(await pdf(async () => page.locator('[name=bp_p][value=one]').check())).toEqual([1, 960]);
   expect(await page.evaluate(() => { const f = o => [...bdPicture(BD.pages[0], 160, o).getContext('2d').getImageData(2, 2, 1, 1).data.slice(0, 3)]; return [f({}).join() !== '255,255,255', f({ bg: 'white', nl: 1 }).join()]; })).toEqual([true, '255,255,255']);
   // pages of a PDF become pages to write on
-  await page.evaluate(async () => { const b = await bdPdfBytes(BD.pages, {}); await bdAddPages([new File([b], 'x.pdf', { type: 'application/pdf' })]); }); await expect(page.locator('[data-no]')).toHaveText('4 / 6'); expect(await page.evaluate(() => !!bdP().im && BD_IM[bdP().im].naturalWidth > 1000)).toBe(true);
+  await page.evaluate(async () => { const b = await bdPdfBytes(BD.pages, {}); await bdAddPages([new File([b], 'x.pdf', { type: 'application/pdf' })], false, 'board'); }); await expect(page.locator('[data-no]')).toHaveText('4 / 6'); await expect.poll(() => page.evaluate(() => !!bdP().im && !!BD_IM[bdKeyOf(bdP())] && BD_IM[bdKeyOf(bdP())].naturalWidth > 1000)).toBe(true);
 });
 
 test('touch: a finger writes, two fingers zoom without a stray line, a pen shuts out the hand', async ({ app }) => {
@@ -92,7 +92,7 @@ test('zoom bar: larger, part of the page, page width for a PDF, moving, page dow
   await page.keyboard.press('z'); await drag(page, [400, 200], [800, 425]); const a = await v(); expect([Math.round(a.z), Math.round(a.x / 10), Math.round(a.y / 10), await page.evaluate(() => BD.tool)]).toEqual([4, 40, 20, 'pen']); expect(await items(page)).toEqual([]);
   await bar.getByRole('button', { name: 'Move the page' }).click(); await drag(page, [600, 300], [500, 300]); expect((await v()).x).toBeGreaterThan(a.x + 60); expect(await items(page)).toEqual([]); await bar.getByRole('button', { name: 'Move the page' }).click(); expect(await page.evaluate(() => BD.tool)).toBe('pen');
   const x = (await v()).x; await page.keyboard.down(' '); await drag(page, [600, 300], [650, 300]); await page.keyboard.up(' '); expect((await v()).x).toBeLessThan(x); expect(await items(page)).toEqual([]); await drag(page, [600, 300], [650, 300]); expect(await items(page)).toEqual(['pen']);
-  await page.evaluate(async () => { const { PDFLib } = await pdftLoad(), d = await PDFLib.PDFDocument.create(); d.addPage([595, 842]); d.addPage([595, 842]); await bdAddPages([new File([await d.save()], 'a.pdf', { type: 'application/pdf' })]); }); await bar.locator('[data-a=zwide]').click(); const w = await v(); expect(w.z).toBeGreaterThan(2.2); expect(w.y).toBe(0); await expect(page.locator('[data-no]')).toHaveText('2 / 3');
+  await page.evaluate(async () => { const { PDFLib } = await pdftLoad(), d = await PDFLib.PDFDocument.create(); d.addPage([595, 842]); d.addPage([595, 842]); await bdAddPages([new File([await d.save()], 'a.pdf', { type: 'application/pdf' })], false, 'board'); }); await bar.locator('[data-a=zwide]').click(); const w = await v(); expect(w.z).toBeGreaterThan(2.2); expect(w.y).toBe(0); await expect(page.locator('[data-no]')).toHaveText('2 / 3');
   await page.keyboard.press('PageDown'); expect((await v()).y).toBeGreaterThan(200); await page.keyboard.press('PageDown'); await page.keyboard.press('PageDown'); await expect(page.locator('[data-no]')).toHaveText('3 / 3'); await expect.poll(v).toEqual(w); await page.keyboard.press('0'); expect((await v()).z).toBe(1);
 });
 
@@ -130,4 +130,45 @@ test('phone, dark mode and accessibility', async ({ app }) => {
   const { page } = app; await page.setViewportSize({ width: 390, height: 844 }); await page.evaluate(() => ftDo('set', 60)); expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true); await page.locator('#clockBtn').click(); expect(await page.evaluate(() => { const r = document.getElementById('ftPanel').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; })).toBe(true);
   expect(await axe(page, '#ftPanel')).toEqual([]); await page.keyboard.press('Escape'); await start(page); expect(await page.evaluate(() => { const r = BD.ov.querySelector('.bdbar').getBoundingClientRect(); return [BD.ov.scrollWidth <= innerWidth, r.bottom <= innerHeight + 1, BD.k > .2]; })).toEqual([true, true, true]); expect(await axe(page, '.bd')).toEqual([]);
   await page.locator('[data-a=close]').click(); await page.setViewportSize({ width: 1366, height: 768 }); await page.evaluate(() => document.getElementById('themeBtn').click()); await page.locator('#clockBtn').click(); await page.waitForTimeout(300); expect(await axe(page, '#ftPanel')).toEqual([]); expect(await axe(page, '.topbar')).toEqual([]);
+});
+
+// v1.85: a PDF opens in a tab of its own, to scroll or page by page; its pages are drawn when they are shown
+const pdfFile = (page, name, n, w = 595, h = 842) => page.evaluate(async ([n, w, h, name]) => { const { PDFLib } = await pdftLoad(), d = await PDFLib.PDFDocument.create(); for (let i = 0; i < n; i++) d.addPage([w, h]).drawText(`${name} ${i + 1}`, { x: 40, y: h - 60, size: 24 }); return btoa(String.fromCharCode(...await d.save())); }, [n, w, h, name]).then(b => ({ name, mimeType: 'application/pdf', buffer: Buffer.from(b, 'base64') }));
+const tabs = page => page.evaluate(() => bdTabsOf(BD.pages).map(t => `${t.n}:${t.c}`));
+
+test('PDF files open in tabs: scrolling, page by page, closing, saving and exporting', async ({ app }) => {
+  const { page } = app; await start(page); await drag(page, [100, 200], [600, 300]);
+  const a = await pdfFile(page, 'cells.pdf', 30), b = await pdfFile(page, 'water.pdf', 12), pick = async (f, how, only) => { await page.locator('[data-f=pdf]').last().setInputFiles(f); await page.locator(`[name=bq_h][value=${how}]`).check(); if (only) await page.fill('#bq_p', only); await page.locator('.tmodal-back [data-ok]').click(); };
+  await page.locator('[data-p=ins]').click(); await pick(a, 'scroll'); await expect(page.locator('[data-no]')).toHaveText('1 / 30'); expect(await tabs(page)).toEqual(['Board:1', 'cells:30']);
+  // only the pages near the screen are drawn, and the PDF is kept once
+  await expect.poll(() => page.evaluate(() => !!BD_IM[bdKeyOf(bdP())])).toBe(true); expect(await page.evaluate(() => [Object.keys(BD_IM).length < 5, bdFiles(BD.pages).length])).toEqual([true, 1]);
+  const box = await page.locator('.bdtop').boundingBox(); await page.mouse.move(box.x + 300, box.y + 200); for (let i = 0; i < 8; i++) await page.mouse.wheel(0, 600); await expect.poll(() => page.evaluate(() => BD.i)).toBeGreaterThan(2);
+  // writing goes to the page under the pen, also when two pages are on the screen
+  await page.evaluate(() => { bdGo(5); BD.v.y = 700; BD.v.z = 1.5; bdDraw(); }); await drag(page, [700, 1000], [900, 1010]); expect(await page.evaluate(() => [BD.i, BD.pages[6].it.length, BD.pages[5].it.length, BD.pages[6].it[0].p[1] < 120])).toEqual([6, 1, 0, true]);
+  await page.keyboard.press('Control+z'); expect(await page.evaluate(() => BD.pages[6].it.length)).toBe(0); await page.keyboard.press('Control+y');
+  // the scroll bar goes to the end
+  const r = await page.locator('.bdrail i').boundingBox(); await page.mouse.move(r.x + 8, r.y + 10); await page.mouse.down(); await page.mouse.move(r.x + 8, r.y + 2000, { steps: 4 }); await page.mouse.up(); await expect(page.locator('[data-no]')).toHaveText('30 / 30'); expect(await page.evaluate(() => { const v = { ...BD.v }; bdClampV(v); return v.y === BD.v.y; })).toBe(true);
+  // a second PDF has its own tab; the first one stays where it was
+  await page.locator('.bdplus input').setInputFiles(b); await page.locator('[name=bq_h][value=pages]').check(); await page.fill('#bq_p', '20'); await page.locator('.tmodal-back [data-ok]').click(); await expect(page.locator('#tModalErr')).toContainText('pages 1 to 12'); await page.fill('#bq_p', '1-3, 8'); await page.locator('.tmodal-back [data-ok]').click();
+  await expect(page.locator('[data-no]')).toHaveText('1 / 4'); expect(await tabs(page)).toEqual(['Board:1', 'cells:30', 'water:4']); expect(await page.evaluate(() => BD.pages.slice(-4).map(p => p.pg))).toEqual([1, 2, 3, 8]);
+  await page.keyboard.press('ArrowLeft'); await expect(page.locator('[data-no]')).toHaveText('1 / 4'); await page.keyboard.press('ArrowRight'); await expect(page.locator('[data-no]')).toHaveText('2 / 4');
+  await page.locator('.bdtab', { hasText: 'cells' }).locator('button').first().click(); await expect(page.locator('[data-no]')).toHaveText('30 / 30'); expect(await page.evaluate(() => BD.v.z)).toBeCloseTo(1.5);
+  await page.getByRole('button', { name: 'Page by page' }).click(); await expect(page.locator('.bdrail')).toBeHidden(); await page.getByRole('button', { name: 'Scroll' }).click(); await expect(page.locator('.bdrail')).toBeVisible();
+  // closing a tab, and taking it back
+  await page.getByRole('button', { name: 'Close water' }).click(); expect(await tabs(page)).toEqual(['Board:1', 'cells:30']); await page.locator('.bdbar [data-a=undo]').click(); expect(await tabs(page)).toEqual(['Board:1', 'cells:30', 'water:4']);
+  // PDF of this tab: pages without writing are copied, so that they stay text
+  await page.locator('.bdbar [data-a=pdf]').click(); await page.locator('[name=bp_p][value=tab]').check(); const [d] = await Promise.all([page.waitForEvent('download'), page.locator('.tmodal-back [data-ok]').click()]); expect(d.suggestedFilename()).toBe('cells.pdf'); const len = fs.statSync(await d.path()).size;
+  const u = [...fs.readFileSync(await d.path())]; expect(await page.evaluate(async u => { const q = await pdftOpenJS(new Uint8Array(u)); const t = async n => (await (await q.getPage(n)).getTextContent()).items.map(i => i.str).join(''); return [q.numPages, await t(3), await t(6)]; }, u)).toEqual([30, 'cells.pdf 3', '']); expect(len).toBeLessThan(1500000);
+  // closed and opened again
+  await page.locator('[data-a=close]').click(); await expect(page.locator('.bd')).toHaveCount(0); await page.locator('.bdthumb').first().click(); await expect(page.locator('.bdtab')).toHaveCount(3); await page.locator('.bdtab', { hasText: 'cells' }).locator('button').first().click(); await expect.poll(() => page.evaluate(() => !!BD_IM[bdKeyOf(bdP())])).toBe(true); expect(await page.evaluate(() => BD.pages[6].it.length)).toBe(1); await axe(page, '.bd');
+});
+
+test('a PDF put between the pages of the board never splits another PDF; several files at once; cancel', async ({ app }) => {
+  const { page } = app; await start(page); const a = await pdfFile(page, 'a.pdf', 3), b = await pdfFile(page, 'b.pdf', 2), open = async f => { await page.locator('[data-p=ins]').click(); await page.locator('.bdpop [data-f=pdf]').setInputFiles(f); };
+  await open(a); await page.locator('[name=bq_h][value=board]').check(); await page.locator('.tmodal-back [data-ok]').click(); await expect(page.locator('[data-no]')).toHaveText('2 / 4');
+  await open(b); await expect(page.locator('[name=bq_h][value=board]')).toBeChecked(); await page.locator('.tmodal-back [data-ok]').click(); await expect(page.locator('[data-no]')).toHaveText('5 / 6'); expect(await page.evaluate(() => { const L = BD.pages.map(p => p.im || '-'); return [L[1] === L[3], L[4] === L[5], L[3] !== L[4]]; })).toEqual([true, true, true]);
+  await open([a, b]); await expect(page.locator('#bq_p')).toHaveCount(0); await page.locator('[name=bq_h][value=scroll]').check(); await page.locator('.tmodal-back [data-ok]').click(); await expect.poll(() => tabs(page)).toEqual(['Board:6', 'a:3', 'b:2']); await expect(page.locator('[data-no]')).toHaveText('1 / 3');
+  await open(a); await page.locator('.tmodal-back [data-x]').first().click(); await page.waitForTimeout(200); expect(await tabs(page)).toEqual(['Board:6', 'a:3', 'b:2']);
+  // from the list of boards: the PDF alone, and an empty board beside it when it is wanted
+  await page.locator('[data-a=close]').click(); await page.locator('.tfilebtn input[multiple]').setInputFiles(b); await page.locator('.tmodal-back [data-ok]').click(); await expect.poll(() => tabs(page)).toEqual(['b:2']); await page.getByRole('button', { name: '＋ Board' }).click(); expect(await tabs(page)).toEqual(['Board:1', 'b:2']); await expect(page.locator('[data-no]')).toHaveText('1 / 1');
 });

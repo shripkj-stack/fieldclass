@@ -13,8 +13,15 @@
 - **Word file:** figures are now placed in the document, not saved beside it.
 - **An example review** (invented data), and a "Next" line in each section.
 
+**For users** (Teaching Studio → Blackboard)
+- **A PDF opens much faster.** The first page appears at once, because each page is drawn only when you come to it. Before, all pages were turned into pictures first.
+- **Tabs:** each PDF has its own tab beside the board. **Repaired:** a second PDF was put between the pages of the first one.
+- **Choose how to open a PDF:** the whole PDF to scroll, page by page, or as pages of the board; all pages or only some.
+- **Saving as PDF:** only this tab, or only the pages that you wrote on. PDF pages without writing are copied as they are, so their text stays text.
+
 **For developers**
 - `src/js/research/engine/1192-reference-files.js`, `1193-citations.js`, `1194-reviews.js`; pages in `src/js/research/1195`–`1198`. Tests: `tests/references.mjs`, `tests/features/research-hub.spec.mjs`.
+- Blackboard: a page of a PDF is `{im: file, pg: page, pw, ph}` and the PDF is kept once; `t` names the tab of a page. `bdRange`, `bdAfter`, `bdPick` in `engine/1186-blackboard.js`; two more tests in `tests/features/blackboard.spec.mjs`. Boards from earlier versions open without a change.
 - New in a workspace: `reviews`, `reviewId`, `extractCfg`; `litId` in extraction records; `rv` in the data of a meta-analysis record. The open review stays in the same places as before (`literature`, `screening`, …), so older backups open without a change.
 
 ## 1.84.1 — 2026-12-25

@@ -806,7 +806,15 @@ Teaching Studio → **🖍 Blackboard** (the button at the top, or Create → Bl
 - **Clock and timer** are in the tools; a running timer is shown on the board.
 - **More room:** press **H** to hide or show the tools and **F** for full screen on or off, or use the two buttons at the end of the zoom bar. While the tools are hidden, a small button at the lower right brings them back.
 
-**Write on your pictures and PDF files.** *＋ Write on a PDF or pictures* on the Blackboard page, or the picture button on the board, opens each picture or PDF page as a page to write on: a figure, a photograph, a question paper or your lecture slides. You can also put a picture, one of the drawings without labels (cell, heart, flower…) or one of your own diagrams on the page and label it with the class. Paste with Ctrl+V or drop files on the board.
+**Write on your pictures and PDF files.** *＋ Write on a PDF or pictures* on the Blackboard page, or the picture button on the board, opens them as pages to write on: a figure, a photograph, a question paper or your lecture slides. You can also put a picture, one of the drawings without labels (cell, heart, flower…) or one of your own diagrams on the page and label it with the class. Paste with Ctrl+V or drop files on the board.
+
+From version 1.85 FieldClass asks how to open a PDF:
+
+- **Whole PDF, to scroll:** all pages under each other, as in a PDF reader. Scroll with the mouse wheel, two fingers or the bar at the right, and write anywhere.
+- **Page by page:** one page fills the screen, and the arrows turn the page.
+- **As pages of the board:** the pages come between the pages of your board. A PDF is never put inside another PDF.
+
+For the first two, each PDF gets its own **tab** at the top, beside the tab of the board. Change between them with a click; every tab stays where you left it. **＋ PDF** opens another file, and **Scroll** and **Page by page** at the right change the way you read. Closing a tab takes its pages and your writing on them off the board; **Undo** brings them back. You can also open only some pages, for example 1-5, 8. The first page appears at once, also with a long PDF, because a page is drawn only when you come to it. When you save, choose **Only this tab** or **Only the pages that I wrote on**.
 
 **Zoom.** The bar at the lower right shows the zoom. **−** and **＋** change it, and a click on the number shows the whole page again.
 
