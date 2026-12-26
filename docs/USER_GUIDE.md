@@ -595,7 +595,7 @@ Each section starts with a **Next** line that says what to do now. The usual way
 4. **Meta-analysis**, if the studies have numbers that can be combined.
 5. **Manuscripts:** insert the methods text, the PRISMA numbers and diagram and the table of studies with **＋ From the review**, and cite the references.
 
-To try it without your own files, open the **References** section when it is empty and click **See an example review**. It opens as a separate review about shade and the growth of tree seedlings. All its references and numbers are invented; delete it with **Delete** beside its name.
+To try it without your own files, open the **References** section when it is empty and click **Open the example review**. It opens as a separate review about shade and the growth of tree seedlings. All its references and numbers are invented; delete it with **Delete** beside its name.
 
 ### More than one review (from version 1.85)
 
