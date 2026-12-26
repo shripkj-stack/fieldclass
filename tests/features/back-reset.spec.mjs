@@ -43,7 +43,7 @@ test('Biology Toolkit: every calculation has a Reset that leaves the others alon
     for (let i = 0; i < n; i++) { if (t === 'behaviour' && i === 0) continue;
       await page.evaluate(i => tlShow(i), i); const u = page.locator('#bioBody > .tlunit').nth(i); if (await u.getByRole('button', { name: 'Reset' }).count() !== 1) { missing.push(t + i); continue; }
       const ex = u.getByRole('button', { name: 'Use example data' }); if (await ex.count()) await ex.first().click(); else await page.evaluate(i => document.querySelectorAll('#bioBody > .tlunit')[i].querySelectorAll('input[data-bio]').forEach(e => { e.value = '2'; }), i);
-      if (await u.locator('.slfound').count() === 0 && await u.locator('button.main').count()) await u.locator('button.main').first().click(); await page.waitForTimeout(100); await expect.poll(() => page.evaluate(() => FC_BUSY_ON.size), { timeout: 60_000 }).toBe(0); await page.waitForTimeout(50); const mid = await read(), had = await u.locator('.slfound').count();
+      if (await u.locator('.slfound').count() === 0 && await u.locator('button.main').count()) await u.locator('button.main').first().click(); await page.waitForTimeout(100); await expect.poll(() => page.evaluate(() => FC_BUSY_ON.size + (MS.busy ? 1 : 0)), { timeout: 60_000 }).toBe(0); await page.waitForTimeout(50); const mid = await read(), had = await u.locator('.slfound').count();
       await u.getByRole('button', { name: 'Reset' }).click(); await page.waitForTimeout(30); const now = await read(); if (now[i] !== start[i] || await u.locator('.slfound').count()) left.push(`${t}${i}: ${now[i].slice(0, 60)} <> ${start[i].slice(0, 60)}`); now.forEach((v, j) => { if (j !== i && v !== mid[j]) left.push(`${t}${i} changed ${j}`); });
       await page.locator('#appToasts').getByRole('button', { name: 'Undo' }).click(); await page.waitForTimeout(30); const undone = await read(); if (undone[i] !== mid[i] || await u.locator('.slfound').count() !== had) left.push(`${t}${i} undo`);
     }
@@ -56,6 +56,18 @@ test('Reset during a calculation, then Undo: the calculation starts again and gi
   for (const wait of [10, 260]) { await page.evaluate(() => { go('biology'); bioSetTab('counts'); }); const u = page.locator('#bioBody > .tlunit').first(); await u.getByRole('button', { name: 'Use example data' }).click(); await page.waitForTimeout(wait);
     await u.getByRole('button', { name: 'Reset' }).click(); await expect(u.locator('.slout')).toHaveText(''); await page.waitForTimeout(300); await expect(u.locator('.slout')).toHaveText('');
     await page.locator('#appToasts').getByRole('button', { name: 'Undo' }).click(); await expect(u.locator('.slmain')).toBeVisible({ timeout: 60_000 }); await expect(u.locator('.fcbusy')).toHaveCount(0); }
+});
+
+test('Many sites: every view, and Reset with Undo, at any moment of the calculation', async ({ app }) => {
+  const { page } = app; test.setTimeout(120_000);
+  // the last part of the calculation is held back, so that the moment does not depend on the speed of the computer
+  await page.evaluate(() => { window.__run = fcRunAsync; window.__held = []; fcRunAsync = (id, i, o) => i.op === 'msPermanova' || i.op === 'msEnvfit' ? new Promise((res, rej) => __held.push(() => __run(id, i, o).then(res, rej))) : __run(id, i, o); go('biology'); bioSetTab('multisite'); });
+  const u = page.locator('#bioBody > .tlunit').first(); await u.getByRole('button', { name: 'Use example data' }).first().click(); if (!await page.evaluate(() => MS.busy)) await u.locator('button.main').first().click();
+  await expect.poll(() => page.evaluate(() => !!MS.res?.nmds && __held.length > 0), { timeout: 60_000 }).toBe(true);
+  await page.evaluate(() => { for (const [k] of MS_VIEWS) { MS.view = k; msRenderOut(); } MS.view = 'nmds'; msRenderOut(); });
+  await u.getByRole('button', { name: 'Reset' }).click(); await page.waitForTimeout(100);
+  await page.evaluate(() => { fcRunAsync = __run; }); await page.locator('#appToasts').getByRole('button', { name: 'Undo' }).click(); await page.evaluate(() => __held.forEach(f => f()));
+  await expect.poll(() => page.evaluate(() => !!MS.res?.ef && !MS.busy), { timeout: 60_000 }).toBe(true); await expect(u.locator('.slfound')).toHaveCount(1); await expect(page.locator('#msFigNmds svg')).toBeVisible();
 });
 
 test('models, mixed models, power, charts and the sheet designer have a Reset with Undo', async ({ app }) => {
