@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.85.1 — 2026-12-26
+**Repairs in the Document Studio.** No statistical result changes.
+
+**Please read, if you cleaned a PDF with “Metadata & privacy”:** in earlier versions attached files, scripts and comments were made invisible, but they were still stored in the cleaned copy. Update, and clean the **original** PDF again before you share it. *Inspect this PDF* now shows such leftovers, also in copies that you made earlier.
+
+**Repaired**
+- **Metadata & privacy:** what you tick is really taken out, and the finished file is opened again and searched before you get it. *Inspect this PDF* no longer stops with an error when a PDF has an XMP block.
+- **Read scanned pages (OCR):** the text of one scan can no longer be saved on the pages of another PDF.
+- **Watermark & page numbers:** page numbers and footer stand inside the visible page, also in cropped PDFs; Bengali and other scripts work in the page number.
+- **Merge:** bookmarks with Bengali names or brackets are correct; WebP pictures can be added; protected PDFs are marked in the list.
+- **Split / extract:** “Extract” uses all page groups that you write. Page groups of the last PDF are not kept for the next one.
+- **Compress:** a copy that is less than 1 % smaller is not saved.
+- **Merge, organise and split** tell you when bookmarks or fillable form fields are not kept.
+- Files and pages can be reached with the keyboard; selected pages are readable in dark mode; wider fields on a phone.
+
+**For developers**
+- pdf-lib writes every object that it knows, also unreachable ones: `pdftPrune` removes them, `pdftHidden` searches a file. New tests in `tests/features/document-studio.spec.mjs` examine the saved files.
+
 ## 1.85 — 2026-12-26
 **From search to manuscript: a better Research Hub.** No statistical result changes.
 
