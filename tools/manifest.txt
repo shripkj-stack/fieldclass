@@ -237,6 +237,9 @@ src/js/validation/engine/1100-plausibility.js
 src/js/validation/1101-method-registry-data.js
 src/js/validation/1102-method-registry-page.js
 src/js/research/engine/1110-review-reproducibility.js
+src/js/research/engine/1192-reference-files.js
+src/js/research/engine/1193-citations.js
+src/js/research/engine/1194-reviews.js
 src/js/research/1111-review-reproducibility.js
 src/js/platform/engine/1120-engine-contract.js
 src/js/platform/engine/1121-analysis-records.js
@@ -266,6 +269,10 @@ src/js/platform/1133-project-workflow.js
 src/js/statistics/1141-statistics-lab.js
 src/js/biology/1143-tool-pages.js
 src/js/platform/1144-page-sections.js
+src/js/research/1195-reviews.js
+src/js/research/1196-evidence.js
+src/js/research/1197-cite.js
+src/js/research/1198-example-review.js
 src/js/biology/1153-distance-sampling.js
 src/js/biology/1154-behaviour.js
 src/js/biology/1157-repeated-counts.js

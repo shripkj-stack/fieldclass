@@ -10,6 +10,8 @@ const FC_WORKSPACE=[
  ['projects','list','Projects',{mine:1}],['literature','list','Literature records',{mine:1}],['screening','list','Screening records'],
  ['extractions','list','Extraction records'],['manuscripts','list','Manuscripts',{mine:1}],['tasks','list','Tasks',{mine:1}],['activeProject','value','Active project',{type:'string',def:''}],
  ['prisma','settings','PRISMA flow counts'],['screenHL','settings','Screening highlights'],['screenDual','settings','Two-reviewer screening'],
+ // Several reviews in one workspace (v1.85): the open one is in the usual lists, the others are kept here
+ ['reviews','list','Reviews',{mine:1,lazy:1}],['reviewId','value','Open review',{type:'string',def:'main'}],['extractCfg','settings','Fields of the evidence records'],
  // Review reproducibility (v1.62)
  ['searchStrategies','list','Search strategies',{mine:1,lazy:1}],['importBatches','list','Imported reference files',{lazy:1}],['reviewLog','list','Review change log',{lazy:1}],
  ['extractionVersions','list','Earlier versions of extraction records',{lazy:1}],['robAssessments','list','Risk-of-bias assessments',{mine:1,lazy:1}],

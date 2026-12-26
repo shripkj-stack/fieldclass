@@ -47,6 +47,10 @@ function fcWsMergeList(B,M,T,copy,newId){const kb=fcWsRecKeys(B),km=fcWsRecKeys(
   out.splice(at,0,r);keys.splice(at,0,k);added++});
  return {list:out,added,copies}}
 function fcWsMerge(base,mine,theirs,newId){const out={},foreign=[];let added=0,copies=0;base=base||{};
+ /* v1.85: the other window may have another review open; compare both with the review that is open here */
+ if(mine.reviews!==undefined||theirs.reviews!==undefined){const id=rvwCur({reviewId:mine.reviewId?JSON.parse(mine.reviewId):''}),R=mine.reviews?JSON.parse(mine.reviews):[],t=(R.find(r=>String(r.id)===id)||{}).title;theirs=rvwAlignParts(theirs,id,t);if(Object.keys(base).length)base=rvwAlignParts(base,id,t);
+  if(mine.reviews!==undefined&&theirs.reviews!==undefined){const T=JSON.parse(theirs.reviews),B=base.reviews?JSON.parse(base.reviews):[];let ch=false;R.forEach(m=>{const x=T.find(r=>String(r.id)===String(m.id)),b=B.find(r=>String(r.id)===String(m.id));if(!x||!m.data||!x.data||JSON.stringify(m.data)===JSON.stringify(x.data))return;const g=fcWsMerge(b&&b.data?fcWsParts(b.data):{},fcWsParts(m.data),fcWsParts(x.data),newId);if(JSON.stringify(m.data)!==fcWsJoin(g.parts))ch=true;added+=g.added;copies+=g.copies;m.data=x.data=JSON.parse(fcWsJoin(g.parts));if(b&&m.title===b.title)m.title=x.title;else x.title=m.title});
+   if(ch){foreign.push('reviews')}mine={...mine,reviews:JSON.stringify(R)};theirs={...theirs,reviews:JSON.stringify(T)}}}
  for(const k of [...Object.keys(mine),...Object.keys(theirs).filter(x=>!(x in mine))]){const b=base[k],m=mine[k],t=theirs[k];
   if(m===t||t===b){if(m!==undefined)out[k]=m;continue}
   if(m===b){foreign.push(k);if(t!==undefined)out[k]=t;if(FC_WS[k]&&FC_WS[k].kind==='list'&&t){const n=JSON.parse(t).length-(m?JSON.parse(m).length:0);if(n>0&&FC_WS[k].mine)added+=n}continue}
@@ -59,7 +63,7 @@ function fcWsMerge(base,mine,theirs,newId){const out={},foreign=[];let added=0,c
    for(const q of new Set([...Object.keys(M),...Object.keys(T)]))if(J(M[q])===J(B0[q])){if(T[q]===undefined)delete o[q];else o[q]=T[q]}r=J(o)}
   else if(k==='_savedAt')r=String(Math.max(M,T));
   out[k]=r;if(r!==m)foreign.push(k)}
- return {parts:out,added,copies,foreign:foreign.filter(k=>k!=='_savedAt'&&k!=='appVersion')}}
+ return {parts:out,added,copies,foreign:[...new Set(foreign)].filter(k=>k!=='_savedAt'&&k!=='appVersion')}}
 /* The tamper-evident log is a chain, so the entries of this window are written again after those of the other window.
    A record that both windows know may need one more entry; the page adds it (fcAnLogAppend) when it takes the result over. */
 function fcWsMergeLog(B,M,T){const E=x=>x&&Array.isArray(x.entries)?x.entries:[],b=E(B),m=E(M),t=E(T);if(!m.length)return T;if(!t.length)return M;

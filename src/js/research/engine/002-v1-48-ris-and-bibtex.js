@@ -7,10 +7,12 @@ function refParseRIS(text){const out=[];let cur=null,last=null;
  String(text).replace(/^﻿/,'').split(/\r?\n/).forEach(line=>{const m=line.match(/^([A-Z][A-Z0-9])  ?- ?(.*)$/);
   if(!m){if(cur&&last&&line.trim())cur['_'+last]=(cur['_'+last]||'')+' '+line.trim();return}
   const tag=m[1],v=m[2].trim();last=tag;
-  if(tag==='TY'){push();cur={author:[],keywords:[],_ty:v};return}
-  if(!cur)cur={author:[],keywords:[]};
+  if(tag==='TY'){push();cur={author:[],keywords:[],editor:[],type:refType(v)};return}
+  if(!cur)cur={author:[],keywords:[],editor:[]};
   if(tag==='ER'){push();last=null;return}
-  if(['AU','A1','A2'].includes(tag)&&tag!=='A2'){if(v)cur.author.push(v);return}
+  if(tag==='AU'||tag==='A1'){if(v)cur.author.push(v);return}
+  if(tag==='A2'||tag==='ED'){if(v)cur.editor.push(v);return}
+  {const k={VL:'volume',IS:'issue',SP:'sp',EP:'ep',PB:'publisher',CY:'place'}[tag];if(k){if(!cur[k])cur[k]=v;return}}
   if((tag==='TI'||tag==='T1')&&!cur.title){cur.title=v;return}
   if(['PY','Y1','DA','Y2'].includes(tag)&&!cur.year){const y=v.match(/\d{4}/);if(y)cur.year=y[0];return}
   if(['JO','JF','T2','JA','J2','BT'].includes(tag)&&!cur.journal){cur.journal=v;return}
@@ -19,7 +21,7 @@ function refParseRIS(text){const out=[];let cur=null,last=null;
   if((tag==='AB'||tag==='N2')&&!cur.abstract){cur.abstract=v;return}
   if(tag==='KW'){if(v)cur.keywords.push(v);return}
   if(tag==='DB'||tag==='DP'){if(!cur.source)cur.source=v;return}});
- push();return out.map(r=>({author:r.author.join('; '),year:r.year||'',title:(r.title||'')+(r._TI||r._T1||''),journal:r.journal||'',doi:r.doi||'',abstract:(r.abstract||'')+(r._AB||r._N2||''),keywords:r.keywords.join('; '),source:r.source||'',url:r.url||''}))}
+ push();return out.map(r=>({author:r.author.join('; '),year:r.year||'',title:(r.title||'')+(r._TI||r._T1||''),journal:r.journal||'',doi:r.doi||'',abstract:(r.abstract||'')+(r._AB||r._N2||''),keywords:r.keywords.join('; '),source:r.source||'',url:r.url||'',type:r.type||'article',volume:r.volume||'',issue:r.issue||'',pages:r.sp?r.sp+(r.ep&&!/[-–]/.test(r.sp)?'-'+r.ep:''):'',publisher:r.publisher||'',place:r.place||'',editor:r.editor.join('; ')}))}
 function refBibClean(v){return String(v||'').replace(/\\&/g,'&').replace(/\\%/g,'%').replace(/\\_/g,'_').replace(/\\#/g,'#').replace(/\\\$/g,'$')
  .replace(/\{\\(['`^"~=.uvHc])\s*\{?([A-Za-z])\}?\}/g,(m,a,c)=>refBibAccent(a,c)).replace(/\\(['`^"~=.uvHc])\s*\{?([A-Za-z])\}?/g,(m,a,c)=>refBibAccent(a,c))
  .replace(/\\textendash\{?\}?|--/g,'–').replace(/\\textemdash\{?\}?|---/g,'—').replace(/\\[a-zA-Z]+\s?/g,'').replace(/[{}]/g,'').replace(/\s+/g,' ').trim()}
@@ -38,7 +40,7 @@ function refParseBib(text){const s=String(text).replace(/^﻿/,''),out=[];let i=
    f[nm[1].toLowerCase()]=val;const nx=rest.indexOf(',',k);k=nx<0?rest.length:nx+1}
   const auth=refBibClean(f.author||f.editor||'').split(/\s+and\s+/i).map(x=>x.trim()).filter(Boolean);
   const yr=(f.year||f.date||'').match(/\d{4}/);
-  out.push({author:auth.join('; '),year:yr?yr[0]:'',title:refBibClean(f.title),journal:refBibClean(f.journal||f.journaltitle||f.booktitle||f.publisher||''),doi:litNormDOI(refBibClean(f.doi||'')),abstract:refBibClean(f.abstract),keywords:refBibClean(f.keywords||f.keyword||'').split(/\s*[;,]\s*/).filter(Boolean).join('; '),source:'',url:refBibClean(f.url||'')})}
+  out.push({author:auth.join('; '),year:yr?yr[0]:'',title:refBibClean(f.title),journal:refBibClean(f.journal||f.journaltitle||f.booktitle||''),type:refType(type),volume:refBibClean(f.volume),issue:refBibClean(f.number||f.issue),pages:refBibClean(f.pages),publisher:refBibClean(f.publisher||f.school||f.institution||f.organization||''),place:refBibClean(f.address||f.location||''),editor:f.author?refBibClean(f.editor||'').split(/\s+and\s+/i).filter(Boolean).join('; '):'',doi:litNormDOI(refBibClean(f.doi||'')),abstract:refBibClean(f.abstract),keywords:refBibClean(f.keywords||f.keyword||'').split(/\s*[;,]\s*/).filter(Boolean).join('; '),source:'',url:refBibClean(f.url||'')})}
  return out.filter(r=>r.title||r.doi)}
 /* export */
 function refAuthors(a){const t=String(a||'').trim();if(!t)return [];return t.includes(';')?t.split(/\s*;\s*/).filter(Boolean):t.split(/\s+and\s+/i).filter(Boolean)}

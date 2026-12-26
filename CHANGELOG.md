@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.85 — 2026-12-26
+**From search to manuscript: a better Research Hub.** No statistical result changes.
+
+**For users** (Research Hub)
+- **Import that you can check first.** Choose several files at once; a window shows what was found, the duplicates and what is missing before anything is saved. New formats: PubMed (.nbib), Web of Science, EndNote (.enw), and CSV files from Scopus, PubMed, Zotero or your own table. Volume, issue, pages, publisher and links are kept.
+- **Repaired:** all records of a PubMed .nbib file became one reference; CSV files were added without a check for duplicates, and some of their columns were lost.
+- **Clearer list of references:** status of each reference, filters, DOI links.
+- **Several reviews**, each with its own references, screening, PRISMA diagram, evidence, risk of bias and effect sizes. References can be moved from one review to another.
+- **Evidence:** the included studies that still need a record, your own fields, ready sets of fields, CSV, and the numbers of a study sent to the effect-size calculator.
+- **Citations in manuscripts:** ＋ Cite, and a reference list in APA, Harvard or Vancouver style, with a preview. **＋ From the review** inserts the methods text, PRISMA numbers and diagram, and a table of the studies.
+- **Word file:** figures are now placed in the document, not saved beside it.
+- **An example review** (invented data), and a "Next" line in each section.
+
+**For developers**
+- `src/js/research/engine/1192-reference-files.js`, `1193-citations.js`, `1194-reviews.js`; pages in `src/js/research/1195`–`1198`. Tests: `tests/references.mjs`, `tests/features/research-hub.spec.mjs`.
+- New in a workspace: `reviews`, `reviewId`, `extractCfg`; `litId` in extraction records; `rv` in the data of a meta-analysis record. The open review stays in the same places as before (`literature`, `screening`, …), so older backups open without a change.
+
 ## 1.84.1 — 2026-12-25
 **A repair for presenting slides.** No statistical result changes.
 

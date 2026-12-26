@@ -3,7 +3,7 @@ function trashList(){if(!Array.isArray(state.trash))state.trash=[];return state.
 function trashPrune(){const cut=Date.now()-TRASH_DAYS*864e5;state.trash=trashList().filter(t=>t&&t.at>=cut).slice(0,TRASH_MAX)}
 /* remove matching items from state[coll] (in place) and return them with their positions */
 function trashTake(coll,pred){const arr=Array.isArray(state[coll])?state[coll]:[],out=[];for(let i=arr.length-1;i>=0;i--){if(pred(arr[i])){out.unshift({coll,obj:arr[i],idx:i});arr.splice(i,1)}}return out}
-function trashPut(kind,label,items,page){trashPrune();const t={id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:Date.now(),kind,label:String(label||kind),items,page:page||current};state.trash.unshift(t);return t}
+function trashPut(kind,label,items,page){trashPrune();const t={id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:Date.now(),kind,label:String(label||kind),items,page:page||current,...(items.some(i=>(RVW_KEYS.includes(i.coll)||i.coll==='@modcol'))&&rvwCur(state)!=='main'?{rv:rvwCur(state)}:{})};state.trash.unshift(t);return t}
 
 /* put the items back; returns {ok, skipped, notes} */
 function trashRestoreItems(t){let ok=0,skipped=0;const notes=[];
@@ -16,7 +16,7 @@ function trashRestoreItems(t){let ok=0,skipped=0;const notes=[];
   if(!Array.isArray(state[coll]))state[coll]=[];const arr=state[coll];
   list.slice().sort((a,b)=>a.idx-b.idx).forEach(it=>{const id=it.obj&&it.obj.id;if(id!==undefined&&id!==null&&arr.some(x=>x&&String(x.id)===String(id))){skipped++;return}arr.splice(Math.min(it.idx,arr.length),0,it.obj);ok++})});
  return {ok,skipped,notes:[...new Set(notes)]}}
-function trashRestore(id,quiet){const t=trashList().find(x=>x.id===id);if(!t)return;const r=trashRestoreItems(t);state.trash=state.trash.filter(x=>x.id!==id);save();render();
+function trashRestore(id,quiet){const t=trashList().find(x=>x.id===id);if(!t)return;const at=rvwCur(state),to=t.rv||(t.items.some(i=>(RVW_KEYS.includes(i.coll)||i.coll==='@modcol'))?'main':at),away=to!==at&&rvwList(state).some(x=>String(x.id)===to);if(away)rvwOpen(state,to);const r=trashRestoreItems(t);if(away){rvwOpen(state,at);fcStep('rvAuditReset')}state.trash=state.trash.filter(x=>x.id!==id);save();render();
  if(r.skipped)appAlert(`Restored ${fcPl(r.ok,'item')}. ${r.skipped} could not be put back${r.notes.length?' ('+r.notes.join('; ')+')':' because an item with the same ID already exists'}.`,'Restore from Recently deleted');
  else if(!quiet)appNotice(`Restored: ${t.label}`)}
 async function trashForget(id){const t=trashList().find(x=>x.id===id);if(!t)return;if(!await appConfirm(`Permanently delete “${t.label}”? This cannot be undone.`,{title:'Delete permanently',ok:'Delete permanently',danger:true}))return;state.trash=state.trash.filter(x=>x.id!==id);save();render()}

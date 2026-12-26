@@ -28,6 +28,7 @@ async function fcLoadSample(){await fcLoadSampleV151();for(const s of ['t152AddS
 async function fcRemoveSampleV151(){if(!fcSampleLoaded())return;if(!(await appConfirm('Remove every sample record (references, screening, effect sizes, the sample dataset, course, questions and tasks)? Your own records are not touched.',{title:'Remove sample workspace',ok:'Remove sample data'})))return;
  const sLit=new Set((state.literature||[]).filter(fcIsSample).map(l=>String(l.id)));
  ['projects','literature','metaStudies','datasets','courses','courseTopics','questions','tasks'].forEach(k=>{if(Array.isArray(state[k]))state[k]=state[k].filter(x=>!fcIsSample(x))});
+ (state.reviews||[]).forEach(r=>{if(r.data)['literature','screening','metaStudies'].forEach(k=>{if(Array.isArray(r.data[k]))r.data[k]=r.data[k].filter(x=>!fcIsSample(x))})});
  state.screening=(state.screening||[]).filter(x=>!fcIsSample(x)&&!sLit.has(String(x.litId)));await save();go(current||'home');tToast&&tToast('Sample workspace removed.')}
 /* Remove the sample workspace: the core records (v1.51), then the Teaching Studio parts listed in fcLoadSample. */
 async function fcRemoveSample(){const before=fcSampleLoaded();await fcRemoveSampleV151();if(!before||fcSampleLoaded())return;

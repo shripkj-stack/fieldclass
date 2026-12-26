@@ -27,6 +27,7 @@ test('imports keep their provenance; likely duplicates are merged and counted in
   const { page } = app;
   await page.evaluate(() => go('research'));
   await page.setInputFiles('input[type=file][onchange="importReferences(event)"]', { name: 'scopus_2026.ris', mimeType: 'text/plain', buffer: Buffer.from(RIS) });
+  await page.locator('.tmodal [data-ok]').click();
   await expect.poll(() => page.evaluate(() => state.literature.length)).toBe(3);
   const s = await page.evaluate(() => ({ lit: state.literature.map(l => l.prov), b: state.importBatches }));
   expect(s.lit.length).toBe(3);

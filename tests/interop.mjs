@@ -6,6 +6,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), c
 const load = f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 load('src/js/platform/engine/000a-workspace-schema.js');
 for (const d of ['research/engine/002-', 'research/engine/009-']) { const [t, e, n] = d.split('/'); load(`src/js/${t}/${e}/` + fs.readdirSync(path.join(ROOT, 'src/js', t, e)).find(f => f.startsWith(n))); }
+for (const f of ['1192-reference-files.js', '1193-citations.js', '1194-reviews.js']) load('src/js/research/engine/' + f);
 load('src/js/platform/engine/1130-interoperability.js');
 const run = (code, vars = {}) => { Object.assign(ctx, vars); const r = vm.runInContext(code, ctx); return r === undefined ? r : JSON.parse(JSON.stringify(r)); };
 const fail = []; let n = 0; const ok = (c, m) => { n++; if (!c) fail.push(m) }, eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), `${m}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`);

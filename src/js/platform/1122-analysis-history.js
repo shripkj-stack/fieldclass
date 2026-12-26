@@ -43,7 +43,7 @@ function fcAnData(kind){
 /* ---------- saving a record when a page reports its result ---------- */
 function fcAnRecord(kind,spec){try{const at=Date.now(),src=fcAnData(kind);let data=null;
  if(src&&src.d){const st=fcDsVersionStep(state.datasetVersions,src.d,at);state.datasetVersions=st.versions;data={ds:src.d.id,name:src.d.name||'',v:st.entry.v,hash:st.entry.hash,how:src.how}}
- else if(src&&src.meta)data={ds:'meta',name:'Meta-analysis effects',v:null,hash:src.hash,how:'meta'};
+ else if(src&&src.meta)data={ds:'meta',name:'Meta-analysis effects',v:null,hash:src.hash,how:'meta',...(rvwCur(state)!=='main'?{rv:rvwCur(state)}:{})};
  const rec={...fcAnalysisMake({id:'an'+at.toString(36)+Math.random().toString(36).slice(2,6),at,kind,spec,methods:[...FC_RUN_TRACE],data,page:current}),app:APP_VERSION};fcAnLogStart();
  /* no method ran: the page is showing an analysis already kept in another way (a second model of the same fit, its
     drawing step reporting again), so that record is updated rather than a new one added */
@@ -75,8 +75,8 @@ function fcAnCheckExport(){const i=document.createElement('input');i.type='file'
  appAlert(r==='yes'?`✅ The history exported on ${when} is part of this history: everything recorded then is still here, and every change since is logged.`:r==='folded'?`The log has been folded into a checkpoint since ${when} (it is kept to its last ${FC_ANLOG_MAX} entries), so the earlier entries can no longer be compared. The history since the checkpoint is intact${fcAnLogCheck().ok?'':' — but see the problems listed'}.`:`⚠ The history exported on ${when} is not part of this history. The two come from different workspaces, or the history was rewritten after that export.`,'Check an earlier export')};i.click()}
 
 /* ---------- where each record's data stands now ---------- */
-function fcAnHashNow(rec,memo){const d=rec.data;if(!d)return undefined;const k=String(d.ds);if(k in memo)return memo[k];
- if(d.ds==='meta'){const s=state.metaStudies||[];return memo[k]=s.length?fcHash(JSON.stringify(s)):null}
+function fcAnHashNow(rec,memo){const d=rec.data;if(!d)return undefined;const k=String(d.ds)+(d.rv?':'+d.rv:'');if(k in memo)return memo[k];
+ if(d.ds==='meta'){const s=rvwOf(state,d.rv).metaStudies||[];return memo[k]=s.length?fcHash(JSON.stringify(s)):null}
  const ds=tById(state.datasets,d.ds);return memo[k]=ds?fcDsHash(ds):null}
 function fcAnStatusAll(){const memo={};return (state.analyses||[]).map(r=>fcAnalysisStatus(r,fcAnHashNow(r,memo)))}
 

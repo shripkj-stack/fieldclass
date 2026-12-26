@@ -10,7 +10,7 @@ function fsMine(stage){const c=scCfg(),m=new Map();if(c.on){state.screening.forE
  state.screening.forEach(s=>{if(s.stage===stage)m.set(String(s.litId),s)});return m}
 function fsEligible(stage){if(stage==='Title/Abstract')return state.literature.slice();const ta=litLatestDecisions('Title/Abstract');return state.literature.filter(l=>{const d=ta.get(String(l.id));return d&&(d.decision==='Include'||d.decision==='Maybe')})}
 function fsCounts(stage){const el=fsEligible(stage),mine=fsMine(stage);let todo=0;el.forEach(l=>{const d=mine.get(String(l.id));if(!d||d.decision==='Awaiting')todo++});return {n:el.length,todo}}
-function fastScreen(stage){if(!state.literature.length){appAlert('Add or import references first (Literature Library → Import CSV / RIS / BibTeX).');return}
+function fastScreen(stage){if(!state.literature.length){appAlert('Import references first (Research Hub → References).');return}
  const c=scCfg(),ta=fsCounts('Title/Abstract'),ft=fsCounts('Full text');stage=stage||(ta.todo||!ft.n?'Title/Abstract':'Full text');
  openForm({title:'⚡ Fast screening',submitLabel:'Start screening',values:{stage,which:'todo',inc:fsHL().inc,exc:fsHL().exc},fields:[
   {key:'stage',label:'Stage',type:'select',options:[['Title/Abstract',`Title/abstract — ${ta.todo} of ${ta.n} still to screen`],['Full text',`Full text — ${ft.todo} of ${ft.n} still to screen${ft.n?'':' (none passed title/abstract yet)'}`]],full:true},
@@ -81,23 +81,18 @@ function fsUndo(){if(!FS)return;const u=FS.undo.pop();if(!u){if(FS.i>0){FS.i--;f
  if(FS.tally[u.dec])FS.tally[u.dec]--;FS.i=u.i;FS.askReason=false;save();fsRender();fsLive('Last decision undone.')}
 function fsClose(){document.removeEventListener('keydown',fsKey,true);document.getElementById('fsOverlay')?.remove();document.documentElement.style.overflow='';const back=FS&&FS.back;FS=null;research();setTimeout(()=>{goSection('rhScreen');const b=document.querySelector('#rhScreen button');(b||back)?.focus?.()},60)}
 
-function addExtraction(id){const r=id?state.extractions.find(x=>x.id===id):null;openForm({title:r?'Edit extraction record':'Add data extraction record',values:r||{},fields:[
- {key:'study',label:'Study / reference',required:true,full:true,type:'datalist',options:state.literature.map(x=>`${x.author||'Unknown'} (${x.year||'n.d.'}) ${x.title}`.slice(0,160))},
- {key:'species',label:'Species / study system',placeholder:'e.g. Ceriagrion cerinorubellum'},{key:'design',label:'Study design',type:'datalist',options:['Observational field study','Experiment (field)','Experiment (laboratory)','Survey / inventory','Mark–recapture','Review']},
- {key:'habitat',label:'Habitat / context',full:true},{key:'methods',label:'Methods',type:'textarea',full:true,rows:3},{key:'findings',label:'Main findings',type:'textarea',full:true,rows:3},{key:'limitations',label:'Evidence limitations / notes',type:'textarea',full:true,rows:2}],
- onSave:v=>{if(r)Object.assign(r,v);else state.extractions.push({id:Date.now(),...v});save();research()}})}
 function addManuscript(id){const r=id?state.manuscripts.find(x=>String(x.id)===String(id)):null;openForm({title:r?'Edit manuscript':'Add manuscript',values:r||{status:'Drafting'},fields:[
  {key:'title',label:'Manuscript title',required:true,full:true},{key:'journal',label:'Target journal',type:'datalist',options:[...new Set(state.manuscripts.map(x=>x.journal).concat(state.literature.map(x=>x.journal)).filter(Boolean))]},
  {key:'status',label:'Status',type:'select',options:RH_MS_STATUS},{key:'deadline',label:'Target deadline',type:'date'},{key:'notes',label:'Notes',type:'textarea',full:true,rows:3}],
  onSave:v=>{if(r)Object.assign(r,v,{updated:Date.now()});else state.manuscripts.push({id:Date.now(),...v,updated:Date.now()});save();if(current==='project')projectPage();else research()}})}
-function addProject(id){const r=id?state.projects.find(x=>String(x.id)===String(id)):null;openForm({title:r?'Edit project':'New research project',values:r?{...r,desc:r.description}:{type:'Field study',status:'Planning'},fields:[
+function addProject(id){const r=id?state.projects.find(x=>String(x.id)===String(id)):null;openForm({title:r?'Edit project':'New research project',values:r?{reviewId:rvwCur(state),...r,desc:r.description}:{type:'Field study',status:'Planning',reviewId:rvwCur(state)},fields:[
  {key:'title',label:'Project title',required:true,full:true},{key:'desc',label:'Short description',type:'textarea',full:true,rows:2},
  {key:'type',label:'Project type',type:'datalist',options:['Field study','Review','Experiment','Survey / inventory','Teaching project','Other']},{key:'status',label:'Status',type:'select',options:['Planning','In progress','Data analysis','Writing','Completed','Paused']},
  {key:'aim',label:'Aim or question',type:'textarea',full:true,rows:2},{key:'hypotheses',label:'Hypotheses or predictions (optional)',type:'textarea',full:true,rows:2},{key:'design',label:'Study design (optional)',full:true,placeholder:'e.g. 12 ponds, 6 shaded and 6 open, counted weekly'},
  {key:'unit',label:'Experimental unit (optional)',placeholder:'e.g. pond',help:'What was treated or sampled independently.'},{key:'registration',label:'Registered protocol (optional)',placeholder:'e.g. https://osf.io/… or PROSPERO CRD…'},
- {key:'review',label:'This project uses the systematic review and meta-analysis kept in this workspace',type:'checkbox',full:true}],
+ {key:'review',label:'This project uses the systematic review and meta-analysis kept in this workspace',type:'checkbox',full:true},...(rvwList(state).length>1?[{key:'reviewId',label:'Which review',type:'select',options:rvwList(state).map(x=>[String(x.id),x.title]),full:true,showIf:v=>v.review}]:[])],
  validate:v=>!r&&state.projects.some(p=>p.title.toLowerCase()===v.title.toLowerCase())?'A project with this title already exists.':'',
- onSave:v=>{const rec={title:v.title,description:v.desc,type:v.type||'Project',status:v.status,aim:v.aim,hypotheses:v.hypotheses,design:v.design,unit:v.unit,registration:v.registration,review:!!v.review};if(r){const old=r.title;Object.assign(r,rec);if(old!==rec.title)state.literature.forEach(x=>{if(x.project===old)x.project=rec.title})}else state.projects.push({id:Date.now(),...rec});save();research()}})}
+ onSave:v=>{const rec={title:v.title,description:v.desc,type:v.type||'Project',status:v.status,aim:v.aim,hypotheses:v.hypotheses,design:v.design,unit:v.unit,registration:v.registration,review:!!v.review,...(v.review&&v.reviewId?{reviewId:v.reviewId}:{})};if(r){const old=r.title;Object.assign(r,rec);if(old!==rec.title)state.literature.forEach(x=>{if(x.project===old)x.project=rec.title})}else state.projects.push({id:Date.now(),...rec});save();research()}})}
 
 /* ---------- Data Laboratory ---------- */
 function dlCur(){return state.datasets.find(x=>x.id===currentDataset)}

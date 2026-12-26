@@ -91,7 +91,7 @@ async function rvMerge(gi,keepId){const G=litFuzzyDuplicates(state.literature,{n
  if(!await appConfirm(`Keep “${rvLitLabel(keep).slice(0,120)}” and remove ${others.length} duplicate${others.length===1?'':'s'}? They go to Recently deleted, and their screening decisions move to the kept record where it has none for that stage and reviewer.`,{title:'Merge duplicates',ok:'Merge'}))return;
  keep.mergedFrom=keep.mergedFrom||[];
  others.forEach(o=>{keep.mergedFrom.push({id:o.id,title:o.title,author:o.author,year:o.year,doi:o.doi,source:o.source,prov:o.prov||null,mergedAt:new Date().toISOString(),by:fcWho()});
-  ['doi','abstract','journal','keywords'].forEach(k=>{if(!keep[k]&&o[k])keep[k]=o[k]});
+  ['doi','abstract','journal','keywords','volume','issue','pages','url','publisher'].forEach(k=>{if(!keep[k]&&o[k])keep[k]=o[k]});
   state.screening.filter(s=>String(s.litId)===String(o.id)).forEach(s=>{const clash=state.screening.some(t=>String(t.litId)===String(keep.id)&&t.stage===s.stage&&(t.reviewer||'')===(s.reviewer||''));if(clash)state.screening.splice(state.screening.indexOf(s),1);else{s.litId=keep.id;s.referenceTitle=keep.title}});
   trashPut('Literature record (merged duplicate)',o.title||'reference',trashTake('literature',x=>x===o))});
  rvLog('literature','merged',rvLitLabel(keep),{kept:keep.id,removed:others.map(o=>o.id)});save();reviewPage();fcToast(`Merged: ${others.length} duplicate${others.length===1?'':'s'} removed`)}
@@ -208,7 +208,7 @@ function rvLogRows(){return {cols:['time','reviewer','record_type','action','rec
 function rvLogCSV(){const R=rvLogRows();download(rvCsv(R.cols,R.rows),'review_change_log.csv','text/csv')}
 
 /* ---------- the Review Reproducibility Package ---------- */
-const RV_REVIEW_KEYS=['projects','literature','screening','screenDual','screenHL','prisma','extractions','extractionVersions','searchStrategies','importBatches','robAssessments','gradeAssessments','reviewLog','reviewCfg','metaStudies','metaAnalysis','metaHistory','metaAnalysisProject','metaML','metaRegCfg'];
+const RV_REVIEW_KEYS=['projects','literature','screening','screenDual','screenHL','prisma','extractions','extractCfg','extractionVersions','searchStrategies','importBatches','robAssessments','gradeAssessments','reviewLog','reviewCfg','metaStudies','metaAnalysis','metaHistory','metaAnalysisProject','metaML','metaRegCfg'];
 async function rvPackage(){try{
  const F=[],add=(n,t)=>F.push([n,t]),day=new Date().toISOString().slice(0,10),L=state.literature,B=rvList('importBatches');
  // 1 original records
@@ -243,7 +243,7 @@ async function rvPackage(){try{
  const R=(typeof BRTD_REFERENCE!=='undefined'?BRTD_REFERENCE:{}),software={fieldclass:APP_VERSION,exported:new Date().toISOString(),exported_by:fcWho(),browser:navigator.userAgent,validation:{reference_cases:R.n||0,R:R.R||'',metafor:R.metafor||'',vegan:R.vegan||''},r_packages_used_by_scripts:sp?[...new Set([...(sp.packages||[]),...(sp.optPackages||[])])]:[],risk_of_bias_plots:'robvis',
   method_references:Object.fromEntries(Object.entries(RV_ROB).filter(([k])=>rvList('robAssessments').some(a=>a.tool===k)).map(([k,o])=>[o.short,o.ref]))};
  add('9_software/software_versions.json',JSON.stringify(software,null,1));add('9_software/change_log.csv',(R2=>rvCsv(R2.cols,R2.rows))(rvLogRows()));
- const proj={app:'FieldClass',kind:'review project',version:APP_VERSION,exported:software.exported,state:{datasets:[]}};RV_REVIEW_KEYS.forEach(k=>{if(state[k]!==undefined)proj.state[k]=state[k]});add('review_project.json',JSON.stringify(proj));
+ const proj={app:'FieldClass',kind:'review project',version:APP_VERSION,exported:software.exported,state:{datasets:[]}};RV_REVIEW_KEYS.forEach(k=>{if(state[k]!==undefined)proj.state[k]=state[k]});if(rvwCur(state)!=='main'){proj.state.reviewId=rvwCur(state);proj.state.reviews=[{id:rvwCur(state),title:rvwTitle(),data:null}]}add('review_project.json',JSON.stringify(proj));
  // manifest and README
  const enc=new TextEncoder(),man=[];for(const [n,t] of F){const b=enc.encode(t);man.push([n,b.length,await rvSha256(b)])}
  add('README.md',rvReadme(software,PR.n,man.length));add('MANIFEST-SHA256.txt',rvManifest(man));

@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.82)
+# FieldClass: Biology Research & Teaching — User guide (version 1.85)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -565,12 +565,12 @@ From version 1.70 the studio shows one section at a time: **Studies**, **Model a
 From version 1.70 the hub shows one section at a time: **Overview** (counts, projects and links to the workflow, PRISMA and review pages), **References**, **Screening**, **Evidence** and **Manuscripts**.
 
 - **Projects** — title, description, type and status; references can be assigned to a project. 
-- **Literature Library** — add references by hand (title, authors, year, source, DOI, abstract, keywords, tags, the database where you found it) or **Import CSV / RIS / BibTeX** (CSV exports from Scopus or Web of Science; RIS files from Scopus, Web of Science, EndNote, Zotero, Mendeley or Rayyan; BibTeX from Google Scholar, Zotero or JabRef). References already in the library (same DOI, or same title and year) are skipped. Search, tag and export as **CSV**, **RIS** or **BibTeX**. Possible duplicates are detected from DOIs and titles. Long libraries are shown 100 references at a time, with page buttons above and below the list; searching and filtering always cover the whole library. CSV exports put an apostrophe before text that starts with =, +, - or @ (also after leading spaces), so a spreadsheet does not run it as a formula. 
+- **Literature Library** — the references of the open review. **Import references** reads several files at once: RIS, BibTeX, CSV (Scopus, PubMed, Zotero or your own table), PubMed (.nbib), Web of Science (.ciw, .txt), EndNote (.enw) and CSL-JSON. A window first shows what was found in each file, which references are duplicates (same DOI, or same title and year) and what is missing; nothing is saved until you click **Import**. Volume, issue, pages, publisher and links are kept. Each reference shows its status (To screen, Maybe, Excluded, Full text to read, Included), and the list can be filtered by status, source and project. **Export as…** saves RIS, BibTeX, CSL-JSON or CSV. Long libraries are shown 100 references at a time, with page buttons above and below the list; searching and filtering always cover the whole library. CSV exports put an apostrophe before text that starts with =, +, - or @ (also after leading spaces), so a spreadsheet does not run it as a formula.
 - **Screening** — record a decision for each record and stage (title/abstract, full text): include, exclude (with a reason) or maybe. 
 - **⚡ Fast screening** — screens one record at a time on a full screen: title, authors, journal, DOI link, keywords and abstract, with one key per decision — **I** (or 1) include, **E** (or 2) exclude, **M** (or 3) maybe, **S** skip, **B** back (undo), **N** type a note, **Esc** close. Choose the stage and whether to see only records you have not screened yet. Words you list are highlighted in green (suggesting inclusion) or red (suggesting exclusion); “larva” also marks “larvae”. At full text, only records that passed title/abstract are shown, and **Exclude** asks for a reason (press its number or type one), as PRISMA 2020 requires. Every decision is saved at once, so you can stop at any time and continue later. With two-reviewer screening on, decisions are saved for the reviewer set for this computer, and the other reviewer’s decisions are not shown, so screening stays independent. 
 - **Two-reviewer screening** — **Set up two-reviewer screening** names the two reviewers. Each decision is then recorded for a reviewer, so both can screen the same records independently, on one computer or on two: each imports the same literature file, screens, and one reviewer **exports** their decisions for the other to **import** (references are matched by DOI, or by title and year). The panel lists the disagreements, each with a **Resolve** button for the consensus decision, and reports the agreement at each stage: percentage agreement, Cohen’s kappa with its 95% CI, PABAK and Gwet’s AC1 (kappa is low when nearly all records are excluded; PABAK and AC1 are less affected). The PRISMA diagram uses the consensus decision, or the decision both reviewers share; disagreements count as awaiting until resolved. The ⤓ R script repeats the agreement statistics with psych::cohen.kappa, and 📝 Methods text writes the screening paragraph. 
-- **Evidence extraction** — study characteristics and findings in a consistent form, ready for synthesis or meta-analysis. 
-- **Manuscripts** — track stage, target journal and deadlines. 
+- **Evidence extraction** — lists the included studies that still need a record, with your progress. **⚙ Fields** sets what is asked for each study: use a ready set (general, two groups with means and SD, studies on people, field survey) or make your own fields. **→ Meta-analysis** opens the effect-size calculator with the numbers of that study filled in; you check them and choose the effect measure. **⤓ CSV** saves the table.
+- **Manuscripts** — write the text, cite your references and get the reference list (see below); track stage, target journal and deadlines.
 - **PRISMA 2020 diagram** — built automatically from your library and screening decisions; numbers can be adjusted (databases, registers, duplicates, other methods) and the diagram checks that each box equals the previous box minus its exclusions. Export SVG or PNG (300 dpi), the counts as CSV, or a ready-written Results sentence.
 - **Review reproducibility** (Research Hub → *Review reproducibility*) documents a systematic review so that others can check and repeat it:
   - **Searches** — the search of each database: date, interface, years covered, the full query exactly as run, limits and number of results (PRISMA-S). Every imported file is recorded with its name, format, date, reviewer, counts and SHA-256 checksum, and each reference keeps the file and record number it came from. Exact duplicates skipped at import are counted in the PRISMA diagram as identified records and duplicates removed.
@@ -585,11 +585,31 @@ From version 1.70 the hub shows one section at a time: **Overview** (counts, pro
 
 
 
+### From search to manuscript (from version 1.85)
+
+Each section starts with a **Next** line that says what to do now. The usual way is:
+
+1. **References:** import the files saved from Scopus, Web of Science, PubMed, Google Scholar, Zotero or EndNote.
+2. **Screening:** decide on title and abstract, then on the full text, with ⚡ Fast screening.
+3. **Evidence:** write down what each included study did and found.
+4. **Meta-analysis**, if the studies have numbers that can be combined.
+5. **Manuscripts:** insert the methods text, the PRISMA numbers and diagram and the table of studies with **＋ From the review**, and cite the references.
+
+To try it without your own files, open the **References** section when it is empty and click **See an example review**. It opens as a separate review about shade and the growth of tree seedlings. All its references and numbers are invented; delete it with **Delete** beside its name.
+
+### More than one review (from version 1.85)
+
+The line **Review:** at the top of the Research Hub shows the open review. **＋ New review** starts another one. Each review keeps its own references, screening decisions, PRISMA diagram, evidence, risk of bias and effect sizes; projects, manuscripts and datasets are shared. **Move to another review** moves the references that the search and the filters show, with their decisions and evidence. A deleted review stays in Recently deleted for 30 days. If you mixed two reviews in an earlier version, filter by project or source and move one of them out.
+
+### Citations and the reference list (from version 1.85)
+
+In a manuscript, place the cursor in the text and click **＋ Cite**. Choose one or more references, in brackets or as part of the sentence. The text shows a short key such as `[@roy2018]`; add a page with `[@roy2018, p. 5]`. **👁 Preview** shows the finished text. Choose **APA (7th edition)**, **Harvard** or **Vancouver** at the top; the citations and the reference list change together, also in the Word and Markdown files. A key that is not among your references is reported. Journals change details of these styles, so check the list against the author guidelines before you submit.
+
 ### 🧭 Project workflow (from version 1.68)
 
 **Research Hub → Project workflow** has one page for each study, in five steps: **Question** (aim, hypotheses, design, experimental unit, registered protocol, analysis plan), **Data or evidence**, **Analysis**, **Result** and **Report**. Each step shows what it holds, whether it is in place, and what to do next. It also says when something needs a look, for example an analysis run on data that have changed since.
 
-Link the datasets, and analyses of those datasets appear by themselves. With **Make active**, every analysis you run is added to the project. Mark the analyses that answer your question with ☆; they are listed under *Result*. A review project (tick the box in **Edit**) also shows the searches, screening, extraction and effect sizes kept in this workspace. Linked courses show their path from syllabus to question bank, papers, quizzes and quiz results.
+Link the datasets, and analyses of those datasets appear by themselves. With **Make active**, every analysis you run is added to the project. Mark the analyses that answer your question with ☆; they are listed under *Result*. A review project (tick the box in **Edit**) also shows the searches, screening, extraction and effect sizes of its review. Linked courses show their path from syllabus to question bank, papers, quizzes and quiz results.
 
 ### 🔗 Manuscripts with linked results (from version 1.68)
 
@@ -599,7 +619,7 @@ Under every analysis, **Add to manuscript** inserts the result into a manuscript
 - the **dataset has changed** since the analysis;
 - the analysis was **deleted**, so its numbers can no longer be checked.
 
-Write the text parts on the same page, and save the manuscript as Word or Markdown. FieldClass asks first if a linked result needs a look. Figures are saved beside the Word file as SVG, to place where the text says. For analyses on data typed into a page, a new run is not compared with the old one, because FieldClass cannot tell whether it is the same analysis.
+Write the text parts on the same page, and save the manuscript as Word or Markdown. FieldClass asks first if a linked result needs a look. Figures are placed in the Word file; the Markdown file has them beside it as SVG. For analyses on data typed into a page, a new run is not compared with the old one, because FieldClass cannot tell whether it is the same analysis.
 
 ### 📄 Quarto report (from version 1.68)
 

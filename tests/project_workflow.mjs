@@ -2,6 +2,7 @@
 import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), ctx = vm.createContext({});
 for (const f of ['000b-lists.js', '1124-analysis-log.js', '1128-analysis-plan.js', '1131-project-workflow.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, 'src/js/platform/engine', f), 'utf8'), ctx);
+for (const f of ['002-v1-48-ris-and-bibtex.js', '1192-reference-files.js', '1193-citations.js', '1194-reviews.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, 'src/js/research/engine', f), 'utf8'), ctx);
 const run = (code, vars = {}) => { Object.assign(ctx, vars); const r = vm.runInContext(code, ctx); return r === undefined ? r : JSON.parse(JSON.stringify(r)); };
 const fail = []; let n = 0; const ok = (c, m) => { n++; if (!c) fail.push(m) }, eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), `${m}: ${JSON.stringify(a)} ≠ ${JSON.stringify(b)}`);
 // numbers as they are written in a sentence

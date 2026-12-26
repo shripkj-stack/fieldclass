@@ -7,11 +7,11 @@ const PW_LINKS=['datasets','analyses','results','manuscripts','courses','plans']
 function pwLinks(p){const l=(p&&p.links&&typeof p.links==='object')?p.links:{};return Object.fromEntries(PW_LINKS.map(k=>[k,Array.isArray(l[k])?l[k].map(String):[]]))}
 /* what a project holds. An analysis belongs if it was added, or if it used one of the project's datasets; the effects of
    the Meta-Analysis Studio and the review records belong to a project that says it is a review (review: true). */
-function pwHolds(p,S){const l=pwLinks(p),has=(k,id)=>l[k].includes(String(id)),ds=(S.datasets||[]).filter(d=>has('datasets',d.id)),dset=new Set(ds.map(d=>String(d.id))),rev=!!p.review;
- const analyses=(S.analyses||[]).filter(r=>has('analyses',r.id)||(r.data&&(dset.has(String(r.data.ds))||(rev&&r.data.ds==='meta'))));
+function pwHolds(p,S){const l=pwLinks(p),has=(k,id)=>l[k].includes(String(id)),ds=(S.datasets||[]).filter(d=>has('datasets',d.id)),dset=new Set(ds.map(d=>String(d.id))),rev=!!p.review,V=rev?rvwOf(S,p.reviewId):S;
+ const analyses=(S.analyses||[]).filter(r=>has('analyses',r.id)||(r.data&&(dset.has(String(r.data.ds))||(rev&&r.data.ds==='meta'&&String(r.data.rv||'main')===String(p.reviewId||'main')))));
  return {datasets:ds,analyses,results:analyses.filter(r=>has('results',r.id)),manuscripts:(S.manuscripts||[]).filter(m=>has('manuscripts',m.id)),courses:(S.courses||[]).filter(c=>has('courses',c.id)),
-  plans:(S.analysisPlans||[]).filter(x=>has('plans',x.id)||(x.ds&&dset.has(String(x.ds)))),literature:(S.literature||[]).filter(r=>r.project&&r.project===p.title),
-  review:rev?{searches:(S.searchStrategies||[]).length,references:(S.literature||[]).length,screened:new Set((S.screening||[]).map(s=>String(s.litId))).size,extracted:(S.extractions||[]).length,effects:(S.metaStudies||[]).length}:null}}
+  plans:(S.analysisPlans||[]).filter(x=>has('plans',x.id)||(x.ds&&dset.has(String(x.ds)))),literature:rvwAllLit(S).map(x=>x.rec).filter(r=>r.project&&r.project===p.title),
+  review:rev?{searches:(V.searchStrategies||[]).length,references:(V.literature||[]).length,screened:new Set((V.screening||[]).map(s=>String(s.litId))).size,extracted:(V.extractions||[]).length,effects:(V.metaStudies||[]).length}:null}}
 
 /* ---------- results linked into manuscripts ---------- */
 function pwIsP(label){return /^(p|p[- ]?value)\b/i.test(String(label).trim())||/\bp[- ]?value$/i.test(String(label).trim())}
@@ -41,7 +41,8 @@ function pwBlockState(b,records,statusOf){const own=(records||[]).find(r=>r.id==
 function pwManuscriptIssues(m,records,statusOf){return (m.blocks||[]).filter(b=>b.type==='result').map(b=>({block:b,state:pwBlockState(b,records,statusOf)})).filter(x=>x.state.code!=='ok')}
 /* the manuscript as Markdown; sources: add which analysis each number comes from, as an HTML comment */
 function pwMarkdown(m,opt){opt=opt||{};let t=0,f=0;const md=s=>String(s).replace(/\|/g,'\\|').replace(/\n/g,' ');
- return (m.blocks||[]).map(b=>{if(b.type!=='result')return (b.heading?`## ${b.heading}\n\n`:'')+(b.text||'').trim();const src=opt.sources?`\n\n<!-- FieldClass analysis ${b.an}, run ${new Date(b.ran).toISOString()} -->`:'';
+ return (m.blocks||[]).map(b=>{if(b.type==='table'){t++;return `Table: ${md(b.caption||b.title||'')}\n\n| ${(b.rows[0]||[]).map(md).join(' | ')} |\n|${(b.rows[0]||[]).map(()=>':--').join('|')}|\n${b.rows.slice(1).map(r=>`| ${r.map(c=>md(opt.text?opt.text(String(c)):c)).join(' | ')} |`).join('\n')}`}
+  if(b.type!=='result'&&b.type!=='pic')return (b.heading?`## ${b.heading}\n\n`:'')+(opt.text?opt.text(b.text||''):b.text||'').trim();const src=opt.sources&&b.type==='result'?`\n\n<!-- FieldClass analysis ${b.an}, run ${new Date(b.ran).toISOString()} -->`:'';
   if(b.form==='table'){t++;return `Table: ${md(b.title)}${b.dsName?` (${md(b.dsName)}${b.v?`, version ${b.v}`:''})`:''}\n\n| Statistic | Value |\n|:--|--:|\n${b.results.map(r=>`| ${md(r[0])} | ${pwCell(r[0],r[1])} |`).join('\n')}`+src}
   if(b.form==='figure'){f++;return `![${md(b.caption||b.title)}](figures/${opt.figureName?opt.figureName(b,f):`figure-${f}.svg`})`+src}
   return pwSentence(b)+src}).filter(Boolean).join('\n\n')}
