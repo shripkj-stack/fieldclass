@@ -13,7 +13,7 @@
 - **⤓ ZIP** on the project page saves the same folders in one file. PDFs of papers are left out, because most are under copyright.
 
 **Good to know**
-- Your work itself still stays in the browser; the folder holds copies, PDFs and backups. Working directly from a USB drive on several computers is planned for the next version.
+- Your work itself still stays in the browser; the folder holds copies, PDFs and backups. Working directly from a USB drive on several computers is planned for a later version.
 - Project files and PDFs in the folder are ordinary files. Backup protection covers only the backups.
 
 **For developers**
