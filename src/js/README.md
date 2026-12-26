@@ -17,6 +17,8 @@ the version in the name is the release that added it. See `docs/DEVELOPING.md` f
 | `documents/` | Document Studio: PDF tools and OCR |
 | `validation/` | The comparison of FieldClass's calculations with R |
 
+A new part gets its own folder `modules/<id>/`: see “Adding a module” in `docs/DEVELOPING.md` and `examples/module-template/`.
+
 Each folder has an **`engine/`** subfolder with its calculations: functions and constants that use neither the page
 nor the workspace. `tests/check_source.mjs` keeps them that way, and `tests/validate_node.mjs` runs the whole R
 validation from the engine files alone, without a browser. The file beside an engine file, with the same name, holds

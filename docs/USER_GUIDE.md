@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.87)
+# FieldClass: Biology Research & Teaching — User guide (version 1.88)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -183,6 +183,17 @@ The line under each box says what was read, for example “Read: 21 rows and 5 c
 **Three or more groups.** Paste one column for each group with the names in the first row, or a group column and a value column, or one row for each group with its name first.
 
 **Numbers.** 1,234 and 1,23,456 are read as whole numbers when they are pasted from a spreadsheet, and decimal commas (12,5) are changed to points. If you type numbers yourself, a comma separates two values, so write 1234 and 12.5.
+
+### Large calculations run in the background (from version 1.88)
+
+Small calculations, such as a mean, a t-test or a correlation, are done at once. A large one, such as a model with many rows, an exact test with thousands of counts, a bootstrap or a permutation test, runs in the background. You can open other pages, enter data or start another calculation meanwhile.
+
+- **🔄 1 running** appears in the top bar. Click it to see what is running and for how long, to stop it, or to go to its page.
+- **Stop** beside a calculation stops only that one. Up to three run at the same time; more wait their turn.
+- When you are on another page, a message says that the result is ready. Click **Show the result**.
+- The numbers are the same, in the background or not.
+- Keep the window open until the calculation is finished. Closing or reloading it ends the calculation.
+- With thousands of values a chart draws an even selection of the points, always with the smallest and the largest, and says so. The calculation always uses every value.
 
 ### Going back, and starting again
 
@@ -529,7 +540,7 @@ Use a mixed model when observations are grouped — several females per pond, re
 2. **Model:** the response; the distribution (Gaussian for measurements, Poisson or negative binomial for counts, binomial for yes/no or successes out of trials); an optional **offset** for observation effort (e.g. minutes watched); one or two random-intercept groupings (tick *nested* if, for example, female codes are reused in each pond); the fixed effects and an optional interaction.
 3. **Fit model**. The tabs show fixed effects, random effects (variances, ICC), effect plots, diagnostics, tests, model selection and a report.
 
-> **Long fits run in the background (from version 1.65).** Fitting, term tests, model selection and random-slope comparisons run in a background worker, with the same code and the same results, so the page stays usable while a large model is fitted; **Stop** ends a fit that takes too long. The iNEXT bootstraps and the permutation tests of *Many sites* run in the background too.
+> **Long fits run in the background (from version 1.65).** Fitting, term tests, model selection and random-slope comparisons run in the background, with the same code and the same results, so you can go on working while a large model is fitted; **Stop** ends a fit that takes too long. The iNEXT bootstraps and the permutation tests of *Many sites* run in the background too.
 
 
 **Random slopes.** With one grouping variable you can also let the effect of a numeric predictor vary among its levels — for example the effect of temperature among sites, or the growth rate (length on age) among lakes: choose it under **Random slope**. The model becomes `(1 + x | group)`, with a correlated random intercept and slope as in lme4. The Random effects tab gives the SD of the slopes and the intercept–slope correlation, plots each level’s slope deviation, and **Compare with random intercept only** gives a likelihood-ratio test. A *singular* fit (correlation ±1 or a variance of 0) means the data cannot support the random slope. 

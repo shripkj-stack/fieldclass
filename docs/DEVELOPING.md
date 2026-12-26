@@ -342,12 +342,39 @@ The page is drawn only when every part of `fieldclass.html` has loaded (`bootSto
 so no page is ever drawn by a half-loaded app. `tests/features/startup.spec.mjs` checks this on a computer slowed down
 eightfold.
 
+## Adding a module (v1.88)
+
+A new part of FieldClass, for example a Research Toolkit, is a folder `src/js/modules/<id>/` that describes itself. No file of the
+Statistics Lab, the Teaching Studio or the platform has to change. **`examples/module-template/` is a complete small module; copy it.**
+A test (`tests/features/modules.spec.mjs`) runs that template, so it stays correct.
+
+`fcModule({id, title, pages, engines})` in `platform/1202-modules.js`:
+
+- `pages: {key: {title, fn, icon, label, after, sub, kw}}`: `fn` is the *name* of the function that draws the page; `after` is the page
+  after which its button stands in the menu (`sub`: the page under which it stands); `kw` are the words for the search box.
+- `engines: {NAME}`: a constant of the module's engine file, `{'method-id': {fn, run}}`, as in the engine contract. Background workers
+  get the same methods.
+- A module id, a page or a method that exists already is refused, and the refused module leaves nothing behind.
+
+`go(page)` asks `fcPageDraw`, which looks up `FC_PAGES`; the table at the end of the file lists the built-in pages.
+
+**A module that waits.** Between `<script type="text/plain" data-fcmod='{…}'>` and `</script>` the code is only text; `fcModLoad` runs it
+when one of its pages is opened for the first time. The Statistical Validation page works like this (`src/page/18c.html`). Use it for a
+part that most people open rarely. Nothing outside the module may call its functions without `typeof f === 'function'`, except its
+engine through `fcRun` after loading. The parts from before 1.88 are built in on purpose: preparing all of their code takes about
+0.05 s in total, and they share functions. The PDF, Excel and OCR engines and the R reference values are unpacked on first use.
+
+**What runs where.** `fcAuto({out, what, size, limit, steps, done, render})` decides: up to `limit` on the page at once, above it in a
+worker. `steps` is a generator that yields `[method, input]` and receives each result, so the same code serves both ways.
+`fcBusy(out, …)` is for work that always runs in a worker. There are up to three workers (`FC_WK_POOL`); a job belongs to the output that
+started it, and `fcRunStop(out)` ends only the jobs of that output (without a name: all).
+
 ## Adding a feature
 
 1. Put your script file(s) in the topic folder they belong to — calculations in its `engine/` subfolder — and add them
    to `tools/manifest.txt` (a new release's files go in a new `<script>` block at the end; copy the previous release). To add to an
    existing function, use a step (above) — never a second definition or a wrapper.
-2. Register a new page as the existing pages do (the `pages` breadcrumbs, the sidebar groups, `go()`), keep it offline
+2. Register a new page with `fcModule` (see “Adding a module”), keep it offline
    (the Content Security Policy blocks network access anyway), escape every user-supplied text with `esc()`,
    and give dialogs and charts accessible names.
 3. New calculations need R reference cases: add them to `validation/fieldclass_reference.R`, regenerate

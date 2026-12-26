@@ -26,9 +26,9 @@ function tgFisher2(t,conf=0.95){const [[a,b],[c,d]]=t;if([a,b,c,d].some(v=>!(Num
  const mx=fcMax(ld),d0=ld.map(v=>Math.exp(v-mx)),tot=d0.reduce((s,v)=>s+v,0),dn=d0.map(v=>v/tot),io=a-lo;const pTwo=Math.min(1,dn.reduce((s,v)=>s+(v<=dn[io]*(1+1e-7)?v:0),0));
  const pnh=(psi,upper)=>{const l=sup.map((x,i)=>ld[i]+x*Math.log(psi)),M=fcMax(l),w=l.map(v=>Math.exp(v-M)),W=w.reduce((s,v)=>s+v,0);let s=0;sup.forEach((x,i)=>{if(upper?x>=a:x<=a)s+=w[i]});return s/W};
  const mnh=psi=>{if(psi===0)return lo;if(!Number.isFinite(psi))return hi;const l=sup.map((x,i)=>ld[i]+x*Math.log(psi)),M=fcMax(l),w=l.map(v=>Math.exp(v-M)),W=w.reduce((s,v)=>s+v,0);return sup.reduce((s,x,i)=>s+x*w[i],0)/W};
- const solve=(f,target)=>{let L=-60,H=60;for(let i=0;i<200;i++){const M=(L+H)/2;if(f(Math.exp(M))<target)L=M;else H=M}return Math.exp((L+H)/2)};
+ const solve=(f,target)=>{let L=-60,H=60;for(let i=0;i<200;i++){const M=(L+H)/2;if(M===L||M===H)break;if(f(Math.exp(M))<target)L=M;else H=M}return Math.exp((L+H)/2)};
  const est=a===lo?0:a===hi?Infinity:solve(mnh,a),al=(1-conf)/2;
- const ciLo=a===lo?0:solve(psi=>pnh(psi,true),al),ciHi=a===hi?Infinity:(()=>{let L=-60,H=60;for(let i=0;i<200;i++){const M=(L+H)/2;if(pnh(Math.exp(M),false)>al)L=M;else H=M}return Math.exp((L+H)/2)})();
+ const ciLo=a===lo?0:solve(psi=>pnh(psi,true),al),ciHi=a===hi?Infinity:(()=>{let L=-60,H=60;for(let i=0;i<200;i++){const M=(L+H)/2;if(M===L||M===H)break;if(pnh(Math.exp(M),false)>al)L=M;else H=M}return Math.exp((L+H)/2)})();
  return {p:pTwo,pLess:dn.slice(0,io+1).reduce((s,v)=>s+v,0),pGreater:dn.slice(io).reduce((s,v)=>s+v,0),or:est,lo:ciLo,hi:ciHi,orSample:b*c>0?a*d/(b*c):NaN,conf}}
 /* chi-square goodness of fit against expected proportions (as R chisq.test(x, p = )) */
 function tgGof(obs,pr){const k=obs.length;if(k<2||pr.length!==k)return {error:'Give at least two categories, with one expected value for each.'};if(obs.some(v=>!(v>=0))||pr.some(v=>!(v>0)))return {error:'Counts must be ≥ 0 and expected values > 0.'};

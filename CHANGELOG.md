@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.88 — 2026-12-26
+**Go on working while a large analysis runs.** No statistical result changes: all 2788 compared values agree with R as before.
+
+**For users**
+- **Large calculations run in the background,** now also linear models and GLMs, and Fisher's exact test with large counts. Small tests are still done at once.
+- **🔄 running** in the top bar shows what is being calculated, with Stop and a way to its page. When you are on another page, a message says that the result is ready.
+- **Up to three calculations at the same time.** Stop ends only the one you choose. Before, there was one queue, and Stop ended everything.
+- **Large data no longer freezes the window.** Longest pause before and after, on our test computer: ANOVA with 10 groups of 5,000 values 2.5 → 0.1 s; mixed model with 5,000 rows 3.8 → 0.2 s; Fisher's test with 34,500 counts 1.5 → 0.3 s; GLM with 20,000 rows 0.9 → 0.1 s; t-test with 2 × 50,000 values 1.1 → 0.2 s.
+- Charts with thousands of values draw an even selection of the points and say so. The calculation uses every value.
+
+**For developers**
+- **Modules.** A new part of FieldClass describes itself with `fcModule({…})`: pages, menu, search words, calculations. No existing file has to change. A module can wait in the file until its page is opened for the first time; the Statistical Validation page is the first that does.
+- `examples/module-template/` is a working module to copy; see "Adding a module" in `docs/DEVELOPING.md`.
+- `fcAuto` runs small work on the page and large work in a worker, with the same code.
+
 ## 1.87 — 2026-12-26
 **One folder for your files, on this computer or on a USB drive.** No statistical result changes.
 
@@ -13,7 +28,7 @@
 - **⤓ ZIP** on the project page saves the same folders in one file. PDFs of papers are left out, because most are under copyright.
 
 **Good to know**
-- Your work itself still stays in the browser; the folder holds copies, PDFs and backups. Working directly from a USB drive on several computers is planned for the next version.
+- Your work itself still stays in the browser; the folder holds copies, PDFs and backups. Working directly from a USB drive on several computers is planned for a later version.
 - Project files and PDFs in the folder are ordinary files. Backup protection covers only the backups.
 
 **For developers**

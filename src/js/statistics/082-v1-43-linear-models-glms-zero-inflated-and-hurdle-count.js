@@ -13,7 +13,7 @@ let GLM_FAM_OVERRIDE=null;
 function glmCfgSave(){glmCfgSaveV142();if(GLM_FAM_OVERRIDE)GLM.cfg.fam=GLM_FAM_OVERRIDE;const C=GLM.cfg;if(document.getElementById('glmZeroBox')&&glmIsZi(C.fam)){const off=[];document.querySelectorAll('#glmZeroBox input[data-zero]').forEach(e=>{if(!e.checked)off.push(e.dataset.zero)});C.zeroOff=off}}
 function glmFormulaPreview(){const C=GLM.cfg;if(!glmIsZi(C.fam))return glmFormulaPreviewV142();const T=glmT();if(!C.y)return '';const rn=s=>/^[A-Za-z.][A-Za-z0-9._]*$/.test(s)?s:'`'+s+'`';const s=glmFormulaPreviewV142(),k=s.lastIndexOf('  ·  ');const z=glmZeroVars(C,T.cols);
  return `${s.slice(0,k)} | ${z.length?z.map(rn).join(' + '):'1'}${s.slice(k)}`}
-function glmRun(){glmCfgSave();const C=GLM.cfg,z=C.fam;if(!glmIsZi(z)){glmRunV142();return}
+function glmRun(){glmCfgSave();const C=GLM.cfg,z=C.fam;if(!glmIsZi(z))return glmRunV142();
  GLM.res=null;GLM_FAM_OVERRIDE='poisson';try{glmRunV142()}finally{GLM_FAM_OVERRIDE=null;GLM.cfg.fam=z}
  const R=GLM.res;if(!R)return;if(R.fit.y.every(v=>v>0)){xaErr('glmOut','There are no zeros in the response, so zero-inflated and hurdle models do not apply. Use the Poisson or negative binomial model.');GLM.res=null;return}
  R.C.fam=z;R.fam=z;R.C.zeroOff=(C.zeroOff||[]).slice();GLM.res=null;return fcBusy('glmOut','Fitting the zero-inflated and hurdle models',()=>fcRunAsync('zero-inflated-hurdle',{op:'glmZiFitAll',args:[R]}),r=>{R.zi=r.raw;GLM.res=R},()=>glmRender())}

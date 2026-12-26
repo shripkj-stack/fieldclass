@@ -1,8 +1,8 @@
 {
  "method": "linear-regression-simple",
  "method_name": "Simple linear regression",
- "fieldclass_version": "1.87",
- "packet_sha256": "adba751205beb02298a6b8a7ea18a1723d1b633e65be2dbcc65b30a18b811c0b",
+ "fieldclass_version": "1.88",
+ "packet_sha256": "445734c1952f05f58deff9fccd591d4136443e22345661eab76f2471ad998f14",
  "reviewer": {
   "name": "",
   "affiliation": "",
@@ -54,5 +54,5 @@
  },
  "verdict": "",
  "comments": "",
- "statement": "I, [name], reviewed the method Simple linear regression in FieldClass 1.87 using the packet with SHA-256 adba751205beb022…, and the answers above are my own."
+ "statement": "I, [name], reviewed the method Simple linear regression in FieldClass 1.88 using the packet with SHA-256 445734c1952f05f5…, and the answers above are my own."
 }

@@ -198,9 +198,9 @@ function rxGroupChart(){const A=GC.res,c=gcCfg();if(!A||A.err||c.test==='none')r
 /* ---- mixed models ---- */
 function rxMixedBase(){const R=MM.res;if(!R)return null;const c=R.c,M=R.M,ds=tById(state.datasets,c.ds);if(!ds)return null;
  const need=[c.y,...c.preds,c.g1,c.g2,c.fam==='binomial'?c.trials:'',(c.fam==='poisson'||c.fam==='nbinom')?c.offset:''].filter(Boolean),uniq=[...new Set(need)],J=uniq.map(k=>ds.columns.indexOf(k));
- const isNum=k=>k===c.y||k===c.trials||k===c.offset||(c.preds.includes(k)&&(c.types[k]||'num')==='num'&&mmIsNumCol(ds,k));
- const rows=ds.rows.filter(r=>J.every((j,i)=>{const v=r[j];if(v===''||v==null)return false;return isNum(uniq[i])?Number.isFinite(mmNumVal(v)):true}));
- const S=rxSafeNames(uniq),n=k=>S[k],csv=rxCsv(uniq.map(n),rows.map(r=>J.map((j,i)=>isNum(uniq[i])?mmNumVal(r[j]):String(r[j]))));
+ const isNum=k=>k===c.y||k===c.trials||k===c.offset||(c.preds.includes(k)&&(c.types[k]||'num')==='num'&&mmIsNumCol(ds,k)),numCol=uniq.map(isNum);/* once for each column, not for each row */
+ const rows=ds.rows.filter(r=>J.every((j,i)=>{const v=r[j];if(v===''||v==null)return false;return numCol[i]?Number.isFinite(mmNumVal(v)):true}));
+ const S=rxSafeNames(uniq),n=k=>S[k],csv=rxCsv(uniq.map(n),rows.map(r=>J.map((j,i)=>numCol[i]?mmNumVal(r[j]):String(r[j]))));
  const body=['d <- read.csv("data.csv", fileEncoding = "UTF-8-BOM")',`# ${rows.length} complete rows (rows with missing values were left out, as in the app)`];
  M.D.predOrder.forEach(k=>{const e=M.D.enc[k];if(e.type==='fac')body.push(`d$${n(k)} <- factor(d$${n(k)}, levels = ${rxVec(e.levels,rxStr)})  # first level = reference`);else if(e.scaled)body.push(`d$${n(k)} <- as.numeric(scale(d$${n(k)}))  # centred and scaled, as in the app`)});
  [c.g1,c.g2].filter(Boolean).forEach(g=>body.push(`d$${n(g)} <- factor(d$${n(g)})`));

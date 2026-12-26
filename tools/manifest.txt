@@ -114,7 +114,6 @@ src/js/validation/052-reference-values.js
 src/js/validation/engine/053-statistical-validation-engine.js
 src/js/validation/053-statistical-validation-engine.js
 src/js/validation/engine/054-validation-page.js
-src/js/validation/054-validation-page.js
 src/js/data/engine/055-v1-39-paged-dataset-editor.js
 src/js/data/055-v1-39-paged-dataset-editor.js
 src/js/platform/056-v1-39-app-styled-confirmations.js
@@ -124,7 +123,6 @@ src/js/platform/engine/058-v1-39-safety-copies-restore-with-preview-merge.js
 src/js/platform/058-v1-39-safety-copies-restore-with-preview-merge.js
 src/js/platform/engine/059-v1-39-dialogs-keep-the-keyboard-focus.js
 src/js/platform/059-v1-39-dialogs-keep-the-keyboard-focus.js
-src/js/validation/060-v1-39-validation-results-kept-per-version.js
 src/js/platform/engine/061-v1-39-light-dark-appearance.js
 src/js/platform/061-v1-39-light-dark-appearance.js
 src/js/statistics/engine/062-v1-40-statistical-engines-for-the-added-analyses.js
@@ -235,7 +233,6 @@ src/js/platform/engine/1092-backup-status-recovery.js
 src/js/platform/1092-backup-status-recovery.js
 src/js/validation/engine/1100-plausibility.js
 src/js/validation/1101-method-registry-data.js
-src/js/validation/1102-method-registry-page.js
 src/js/research/engine/1110-review-reproducibility.js
 src/js/research/engine/1192-reference-files.js
 src/js/research/engine/1193-citations.js
@@ -277,6 +274,7 @@ src/js/documents/engine/1200-handouts-pictures.js
 src/js/documents/1200-handouts-pictures.js
 src/js/platform/engine/1201-folder.js
 src/js/platform/1201-folder.js
+src/js/platform/1202-modules.js
 src/js/biology/1153-distance-sampling.js
 src/js/biology/1154-behaviour.js
 src/js/biology/1157-repeated-counts.js
@@ -308,4 +306,8 @@ src/js/platform/1188-app-update.js
 src/js/platform/engine/1190-opinion.js
 src/js/platform/1190-opinion.js
 src/js/platform/1191-use-as.js
+src/page/18c.html
+src/js/validation/054-validation-page.js
+src/js/validation/060-v1-39-validation-results-kept-per-version.js
+src/js/validation/1102-method-registry-page.js
 src/page/19.html

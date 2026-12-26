@@ -35,7 +35,7 @@ const rsOuts=r=>[...r.querySelectorAll('[id]')].filter(x=>/(Out|out)$/.test(x.id
 const rsFields=S=>[...S.querySelectorAll('.slform :is(input,select,textarea)')].filter(e=>e.type!=='file');
 const rsRead=S=>rsFields(S).map(e=>/checkbox|radio/.test(e.type)?e.checked:e.value),rsWrite=(S,V)=>rsFields(S).forEach((e,i)=>{if(V[i]===undefined)return;if(/checkbox|radio/.test(e.type))e.checked=V[i];else e.value=V[i]});
 /* ends the calculations of these outputs; returns those that were running */
-function rsStop(ids){return ids.filter(id=>{FC_BUSY.set(id,(FC_BUSY.get(id)||0)+1);return FC_BUSY_ON.delete(id)})}
+function rsStop(ids){return ids.filter(id=>{FC_BUSY.set(id,(FC_BUSY.get(id)||0)+1);if(FC_BUSY_ON.has(id))fcRunStop(id,true);return FC_BUSY_ON.delete(id)})}
 function rsDone(name,undo){document.querySelectorAll('#appToasts .fctoast[data-rs]').forEach(t=>t.remove());fcToast(`${name}: the boxes and the result were cleared.`,{kind:'info',timeout:10000,actions:[{label:'Undo',onClick:undo}]});const t=document.querySelector('#appToasts .fctoast:last-child');if(t)t.dataset.rs='1'}
 /* one calculation of the Biology Toolkit */
 function rsBio(U){bioSaveInputs();const tab=bioTab,sub=TL.sub[tab],outs=rsOuts(U).map(o=>o.id),all=rsNodes(rsOuts(document.getElementById('bioBody'))),name=U.dataset.t||tlName(tab),before={...bioInputs},last={...bioLast},multi=tab==='multisite'?structuredClone(state.multiSite??null):undefined,res=outs.filter(o=>RS_RES[o]).map(o=>[RS_RES[o],{...RS_RES[o]}]);
