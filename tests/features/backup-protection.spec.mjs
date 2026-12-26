@@ -83,7 +83,7 @@ test('check, change and turn off the password; erase everything removes the key'
   await page.fill('#fcPw', 'first pass 1'); await page.click('#tModal [data-ok]');
   await expect(page.getByText('That is the right password.')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Change password' }).click();
+  await page.getByRole('button', { name: 'Change password' }).click(); await expect(page.locator('#tModal :focus')).toHaveCount(1); // the window first puts the cursor in its first box
   await page.fill('#fcP1', 'second pass 2'); await page.fill('#fcP2', 'second pass 2'); await page.fill('#fcPh', 'second'); await page.check('#fcPok');
   await page.click('#tModal [data-ok]');
   await expect(page.locator('#tModalErr'), 'a hint that contains the password is refused').toContainText('gives the password away');
