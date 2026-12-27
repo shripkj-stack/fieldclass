@@ -274,6 +274,8 @@ src/js/documents/engine/1200-handouts-pictures.js
 src/js/documents/1200-handouts-pictures.js
 src/js/platform/engine/1201-folder.js
 src/js/platform/1201-folder.js
+src/js/platform/engine/1203-work-copy.js
+src/js/platform/1203-work-copy.js
 src/js/platform/1202-modules.js
 src/js/biology/1153-distance-sampling.js
 src/js/biology/1154-behaviour.js

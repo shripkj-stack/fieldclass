@@ -1,0 +1,18 @@
+/*fc-engine:begin*/
+/* ===================== v1.89 — the copy of the work in the FieldClass folder: names and rules =====================
+   Several computers can use one folder. Each writes, and cleans up, only files that carry its own mark (five letters and digits).
+   Pure functions; reading and writing is in platform/1203-work-copy.js */
+const FCW_DIR='Workspace',FCW_ABC='23456789abcdefghjkmnpqrstuvwxyz';
+function fcwTag(bytes){return [...bytes].slice(0,5).map(b=>FCW_ABC[b%FCW_ABC.length]).join('')}
+/* "Work of College PC (k7f3m).json"; kind: 'work' | 'files' (attached files) */
+function fcwFile(kind,name,tag,before){return `${kind==='files'?'Attached files':'Work'} of ${fcdName(name,40,'computer').replace(/[()]/g,'')} (${tag})${before?' before '+before:''}.json`}
+function fcwParse(n){const m=/^(Work|Attached files) of (.+) \(([2-9a-hjkmnp-z]{5})\)( before [\d-]+( \d+)?)?\.json$/.exec(n);return m?{file:n,kind:m[1]==='Work'?'work':'files',name:m[2],tag:m[3],old:!!m[4]}:null}
+/* the mark in the name of an automatic backup, '' for a backup from before 1.89, null for another file */
+function fcwBackupTag(n){const m=/^(?:brtd|fieldclass)_autobackup_\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d(?:_([2-9a-hjkmnp-z]{5}))?\.json$/.exec(n);return m?m[1]||'':null}
+/* which automatic backups may this computer delete? Its own beyond the newest `keep`. Unmarked files from before 1.89 count as its own only
+   when it wrote such files into this folder (old) and no other computer uses the folder */
+function fcwPrune(names,tag,keep,old){const L=names.map(n=>({n,t:fcwBackupTag(n)})).filter(x=>x.t!==null),alone=!L.some(x=>x.t&&x.t!==tag),mine=L.filter(x=>x.t===tag||(x.t===''&&old&&alone)).map(x=>x.n);
+ const at=n=>n.replace(/^[a-z]+_autobackup_/,'').slice(0,19);return mine.sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0).slice(0,Math.max(0,mine.length-Math.max(1,keep)))}
+/* the copy is about to lose much: keep the earlier one beside it */
+function fcwShrinks(before,now){return before>=5&&now<before/2}
+/*fc-engine:end*/

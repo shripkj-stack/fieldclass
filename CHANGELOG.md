@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.89 — 2026-12-27
+**Your work on a USB drive, safely.** No statistical result changes.
+
+**Please update if you use one FieldClass folder or backup folder on more than one computer.** In versions 1.87 to 1.88.1 (and earlier with a shared backup folder) each computer deleted the oldest automatic backups in the folder, also those of the other computer, and replaced its file of attached files. The work in the browser was never touched. Now each computer writes and deletes only its own files.
+
+**New**
+- **A copy of all your work** goes to the folder *Workspace* in the FieldClass folder a few seconds after each change. "📁 Copied" in the top bar shows the time; "Copy now" says when a USB drive can be ejected. It can be switched off in Settings.
+- **Open the work on another computer:** "Open my FieldClass folder…" on Home. You see what is in the copy before anything changes; a safety copy is kept, and Undo goes back. When another computer has newer work, a message says so; nothing is taken over by itself.
+- **Restore shows what exists only on this computer,** and offers Merge first in that case.
+- **Backups are read back after writing.** Older ones are deleted only when the new one is correct.
+- **Check a backup file** in Settings: see whether a file can be restored, without changing anything.
+- **A question before closing** the window while a calculation runs.
+- When most of the work is removed, the earlier copy in the folder is kept beside the new one.
+
+**Not in this version:** combining two copies by itself, and clearing a computer with one click.
+
 ## 1.88.1 — 2026-12-26
 **A repair of the start.** No statistical result changes.
 - Version 1.88 showed the message "This page could not be shown. Part of the saved workspace seems to be damaged" for a moment at every start, on a slow computer for a second or longer. Nothing was damaged: the first page was drawn before all of the program was read. A test now watches the start for this.

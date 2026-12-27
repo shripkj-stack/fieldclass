@@ -4,7 +4,7 @@
 const IDB_NAME='brtd_workspace',IDB_STORE='kv';
 /* ---------- automatic folder backups (File System Access API) ---------- */
 const AB_DEFAULT={intervalMin:10,keep:20,lastBackupAt:null,lastFile:null,lastError:null,lastManualAt:null};
-function abFileName(d=new Date()){const p=n=>String(n).padStart(2,'0');return `fieldclass_autobackup_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}.json`}
+function abFileName(d=new Date(),tag=''){const p=n=>String(n).padStart(2,'0');return `fieldclass_autobackup_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}${tag?'_'+tag:''}.json`}
 function abDaysSince(iso){return iso?Math.floor((Date.now()-Date.parse(iso))/86400000):Infinity}
 function fcPl(n,w,mid){const k=Number(String(n).replace(/,/g,'')),pl=/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ies':/(s|x|ch|sh)$/.test(w)?w+'es':w+'s';return n+' '+(mid||'')+(k===1?w:pl)}
 function fmtBytes(b){if(!Number.isFinite(b))return '—';const r=(x,d)=>String(+x.toFixed(d));return b<1024?b+' B':b<1048576?r(b/1024,b<10240?1:0)+' KB':b<1073741824?r(b/1048576,b<10485760?1:0)+' MB':r(b/1073741824,1)+' GB'}

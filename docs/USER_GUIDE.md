@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.88.1)
+# FieldClass: Biology Research & Teaching — User guide (version 1.89)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -122,15 +122,26 @@ From version 1.87 FieldClass can keep your files in one folder, on this computer
 | Projects | One folder for each project, with *1 Data*, *2 Literature PDFs*, *3 Manuscripts*, *4 Results and figures* and *5 Reproducibility* |
 | Literature PDFs | Papers that belong to no project |
 | Teaching | Blackboards, saved as PDF when you close them |
+| Workspace | The latest copy of all your work, one file for each computer (from version 1.89) |
 | Backups | Automatic backups, unless you chose another folder for them |
 
 **Save a project.** Open it under **Research Hub → Project workflow** and click **💾 Save to its folders**. The datasets, the list of references, the manuscripts as Word files, every recorded result, the figures and the reproducibility files go to their folders. Save again whenever you like. **A file that you changed yourself, for example in Word, is not written over:** the new version is put beside it. **⤓ ZIP** makes the same folders in one file, in every browser, without the PDFs of papers.
 
 **PDFs of papers.** On the **References** page click **＋ Add PDFs…** and choose many files at once. FieldClass reads the first two pages, finds the reference by its DOI, its title or the file name, and shows you the list to check. Each PDF is copied to the folder with a clear name, such as *Rahman 2021 Shade and the growth of tree seedlings.pdf*; your original file is not changed. **📄 PDF** opens the paper from the list and from Fast screening. If you put PDFs into the folders yourself, click **Look in the folder**.
 
-**With a USB drive.** The browser asks for permission each time you open FieldClass: click **Allow access** in Settings, or any PDF button. Your work itself still stays in the browser of the computer. To go on at another computer, download a backup to the drive before you leave, and restore it there. A USB drive can be lost or break, so keep a second copy elsewhere.
+**With a USB drive, on several computers (from version 1.89).** Your work itself stays in the browser. A copy of all of it goes to the folder *Workspace* a few seconds after each change; **📁 Copied** in the top bar shows the time.
 
-The folder holds ordinary files that anyone with the drive can read. Backup protection covers only the backups. Before you share or archive a project folder, take out the PDFs that you may not share.
+1. **At the first computer:** choose the USB drive as the place for the FieldClass folder. In Settings, give the computer a name, for example *College*.
+2. **Before you unplug the drive:** click **📁 Copied → Copy now**, wait for the message, and eject the drive in Windows.
+3. **At the other computer:** open FieldClass and click **Open my FieldClass folder…** on Home (or **Settings & Backup → FieldClass folder → Choose a place…**). Click **Open…** beside the copy. You see what is in it and what would change.
+4. **Choose Replace or Merge.** *Replace everything* makes the work here exactly the copy. *Merge* adds what is new and keeps what exists only here. A safety copy is kept first, and **Undo** goes back.
+5. **When you come back,** a message tells you that newer work of the other computer is in the folder. Nothing is taken over before you click.
+
+Each computer writes and deletes only its own files, so one cannot destroy the copy of another. Your work also stays in the browser of every computer where you opened it: on a shared computer, use **Erase everything…** in Settings when you finish. The browser asks for permission each time you open FieldClass: click **Allow folder** in the top bar. A USB drive can be lost or break, so keep a second copy elsewhere.
+
+The folder holds ordinary files that anyone with the drive can read. Backup protection covers the backups and the copy of your work, not the project folders and PDFs. Before you share or archive a project folder, take out the PDFs that you may not share.
+
+**Is a backup good?** From version 1.89 FieldClass reads every automatic backup back after writing it, and deletes older ones only when the new one is correct. To test any backup file yourself, choose it under **Settings & Backup → Check a backup file**: you see what is in it, and nothing is changed.
 
 ### Deleted something by mistake?
 
@@ -192,7 +203,7 @@ Small calculations, such as a mean, a t-test or a correlation, are done at once.
 - **Stop** beside a calculation stops only that one. Up to three run at the same time; more wait their turn.
 - When you are on another page, a message says that the result is ready. Click **Show the result**.
 - The numbers are the same, in the background or not.
-- Keep the window open until the calculation is finished. Closing or reloading it ends the calculation.
+- Keep the window open until the calculation is finished. Closing or reloading it ends the calculation. From version 1.89 the browser asks before it closes the window.
 - With thousands of values a chart draws an even selection of the points, always with the smallest and the largest, and says so. The calculation always uses every value.
 
 ### Going back, and starting again
@@ -868,7 +879,7 @@ Keys: P pen, M highlighter, E eraser, S shapes, T text, V select, L pointer, Z o
 
 Study materials, presentations, infographics, question papers, videos, websites, practical manuals, reference documents and worksheets — **each linked to its course and to one or more topics** (or to the whole course). A resource can be a **web link**, a **file attached** to FieldClass (up to 10 MB; kept in this browser and included in backup files), or the **location** of a file on your computer or a drive. PDFs, pictures, plain text, audio and video open in a new tab; web pages (HTML), SVG and XML files are always downloaded instead, because they can contain code that would otherwise run inside FieldClass. Search by title, topic, notes or tags; filter by course, topic and type; view by course and topic or as one list. Saved exam papers and student quizzes appear automatically as question papers. Each topic in the syllabus links to its resources.
 
-**Attached files and backups.** *Download backup* includes attached files. Automatic folder backups write them once to a separate file, `fieldclass_attachments.json`, in the backup folder; restore that file (Settings & Backup → Restore) to bring the attachments back on another computer.
+**Attached files and backups.** *Download backup* includes attached files. Automatic folder backups write them once to a separate file, `fieldclass_attachments_….json` (one for each computer), in the backup folder; restore that file (Settings & Backup → Restore) to bring the attachments back on another computer.
 
 ### Schedule & assignments
 
