@@ -38,3 +38,9 @@ test('every button on every page can be read and uses only allowed names', async
     return { n: seen.size, bad: [...bad] }; });
   expect(r.bad).toEqual([]); expect(r.n).toBeGreaterThan(700);
 });
+
+test('an app file saved with other components names its own scripts again', async ({ browser }) => {
+  const { HTTP_URL, freshApp } = await import('./_app.mjs'); const { ctx, page } = await freshApp(browser, HTTP_URL);
+  const r = await page.evaluate(async () => { const s = await (await fetch('fieldclass.html')).text(), same = await compHashes(s) === s; const t = await compHashes(s.replace('const APP_VERSION=', 'const APP_CHANGED=1;const APP_VERSION=')), H = x => /script-src ([^;]*)/.exec(x)[1].split(' ').filter(y => y.startsWith("'sha256")); return { same, n: H(s).length, m: H(t).length, changed: H(t).filter((h, i) => h !== H(s)[i]).length, t }; });
+  expect([r.same, r.n === r.m, r.changed]).toEqual([true, true, 1]); const p2 = await ctx.newPage(), bad = []; p2.on('console', m => { if (/Content[- ]Security/i.test(m.text())) bad.push(m.text()); }); await p2.route('**/changed.html', x => x.fulfill({ contentType: 'text/html; charset=utf-8', body: r.t })); await p2.goto(HTTP_URL.replace('fieldclass.html', 'changed.html')); await p2.waitForFunction(() => typeof storageReady !== 'undefined' && storageReady === true); expect(await p2.evaluate(() => APP_CHANGED)).toBe(1); expect(bad).toEqual([]); await ctx.close();
+});

@@ -13,5 +13,5 @@ for(const t of ['click','change','input','keydown','dragstart','dragover','dragl
 for(const t of ['focus','blur'])document.addEventListener(t,fcOnDispatch,true);
 /* A file box can leave the page while its window is open, because the page draws itself again. Its event then no longer comes to the document,
    so every file box also has a listener of its own, which works only in that case. */
-function fcOnFiles(root){const L=root.matches&&root.matches('input[type="file"]')?[root]:[];if(root.querySelectorAll)L.push(...root.querySelectorAll('input[type="file"]'));for(const el of L)if(!el._fcOn){el._fcOn=true;el.addEventListener('change',e=>{if(!el.isConnected)fcOnDispatch(e)})}}
+function fcOnFiles(root){const L=root.matches&&root.matches('input[type="file"]')?[root]:[];if(root.querySelectorAll)for(const x of root.querySelectorAll('input[type="file"]'))L.push(x);for(const el of L)if(!el._fcOn){el._fcOn=true;el.addEventListener('change',e=>{if(!el.isConnected)fcOnDispatch(e)})}}
 new MutationObserver(M=>{for(const m of M)for(const n of m.addedNodes)if(n.nodeType===1)fcOnFiles(n)}).observe(document.documentElement,{childList:true,subtree:true});
