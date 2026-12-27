@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.91.1)
+# FieldClass: Biology Research & Teaching — User guide (version 1.92)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -297,7 +297,7 @@ FieldClass brings what a biologist needs, from data sheet to published result, i
 | | |
 |---|---|
 | 🔒 **Private by design** | Runs offline from one file, with no account and no upload. Unpublished data, student records and drafts never leave your computer. |
-| ✅ **Checked against R** | 2788 of 2788 reference values agree with R, including 260 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
+| ✅ **Checked against R** | 2883 of 2883 reference values agree with R, including 268 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
 | 🔁 **Repeatable in R** | Every analysis exports an R script that re-runs it and prints MATCH or DIFFERS for each value, so a reviewer can check your numbers. |
 | 📝 **Writes your methods** | Each result comes with a methods paragraph that names the test, its settings and the references to cite. |
 | 🧭 **Helps you choose** | The test guide asks about your design, checks the assumptions and explains why it recommends a test. |
@@ -370,6 +370,7 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 | Vegetation: IVI & PCQ ✓ | Importance value index and point-centred quarter method | Biology Toolkit |
 | Dose–response (LC50) ✓ | LC50/LD50 by probit or logit, Abbott’s correction, heterogeneity, fiducial limits, comparison of groups | Biology Toolkit |
 | Survival & development ✓ | Kaplan–Meier curves, log-rank and Peto–Peto tests, median times | Biology Toolkit |
+| Cox regression ✓ | Which factors make an event come sooner or later: hazard ratios with intervals, strata, repeated individuals, test of proportional hazards, expected curves | Biology Toolkit |
 | Activity times & directions ✓ | Activity times and directions: circular mean and mean resultant length, Rayleigh and Watson–Williams tests, rose diagrams | Biology Toolkit |
 | Distance decay (Mantel) ✓ | Distance decay: Mantel test with community and geographic distances | Biology Toolkit |
 | Lab & genetics ✓ | Hardy–Weinberg, laboratory calculators, growing degree-days | Biology Toolkit |
@@ -985,6 +986,27 @@ For toxicity and insecticide bioassays: one row per container or dose with the d
 
 For time to death, germination, hatching or recovery when some individuals had not reached the event when observation stopped (censored): one row per individual with the time, whether the event happened, and an optional group. You get Kaplan–Meier curves with confidence bands, the median time with its confidence limits, survival at chosen times, and the log-rank test (or Peto–Peto) with pairwise comparisons. 
 
+### Cox regression: several factors at the same time (from version 1.92)
+
+The log-rank test compares groups by one factor. **Cox regression** weighs several factors together and also uses numbers: does birth mass matter for the survival of fawns when the habitat is taken into account?
+
+1. Paste or load one row for each individual: the **time**, **whether the event happened**, and the factors. Those that had not had the event when observation stopped stay in the table.
+2. Choose the columns for the time and the event, and the value that means “event happened”.
+3. Choose the **factors**. Each is used as a number or as groups; a group is compared with the one you choose under **Compared with**.
+4. Press **Calculate**.
+
+**The hazard ratio** is the main result. The hazard is the risk of the event at any moment, for those that have not had it yet. A ratio of 2 means twice the risk, so the event comes sooner; 0.5 means half the risk. For a number the ratio is for 1 more: 1 kg, 1 °C, 1 cm. If that step is too small or too large to be useful, use another unit in your table.
+
+**Do the effects stay the same over time?** Cox regression assumes that each hazard ratio is the same early and late. FieldClass tests this for each factor and warns when it does not hold. Then choose a grouping factor under **More choices → Separate baseline (strata)**: its groups get curves of their own and no hazard ratio.
+
+**How many events do you need?** The deaths count, not the individuals. Below about 10 events for each effect FieldClass warns, because the ratios can be too large. Decide on the factors before you look at the results.
+
+**Several rows of one individual**, such as two nests of the same female, are not independent. Name the column of the individual under **More choices**; the standard errors then allow for it.
+
+**When a ratio cannot be estimated:** if nobody had the event in one group, its hazard ratio would be 0 or without limit. FieldClass says so and gives no number.
+
+**Not included:** factors that change during the study, individuals that enter late, competing causes of death, and random effects. Use the R package *survival* for these. The factors describe what goes together with an earlier or later event; without an experiment they do not prove the cause.
+
 ### Activity times & directions
 
 Times of day (hh:mm), compass directions, months or days of the year are circular: 23:30 is next to 00:30. The tab gives the mean time with its confidence interval, the concentration (R̄), the **Rayleigh test** of whether activity has a preferred time, the **Watson–Williams test** between groups (e.g. males vs females), and rose diagrams. 
@@ -1203,7 +1225,7 @@ In the question exports, questions without a recorded answer are left out, and y
 
 ### Statistical validation
 
-The **Statistical Validation** page compares FieldClass with values computed in R for 572 reference cases (2788 values, all modules, including 260 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 80 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
+The **Statistical Validation** page compares FieldClass with values computed in R for 585 reference cases (2883 values, all modules, including 268 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 81 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
 
 ### Citing FieldClass
 

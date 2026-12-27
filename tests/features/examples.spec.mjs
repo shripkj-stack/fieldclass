@@ -30,7 +30,7 @@ test('every example gives its frozen result', async ({ app, browserName }) => {
   const snap = async key => {
     // wait until the results stop changing (slow fits on a busy computer)
     let txt = await page.evaluate(READ);
-    for (let i = 0; i < 20; i++) { await page.waitForTimeout(300); const t2 = await page.evaluate(READ); if (t2 === txt && !/(Running|Fitting|Computing|Calculating|Working)…/.test(t2)) break; txt = t2; }
+    for (let i = 0; i < 20; i++) { await page.waitForTimeout(300); const t2 = await page.evaluate(READ); if (t2 === txt && !/(Running|Fitting|Computing|Calculating|Working)…/.test(t2) && !(await page.evaluate(() => FC_BUSY_ON.size))) break; txt = t2; }
     const nums = numbers(txt);
     if (nums.length) out.push([key, { n: nums.length, sha: sha(nums.join(' ')), first: nums.slice(0, 12).join(' ') }]);
     if (RDIR) for (const s of await page.evaluate(() => Object.values(RX_LAST).map(s => ({ kind: s.kind, slug: s.slug || s.title, script: rxScript(s),

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.92 — 2026-12-27
+**Cox regression: what makes an event come sooner or later?** No existing result changes.
+
+**New**
+- **Cox regression** (Biology Toolkit → Populations and animals): the effect of several factors at the same time, numbers and groups, on the time to death, germination, hatching or recovery. Hazard ratios with intervals and a chart, a test of each factor, expected curves, R script and methods text.
+- **Check of the assumption:** FieldClass tests whether each effect stays the same over time, and says what to do when it does not.
+- **More choices:** a separate baseline for each group (strata), and several rows of the same individual (robust standard errors).
+- **Warnings and refusals:** too few events for the number of factors, a group in which nobody had the event, factors that say the same.
+- Checked against the R package survival: 13 new cases with 95 values, all equal. The app now compares 2,883 values with R.
+- Recipes can repeat a Cox regression on new data.
+- Video 14, Repeat your statistics on new data, is linked in the guide and on the Analysis history page.
+
+**Not included:** factors that change during the study, late entry, competing risks and random effects.
+
 ## 1.91.1 — 2026-12-27
 **Two small repairs.** No statistical result changes.
 - Analysis history: after the first analysis in a new workspace a message said that the log was found missing and was restarted. Nothing was missing. The message now appears only when a log is really gone. (Older than 1.91.)

@@ -1,7 +1,7 @@
 
 let SV={res:null};
 function bioSurvPage(){const T=xaTableParse(bioInputs.svText||'');SV.sig=T.cols.join('\u0001');const sel=(k,opts)=>`<select data-bio="${k}" aria-label="${k}">${opts.map(([v,l])=>`<option value="${v}" ${String(bioInputs[k]??opts[0][0])===v?'selected':''}>${l}</option>`).join('')}</select>`;
- bioBody(`<div class="card"><h3 class="paneltitle">⏳ Survival &amp; development time</h3><p class="paneldesc">Time until an event — death, germination, hatching, recovery, leaving a site — when some individuals had not yet reached it when observation stopped (<b>censored</b>). Kaplan–Meier curves estimate the proportion still “waiting” at each time, with medians and confidence limits; the <b>log-rank test</b> compares groups (e.g. soils, treatments, sexes).</p>
+ bioBody(`<div class="card"><h3 class="paneltitle">⏳ Survival &amp; development time</h3><p class="paneldesc">Time until an event — death, germination, hatching, recovery, leaving a site — when some individuals had not yet reached it when observation stopped (<b>censored</b>). Kaplan–Meier curves estimate the proportion still “waiting” at each time, with medians and confidence limits; the <b>log-rank test</b> compares groups (e.g. soils, treatments, sexes). For several factors at the same time, or a number such as body mass, use <b>Cox regression</b>.</p>
  <p class="muted" style="font-size:12px;margin:2px 0 6px">One row per individual: time, whether the event happened (1/yes/dead/germinated) or the individual was censored (0/no/alive/escaped), and an optional group.</p>
  ${bioTA('svText',SV_EX,9)}${xaDsLoader('svText')}
  <div class="formgrid" id="svCols">${svColsHTML(T)}</div>
