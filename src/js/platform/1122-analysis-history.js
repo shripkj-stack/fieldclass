@@ -64,7 +64,7 @@ function fcAnLogSync(why){fcAnLogStart();if(!(state.analyses||[]).length&&!state
 function fcAnLogAfterMerge(){if((state.analyses||[]).length)fcAnLogSync('import')}
 function fcAnLogCheck(){return fcAnLogVerify(state.analysisLog,state.analyses||[],fcAnDig)}
 /* versions 1.65 to 1.91 called the very first analysis a restart of a missing log: one record, adopted in the moment it was made */
-function fcAnFalseRestart(G){const E=(G&&G.entries)||[],A=E.filter(e=>e.op==='adopt'),t=A.length===1?parseInt(String(A[0].id).slice(2,-4),36):NaN;return E.length>1&&E[0].op==='restart'&&E[1]===A[0]&&E.filter(e=>e.op==='restart').length===1&&Math.abs(E[0].at-t)<300}
+function fcAnFalseRestart(G){const E=(G&&G.entries)||[],A=E.filter(e=>e.op==='adopt'),t=A.length===1?parseInt(String(A[0].id).slice(2,-4),36):NaN;return E.length>1&&E[0].op==='restart'&&E[1]===A[0]&&E.filter(e=>e.op==='restart').length===1&&Math.abs(E[0].at-t)<100}
 function fcAnLogHTML(){const A=state.analyses||[],G=state.analysisLog;if(!A.length&&!G)return '';const V=fcAnLogCheck(),c=V.count,short=V.head?V.head.slice(0,12)+'…':'—';
  const del=c.delete?` · ${c.delete} deleted${c.expire?`, ${c.expire} dropped to save space`:''} (logged)`:c.expire?` · ${c.expire} dropped to save space (logged)`:'';
  const restart=c.restart&&!fcAnFalseRestart(G)?`<p style="margin:6px 0 0">The log was found missing and was restarted here; the records it found were adopted as they stood.</p>`:'';

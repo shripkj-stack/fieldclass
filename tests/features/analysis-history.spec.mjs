@@ -113,7 +113,7 @@ test('the history is tamper-evident: deletions are logged, outside changes are f
   await expect(page.locator('#ahLog')).toContainText('changed outside FieldClass');
   await expect(page.locator('#ahLog')).toContainText('differs from the version the log recorded');
   // a log removed outside FieldClass is not a clean start: it restarts and says so
-  await page.evaluate(() => { delete state.analysisLog; go('history'); });
+  await page.evaluate(() => { delete state.analysisLog; /* the record was made an hour ago, not in this moment */ state.analyses = state.analyses.map(r => ({ ...r, id: 'an' + (Date.now() - 36e5).toString(36) + r.id.slice(-4) })); go('history'); });
   await expect(page.locator('#ahLog')).toContainText('is in the history but not in the log');
   await page.evaluate(() => { fcAnLogStart(); go('history'); });
   await expect(page.locator('#ahLog')).toContainText('restarted');
