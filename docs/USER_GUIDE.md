@@ -256,7 +256,7 @@ The menu opens from the ☰ button at the top left, so the page has the whole wi
 
 *Thirteen short narrated videos (2–4 minutes each) that show FieldClass step by step.* 
 
-The videos are on YouTube, so watching them needs an internet connection; FieldClass itself keeps working offline. On pages that have a video, a **▶ Video** button appears in the top bar next to **📖 Help**.
+The videos are on YouTube, so watching them needs an internet connection; FieldClass itself keeps working offline. On pages that have a video, a **▶ Video** button appears in the top bar next to **📖 Help**. On Home and in this guide it opens the list of all videos; on a tool page it opens the video about that tool.
 
 | # | Video | Length |
 |---|---|---|

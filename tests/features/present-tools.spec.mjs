@@ -38,4 +38,6 @@ test('a press on a picture does not drag the picture: trail and enlarging go on'
 test('the video button on the blackboard and presentation pages opens video 12', async ({ app }) => {
   const { page } = app; const n = t => S(page, `(()=>{go('teaching');teachSetTab('${t}');return fcVidFor().n})()`); expect([await n('boards'), await n('decks'), await n('questions')]).toEqual([12, 12, 9]);
   await page.evaluate(() => teachSetTab('boards')); await expect(page.locator('#vidBtn')).toHaveAttribute('title', /Video tutorial 12/);
+  // v1.91: Home opens the list of all videos, a tool its own video
+  expect(await page.evaluate(() => { const u = [], o = window.open; window.open = x => { u.push(x); }; go('home'); fcVidOpen(); go('models'); fcVidOpen(); window.open = o; return u; })).toEqual(['https://www.youtube.com/playlist?list=PLO2b0mnKBkYE', 'https://youtu.be/0Ca5d099gpc']);
 });

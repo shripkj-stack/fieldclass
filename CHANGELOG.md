@@ -9,6 +9,7 @@
 - **Every test of the Statistics Lab can load a dataset** by the names of its columns, with all rows or only some, such as one site. Before, values had to be pasted or typed.
 - **Open in the tool:** an analysis from the history opens again with its data and options.
 - **Share a recipe** as a file, for a colleague or a class. The data are not in it.
+- **▶ Video on Home** opens the list of all videos instead of the first one. On the page of a tool it still opens the video about that tool.
 
 **Good to know**
 - A step needs an analysis made with 1.91 or later on data from a dataset. Meta-analyses cannot be steps yet.
