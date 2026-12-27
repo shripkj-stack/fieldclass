@@ -32,6 +32,13 @@ test('metres or degrees give the same areas; own bandwidth; no animal column; sq
   await page.locator('[data-bio="hmH"]').fill('-5'); await run(page); await expect(page.locator('#hmOut')).toContainText('must be above 0');
 });
 
+test('the columns are recognised by what they hold, whatever their headings are', async ({ app }) => {
+  const { page } = app, sel = () => page.evaluate(() => ['hmId', 'hmKind', 'hmX', 'hmY', 'hmT'].map(k => document.getElementById(k).selectedOptions[0].text)), L = pos(24).map((p, i) => [i % 2 ? 'Shelly' : 'Rocky', `2025-07-${String(i + 1).padStart(2, '0')}`, ...p]);
+  await start(page, 'Tortoise,Seen on,Easting,Northing\n' + L.map(r => r.join()).join('\n')); expect(await sel()).toEqual(['Tortoise', 'metres (UTM or a local grid)', 'Easting', 'Northing', 'Seen on']); await run(page); expect((await areas(page)).map(a => a[1])).toEqual([12, 12]);
+  await start(page, 'Fix,location-long,location-lat,tag-id,timestamp\n' + L.map((r, i) => [i + 1, 87.1 + i / 1e4, 22.4 + (i % 5) / 1e4, 7001 + i % 2, r[1] + ' 06:00:00'].join()).join('\n')); expect(await sel()).toEqual(['tag-id', 'latitude and longitude (degrees)', 'location-long', 'location-lat', 'timestamp']);
+  await start(page, 'x,y\n' + L.map(r => r.slice(2).join()).join('\n')); expect(await sel()).toEqual(['All rows are one animal', 'metres (UTM or a local grid)', 'x', 'y', 'Not given']);
+});
+
 test('warnings: few positions, a position far away, positions that follow each other closely; rows and animals left out', async ({ app }) => {
   const { page } = app, o = page.locator('#hmOut'), d = i => `${String(1 + i % 28).padStart(2, '0')}/${String(1 + Math.floor(i / 28)).padStart(2, '0')}/2025 06:30`;
   const A = pos(12).map((p, i) => ['Deer 1', ...p, d(i)]), B = pos(40).map((p, i) => ['Deer 2', ...(i === 20 ? [p[0] + 90000, p[1]] : p), d(i)]), C = Array.from({ length: 40 }, (_, i) => ['Deer 3', 500000 + 30 * i, 2480000 + 200 * Math.sin(i / 8), d(i)]), D = pos(3).map((p, i) => ['Deer 4', ...p, d(i)]);
