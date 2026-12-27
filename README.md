@@ -39,6 +39,7 @@ Short narrated tutorials on the [**FieldClass YouTube channel**](https://www.you
 | 11 | [Paste data from Excel into FieldClass: t-test, ANOVA and chi-square without typing](https://youtu.be/l0cS7jkQxyY) | 2:28 |
 | 12 | [Digital blackboard and presentations for teachers: import PDF, zoom, present, save](https://youtu.be/AQta8DUGECc) | 3:22 |
 | 13 | [Literature review step by step: import, screening, PRISMA, meta-analysis and citations](https://youtu.be/ALt5p8HqV_A) | 3:04 |
+| 14 | [Repeat your statistics on new data: Excel import, Analysis history and recipes](https://youtu.be/qrxpQk45o3c) | 4:40 |
 
 The videos are screen recordings of FieldClass with its built-in example data (video 9 uses a demo course, question bank and simulated class results; video 10 uses invented references and effect sizes); the narration uses an AI-generated voice.
 
