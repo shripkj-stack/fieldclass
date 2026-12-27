@@ -124,4 +124,5 @@ test('a PDF whose stored Bengali letters are wrong is read with OCR by itself', 
   expect(await page.evaluate(() => [pdftTextWrong(__good), pdftTextWrong(__bad), pdftTextWrong('The lake was sampled in May. '.repeat(40)), pdftTextWrong('Avgvi †mvbvi evsjv Avwg †Zvgvq fv‡jvevwm '.repeat(12)), pdftTextWrong('Smith† and Lee‡ (2020) sampled the lake. '.repeat(10))])).toEqual(['', 'letters', '', 'font', '']);
   // Extract text says it too
   await tool(page, 'text'); await page.evaluate(() => pdftTextRun()); await expect(page.locator('#pdftWrong')).toBeVisible();
+  await page.evaluate(() => { OCR.engine.langs.ben = OCR.engine.langs.eng; }); await page.getByRole('button', { name: 'Read with OCR' }).click(); await expect(page.locator('#ocrTextBox')).toHaveValue(/ঋতু আসে/);
 });
