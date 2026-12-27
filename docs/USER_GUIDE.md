@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.92)
+# FieldClass: Biology Research & Teaching — User guide (version 1.93)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -297,7 +297,7 @@ FieldClass brings what a biologist needs, from data sheet to published result, i
 | | |
 |---|---|
 | 🔒 **Private by design** | Runs offline from one file, with no account and no upload. Unpublished data, student records and drafts never leave your computer. |
-| ✅ **Checked against R** | 2883 of 2883 reference values agree with R, including 268 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
+| ✅ **Checked against R** | 2927 of 2927 reference values agree with R, including 275 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
 | 🔁 **Repeatable in R** | Every analysis exports an R script that re-runs it and prints MATCH or DIFFERS for each value, so a reviewer can check your numbers. |
 | 📝 **Writes your methods** | Each result comes with a methods paragraph that names the test, its settings and the references to cite. |
 | 🧭 **Helps you choose** | The test guide asks about your design, checks the assumptions and explains why it recommends a test. |
@@ -369,6 +369,7 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 | Dispersion pattern ✓ | Random, clumped or regular pattern from quadrat counts | Biology Toolkit |
 | Vegetation: IVI & PCQ ✓ | Importance value index and point-centred quarter method | Biology Toolkit |
 | Dose–response (LC50) ✓ | LC50/LD50 by probit or logit, Abbott’s correction, heterogeneity, fiducial limits, comparison of groups | Biology Toolkit |
+| Home range ✓ | Minimum convex polygons and kernel areas (95% and core) from GPS or radio-tracking positions, map, overlap of animals, check of the number and independence of positions, GeoJSON and KML | Biology Toolkit |
 | Survival & development ✓ | Kaplan–Meier curves, log-rank and Peto–Peto tests, median times | Biology Toolkit |
 | Cox regression ✓ | Which factors make an event come sooner or later: hazard ratios with intervals, strata, repeated individuals, test of proportional hazards, expected curves | Biology Toolkit |
 | Activity times & directions ✓ | Activity times and directions: circular mean and mean resultant length, Rayleigh and Watson–Williams tests, rose diagrams | Biology Toolkit |
@@ -982,6 +983,28 @@ Two habitats sampled with different effort cannot be compared by their raw speci
 
 For toxicity and insecticide bioassays: one row per container or dose with the dose, number exposed and number dead (dose 0 = controls). The tab fits a probit (or logit) line on log dose, corrects for control mortality with **Abbott’s formula**, tests goodness of fit (heterogeneity χ²) and gives LC10, LC50, LC90 (any levels you choose) with **fiducial limits**; if the data are heterogeneous, the heterogeneity factor and t-values are used (Finney 1971). With a group column (population, strain, compound) each group gets its own line and the LC50s are compared with the ratio test. Control mortality above 20% is flagged as invalid. 
 
+### Home range: the area an animal uses (from version 1.93)
+
+From positions of known animals, taken with a GPS collar, by radio tracking or from sightings, FieldClass calculates how large the area of each animal is, where its core is, and how much of it is shared with others.
+
+1. Paste or load one row for each position: the **animal**, the **position**, and if possible the **date and time**.
+2. Say whether the positions are in **latitude and longitude** or in **metres** (UTM or a local grid). Degrees are converted to metres in the UTM zone of the positions.
+3. Press **Calculate**.
+
+**Kernel 95%** is the smallest area in which the animal is expected 95% of the time; **kernel 50%** is its core. **MCP** (minimum convex polygon) is the polygon round all positions, or round the 95% or 50% closest to their centre. Polygons are easy to compare with older studies, but they include places that the animal never visited.
+
+**The bandwidth h** decides how smooth the kernel is. When the box is empty, the reference bandwidth is used. It smooths too much when an animal has several centres; then try a smaller h, for example 60 to 80% of it, use the same rule for all animals, and say so in your report.
+
+**Are there enough positions?** Kernel areas need at least 30 positions for each animal, better 50 or more. The curve under the map shows whether the polygon still grows with every new position. FieldClass warns when it does.
+
+**Are the positions independent?** Positions every few minutes say little new. With dates, FieldClass gives Schoener’s ratio, which is near 2 for independent positions, and warns below 1.6.
+
+**Overlap:** the share of each home range that another animal used too, and Bhattacharyya’s affinity (0 = nothing shared, 1 = the same use of the area). Animals that share an area need not be there at the same time.
+
+**Take the areas with you:** with latitude and longitude, save them as **GeoJSON** for QGIS and other GIS programs, or as **KML** for Google Earth. Do not publish exact positions or maps of threatened or hunted species.
+
+**Not included:** a background map (FieldClass works offline), movement paths, and kernels for autocorrelated positions (use the R package *ctmm*).
+
 ### Survival & development time
 
 For time to death, germination, hatching or recovery when some individuals had not reached the event when observation stopped (censored): one row per individual with the time, whether the event happened, and an optional group. You get Kaplan–Meier curves with confidence bands, the median time with its confidence limits, survival at chosen times, and the log-rank test (or Peto–Peto) with pairwise comparisons. 
@@ -1225,7 +1248,7 @@ In the question exports, questions without a recorded answer are left out, and y
 
 ### Statistical validation
 
-The **Statistical Validation** page compares FieldClass with values computed in R for 585 reference cases (2883 values, all modules, including 268 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 81 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
+The **Statistical Validation** page compares FieldClass with values computed in R for 598 reference cases (2927 values, all modules, including 275 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 82 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
 
 ### Citing FieldClass
 

@@ -1069,6 +1069,26 @@ cox_err("c92_cox_overlap", "Two factors that say the same: refused", transform(c
 cox_err("c92_cox_constant", "A factor with one value: refused", transform(cg, k = 4), list(k = "num"), "coxph: coefficient NA", c("zeros_constant"))
 cox_err("c92_cox_censored", "No event at all: refused", transform(cg, status = 0), list(mass = "num"), "coxph: no non-missing observations of an event", c("zeros_constant"))
 
+## ---- Added analyses (v1.93): home range ----
+MHR <- "Biology Toolkit: home range"
+SHR <- "adehabitatHR::mcp, kernelUD (h = href), kernel.area, kerneloverlap"
+suppressPackageStartupMessages(library(adehabitatHR))
+hr_hull <- function(p) { k <- chull(p); q <- p[k, , drop = FALSE]; r <- q[c(2:nrow(q), 1), , drop = FALSE]; o <- q[1, ]; abs(sum((q[, 1] - o[1]) * (r[, 2] - o[2]) - (r[, 1] - o[1]) * (q[, 2] - o[2]))) / 2 }
+hr_ref <- function(P, grid, extent, h = "href", first = NULL) { P <- unname(as.matrix(P)); s <- SpatialPoints(P); u <- kernelUD(s, h = h, grid = grid, extent = extent); n <- nrow(P); v <- var(P[, 1]) + var(P[, 2])
+  list(hr_mcp = sapply(c(50, 90, 95, 100), function(p) adehabitatHR::mcp(s, percent = p, unin = "m", unout = "m2")$area), hr_h = sqrt(.5 * v) * n^(-1 / 6), hr_ud = num(kernel.area(u, percent = c(50, 90, 95), unin = "m", unout = "m2")),
+    hr_V = sum(rowSums(diff(P)^2)) / (n - 1) / v, hr_grow = if (is.null(first)) list() else sapply(first, function(k) hr_hull(P[1:k, ]))) }
+hr_in <- function(P, grid, extent, h = NULL, first = NULL) { o <- list(P = unname(as.matrix(P)), grid = grid, extent = extent); if (!is.null(h)) o$h <- h; if (!is.null(first)) o$first <- first; o }
+hr_lap <- function(S, grid, extent, h = "href") { a <- SpatialPointsDataFrame(do.call(rbind, S), data.frame(id = factor(rep(seq_along(S), sapply(S, nrow))))); list(hr_ov = num(t(kerneloverlap(a, method = "HR", percent = 95, h = h, grid = grid, extent = extent))), hr_ba = num(t(kerneloverlap(a, method = "BA", percent = 95, h = h, grid = grid, extent = extent)))) }
+set.seed(9302); h5 <- round(cbind(rnorm(5, 1000, 90), rnorm(5, 2000, 60)), 1)
+add("c93_home_five", MHR, "Five positions, the smallest number accepted", hr_in(h5, 120, 2, first = c(3, 5)), hr_ref(h5, 120, 2, first = c(3, 5)), SHR, c("small"))
+ht <- cbind(round(rnorm(60, 3000, 160), -2), round(rnorm(60, 800, 110), -2))
+add("c93_home_ties", MHR, "Positions read from a map to the nearest 100 m: many are equal", hr_in(ht, 140, 1.3), hr_ref(ht, 140, 1.3), SHR, c("ties"))
+add("c93_home_far", MHR, "One position 60 km from the others", hr_in(rbind(h5, c(61000, 2000)), 200, 1.5), hr_ref(rbind(h5, c(61000, 2000)), 200, 1.5), SHR, c("small"))
+hs <- list(round(cbind(rnorm(200, 0, 300), rnorm(200, 0, 200)), 1), round(cbind(rnorm(6, 500, 150), rnorm(6, 200, 150)), 1)); add("c93_home_unbalanced", MHR, "Overlap of an animal with 200 and one with 6 positions", list(S = hs, grid = 150, extent = 1), hr_lap(hs, 150, 1), SHR, c("unbalanced", "small"))
+add("c93_home_apart", MHR, "Two animals that share nothing: overlap 0", list(S = list(h5, h5 + 5000), grid = 200, extent = .6), hr_lap(list(h5, h5 + 5000), 200, .6), SHR, c("zeros_constant"))
+add("c93_home_same", MHR, "All positions at one place: refused", list(P = cbind(rep(100, 8), rep(200, 8))), setNames(list(), character(0)), "kernelUD: bandwidth 0", c("zeros_constant"), expect = "error")
+add("c93_home_four", MHR, "Four positions: refused", list(P = h5[1:4, ]), setNames(list(), character(0)), "mcp: at least 5 relocations are required", c("small"), expect = "error")
+
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), "fieldclass_reference_edge.json")

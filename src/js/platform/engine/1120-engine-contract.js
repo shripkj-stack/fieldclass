@@ -180,6 +180,8 @@ const FC_ENGINES={
   ops:{drFit:I=>I.args?drFit(...I.args):drFit(I.rows,I.opt)}},
  'survival':{fn:['kmFit','kmAt','survDiff'],cases:/(?:^c40_(km|lr)_)/,
   ops:{kmFit:I=>I.args?kmFit(...I.args):kmFit(I.time,I.status,I.conf),kmAt:I=>I.args?kmAt(...I.args):kmAt(I.fit,I.t),survDiff:I=>I.args?survDiff(...I.args):survDiff(I.time,I.status,I.group,I.rho)}},
+ 'home-range':{fn:['hrAnimal','hrOverlap','hrProject'],cases:/(?:^c93_home_)/,
+  ops:{hrAnimal:I=>hrAnimal(I),hrOverlap:I=>hrOverlap(I),hrProject:I=>hrProject(I.lat,I.lon)}},
  'cox-regression':{fn:['coxFit','coxCurves'],cases:/(?:^c92_cox_)/,
   ops:{coxFit:I=>coxFit(I),coxCurves:I=>coxCurves(I.o,I.fit,I.rows,I.stratum)}},
  'circular':{fn:['ciDesc','ciWatsonWilliams'],cases:/(?:^c40_ci_)/,

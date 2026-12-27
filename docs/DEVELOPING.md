@@ -211,6 +211,13 @@ recorder (`brTap`, `brRows`). The recorder keeps a log of taps with clock times 
 count, so a session survives a closed page. Reference cases start with `c71_` and are run by `valField`
 (`validation/engine/1152-field-method-cases.js`). Pages: `biology/1153-…` and `1154-…`.
 
+### Home range (v1.93)
+
+`biology/engine/1209-home-range.js`: `hrAnimal()` gives polygons, kernel areas, outlines, growth and Schoener's ratio of one animal; `hrOverlap()` puts all
+animals on one grid; `hrProject()` converts degrees to UTM metres. Areas are counted in grid cells exactly as adehabitatHR does, and the exported R script
+uses the same grid, so the values agree to the last cell. `hrRings()` draws the outline (marching squares) for the map and the files; its area differs
+slightly from the counted one. Reference cases `c93_home_*` need the R packages adehabitatHR and sf.
+
 ### Cox regression (v1.92)
 
 `biology/engine/1208-cox-regression.js`: `coxFit()` returns the coefficients, tests, `coxZph()` and the concordance; `coxCurves()` the expected
@@ -471,6 +478,7 @@ as downloads on the workflow run.
 | `lab-calculators.spec.mjs` | percentage solutions, buffer recipe and dissolved-oxygen saturation give hand-checked answers; a dilution above the stock and a temperature outside 0–40 °C are refused |
 | `analysis-plan.spec.mjs` | a plan is written, locked and versioned with a reason; results on its dataset are marked exploratory, then planned, in the page and the methods text; a change to a locked version is detected |
 | `look.spec.mjs` | the Statistics Lab list and its pages, a result of every test in light and dark, the Home page, the app’s own icons and no text under 12 px |
+| `home_range.spec.mjs` | home range: the example, metres and degrees, choices, warnings, refusals, files for GIS, escaping |
 | `cox.spec.mjs` | Cox regression: the example, groups and reference, strata, repeated individuals, missing cells, refusals, warnings, escaping |
 | `curves.spec.mjs` | enzyme kinetics and growth curves: the examples, groups, inhibitors, refusals, warnings; the button of the narrow side menu |
 | `two-windows.spec.mjs` | two windows keep the work of both; 200,000 rows; the logo, the name and the faults of the v1.76 audit |

@@ -1275,6 +1275,107 @@
      }
     ]
    }
+  },
+  {
+   "id": "hr-few-positions",
+   "method": "home-range",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "fewer than 30 positions of an animal",
+   "rationale": "Kernel areas from few positions are biased, mostly upwards, and vary much.",
+   "reference": "Seaman DE et al. (1999) J Wildl Manage 63: 739–747",
+   "examples": {
+    "trigger": [
+     {
+      "few": [
+       {
+        "name": "A",
+        "n": 12
+       }
+      ]
+     }
+    ],
+    "ok": [
+     {
+      "few": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "hr-still-growing",
+   "method": "home-range",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "the first 80% of the positions give less than 95% of the final polygon",
+   "rationale": "The area still depends on how long the animal was observed.",
+   "reference": "Harris S et al. (1990) Mammal Review 20: 97–123",
+   "examples": {
+    "trigger": [
+     {
+      "grow": [
+       "A"
+      ]
+     }
+    ],
+    "ok": [
+     {
+      "grow": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "hr-not-independent",
+   "method": "home-range",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "Schoener's ratio below 1.6 when dates are given (2 is expected for independent positions)",
+   "rationale": "Autocorrelated positions carry less information than their number suggests, and areas are often too small.",
+   "reference": "Swihart RK, Slade NA (1985) Ecology 66: 1176–1184",
+   "examples": {
+    "trigger": [
+     {
+      "dep": [
+       {
+        "name": "A",
+        "V": 0.42
+       }
+      ]
+     }
+    ],
+    "ok": [
+     {
+      "dep": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "hr-far-position",
+   "method": "home-range",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "a position more than 8 times as far from the centre as the median position",
+   "rationale": "A typing or GPS error changes the 100% polygon and the bandwidth strongly.",
+   "reference": "Rule of thumb of FieldClass",
+   "examples": {
+    "trigger": [
+     {
+      "far": [
+       {
+        "name": "A",
+        "row": 17
+       }
+      ]
+     }
+    ],
+    "ok": [
+     {
+      "far": []
+     }
+    ]
+   }
   }
  ]
 }

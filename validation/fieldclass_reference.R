@@ -3501,6 +3501,27 @@ cv <- survival::veteran; cox_add("c92_cox_veteran", "Veterans: four types of cel
 ck <- survival::kidney; cox_add("c92_cox_repeated", "Kidney catheters: two infections of each patient, robust standard errors", ck, list(age = "num", sex = c("fac", "1"), disease = c("fac", "Other")), who = "id")
 co <- data.frame(time = survival::ovarian$futime, status = survival::ovarian$fustat, age = survival::ovarian$age, rx = survival::ovarian$rx); cox_add("c92_cox_ovarian", "Ovarian cancer: age and treatment, 12 events", co, list(age = "num", rx = c("fac", "1")))
 
+## ---- Added analyses (v1.93): home range ----
+MHR <- "Biology Toolkit: home range"
+SHR <- "adehabitatHR::mcp, kernelUD (h = href), kernel.area, kerneloverlap"
+suppressPackageStartupMessages(library(adehabitatHR))
+hr_hull <- function(p) { k <- chull(p); q <- p[k, , drop = FALSE]; r <- q[c(2:nrow(q), 1), , drop = FALSE]; o <- q[1, ]; abs(sum((q[, 1] - o[1]) * (r[, 2] - o[2]) - (r[, 1] - o[1]) * (q[, 2] - o[2]))) / 2 }
+hr_ref <- function(P, grid, extent, h = "href", first = NULL) { P <- unname(as.matrix(P)); s <- SpatialPoints(P); u <- kernelUD(s, h = h, grid = grid, extent = extent); n <- nrow(P); v <- var(P[, 1]) + var(P[, 2])
+  list(hr_mcp = sapply(c(50, 90, 95, 100), function(p) adehabitatHR::mcp(s, percent = p, unin = "m", unout = "m2")$area), hr_h = sqrt(.5 * v) * n^(-1 / 6), hr_ud = num(kernel.area(u, percent = c(50, 90, 95), unin = "m", unout = "m2")),
+    hr_V = sum(rowSums(diff(P)^2)) / (n - 1) / v, hr_grow = if (is.null(first)) list() else sapply(first, function(k) hr_hull(P[1:k, ]))) }
+hr_in <- function(P, grid, extent, h = NULL, first = NULL) { o <- list(P = unname(as.matrix(P)), grid = grid, extent = extent); if (!is.null(h)) o$h <- h; if (!is.null(first)) o$first <- first; o }
+hr_lap <- function(S, grid, extent, h = "href") { a <- SpatialPointsDataFrame(do.call(rbind, S), data.frame(id = factor(rep(seq_along(S), sapply(S, nrow))))); list(hr_ov = num(t(kerneloverlap(a, method = "HR", percent = 95, h = h, grid = grid, extent = extent))), hr_ba = num(t(kerneloverlap(a, method = "BA", percent = 95, h = h, grid = grid, extent = extent)))) }
+data(puechabonsp); hp <- lapply(split(as.data.frame(coordinates(puechabonsp$relocs)), puechabonsp$relocs$Name), function(d) unname(as.matrix(d)))
+add("c93_home_boar", MHR, "Wild boar Chou: polygons, kernel areas, growth of the polygon", hr_in(hp$Chou, 150, 1.2, first = c(3, 10, 25, 40)), hr_ref(hp$Chou, 150, 1.2, first = c(3, 10, 25, 40)), SHR)
+add("c93_home_boar2", MHR, "Wild boar Jean, with an own bandwidth of 150 m", hr_in(hp$Jean, 160, 1, h = 150), hr_ref(hp$Jean, 160, 1, h = 150), SHR)
+add("c93_home_overlap", MHR, "Overlap of four wild boar, each with its own reference bandwidth", list(S = unname(hp), grid = 120, extent = 1), hr_lap(hp, 120, 1), SHR)
+set.seed(9301); h2 <- round(rbind(cbind(rnorm(34, 512000, 180), rnorm(34, 2480000, 120)), cbind(rnorm(26, 513400, 140), rnorm(26, 2480900, 220))), 1)
+add("c93_home_two", MHR, "Two centres of activity, UTM coordinates, a small bandwidth", hr_in(h2, 200, .8, h = 90, first = c(20, 40, 60)), hr_ref(h2, 200, .8, h = 90, first = c(20, 40, 60)), SHR)
+hl <- data.frame(lat = c(22.42, 22.4312, 22.3987, 22.45, 22.41), lon = c(87.12, 87.1406, 87.0911, 87.2, 84.6)); hu <- sf::st_coordinates(sf::st_transform(sf::st_as_sf(hl, coords = c("lon", "lat"), crs = 4326), 32645))
+add("c93_home_utm", MHR, "Latitude and longitude to UTM zone 45N", as.list(hl), list(hr_x = num(hu[, 1]), hr_y = num(hu[, 2]), hr_zone = 45), "sf::st_transform (PROJ), EPSG:4326 to EPSG:32645")
+hd <- data.frame(lat = c(-16.8, -16.75, -16.9, -17.1), lon = c(179.95, -179.98, 179.7, -179.9)); hv <- sf::st_coordinates(sf::st_transform(sf::st_as_sf(hd, coords = c("lon", "lat"), crs = 4326), 32760))
+add("c93_home_dateline", MHR, "Positions south of the equator on both sides of 180 degrees", as.list(hd), list(hr_x = num(hv[, 1]), hr_y = num(hv[, 2]), hr_zone = 60), "sf::st_transform (PROJ), EPSG:4326 to EPSG:32760")
+
 out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
             metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, na = "null", pretty = TRUE), "fieldclass_reference.json")

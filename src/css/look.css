@@ -194,3 +194,4 @@ body.bdon{overflow:hidden}.bd{position:fixed;inset:0;z-index:95;background:#0b15
 @media (max-width:900px){.bdtabs{gap:6px;padding:4px 6px 0;flex-wrap:wrap}.bdtl{flex:1 1 100%}.bdmode{margin:0 auto 5px 0}.bdtab button>span{max-width:110px}.bdmode button{padding:0 9px}}
 .cxhead{margin:14px 0 6px;font-size:14px}#cxCols .cxrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}#cxCols .cxrow>:first-child{grid-column:1/-1}#cxCols>.bioload{margin-top:14px}
 #cxCols .cxrow+.cxrow{margin-top:14px!important;padding-top:12px;border-top:1px solid var(--line)}
+.hmgap{height:12px}

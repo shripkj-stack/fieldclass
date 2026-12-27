@@ -3304,6 +3304,72 @@
    }
   },
   {
+   "id": "home-range",
+   "name": "Home range: minimum convex polygons and kernel areas",
+   "page": "Biology Toolkit → Home range",
+   "app": [
+    "hrAnimal",
+    "hrOverlap",
+    "hrProject"
+   ],
+   "cases": [
+    "^c93_home_"
+   ],
+   "reference": "adehabitatHR::mcp(), kernelUD(h = \"href\"), kernel.area(), kerneloverlap(method = \"HR\", \"BA\"); sf::st_transform() for UTM coordinates",
+   "specification": {
+    "summary": "Minimum convex polygons round all positions or the given share closest to the centre; kernel areas of the utilisation distribution with a bivariate normal kernel; share of the home range used by another animal; Bhattacharyya's affinity; Schoener's ratio.",
+    "details": "MCP: positions whose distance from the arithmetic centre is not above its quantile (type 7). Kernel: reference bandwidth h = sqrt((var x + var y) / 2) n^(-1/6) or the user's own; the density of a position counts within 4 h; the area is that of the grid cells with the highest density that together hold the wanted share. Grid: cells of h / 5 (at most 400 along a side) and a margin of 4.2 h. Overlap on one grid for all animals, each with its own bandwidth. Latitude and longitude are projected to the UTM zone of the mean longitude (WGS 84, series of Krüger). Outlines for the map are marching-squares contours at the level that divides the cells.",
+    "references": [
+     "Mohr (1947) Am Midl Nat 37: 223–249",
+     "Worton (1989) Ecology 70: 164–168",
+     "Calenge (2006) Ecol Modell 197: 516–519",
+     "Fieberg & Kochanny (2005) J Wildl Manage 69: 1346–1359",
+     "Swihart & Slade (1985) Ecology 66: 1176–1184",
+     "Karney (2011) J Geod 85: 475–485"
+    ]
+   },
+   "assumptions": [
+    [
+     "Positions represent the use of the area over the period",
+     "not checked; stated in the guide"
+    ],
+    [
+     "Successive positions are independent (kernel)",
+     "Schoener's ratio when dates are given; warning below 1.6"
+    ],
+    [
+     "Enough positions",
+     "warning below 30, and when the polygon still grew by more than 5% with the last fifth; refused below 5"
+    ],
+    [
+     "One centre, or a bandwidth that suits several",
+     "the page says that the reference bandwidth smooths too much with several centres; own bandwidth possible"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Rows without a usable position are named and left out by the page.",
+    "singular": "No matrix is inverted.",
+    "convergence": "No iteration that can fail: every value is calculated directly.",
+    "ci_df": "No interval or test is given."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [
+    "hr-few-positions",
+    "hr-still-growing",
+    "hr-not-independent",
+    "hr-far-position"
+   ],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
    "id": "circular",
    "name": "Circular statistics (mean direction, Rayleigh test, Watson–Williams)",
    "page": "Biology Toolkit → Activity & directions",

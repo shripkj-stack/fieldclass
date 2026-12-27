@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.93 — 2026-12-27
+**Home range: how large is the area that an animal uses?** No existing result changes.
+
+**New**
+- **Home range** (Biology Toolkit → Populations and animals): from GPS, radio-tracking or sighting positions, for each animal the kernel areas (95% and the 50% core) and the minimum convex polygons (100, 95 and 50%), with a map to scale.
+- **Latitude and longitude or metres.** Degrees are converted to metres in the right UTM zone.
+- **Overlap:** how much of each home range other animals used too, and Bhattacharyya's affinity.
+- **Warnings:** too few positions, an area that still grows, positions that are not independent, and a position very far from the others.
+- **Areas for GIS and Google Earth:** GeoJSON and KML files, R script and methods text.
+- Checked against the R packages adehabitatHR and sf: 13 new cases with 44 values, all equal. The app now compares 2,927 values with R.
+
+**Not included:** a background map, movement paths, and kernels for autocorrelated positions.
+
 ## 1.92 — 2026-12-27
 **Cox regression: what makes an event come sooner or later?** No existing result changes.
 

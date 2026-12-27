@@ -29,4 +29,7 @@ function valCurve(id,I){const D=I.x.map((x,n)=>({x,y:I.y[n],i:I.i?I.i[n]:0,g:I.g
 /* v1.92 — Cox regression (c92_cox_) */
 function valCox(id,I){const col=v=>Array.isArray(v)?v:[v],o={time:col(I.time),status:col(I.status),terms:I.terms,strata:I.strata,id:I.id},F=fcRun('cox-regression',{op:'coxFit',...o}).raw;if(F.error)return {error:F.error};const r={cox_b:F.coef.map(c=>c.b),cox_se:F.coef.map(c=>c.se),cox_ll:[F.ll0,F.ll],cox_lr:F.lr.chisq,cox_p:F.lr.p,cox_wald:F.wald.chisq,cox_score:F.score.chisq,cox_term:F.byTerm.map(t=>t.chisq),cox_zph:[...F.zph.terms,F.zph.global].map(z=>z.chisq),cox_zp:[...F.zph.terms,F.zph.global].map(z=>z.p),cox_C:F.conc.C};
  if(I.curve){const S=fcRun('cox-regression',{op:'coxCurves',o,fit:F,rows:[I.curve.x],stratum:I.curve.stratum||0}).raw[0];r.cox_curve=I.curve.at.map(t=>{let v=1;for(const p of S){if(p[0]>t)break;v=p[1]}return v})}return r}
+function valHome(id,I){const run=i=>fcRun('home-range',i).raw;if(I.lat){const R=run({op:'hrProject',lat:I.lat,lon:I.lon});return {hr_x:R.P.map(p=>p[0]),hr_y:R.P.map(p=>p[1]),hr_zone:R.zone}}
+ if(I.S){const R=run({op:'hrOverlap',S:I.S,h:I.h,grid:I.grid,extent:I.extent});return {hr_ov:R.HR.flat(),hr_ba:R.BA.flat()}}
+ const R=run({op:'hrAnimal',P:I.P,h:I.h,mcp:[50,90,95,100],ud:[50,90,95],grid:I.grid,extent:I.extent,timed:true});if(R.error)return {error:R.error};return {hr_mcp:R.mcp.map(m=>m.area),hr_h:R.href,hr_ud:R.ud.map(k=>k.area),hr_V:R.V,hr_grow:(I.first||[]).map(k=>R.grow.find(g=>g[0]===k)[1])}}
 /*fc-engine:end*/
