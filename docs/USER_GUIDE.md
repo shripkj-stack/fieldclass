@@ -1196,9 +1196,9 @@ FieldClass is a single file that runs offline in your browser. That keeps your w
 
 ### Your data and storage
 
-- Your work is kept in this browser on this computer. Another browser, another computer or a copy of the file in another folder opens with an empty workspace; move work with **Settings & Backup** (backup file, then restore).
+- Your work is kept in this browser on this computer. Another browser, another computer or a copy of the file in another folder opens with an empty workspace; move work with a backup file, or with the FieldClass folder on a USB drive (**Settings & Backup**).
 - Clearing the browser's data (history, cookies and site data) can delete the workspace. Keep backups: download a backup file regularly, or use automatic folder backups (Chrome and Edge only).
-- There is no cloud copy and no sync between computers. The workspace in the browser is not encrypted, so protect the computer as you would any research data. Backup files are encrypted only when 🔒 Backup protection is on.
+- There is no cloud copy and no automatic sync between computers. The workspace in the browser is not encrypted. Backups, and the copy of your work in the FieldClass folder, are encrypted only when you set a password under 🔒 Backup protection; project folders and PDFs never are. Protect the computer and these files as you would any research data.
 
 ### Working together
 
@@ -1221,7 +1221,7 @@ FieldClass is a single file that runs offline in your browser. That keeps your w
 ### Systematic reviews
 
 - FieldClass does not search databases. Run your searches in Scopus, Web of Science, PubMed or Google Scholar and import the results as RIS, BibTeX or CSV.
-- It records the name or location of each PDF but does not store the files. Duplicate detection uses the DOI and the title and year; check the suggested duplicates before removing them.
+- PDFs of papers are kept in your FieldClass folder (Chrome and Edge on a computer), not in the workspace or its backups. Duplicate detection uses the DOI and the title and year; check the suggested duplicates before removing them.
 - Screening decisions, exclusion reasons and data extraction are made by people. The PRISMA diagram is only as accurate as the records and decisions entered.
 
 ### Excel, PDF and OCR
