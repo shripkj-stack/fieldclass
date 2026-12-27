@@ -24,6 +24,10 @@ test('order, stopping, return false, disabled, functions set by script', async (
   expect(r).toEqual(['a middle outer', 'a middle outer', 'b', '', 'e middle outer', '', 'script middle outer']);
 });
 
+test('a file chosen while the page draws itself again is not lost', async ({ app }) => {
+  const { page } = app; expect(await page.evaluate(async () => { const L = []; FC_ON_NAMES.zz = { get: () => x => { L.push(x); } }; const d = document.createElement('div'); d.innerHTML = '<label>f<input type="file" data-onchange="zz(1)"></label>'; content.appendChild(d); await 0; const i = d.querySelector('input'), ev = () => i.dispatchEvent(new Event('change', { bubbles: true })); ev(); d.remove(); ev(); delete FC_ON_NAMES.zz; return L.length; })).toBe(2);
+});
+
 test('every button on every page can be read and uses only allowed names', async ({ app }) => {
   test.setTimeout(240_000); const { page } = app;
   const r = await page.evaluate(async () => { const seen = new Set(), bad = new Set(), w = ms => new Promise(r => setTimeout(r, ms));
