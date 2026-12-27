@@ -3477,6 +3477,30 @@ set.seed(7803); cv_t <- rep(1:10, 2); y <- round(2500 * (1 - exp(-.35 * (cv_t - 
 { d <- datasets::Puromycin; d$x <- d$conc; d$y <- d$rate; d$g <- as.integer(factor(d$state, unique(d$state))); s <- nls(y ~ V[g] * x / (K[g] + x), d, start = list(V = c(200, 160), K = c(.06, .05)), control = cv_ctl); o <- list(nls(y ~ V * x / (K + x), d, start = list(V = 180, K = .05), control = cv_ctl), nls(y ~ V * x / (K[g] + x), d, start = list(V = 180, K = c(.06, .05)), control = cv_ctl), nls(y ~ V[g] * x / (K + x), d, start = list(V = c(200, 160), K = .05), control = cv_ctl))
   a <- lapply(o, function(m) anova(m, s)); add("c78_cv_groups", MCV, "Puromycin: treated against untreated cells, the whole curve and each parameter", list(x = d$x, y = d$y, g = d$g, model = "mm"), list(cv_F = sapply(a, function(z) z$F[2]), cv_p = sapply(a, function(z) z$`Pr(>F)`[2])), "anova() of nested nls() fits") }
 
+## ---- Added analyses (v1.92): Cox regression ----
+MCX <- "Biology Toolkit: Cox regression"
+SCX <- "survival::coxph (Efron ties), drop1, cox.zph, survfit"
+suppressPackageStartupMessages(library(survival)); cox_ctl <- coxph.control(eps = 1e-12, iter.max = 100, toler.chol = 1e-14)
+## terms: list(name = c(type, reference)); groups are compared with the reference, the other groups in plain alphabetical order
+cox_lv <- function(v, ref) { l <- sort(unique(as.character(v)), method = "radix"); c(ref, setdiff(l, ref)) }
+cox_in <- function(d, terms, strata = NULL, id = NULL, curve = NULL) { o <- list(time = d$time, status = d$status, terms = lapply(names(terms), function(k) if (terms[[k]][1] == "num") list(name = k, type = "num", v = d[[k]]) else list(name = k, type = "fac", v = as.character(d[[k]]), ref = terms[[k]][2])))
+  if (!is.null(strata)) o$strata <- as.character(d[[strata]]); if (!is.null(id)) o$id <- as.character(d[[id]]); if (!is.null(curve)) o$curve <- curve; o }
+cox_ref <- function(d, terms, strata = NULL, id = NULL, newdata = NULL, at = NULL) { for (k in names(terms)) if (terms[[k]][1] == "fac") d[[k]] <- factor(as.character(d[[k]]), levels = cox_lv(d[[k]], terms[[k]][2]))
+  fm <- as.formula(paste("survival::Surv(time, status) ~", paste(c(names(terms), if (!is.null(strata)) paste0("strata(", strata, ")"), if (!is.null(id)) paste0("cluster(", id, ")")), collapse = " + ")))
+  f <- eval(bquote(survival::coxph(.(fm), data = d, control = cox_ctl))); s <- summary(f); z <- survival::cox.zph(f)$table; V <- vcov(f); one <- length(terms) == 1
+  tm <- if (is.null(id)) sapply(names(terms), function(k) { rest <- setdiff(names(terms), k); l0 <- if (length(rest)) { g <- as.formula(paste("survival::Surv(time, status) ~", paste(c(rest, if (!is.null(strata)) paste0("strata(", strata, ")")), collapse = " + "))); survival::coxph(g, data = d, control = cox_ctl)$loglik[2] } else f$loglik[1]; 2 * (f$loglik[2] - l0) }) else sapply(f$assign[names(terms)], function(j) sum(coef(f)[j] * solve(V[j, j], coef(f)[j])))
+  b <- num(coef(f)); o <- list(cox_b = if (length(b) == 1) I(b) else b, cox_se = if (length(b) == 1) I(num(sqrt(diag(V)))) else num(sqrt(diag(V))), cox_ll = num(f$loglik), cox_lr = num(s$logtest[1]), cox_p = num(s$logtest[3]), cox_wald = num(f$wald.test), cox_score = num(s$sctest[1]), cox_term = if (one) I(num(tm)) else num(tm), cox_zph = num(z[, 1]), cox_zp = num(z[, 3]), cox_C = num(s$concordance[1]))
+  if (one && nrow(z) == 2) { o$cox_zph <- num(z[, 1]); o$cox_zp <- num(z[, 3]) }
+  if (!is.null(newdata)) { for (k in names(newdata)) if (is.factor(d[[k]])) newdata[[k]] <- factor(newdata[[k]], levels = levels(d[[k]])); o$cox_curve <- num(summary(survival::survfit(f, newdata = newdata), times = at, extend = TRUE)$surv) }
+  o }
+cox_add <- function(id, label, d, terms, ...) { a <- list(...); add(id, MCX, label, cox_in(d, terms, a$strata, a$who, a$curve), cox_ref(d, terms, a$strata, a$who, a$newdata, a$curve$at), SCX) }
+cl <- na.omit(survival::lung[, c("time", "status", "age", "sex", "ph.ecog", "wt.loss")]); cl$status <- cl$status - 1; cl$ecog <- ifelse(cl$ph.ecog > 1, "poor", "good")
+cox_add("c92_cox_lung", "Lung cancer: age, sex, state of health and weight loss", cl, list(age = "num", sex = c("fac", "1"), ecog = c("fac", "good"), wt.loss = "num"))
+cox_add("c92_cox_strata", "Lung cancer: a separate baseline for each sex, with an expected curve", cl, list(age = "num", ecog = c("fac", "good")), strata = "sex", curve = list(x = c(50, 1), stratum = 0, at = c(100, 250, 500)), newdata = data.frame(age = 50, ecog = "poor", sex = 1))
+cv <- survival::veteran; cox_add("c92_cox_veteran", "Veterans: four types of cells and the Karnofsky score; the hazards are not proportional", cv, list(celltype = c("fac", "squamous"), karno = "num"), curve = list(x = c(0, 1, 0, 60), at = c(20, 100, 300)), newdata = data.frame(celltype = "large", karno = 60))
+ck <- survival::kidney; cox_add("c92_cox_repeated", "Kidney catheters: two infections of each patient, robust standard errors", ck, list(age = "num", sex = c("fac", "1"), disease = c("fac", "Other")), who = "id")
+co <- data.frame(time = survival::ovarian$futime, status = survival::ovarian$fustat, age = survival::ovarian$age, rx = survival::ovarian$rx); cox_add("c92_cox_ovarian", "Ovarian cancer: age and treatment, 12 events", co, list(age = "num", rx = c("fac", "1")))
+
 out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
             metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, na = "null", pretty = TRUE), "fieldclass_reference.json")

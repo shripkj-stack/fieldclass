@@ -1040,6 +1040,35 @@ cv_err("c78_cv_same", "All rates equal: refused", c(1, 2, 4, 8, 16, 32), rep(7, 
 cv_err("c78_cv_two", "Two concentrations only: refused", rep(c(1, 5), each = 4), c(3, 4, 3, 4, 9, 10, 9, 11), "hill", "not identified", c("singular", "ties"))
 cv_err("c78_cv_noinh", "The other substance does nothing: refused", rep(c(1, 2, 4, 8, 16), 2), c(10.1, 16.6, 25.1, 33.2, 40.1, 10.2, 16.8, 25.0, 33.4, 40.0), "comp", "Ki tends to infinity", c("singular"), i = rep(c(0, 5), each = 5))
 
+## ---- Added analyses (v1.92): Cox regression ----
+MCX <- "Biology Toolkit: Cox regression"
+SCX <- "survival::coxph (Efron ties), drop1, cox.zph, survfit"
+suppressPackageStartupMessages(library(survival)); cox_ctl <- coxph.control(eps = 1e-12, iter.max = 100, toler.chol = 1e-14)
+## terms: list(name = c(type, reference)); groups are compared with the reference, the other groups in plain alphabetical order
+cox_lv <- function(v, ref) { l <- sort(unique(as.character(v)), method = "radix"); c(ref, setdiff(l, ref)) }
+cox_in <- function(d, terms, strata = NULL, id = NULL, curve = NULL) { o <- list(time = d$time, status = d$status, terms = lapply(names(terms), function(k) if (terms[[k]][1] == "num") list(name = k, type = "num", v = d[[k]]) else list(name = k, type = "fac", v = as.character(d[[k]]), ref = terms[[k]][2])))
+  if (!is.null(strata)) o$strata <- as.character(d[[strata]]); if (!is.null(id)) o$id <- as.character(d[[id]]); if (!is.null(curve)) o$curve <- curve; o }
+cox_ref <- function(d, terms, strata = NULL, id = NULL, newdata = NULL, at = NULL) { for (k in names(terms)) if (terms[[k]][1] == "fac") d[[k]] <- factor(as.character(d[[k]]), levels = cox_lv(d[[k]], terms[[k]][2]))
+  fm <- as.formula(paste("survival::Surv(time, status) ~", paste(c(names(terms), if (!is.null(strata)) paste0("strata(", strata, ")"), if (!is.null(id)) paste0("cluster(", id, ")")), collapse = " + ")))
+  f <- eval(bquote(survival::coxph(.(fm), data = d, control = cox_ctl))); s <- summary(f); z <- survival::cox.zph(f)$table; V <- vcov(f); one <- length(terms) == 1
+  tm <- if (is.null(id)) sapply(names(terms), function(k) { rest <- setdiff(names(terms), k); l0 <- if (length(rest)) { g <- as.formula(paste("survival::Surv(time, status) ~", paste(c(rest, if (!is.null(strata)) paste0("strata(", strata, ")")), collapse = " + "))); survival::coxph(g, data = d, control = cox_ctl)$loglik[2] } else f$loglik[1]; 2 * (f$loglik[2] - l0) }) else sapply(f$assign[names(terms)], function(j) sum(coef(f)[j] * solve(V[j, j], coef(f)[j])))
+  b <- num(coef(f)); o <- list(cox_b = if (length(b) == 1) I(b) else b, cox_se = if (length(b) == 1) I(num(sqrt(diag(V)))) else num(sqrt(diag(V))), cox_ll = num(f$loglik), cox_lr = num(s$logtest[1]), cox_p = num(s$logtest[3]), cox_wald = num(f$wald.test), cox_score = num(s$sctest[1]), cox_term = if (one) I(num(tm)) else num(tm), cox_zph = num(z[, 1]), cox_zp = num(z[, 3]), cox_C = num(s$concordance[1]))
+  if (one && nrow(z) == 2) { o$cox_zph <- num(z[, 1]); o$cox_zp <- num(z[, 3]) }
+  if (!is.null(newdata)) { for (k in names(newdata)) if (is.factor(d[[k]])) newdata[[k]] <- factor(newdata[[k]], levels = levels(d[[k]])); o$cox_curve <- num(summary(survival::survfit(f, newdata = newdata), times = at, extend = TRUE)$surv) }
+  o }
+cox_edge <- function(id, label, d, terms, edge, ...) { a <- list(...); add(id, MCX, label, cox_in(d, terms, a$strata, a$who, a$curve), cox_ref(d, terms, a$strata, a$who, a$newdata, a$curve$at), SCX, edge) }
+cox_err <- function(id, label, d, terms, why, edge) add(id, MCX, label, cox_in(d, terms), setNames(list(), character(0)), why, edge, expect = "error")
+cg <- data.frame(time = c(3, 3, 3, 5, 5, 5, 5, 8, 8, 10, 10, 10, 3, 5, 8, 8, 10, 10, 10, 10), status = c(1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1), soil = rep(c("Clay", "Sand"), c(12, 8)), mass = c(2.1, 1.8, 2.6, 2, 2.4, 1.9, 3, 2.2, 2.9, 2.8, 3.1, 2.5, 2.3, 2.6, 2.7, 3.2, 3, 2.4, 3.3, 2.9))
+cox_edge("c92_cox_ties", "Four times only, many events at each, and individuals censored at the time of an event", cg, list(mass = "num", soil = c("fac", "Clay")), c("ties"))
+cox_edge("c92_cox_small", "Six individuals, five events, one factor", data.frame(time = c(4, 9, 2, 7, 12, 5), status = c(1, 1, 1, 1, 0, 1), dose = c(3, 1, 2, 2, 1, 1)), list(dose = "num"), c("small", "ci_df"))
+set.seed(9201); cu <- data.frame(type = rep(c("A", "B"), c(94, 6)), x = round(rnorm(100, 5e4, 10), 1)); cu$time <- ceiling(rexp(100, .02 * exp(.9 * (cu$type == "B")))) - 1; cu$status <- as.integer(cu$time < 60); cu$time <- pmin(cu$time, 60)
+cox_edge("c92_cox_unbalanced", "94 against 6 individuals, events at time 0, and a number far from 0", cu, list(type = c("fac", "A"), x = "num"), c("unbalanced", "zeros_constant"))
+cox_err("c92_cox_noevent", "Nobody died in one group: refused", data.frame(time = c(2, 4, 5, 7, 9, 10, 10, 10), status = c(1, 1, 1, 1, 0, 0, 0, 0), g = rep(c("a", "b"), each = 4)), list(g = c("fac", "a")), "coxph: coefficient may be infinite", c("zeros_constant", "convergence"))
+cox_err("c92_cox_separated", "The heavier, the later, without exception: refused", data.frame(time = 1:8, status = rep(1, 8), m = c(1, 2, 3, 4, 5, 6, 7, 8)), list(m = "num"), "coxph: loglik converged before the coefficient", c("convergence"))
+cox_err("c92_cox_overlap", "Two factors that say the same: refused", transform(cg, mass2 = 2 * mass + 1), list(mass = "num", mass2 = "num"), "coxph: coefficient NA (singular)", c("singular"))
+cox_err("c92_cox_constant", "A factor with one value: refused", transform(cg, k = 4), list(k = "num"), "coxph: coefficient NA", c("zeros_constant"))
+cox_err("c92_cox_censored", "No event at all: refused", transform(cg, status = 0), list(mass = "num"), "coxph: no non-missing observations of an event", c("zeros_constant"))
+
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), "fieldclass_reference_edge.json")

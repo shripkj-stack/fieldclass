@@ -1222,6 +1222,59 @@
      }
     ]
    }
+  },
+  {
+   "id": "cox-few-events",
+   "method": "cox-regression",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "fewer than 10 events for each estimated effect",
+   "rationale": "With few events for each effect the estimates are biased away from no effect and the intervals cover too rarely.",
+   "reference": "Peduzzi P, Concato J, Feinstein AR, Holford TR (1995) Importance of events per independent variable in proportional hazards regression analysis II. J Clin Epidemiol 48: 1503–1510",
+   "examples": {
+    "trigger": [
+     {
+      "epv": 4.5,
+      "events": 9,
+      "p": 2
+     },
+     {
+      "epv": 8,
+      "events": 8,
+      "p": 1
+     }
+    ],
+    "ok": [
+     {
+      "epv": 13.3,
+      "events": 40,
+      "p": 3
+     }
+    ]
+   }
+  },
+  {
+   "id": "cox-hazards-change",
+   "method": "cox-regression",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "the score test of proportional hazards gives p < 0.05 for a factor",
+   "rationale": "One hazard ratio is then only an average over the study period.",
+   "reference": "Grambsch PM, Therneau TM (1994) Biometrika 81: 515–526",
+   "examples": {
+    "trigger": [
+     {
+      "names": [
+       "Habitat"
+      ]
+     }
+    ],
+    "ok": [
+     {
+      "names": []
+     }
+    ]
+   }
   }
  ]
 }

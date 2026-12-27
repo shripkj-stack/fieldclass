@@ -3241,6 +3241,69 @@
    }
   },
   {
+   "id": "cox-regression",
+   "name": "Cox proportional-hazards regression",
+   "page": "Biology Toolkit → Cox regression",
+   "app": [
+    "coxFit",
+    "coxCurves"
+   ],
+   "cases": [
+    "^c92_cox_"
+   ],
+   "reference": "survival::coxph(ties = \"efron\"), drop1(), cox.zph(transform = \"km\"), survfit(coxph)",
+   "specification": {
+    "summary": "Partial likelihood with Efron's treatment of ties; numbers and groups as factors, strata with separate baselines; hazard ratios with Wald intervals; likelihood-ratio, Wald and score tests; test of proportional hazards; concordance; expected curves.",
+    "details": "Newton–Raphson on centred columns with step halving. Each factor as a whole: likelihood ratio without it. With several rows of one individual: sandwich standard errors from the score residuals, summed over individuals, and Wald tests. Proportional hazards: the score test for an interaction of each effect with 1 − Kaplan–Meier (survival 3). Curves: exp(−cumulative hazard) with the Efron increments. A fit is refused when a group has no event, when a factor separates early events completely, when factors overlap completely, or when there are not more events than effects.",
+    "references": [
+     "Cox (1972) JRSS B 34: 187–220",
+     "Efron (1977) JASA 72: 557–565",
+     "Lin & Wei (1989) JASA 84: 1074–1078",
+     "Grambsch & Therneau (1994) Biometrika 81: 515–526",
+     "Therneau & Grambsch (2000) Modeling Survival Data"
+    ]
+   },
+   "assumptions": [
+    [
+     "Proportional hazards: each effect is the same early and late",
+     "tested for each factor and for all together; warning below p = 0.05"
+    ],
+    [
+     "Censoring independent of the event",
+     "not checked; stated in the guide"
+    ],
+    [
+     "Rows are independent, or the individual is named",
+     "choice of the user (robust standard errors)"
+    ],
+    [
+     "The effect of a number is linear on the log hazard",
+     "not checked; stated in the guide"
+    ],
+    [
+     "Enough events for the number of effects",
+     "warning below 10 for each effect; refused when there are not more events than effects"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Rows without all values are named and left out by the page."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [
+    "cox-few-events",
+    "cox-hazards-change"
+   ],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
    "id": "circular",
    "name": "Circular statistics (mean direction, Rayleigh test, Watson–Williams)",
    "page": "Biology Toolkit → Activity & directions",
