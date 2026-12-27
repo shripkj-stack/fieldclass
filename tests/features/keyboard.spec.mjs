@@ -37,3 +37,8 @@ test('a problem report holds no research data', async ({ app }) => {
   for (const x of ['toxin', 'Secret', 'mangrove', 'Hidden', 'Rana', 'rana', 'thesis', 'uni.edu', '9876543210', 'private']) expect(t, x).not.toContain(x); for (const x of ['I clicked Calculate.', 'datasets: 1', 'at runTtest ([page]:10:20)', 'Version: 1.', '[path]']) expect(t).toContain(x);
   const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save as a file' }).click()]); expect(d.suggestedFilename()).toMatch(/^fieldclass_problem_report_.*\.txt$/);
 });
+
+test('every chapter of the guide opens; search results can be reached with the keyboard', async ({ app }) => {
+  const { page } = app; expect(await page.evaluate(() => { go('help'); return UG.filter(c => { try { helpShow(c.id); return !document.getElementById('ugBody').textContent.includes(c.title); } catch (e) { return true; } }).map(c => c.id); })).toEqual([]);
+  await page.evaluate(() => helpSearch('backup')); const r = page.locator('.ugres').first(); await r.focus(); await page.keyboard.press('Enter'); await expect(page.locator('#ugBody h2')).toBeVisible();
+});

@@ -16,6 +16,8 @@
 
 **Repaired**
 - Screening: Edit and Delete did nothing for the records of the example data.
+- Guide: the chapter about the limits of FieldClass did not open. (Older than this version.)
+- Forms: the cursor could jump back to the first box just after a form opened.
 
 ## 1.89 — 2026-12-27
 **Your work on a USB drive, safely.** No statistical result changes.
