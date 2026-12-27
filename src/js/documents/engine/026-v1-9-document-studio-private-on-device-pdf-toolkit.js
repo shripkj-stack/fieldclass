@@ -67,6 +67,16 @@ function pdftCleanText(s){return String(s||'').replace(/([\u0980-\u09ff]) +(?=\u
  /* a vowel stored in two halves is one letter */.replace(/\u09c7\u09be/g,'\u09cb').replace(/\u09c7\u09d7/g,'\u09cc')}
 /* words that mix Bengali or Hindi signs with Latin ones, such as 119০০9: in a page with two scripts these are usually misread */
 function pdftMixedWords(t){const o=new Set();for(const w of String(t).match(/[\p{L}\p{M}\p{N}]+/gu)||[])if(w.length>2&&/[\u0900-\u0963\u0966-\u09ff]/.test(w)&&/[A-Za-z0-9]/.test(w))o.add(w);return [...o]}
+/* Some PDFs look right but hold wrong letters: Word saves a wrong letter table for fonts such as Kalpurush (ি is stored as র, ে as দ or থ), and old fonts
+   such as SutonnyMJ hold Latin letters. In real Bengali 13 to 15 of 100 letters are ি ে ৈ ো ৌ; in such a file about 5. 'letters' | 'font' | '' */
+function pdftTextWrong(t,part){const B=(String(t).match(/[\u0980-\u09ff]/g)||[]).length;if(B>=(part?30:150)&&(t.match(/[\u09bf\u09c7\u09c8\u09cb\u09cc]/g)||[]).length/B<.075)return 'letters';const W=String(t).split(/\s+/).filter(Boolean),n=W.filter(w=>/^[“‘(]?[†‡ˆ‰][A-Za-z]/.test(w)).length;return n>=(part?3:10)&&n/W.length>.08?'font':''}
+/* for a whole file: a short page follows the rest of the file. L: texts of the pages; gives a list of '' | 'letters' | 'font' */
+function pdftWrongPages(L){const all=pdftTextWrong(L.join('\n'));return L.map(t=>pdftTextWrong(t)||(all&&pdftTextWrong(t,true)))}
+/* misreadings of the OCR engine that are certain, because the wrong form is not a Bengali word; gives the text and what was changed */
+const PDFT_BN_FIX=[[/(^|[^\u0980-\u09ff]|\u09b7\u09a1\u09bc|\u09b7\u09dc)\u0996\u09a4\u09c1/g,'$1\u098b\u09a4\u09c1','খতু → ঋতু'],[/(^|[^\u0980-\u09ff])\u098f(?=\u09a4\u09bf\u09b9)/g,'$1\u0990','এতিহ্য → ঐতিহ্য'],[/\u0997\u09cd\u09b0\u09c0[\u09ae\u0995\u09b2]\u09cd\u09ae/g,'\u0997\u09cd\u09b0\u09c0\u09b7\u09cd\u09ae','গ্রীম্ম → গ্রীষ্ম']];
+function pdftBnFix(t){const done=[];for(const [rx,to,name] of PDFT_BN_FIX){let n=0;t=t.replace(rx,(...a)=>{n++;return to.replace('$1',a[1]||'')});if(n)done.push([name,n])}return {t,done}}
+/* a Bengali page with almost no English is read better in Bengali alone */
+function pdftOnlyBengali(t){const B=(t.match(/[\u0980-\u09ff]/g)||[]).length,L=(t.match(/[A-Za-z]/g)||[]).length;return B>150&&L/(B+L)<.03}
 function pdftItemsText(items){let s='';for(const it of items)if(typeof it.str==='string'){s+=it.str;if(it.hasEOL)s+='\n'}return pdftCleanText(s).replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim()}
 /* does the stored text look pulled apart? The share of words that begin with a sign, before cleaning */
 function pdftTextBroken(items){const w=items.map(i=>i.str||'').join(' ').split(/\s+/).filter(x=>/[\u0900-\u0d7f]/.test(x));return w.length>=10&&w.filter(x=>/^\p{M}/u.test(x)).length/w.length>.03}

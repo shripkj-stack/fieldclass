@@ -17,6 +17,8 @@
 **Repaired**
 - Screening: Edit and Delete did nothing for the records of the example data.
 - OCR: when a PDF already holds text, that text is shown with its lines, and Bengali and other Indian letters that were stored in pieces are put together again (also in Extract text and in the syllabus import). FieldClass now says that OCR was not used, and offers to read these pages with OCR.
+- OCR: some PDFs from Word look right but hold wrong Bengali letters (fonts such as Kalpurush). FieldClass now notices this and reads these pages with OCR by itself, in Bengali alone when there is almost no English. Extract text and the syllabus import give a warning.
+- OCR: three certain misreadings of Bengali are corrected and listed, such as খতু → ঋতু.
 - OCR: words that mix two scripts, such as 119০০9, are listed for checking. New buttons Clear (file and result) and Clear result.
 - Guide: the chapter about the limits of FieldClass did not open. (Older than this version.)
 - Forms: the cursor could jump back to the first box just after a form opened.

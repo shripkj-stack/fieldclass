@@ -111,3 +111,17 @@ test('OCR of a PDF that holds text: lines stay lines, broken Bengali is put toge
   await page.getByRole('button', { name: 'Clear result' }).click(); await expect(box).toHaveCount(0); await expect(page.locator('#ocrGo')).toBeVisible(); await page.getByRole('button', { name: 'Clear', exact: true }).click(); await expect(page.getByText('Choose a scanned PDF').first()).toBeVisible(); expect(await page.evaluate(() => [PDFT.one.bytes, OCR.res, OCR.skipText])).toEqual([undefined, null, true]);
   expect(await page.evaluate(() => [['যেক োন ো প াঁ চটি গাছ', 'যেকোনো পাঁচটি গাছ'], ['পার্ থক্য লেখ ো এবং বর্ ণনা কর ো।', 'পার্থক্য লেখো এবং বর্ণনা করো।'], ['ত াঁ র সহয োগী', 'তাঁর সহযোগী'], ['হ্যাঁ আমি যাব, গাছ ও মাছ', 'হ্যাঁ আমি যাব, গাছ ও মাছ'], ['पर् वत क ी', 'पर्वत की'], ['café 2 + 3', 'café 2 + 3']].filter(([a, b]) => pdftCleanText(a) !== b))).toEqual([]);
 });
+
+test('a PDF whose stored Bengali letters are wrong is read with OCR by itself', async ({ app }) => {
+  const { page } = app; const f = await make(page, 'essay.pdf', "d.addPage([300, 300]);d.addPage([300, 300]);");
+  const good = 'আমরা সকালে নদীর ধারে গিয়ে জলের নমুনা সংগ্রহ করি। প্রতিটি বোতলে তারিখ, স্থান ও সময় লেখা থাকে। তারপর পরীক্ষাগারে ফিরে এসে জলের অম্লতা, তাপমাত্রা এবং দ্রবীভূত অক্সিজেনের পরিমাণ মাপা হয়। ছাত্রছাত্রীরা নিজেরাই যন্ত্র চালায় এবং ফলাফল খাতায় লিখে রাখে।';
+  await page.evaluate(good => { const d9 = new Uint8Array(9), L = { eng: { version: '1', data: d9 }, ben: { version: '1', data: d9 } }; window.ocrLoadEngine = async () => OCR.engine; OCR.engine = { version: 'x', langs: L, files: { tesseract: d9, worker: d9, coreSimd: d9 }, sha256: {}, ok: true, installedAt: new Date().toISOString() }; OCR.loaded = true; window.__starts = 0; window.ocrNewWorker = async langs => { window.__starts++; window.__langs = langs.join('+'); return { recognize: async () => ({ text: 'খতু আসে, ষড়খতু ও এতিহ্য, গ্রীম্মকাল', confidence: 91, pdf: null }), terminate: async () => {} }; };
+    window.__good = good; window.__bad = good.replace(/ি/g, 'র').replace(/ে/g, 'দ').replace(/ো/g, 'দা'); window.__txt = [window.__bad, 'নদী ও জলদর কো']; let n = 0; window.pdftItemsText = () => window.__txt[n++ % 2]; }, good);
+  await load(page, 'text', f); await tool(page, 'ocr'); await page.locator('#ocrGo').click(); await expect(page.locator('#ocrWrongNote')).toContainText('in Bengali only'); await expect(page.locator('#ocrFixNote')).toContainText('খতু → ঋতু'); expect(await page.evaluate(() => [OCR.res.pages[0].text, window.__langs, window.__starts, OCR.res.pages[0].had])).toEqual(['ঋতু আসে, ষড়ঋতু ও ঐতিহ্য, গ্রীষ্মকাল', 'ben', 1, false]);
+  // Bengali not installed: said, and nothing is presented as good
+  await page.evaluate(() => { delete OCR.engine.langs.ben; OCR.lang = 'eng'; ocrClearResult(); }); await page.locator('#ocrGo').click(); await expect(page.locator('#ocrSkipNote')).toContainText('The text stored in this PDF is wrong'); await expect(page.getByRole('button', { name: 'Add Bengali and read the pages' })).toBeVisible();
+  // correct Bengali, English and old fonts
+  expect(await page.evaluate(() => [pdftTextWrong(__good), pdftTextWrong(__bad), pdftTextWrong('The lake was sampled in May. '.repeat(40)), pdftTextWrong('Avgvi †mvbvi evsjv Avwg †Zvgvq fv‡jvevwm '.repeat(12)), pdftTextWrong('Smith† and Lee‡ (2020) sampled the lake. '.repeat(10))])).toEqual(['', 'letters', '', 'font', '']);
+  // Extract text says it too
+  await tool(page, 'text'); await page.evaluate(() => pdftTextRun()); await expect(page.locator('#pdftWrong')).toBeVisible();
+});
