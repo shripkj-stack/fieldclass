@@ -1,0 +1,8 @@
+/*fc-engine:begin*/
+/* ===================== v1.90 — a problem report without research data =====================
+   Error messages can hold names of files, datasets or columns. Everything in quotation marks, paths, addresses and long numbers are taken out. */
+function prClean(s){return String(s||'').replace(/(?:file|blob|https?):[^\s)]*?((?:fieldclass[^\s/\\)]*\.html)?(?::\d+:\d+)?)(?=[\s)]|$)/gi,(_,t)=>'[page]'+(/(:\d+:\d+)$/.exec(t)||[''])[0]).replace(/[A-Za-z]:\\[^\n"“”<>|]*/g,'[path]').replace(/(^|[\s(])\/(?:Users|home|Volumes|media|mnt|run)\/[^\n"“”)]*/g,'$1[path]').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'[e-mail]')
+ .replace(/(reading|setting) '([\w$]+)'/g,'$1 ‹$2›').replace(/“[^”\n]*”|"[^"\n]*"|'[^'\n]*'/g,'“…”').replace(/‹([\w$]+)›/g,"'$1'").replace(/\d{7,}/g,'…')}
+/* i: {version, when, what, page, browser, system, size, opened, storage, counts:{kind:n}, backup, folder, protection, running, errors:[{at,page,msg,stack}]} */
+function prText(i){const L=[`FieldClass problem report`,`Version: ${i.version}`,`Written: ${i.when}`,'',`What happened (written by the user):`,i.what||'(nothing written)','',`Page: ${i.page}`,`Browser: ${i.browser}`,`Window: ${i.size}`,`Opened as: ${i.opened}`,`Storage: ${i.storage}`,`Backup: ${i.backup}`,`FieldClass folder: ${i.folder}`,`Calculations running: ${i.running}`,'',`How much is in the workspace (only numbers of entries):`];const C=Object.entries(i.counts).filter(x=>x[1]);L.push(...(C.length?C.map(([k,n])=>`  ${k}: ${n}`):['  empty']),'',`Errors since the page was opened: ${i.errors.length}`);for(const e of i.errors)L.push('',`${e.at} · page: ${e.page||'—'}`,prClean(e.msg),...prClean(e.stack).split('\n').filter(x=>/^\s*at |@/.test(x)).slice(0,8).map(x=>'  '+x.trim()));return L.join('\n')+'\n'}
+/*fc-engine:end*/

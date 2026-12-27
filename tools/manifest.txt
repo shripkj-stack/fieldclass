@@ -279,7 +279,10 @@ src/js/platform/1201-folder.js
 src/js/platform/engine/1203-work-copy.js
 src/js/platform/1203-work-copy.js
 src/js/platform/1204-handler-names.js
+src/js/platform/engine/1206-problem-report.js
+src/js/platform/1206-problem-report.js
 src/js/platform/1202-modules.js
+src/js/platform/1205-keyboard-screen-reader.js
 src/js/biology/1153-distance-sampling.js
 src/js/biology/1154-behaviour.js
 src/js/biology/1157-repeated-counts.js

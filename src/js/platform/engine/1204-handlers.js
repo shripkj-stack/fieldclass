@@ -31,7 +31,7 @@ function fchParse(src){const T=fchTokens(src);let p=0;const is=v=>T[p]&&T[p].t==
   if(eat('{')){const A=[];while(!is('}')){if(eat('.')){need('.');need('.');A.push([null,asg()]);if(!eat(','))break;continue}const q=T[p++];if(!q||(q.t==='o'))bad();const n=String(q.v);A.push([n,eat(':')?asg():{k:'id',n}]);if(!eat(','))break}need('}');return {k:'obj',A}}return bad()};
  const L=[];while(p<T.length){if(eat(';'))continue;L.push(stmt())}return {k:'block',L}}
 /* names: {name: {get, set?}}; props: Set of allowed property names; own: this, event */
-function fchRun(ast,names,props,own){const RET={},key=(n,v)=>{const q=typeof v==='symbol'?'':String(v);if(FCH_NEVER.has(q)||(!n.dyn&&!props.has(q)))throw new Error(`The name “${q}” is not allowed in a button.`);return q},hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+function fchRun(ast,names,props,own){const RET={},FN=(()=>0).constructor,key=(n,v)=>{const q=typeof v==='symbol'?'':String(v);if(FCH_NEVER.has(q)||(!n.dyn&&!props.has(q)))throw new Error(`The name “${q}” is not allowed in a button.`);return q},hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
  const find=(n,S)=>{for(let s=S;s;s=s.up)if(hasOwn(s.v,n))return s.v;return null};
  const get=(n,S)=>{const s=find(n,S);if(s)return s[n];if(!hasOwn(names,n))throw new Error(`The name “${n}” is not allowed in a button.`);return names[n].get()};
  const put=(l,v,S)=>{if(l.k==='id'){const s=find(l.n,S);if(s){s[l.n]=v;return v}if(!hasOwn(names,l.n)||!names[l.n].set)throw new Error(`“${l.n}” cannot be changed from a button.`);names[l.n].set(v);return v}const o=ev(l.o,S),k=key(l,ev(l.p,S));o[k]=v;return v};
@@ -39,13 +39,13 @@ function fchRun(ast,names,props,own){const RET={},key=(n,v)=>{const q=typeof v==
  const BIN={'+':(a,b)=>a+b,'-':(a,b)=>a-b,'*':(a,b)=>a*b,'/':(a,b)=>a/b,'%':(a,b)=>a%b,'==':(a,b)=>a==b,'!=':(a,b)=>a!=b,'===':(a,b)=>a===b,'!==':(a,b)=>a!==b,'<':(a,b)=>a<b,'>':(a,b)=>a>b,'<=':(a,b)=>a<=b,'>=':(a,b)=>a>=b,'in':(a,b)=>a in b};
  const SKIP={};
  const ref=(e,S)=>{/* value and the object it belongs to, for calls; SKIP after ?. on nothing */if(e.k!=='get')return [undefined,e.k==='call'?call(e,S):ev(e,S)];const [,o]=e.o.k==='get'||e.o.k==='call'?ref(e.o,S):[0,ev(e.o,S)];if(o===SKIP||(e.opt&&(o===null||o===undefined)))return [undefined,SKIP];const k=key(e,ev(e.p,S));return [o,o[k]]};
- const call=(e,S)=>{const [t,f]=ref(e.f,S);if(f===SKIP||(e.opt&&(f===null||f===undefined)))return SKIP;if(typeof f!=='function')throw new TypeError((e.f.n||(e.f.p&&e.f.p.v)||'This')+' is not a function');if(f===Function||f===eval)throw new Error('Not allowed in a button.');return f.apply(t,list(e.A,S))};
+ const call=(e,S)=>{const [t,f]=ref(e.f,S);if(f===SKIP||(e.opt&&(f===null||f===undefined)))return SKIP;if(typeof f!=='function')throw new TypeError((e.f.n||(e.f.p&&e.f.p.v)||'This')+' is not a function');if(f===FN)throw new Error('Not allowed in a button.');return f.apply(t,list(e.A,S))};
  const ev=(e,S)=>{switch(e.k){case 'v':return e.v;case 'id':return get(e.n,S);case 'get':{const v=ref(e,S)[1];return v===SKIP?undefined:v}case 'call':{const v=call(e,S);return v===SKIP?undefined:v}
-  case 'new':{const C=ev(e.c,S);if(C===Function)throw new Error('Not allowed in a button.');return new C(...list(e.A,S))}
+  case 'new':{const C=ev(e.c,S);if(C===FN)throw new Error('Not allowed in a button.');return new C(...list(e.A,S))}
   case 'arr':return list(e.A,S);case 'obj':{const o={};for(const [n,v] of e.A){if(n===null){Object.assign(o,ev(v,S));continue}if(FCH_NEVER.has(n))throw new Error('Not allowed in a button.');o[n]=ev(v,S)}return o}
   case 'fn':return (...a)=>{const V={};e.P.forEach((n,i)=>V[n]=a[i]);const r=run(e.b,{v:V,up:S});return r&&r.R===RET?r.v:undefined};
   case 'seq':ev(e.a,S);return ev(e.b,S);case 'if?':return ev(e.c,S)?ev(e.a,S):ev(e.b,S);
-  case 'un':if(e.o==='typeof'){if(e.e.k==='id'&&!find(e.e.n,S)&&!hasOwn(names,e.e.n))return 'undefined';try{return typeof ev(e.e,S)}catch(x){if(x instanceof ReferenceError)return 'undefined';throw x}}{const v=ev(e.e,S);return e.o==='!'?!v:e.o==='-'?-v:+v}
+  case 'un':if(e.o==='typeof'){if(e.e.k==='id'&&!find(e.e.n,S)&&!hasOwn(names,e.e.n))return 'undefined';try{return typeof ev(e.e,S)}catch(x){if(x&&x.name==='ReferenceError')return 'undefined';throw x}}{const v=ev(e.e,S);return e.o==='!'?!v:e.o==='-'?-v:+v}
   case 'bin':if(e.o==='&&')return ev(e.l,S)&&ev(e.r,S);if(e.o==='||')return ev(e.l,S)||ev(e.r,S);if(e.o==='??')return ev(e.l,S)??ev(e.r,S);return BIN[e.o](ev(e.l,S),ev(e.r,S));
   case 'set':{if(e.o==='=')return put(e.l,ev(e.r,S),S);const a=ev(e.l,S),b=ev(e.r,S);return put(e.l,e.o==='+='?a+b:a-b,S)}
   case 'del':{const o=ev(e.e.o,S);return delete o[key(e.e,ev(e.e.p,S))]}

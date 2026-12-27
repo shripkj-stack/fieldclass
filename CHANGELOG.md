@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.90 — 2026-12-27
+**Stricter protection, and work without a mouse.** No statistical result changes.
+
+**Security**
+- **The browser now runs only FieldClass's own scripts.** All 1,146 buttons, boxes and menus with code in the page were changed to a form that the browser never runs as code. Code hidden in an imported file or pasted text is refused, also if it got past the other checks.
+
+**Keyboard and screen reader**
+- After a choice the focus stays where it was. Before, many pages sent the keyboard back to the start of the page.
+- After opening a page with the keyboard, the focus is on its heading, and the title of the window names the page.
+- A screen reader hears that a calculation runs and the first sentence of the result, and what a button in a list acts on ("Delete: Lake 2").
+
+**New**
+- **Report a problem** (Give your opinion, or Details in an error message): a report for the developer without research data. You see all of it first; nothing is sent.
+
+**Repaired**
+- Screening: Edit and Delete did nothing for the records of the example data.
+
 ## 1.89 — 2026-12-27
 **Your work on a USB drive, safely.** No statistical result changes.
 

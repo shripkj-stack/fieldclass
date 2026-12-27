@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.89)
+# FieldClass: Biology Research & Teaching — User guide (version 1.90)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -205,6 +205,27 @@ Small calculations, such as a mean, a t-test or a correlation, are done at once.
 - The numbers are the same, in the background or not.
 - Keep the window open until the calculation is finished. Closing or reloading it ends the calculation. From version 1.89 the browser asks before it closes the window.
 - With thousands of values a chart draws an even selection of the points, always with the smallest and the largest, and says so. The calculation always uses every value.
+
+### Keyboard and screen reader
+
+From version 1.90 all of FieldClass outside the drawing tools can be used without a mouse.
+
+| Key | What it does |
+|---|---|
+| Tab, Shift+Tab | Next or previous button or box |
+| Enter or Space | Press the button, tick the box |
+| Arrow keys | Choose in a list |
+| Esc | Close a window or menu |
+| Ctrl+K | Search tools and records |
+
+- The first press of Tab offers **Skip to content**, past the menu.
+- After you open a page, the focus is on its heading. After a choice, the focus stays on it.
+- A screen reader hears the name of the page, that a calculation runs, and the first sentence of the result. In lists it hears what a button acts on, for example "Delete: Lake 2".
+- Drawing on the blackboard and in the Diagram Studio needs a mouse, a pen or a finger.
+
+### Something does not work?
+
+Open **Give your opinion → Report a problem…**, or **Details** in an error message. Write what you did. FieldClass adds the version, the browser, the number of entries and the error messages. It leaves out research data, file names and personal details, and you see the whole report before you save or copy it. Nothing is sent by itself: attach the report to an e-mail or to an issue on GitHub.
 
 ### Going back, and starting again
 

@@ -14,7 +14,7 @@ data embedded in the app differ from `validation/`. The automated tests on GitHu
 ## How the build works
 
 `tools/manifest.txt` lists every source file in order. The build concatenates them byte for byte — nothing is
-minified, rewritten or generated — so every line of `fieldclass.html` comes from exactly one source file, and
+minified or rewritten, only the SHA-256 of the scripts is put into the security policy — so every line of `fieldclass.html` comes from exactly one source file, and
 the browser runs the scripts in manifest order. Python 3 is all that is needed.
 
 | Folder | What it holds |
@@ -292,7 +292,7 @@ their own record.
 
 `engine/1130-interoperability.js` writes and reads the exchange formats as text (`[name, text]` files); buttons, dialogs
 and zipping are in `platform/1132-exchange-files.js`. New buttons use `data-fcx="action"` with a handler in `FCX`, not an
-inline `onclick`; use this for all new buttons, so that inline handlers can be removed later. After a change to a format:
+inline `onclick`, which the security policy refuses; use this for all new buttons. After a change to a format:
 `node tests/interop.mjs --write /tmp/io && sh tests/interop_schemas.sh /tmp/xsd && python3 tests/interop_external.py
 /tmp/io /tmp/xsd`. When a kind of record gains a field worth documenting, add it to `FC_WS_FIELDS` and run
 `node tools/schema.mjs`; run it at every version change too.
@@ -341,6 +341,25 @@ The libraries embedded in `src/vendor/` are listed with version, licence and SHA
 The page is drawn only when every part of `fieldclass.html` has loaded (`bootStorage` waits for `DOMContentLoaded`),
 so no page is ever drawn by a half-loaded app. `tests/features/startup.spec.mjs` checks this on a computer slowed down
 eightfold.
+
+## Buttons and the security policy (v1.90)
+
+The security policy at the top of the page (`src/page/00.html`) lets the browser run only the scripts of the file, by their SHA-256,
+which `tools/build.py` fills in. Code in the HTML (`onclick="…"`), added scripts, `eval` and `new Function` are refused.
+
+- A new button: `fcxBtn('action', 'Text')` or `data-fcx="action"`, with `FCX.action = …`; or a function set by script (`b.onclick = …`).
+- The buttons from before 1.90 carry `data-onclick="…"` (`data-onchange`, `data-oninput` …). `platform/engine/1204-handlers.js` reads that text
+  as a small part of JavaScript, without running it as code, and allows only the names and properties of `platform/1204-handler-names.js`.
+  After adding or changing such a text run **`node tools/handlers.mjs`**; it also says when a text cannot be read. `npm run checks` compares.
+- A value inside such a text: `data-onclick="openIt(${fcArg(id)})"`.
+- Imported HTML or SVG must lose `on…`, `data-on…` and `data-fcx` attributes (see `grStoreSvg`).
+- Every feature test fails when the policy refuses something. A test that attacks on purpose calls `refusedOnPurpose(errors)`.
+
+## Keyboard and screen reader (v1.90)
+
+`platform/1205-keyboard-screen-reader.js` keeps the focus when a page draws itself again, moves it to the heading of a page opened with the
+keyboard, names the buttons in lists, and reads results out: the sentence in `.slfound`, or `fcSay('…')`. Use real `<button>`, `<a href>` and
+form elements; `tests/features/keyboard.spec.mjs` fails for a control that only a mouse can reach.
 
 ## Adding a module (v1.88)
 

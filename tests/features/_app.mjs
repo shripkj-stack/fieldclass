@@ -52,6 +52,9 @@ export const test = base.extend({
 });
 export { expect };
 
+/** For tests that try an attack on purpose: the refusals of the security policy are expected. */
+export function refusedOnPurpose(errors) { const n = errors.filter(e => e.startsWith('security policy')).length; expect(n).toBeGreaterThan(0); errors.splice(0, errors.length, ...errors.filter(e => !e.startsWith('security policy'))); }
+
 /** Click a button in the app's own message box (appConfirm / appDialog). */
 export async function answer(page, label) {
   const b = page.locator('#appMsg button', { hasText: label }).first();

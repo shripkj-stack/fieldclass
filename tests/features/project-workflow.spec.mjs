@@ -1,5 +1,5 @@
 // v1.68: the project workflow, results linked into a manuscript, and the exchange files — what the user sees and saves.
-import { test, expect, answer } from './_app.mjs';
+import { test, expect, answer, refusedOnPurpose } from './_app.mjs';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
@@ -50,11 +50,11 @@ test('a result inserted into a manuscript is flagged when the analysis gives oth
 });
 
 test('a figure goes into the manuscript with its result', async ({ app }) => {
-  const { page } = app; await page.evaluate(() => { go('stats'); });
+  const { page, errors } = app; await page.evaluate(() => { go('stats'); });
   await page.evaluate(() => { content.insertAdjacentHTML('beforeend', '<div id="fOut"><svg width="300" height="200" viewBox="0 0 300 200"><rect width="100" height="80" fill="var(--ok-text)" onclick="alert(1)"/></svg></div>'); fcRun('t-test-two-sample', { a: [1, 2, 3, 4], b: [2, 4, 5, 7] }); rxAttach('fOut', 'ttest', { title: 'T', body: ['x <- 1'], checks: [['t', 'x', 2]] }); });
   await page.locator('#fOut').getByRole('button', { name: 'Add to manuscript' }).click(); await page.locator('#tf_form').selectOption('figure'); await page.getByRole('button', { name: 'Save', exact: true }).click();
   const svg = await page.evaluate(() => state.manuscripts[0].blocks[0].svg); expect(svg).toContain('<rect'); expect(svg).not.toContain('onclick'); expect(svg).not.toContain('var(');
-  await page.evaluate(() => pwOpenMs(state.manuscripts[0].id)); await expect(page.locator('[data-block] img')).toBeVisible();
+  await page.evaluate(() => pwOpenMs(state.manuscripts[0].id)); await expect(page.locator('[data-block] img')).toBeVisible(); refusedOnPurpose(errors);
 });
 
 test('a dataset leaves as a Data Package and comes back the same', async ({ app }) => {

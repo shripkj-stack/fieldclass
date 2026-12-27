@@ -1,5 +1,5 @@
 // v1.82: System → Update & install, with a stand-in for GitHub.
-import { test, expect, axe } from './_app.mjs';
+import { test, expect, axe, refusedOnPurpose } from './_app.mjs';
 import { createHash } from 'node:crypto';
 const NEW = "<!DOCTYPE html><script>const APP_VERSION='99.1';</script>" + 'x'.repeat(200000);
 const rel = (over = {}, body = NEW) => ({ tag_name: 'v99.1', name: 'v99.1', published_at: '2027-01-05T00:00:00Z', body: '## For users\n- **New** `thing` <img src=x onerror="window.HIT=1">\n[bad](javascript:alert(1)) [good](https://example.org/a"onmouseover="x)', assets: [{ name: 'fieldclass.html', size: body.length, digest: 'sha256:' + createHash('sha256').update(body).digest('hex') }], ...over });
@@ -36,7 +36,7 @@ test('the page may contact only the FieldClass repository on GitHub', async ({ a
   const { page, errors } = app; const seen = []; await page.route(/github/, x => { seen.push(x.request().url()); return x.fulfill({ status: 200, headers: cors, body: '{}' }); });
   const r = await page.evaluate(async () => { const t = async u => { try { await fetch(u); return 'open'; } catch (e) { return 'shut'; } }; return [await t('https://api.github.com/user'), await t('https://api.github.com/repos/other/repo/releases/latest'), await t('https://raw.githubusercontent.com/other/repo/x'), await t('https://api.github.com/repos/shripkj-stack/fieldclass/releases/latest')]; });
   expect(r).toEqual(['shut', 'shut', 'shut', 'open']); expect(seen.length).toBe(1);
-  only(errors);
+  refusedOnPurpose(errors); only(errors);
 });
 
 test('without the file picker: an ordinary download; weekly look; phone and dark mode', async ({ app }) => {

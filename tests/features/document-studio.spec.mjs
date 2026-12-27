@@ -2,7 +2,7 @@
 import { test, expect } from './_app.mjs';
 import fs from 'node:fs';
 /** build a PDF inside the page; code gets (d, L) = document and pdf-lib */
-const make = async (page, name, code) => { const b = await page.evaluate(async code => { const { PDFLib } = await pdftLoad(), d = await PDFLib.PDFDocument.create(); await new (Object.getPrototypeOf(async function () {}).constructor)('d', 'L', code)(d, PDFLib); const u = await d.save({ useObjectStreams: false }); let s = ''; for (const x of u) s += String.fromCharCode(x); return btoa(s); }, code); return { name, mimeType: 'application/pdf', buffer: Buffer.from(b, 'base64') }; };
+const make = async (page, name, code) => { await page.evaluate(`window.__mk = async (d, L) => {${code}\n}; 0`); const b = await page.evaluate(async code => { const { PDFLib } = await pdftLoad(), d = await PDFLib.PDFDocument.create(); await window.__mk(d, PDFLib); const u = await d.save({ useObjectStreams: false }); let s = ''; for (const x of u) s += String.fromCharCode(x); return btoa(s); }, code); return { name, mimeType: 'application/pdf', buffer: Buffer.from(b, 'base64') }; };
 const PAGES = n => `for (let i = 1; i <= ${n}; i++) d.addPage([595, 842]).drawText('Page text ' + i, { x: 60, y: 760, size: 14 });`;
 const tool = (page, t) => page.evaluate(t => { if (current !== 'documents') go('documents'); pdftSetTab(t); }, t);
 const load = async (page, t, f) => { await page.evaluate(() => { PDFT.one = {}; PDFT.org = null; }); await tool(page, t); await page.setInputFiles('#pdftOneDrop input', f); await expect.poll(() => page.evaluate(() => PDFT.one.pages || PDFT.one.error || 0)).toBeTruthy(); };

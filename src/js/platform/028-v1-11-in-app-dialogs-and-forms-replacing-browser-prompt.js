@@ -59,6 +59,6 @@ function fcErrorLog(err){let m=String(err&&err.message||err||'');if(m==='Script 
 function fcUncaught(err,file){if(file&&!/^(file|https?|blob):/.test(file))return;if(file&&file.split('#')[0]!==location.href.split('#')[0]&&!/^blob:/.test(file))return;
  const m=String(err&&err.message||err||'');if(!m||/ResizeObserver loop/.test(m))return;fcErrorLog(err);const now=Date.now();if(now-fcErrorShownAt<15000)return;fcErrorShownAt=now;
  try{fcToast('Something went wrong on this page. Your saved work is not affected — try again, or reload the page.',{kind:'error',timeout:12000,actions:[{label:'Details',onClick:fcErrorReport}]})}catch(_){}}
-function fcErrorReport(){appCopyBox('Error details',FC_ERRORS.map(x=>`${x.at} · page: ${x.page||'—'} · FieldClass ${APP_VERSION}\n${x.msg}\n${x.stack}`).join('\n\n')||'No errors recorded in this session.','To report a problem, copy this text into an e-mail or a GitHub issue. It contains no workspace data.')}
+function fcErrorReport(){prOpen()}
 window.addEventListener('error',e=>fcUncaught(e.error||e.message,e.filename));
 window.addEventListener('unhandledrejection',e=>fcUncaught(e.reason,''));
