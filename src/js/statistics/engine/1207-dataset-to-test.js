@@ -1,0 +1,36 @@
+/*fc-engine:begin*/
+/* ===================== v1.91 — from the columns of a dataset to the boxes of a test =====================
+   Pure: a table {columns, rows} and the chosen columns in, the text of the boxes out. Nothing is guessed: a cell that is not a number is left
+   out and counted. */
+const SL_DS={
+ two:{roles:[['how','How are the groups written?','how'],['v','Values','num'],['g','Groups','cat'],['a','Group 1','level'],['b','Group 2','level']]},
+ paired:{roles:[['a','First measurement','num'],['b','Second measurement','num']]},
+ anova:{roles:[['v','Values','num'],['g','Groups','cat']]},
+ friedman:{roles:[['id','Subject (optional)','opt'],['m','Conditions, one column each','many']]},
+ corr:{roles:[['x','X','num'],['y','Y','num']]},
+ chi:{roles:[['r','Rows','cat'],['c','Columns','cat'],['n','Counts (optional)','optnum']]},
+ gof:{roles:[['g','Categories','cat'],['n','Counts (optional)','optnum'],['e','Expected ratio, such as 9:3:3:1 (empty = equal)','text']]},
+ mcnemar:{roles:[['a','First answer','cat'],['b','Second answer','cat']]},
+ desc:{roles:[['v','Values','num']]}};
+/* a number as people write it in a table; a comma as decimal sign only when it cannot be anything else */
+function slDsNum(x){const s=String(x??'').trim().replace(/\u2212/g,'-');if(!s)return NaN;if(/^[-+]?\d+,\d+$/.test(s))return Number(s.replace(',','.'));return Number(s)}
+function slDsLevels(D,j){const m=new Map();for(const r of D.rows){const t=String(r[j]??'').trim();if(t)m.set(t,(m.get(t)||0)+1)}return [...m.keys()]}
+function slDsRows(D,f){if(!f||!f.col)return D.rows;const j=D.columns.indexOf(f.col);if(j<0)return [];const v=String(f.val??'').trim().toLowerCase();return D.rows.filter(r=>String(r[j]??'').trim().toLowerCase()===v)}
+/* o: the chosen column names and levels; filter {col, val}. Gives {fields:{id:text}, used, left, note} or {error} */
+function slDsMake(key,D,o,filter){const J=c=>D.columns.indexOf(c),need=(k,l)=>{if(!o[k]||J(o[k])<0)throw new Error(`Choose the column for “${l}”.`);return J(o[k])},rows=slDsRows(D,filter),name=s=>String(s).replace(/[,;:\n\t]+/g,' ').trim();let left=0;
+ try{if(!rows.length)return {error:filter&&filter.col?`No row has “${filter.val}” in “${filter.col}”.`:'The dataset has no rows.'};
+ const nums=j=>{const L=[];for(const r of rows){const x=slDsNum(r[j]);if(Number.isFinite(x))L.push(x);else left++}return L},done=(fields,used,note)=>({fields,used,left,note:note||''});
+ if(key==='desc'){const L=nums(need('v','Values'));if(!L.length)return {error:`“${o.v}” holds no numbers.`};return done({statvals:L.join('\n'),sl_desc_m:o.v},L.length)}
+ if(key==='two'&&o.how==='wide'){const a=need('v','Group 1'),b=need('g','Group 2');if(a===b)return {error:'Choose two different columns.'};const A=nums(a),l1=left;left=0;const B=nums(b);left+=l1;if(A.length<2||B.length<2)return {error:'Each group needs at least two numbers.'};return done({tt1:A.join('\n'),tt2:B.join('\n'),sl_two_a:o.v,sl_two_b:o.g},A.length+B.length)}
+ if(key==='two'||key==='anova'){const v=need('v','Values'),g=need('g','Groups');if(v===g)return {error:'Values and groups must be two different columns.'};const m=new Map();for(const r of rows){const t=String(r[g]??'').trim(),x=slDsNum(r[v]);if(!t||!Number.isFinite(x)){left++;continue}if(!m.has(t))m.set(t,[]);m.get(t).push(x)}
+  if(key==='two'){for(const k of ['a','b'])if(!m.has(o[k]))return {error:o[k]?`The group “${o[k]}” has no numbers in “${o.v}”.`:'Choose the two groups.'};if(o.a===o.b)return {error:'Choose two different groups.'};const A=m.get(o.a),B=m.get(o.b);return done({tt1:A.join('\n'),tt2:B.join('\n'),sl_two_a:o.a,sl_two_b:o.b,sl_two_m:o.v},A.length+B.length,m.size>2?`${m.size-2} other ${m.size===3?'group is':'groups are'} not used.`:'')}
+  if(m.size<2)return {error:`“${o.g}” holds fewer than two groups with numbers.`};if(m.size>60)return {error:`“${o.g}” holds ${m.size} different texts. Is it the right column for the groups?`};let n=0;const T=[...m].map(([k,L])=>{n+=L.length;return `${name(k)}: ${L.join(', ')}`});return done({anovaGroups:T.join('\n'),sl_anova_m:o.v},n)}
+ if(key==='paired'||key==='corr'){const [p,q,l1,l2]=key==='paired'?['a','b','First measurement','Second measurement']:['x','y','X','Y'],i=need(p,l1),j=need(q,l2);if(i===j)return {error:'Choose two different columns.'};const A=[],B=[];for(const r of rows){const x=slDsNum(r[i]),y=slDsNum(r[j]);if(Number.isFinite(x)&&Number.isFinite(y)){A.push(x);B.push(y)}else left++}if(A.length<3)return {error:'Fewer than three rows have a number in both columns.'};
+  return done(key==='paired'?{pr1:A.join('\n'),pr2:B.join('\n'),sl_paired_a:o.a,sl_paired_b:o.b}:{corrx:A.join('\n'),corry:B.join('\n'),sl_corr_x:o.x,sl_corr_y:o.y},A.length)}
+ if(key==='friedman'){const M=(o.m||[]).filter(c=>J(c)>=0);if(M.length<3)return {error:'Tick at least three columns.'};const id=o.id?J(o.id):-1,T=[['Subject',...M.map(name)].join(', ')];let k=0;for(const r of rows){const L=M.map(c=>slDsNum(r[J(c)]));if(L.some(x=>!Number.isFinite(x))){left++;continue}k++;T.push([id>=0&&String(r[id]??'').trim()?name(r[id]):'S'+k,...L].join(', '))}if(k<2)return {error:'Fewer than two rows have a number in every ticked column.'};return done({frTable:T.join('\n')},k)}
+ const cnt=o.n?need('n','Counts'):-1,add=(m,k,r)=>{let c=1;if(cnt>=0){c=slDsNum(r[cnt]);if(!Number.isFinite(c)||c<0){left++;return false}}m.set(k,(m.get(k)||0)+c);return true};
+ if(key==='chi'){const i=need('r','Rows'),j=need('c','Columns');if(i===j)return {error:'Choose two different columns.'};const R=[],C=[],m=new Map();let n=0;for(const r of rows){const a=String(r[i]??'').trim(),b=String(r[j]??'').trim();if(!a||!b){left++;continue}if(!add(m,JSON.stringify([a,b]),r))continue;if(!R.includes(a))R.push(a);if(!C.includes(b))C.push(b);n++}if(R.length<2||C.length<2)return {error:'Both columns need at least two categories.'};if(R.length>30||C.length>30)return {error:'More than 30 categories. Are these the right columns?'};return done({chiTable:R.map(a=>C.map(b=>m.get(JSON.stringify([a,b]))||0).join(', ')).join('; '),sl_chi_r:R.map(name).join('; ').slice(0,60),sl_chi_c:C.map(name).join('; ').slice(0,60)},n)}
+ if(key==='gof'){const i=need('g','Categories'),m=new Map();let n=0;for(const r of rows){const a=String(r[i]??'').trim();if(!a){left++;continue}if(add(m,a,r))n++}const e=String(o.e||'').trim(),E=e?e.split(/[:\s,;]+/).map(Number):[...m].map(()=>1);if(m.size<2||m.size>40)return {error:`“${o.g}” holds ${m.size} ${m.size===1?'category':'categories'}. The test needs 2 to 40.`};if(E.length!==m.size||E.some(x=>!(x>0)))return {error:`The expected ratio needs ${m.size} numbers above 0, in this order: ${[...m.keys()].join(', ')}.`};return done({gofText:[...m].map(([k,c],x)=>`${name(k)}, ${c}, ${E[x]}`).join('\n')},n,e?'':'The expected ratio is equal parts.')}
+ if(key==='mcnemar'){const i=need('a','First answer'),j=need('b','Second answer');if(i===j)return {error:'Choose two different columns.'};const T=[`${name(o.a)}, ${name(o.b)}`];for(const r of rows){const a=String(r[i]??'').trim(),b=String(r[j]??'').trim();if(!a||!b){left++;continue}T.push(`${name(a)}, ${name(b)}`)}if(T.length<3)return {error:'Too few rows with both answers.'};return done({mcnPairs:T.join('\n')},T.length-1)}
+ return {error:'This test cannot take a dataset.'}}catch(e){return {error:e.message}}}
+/*fc-engine:end*/

@@ -18,16 +18,16 @@ const FC_AN_META=new Set(['meta','metabias','metaloo','metareg','metasub','metam
 function fcAnField(k){return content.querySelector(`[data-bio="${CSS.escape(k)}"]`)||document.getElementById(k)}
 function fcAnFieldValues(){const o={};content.querySelectorAll('textarea,input[type=text],input:not([type])').forEach(e=>{const k=e.dataset.bio||e.id;if(k)o[k]=e.value});return o}
 /* fieldsOf: the boxes the loader fills, when it says so; otherwise the boxes whose text it changed */
-function fcDsLoaderHook(fn,dsOf,fieldsOf){const o=window[fn];if(typeof o!=='function'||o._ds)return;
- const w=function(...a){let ds='';try{ds=dsOf(a)}catch(e){}const before=fcAnFieldValues(),r=o.apply(this,a),after=fcAnFieldValues(),fields={};
+function fcDsLoaderHook(fn,dsOf,fieldsOf,pickOf){const o=window[fn];if(typeof o!=='function'||o._ds)return;
+ const w=function(...a){let ds='',pick=null;try{ds=dsOf(a);pick=pickOf&&pickOf(a,tById(state.datasets,ds).columns)}catch(e){}const before=fcAnFieldValues(),r=o.apply(this,a),after=fcAnFieldValues(),fields={};
   const named=fieldsOf?fieldsOf(a):null;
   if(named)for(const k of named){const e=fcAnField(k);if(e&&e.value!=='')fields[e.dataset.bio||e.id||k]=e.value}
   else for(const k in after)if(after[k]!==before[k]&&after[k]!=='')fields[k]=after[k];
-  if(ds&&Object.keys(fields).length){FC_DS_LOADS.push({ds:String(ds),page:current,fields,at:Date.now()});if(FC_DS_LOADS.length>40)FC_DS_LOADS.shift()}return r};
+  if(ds&&Object.keys(fields).length){FC_DS_LOADS.push({ds:String(ds),page:current,fields,at:Date.now(),...(pick?{pick}:{})});if(FC_DS_LOADS.length>40)FC_DS_LOADS.shift()}return r};
  w._ds=true;window[fn]=w}
-fcDsLoaderHook('xaDsLoad',a=>{const s=document.getElementById('xads_'+a[0]);return s&&s.value},a=>[a[0]]);
-fcDsLoaderHook('bioLoadInto',()=>{const s=document.getElementById('bioDs');return s&&s.value});
-fcDsLoaderHook('msLoadDataset',()=>{const s=document.getElementById('msDs');return s&&s.value});
+fcDsLoaderHook('xaDsLoad',a=>{const s=document.getElementById('xads_'+a[0]);return s&&s.value},a=>[a[0]],a=>({fn:'xa',t:a[0]}));
+fcDsLoaderHook('bioLoadInto',()=>{const s=document.getElementById('bioDs');return s&&s.value},null,(a,C)=>{const v=id=>(document.getElementById(id)||{}).value,c=id=>v(id)===''?'':C[+v(id)];return {fn:'bio',key:a[0],sp:c('bioSpCol'),cnt:c('bioCntCol'),filt:c('bioFiltCol'),val:v('bioFiltCol')===''?'':v('bioFiltVal').trim()}});
+fcDsLoaderHook('msLoadDataset',()=>{const s=document.getElementById('msDs');return s&&s.value},null,(a,C)=>{const c=id=>{const v=document.getElementById(id).value;return v===''?'':C[+v]};return {fn:'ms',site:c('msSiteCol'),sp:c('msSpCol'),cnt:c('msCntCol'),grp:c('msGrpCol')}});
 function fcAnCfgDs(kind){try{
  if(kind==='mixed'||kind==='mmdiag'||kind==='mmsel')return mmCfg().ds;
  if(kind==='testguide'){const c=tgCfg();return c.src==='dataset'?c.ds:''}
@@ -44,12 +44,12 @@ function fcAnData(kind){
 function fcAnRecord(kind,spec){try{const at=Date.now(),src=fcAnData(kind);let data=null;
  if(src&&src.d){const st=fcDsVersionStep(state.datasetVersions,src.d,at);state.datasetVersions=st.versions;data={ds:src.d.id,name:src.d.name||'',v:st.entry.v,hash:st.entry.hash,how:src.how}}
  else if(src&&src.meta)data={ds:'meta',name:'Meta-analysis effects',v:null,hash:src.hash,how:'meta',...(rvwCur(state)!=='main'?{rv:rvwCur(state)}:{})};
- const rec={...fcAnalysisMake({id:'an'+at.toString(36)+Math.random().toString(36).slice(2,6),at,kind,spec,methods:[...FC_RUN_TRACE],data,page:current}),app:APP_VERSION};fcAnLogStart();
+ const rec={...fcAnalysisMake({id:'an'+at.toString(36)+Math.random().toString(36).slice(2,6),at,kind,spec,methods:[...FC_RUN_TRACE],data,page:current}),app:APP_VERSION};const su=fcRcSetupFor(kind,data);if(su)rec.setup=su;fcAnLogStart();
  /* no method ran: the page is showing an analysis already kept in another way (a second model of the same fit, its
     drawing step reporting again), so that record is updated rather than a new one added */
  const L=state.analyses||[];let j=-1;for(let i=L.length-1;i>=Math.max(0,L.length-5);i--)if(L[i].kind===kind){j=i;break}
- if(!rec.methods.length&&j>=0&&JSON.stringify(L[j].data)===JSON.stringify(rec.data)){const u={...rec,id:L[j].id,methods:L[j].methods,runs:L[j].runs};state.analyses=L.map((r,i)=>i===j?u:r);fcAnLogSync('run');save();return u}
- state.analyses=fcAnalysisAdd(state.analyses,rec);fcAnLogSync('run');FC_RUN_TRACE=new Set();const kept=state.analyses[state.analyses.length-1];pwAutoLink(kept.id,kept.data);save();return rec}catch(e){console.warn('analysis record',kind,e);return null}}
+ if(!rec.methods.length&&j>=0&&JSON.stringify(L[j].data)===JSON.stringify(rec.data)){const u={...rec,id:L[j].id,methods:L[j].methods,runs:L[j].runs};state.analyses=L.map((r,i)=>i===j?u:r);fcAnLogSync('run');save();fcRcGot(kind,u);return u}
+ state.analyses=fcAnalysisAdd(state.analyses,rec);fcAnLogSync('run');FC_RUN_TRACE=new Set();const kept=state.analyses[state.analyses.length-1];pwAutoLink(kept.id,kept.data);save();fcRcGot(kind,kept,spec);return rec}catch(e){console.warn('analysis record',kind,e);return null}}
 
 /* ---------- the tamper-evident log (v1.65; pure part in engine/1124-analysis-log.js) ---------- */
 const FC_AN_DIG=new WeakMap();
@@ -96,10 +96,11 @@ function historyPage(){const A=state.analyses||[],S=fcAnStatusAll(),q=AH.q.trim(
   return [`<span style="white-space:nowrap">${fcAnWhen(r.at)}</span>${r.runs>1?`<br><span class="muted">run ${r.runs} times</span>`:''}`,
    `<b>${esc(r.title)}</b>${typeof fcPlanMatch==='function'?(m=>m.status==='none'?'':`<br><span style="font-size:12px;color:${m.status==='planned'?'var(--ok-text)':'var(--warn-text)'}">${m.status==='planned'?'planned':'exploratory'}</span>`)(fcPlanMatch(fcPlans(),r)):''}`,r.methods.length?r.methods.map(m=>`<code>${esc(m)}</code>`).join(' '):'<span class="muted">—</span>',
    `${data}<span style="color:${b[1]}" title="${esc(s.label)}">${b[0]} ${esc(s.label)}</span>`,res||'<span class="muted">—</span>',
-   `<div style="display:flex;flex-wrap:wrap;gap:4px">${r.spec?`<button class="secondary small" data-onclick="fcAnExport('${r.id}')">R script</button>`:''}${r.methodsText||(r.spec&&r.spec.methods&&r.spec.methods.text)?`<button class="secondary small" data-onclick="fcAnMethods('${r.id}')">Methods</button>`:''}${r.results.length?fcxBtn('msInsertRec','Add to manuscript',r.id):''}${r.data&&r.data.ds!=='meta'&&fcAnSnap(r)&&s.code!=='same'?`<button class="secondary small" data-onclick="fcAnOpenData('${r.id}')">📂 Data as used</button>`:''}<button class="secondary small" data-onclick="fcAnDelete('${r.id}')" aria-label="Delete this record">✕</button></div>`]});
+   `<div style="display:flex;flex-wrap:wrap;gap:4px">${r.spec?`<button class="secondary small" data-onclick="fcAnExport('${r.id}')">R script</button>`:''}${r.methodsText||(r.spec&&r.spec.methods&&r.spec.methods.text)?`<button class="secondary small" data-onclick="fcAnMethods('${r.id}')">Methods</button>`:''}${r.results.length?fcxBtn('msInsertRec','Add to manuscript',r.id):''}${r.data&&r.data.ds!=='meta'&&fcAnSnap(r)&&s.code!=='same'?`<button class="secondary small" data-onclick="fcAnOpenData('${r.id}')">📂 Data as used</button>`:''}${r.setup&&s.code!=='gone'?fcxBtn('rcAgain','Open in the tool',r.id,{title:'Open the tool with these data and settings, and run it'}):''}${r.results.length?fcxBtn('rcCompare',AH.cmp===r.id?'Stop comparing':AH.cmp&&(fcAnById(AH.cmp)||{}).kind===r.kind?'Compare with the chosen one':'Compare',r.id):''}<button class="secondary small" data-onclick="fcAnDelete('${r.id}')" aria-label="Delete this record">✕</button></div>`]});
  const sel=(id,v,opts)=>`<select id="${id}" data-onchange="AH.${id.slice(2).toLowerCase()}=this.value;historyPage()">${opts.map(([k,l])=>`<option value="${esc(k)}" ${k===v?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
  content.innerHTML=`<div class="welcome"><div><h2>Analysis history</h2><p>Every analysis you run is kept here: the methods it ran, the data and dataset version it used, its key results, and its R script and methods text. When the data have changed since, the record says so.</p></div></div>
  ${fcAnLogHTML()}
+ ${fcRcCompareHTML()}${fcRcHTML()}
  ${typeof fcPlansHTML==='function'?fcPlansHTML():''}
  <div class="card"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end">
   <label class="field" style="margin:0;flex:1;min-width:180px">Search<input id="ahQ" value="${esc(AH.q)}" placeholder="analysis, method or dataset" data-oninput="AH.q=this.value;clearTimeout(AH.t);AH.t=setTimeout(()=>{historyPage();const e=document.getElementById('ahQ');if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}},250)"></label>

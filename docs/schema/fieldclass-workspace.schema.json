@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/shripkj-stack/fieldclass/blob/main/docs/schema/fieldclass-workspace.schema.json",
   "title": "FieldClass workspace backup",
-  "description": "The file made by FieldClass 1.90 under Settings & Backup (without a password). “state” holds every kind of record. Fields not listed here may be present: programs should keep what they do not know.",
+  "description": "The file made by FieldClass 1.91 under Settings & Backup (without a password). “state” holds every kind of record. Fields not listed here may be present: programs should keep what they do not know.",
   "type": "object",
   "required": [
     "app",
@@ -307,6 +307,13 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/analysisPlans"
+          }
+        },
+        "recipes": {
+          "description": "Analysis recipes",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/recipes"
           }
         },
         "dvCfg": {
@@ -1290,6 +1297,54 @@
       "required": [
         "id",
         "versions"
+      ],
+      "additionalProperties": true
+    },
+    "recipes": {
+      "type": "object",
+      "description": "One record of “Analysis recipes”.",
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "at": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "app": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "steps": {
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "runs": {
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "steps"
       ],
       "additionalProperties": true
     },

@@ -32,7 +32,7 @@ const PW0=structuredClone(PW),RS_PAGE={
  mixed:{...rsOf(MM,'mixedCfg'),out:[]},groupchart:{...rsOf(GC,'groupChart'),out:[]},dataviz:{...rsOf(DV,'dvCfg'),out:[]},
  sheetdesign:{...rsOf({},'sheetDesigner'),out:[]}};
 const rsOuts=r=>[...r.querySelectorAll('[id]')].filter(x=>/(Out|out)$/.test(x.id)||x.id==='uAll'),rsNodes=L=>L.map(o=>[o.id,[...o.childNodes]]),rsBack=L=>L.forEach(([id,n])=>{const o=document.getElementById(id);if(o)o.replaceChildren(...n)});
-const rsFields=S=>[...S.querySelectorAll('.slform :is(input,select,textarea)')].filter(e=>e.type!=='file');
+const rsFields=S=>[...S.querySelectorAll('.slform :is(input,select,textarea)')].filter(e=>e.type!=='file'&&!e.closest('[data-slds]'));
 const rsRead=S=>rsFields(S).map(e=>/checkbox|radio/.test(e.type)?e.checked:e.value),rsWrite=(S,V)=>rsFields(S).forEach((e,i)=>{if(V[i]===undefined)return;if(/checkbox|radio/.test(e.type))e.checked=V[i];else e.value=V[i]});
 /* ends the calculations of these outputs; returns those that were running */
 function rsStop(ids){return ids.filter(id=>{FC_BUSY.set(id,(FC_BUSY.get(id)||0)+1);if(FC_BUSY_ON.has(id))fcRunStop(id,true);return FC_BUSY_ON.delete(id)})}

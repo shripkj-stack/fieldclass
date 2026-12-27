@@ -242,6 +242,8 @@ src/js/research/engine/1194-reviews.js
 src/js/research/1111-review-reproducibility.js
 src/js/platform/engine/1120-engine-contract.js
 src/js/platform/engine/1121-analysis-records.js
+src/js/platform/engine/1207-recipes.js
+src/js/statistics/engine/1207-dataset-to-test.js
 src/js/platform/engine/1124-analysis-log.js
 src/js/platform/engine/1126-multiple-testing.js
 src/js/platform/engine/1128-analysis-plan.js
@@ -264,6 +266,8 @@ src/js/platform/1125-engine-worker.js
 src/js/platform/1127-result-status.js
 src/js/platform/1129-analysis-plans.js
 src/js/platform/1132-exchange-files.js
+src/js/statistics/1207-dataset-to-test.js
+src/js/platform/1207-recipes.js
 src/js/platform/1133-project-workflow.js
 src/js/statistics/1141-statistics-lab.js
 src/js/biology/1143-tool-pages.js

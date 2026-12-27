@@ -4,6 +4,7 @@
    comment, is copied into the worker), the same fcRun call, the same result — the page stays responsive and can offer Stop.
    When a worker cannot be used (an old browser, a result that cannot be passed between threads), the method runs on the
    page as before; the result is the same either way. FC_WORKER_OFF = true turns workers off. */
+let FC_RC_NOW=null,FC_RC_LAST=null;function fcRcNow(){return FC_RC_NOW||FC_RC_LAST||{none:true}}/* how the analysis that is running was set up (1207-recipes.js) */
 let FC_WK_STATE='off',FC_WK_SEQ=0,FC_WK_SRC=null,FC_WORKER_OFF=false,FC_WK_POOL=[],FC_WK_QUEUE=[],FC_OWNER='';const FC_ENGINE_PACKS=new Set();/* constants with the methods of modules */
 /* v1.88: up to three calculations at the same time, one worker for each; more wait for their turn. One processor core is left for the page. */
 function fcWorkerMax(){return Math.max(1,Math.min(3,(navigator.hardwareConcurrency||2)-1))}
@@ -20,7 +21,7 @@ function fcWorkerNew(){const src=fcEngineSource();if(!src)throw new Error('no en
  if(FC_WK_STATE==='off')FC_WK_STATE='starting';
  w.k.onmessage=e=>{const d=e.data||{};if(d.ready){FC_WK_STATE='ready';return}const P=w.P;if(!P||P.seq!==d.seq)return;w.P=null;if(w.old)fcWorkerEnd(w);
   /* what the page starts next with this result belongs to the same output, so that its Stop button finds it */
-  FC_OWNER=P.owner;setTimeout(()=>{FC_OWNER=''},0);
+  FC_OWNER=P.owner;FC_RC_NOW=P.rc;setTimeout(()=>{FC_OWNER='';FC_RC_NOW=null},0);
   if(d.ok){for(const f of FC_RUN_OBSERVERS)try{f(P.id)}catch(_){}P.res(d.r)}
   /* a result that cannot cross between threads is computed on the page; the method's own error is passed on */
   else if(d.clone)fcWorkerLocal(P);else P.rej(new Error(d.error));fcWorkerNext()};
@@ -30,8 +31,8 @@ function fcWorkerNew(){const src=fcEngineSource();if(!src)throw new Error('no en
 function fcWorkerNext(){while(FC_WK_QUEUE.length){let w=FC_WK_POOL.find(x=>!x.P&&!x.old);if(!w){if(FC_WK_POOL.length>=fcWorkerMax())return;try{w=fcWorkerNew()}catch(e){FC_WK_STATE='failed';const L=FC_WK_QUEUE;FC_WK_QUEUE=[];L.forEach(P=>setTimeout(()=>fcWorkerLocal(P),0));return}}
  const P=FC_WK_QUEUE.shift();w.P=P;try{w.k.postMessage({seq:P.seq,id:P.id,input:P.input,opt:P.opt})}catch(e){w.P=null;setTimeout(()=>fcWorkerLocal(P),0)}}}
 /* the same call on the page (the method's own errors come out as they would from fcRun) */
-function fcWorkerLocal(P){try{P.res(fcRun(P.id,P.input,P.opt))}catch(e){P.rej(e)}}
-function fcRunAsync(id,input,opt){return new Promise((res,rej)=>{const P={id,input,opt,res,rej,seq:++FC_WK_SEQ,owner:FC_OWNER};if(FC_WORKER_OFF||FC_WK_STATE==='failed'||typeof Worker!=='function'){setTimeout(()=>fcWorkerLocal(P),0);return}FC_WK_QUEUE.push(P);fcWorkerNext()})}
+function fcWorkerLocal(P){FC_RC_NOW=P.rc;setTimeout(()=>{FC_RC_NOW=null},0);try{P.res(fcRun(P.id,P.input,P.opt))}catch(e){P.rej(e)}}
+function fcRunAsync(id,input,opt){return new Promise((res,rej)=>{const P={id,input,opt,res,rej,seq:++FC_WK_SEQ,owner:FC_OWNER,rc:fcRcNow()};if(FC_WORKER_OFF||FC_WK_STATE==='failed'||typeof Worker!=='function'){setTimeout(()=>fcWorkerLocal(P),0);return}FC_WK_QUEUE.push(P);fcWorkerNext()})}
 /* start(): the background calculations that it starts belong to the output out */
 function fcOwn(out){FC_OWNER=out;setTimeout(()=>{FC_OWNER=''},0)}
 function fcOwned(out,start){const was=FC_OWNER;FC_OWNER=out;try{return start()}finally{FC_OWNER=was}}

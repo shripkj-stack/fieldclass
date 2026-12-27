@@ -1,5 +1,5 @@
 /* ===================== v1.11 — in-app dialogs and forms (replacing browser prompt/alert pop-ups) ===================== */
-window.appMessages=[];
+window.appMessages=[];let RC_PLAY=null;/* a recipe that is running (1207-recipes.js) takes the messages of the tools */
 function appDialogClose(){const el=document.getElementById('appMsg');if(el){const f=el._restore;el.remove();if(f&&f.focus)try{f.focus()}catch(e){}}document.removeEventListener('keydown',appDialogKey,true)}
 function appDialogKey(e){const el=document.getElementById('appMsg');if(!el)return;if(e.key==='Escape'){e.stopPropagation();const c=el.querySelector('[data-cancel]');(c||el.querySelector('[data-ok]'))?.click()}}
 /* generic small dialog: body HTML + buttons [{label,value,primary,danger}] → Promise<value> */
@@ -22,8 +22,8 @@ function fcToast(msg,o={}){const kind=o.kind||'info',text=String(msg);try{window
  el.innerHTML=`<span class="fctoast-icon" aria-hidden="true">${o.icon||FC_TOAST_ICON[kind]||''}</span><span class="fctoast-msg">${esc(text)}</span>${(o.actions||[]).map((a,i)=>`<button type="button" class="${i?'fctoast-link':'fctoast-act'}" data-act="${i}">${esc(a.label)}</button>`).join('')}<button type="button" class="fctoast-x" aria-label="Dismiss">✕</button>`;
  const close=()=>el.remove();el.querySelector('.fctoast-x').onclick=close;(o.actions||[]).forEach((a,i)=>{el.querySelector(`[data-act="${i}"]`).onclick=()=>{close();a.onClick()}});
  fcToastBox().appendChild(el);setTimeout(close,o.timeout||Math.min(12000,3500+text.length*45));return el}
-function appNotice(msg){fcToast(msg,{kind:'ok'});return Promise.resolve(true)}
-function appAlert(msg,title){msg=String(msg);if(!title&&APP_NOTICE_RE.test(msg))return appNotice(msg);window.appMessages.push(msg);return appDialog({title:title||'Please note',html:esc(msg)})}
+function appNotice(msg){if(RC_PLAY){window.appMessages.push(String(msg));return Promise.resolve(true)}fcToast(msg,{kind:'ok'});return Promise.resolve(true)}
+function appAlert(msg,title){msg=String(msg);if(!title&&APP_NOTICE_RE.test(msg))return appNotice(msg);window.appMessages.push(msg);if(RC_PLAY){RC_PLAY.msgs.push(msg);return Promise.resolve(true)}return appDialog({title:title||'Please note',html:esc(msg)})}
 function appChoice(msg,buttons,title='Please choose'){return appDialog({title,html:esc(msg),buttons})}
 function appCopyBox(title,text,intro=''){return appDialog({title,wide:true,html:`${intro?`<p style="margin-top:0">${esc(intro)}</p>`:''}<textarea id="appCopyText" readonly style="width:100%;min-height:180px;font-size:13px">${esc(text)}</textarea><p class="muted" style="font-size:12px">The text is selected — press Ctrl+C (⌘C on Mac) to copy it.</p>`,buttons:[{label:'Close',value:true,primary:true}]}).then(()=>{})}
 const _appCopyObs=new MutationObserver(()=>{const t=document.getElementById('appCopyText');if(t&&!t.dataset.sel){t.dataset.sel=1;t.focus();t.select()}});_appCopyObs.observe(document.documentElement,{childList:true,subtree:true});

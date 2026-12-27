@@ -48,7 +48,7 @@ function fcAnalysisMake(o){const sp=o.spec||{},checks=(sp.checks||[]).filter(c=>
    Keeps the newest FC_AN_MAX records and FC_AN_SPEC_TOTAL of kept inputs. Returns a new list. */
 function fcAnalysisAdd(list,rec){list=Array.isArray(list)?list:[];const last=list[list.length-1];
  const same=last&&last.kind===rec.kind&&last.specHash===rec.specHash&&JSON.stringify(last.data)===JSON.stringify(rec.data);
- let out=same?[...list.slice(0,-1),{...last,at:rec.at,runs:(last.runs||1)+1}]:[...list,rec];
+ let out=same?[...list.slice(0,-1),{...last,at:rec.at,runs:(last.runs||1)+1,...(rec.setup?{setup:rec.setup}:{})}]:[...list,rec];
  if(out.length>FC_AN_MAX)out=out.slice(out.length-FC_AN_MAX);
  let total=0;for(let i=out.length-1;i>=0;i--){if(!out[i].spec)continue;total+=JSON.stringify(out[i].spec).length;if(total>FC_AN_SPEC_TOTAL)out[i]={...out[i],spec:null}}
  return out}

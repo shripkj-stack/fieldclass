@@ -137,7 +137,7 @@ function rxExport(kind){const sp=RX_LAST[kind];if(!sp){appAlert('Run the analysi
   pdftSave(pdftZip([{name:base+'_R/analysis.R',data:enc.encode(script)},...sp.files.map(f=>({name:base+'_R/'+f.name,data:enc.encode('﻿'.repeat(0)+f.content)})),{name:base+'_R/README.txt',data:enc.encode(readme)}]),base+'_R.zip','application/zip')}
  else pdftSave(new Blob([script],{type:'text/plain;charset=utf-8'}),base+'.R','text/plain');
  tToast&&tToast('R script saved');}
-function rxHook(fn,after){const o=window[fn];if(typeof o!=='function'||o._rx)return;const w=function(...a){if(typeof fcTraceStart==='function')fcTraceStart();const r=o.apply(this,a);const run=()=>{try{after.apply(this,a)}catch(e){console.warn('R export',fn,e)}};if(r&&typeof r.then==='function')r.then(run,()=>{});else run();return r};w._rx=true;window[fn]=w}
+function rxHook(fn,after){const o=window[fn];if(typeof o!=='function'||o._rx)return;const w=function(...a){if(typeof fcTraceStart==='function')fcTraceStart();const rc=fcRcNow(),r=o.apply(this,a);const run=()=>{const was=FC_RC_NOW;FC_RC_NOW=rc;try{after.apply(this,a)}catch(e){console.warn('R export',fn,e)}finally{FC_RC_NOW=was}};if(r&&typeof r.then==='function')r.then(run,()=>{});else run();return r};w._rx=true;window[fn]=w}
 
 /* ---- Statistics Lab ---- */
 function rxDesc(){const x=parseNums('statvals');if(x.length<2)return null;const r=fcRun('descriptive',{x:x}).raw;return {title:'Descriptive statistics',slug:'descriptive_statistics',body:[

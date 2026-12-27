@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.91 — 2026-12-27
+**Repeat your analyses on new data.** No statistical result changes, and the analyses you have already made stay as they are.
+
+**New**
+- **Recipes** (Statistics Lab → Analysis history): tick analyses that you have made, save them as a recipe, and run them with the same options on another dataset. When a column or group has another name in the new data, FieldClass asks which one it is.
+- **Two runs side by side:** every number of the new run beside the earlier one, with the difference. Two records of the history can also be compared.
+- **Every test of the Statistics Lab can load a dataset** by the names of its columns, with all rows or only some, such as one site. Before, values had to be pasted or typed.
+- **Open in the tool:** an analysis from the history opens again with its data and options.
+- **Share a recipe** as a file, for a colleague or a class. The data are not in it.
+
+**Good to know**
+- A step needs an analysis made with 1.91 or later on data from a dataset. Meta-analyses cannot be steps yet.
+- A difference between two runs is not a test. To ask whether two years or sites differ, test their data together.
+
 ## 1.90 — 2026-12-27
 **Stricter protection, and work without a mouse.** No statistical result changes.
 

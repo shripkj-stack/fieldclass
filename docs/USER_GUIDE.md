@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.90)
+# FieldClass: Biology Research & Teaching — User guide (version 1.91)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -496,6 +496,8 @@ The Statistics Lab opens on a list of what you may want to do: compare two group
 4. **Report** — **Add to manuscript**, **Methods text** and **R script**.
 
 A result that is not statistically significant is worded as “did not differ clearly”: it does not show that the groups are equal. What you typed stays on the page while you look at another test.
+
+From version 1.91 every test can take its values from a dataset. Open **📊 Load from a Data Laboratory dataset** at the top of the page, choose the dataset and its columns by name, and press **Load into the boxes**. You can use only some of the rows, such as those of one site. Cells that are empty or are not numbers are left out, and FieldClass says how many. The Analysis history then knows the dataset and its version.
 
 ### Rank tests with tied values (from version 1.70)
 
@@ -1161,6 +1163,25 @@ When the data came from a Data Laboratory dataset — through the dataset settin
 **Interval for a proportion (from version 1.67).** With two categories, **Compare counts with an expected ratio** gives the exact binomial test and a 95% interval for the proportion: the **Wilson score interval** by default, which stays close to 95% coverage even in small samples (Newcombe 1998); **Clopper–Pearson exact**, which never covers less than 95% and so is wider; or Wilson with continuity correction. The R script and the methods text follow your choice.
 
 **🔗 A history you can vouch for (from version 1.65).** Beside the history, FieldClass keeps a log: an entry for every record added, updated, deleted or brought in from a backup, each sealed with a SHA-256 fingerprint of the record and of the entry before it. Deleting a record is allowed, but it is logged. If a record or the log is changed outside FieldClass — for example in a backup file edited by hand — the history page says **The history was changed outside FieldClass** and lists what does not match; otherwise it shows **History intact** with the log's fingerprint. An exported history (JSON) carries that fingerprint: **Check an earlier export…** confirms that everything recorded then is still here and every change since is logged — useful for a supervisor who keeps the export a student sent earlier.
+
+### Recipes: the same analyses on new data (from version 1.91)
+
+A **recipe** repeats analyses that you have already made, with the same options, on another dataset: next month’s counts, the second site, or the corrected table.
+
+1. **Run the analyses once** on a dataset. Load the data with **📊 Load from a Data Laboratory dataset**, or choose the dataset in Mixed models or Group charts.
+2. In **Statistics Lab → Analysis history**, press **New recipe**, tick the analyses and save.
+3. Press **Run on a dataset** and choose the new data. If a column or a group has another name there, FieldClass asks which one it is.
+4. The results stand beside those of the first run, number by number, with the difference. Under **Compared with** you can choose an earlier run instead.
+
+Each step is run by the tool itself, as if you had pressed the button, so its result is also in the history with its R script and methods text. What you had typed in the tools is still there afterwards. When a step cannot be run, it says why, and the other steps go on.
+
+**What can be a step:** the tests of the Statistics Lab, Linear models & GLMs, Mixed models, Group charts, and the tools of the Biology Toolkit that load a dataset. The analysis must have been made with version 1.91 or later. Typed data, data edited after loading, analyses that use two datasets, and meta-analyses cannot be steps.
+
+**Two records side by side.** Press **Compare** at one analysis in the history and then **Compare with the chosen one** at another of the same kind. **Open in the tool** opens an analysis again with its data and options. If the data have changed since, the result is that of the data as they are now.
+
+**Share a recipe.** **Export** makes a file with the steps, the names of columns and groups, and the options. The data are not in it. A colleague or a class opens it with **Open a recipe file**.
+
+**A difference between two runs is not a test.** If you want to know whether two years or two sites differ, put their data in one dataset and test them together. Check the assumptions again for new data: a recipe repeats your choices, but does not judge whether they still fit.
 
 ### 🔄 Files for other programs (from version 1.68)
 
