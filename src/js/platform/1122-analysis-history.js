@@ -44,7 +44,7 @@ function fcAnData(kind){
 function fcAnRecord(kind,spec){try{const at=Date.now(),src=fcAnData(kind);let data=null;
  if(src&&src.d){const st=fcDsVersionStep(state.datasetVersions,src.d,at);state.datasetVersions=st.versions;data={ds:src.d.id,name:src.d.name||'',v:st.entry.v,hash:st.entry.hash,how:src.how}}
  else if(src&&src.meta)data={ds:'meta',name:'Meta-analysis effects',v:null,hash:src.hash,how:'meta',...(rvwCur(state)!=='main'?{rv:rvwCur(state)}:{})};
- const rec={...fcAnalysisMake({id:'an'+at.toString(36)+Math.random().toString(36).slice(2,6),at,kind,spec,methods:[...FC_RUN_TRACE],data,page:current}),app:APP_VERSION};const su=fcRcSetupFor(kind,data);if(su)rec.setup=su;fcAnLogStart();
+ const rec={...fcAnalysisMake({id:'an'+at.toString(36)+Math.random().toString(36).slice(2,6),at,kind,spec,methods:[...FC_RUN_TRACE],data,page:current}),app:APP_VERSION};const su=fcRcSetupFor(kind,data);if(su)rec.setup=su;/* v1.91.1: the first analysis of a workspace starts the log; it is not a missing log */if(!(state.analyses||[]).length&&!state.analysisLog)state.analysisLog={v:1,entries:[]};fcAnLogStart();
  /* no method ran: the page is showing an analysis already kept in another way (a second model of the same fit, its
     drawing step reporting again), so that record is updated rather than a new one added */
  const L=state.analyses||[];let j=-1;for(let i=L.length-1;i>=Math.max(0,L.length-5);i--)if(L[i].kind===kind){j=i;break}
@@ -63,9 +63,11 @@ function fcAnLogAfterWindows(){if(state.analysisLog&&!fcAnLogVerify(state.analys
 function fcAnLogSync(why){fcAnLogStart();if(!(state.analyses||[]).length&&!state.analysisLog)return;state.analysisLog=fcAnLogAppend(state.analysisLog,state.analyses||[],Date.now(),why,fcAnDig)}
 function fcAnLogAfterMerge(){if((state.analyses||[]).length)fcAnLogSync('import')}
 function fcAnLogCheck(){return fcAnLogVerify(state.analysisLog,state.analyses||[],fcAnDig)}
+/* versions 1.65 to 1.91 called the very first analysis a restart of a missing log: one record, adopted in the moment it was made */
+function fcAnFalseRestart(G){const E=(G&&G.entries)||[],A=E.filter(e=>e.op==='adopt'),t=A.length===1?parseInt(String(A[0].id).slice(2,-4),36):NaN;return E.length>1&&E[0].op==='restart'&&E[1]===A[0]&&E.filter(e=>e.op==='restart').length===1&&Math.abs(E[0].at-t)<300}
 function fcAnLogHTML(){const A=state.analyses||[],G=state.analysisLog;if(!A.length&&!G)return '';const V=fcAnLogCheck(),c=V.count,short=V.head?V.head.slice(0,12)+'…':'—';
  const del=c.delete?` · ${c.delete} deleted${c.expire?`, ${c.expire} dropped to save space`:''} (logged)`:c.expire?` · ${c.expire} dropped to save space (logged)`:'';
- const restart=c.restart?`<p style="margin:6px 0 0">The log was found missing and was restarted here; the records it found were adopted as they stood.</p>`:'';
+ const restart=c.restart&&!fcAnFalseRestart(G)?`<p style="margin:6px 0 0">The log was found missing and was restarted here; the records it found were adopted as they stood.</p>`:'';
  if(V.ok)return `<div class="ugtip" style="margin:0 0 12px" id="ahLog">🔗 <b>History intact.</b> ${V.n} log ${V.n===1?'entry':'entries'}${del}. Fingerprint <code title="${esc(V.head)}">${esc(short)}</code> <button class="secondary small" data-onclick="fcAnCopyHead()">Copy</button> <button class="secondary small" data-onclick="fcAnCheckExport()">Check an earlier export…</button>${restart}</div>`;
  return `<div class="notice warn" style="margin:0 0 12px" id="ahLog" role="alert">⚠ <b>The history was changed outside FieldClass.</b> ${V.issues.length} ${V.issues.length===1?'problem':'problems'} found, for example in a backup file that was edited before it was restored:<ul style="margin:6px 0 0">${V.issues.slice(0,6).map(i=>`<li>${esc(i.text)}</li>`).join('')}${V.issues.length>6?`<li>… and ${V.issues.length-6} more</li>`:''}</ul>${restart}</div>`}
 function fcAnCopyHead(){const V=fcAnLogCheck();try{navigator.clipboard.writeText(V.head);appNotice('Fingerprint copied.')}catch(e){appAlert(V.head)}}

@@ -40,7 +40,7 @@ async function fcRcOpenTool(s,ds){const D=tById(state.datasets,ds),kind=fcRcCfgK
  if(kind==='mixed'){state.mixedCfg={...c,ds:String(ds)};MM.res=null}if(kind==='groupchart'){state.groupChart={...c,src:'dataset',ds:String(ds)};GC.res=null}if(kind==='multisite'){state.multiSite={...c,comm:'',info:'',group:''};MS.res=null}
  if(kind==='models'){GLM.text='';GLM.res=null;GLM.cfg=c}
  go(s.page);if(s.page==='biology'){bioSetTab(s.tab);if(!document.getElementById('bioBody'))throw new Error('This version has no such tool.');tlShow(s.sub)}if(s.page==='stats')slOpen(s.tab,true);await fcRcWait(30);
- for(const p of s.picks){if(p.fn==='sl'){const b=document.getElementById('slds_'+p.key);if(b){b.closest('details').open=true;b.value=String(ds)}slDsPut(p.key,ds,p.o,p.f||null);slDsDraw(p.key,p.o,p.f||{})}
+ for(const p of s.picks){if(p.fn==='sl'){const b=document.getElementById('slds_'+p.key);if(b){b.closest('details').open=true;b.value=String(ds)}slDsDraw(p.key,p.o,p.f||{});slDsPut(p.key,ds,p.o,p.f||null)}
   else if(p.fn==='xa'){pick('xads_'+p.t,String(ds));xaDsLoad(p.t)}
   else if(p.fn==='bio'){pick('bioDs',String(ds));bioLoaderCols();col('bioSpCol',p.sp);col('bioCntCol',p.cnt);col('bioFiltCol',p.filt);document.getElementById('bioFiltVal').value=p.val||'';bioLoadInto(p.key);await fcRcWait(60)}
   else if(p.fn==='ms'){pick('msDs',String(ds));msLoaderCols();col('msSiteCol',p.site);col('msSpCol',p.sp);col('msCntCol',p.cnt);col('msGrpCol',p.grp);msLoadDataset()}

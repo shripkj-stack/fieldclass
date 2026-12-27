@@ -121,3 +121,16 @@ test('the history is tamper-evident: deletions are logged, outside changes are f
   await page.evaluate(() => save()); await page.reload(); await page.waitForFunction(() => typeof go === 'function' && storageReady === true);
   expect(await page.evaluate(() => fcAnLogCheck().ok)).toBe(true);
 });
+
+test('the first analysis starts the log without calling it missing, also in workspaces of older versions (v1.91.1)', async ({ app }) => {
+  const { page } = app;
+  const run = () => page.evaluate(() => { go('stats'); slOpen('desc'); document.getElementById('statvals').value = '1, 2, 3, 4, 6'; calcStats(); go('history'); });
+  await run(); await expect(page.locator('#ahLog')).toContainText('History intact'); await expect(page.locator('#ahLog')).not.toContainText('restarted');
+  expect(await page.evaluate(() => state.analysisLog.entries.map(e => e.op))).toEqual(['add']);
+  // as versions 1.65 to 1.91 wrote it
+  await page.evaluate(() => { state.analysisLog = null; state.analyses = state.analyses.map(r => ({ ...r, id: 'an' + Date.now().toString(36) + 'abcd' })); fcAnLogStart(); go('history'); });
+  expect(await page.evaluate(() => state.analysisLog.entries[0].op)).toBe('restart'); await expect(page.locator('#ahLog')).not.toContainText('restarted');
+  // a log that is really missing is still told
+  await page.evaluate(() => { state.analysisLog = null; state.analyses = state.analyses.map(r => ({ ...r, id: 'an' + (Date.now() - 864e5).toString(36) + 'abcd' })); fcAnLogStart(); go('history'); });
+  await expect(page.locator('#ahLog')).toContainText('restarted');
+});

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.91.1 — 2026-12-27
+**Two small repairs.** No statistical result changes.
+- Analysis history: after the first analysis in a new workspace a message said that the log was found missing and was restarted. Nothing was missing. The message now appears only when a log is really gone. (Older than 1.91.)
+- *Open in the tool* now also says how many cells were left out because a value is missing.
+
 ## 1.91 — 2026-12-27
 **Repeat your analyses on new data.** No statistical result changes, and the analyses you have already made stay as they are.
 

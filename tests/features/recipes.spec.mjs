@@ -157,7 +157,7 @@ test('compare two records, open one in its tool, and pages, keyboard and contras
   await run(page, await page.evaluate(() => state.recipes[0].id), 51); await expect(page.locator('#rcResT')).toBeFocused();
   await page.addScriptTag({ content: '' }).catch(() => {});
   for (const theme of ['light', 'dark']) { await page.evaluate(t => document.documentElement.setAttribute('data-theme', t), theme); await page.evaluate(fs.readFileSync(AXE_PATH, 'utf8') + ';0'); const v = await page.evaluate(async () => (await axe.run('#rcCard', { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map(v => v.id + ': ' + v.nodes[0].html.slice(0, 160))); expect(v, theme).toEqual([]); }
-  await page.locator('#rcRes [data-fcx=rcAgain]').first().click(); await expect(page.locator('#anovaout')).toContainText('F'); expect(await page.evaluate(() => [current, SL.key])).toEqual(['stats', 'anova']);
+  await page.locator('#rcRes [data-fcx=rcAgain]').first().click(); await expect(page.locator('#anovaout')).toContainText('F'); await expect(page.locator('#sldn_anova')).toContainText('left out'); expect(await page.evaluate(() => [current, SL.key])).toEqual(['stats', 'anova']);
 });
 
 test('a recipe file: no data in it, and a harmful file does nothing', async ({ app }) => {
