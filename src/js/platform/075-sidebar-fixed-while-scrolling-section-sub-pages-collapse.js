@@ -36,13 +36,13 @@ function exInject(){const c=document.getElementById('content');if(!c)return;
  const mt=document.getElementById('metaTable');if(mt&&!c.querySelector('[data-exkey="meta"]')){const head=[...c.querySelectorAll('.sectionhead')].find(h=>/Effect-size dataset/.test(h.textContent));const bar=head&&head.querySelector('.toolbar');if(bar){const b=exBtn('Load example studies','8 example studies (invented for practice) on water plants and young fish');b.dataset.exkey='meta';b.onclick=exMetaLoad;bar.insertBefore(b,bar.firstChild)}}
  /* Power & sample size, and Biology Toolkit calculators with "e.g." placeholders */
  const targets=[];
- const pc=document.getElementById('pw_power');if(pc){const btn=[...c.querySelectorAll('button')].find(b=>b.textContent.trim()==='Calculate'&&/pwRun/.test(b.getAttribute('onclick')||''));if(btn)targets.push([btn,'pw'])}
- [['molRun'],['c1v1Run'],['pctRun'],['rcfRun'],['bioRunMR'],['rmRun'],['grRun'],['lgRun'],['hweRun']].forEach(([f])=>{const btn=[...c.querySelectorAll('button')].find(b=>(b.getAttribute('onclick')||'').startsWith(f+'('));if(btn)targets.push([btn,f])});
+ const pc=document.getElementById('pw_power');if(pc){const btn=[...c.querySelectorAll('button')].find(b=>b.textContent.trim()==='Calculate'&&/pwRun/.test(b.getAttribute('data-onclick')||''));if(btn)targets.push([btn,'pw'])}
+ [['molRun'],['c1v1Run'],['pctRun'],['rcfRun'],['bioRunMR'],['rmRun'],['grRun'],['lgRun'],['hweRun']].forEach(([f])=>{const btn=[...c.querySelectorAll('button')].find(b=>(b.getAttribute('data-onclick')||'').startsWith(f+'('));if(btn)targets.push([btn,f])});
  targets.forEach(([btn,key])=>{if(c.querySelector('[data-exkey="'+key+'"]'))return;const card=btn.closest('.card')||btn.parentElement.parentElement;
   const b=exBtn(key==='pw'?'Use example values':'Use example data','Fill the boxes with the example values shown in grey');b.dataset.exkey=key;
   b.onclick=()=>{exFromPlaceholders(card)};(card.querySelector('.slrow')||btn.parentElement).append(b);if(b.closest('.slrow'))b.className='fcex'});
  /* Compare communities */
- const ca=document.getElementById('bta_cmpA');if(ca&&!c.querySelector('[data-exkey="cmp"]')){const btn=[...c.querySelectorAll('button')].find(b=>(b.getAttribute('onclick')||'').startsWith('bioRunCompare('));if(btn){const b=exBtn('Use example data','Two example waterbird communities');b.dataset.exkey='cmp';b.onclick=()=>{bioUseExample('cmpA');bioUseExample('cmpB')};const row=btn.closest('.card').querySelector('.slrow');(row||btn.parentElement).append(b);if(row)b.className='fcex'}}
+ const ca=document.getElementById('bta_cmpA');if(ca&&!c.querySelector('[data-exkey="cmp"]')){const btn=[...c.querySelectorAll('button')].find(b=>(b.getAttribute('data-onclick')||'').startsWith('bioRunCompare('));if(btn){const b=exBtn('Use example data','Two example waterbird communities');b.dataset.exkey='cmp';b.onclick=()=>{bioUseExample('cmpA');bioUseExample('cmpB')};const row=btn.closest('.card').querySelector('.slrow');(row||btn.parentElement).append(b);if(row)b.className='fcex'}}
 }
 function exwbInjectHeads(){const c=document.getElementById('content');if(!c||typeof exwbDownload!=='function'||c.querySelector('[data-exkey="wb"]'))return;
  if(!['stats','biology','meta','help'].includes(typeof current!=='undefined'?current:''))return;const w=c.querySelector('.welcome');if(!w||w.querySelector('.slback'))return;

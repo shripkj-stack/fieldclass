@@ -13,5 +13,5 @@ const pages={history:'Statistics Lab / Analysis history',models:'Statistics Lab 
 const FC_PAGE_SIZE=100,fcPages={};
 function fcPageSlice(key,items){const n=items.length,pages=Math.max(1,Math.ceil(n/FC_PAGE_SIZE));let pg=Math.min(fcPages[key]||0,pages-1);fcPages[key]=pg;return {rows:items.slice(pg*FC_PAGE_SIZE,(pg+1)*FC_PAGE_SIZE),pg,pages,n}}
 function fcPager(key,P,redraw){if(P.pages<=1)return '';const a=P.pg*FC_PAGE_SIZE+1,b=Math.min(P.n,(P.pg+1)*FC_PAGE_SIZE);
- return `<div class="fcpager" role="navigation" aria-label="Pages"><span>${a.toLocaleString()}–${b.toLocaleString()} of ${P.n.toLocaleString()}</span><button class="secondary small" ${P.pg?'':'disabled'} onclick="fcPages['${key}']=${P.pg-1};${redraw}">← Previous</button><button class="secondary small" ${P.pg<P.pages-1?'':'disabled'} onclick="fcPages['${key}']=${P.pg+1};${redraw}">Next →</button></div>`}
+ return `<div class="fcpager" role="navigation" aria-label="Pages"><span>${a.toLocaleString()}–${b.toLocaleString()} of ${P.n.toLocaleString()}</span><button class="secondary small" ${P.pg?'':'disabled'} data-onclick="fcPages['${key}']=${P.pg-1};${redraw}">← Previous</button><button class="secondary small" ${P.pg<P.pages-1?'':'disabled'} data-onclick="fcPages['${key}']=${P.pg+1};${redraw}">Next →</button></div>`}
 /*fc-engine:end*/

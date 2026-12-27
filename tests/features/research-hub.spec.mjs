@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const FX = path.join(path.dirname(fileURLToPath(import.meta.url)), '../fixtures/references');
 const f = n => path.join(FX, n);
-const IMP = 'input[onchange="importReferences(event)"]';
+const IMP = 'input[data-onchange="importReferences(event)"]';
 const n = page => page.evaluate(() => state.literature.length);
 
 test('files of every kind are shown before they are imported, with their duplicates', async ({ app }) => {

@@ -22,7 +22,7 @@ test('a damaged backup is repaired on restore and FieldClass keeps working', asy
     metaAnalysis: [1, 2], futureFeature: { kept: true } } };
   const f = info.outputPath('damaged.json'); fs.writeFileSync(f, JSON.stringify(bad));
   await page.evaluate(() => go('settings'));
-  await page.setInputFiles('input[type=file][onchange="restore(event)"]', f);
+  await page.setInputFiles('input[type=file][data-onchange="restore(event)"]', f);
   await answer(page, 'Replace everything');
   await page.waitForFunction(() => state.projects.length === 1);
   const st = await page.evaluate(() => ({ ds: Array.isArray(state.courseTopics), q: Array.isArray(state.questions), prof: !Array.isArray(state.profile) && typeof (state.profile ?? {}) === 'object', prisma: typeof (state.prisma ?? {}), w: state.welcomeDone, ma: state.metaAnalysis, future: state.futureFeature }));

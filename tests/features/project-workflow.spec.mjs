@@ -79,7 +79,7 @@ test('Darwin Core: what GBIF needs is asked for, then the archive is saved', asy
 test('references, questions, checklist and schema are saved; CSL-JSON is imported', async ({ app }, info) => {
   const { page } = app; const j = info.outputPath('z.json'); fs.writeFileSync(j, JSON.stringify([{ type: 'article-journal', title: 'Guarding in Zygoptera', author: [{ family: 'Rao', given: 'A.' }], issued: { 'date-parts': [[2019]] }, 'container-title': 'Odonatologica', DOI: '10.1/x' }]));
   await page.evaluate(() => { state.questions.push({ id: 1, question: 'Order?', type: 'MCQ', options: ['Odonata', 'Diptera'], correct: 'A', marks: 1, subject: 'Zoology' }, { id: 2, question: 'No key', type: 'MCQ', options: ['a', 'b'], marks: 1 }); save(); go('research'); });
-  await page.setInputFiles('input[onchange="importReferences(event)"]', j); await page.locator('.tmodal [data-ok]').click(); await page.waitForFunction(() => state.literature.length === 1);
+  await page.setInputFiles('input[data-onchange="importReferences(event)"]', j); await page.locator('.tmodal [data-ok]').click(); await page.waitForFunction(() => state.literature.length === 1);
   expect(await page.evaluate(() => { const r = state.literature[0]; return [r.author, r.year, r.journal, r.doi, r.prov && r.prov.file]; })).toEqual(['Rao, A.', '2019', 'Odonatologica', '10.1/x', 'z.json']);
   await page.getByRole('tab', { name: /^References/ }).click();
   let f = await dl(page, () => page.selectOption('#rhExport', 'csl')); expect(JSON.parse(fs.readFileSync(f.path, 'utf8'))[0].DOI).toBe('10.1/x');

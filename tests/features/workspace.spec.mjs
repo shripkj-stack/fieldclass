@@ -24,14 +24,14 @@ test('restore a backup: replace, then merge', async ({ app }, info) => {
 
   // Replace: the workspace becomes the backup; a safety copy allows going back
   await page.evaluate(() => go('settings'));
-  await page.setInputFiles('input[type=file][onchange="restore(event)"]', file);
+  await page.setInputFiles('input[type=file][data-onchange="restore(event)"]', file);
   await answer(page, 'Replace everything');
   await page.waitForFunction(() => state.projects.length === 1 && state.projects[0].title === 'A');
   expect(await page.evaluate(() => safetyList().then(l => l.length))).toBeGreaterThanOrEqual(1);
 
   // Merge: keeps current work and adds what is new
   await page.evaluate(() => { state.projects = [{ id: 2, title: 'B', type: 'Study', status: 'Planning' }]; save(); go('settings'); });
-  await page.setInputFiles('input[type=file][onchange="restore(event)"]', file);
+  await page.setInputFiles('input[type=file][data-onchange="restore(event)"]', file);
   await answer(page, 'Merge…');
   await answer(page, 'Merge');
   await page.waitForFunction(() => state.projects.length === 2);

@@ -21,7 +21,7 @@ try{UG.splice(1,0,{id:'videos',icon:'🎬',title:'Video tutorials',sum:'Thirteen
 <p>The videos are screen recordings of FieldClass with its example data (video 9 uses a demo course, question bank and simulated class results). The narration uses an AI-generated voice.</p>`,tr:[]})}catch(e){console.warn('videos chapter',e)}
 /* one example button per card: keep the first "Use example data" button and drop exact duplicates */
 function fcDedupeExamples(root){(root||document).querySelectorAll('.card').forEach(card=>{const bs=[...card.querySelectorAll('button')].filter(b=>b.textContent.trim()==='Use example data'&&!b.dataset.fckeep);if(bs.length<2)return;
- const own=bs.filter(b=>b.closest('.card')===card);if(own.length<2)return;const generic=own.filter(b=>/^bioUseExample\(/.test(b.getAttribute('onclick')||''));if(generic.length&&generic.length<own.length)generic.forEach(b=>b.remove())})}
+ const own=bs.filter(b=>b.closest('.card')===card);if(own.length<2)return;const generic=own.filter(b=>/^bioUseExample\(/.test(b.getAttribute('data-onclick')||''));if(generic.length&&generic.length<own.length)generic.forEach(b=>b.remove())})}
 (function(){const mo=new MutationObserver(()=>fcDedupeExamples(document.getElementById('content')));const st=()=>{const c=document.getElementById('content');if(c){mo.observe(c,{childList:true,subtree:true});fcDedupeExamples(c)}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',st);else st()})();
 
 bootStorage();

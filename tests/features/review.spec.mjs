@@ -26,7 +26,7 @@ function unzip(buf) {
 test('imports keep their provenance; likely duplicates are merged and counted in PRISMA', async ({ app }) => {
   const { page } = app;
   await page.evaluate(() => go('research'));
-  await page.setInputFiles('input[type=file][onchange="importReferences(event)"]', { name: 'scopus_2026.ris', mimeType: 'text/plain', buffer: Buffer.from(RIS) });
+  await page.setInputFiles('input[type=file][data-onchange="importReferences(event)"]', { name: 'scopus_2026.ris', mimeType: 'text/plain', buffer: Buffer.from(RIS) });
   await page.locator('.tmodal [data-ok]').click();
   await expect.poll(() => page.evaluate(() => state.literature.length)).toBe(3);
   const s = await page.evaluate(() => ({ lit: state.literature.map(l => l.prov), b: state.importBatches }));
@@ -161,7 +161,7 @@ test('risk of bias, GRADE from the meta-analysis, and the reproducibility packag
   // the review project opens in another FieldClass through Settings & Backup → Restore
   const f = test.info().outputPath('review_project.json'); fs.writeFileSync(f, files['review_project.json']);
   await page.evaluate(() => { state.robAssessments = []; state.gradeAssessments = []; state.metaStudies = []; save(); go('settings'); });
-  await page.setInputFiles('input[type=file][onchange="restore(event)"]', f);
+  await page.setInputFiles('input[type=file][data-onchange="restore(event)"]', f);
   await answer(page, 'Replace everything');
   await expect.poll(() => page.evaluate(() => [state.robAssessments.length, state.gradeAssessments.length, state.metaStudies.length, state.searchStrategies.length])).toEqual([5, 1, 5, 1]);
 });

@@ -12,7 +12,7 @@ function bioSurvPage(){const T=xaTableParse(bioInputs.svText||'');SV.sig=T.cols.
  <label class="field">Curve shows${sel('svShow',[['surv','Proportion not yet reached the event'],['cum','Cumulative proportion with the event']])}</label>
  <label class="field">Time unit (for labels)${bioIn('svUnit','e.g. days','text')}</label>
  <label class="field">Confidence bands on the plot${sel('svBand',[['1','Show'],['0','Hide']])}</label></div></details>
- <div class="toolbar"><button onclick="svRun()">Calculate</button><button class="secondary small" onclick="svRefreshCols(true)">Refresh columns</button>${xaCsvBtn('survival')}</div></div><div id="svOut"></div>`);
+ <div class="toolbar"><button data-onclick="svRun()">Calculate</button><button class="secondary small" data-onclick="svRefreshCols(true)">Refresh columns</button>${xaCsvBtn('survival')}</div></div><div id="svOut"></div>`);
  const ta=document.getElementById('bta_svText');if(ta)ta.addEventListener('input',()=>svRefreshCols());svBind();if(SV.res)svRender()}
 function svColsHTML(T){const c=T.cols.length?T.cols:['(paste data first)'],g=bioInputs;const sj=g.svCs!==undefined?+g.svCs:c.findIndex(x=>/status|event|dead|died|emerg|germin|hatch|censor|fate|outcome|alive/i.test(x));
  const ev=sj>=0&&T.rows.length?[...new Set(T.rows.map(r=>String(r[sj]??'').trim()).filter(Boolean))]:[];const evGuess=ev.find(v=>/^(1|yes|y|dead|died|death|emerged|germinated|hatched|event|true)$/i.test(v))||ev[0]||'1';

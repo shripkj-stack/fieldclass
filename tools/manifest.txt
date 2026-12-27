@@ -9,6 +9,8 @@ src/css/dark.css
 src/css/app.css
 src/css/look.css
 src/page/03.html
+src/js/platform/engine/1204-handlers.js
+src/js/platform/1204-handlers.js
 src/js/platform/engine/000a-workspace-schema.js
 src/js/platform/engine/000b-lists.js
 src/js/platform/engine/000-start.js
@@ -276,6 +278,7 @@ src/js/platform/engine/1201-folder.js
 src/js/platform/1201-folder.js
 src/js/platform/engine/1203-work-copy.js
 src/js/platform/1203-work-copy.js
+src/js/platform/1204-handler-names.js
 src/js/platform/1202-modules.js
 src/js/biology/1153-distance-sampling.js
 src/js/biology/1154-behaviour.js

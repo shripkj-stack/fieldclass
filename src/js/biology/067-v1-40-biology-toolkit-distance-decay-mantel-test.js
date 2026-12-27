@@ -7,7 +7,7 @@ function bioMantelPage(){const sel=(k,opts)=>`<select data-bio="${k}" aria-label
  <div class="formgrid" style="margin-top:10px"><label class="field">Distance for table 1${sel('mtDA',[['bray','Bray–Curtis (abundances)'],['jaccard','Jaccard (abundances)'],['sorensen','Sørensen (presence/absence)'],['jaccardpa','Jaccard (presence/absence)'],['euclid','Euclidean'],['euclidz','Euclidean on standardised variables']])}</label>
  <label class="field">Distance for table 2${sel('mtDB',[['haversine','Great-circle km (latitude, longitude)'],['euclid','Euclidean (x, y in the same units)'],['euclidz','Euclidean on standardised variables'],['bray','Bray–Curtis']])}</label>
  <label class="field">Correlation${sel('mtMeth',[['pearson','Pearson'],['spearman','Spearman (rank)']])}</label><label class="field">Permutations${sel('mtPerm',[['999','999'],['9999','9999'],['499','499']])}</label></div>
- <div class="toolbar"><button onclick="mtRun()">Run Mantel test</button>${xaCsvBtn('mantel','Export distances CSV')}</div></div><div id="mtOut"></div>`);if(MT.res)mtRender()}
+ <div class="toolbar"><button data-onclick="mtRun()">Run Mantel test</button>${xaCsvBtn('mantel','Export distances CSV')}</div></div><div id="mtOut"></div>`);if(MT.res)mtRender()}
 
 function mtRun(){bioSaveInputs();const A=mtRead(bioInputs.mtA,'Table 1'),B=mtRead(bioInputs.mtB,'Table 2');if(A.error||B.error){xaErr('mtOut',A.error||B.error);return}
  let ia=A.M.map((_,i)=>i),ib=B.M.map((_,i)=>i),names=A.names||B.names||A.M.map((_,i)=>'Site '+(i+1)),note='';

@@ -3,6 +3,9 @@ import { test, expect, FILE_URL } from './_app.mjs';
 import fs from 'node:fs';
 const T = n => fs.readFileSync(new URL('../../examples/module-template/' + n, import.meta.url), 'utf8');
 
+test.describe('a new module', () => {
+// a module added by hand is not in the list of scripts that the build writes into the security policy
+test.use({ bypassCSP: true });
 test('a module that waits: in the menu and the search at once, its code only when the page is opened', async ({ app }) => {
   const { page } = app; const meta = /data-fcmod='([^']+)'/.exec(T('open.html'))[1];
   await page.evaluate(([meta, code]) => { const s = document.createElement('script'); s.type = 'text/plain'; s.dataset.fcmod = meta; s.textContent = code; document.body.appendChild(s); fcModScan(); }, [meta, T('engine.js') + T('page.js')]);
@@ -16,6 +19,7 @@ test('a module that waits: in the menu and the search at once, its code only whe
   // the other pages are as they were, and a second module cannot take a page or a method that exists
   for (const k of ['stats', 'teaching', 'validation']) { await page.evaluate(k => go(k), k); await expect(page.locator('#content h2').first()).toBeVisible(); }
   expect(await page.evaluate(() => [{ id: 'x1', pages: { stats: { title: 'X', fn: 'home' } } }, { id: 'stats2', engines: { E: { descriptive: {} } } }, { id: 'Bad id' }].map(m => { try { fcModule(m); return 'ok'; } catch (e) { return e.message; } }))).toEqual(['The page “stats” belongs to the module “statistics”.', 'The method “descriptive” exists already.', 'A module needs an id of small letters, digits and hyphens.']);
+});
 });
 
 test('the validation page is loaded when it is opened', async ({ app }) => {

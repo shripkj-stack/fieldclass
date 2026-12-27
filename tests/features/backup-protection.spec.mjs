@@ -24,7 +24,7 @@ async function download(page, info) {
 
 async function restoreFile(page, file) {
   await page.evaluate(() => go('settings'));
-  await page.setInputFiles('input[type=file][onchange="restore(event)"]', file);
+  await page.setInputFiles('input[type=file][data-onchange="restore(event)"]', file);
 }
 
 test('protected backup: encrypted, restorable only with the password, tampering detected', async ({ app, browser }, info) => {

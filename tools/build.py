@@ -6,11 +6,26 @@
                                    or if the embedded R reference files differ from validation/
   python tools/build.py --sync     copy validation/fieldclass_reference{,_edge}.{R,json} into src/data/ first
 
-The pieces are concatenated byte for byte: nothing is minified or transformed, so the
-built file is exactly the sum of the sources and every line can be traced to its file.
+The pieces are concatenated byte for byte: nothing is minified or transformed, so every line
+can be traced to its file. One thing is filled in (v1.90): the security policy at the top names
+the SHA-256 of every script of the file, so the browser runs these scripts and no other.
 """
 import hashlib, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def script_hashes(html):
+    """SHA-256 of every script that the browser runs: plain <script> and the modules that wait (text/plain data-fcmod)."""
+    import re, base64
+    out = []
+    for m in re.finditer(r'<script([^>]*)>(.*?)</script\s*>', html, re.S):
+        a = m.group(1)
+        if a.strip() and 'data-fcmod' not in a: continue
+        t = m.group(2)
+        if '\r' in t: sys.exit('A script holds a carriage return; its SHA-256 would not fit the browser\'s.')
+        out.append("'sha256-" + base64.b64encode(hashlib.sha256(t.encode('utf-8')).digest()).decode() + "'")
+    return out
+def add_hashes(html):
+    if html.count('__SCRIPT_HASHES__') != 1: sys.exit('__SCRIPT_HASHES__ must stand once in src/page/00.html')
+    return html.replace('__SCRIPT_HASHES__', ' '.join(script_hashes(html)))
 def build():
     paths = [l.strip() for l in open(os.path.join(ROOT, 'tools', 'manifest.txt'), encoding='utf-8') if l.strip() and not l.startswith('#')]
     missing = [p for p in paths if not os.path.isfile(os.path.join(ROOT, p))]
@@ -22,7 +37,7 @@ def build():
     out = []
     for p in paths:
         with open(os.path.join(ROOT, p), encoding='utf-8', newline='') as f: out.append(f.read())
-    return ''.join(out).encode('utf-8'), len(paths)
+    return add_hashes(''.join(out)).encode('utf-8'), len(paths)
 # The app embeds the R reference values and the R scripts that compute them. The main cases and the edge cases
 # (v1.61) are kept in separate files in validation/ and joined here, in that order.
 REF_JSON = ('validation/fieldclass_reference.json', 'validation/fieldclass_reference_edge.json')

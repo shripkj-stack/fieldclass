@@ -2,6 +2,7 @@
 // The `app` fixture opens FieldClass in a fresh browser context and fails the test if the
 // page throws an error or tries to reach the internet.
 import { test as base, expect } from '@playwright/test';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
@@ -18,6 +19,8 @@ export function watch(page, { console: con = false } = {}) {
   page.on('pageerror', e => errors.push('page error: ' + String(e).slice(0, 300)));
   page.on('request', r => { if (!LOCAL.test(r.url())) errors.push('network request: ' + r.url()); });
   if (con) page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text().slice(0, 300)); });
+  // v1.90: the security policy of the page refused something (code in the HTML, text run as code, a foreign address)
+  page.on('console', m => { if (/Content[- ]Security[- ]Policy/i.test(m.text()) && !/report-only/i.test(m.text())) errors.push('security policy: ' + m.text().slice(0, 300)); });
   page.on('dialog', d => { errors.push('browser dialog: ' + d.message().slice(0, 200)); d.dismiss(); });
   return errors;
 }
@@ -58,7 +61,7 @@ export async function answer(page, label) {
 
 /** Run axe (WCAG 2.1 A/AA) on the page or a part of it; returns a readable list of violations. */
 export async function axe(page, selector = 'document') {
-  if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ path: AXE_PATH });
+  if (!(await page.evaluate(() => !!window.axe))) await page.evaluate(fs.readFileSync(AXE_PATH, 'utf8'));
   const r = await page.evaluate(sel => axe.run(sel === 'document' ? document : document.querySelector(sel),
     { resultTypes: ['violations'], runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa'] } }), selector);
   return r.violations.map(v => `${v.id} (${v.nodes.length}): ${v.nodes[0].target[0]}`);

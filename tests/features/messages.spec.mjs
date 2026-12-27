@@ -41,12 +41,12 @@ test('forms show what is missing in an announced error line', async ({ app }) =>
 test('an unexpected error shows a note with details, not a broken page', async ({ app, browserName }) => {
   const { page, errors } = app;
   // a button whose own code fails, as a real bug in the page would (errors from test code are not the app's)
-  await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<button id="boom" onclick="throw new Error(\'test failure XYZ\')">x</button>'));
+  await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<button id="boom" data-onclick="testFailureXYZ()">x</button>'));
   await page.click('#boom');
   const t = page.locator('#appToasts .fctoast[data-kind=error]');
   await expect(t).toContainText('Something went wrong');
   await t.getByRole('button', { name: 'Details' }).click();
   // Safari's engine hides an error's message from a page opened as a file ("Script error."); the note still appears
-  await expect(page.locator('#appCopyText')).toHaveValue(browserName === 'webkit' ? /FieldClass 1\.\d+/ : /test failure XYZ/);
-  errors.splice(0, errors.length, ...errors.filter(e => !e.includes('test failure XYZ')));
+  await expect(page.locator('#appCopyText')).toHaveValue(browserName === 'webkit' ? /FieldClass 1\.\d+/ : /testFailureXYZ/);
+  errors.splice(0, errors.length, ...errors.filter(e => !e.includes('testFailureXYZ')));
 });
