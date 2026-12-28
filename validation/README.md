@@ -109,11 +109,11 @@ the Analysis history can be traced to the validated methods and their reference 
 
 ## 5. Methodological validation (`scenarios.json`)
 
-23 design scenarios — two or three independent groups, normal, skewed, with outliers or unequal spread, scores, paired and repeated measures, nested designs, paired yes/no outcomes, correlation versus prediction, sparse and large contingency tables, goodness of fit, counts with many zeros, tiny groups — each with data, the method a statistician would choose and why (with references). `tests/features/scenarios.spec.mjs` runs each through the test guide and checks the recommended method and the warnings it must give (for example, that counts call for a count model, or that very small groups are flagged).
+30 design scenarios — two or three independent groups, normal, skewed, with outliers or unequal spread, scores, paired and repeated measures, nested designs, paired yes/no outcomes, correlation versus prediction, sparse and large contingency tables, goodness of fit, counts with many zeros, tiny groups — each with data, the method a statistician would choose and why (with references). `tests/features/scenarios.spec.mjs` runs each through the test guide and checks the recommended method and the warnings it must give (for example, that counts call for a count model, or that very small groups are flagged).
 
 ## 6. Scientific validation (`plausibility.json`)
 
-46 plausibility checks, each with its condition, rationale and reference. Since 1.66 all are rules in `src/js/validation/engine/1100-plausibility.js`, each with examples that must trigger it and examples that must not; `tests/plausibility.mjs` runs them and checks that a page uses each rule. A rule of kind *refusal* (a dilution that would raise the concentration) stops the calculation instead of warning.
+57 plausibility checks, each with its condition, rationale and reference. Since 1.66 all are rules in `src/js/validation/engine/1100-plausibility.js`, each with examples that must trigger it and examples that must not; `tests/plausibility.mjs` runs them and checks that a page uses each rule. A rule of kind *refusal* (a dilution that would raise the concentration) stops the calculation instead of warning.
 
 ## 6b. Simulation studies (v1.67)
 
