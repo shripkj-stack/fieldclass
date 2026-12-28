@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.96.1 — 2026-12-28
+## 1.96.1 — 2026-12-29
 **Repairs for the blackboard and for work in two windows.** No statistical result changes, and the format of saved work stays the same.
 
 **Blackboard**
