@@ -6,21 +6,24 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     name: Source checks and R validation
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Check that fieldclass.html is built from src/
         run: python3 tools/build.py --check
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
       - name: Install test tools and Chromium
         working-directory: tests
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: "Source rules: one definition per function, separate engines, colour tokens, third-party records; R validation in Node"
         working-directory: tests
@@ -45,21 +48,21 @@ jobs:
     name: Feature tests (Chromium)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
       - name: Install Playwright and Chromium
         working-directory: tests
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Run feature tests
         working-directory: tests
         run: npx playwright test --project=chromium
       - name: Keep the test report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: feature-test-report-chromium
           path: tests/playwright-report/
@@ -69,14 +72,14 @@ jobs:
     name: Feature tests (Firefox and Safari's WebKit)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
       - name: Install Playwright, Firefox and WebKit
         working-directory: tests
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npx playwright install --with-deps firefox webkit
       - name: Run the tests that do not need Chromium
         working-directory: tests
@@ -85,7 +88,7 @@ jobs:
         run: npx playwright test --project=firefox --project=webkit
       - name: Keep the test report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: feature-test-report-firefox-webkit
           path: tests/playwright-report/
@@ -95,8 +98,8 @@ jobs:
     name: Exported R scripts and reference values, run in R
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: r-lib/actions/setup-r@v2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
         with:
           use-public-rspm: true
       - name: Install the R packages used by the app's scripts and by the reference scripts
@@ -109,13 +112,13 @@ jobs:
             miss <- pk[!vapply(pk, requireNamespace, logical(1), quietly = TRUE)]
             if (length(miss)) stop("not installed: ", paste(miss, collapse = ", "))
             for (p in pk) cat(p, as.character(packageVersion(p)), "\n")'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
       - name: Install Playwright and Chromium
         working-directory: tests
         run: |
-          npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Export the R script of every example and the scripts of a review reproducibility package
         working-directory: tests
@@ -124,7 +127,7 @@ jobs:
         run: npx playwright test features/examples.spec.mjs features/review.spec.mjs --project=chromium
       - name: Keep the trace of a failed export
         if: ${{ failure() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: r-export-failure-trace
           path: tests/test-results/
@@ -142,7 +145,7 @@ jobs:
           git diff --exit-code -- validation/datasets/r
       - name: Keep the scripts, their R output and the regenerated references
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: r-scripts-and-references
           path: |

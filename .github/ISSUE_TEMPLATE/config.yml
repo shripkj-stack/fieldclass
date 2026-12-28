@@ -3,3 +3,6 @@ contact_links:
   - name: User guide
     url: https://github.com/shripkj-stack/fieldclass/blob/main/docs/USER_GUIDE.md
     about: Step-by-step help for every part of FieldClass
+  - name: Report a weakness privately
+    url: https://github.com/shripkj-stack/fieldclass/security/advisories/new
+    about: For a security problem that could harm users. Please do not open a public issue for it.

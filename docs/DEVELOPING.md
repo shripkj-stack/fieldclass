@@ -238,6 +238,11 @@ kind and reference group.
 the groups, `cvProfile()` finds the intervals. `biology/1177-…` is one page program for both tools (`CV_K`). A new curve needs an entry in
 `CV_M`, a line in `cvF()`, first guesses in `cvStarts()`, its R formula in `CV_R` and a reference case (`c78_cv_…`).
 
+### Checks of the project by outside services
+
+`codeql.yml` (every change and weekly) and `scorecard.yml` (main and weekly) report under *Security → Code scanning*. Actions are fixed to a
+commit; Dependabot offers newer ones once a month. `.bestpractices.json` holds the answers for the OpenSSF Best Practices badge: keep it true.
+
 ### Two windows, long lists and the logo (v1.77)
 
 - **Two windows.** Every save writes a new mark (`rev`) in `ws:meta`. `idbWriteParts()` reads that mark in the same transaction; when it is

@@ -12,6 +12,8 @@ Open an [issue](https://github.com/shripkj-stack/fieldclass/issues/new/choose) a
 
 Please say which version you use (bottom of the sidebar) and which browser. Do not attach data you are not allowed to share; a small made-up example that shows the problem is enough.
 
+A weakness that could harm users is reported **privately**: see the [security policy](SECURITY.md).
+
 ## Changing the code
 
 FieldClass is delivered as one self-contained file, `fieldclass.html`, but the code lives in `src/` as ordinary files (one per feature) and `fieldclass.html` is built from them with `python tools/build.py`. See **[docs/DEVELOPING.md](docs/DEVELOPING.md)** for how the code is organised, how later releases replace or wrap earlier functions, and the `tools/where.py` helper that finds them.
@@ -27,6 +29,12 @@ Every statistical result must agree with an established R implementation:
 1. Add reference cases to `validation/fieldclass_reference.R` and regenerate `validation/fieldclass_reference.json` with R in a UTF-8 locale.
 2. Run `python tools/build.py --sync` to copy both into the app (`src/data/`), and add the computation to the validation hook (`valCompute`).
 3. Where the tool has an **R script** export, include checks that compare the app's values with R.
+
+### Tests for new functions and repairs
+
+- **Every new function comes with automatic tests in the same pull request**: a calculation with reference cases from R (above), a page or button with a test in `tests/features/`.
+- **Every repair comes with a test that fails without it.**
+- A pull request is merged only when all checks pass. New warnings of the source rules (`tests/check_source.mjs`) and of CodeQL are repaired, not silenced.
 
 ### Running the checks
 
