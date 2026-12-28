@@ -182,3 +182,14 @@ test('an old history without setups is unchanged, and Stop ends a recipe', async
   const out = await page.evaluate(async () => { const s = state.recipes[0].steps[0], p = fcRcPlay('Stop me', [s, s, s], '71'); document.querySelector('#rcPlay button').click(); return p; });
   expect(out.at(-1).error).toContain('stopped'); await expect(page.locator('#rcPlay')).toHaveCount(0);
 });
+
+test('a point pattern in a plot with corners: the plot and the species come back', async ({ app }) => {
+  test.setTimeout(120000);
+  const { page } = app; const rows = Array.from({ length: 60 }, (_, i) => [i % 3 ? 'Sal' : 'Mahua', (1 + (i * 7.31) % 12).toFixed(2), (1 + (i * 4.17) % 20).toFixed(2)]);
+  await add(page, { id: 71, name: 'Trees 2025', description: '', columns: ['Species', 'x', 'y'], rows, schema: {} }, { id: 72, name: 'Trees 2026', description: '', columns: ['Species', 'x', 'y'], rows, schema: {} });
+  await page.evaluate(() => { go('biology'); bioSetTab('points'); const s = document.getElementById('xads_spText'); s.closest('details').open = true; s.value = '71'; }); await page.locator(`[data-onclick="xaDsLoad('spText')"]`).click();
+  await page.locator('#spG').selectOption({ label: 'Species' }); await page.locator('#spL').selectOption('Sal'); await page.locator('#spPlot').selectOption('poly'); await page.locator('#spPoly').fill('0,0\n14,0\n14,22\n6,24\n0,22'); await page.locator('[data-onclick="spRun()"]').click(); await page.waitForFunction(() => SP.res && !FC_BUSY_ON.size);
+  const r = await page.evaluate(() => { const r = state.analyses.at(-1); return { id: r.id, setup: !!r.setup, n: SP.res.n, checks: fcRcChecks(r.spec) }; }); expect(r.setup).toBe(true); expect(r.n).toBe(40);
+  const rid = await make(page, [r.id], 'plot'); await page.evaluate(() => { [...SP_KEYS, ...SP_PLOT, 'spText'].forEach(k => delete bioInputs[k]); go('home'); });
+  const a = await run(page, rid, 72); expect(a.steps[0].error).toBeUndefined(); expect(a.steps[0].checks).toEqual(r.checks);
+});
