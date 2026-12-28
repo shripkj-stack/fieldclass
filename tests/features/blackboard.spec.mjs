@@ -172,3 +172,57 @@ test('a PDF put between the pages of the board never splits another PDF; several
   // from the list of boards: the PDF alone, and an empty board beside it when it is wanted
   await page.locator('[data-a=close]').click(); await page.locator('.tfilebtn input[multiple]').setInputFiles(b); await page.locator('.tmodal-back [data-ok]').click(); await expect(page.locator('.bdtab')).toHaveCount(2); expect(await tabs(page)).toEqual(['b:2']); await page.getByRole('button', { name: '＋ Board' }).click(); expect(await tabs(page)).toEqual(['Board:1', 'b:2']); await expect(page.locator('[data-no]')).toHaveText('1 / 1');
 });
+
+// ---------- v1.96.1 ----------
+test('undo takes back the writing, never the PDF that was opened; closing its tab does, and can be undone', async ({ app }) => {
+  const { page } = app; await start(page); await drag(page, [100, 200], [600, 300]); await drag(page, [100, 400], [600, 500]);
+  const f = await pdfFile(page, 'cells.pdf', 3), g = await pdfFile(page, 'fig.pdf', 1), open = (x, how) => page.evaluate(async ([b, n, how]) => { await bdAddPages([new File([Uint8Array.from(atob(b), c => c.charCodeAt(0))], n, { type: 'application/pdf' })], false, how); }, [x.buffer.toString('base64'), x.name, how]);
+  await open(f, 'scroll'); expect(await tabs(page)).toEqual(['Board:1', 'cells:3']); await drag(page, [700, 200], [900, 260]); await drag(page, [700, 300], [900, 360]);
+  const n = () => page.evaluate(() => BD.pages.reduce((a, p) => a + p.it.length, 0)); for (const k of [3, 2]) { await page.keyboard.press('Control+z'); expect(await n()).toBe(k); expect(await tabs(page)).toEqual(['Board:1', 'cells:3']); }
+  // the next step is on the board: it says so and stays in the PDF
+  await page.keyboard.press('Control+z'); expect(await n()).toBe(2); await expect(page.locator('.fctoast').last()).toContainText('The next step is on “Board”'); expect(await page.evaluate(() => bdP().t.n)).toBe('cells');
+  await page.locator('.fctoast button', { hasText: 'Undo it there' }).last().click(); expect(await n()).toBe(1); await page.keyboard.press('Control+z'); expect(await n()).toBe(0); await page.keyboard.press('Control+z'); expect(await tabs(page)).toEqual(['Board:1', 'cells:3']);
+  await page.keyboard.press('Control+y'); expect([await n(), await tabs(page)]).toEqual([1, ['Board:1', 'cells:3']]);
+  // pages put on the board stay too, at their place; writing on one of them does not appear in an earlier step
+  await open(g, 'board'); expect(await tabs(page)).toEqual(['Board:2', 'cells:3']); await drag(page, [700, 200], [900, 260]); await page.keyboard.press('Control+z'); await page.keyboard.press('Control+z'); expect([await n(), await tabs(page)]).toEqual([0, ['Board:2', 'cells:3']]); expect(await page.evaluate(() => [!!BD.pages[0].im, !!BD.pages[1].im])).toEqual([false, true]);
+  // closing is a step of its own
+  await page.getByRole('button', { name: 'Close cells' }).click(); expect(await tabs(page)).toEqual(['Board:2']); await page.keyboard.press('Control+z'); expect(await tabs(page)).toEqual(['Board:2', 'cells:3']); await page.keyboard.press('Control+y'); expect(await tabs(page)).toEqual(['Board:2']);
+});
+
+test('a PDF opened as the first thing stays when everything is undone', async ({ app }) => {
+  const { page } = app; await page.evaluate(() => { go('teaching'); teachSetTab('boards'); }); const f = await pdfFile(page, 'leaf.pdf', 2);
+  await page.locator('.tfilebtn input[multiple]').setInputFiles(f); await page.locator('.tmodal-back [data-ok]').click(); await expect(page.locator('[data-no]')).toHaveText('1 / 2'); await page.waitForTimeout(200);
+  await drag(page, [700, 200], [900, 260]); for (let i = 0; i < 4; i++) await page.keyboard.press('Control+z'); expect(await tabs(page)).toEqual(['leaf:2']); expect(await items(page)).toEqual([]); await expect(page.locator('[data-a=undo]')).toBeDisabled(); await page.keyboard.press('Control+y'); expect(await items(page)).toEqual(['pen']);
+});
+
+test('text on a PDF: move, width and size while writing and after; long lines are broken; saved', async ({ app }) => {
+  const { page } = app; await page.evaluate(() => { go('teaching'); teachSetTab('boards'); }); const f = await pdfFile(page, 'leaf.pdf', 2);
+  await page.locator('.tfilebtn input[multiple]').setInputFiles(f); await page.locator('.tmodal-back [data-ok]').click(); await expect(page.locator('[data-no]')).toHaveText('1 / 2'); await page.waitForTimeout(300);
+  const it = () => page.evaluate(() => ({ ...bdP().it[0] })), pull = async (sel, dx, dy) => { const b = await page.locator(sel).boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2; await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + dx, y + dy, { steps: 5 }); await page.mouse.up(); };
+  await page.keyboard.press('t'); await page.mouse.click(...await at(page, 900, 200)); await page.keyboard.type('Stomata open in the light and close when the leaf is short of water, H~2~O');
+  // the text ends at the edge of the paper
+  const box = await page.evaluate(() => [BD.txt.b, BD.txt.x + BD.txt.b]); expect(box[0]).toBeGreaterThan(100); expect(box[1]).toBeLessThan(800 + 595 * 900 / 842 / 2);
+  const a = await page.evaluate(() => [BD.txt.x, BD.txt.y, BD.txt.b, BD.txt.s]); await pull('.bdth[data-h=move]', -120, 60); const b = await page.evaluate(() => [BD.txt.x, BD.txt.y]); expect([b[0] < a[0] - 30, b[1] > a[1] + 15]).toEqual([true, true]);
+  // a text longer than the screen: the page moves along, the PDF stays in sight
+  const paper = () => page.evaluate(() => { const r = BD.cv[0].getBoundingClientRect(), o = BD.st.getBoundingClientRect(); return [BD.st.scrollTop, r.top <= o.top + 1, r.bottom >= o.bottom - 1]; });
+  await page.locator('.bdtext').press('Control+End'); await page.keyboard.type('\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nend'); await page.waitForTimeout(100); expect(await paper()).toEqual([0, true, true]); for (let i = 0; i < 19; i++) await page.keyboard.press('Backspace'); await page.keyboard.press('Control+Home'); await page.waitForTimeout(100); expect(await paper()).toEqual([0, true, true]);
+  await pull('.bdth[data-h=wide]', 60, 0); expect(await page.evaluate(() => BD.txt.b)).toBeGreaterThan(a[2] + 15); await page.screenshot({ path: '/tmp/bt.png' }); await page.getByRole('button', { name: 'Smaller letters' }).click(); expect(await page.evaluate(() => BD.txt.s)).toBeLessThan(a[3]); await expect(page.locator('.bdtext')).toBeFocused();
+  expect(await axe(page, '.bdst')).toEqual([]); await page.keyboard.press('Escape'); const t = await it(); expect([t.k, t.b > 100, t.h > t.s * 2.5]).toEqual(['text', true, true]);
+  // selected: the right edge changes the width and so the height; the corner changes the size; undo goes back
+  await page.keyboard.press('v'); await page.mouse.click(...await at(page, t.x + 20, t.y + 20)); await expect(page.getByRole('button', { name: 'Edit text' })).toBeVisible(); await drag(page, [t.x + t.w + 8, t.y + t.h / 2], [t.x + t.w / 2, t.y + t.h / 2]); const u = await it(); expect([u.b < t.b * .7, u.h > t.h, u.s === t.s]).toEqual([true, true, true]);
+  await drag(page, [u.x + u.w + 8, u.y + u.h + 8], [u.x + u.w * 1.3, u.y + u.h * 1.3]); const v = await it(); expect([v.s > u.s * 1.1, v.b > u.b * 1.1]).toEqual([true, true]); await drag(page, [v.x + 30, v.y + 30], [v.x - 70, v.y + 30]); expect((await it()).x).toBeLessThan(v.x - 80);
+  await page.keyboard.press('Control+z'); expect((await it()).x).toBe(v.x); await page.getByRole('button', { name: 'Edit text' }).isHidden();
+  await page.locator('[data-a=close]').click(); await page.waitForTimeout(300); await page.evaluate(() => bdOpen(state.boards[0].id)); await expect(page.locator('.bd')).toBeVisible(); expect((await it()).b).toBe(v.b);
+  expect(await page.evaluate(() => { const wd = q => q.t.length * 10, L = (t, b) => bdWrap(t, b, wd).map(l => l.map(q => q.t).join('')); return [L([{ t: 'one two three' }], 70), L([{ t: 'abcdefgh' }], 30), L([{ t: 'a H' }, { t: '2', m: '~' }, { t: 'O b' }], 40), L([{ t: '' }], 30), L([], 30)]; })).toEqual([['one two ', 'three'], ['abc', 'def', 'gh'], ['a ', 'H2O ', 'b'], [''], ['']]);
+});
+
+test('auto-hide: the tools go when you write and come back at the edge, with the button and with H', async ({ app }) => {
+  const { page } = app; await start(page); const tools = page.locator('.bdbar'), away = () => page.evaluate(() => BD.ov.classList.contains('away')), size = () => page.evaluate(() => BD.st.clientHeight);
+  await page.getByRole('button', { name: 'Auto-hide the tools' }).click(); await expect.poll(size).toBe(await page.evaluate(() => BD.ov.clientHeight)); const h = await size(); expect(await away()).toBe(false);
+  await drag(page, [200, 200], [500, 300]); expect([await away(), await items(page), await size()]).toEqual([true, ['pen'], h]); await expect(tools).toBeHidden(); await expect(page.locator('.bdzoom')).toBeHidden();
+  const e = await page.evaluate(() => [innerWidth / 2, innerHeight - 2]); await page.mouse.move(...e); await expect(tools).toBeVisible(); expect(await size()).toBe(h); await page.waitForTimeout(4600); expect(await away()).toBe(false);   // the pointer is on the tools
+  await page.mouse.move(e[0], 200); await expect.poll(away, { timeout: 6000 }).toBe(true); await page.getByRole('button', { name: 'Show the tools' }).click(); await expect(tools).toBeVisible(); await page.keyboard.press('h'); await expect(tools).toBeHidden(); await page.keyboard.press('h'); await expect(tools).toBeVisible(); expect(await axe(page, '.bd')).toEqual([]);
+  // an open menu keeps them; the choice is remembered; a second click switches it off
+  await page.locator('[data-p=board]').click(); await page.mouse.move(e[0], 200); await page.waitForTimeout(4500); expect(await away()).toBe(false); await page.keyboard.press('Escape');
+  await page.locator('[data-a=close]').click(); await start(page); await expect(page.locator('.bd')).toHaveClass(/auto/); await page.getByRole('button', { name: 'Auto-hide the tools' }).click(); await expect.poll(size).toBeLessThan(h); await drag(page, [200, 200], [500, 300]); await expect(tools).toBeVisible();
+});

@@ -1,13 +1,21 @@
 # Changelog
 
 ## 1.96.1 — 2026-12-28
-**Repairs for work in two windows.** With one window open, nothing was affected. No statistical result changes, and the format of saved work stays the same.
+**Repairs for the blackboard and for work in two windows.** No statistical result changes, and the format of saved work stays the same.
+
+**Blackboard**
+- **Repaired, undo no longer removes a PDF** or picture that you opened to write on. It takes back your writing only. A PDF goes when you close its tab or delete its page, and that can be undone. When the next step to undo is in another tab, FieldClass says so and stays where you are.
+- **Repaired:** a text that grew longer than the screen could push the page out of sight. The page now moves along.
+- **New, auto-hide the tools:** a button in the toolbar. The tools go away when you write and come back at the lower edge, with the button or with H. The page does not jump.
+- **New, text boxes can be moved and resized** while you write, on the board and on a PDF: move, width, size of the letters. Long lines are broken at the edge of the paper, and letters start at a fitting size on a PDF.
+
+**Two windows** (with one window open, nothing was affected)
 - **Repaired, a value could reach the wrong row:** with a dataset open in one window, and a row above deleted in the other, a correction in the first window was written one row too low. The table is now drawn again, and an entry you are typing goes to its own row or, if that is not certain, is not written and is shown to you.
 - **Repaired, an open form could undo the other window's change:** saving a form that was open wrote all its old fields back. Fields you did not touch now follow the other window, and FieldClass asks when both changed the same field. A record deleted in the other window is kept if you save its form.
 - **Repaired, one of two versions could be lost:** when both windows changed the same record at the same time, only records with a name or title kept both versions. Now every kind of record does, also questions, lectures, evidence, screening decisions, effect sizes and ratings.
 - **New, Compare the versions:** the second version is kept beside your work, not among it, so it is never counted as one more study. See what differs and keep one, use the other, or keep both. Undo is there.
 - **If you worked in two windows before:** look through datasets that you edited in one window while deleting rows in the other.
-- One problem was found by an outside technical audit of 1.96, the other two while repairing it.
+- One of these problems was found by an outside technical audit of 1.96, the other two while repairing it.
 
 ## 1.96 — 2026-12-28
 **A new logo, and a test guide that also covers field studies.** No statistical result changes, and saved work is not touched.

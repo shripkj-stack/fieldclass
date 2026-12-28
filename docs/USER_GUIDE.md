@@ -1223,7 +1223,7 @@ Teaching Studio → **🖍 Blackboard** (the button at the top, or Create → Bl
 - **Write:** pen, highlighter, eight chalk colours and any other colour, four thicknesses. A pen that measures pressure gives thicker and thinner lines. When you use a pen, your hand on the screen does not write; *More → Fingers write too* changes this.
 - **Graph lines:** a new board has the lines of graph paper. Under the board button you can choose lines, squares, dots, axes or a plain board, and the colour: green, black, blue, whiteboard or cream. The chalk colours change with the board, so your writing stays readable.
 - **Shapes:** line, arrow, double arrow, rectangle, circle, triangle, axes of a graph and table; filled or dashed. **Snap to the lines** makes corners meet the graph paper. Hold Shift for level lines, squares and circles.
-- **Text:** tap and type. `H~2~O` gives H₂O and `x^2^` gives x². Tap the text again with the text tool to change it.
+- **Text:** tap and type. `H~2~O` gives H₂O and `x^2^` gives x². Tap the text again with the text tool to change it. Drag the arrows above the text to move it, the right edge to change its width and the round corner to change its size; **A−** and **A＋** change the letters. With **Select** you can do the same later. A long line is broken at the edge of the paper.
 - **Eraser:** rubs out like a duster, or takes whole lines (tap the eraser again to choose, also its size). It does not touch pictures.
 - **Select:** tap a thing, or draw a box around several; then move, resize, recolour, copy or delete.
 - **Pointer:** a **trail** that follows your movement and goes away by itself, a **dot**, or a **spotlight** that darkens the rest of the page. Press while you move and the trail stays about two seconds: underline or circle something, and nothing has to be rubbed out. Tap the pointer again to choose the kind and its colour.
@@ -1232,7 +1232,7 @@ Teaching Studio → **🖍 Blackboard** (the button at the top, or Create → Bl
 - **Pages:** ‹ and › turn the page, **＋** adds one, and the page number opens all pages, where you copy, move or delete them.
 - **Reset** clears this page or resets the whole board. Both can be taken back with **Undo**.
 - **Clock and timer** are in the tools; a running timer is shown on the board.
-- **More room:** press **H** to hide or show the tools and **F** for full screen on or off, or use the two buttons at the end of the zoom bar. While the tools are hidden, a small button at the lower right brings them back.
+- **More room:** press **H** to hide or show the tools and **F** for full screen on or off, or use the two buttons at the end of the zoom bar. While the tools are hidden, a small button at the lower right brings them back. **Auto-hide:** the button beside the three dots lets the tools go away by themselves when you write, or after four seconds. Move the pointer to the lower edge, tap the button at the lower right or press **H** to bring them back. FieldClass remembers your choice.
 
 **Write on your pictures and PDF files.** *＋ Write on a PDF or pictures* on the Blackboard page, or the picture button on the board, opens them as pages to write on: a figure, a photograph, a question paper or your lecture slides. You can also put a picture, one of the drawings without labels (cell, heart, flower…) or one of your own diagrams on the page and label it with the class. Paste with Ctrl+V or drop files on the board.
 
@@ -1242,7 +1242,7 @@ From version 1.85 FieldClass asks how to open a PDF:
 - **Page by page:** one page fills the screen, and the arrows turn the page.
 - **As pages of the board:** the pages come between the pages of your board. A PDF is never put inside another PDF.
 
-For the first two, each PDF gets its own **tab** at the top, beside the tab of the board. Change between them with a click; every tab stays where you left it. **＋ PDF** opens another file, and **Scroll** and **Page by page** at the right change the way you read. Closing a tab takes its pages and your writing on them off the board; **Undo** brings them back. You can also open only some pages, for example 1-5, 8. The first page appears at once, also with a long PDF, because a page is drawn only when you come to it. When you save, choose **Only this tab** or **Only the pages that I wrote on**.
+For the first two, each PDF gets its own **tab** at the top, beside the tab of the board. Change between them with a click; every tab stays where you left it. **＋ PDF** opens another file, and **Scroll** and **Page by page** at the right change the way you read. Closing a tab takes its pages and your writing on them off the board; **Undo** brings them back. Undo takes back your writing, but never a PDF or picture that you opened: that goes only when you close its tab or delete its page. You can also open only some pages, for example 1-5, 8. The first page appears at once, also with a long PDF, because a page is drawn only when you come to it. When you save, choose **Only this tab** or **Only the pages that I wrote on**.
 
 **Zoom.** The bar at the lower right shows the zoom. **−** and **＋** change it, and a click on the number shows the whole page again.
 

@@ -250,6 +250,8 @@ the groups, `cvProfile()` finds the intervals. `biology/1177-…` is one page pr
   `fcWsMergeAdded` (a page completed an old record) and `fcWsMergeData` (one dataset, different parts). `FC_SEEN` in `1175-two-windows.js`
   remembers what the other window changed until this page shows it again; `fcSeenCheck()` runs before every save and `openForm()` asks
   `fcSeenForm()`, which finds the record by `values.id`: pass the record, or a copy with its `id`, as `values`.
+- **Blackboard, undo (v1.96.1).** What is opened to write on is no step: `bdOpened()` puts its pages into every earlier step (`bdJoin`).
+  A text item may have `b`, the width of its box; `bdWrap()` breaks the lines. The browser must never scroll `.bdst`: see `bdScrolled()`.
 - **Never write by position after a wait.** Another window may have deleted a row. The dataset table checks with `fcCellMoved()`.
 - **Long lists.** Use `fcMax(list)`, `fcMin(list)` and `fcPush(to, list)` (`platform/engine/000b-lists.js`), not `Math.max(...list)` or `push(...list)`: a browser stops
   with an error above about 125,000 values. `check_source.mjs` refuses the old form.
