@@ -25,4 +25,6 @@ function fcDedupeExamples(root){(root||document).querySelectorAll('.card').forEa
  const own=bs.filter(b=>b.closest('.card')===card);if(own.length<2)return;const generic=own.filter(b=>/^bioUseExample\(/.test(b.getAttribute('data-onclick')||''));if(generic.length&&generic.length<own.length)generic.forEach(b=>b.remove())})}
 (function(){const mo=new MutationObserver(()=>fcDedupeExamples(document.getElementById('content')));const st=()=>{const c=document.getElementById('content');if(c){mo.observe(c,{childList:true,subtree:true});fcDedupeExamples(c)}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',st);else st()})();
 
+/* v1.96: the chapters in the order of the menu */
+{const o=Object.values(UG_AREAS).flatMap(a=>a[1]);UG.sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id))}
 bootStorage();

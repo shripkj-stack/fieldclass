@@ -108,6 +108,7 @@ src/js/statistics/engine/048-v1-36-which-test-should-i-use-guided-test-choice-wi
 src/js/statistics/engine/1212-guide-field-questions.js
 src/js/statistics/048-v1-36-which-test-should-i-use-guided-test-choice-with-da.js
 src/js/platform/engine/049-v1-37-user-guide-one-source-for-the-in-app-help-page-the.js
+src/js/platform/engine/1213-user-guide-look.js
 src/js/platform/049-v1-37-user-guide-one-source-for-the-in-app-help-page-the.js
 src/js/data/engine/050-v1-38-fieldclass-excel-writer-data-validation-dropdowns.js
 src/js/data/050-v1-38-fieldclass-excel-writer-data-validation-dropdowns.js

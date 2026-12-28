@@ -433,7 +433,7 @@ started it, and `fcRunStop(out)` ends only the jobs of that output (without a na
    and commit `tests/golden/examples.json`. The same applies to any intended change of a result.
 6. **Every fixed calculation bug gets a case** (reference, hard case or feature test) that fails before the fix.
 7. Add a feature test in `tests/features/` (see below) that would fail if the feature broke.
-8. Update the user guide (`UG` chapters in `src/js/platform/049-…` and `docs/USER_GUIDE.md`) and `CHANGELOG.md`.
+8. Update the user guide (`UG` chapters in `src/js/platform/049-…` and `docs/USER_GUIDE.md`) and `CHANGELOG.md`. The look of the guide is in `platform/engine/1213-user-guide-look.js`: `ugDocHTML()` builds the printed guide, and the pictures in `docs/images/` go into the PDF and the online guide only, not into the app.
 
 ## Checks before a pull request
 

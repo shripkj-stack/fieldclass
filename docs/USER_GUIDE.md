@@ -14,13 +14,13 @@
 4. [Home Dashboard](#4-home-dashboard) — Overview of your workspace, tasks and deadlines, and your profile.
 5. [Data Laboratory (Scientific Data Manager)](#5-data-laboratory-scientific-data-manager) — Design data sheets for your study, enter and check data, export documented Excel and CSV files.
 6. [Data Quality & Excel](#6-data-quality--excel) — Excel import/export, data dictionary, safe cleaning with undo, outliers and validation rules.
-7. [Statistics Lab](#7-statistics-lab) — Choosing a test, running it, reading and reporting the result.
-8. [Meta-Analysis Studio](#8-meta-analysis-studio) — Effect sizes, random-effects models, forest plots, bias and moderators.
-9. [Research Hub](#9-research-hub) — Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.
-10. [Teaching Studio](#10-teaching-studio) — Syllabus manager, lecture planner, study materials, presentations, diagrams and infographics, resource library, schedule, question bank, exam papers and student quizzes.
-11. [Biology Toolkit](#11-biology-toolkit) — Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.
-12. [Document Studio](#12-document-studio) — Private PDF tools that never upload your files.
-13. [Reproducibility, R scripts and citing](#13-reproducibility-r-scripts-and-citing) — R scripts that re-run each analysis, methods paragraphs, validation and citation.
+7. [Research Hub](#7-research-hub) — Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.
+8. [Statistics Lab](#8-statistics-lab) — Choosing a test, running it, reading and reporting the result.
+9. [Meta-Analysis Studio](#9-meta-analysis-studio) — Effect sizes, random-effects models, forest plots, bias and moderators.
+10. [Biology Toolkit](#10-biology-toolkit) — Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.
+11. [Reproducibility, R scripts and citing](#11-reproducibility-r-scripts-and-citing) — R scripts that re-run each analysis, methods paragraphs, validation and citation.
+12. [Teaching Studio](#12-teaching-studio) — Syllabus manager, lecture planner, study materials, presentations, diagrams and infographics, resource library, schedule, question bank, exam papers and student quizzes.
+13. [Document Studio](#13-document-studio) — Private PDF tools that never upload your files.
 14. [Limitations](#14-limitations) — What FieldClass cannot do for you, and what you should check yourself.
 15. [Troubleshooting & FAQ](#15-troubleshooting--faq) — Common problems and their solutions.
 
@@ -251,7 +251,6 @@ Download the file to the phone and open it from the Files app in Chrome. For a p
 
 The menu opens from the ☰ button at the top left, so the page has the whole width of the screen. When you press a Run button, the page moves to the result. Swipe a wide chart or table sideways to see all of it.
 
-
 ## 2. Video tutorials
 
 *Nineteen short narrated videos (2–5 minutes each) that show FieldClass step by step.* 
@@ -290,7 +289,6 @@ FieldClass works offline, so it cannot tell you that a new version is out. The [
 
 The videos are screen recordings of FieldClass with its example data (video 9 uses a demo course, question bank and simulated class results). The narration uses an AI-generated voice.
 
-
 ## 3. What FieldClass can do
 
 *Why use FieldClass, how it helps keep results honest, and every module and analysis on one page.* 
@@ -319,7 +317,7 @@ Correct arithmetic is only part of a trustworthy result. FieldClass also guards 
 |---|---|
 | A test that does not suit the data | The test guide checks normality, equal variances, outliers and expected counts, and recommends a test with its reasons. |
 | A wrong number from the software | Every method is validated against R, and each analysis carries its own R cross-check. |
-| A result that cannot be true | 46 plausibility checks flag results that are computed correctly but unlikely to be true: a length–weight exponent outside the usual range, an LC50 extrapolated beyond the tested doses, a survival estimate stuck at its boundary, or a pooled ratio on the wrong scale. |
+| A result that cannot be true | 57 plausibility checks flag results that are computed correctly but unlikely to be true: a length–weight exponent outside the usual range, an LC50 extrapolated beyond the tested doses, a survival estimate stuck at its boundary, or a pooled ratio on the wrong scale. |
 | A methods section that leaves things out | The methods text records the test, its options, the software and the references. |
 | A result computed on data that later changed | The Analysis history marks it “changed since”, and 📂 Data as used opens the data exactly as analysed. |
 | Many tests, one of them “significant” | When several tests have been run on the same dataset version, the result says how many and what that does to the chance of a false positive, and offers Holm or Benjamini–Hochberg adjusted p-values for the methods text. |
@@ -405,11 +403,11 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 | Privacy and safety | Runs offline from one file; data stay on your computer; Recently deleted (30 days) with Undo; backups with preview and merge, optional password-protected (AES-256) backups, a backup status indicator, recovery of an empty workspace from the newest backup, automatic safety copies and automatic backups to one or two folders (for example a second drive, USB stick or cloud-synced folder) | Getting started |
 | Convenience | Workspace search (Ctrl+K), Help with “Try it” examples, dark mode, collapsible sidebar, phone-friendly layout | Getting started |
 
-
-
 ## 4. Home Dashboard
 
 *Overview of your workspace, tasks and deadlines, and your profile.* 
+
+![The Home Dashboard with the sample workspace](screenshot.png)
 
 The page starts with the project you are working on: its five steps (question, data or evidence, analysis, result, report), what each holds and what to do next; **Open project** opens its workflow page. **What would you like to do?** leads to the test guide, the field methods and the teaching tools. Below are your own **Tasks** (**Add task**) and what is **Coming up**: manuscript and assignment deadlines in the next 14 days, classes and planned lectures in the next 7. **Recent work** takes you straight back to your datasets and analyses.
 
@@ -422,6 +420,8 @@ The profile is kept in this browser with the rest of your workspace and is inclu
 ## 5. Data Laboratory (Scientific Data Manager)
 
 *Design data sheets for your study, enter and check data, export documented Excel and CSV files.* 
+
+![The Data Laboratory with a dataset](images/data-laboratory.png)
 
 A **dataset** is a table: one row per observation unit (an individual, plot, visit, specimen) and one column per **variable**. Datasets are used by the Statistics Lab, Mixed models, Group charts, Meta-Analysis and the Biology Toolkit (look for *Load from a Data Laboratory dataset*). 
 
@@ -460,10 +460,11 @@ The Excel workbook contains a **README** (how to fill it in), the **data sheet**
 
 When the design is ready, **📈 Analyse this design** (step 4 of the designer) lists the analyses that fit it — for example LC50 analysis for a bioassay, a two-way ANOVA or count GLM for a factorial experiment, a mixed model when there are blocks or repeated measurements, survival analysis for development time — and opens the chosen one with your dataset filled in. **How many replicates do I need?** opens the power calculator with your number of treatment groups.
 
-
 ## 6. Data Quality & Excel
 
 *Excel import/export, data dictionary, safe cleaning with undo, outliers and validation rules.* 
+
+![Data Quality: a dataset is checked and cleaned](images/data-quality.png)
 
 - **📥 Import Excel workbook** — choose a `.xlsx` file and the sheet; it becomes a dataset.
 - **📤 Export dataset to Excel** — writes a formatted `.xlsx`.
@@ -482,10 +483,80 @@ When the design is ready, **📈 Analyse this design** (step 4 of the designer) 
 
 Every change can be reversed with **Undo**/**Redo** and is recorded in the **audit log**, which you can export to document data handling.
 
+## 7. Research Hub
 
-## 7. Statistics Lab
+*Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.* 
+
+![The Research Hub: references of a review with their status](images/research-hub.png)
+
+From version 1.70 the hub shows one section at a time: **Overview** (counts, projects and links to the workflow, PRISMA and review pages), **References**, **Screening**, **Evidence** and **Manuscripts**.
+
+- **Projects** — title, description, type and status; references can be assigned to a project. 
+- **Literature Library** — the references of the open review. **Import references** reads several files at once: RIS, BibTeX, CSV (Scopus, PubMed, Zotero or your own table), PubMed (.nbib), Web of Science (.ciw, .txt), EndNote (.enw) and CSL-JSON. A window first shows what was found in each file, which references are duplicates (same DOI, or same title and year) and what is missing; nothing is saved until you click **Import**. Volume, issue, pages, publisher and links are kept. Each reference shows its status (To screen, Maybe, Excluded, Full text to read, Included), and the list can be filtered by status, source and project. **Export as…** saves RIS, BibTeX, CSL-JSON or CSV. Long libraries are shown 100 references at a time, with page buttons above and below the list; searching and filtering always cover the whole library. CSV exports put an apostrophe before text that starts with =, +, - or @ (also after leading spaces), so a spreadsheet does not run it as a formula.
+- **Screening** — record a decision for each record and stage (title/abstract, full text): include, exclude (with a reason) or maybe. 
+- **⚡ Fast screening** — screens one record at a time on a full screen: title, authors, journal, DOI link, keywords and abstract, with one key per decision — **I** (or 1) include, **E** (or 2) exclude, **M** (or 3) maybe, **S** skip, **B** back (undo), **N** type a note, **Esc** close. Choose the stage and whether to see only records you have not screened yet. Words you list are highlighted in green (suggesting inclusion) or red (suggesting exclusion); “larva” also marks “larvae”. At full text, only records that passed title/abstract are shown, and **Exclude** asks for a reason (press its number or type one), as PRISMA 2020 requires. Every decision is saved at once, so you can stop at any time and continue later. With two-reviewer screening on, decisions are saved for the reviewer set for this computer, and the other reviewer’s decisions are not shown, so screening stays independent. 
+- **Two-reviewer screening** — **Set up two-reviewer screening** names the two reviewers. Each decision is then recorded for a reviewer, so both can screen the same records independently, on one computer or on two: each imports the same literature file, screens, and one reviewer **exports** their decisions for the other to **import** (references are matched by DOI, or by title and year). The panel lists the disagreements, each with a **Resolve** button for the consensus decision, and reports the agreement at each stage: percentage agreement, Cohen’s kappa with its 95% CI, PABAK and Gwet’s AC1 (kappa is low when nearly all records are excluded; PABAK and AC1 are less affected). The PRISMA diagram uses the consensus decision, or the decision both reviewers share; disagreements count as awaiting until resolved. The ⤓ R script repeats the agreement statistics with psych::cohen.kappa, and 📝 Methods text writes the screening paragraph. 
+- **Evidence extraction** — lists the included studies that still need a record, with your progress. **⚙ Fields** sets what is asked for each study: use a ready set (general, two groups with means and SD, studies on people, field survey) or make your own fields. **→ Meta-analysis** opens the effect-size calculator with the numbers of that study filled in; you check them and choose the effect measure. **⤓ CSV** saves the table.
+- **Manuscripts** — write the text, cite your references and get the reference list (see below); track stage, target journal and deadlines.
+- **PRISMA 2020 diagram** — built automatically from your library and screening decisions; numbers can be adjusted (databases, registers, duplicates, other methods) and the diagram checks that each box equals the previous box minus its exclusions. Export SVG or PNG (300 dpi), the counts as CSV, or a ready-written Results sentence.
+- **Review reproducibility** (Research Hub → *Review reproducibility*) documents a systematic review so that others can check and repeat it:
+  - **Searches** — the search of each database: date, interface, years covered, the full query exactly as run, limits and number of results (PRISMA-S). Every imported file is recorded with its name, format, date, reviewer, counts and SHA-256 checksum, and each reference keeps the file and record number it came from. Exact duplicates skipped at import are counted in the PRISMA diagram as identified records and duplicates removed.
+  - **Duplicates** — likely duplicates that exact matching misses (titles that differ in spelling, punctuation or accents, with the same year and first author, or the same DOI). **Keep this one** merges a group: the others go to Recently deleted, their screening decisions move to the kept record, and they count as duplicates removed. **Not duplicates** hides a group for good.
+  - **Screening & conflicts** — every screening decision and every change of decision is logged with the time and the reviewer. Conflicts between two reviewers are listed side by side and resolved with the final decision, who resolved it (discussion, a third reviewer or the review lead) and a rationale. The full history of any reference can be looked up.
+  - **Extraction versions** — each edit of an extraction record keeps the previous version with date and reviewer; versions can be compared and restored.
+  - **Risk of bias** — RoB 2 (randomised trials), ROBINS-I (non-randomised studies of interventions), SYRCLE (animal studies) and the CEE Critical Appraisal Tool (environmental studies): a judgement and its support for each domain, an overall judgement suggested by the tool’s rule, traffic-light and summary plots (SVG), a table (CSV) and an R script for the same plots with robvis.
+  - **Certainty (GRADE)** — rate each outcome high, moderate, low or very low over the five domains and the three reasons to rate up. **Rate the current meta-analysis** suggests ratings from I², the prediction interval, the confidence interval, Egger’s test and the risk-of-bias assessments, with the reason for each; you decide. The result is a Summary of findings table.
+  - **PRISMA audit trail** — every reference with its source, import file, duplicate status, decisions and the box of the PRISMA 2020 diagram it ends in.
+  - **Change log** — every change to references, screening decisions, extraction records, searches and assessments, with the time and the reviewer.
+  - **⤓ Reproducibility package** — one ZIP file with the original reference files, the library with provenance, search strategies, screening decisions and exclusion reasons, extracted data and its earlier versions, risk of bias and GRADE, effect sizes with their inputs, the meta-analysis as an R script with its data, the PRISMA counts, diagram and audit trail, software versions, the change log, a README and SHA-256 checksums. Its `review_project.json` can be merged into another FieldClass workspace (Settings & Backup → Restore → Merge).
+
+
+
+### From search to manuscript (from version 1.85)
+
+Each section starts with a **Next** line that says what to do now. The usual way is:
+
+1. **References:** import the files saved from Scopus, Web of Science, PubMed, Google Scholar, Zotero or EndNote.
+2. **Screening:** decide on title and abstract, then on the full text, with ⚡ Fast screening.
+3. **Evidence:** write down what each included study did and found.
+4. **Meta-analysis**, if the studies have numbers that can be combined.
+5. **Manuscripts:** insert the methods text, the PRISMA numbers and diagram and the table of studies with **＋ From the review**, and cite the references.
+
+To try it without your own files, open the **References** section when it is empty and click **Open the example review**. It opens as a separate review about shade and the growth of tree seedlings. All its references and numbers are invented; delete it with **Delete** beside its name.
+
+### More than one review (from version 1.85)
+
+The line **Review:** at the top of the Research Hub shows the open review. **＋ New review** starts another one. Each review keeps its own references, screening decisions, PRISMA diagram, evidence, risk of bias and effect sizes; projects, manuscripts and datasets are shared. **Move to another review** moves the references that the search and the filters show, with their decisions and evidence. A deleted review stays in Recently deleted for 30 days. If you mixed two reviews in an earlier version, filter by project or source and move one of them out.
+
+### Citations and the reference list (from version 1.85)
+
+In a manuscript, place the cursor in the text and click **＋ Cite**. Choose one or more references, in brackets or as part of the sentence. The text shows a short key such as `[@roy2018]`; add a page with `[@roy2018, p. 5]`. **👁 Preview** shows the finished text. Choose **APA (7th edition)**, **Harvard** or **Vancouver** at the top; the citations and the reference list change together, also in the Word and Markdown files. A key that is not among your references is reported. Journals change details of these styles, so check the list against the author guidelines before you submit.
+
+### 🧭 Project workflow (from version 1.68)
+
+**Research Hub → Project workflow** has one page for each study, in five steps: **Question** (aim, hypotheses, design, experimental unit, registered protocol, analysis plan), **Data or evidence**, **Analysis**, **Result** and **Report**. Each step shows what it holds, whether it is in place, and what to do next. It also says when something needs a look, for example an analysis run on data that have changed since.
+
+Link the datasets, and analyses of those datasets appear by themselves. With **Make active**, every analysis you run is added to the project. Mark the analyses that answer your question with ☆; they are listed under *Result*. A review project (tick the box in **Edit**) also shows the searches, screening, extraction and effect sizes of its review. Linked courses show their path from syllabus to question bank, papers, quizzes and quiz results.
+
+### 🔗 Manuscripts with linked results (from version 1.68)
+
+Under every analysis, **Add to manuscript** inserts the result into a manuscript as a sentence, a table or the figure shown with it. The inserted result stays linked to its analysis. The manuscript tells you when:
+
+- the analysis was run again and gave **different numbers**: see both and choose **Take the new numbers**, or **Keep these** if the later run was a different analysis (another variable, say);
+- the **dataset has changed** since the analysis;
+- the analysis was **deleted**, so its numbers can no longer be checked.
+
+Write the text parts on the same page, and save the manuscript as Word or Markdown. FieldClass asks first if a linked result needs a look. Figures are placed in the Word file; the Markdown file has them beside it as SVG. For analyses on data typed into a page, a new run is not compared with the old one, because FieldClass cannot tell whether it is the same analysis.
+
+### 📄 Quarto report (from version 1.68)
+
+**⤓ Quarto report** on the project page saves a folder with `report.qmd`, the data with their dictionary, the references and the figures. Rendered with [Quarto](https://quarto.org) and R, it repeats every analysis of the project in R, prints MATCH or DIFFERS for each value, and gives one HTML or Word report with the question, the data, the analyses, the methods and your manuscript text. An analysis whose inputs were too large to keep is listed without its script.
+
+## 8. Statistics Lab
 
 *Choosing a test, running it, reading and reporting the result.* 
+
+![One page for each test: data, options, result and report](images/statistics-lab.png)
 
 ### Practise with example data 
 
@@ -614,10 +685,11 @@ Checks built in: for ANCOVA the page tests whether the slopes differ between gro
 
 For yes/no data measured twice on the same individuals (before/after, or two methods on the same samples), open **Compare paired yes/no answers** in the Statistics Lab: enter the 2 × 2 table of first × second classification, or paste the two columns. With fewer than 25 individuals that changed, the exact (binomial) version is reported.
 
-
-## 8. Meta-Analysis Studio
+## 9. Meta-Analysis Studio
 
 *Effect sizes, random-effects models, forest plots, bias and moderators.* 
+
+![The Meta-Analysis Studio: forest plot](images/meta-analysis.png)
 
 From version 1.70 the studio shows one section at a time: **Studies**, **Model and forest plot**, **Publication bias**, **Moderators**, **Several effects per study** and **Reporting guidance**. The result starts with the pooled effect in one sentence, how much the studies differ, and where the effect of a new study may lie.
 
@@ -633,313 +705,11 @@ From version 1.70 the studio shows one section at a time: **Studies**, **Model a
 
 > Check that every effect points in the same direction (record it in *Effect direction note*), that effects are independent (one per study, or handle dependence), and report τ² and the prediction interval, not only the pooled mean. If several effect sizes share a study name, the results show a warning: the models here treat every effect as independent, so use the **Multilevel model** (or combine them within each study).
 
-
-
-## 9. Research Hub
-
-*Projects, literature library, screening, extraction, manuscripts and PRISMA 2020.* 
-
-From version 1.70 the hub shows one section at a time: **Overview** (counts, projects and links to the workflow, PRISMA and review pages), **References**, **Screening**, **Evidence** and **Manuscripts**.
-
-- **Projects** — title, description, type and status; references can be assigned to a project. 
-- **Literature Library** — the references of the open review. **Import references** reads several files at once: RIS, BibTeX, CSV (Scopus, PubMed, Zotero or your own table), PubMed (.nbib), Web of Science (.ciw, .txt), EndNote (.enw) and CSL-JSON. A window first shows what was found in each file, which references are duplicates (same DOI, or same title and year) and what is missing; nothing is saved until you click **Import**. Volume, issue, pages, publisher and links are kept. Each reference shows its status (To screen, Maybe, Excluded, Full text to read, Included), and the list can be filtered by status, source and project. **Export as…** saves RIS, BibTeX, CSL-JSON or CSV. Long libraries are shown 100 references at a time, with page buttons above and below the list; searching and filtering always cover the whole library. CSV exports put an apostrophe before text that starts with =, +, - or @ (also after leading spaces), so a spreadsheet does not run it as a formula.
-- **Screening** — record a decision for each record and stage (title/abstract, full text): include, exclude (with a reason) or maybe. 
-- **⚡ Fast screening** — screens one record at a time on a full screen: title, authors, journal, DOI link, keywords and abstract, with one key per decision — **I** (or 1) include, **E** (or 2) exclude, **M** (or 3) maybe, **S** skip, **B** back (undo), **N** type a note, **Esc** close. Choose the stage and whether to see only records you have not screened yet. Words you list are highlighted in green (suggesting inclusion) or red (suggesting exclusion); “larva” also marks “larvae”. At full text, only records that passed title/abstract are shown, and **Exclude** asks for a reason (press its number or type one), as PRISMA 2020 requires. Every decision is saved at once, so you can stop at any time and continue later. With two-reviewer screening on, decisions are saved for the reviewer set for this computer, and the other reviewer’s decisions are not shown, so screening stays independent. 
-- **Two-reviewer screening** — **Set up two-reviewer screening** names the two reviewers. Each decision is then recorded for a reviewer, so both can screen the same records independently, on one computer or on two: each imports the same literature file, screens, and one reviewer **exports** their decisions for the other to **import** (references are matched by DOI, or by title and year). The panel lists the disagreements, each with a **Resolve** button for the consensus decision, and reports the agreement at each stage: percentage agreement, Cohen’s kappa with its 95% CI, PABAK and Gwet’s AC1 (kappa is low when nearly all records are excluded; PABAK and AC1 are less affected). The PRISMA diagram uses the consensus decision, or the decision both reviewers share; disagreements count as awaiting until resolved. The ⤓ R script repeats the agreement statistics with psych::cohen.kappa, and 📝 Methods text writes the screening paragraph. 
-- **Evidence extraction** — lists the included studies that still need a record, with your progress. **⚙ Fields** sets what is asked for each study: use a ready set (general, two groups with means and SD, studies on people, field survey) or make your own fields. **→ Meta-analysis** opens the effect-size calculator with the numbers of that study filled in; you check them and choose the effect measure. **⤓ CSV** saves the table.
-- **Manuscripts** — write the text, cite your references and get the reference list (see below); track stage, target journal and deadlines.
-- **PRISMA 2020 diagram** — built automatically from your library and screening decisions; numbers can be adjusted (databases, registers, duplicates, other methods) and the diagram checks that each box equals the previous box minus its exclusions. Export SVG or PNG (300 dpi), the counts as CSV, or a ready-written Results sentence.
-- **Review reproducibility** (Research Hub → *Review reproducibility*) documents a systematic review so that others can check and repeat it:
-  - **Searches** — the search of each database: date, interface, years covered, the full query exactly as run, limits and number of results (PRISMA-S). Every imported file is recorded with its name, format, date, reviewer, counts and SHA-256 checksum, and each reference keeps the file and record number it came from. Exact duplicates skipped at import are counted in the PRISMA diagram as identified records and duplicates removed.
-  - **Duplicates** — likely duplicates that exact matching misses (titles that differ in spelling, punctuation or accents, with the same year and first author, or the same DOI). **Keep this one** merges a group: the others go to Recently deleted, their screening decisions move to the kept record, and they count as duplicates removed. **Not duplicates** hides a group for good.
-  - **Screening & conflicts** — every screening decision and every change of decision is logged with the time and the reviewer. Conflicts between two reviewers are listed side by side and resolved with the final decision, who resolved it (discussion, a third reviewer or the review lead) and a rationale. The full history of any reference can be looked up.
-  - **Extraction versions** — each edit of an extraction record keeps the previous version with date and reviewer; versions can be compared and restored.
-  - **Risk of bias** — RoB 2 (randomised trials), ROBINS-I (non-randomised studies of interventions), SYRCLE (animal studies) and the CEE Critical Appraisal Tool (environmental studies): a judgement and its support for each domain, an overall judgement suggested by the tool’s rule, traffic-light and summary plots (SVG), a table (CSV) and an R script for the same plots with robvis.
-  - **Certainty (GRADE)** — rate each outcome high, moderate, low or very low over the five domains and the three reasons to rate up. **Rate the current meta-analysis** suggests ratings from I², the prediction interval, the confidence interval, Egger’s test and the risk-of-bias assessments, with the reason for each; you decide. The result is a Summary of findings table.
-  - **PRISMA audit trail** — every reference with its source, import file, duplicate status, decisions and the box of the PRISMA 2020 diagram it ends in.
-  - **Change log** — every change to references, screening decisions, extraction records, searches and assessments, with the time and the reviewer.
-  - **⤓ Reproducibility package** — one ZIP file with the original reference files, the library with provenance, search strategies, screening decisions and exclusion reasons, extracted data and its earlier versions, risk of bias and GRADE, effect sizes with their inputs, the meta-analysis as an R script with its data, the PRISMA counts, diagram and audit trail, software versions, the change log, a README and SHA-256 checksums. Its `review_project.json` can be merged into another FieldClass workspace (Settings & Backup → Restore → Merge).
-
-
-
-### From search to manuscript (from version 1.85)
-
-Each section starts with a **Next** line that says what to do now. The usual way is:
-
-1. **References:** import the files saved from Scopus, Web of Science, PubMed, Google Scholar, Zotero or EndNote.
-2. **Screening:** decide on title and abstract, then on the full text, with ⚡ Fast screening.
-3. **Evidence:** write down what each included study did and found.
-4. **Meta-analysis**, if the studies have numbers that can be combined.
-5. **Manuscripts:** insert the methods text, the PRISMA numbers and diagram and the table of studies with **＋ From the review**, and cite the references.
-
-To try it without your own files, open the **References** section when it is empty and click **Open the example review**. It opens as a separate review about shade and the growth of tree seedlings. All its references and numbers are invented; delete it with **Delete** beside its name.
-
-### More than one review (from version 1.85)
-
-The line **Review:** at the top of the Research Hub shows the open review. **＋ New review** starts another one. Each review keeps its own references, screening decisions, PRISMA diagram, evidence, risk of bias and effect sizes; projects, manuscripts and datasets are shared. **Move to another review** moves the references that the search and the filters show, with their decisions and evidence. A deleted review stays in Recently deleted for 30 days. If you mixed two reviews in an earlier version, filter by project or source and move one of them out.
-
-### Citations and the reference list (from version 1.85)
-
-In a manuscript, place the cursor in the text and click **＋ Cite**. Choose one or more references, in brackets or as part of the sentence. The text shows a short key such as `[@roy2018]`; add a page with `[@roy2018, p. 5]`. **👁 Preview** shows the finished text. Choose **APA (7th edition)**, **Harvard** or **Vancouver** at the top; the citations and the reference list change together, also in the Word and Markdown files. A key that is not among your references is reported. Journals change details of these styles, so check the list against the author guidelines before you submit.
-
-### 🧭 Project workflow (from version 1.68)
-
-**Research Hub → Project workflow** has one page for each study, in five steps: **Question** (aim, hypotheses, design, experimental unit, registered protocol, analysis plan), **Data or evidence**, **Analysis**, **Result** and **Report**. Each step shows what it holds, whether it is in place, and what to do next. It also says when something needs a look, for example an analysis run on data that have changed since.
-
-Link the datasets, and analyses of those datasets appear by themselves. With **Make active**, every analysis you run is added to the project. Mark the analyses that answer your question with ☆; they are listed under *Result*. A review project (tick the box in **Edit**) also shows the searches, screening, extraction and effect sizes of its review. Linked courses show their path from syllabus to question bank, papers, quizzes and quiz results.
-
-### 🔗 Manuscripts with linked results (from version 1.68)
-
-Under every analysis, **Add to manuscript** inserts the result into a manuscript as a sentence, a table or the figure shown with it. The inserted result stays linked to its analysis. The manuscript tells you when:
-
-- the analysis was run again and gave **different numbers**: see both and choose **Take the new numbers**, or **Keep these** if the later run was a different analysis (another variable, say);
-- the **dataset has changed** since the analysis;
-- the analysis was **deleted**, so its numbers can no longer be checked.
-
-Write the text parts on the same page, and save the manuscript as Word or Markdown. FieldClass asks first if a linked result needs a look. Figures are placed in the Word file; the Markdown file has them beside it as SVG. For analyses on data typed into a page, a new run is not compared with the old one, because FieldClass cannot tell whether it is the same analysis.
-
-### 📄 Quarto report (from version 1.68)
-
-**⤓ Quarto report** on the project page saves a folder with `report.qmd`, the data with their dictionary, the references and the figures. Rendered with [Quarto](https://quarto.org) and R, it repeats every analysis of the project in R, prints MATCH or DIFFERS for each value, and gives one HTML or Word report with the question, the data, the analyses, the methods and your manuscript text. An analysis whose inputs were too large to keep is listed without its script.
-
-## 10. Teaching Studio
-
-*Syllabus manager, lecture planner, study materials, presentations, diagrams and infographics, resource library, schedule, question bank, exam papers and student quizzes.* 
-
-The Teaching Studio has four sections: **Overview** (next classes, deadlines, syllabus progress and the question bank at a glance), **Plan** (Syllabus, Lecture planner, Schedule & assignments), **Create** (Study materials, Presentations, Diagrams & infographics, Blackboard, Resource library) and **Assess** (Question bank, Question coverage, Exam builder, Saved papers, Student quizzes). Each section remembers the page you last opened in it.
-
-### Syllabus manager
-
-The syllabus is kept as **Programme → Semester → Course → Unit → Topic → Subtopic**.
-
-- **＋ Programme** — for example *B.Sc. (Hons) Zoology*: level, number of semesters, department, scheme (CBCS, NEP) and, optionally, the programme outcomes (PO1, PO2, …).
-- **＋ Course** — title, code, programme, semester number, type (theory, practical…) and credits. Courses are listed under their programme, semester by semester, each with a bar showing how much of it has been taught.
-- Open a course with ▸. **Units & topics** lists every unit with its topics and subtopics; tick a topic or a subtopic when it has been taught (or let the Lecture planner tick it). ↑ ↓ change the order within a unit, **Rename** renames a unit. Each topic shows its lectures, resources and questions.
-- **Outcomes** — the course outcomes (CO1, CO2, …, with Bloom’s level), a grid to tick which topics serve which outcome, and the **CO–PO mapping** (3 = strong, 2 = moderate, 1 = slight). The table shows how much of each outcome has been taught; **⤓ Mapping (CSV)** exports the grids, for example for an OBE or accreditation file.
-- **Versions** — **💾 Save current syllabus as a version** keeps a copy of the units, topics, subtopics and outcomes, for example for each academic session or regulation. **Compare** lists what was added, removed or changed since; **Go back to this** restores it (the current syllabus is saved first, and topics with the same title keep their lectures, resources and ticks); **Word** exports that version.
-
-#### Importing a syllabus
-
-**⤓ Import syllabus** reads a **PDF**, **Word (.docx)**, **Excel**, CSV or text file on your computer — nothing is uploaded — or pasted text. FieldClass turns it into an outline that you can correct before importing: a line starting with `#` is a unit, every other line a topic, lines starting with `-` are subtopics; hours go in brackets, `(4 h)`, and outcome codes in square brackets, `[CO1, CO2]`. The preview updates as you type. If the file is messy, **🤖 Copy a prompt for an AI chat** copies the text with instructions for any AI chat (ChatGPT, Gemini, Claude…); paste its reply with **📥 Paste the AI’s outline**. FieldClass itself never connects to an AI or the internet. Import into an existing course (topics already there are skipped, new subtopics added) or replace its syllabus (the old one is saved as a version first), or create a new course. Scanned PDFs have no text: run OCR on them in Document Studio first.
-
-### Lecture planner
-
-- Choose a course. **⚡ Plan automatically** spreads the topics over lectures in syllabus order: each topic gets as many lectures as its hours need (at least one). Give the first date, the days you teach, the length of a lecture, lectures per day and the holidays to skip; optionally the total number of lectures. It can plan only the topics without a lecture, or re-plan everything not yet taught.
-- Each lecture records its number, date and time, duration, topics, **teaching objectives**, **expected learning outcomes** and the course outcomes served, **teaching methodology**, **teaching aids**, activities or homework, status (planned, taught, postponed, cancelled) and remarks.
-- Set the status in the table. When every lecture on a topic is **Taught**, the topic and its subtopics are ticked in the syllabus; if a lecture goes back to planned, the tick is removed again.
-- The cards at the top show lectures and contact hours taught, the share of the syllabus taught and the **pace** — on schedule, or ahead or behind by how many lectures, with the expected end date. Dated lectures also appear in *Schedule & assignments* and on the Overview.
-- **Plan** opens the **lesson plan** of one lecture (with up to three questions from the question bank on its topics) to print or save as Word. **⤓ Teaching plan (Word)**, **🖨️ Print / PDF** and **CSV** export all lectures.
-- **📊 Progress report** — lectures and hours taught, pace, syllabus and subtopics taught, progress by unit, each course outcome, the topics still to teach and postponed lectures, with a chart of lectures planned and taught over time. Print, save as PDF or Word, or export as CSV.
-- **🤖 Draft objectives with AI** copies a prompt listing the lectures; paste the AI chat’s reply to fill in objectives, outcomes, method and aids, then check them.
-
-### Study materials
-
-**＋ New study material** writes topic-wise notes in four steps: choose the course and topics (their subtopics and linked course outcomes are included); choose the **academic depth**; tick what to include; then write it.
-
-| Level | Content style |
-| --- | --- |
-| School | Basic explanations — simple language, everyday examples, every term explained |
-| Undergraduate | Conceptual and examination-oriented — definitions, mechanisms step by step, diagrams to draw, points examiners expect |
-| Postgraduate | Advanced theoretical explanations — mechanisms in depth, models, experimental evidence, debates |
-| Research scholar | Critical, methodological and research-oriented — methods and their limits, conflicting evidence, open questions and research gaps |
-
-What to include: notes and explanations, a concise exam-oriented summary, a detailed research-level discussion, key definitions, comparison tables, examples from biology, short-answer questions with answers, long-answer questions with outlines, and references. Choose the length and add your own instructions. References can be picked from your **literature library**; the prompt then tells the AI to cite only those.
-
-- **🤖 With an AI chat** — **Copy the prompt**, paste it into any AI chat (ChatGPT, Gemini, Claude…), paste the whole reply back and click **Create study material**. FieldClass never connects to an AI itself. Check every fact and reference: AI chats can be wrong and can invent references.
-- **📝 Draft from the syllabus (no AI)** — an outline to write in: an introduction, a section for each subtopic, key terms, questions with answers from your question bank on these topics, and the chosen references.
-
-The editor shows the text on the left and a live preview on the right. Formatting buttons add bold, italic, headings, bullets, numbered points, sub- and superscripts (CO~2~, 10^3^), tables and question–answer pairs; **＋ Questions from the bank** and **＋ References from the library** add those at the end. Export to **Word** or **PDF**, or **🖥️ Make slides**. Study materials appear in the resource library under their topics, and each topic in the syllabus has **📝 Notes** and **🖥️ Slides** links.
-
-### Presentations
-
-**📥 Import slides** brings in the lectures you already have (see below). **＋ New presentation** makes one: **from a study material** (each section becomes slides, tables stay tables, questions become discussion slides — no AI needed), **from the syllabus** (title, objectives from the course outcomes, a slide per subtopic to fill in, questions from your bank), **with an AI chat** (copy the prompt, paste the reply: bullets, flowcharts, tables and discussion questions are recognised), **blank**, or **from a file**.
-
-- Slide layouts: title, section divider, bullet points (two levels), two columns or comparison, table, **diagram**, picture with caption, discussion question, **question with hidden answer**, **several pictures** (up to 6, with captions), **big number**, **quotation**, **timeline**, **equation** (with buttons for symbols), **references** (from your library), and **free slide**, on which you place things yourself. Diagrams are drawn from a few lines of text: a **flowchart** (steps in order, or "A -> B -> C"), a **cycle** (e.g. a life cycle), a **hierarchy** (indented lines, e.g. a classification) or a **comparison** (A vs B).
-- Pictures: add your own photographs or drawings (or pictures you may reuse, with credit in the caption) to picture or bullet slides. They are kept in the browser and included in backup files.
-- **🎨 Design** chooses the look (see below). Speaker notes, duplicate and delete slides; the preview updates as you type.
-- **Order:** drag a slide in the list, or press Alt + ↑ or ↓ on it.
-- **↩ Undo** and **↪ Redo** (Ctrl+Z, Ctrl+Y) go back up to 60 changes while the presentation is open.
-- **⤓ PowerPoint** saves a .pptx file in which every text box, shape, arrow, table and picture is a normal PowerPoint object you can edit, with the speaker notes. **🖨️ PDF** prints one slide per page. In both, a slide with a hidden answer comes twice: first without the answer, then with it. **🖨 Handouts** prints several slides on a page (see below).
-
-#### Design (from version 1.80)
-
-**🎨 Design** has 13 themes, light and dark, and **Your own colours**: choose the colour of the page, a main and a second colour, and a decoration (a line at the top or left, a coloured title, a short line under the title, or a frame). The colour of the text is chosen for you, so that it can be read. You can also change the font.
-
-**Name and logo of your college** puts both on the slides. Add the logo once; it is kept with your profile and used in every presentation where you switch it on. Free and imported slides keep their own colours; the logo can be shown on them too.
-
-#### Questions, charts and diagrams on slides
-
-- **Question with hidden answer:** write the question, an empty line, one option per line with `*` before the right one, an empty line, and `Answer:` with a short explanation. **＋ From the question bank** makes one slide for each question you choose, with its picture. While you present, the answer appears with the next click. In presenter view the answer stands in your notes.
-- **Chart to slide** is under the result of an analysis that has a chart, under the charts of Data Visualisation and Group comparison chart, and in the small ⤓ menu of every other chart. The slide can show the numbers beside the chart. A chart under an analysis stays linked to it: if you run the analysis again and the numbers differ, the slide says so while you edit it.
-- **🖼 Use a diagram** puts a drawing from Diagrams & infographics on the slide. If you change the drawing later, the slide offers **Take the current drawing**.
-
-#### Import slides (from version 1.79)
-
-**📥 Import slides** reads a file on your computer; nothing is uploaded. FieldClass shows all slides first: choose the ones you want, and read the note on what was left out.
-
-| File | What you get |
-|---|---|
-| PowerPoint (.pptx) | Every text, picture, shape, table and chart at its place, with speaker notes. Google Slides: **File → Download → PowerPoint** first. |
-| PDF | Each page as a picture. You can draw on it while presenting. |
-| Word (.docx) or text | Headings become slides, lists become points, tables stay tables, and longer text goes to the speaker notes. |
-
-- **Keep the look** leaves everything where it was. **Text only, in a FieldClass theme** takes the title, points, tables and the largest picture; this suits slides with much text.
-- **What changes:** animations, videos and sounds are left out. Charts are redrawn from their numbers, SmartArt becomes ordinary shapes, and equations become plain text. Pictures are made as small as the slide needs, so a large file takes little space. A font that is not on your computer is replaced by a similar one.
-- Old .ppt files and files with a password must first be saved as .pptx without a password.
-- In an open presentation, **📥 From a file** and **From another presentation** add slides after the open one.
-
-#### Free slides
-
-Imported slides, and slides with the layout **Free slide**, can be changed on the slide itself. Click a text or a picture to select it. Drag it to move it, drag its corner to resize it, or use the arrow keys. Red lines show when its edges or its middle are level with the slide or with another thing; hold Alt to switch this off. Below the slide you change the text, size, colour and alignment, turn the thing, or add a text box, a picture, a diagram or one of 20 shapes. **Hidden until the last click** keeps something back while you present, such as an answer. In a text, the lines you do not change keep their colours and fonts. **✥ Move things on this slide** turns any other slide into a free slide, with everything at its place.
-
-#### Present
-
-- **▶ Present** shows the slides full screen on this screen.
-- **🖥 Presenter view** is for a computer with a projector. Your screen shows the slide, the next slide, your notes, the clock and a timer (type the planned minutes to see the time left). A second window shows only the slide: move it to the projector and click its yellow button for full screen. If it does not open, allow pop-up windows for FieldClass in your browser.
-- **Show points one by one** (under the slide) hides the points, or the rows of a table, until you go on. **Hide while presenting** skips a slide.
-- **Pointer:** a trail that goes away by itself, a dot, or a spotlight, in four colours. Click the pointer button to choose. Press while you move and the trail stays about two seconds.
-- **Zoom:** click the magnifying glass and draw a box round the part that the class must see, or use **+** and **−**. Drag the slide to move it, and press **0** for the whole slide. On a touch screen use two fingers. The projector window shows the same part. The next slide is shown whole again.
-- **Pen:** hold it still at the end of a line or a circle and it becomes straight or round. The eraser takes whole lines. The drawings are not saved when you end; for writing that you want to keep, use the blackboard, where you can also open your slides as PDF.
-
-| Key | What it does |
-|---|---|
-| → Space, ← | Next, back |
-| Number and Enter; G | Go to that slide; show all slides |
-| P, M, E, L | Pen, highlighter, eraser, pointer |
-| + − 0, A | Larger, smaller, whole slide; enlarge a part |
-| H, F | Hide or show the tools; full screen on or off (in the full-screen show) |
-| ? | A list of all keys |
-| Z, C | Remove the last line, clear the drawing |
-| W, B | White page to write on, black screen |
-| N | Speaker notes (in the full-screen show) |
-| Esc | Puts the pen away, shows the whole slide, then ends |
-
-Drawings last until you end the show; they are not saved on the slides.
-
-#### Handouts
-
-**🖨 Handouts** prints on A4 paper: **3 slides on a page** with lines for notes beside them, **2 slides** with lines below, **6 slides**, or **your own notes** (one slide on a page with your speaker notes). You can choose a white background to save ink, a place for the name of the student, and whether the answers of questions are shown. In the print window choose **Save as PDF** to send the handout.
-
-### Diagrams and infographics
-
-Teaching Studio → Create → **🖼 Diagrams & infographics** draws teaching graphics on a page that you can change freely. **＋ New diagram or infographic** opens a gallery of 22 templates. Each is filled with a worked example that you replace with your own words.
-
-#### Biology templates
-
-| Template | What you write | What FieldClass works out |
-|---|---|---|
-| **Drawing to label** | Choose animal cell, plant cell, bacterial cell, nerve cell, leaf, flower, heart or eye | The labels at their places; also with numbers or empty lines for a test, and in black lines for photocopies |
-| **Food web or food chain** | `Grass -> Rabbit, Grasshopper` | The rows, with producers at the bottom |
-| **Ecological pyramid** | `Producers \| 20000` from the bottom | The share that passes to the next level; steps, triangle or widths to scale |
-| **Pedigree** | One line per person (`II-3 female carrier`), one per family (`I-1 x I-2 = II-1, II-2`) | The places and symbols; a double line if the partners are related |
-| **Punnett square** | The parents: `Aa`, `AaBb`, `X^A X^a` and `X^A Y`, or `I^A i` | Offspring and ratios of phenotypes and genotypes |
-| **Phylogenetic tree** | Newick text from MEGA, IQ-TREE and others, or indented names | Cladogram, or branch lengths to scale with a scale bar; support values |
-| **Pathway** | `Glucose -> Glucose 6-phosphate : Hexokinase`, and `ATP -\| Phosphofructokinase` for inhibition | The arrangement with branches |
-| **Identification key** | `1a Leaves like needles -> 2` | The branching chart; missing or repeated numbers are reported |
-| **Layout of a field experiment** | Treatments and the number of blocks | The draw by lot: randomised blocks, completely randomised, or Latin square. The same draw number gives the same plan. |
-
-Also for biology: **cycle**, **labelled illustration** (your own photograph), **experimental procedure** and **practical class infographic**.
-
-#### General templates
-
-**Process**, **flowchart** with yes/no decisions, **comparison** (table or chart), **concept map or classification**, **Venn diagram** for two or three groups, **timeline** (even or to scale), **graphical abstract**, **poster** (A3) and **blank canvas**. Most templates have **Copy a prompt for this topic** for an AI chat: paste the reply back and the fields are filled in. FieldClass itself never connects to an AI. Check what an AI wrote.
-
-The drawings are schematic and not to scale.
-
-#### The editor
-
-- **Tools on the left:** boxes (12 shapes), text, arrows, labels with leader lines, 172 icons in groups with a search box, drawings to label, pictures, number badges, tables, charts and scale bars. Click two boxes with the arrow tool to connect them; the arrow follows when a box moves.
-- **Move and resize:** drag things; use the handles to resize. When several things are selected, the blue handle at the lower right resizes them together, with their text.
-- **⛓ Group** (Ctrl+G) keeps things together; double-click selects one part of a group. **🔒 Lock** protects a thing from being moved or deleted; select it in the list of layers to unlock it.
-- **Pictures:** choose **Crop** and move the four sliders. Under **Scale bar** write how wide the whole picture is in reality; the bar gets the right length and keeps it when you resize or crop the picture.
-- **The whole page** (when nothing is selected): show the labels as names, numbers or lines to fill in, with the answers listed beside it; use the colours of a slide theme; and set the steps.
-- **Keys:** Delete, arrow keys (Shift ×10), Ctrl+Z / Ctrl+Y, Ctrl+D duplicates, Ctrl+C / Ctrl+V.
-
-#### Step by step on a slide
-
-Choose **One after another** to let the parts appear in their order: a pedigree by generation, a Punnett square by cell, a process by step. Or select a part and set **Appears at step**. **🖥 Put on a slide** takes the steps along: each click shows the next part. The diagram can also take the colours of the presentation. In PowerPoint and PDF the complete diagram is shown.
-
-#### Save and open
-
-**PNG at 300 dpi** (for print, Word or a slide), **PDF** at the page size, and **SVG**. An SVG saved by FieldClass can be opened again with **📂 Open an SVG file** and changed in every part, so you can send a diagram to a colleague. An SVG from another program opens as one picture that you can crop and label. Page sizes: slide (16 : 9), A4 portrait or landscape, A3 poster and square.
-
-Diagrams are listed in the resource library as *Infographic* under their course and topics, each syllabus topic links to them, pictures used in them are included in backups, and *Export teaching data* includes them.
-
-### Blackboard
-
-Teaching Studio → **🖍 Blackboard** (the button at the top, or Create → Blackboard) opens a board over the whole screen. It is made for a classroom touch screen, a pen tablet and online classes, and works with a mouse too. Everything is saved while you write. Close the board with **✕** and open it again next week.
-
-- **Write:** pen, highlighter, eight chalk colours and any other colour, four thicknesses. A pen that measures pressure gives thicker and thinner lines. When you use a pen, your hand on the screen does not write; *More → Fingers write too* changes this.
-- **Graph lines:** a new board has the lines of graph paper. Under the board button you can choose lines, squares, dots, axes or a plain board, and the colour: green, black, blue, whiteboard or cream. The chalk colours change with the board, so your writing stays readable.
-- **Shapes:** line, arrow, double arrow, rectangle, circle, triangle, axes of a graph and table; filled or dashed. **Snap to the lines** makes corners meet the graph paper. Hold Shift for level lines, squares and circles.
-- **Text:** tap and type. `H~2~O` gives H₂O and `x^2^` gives x². Tap the text again with the text tool to change it.
-- **Eraser:** rubs out like a duster, or takes whole lines (tap the eraser again to choose, also its size). It does not touch pictures.
-- **Select:** tap a thing, or draw a box around several; then move, resize, recolour, copy or delete.
-- **Pointer:** a **trail** that follows your movement and goes away by itself, a **dot**, or a **spotlight** that darkens the rest of the page. Press while you move and the trail stays about two seconds: underline or circle something, and nothing has to be rubbed out. Tap the pointer again to choose the kind and its colour.
-- **Curtain** (*More → Curtain*): pull it down to show the page little by little.
-- **Neat lines:** hold the pen still for a moment at the end of a line or a circle, and it becomes straight or round. Letters are not changed. You can switch this off under *More*.
-- **Pages:** ‹ and › turn the page, **＋** adds one, and the page number opens all pages, where you copy, move or delete them.
-- **Reset** clears this page or resets the whole board. Both can be taken back with **Undo**.
-- **Clock and timer** are in the tools; a running timer is shown on the board.
-- **More room:** press **H** to hide or show the tools and **F** for full screen on or off, or use the two buttons at the end of the zoom bar. While the tools are hidden, a small button at the lower right brings them back.
-
-**Write on your pictures and PDF files.** *＋ Write on a PDF or pictures* on the Blackboard page, or the picture button on the board, opens them as pages to write on: a figure, a photograph, a question paper or your lecture slides. You can also put a picture, one of the drawings without labels (cell, heart, flower…) or one of your own diagrams on the page and label it with the class. Paste with Ctrl+V or drop files on the board.
-
-From version 1.85 FieldClass asks how to open a PDF:
-
-- **Whole PDF, to scroll:** all pages under each other, as in a PDF reader. Scroll with the mouse wheel, two fingers or the bar at the right, and write anywhere.
-- **Page by page:** one page fills the screen, and the arrows turn the page.
-- **As pages of the board:** the pages come between the pages of your board. A PDF is never put inside another PDF.
-
-For the first two, each PDF gets its own **tab** at the top, beside the tab of the board. Change between them with a click; every tab stays where you left it. **＋ PDF** opens another file, and **Scroll** and **Page by page** at the right change the way you read. Closing a tab takes its pages and your writing on them off the board; **Undo** brings them back. You can also open only some pages, for example 1-5, 8. The first page appears at once, also with a long PDF, because a page is drawn only when you come to it. When you save, choose **Only this tab** or **Only the pages that I wrote on**.
-
-**Zoom.** The bar at the lower right shows the zoom. **−** and **＋** change it, and a click on the number shows the whole page again.
-
-- **Enlarge a part:** tap the magnifying glass and draw a box round the part that the class must see.
-- **Page as wide as the screen:** for a PDF or picture in portrait form. The next pages open the same way, and Page Down goes through the page and then to the next one.
-- **Move the page:** tap the four arrows and drag, or hold the space bar while you drag.
-- **On a touch screen** use two fingers. **With a mouse** turn the wheel; when the page is enlarged, the wheel moves it, and Ctrl + wheel zooms.
-
-Zooming changes only what you see. The PDF always holds the whole page.
-
-**Save as PDF.** The **PDF** button saves all pages or only this one; on white paper with dark lines to save ink, and with or without the graph lines. A page with your picture or PDF keeps the size of the original. *More → Save this page as a picture* gives a PNG file.
-
-**A folder on this computer.** *📁 Also save boards in a folder on this computer…* (Chrome and Edge on a computer) lets you choose a folder. Each board that you changed is then saved there as PDF when you close it. Your original files are never changed. The board itself, with everything still changeable, is kept in this browser and in your full backups; *Export teaching data* does not hold boards.
-
-**Online classes.** *More → Window to share in an online class* opens a second window with the board only. Share that window in Google Meet, Zoom or Teams: your students see the writing, and your tools stay out of sight.
-
-Keys: P pen, M highlighter, E eraser, S shapes, T text, V select, L pointer, Z or A enlarge a part, space bar + drag to move, 1–8 colours, N new page, arrows to turn the page, G all pages, H hide or show the tools, F full screen, + − 0 zoom, Ctrl+Z undo, Ctrl+Y redo, **?** a list of all keys.
-
-### Resource library
-
-Study materials, presentations, infographics, question papers, videos, websites, practical manuals, reference documents and worksheets — **each linked to its course and to one or more topics** (or to the whole course). A resource can be a **web link**, a **file attached** to FieldClass (up to 10 MB; kept in this browser and included in backup files), or the **location** of a file on your computer or a drive. PDFs, pictures, plain text, audio and video open in a new tab; web pages (HTML), SVG and XML files are always downloaded instead, because they can contain code that would otherwise run inside FieldClass. Search by title, topic, notes or tags; filter by course, topic and type; view by course and topic or as one list. Saved exam papers and student quizzes appear automatically as question papers. Each topic in the syllabus links to its resources.
-
-**Attached files and backups.** *Download backup* includes attached files. Automatic folder backups write them once to a separate file, `fieldclass_attachments_….json` (one for each computer), in the backup folder; restore that file (Settings & Backup → Restore) to bring the attachments back on another computer.
-
-### Schedule & assignments
-
-Classes and deadlines; upcoming ones also appear on the Home Dashboard. Planned lectures with a date are listed too. Export as CSV.
-
-### Question bank
-
-Add questions — MCQ, true/false, fill in the blank, short answer, long answer, diagram, practical and case-based — with course, topic, marks, difficulty (easy, moderate, difficult), Bloom’s level and an answer or key. Filter by course, topic (drop-down) or type. Import many at once with the **CSV template**, or exchange questions with colleagues as a FieldClass question file.
-
-**🤖 Create questions with AI** builds a prompt from the course’s syllabus topics and their content, which you copy into an AI assistant of your choice; paste its reply (JSON) back with **📥 Import JSON**. Imported questions are selected for review — check every question before using it. The **usage report** shows when and where each question was used.
-
-### Exam papers
-
-1. **Paper details** — title, course, institution, time, full marks, instructions and language: English, Bengali or bilingual.
-2. **Blueprint** — one row per section (question type, number of questions, marks each, difficulty, words the topic should contain). **🎲 Generate paper from blueprint** draws matching questions from the bank. A new blueprint starts from the question types and marks already in your bank, so it can be generated straight away.
-3. **Draft** — swap, reorder or shuffle questions.
-4. **Output** — save to *Saved papers*, print or save as PDF (question paper and answer key separately), or export to Word or text.
-
-### Student quizzes
-
-In the question bank select MCQ or true/false questions and click **📱 Student quiz**. The quiz is one HTML file that works offline on students’ phones; share it by any messenger. Students’ results come back as small files or codes that you import in **Student quizzes** to see scores and averages.
-
-## 11. Biology Toolkit
+## 10. Biology Toolkit
 
 *Diversity, rarefaction and extrapolation, community analysis, populations, field and lab methods.* 
+
+![The Biology Toolkit](images/biology-toolkit.png)
 
 Most tools accept pasted data (**Use example data** fills in an example and shows the format) or **Load from a Data Laboratory dataset**, and give an R script and methods text. **⤓ Example data (Excel)** downloads all the examples as one workbook, with the results you should get (see the Statistics Lab chapter).              
 
@@ -1205,43 +975,11 @@ After fitting survival models (Cormack–Jolly–Seber), the **Goodness of fit (
 
 The **Open population: size and arrivals** card in Mark–recapture uses the same capture histories (one per animal, optional group) to estimate the **superpopulation N** — all animals present at some time during the study, caught or not — together with the number present at each occasion, N(t), and the number arriving (births and immigrants) between occasions (Schwarz & Arnason 1996). Models with constant or time-varying survival φ and capture probability p, and time-varying entry pent, are compared by AICc; each group (such as sex) is analysed separately. Typical uses: amphibians at a breeding pond, butterflies or dragonflies over a flight season, turtles on a nesting beach, bats at a roost. Click **Use the histories from the survival box** to analyse the same animals. Try the common toad example.
 
-
-## 12. Document Studio
-
-*Private PDF tools that never upload your files.* 
-
-Merge PDFs (and images as pages), organise pages (reorder, rotate, delete), split or extract pages, images → PDF (e.g. photographed field sheets), PDF → images, compress, make handouts and booklets, add watermarks and page numbers, inspect and remove metadata, and extract text. The PDF engines are built into the app; files are held in memory only and nothing is uploaded. The original file is never changed; every tool saves a new copy. Merge, organise and split keep the bookmarks, links and fillable fields that belong to the pages you use, and tell you what could not be kept. A PDF that is protected against changes can be turned into images, read, blacked out, or compressed with the strong method. For the other tools, first take off the password under **Password**. 
-
-**👁 Preview first** shows the result page by page before anything is saved. After saving, **Go on with this new file** takes the result straight into another tool, or opens it on the blackboard. No PDF at hand? **Try it with a practice PDF** makes an invented lesson of 8 slides.
-
-**🗜 Compress** has three methods. **Smaller pictures** makes only the pictures smaller: the text stays text and can still be searched. It suits slides and reports with photos. **Clean-up only** changes nothing in the look and saves little. **Strong** turns every page into a picture; it suits scans, but the text can no longer be searched.
-
-**🖨 Handouts & booklet** puts 2, 4, 6 or 9 pages or slides on one sheet of paper, or 1 to 3 with lines for notes, with a heading in any language. To print PowerPoint slides this way, save them as a PDF first. **Booklet** puts the pages in the right order for folding: print on both sides, choose “flip on short edge”, and fold the pile in the middle.
-
-**🔲 Black out text (from version 1.95)** takes names, roll numbers, addresses, signatures or faces out of a copy.
-
-1. Write the words, one on each line, and press **Find and cover**. **Cover e-mail addresses** and **Cover long numbers** look for these by themselves.
-2. Go through **every page**. Draw a box over anything else: words inside pictures, handwriting and scans are found only with OCR, and not always. **Same box on all pages** helps with a name in the header.
-3. Press **Black out and save copy**, open the new file and look at it once more.
-
-A page with a black box becomes a picture that was painted black before it was stored, so nothing is left under the box. The other pages stay text, but only what is shown on them is copied. Author, title, bookmarks, comments, attached files, scripts and form fields are left out. The finished file is opened again and searched before you get it, and you are told when a covered word still stands on another page. To make the pages searchable again, use **Read scanned pages (OCR)** on the new file.
-
-**Screenshots and photos.** **Black out text** also opens PNG, JPG and WebP pictures, for example a WhatsApp chat or a mark list. Paste a screenshot with **Ctrl+V**, or choose several at once. The result is a picture of the same size, or one PDF; the place, the camera and other hidden data of a photo are left out. When OCR has been set up once (**Read scanned pages (OCR)**), **Find and cover** reads the words in pictures and scans by itself, also when one letter was misread. OCR still misses some words, so check every line. Profile photos and faces must be covered by hand.
-
-**What it cannot do for you.** It does not know who can be recognised from the rest of the text, such as “the only woman in the class of 1998”. The length of a box can give away a short word. A black box drawn in a word processor or with a highlighter in a PDF reader only covers the text, and it can be copied from under it: use this tool instead. Send the new file, not the original.
-
-**🔒 Password (from version 1.95)** saves a copy that is encrypted with AES-256 and opens only with the password. **A forgotten password cannot be recovered by anyone**, so keep the original, and send the password separately from the file. You can also ask reader programs not to allow printing, copying or changes. This is only a request that some programs ignore. For a file that already has a password, the same tool saves a copy without it, when you know the password. After that, all tools can use the file.
-
-**Can screenshots of a PDF be stopped?** No. The PDF standard has a request against printing and copying, but none against screenshots, and a phone can always photograph the screen. Black out what the reader must not see. To find out where a copy came from, open **What about screenshots?** in the tool **Password** and write the reader’s name on every page, one copy for each reader.
-
-**🛡 Metadata & privacy** shows what a PDF carries besides its pages: author, software and dates, attached files, scripts, form data and comments. Tick what you want to remove and save a cleaned copy; from version 1.85.1 the finished copy is searched before you get it. Copies that were cleaned with an earlier version can still store removed attachments and comments: clean the original again. **Hidden pages** are pages that are stored in the file but not shown. Versions before 1.86 could leave them in a PDF made with Split / extract, Organise pages or Merge, when a link or a form field led to a page that was not taken. If you shared such a file, make it again. Names in the text or pictures of the pages are not removed.
-
-**🔎 Read scanned pages (OCR)** turns scans and photos of pages into searchable text with the Tesseract engine. It needs a one-time download of the engine and language models (English and Bengali); after that it works offline, and during recognition the engine has no network access.
-
-
-## 13. Reproducibility, R scripts and citing
+## 11. Reproducibility, R scripts and citing
 
 *R scripts that re-run each analysis, methods paragraphs, validation and citation.* 
+
+![Statistical Validation: the comparison with R](images/validation.png)
 
 ### ⤓ R script 
 
@@ -1309,6 +1047,298 @@ The **Statistical Validation** page compares FieldClass with values computed in 
 
 Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* [software]. Zenodo. [https://doi.org/10.5281/zenodo.24728987](https://doi.org/10.5281/zenodo.24728987). Add the version you used (shown at the bottom of the sidebar) and cite the methods and R packages named in the methods text.
 
+## 12. Teaching Studio
+
+*Syllabus manager, lecture planner, study materials, presentations, diagrams and infographics, resource library, schedule, question bank, exam papers and student quizzes.* 
+
+![The Teaching Studio](images/teaching-studio.png)
+
+The Teaching Studio has four sections: **Overview** (next classes, deadlines, syllabus progress and the question bank at a glance), **Plan** (Syllabus, Lecture planner, Schedule & assignments), **Create** (Study materials, Presentations, Diagrams & infographics, Blackboard, Resource library) and **Assess** (Question bank, Question coverage, Exam builder, Saved papers, Student quizzes). Each section remembers the page you last opened in it.
+
+### Syllabus manager
+
+The syllabus is kept as **Programme → Semester → Course → Unit → Topic → Subtopic**.
+
+- **＋ Programme** — for example *B.Sc. (Hons) Zoology*: level, number of semesters, department, scheme (CBCS, NEP) and, optionally, the programme outcomes (PO1, PO2, …).
+- **＋ Course** — title, code, programme, semester number, type (theory, practical…) and credits. Courses are listed under their programme, semester by semester, each with a bar showing how much of it has been taught.
+- Open a course with ▸. **Units & topics** lists every unit with its topics and subtopics; tick a topic or a subtopic when it has been taught (or let the Lecture planner tick it). ↑ ↓ change the order within a unit, **Rename** renames a unit. Each topic shows its lectures, resources and questions.
+- **Outcomes** — the course outcomes (CO1, CO2, …, with Bloom’s level), a grid to tick which topics serve which outcome, and the **CO–PO mapping** (3 = strong, 2 = moderate, 1 = slight). The table shows how much of each outcome has been taught; **⤓ Mapping (CSV)** exports the grids, for example for an OBE or accreditation file.
+- **Versions** — **💾 Save current syllabus as a version** keeps a copy of the units, topics, subtopics and outcomes, for example for each academic session or regulation. **Compare** lists what was added, removed or changed since; **Go back to this** restores it (the current syllabus is saved first, and topics with the same title keep their lectures, resources and ticks); **Word** exports that version.
+
+#### Importing a syllabus
+
+**⤓ Import syllabus** reads a **PDF**, **Word (.docx)**, **Excel**, CSV or text file on your computer — nothing is uploaded — or pasted text. FieldClass turns it into an outline that you can correct before importing: a line starting with `#` is a unit, every other line a topic, lines starting with `-` are subtopics; hours go in brackets, `(4 h)`, and outcome codes in square brackets, `[CO1, CO2]`. The preview updates as you type. If the file is messy, **🤖 Copy a prompt for an AI chat** copies the text with instructions for any AI chat (ChatGPT, Gemini, Claude…); paste its reply with **📥 Paste the AI’s outline**. FieldClass itself never connects to an AI or the internet. Import into an existing course (topics already there are skipped, new subtopics added) or replace its syllabus (the old one is saved as a version first), or create a new course. Scanned PDFs have no text: run OCR on them in Document Studio first.
+
+### Lecture planner
+
+- Choose a course. **⚡ Plan automatically** spreads the topics over lectures in syllabus order: each topic gets as many lectures as its hours need (at least one). Give the first date, the days you teach, the length of a lecture, lectures per day and the holidays to skip; optionally the total number of lectures. It can plan only the topics without a lecture, or re-plan everything not yet taught.
+- Each lecture records its number, date and time, duration, topics, **teaching objectives**, **expected learning outcomes** and the course outcomes served, **teaching methodology**, **teaching aids**, activities or homework, status (planned, taught, postponed, cancelled) and remarks.
+- Set the status in the table. When every lecture on a topic is **Taught**, the topic and its subtopics are ticked in the syllabus; if a lecture goes back to planned, the tick is removed again.
+- The cards at the top show lectures and contact hours taught, the share of the syllabus taught and the **pace** — on schedule, or ahead or behind by how many lectures, with the expected end date. Dated lectures also appear in *Schedule & assignments* and on the Overview.
+- **Plan** opens the **lesson plan** of one lecture (with up to three questions from the question bank on its topics) to print or save as Word. **⤓ Teaching plan (Word)**, **🖨️ Print / PDF** and **CSV** export all lectures.
+- **📊 Progress report** — lectures and hours taught, pace, syllabus and subtopics taught, progress by unit, each course outcome, the topics still to teach and postponed lectures, with a chart of lectures planned and taught over time. Print, save as PDF or Word, or export as CSV.
+- **🤖 Draft objectives with AI** copies a prompt listing the lectures; paste the AI chat’s reply to fill in objectives, outcomes, method and aids, then check them.
+
+### Study materials
+
+**＋ New study material** writes topic-wise notes in four steps: choose the course and topics (their subtopics and linked course outcomes are included); choose the **academic depth**; tick what to include; then write it.
+
+| Level | Content style |
+| --- | --- |
+| School | Basic explanations — simple language, everyday examples, every term explained |
+| Undergraduate | Conceptual and examination-oriented — definitions, mechanisms step by step, diagrams to draw, points examiners expect |
+| Postgraduate | Advanced theoretical explanations — mechanisms in depth, models, experimental evidence, debates |
+| Research scholar | Critical, methodological and research-oriented — methods and their limits, conflicting evidence, open questions and research gaps |
+
+What to include: notes and explanations, a concise exam-oriented summary, a detailed research-level discussion, key definitions, comparison tables, examples from biology, short-answer questions with answers, long-answer questions with outlines, and references. Choose the length and add your own instructions. References can be picked from your **literature library**; the prompt then tells the AI to cite only those.
+
+- **🤖 With an AI chat** — **Copy the prompt**, paste it into any AI chat (ChatGPT, Gemini, Claude…), paste the whole reply back and click **Create study material**. FieldClass never connects to an AI itself. Check every fact and reference: AI chats can be wrong and can invent references.
+- **📝 Draft from the syllabus (no AI)** — an outline to write in: an introduction, a section for each subtopic, key terms, questions with answers from your question bank on these topics, and the chosen references.
+
+The editor shows the text on the left and a live preview on the right. Formatting buttons add bold, italic, headings, bullets, numbered points, sub- and superscripts (CO~2~, 10^3^), tables and question–answer pairs; **＋ Questions from the bank** and **＋ References from the library** add those at the end. Export to **Word** or **PDF**, or **🖥️ Make slides**. Study materials appear in the resource library under their topics, and each topic in the syllabus has **📝 Notes** and **🖥️ Slides** links.
+
+### Presentations
+
+**📥 Import slides** brings in the lectures you already have (see below). **＋ New presentation** makes one: **from a study material** (each section becomes slides, tables stay tables, questions become discussion slides — no AI needed), **from the syllabus** (title, objectives from the course outcomes, a slide per subtopic to fill in, questions from your bank), **with an AI chat** (copy the prompt, paste the reply: bullets, flowcharts, tables and discussion questions are recognised), **blank**, or **from a file**.
+
+- Slide layouts: title, section divider, bullet points (two levels), two columns or comparison, table, **diagram**, picture with caption, discussion question, **question with hidden answer**, **several pictures** (up to 6, with captions), **big number**, **quotation**, **timeline**, **equation** (with buttons for symbols), **references** (from your library), and **free slide**, on which you place things yourself. Diagrams are drawn from a few lines of text: a **flowchart** (steps in order, or "A -> B -> C"), a **cycle** (e.g. a life cycle), a **hierarchy** (indented lines, e.g. a classification) or a **comparison** (A vs B).
+- Pictures: add your own photographs or drawings (or pictures you may reuse, with credit in the caption) to picture or bullet slides. They are kept in the browser and included in backup files.
+- **🎨 Design** chooses the look (see below). Speaker notes, duplicate and delete slides; the preview updates as you type.
+- **Order:** drag a slide in the list, or press Alt + ↑ or ↓ on it.
+- **↩ Undo** and **↪ Redo** (Ctrl+Z, Ctrl+Y) go back up to 60 changes while the presentation is open.
+- **⤓ PowerPoint** saves a .pptx file in which every text box, shape, arrow, table and picture is a normal PowerPoint object you can edit, with the speaker notes. **🖨️ PDF** prints one slide per page. In both, a slide with a hidden answer comes twice: first without the answer, then with it. **🖨 Handouts** prints several slides on a page (see below).
+
+#### Design (from version 1.80)
+
+**🎨 Design** has 13 themes, light and dark, and **Your own colours**: choose the colour of the page, a main and a second colour, and a decoration (a line at the top or left, a coloured title, a short line under the title, or a frame). The colour of the text is chosen for you, so that it can be read. You can also change the font.
+
+**Name and logo of your college** puts both on the slides. Add the logo once; it is kept with your profile and used in every presentation where you switch it on. Free and imported slides keep their own colours; the logo can be shown on them too.
+
+#### Questions, charts and diagrams on slides
+
+- **Question with hidden answer:** write the question, an empty line, one option per line with `*` before the right one, an empty line, and `Answer:` with a short explanation. **＋ From the question bank** makes one slide for each question you choose, with its picture. While you present, the answer appears with the next click. In presenter view the answer stands in your notes.
+- **Chart to slide** is under the result of an analysis that has a chart, under the charts of Data Visualisation and Group comparison chart, and in the small ⤓ menu of every other chart. The slide can show the numbers beside the chart. A chart under an analysis stays linked to it: if you run the analysis again and the numbers differ, the slide says so while you edit it.
+- **🖼 Use a diagram** puts a drawing from Diagrams & infographics on the slide. If you change the drawing later, the slide offers **Take the current drawing**.
+
+#### Import slides (from version 1.79)
+
+**📥 Import slides** reads a file on your computer; nothing is uploaded. FieldClass shows all slides first: choose the ones you want, and read the note on what was left out.
+
+| File | What you get |
+|---|---|
+| PowerPoint (.pptx) | Every text, picture, shape, table and chart at its place, with speaker notes. Google Slides: **File → Download → PowerPoint** first. |
+| PDF | Each page as a picture. You can draw on it while presenting. |
+| Word (.docx) or text | Headings become slides, lists become points, tables stay tables, and longer text goes to the speaker notes. |
+
+- **Keep the look** leaves everything where it was. **Text only, in a FieldClass theme** takes the title, points, tables and the largest picture; this suits slides with much text.
+- **What changes:** animations, videos and sounds are left out. Charts are redrawn from their numbers, SmartArt becomes ordinary shapes, and equations become plain text. Pictures are made as small as the slide needs, so a large file takes little space. A font that is not on your computer is replaced by a similar one.
+- Old .ppt files and files with a password must first be saved as .pptx without a password.
+- In an open presentation, **📥 From a file** and **From another presentation** add slides after the open one.
+
+#### Free slides
+
+Imported slides, and slides with the layout **Free slide**, can be changed on the slide itself. Click a text or a picture to select it. Drag it to move it, drag its corner to resize it, or use the arrow keys. Red lines show when its edges or its middle are level with the slide or with another thing; hold Alt to switch this off. Below the slide you change the text, size, colour and alignment, turn the thing, or add a text box, a picture, a diagram or one of 20 shapes. **Hidden until the last click** keeps something back while you present, such as an answer. In a text, the lines you do not change keep their colours and fonts. **✥ Move things on this slide** turns any other slide into a free slide, with everything at its place.
+
+#### Present
+
+- **▶ Present** shows the slides full screen on this screen.
+- **🖥 Presenter view** is for a computer with a projector. Your screen shows the slide, the next slide, your notes, the clock and a timer (type the planned minutes to see the time left). A second window shows only the slide: move it to the projector and click its yellow button for full screen. If it does not open, allow pop-up windows for FieldClass in your browser.
+- **Show points one by one** (under the slide) hides the points, or the rows of a table, until you go on. **Hide while presenting** skips a slide.
+- **Pointer:** a trail that goes away by itself, a dot, or a spotlight, in four colours. Click the pointer button to choose. Press while you move and the trail stays about two seconds.
+- **Zoom:** click the magnifying glass and draw a box round the part that the class must see, or use **+** and **−**. Drag the slide to move it, and press **0** for the whole slide. On a touch screen use two fingers. The projector window shows the same part. The next slide is shown whole again.
+- **Pen:** hold it still at the end of a line or a circle and it becomes straight or round. The eraser takes whole lines. The drawings are not saved when you end; for writing that you want to keep, use the blackboard, where you can also open your slides as PDF.
+
+| Key | What it does |
+|---|---|
+| → Space, ← | Next, back |
+| Number and Enter; G | Go to that slide; show all slides |
+| P, M, E, L | Pen, highlighter, eraser, pointer |
+| + − 0, A | Larger, smaller, whole slide; enlarge a part |
+| H, F | Hide or show the tools; full screen on or off (in the full-screen show) |
+| ? | A list of all keys |
+| Z, C | Remove the last line, clear the drawing |
+| W, B | White page to write on, black screen |
+| N | Speaker notes (in the full-screen show) |
+| Esc | Puts the pen away, shows the whole slide, then ends |
+
+Drawings last until you end the show; they are not saved on the slides.
+
+#### Handouts
+
+**🖨 Handouts** prints on A4 paper: **3 slides on a page** with lines for notes beside them, **2 slides** with lines below, **6 slides**, or **your own notes** (one slide on a page with your speaker notes). You can choose a white background to save ink, a place for the name of the student, and whether the answers of questions are shown. In the print window choose **Save as PDF** to send the handout.
+
+### Diagrams and infographics
+
+Teaching Studio → Create → **🖼 Diagrams & infographics** draws teaching graphics on a page that you can change freely. **＋ New diagram or infographic** opens a gallery of 22 templates. Each is filled with a worked example that you replace with your own words.
+
+#### Biology templates
+
+| Template | What you write | What FieldClass works out |
+|---|---|---|
+| **Drawing to label** | Choose animal cell, plant cell, bacterial cell, nerve cell, leaf, flower, heart or eye | The labels at their places; also with numbers or empty lines for a test, and in black lines for photocopies |
+| **Food web or food chain** | `Grass -> Rabbit, Grasshopper` | The rows, with producers at the bottom |
+| **Ecological pyramid** | `Producers \| 20000` from the bottom | The share that passes to the next level; steps, triangle or widths to scale |
+| **Pedigree** | One line per person (`II-3 female carrier`), one per family (`I-1 x I-2 = II-1, II-2`) | The places and symbols; a double line if the partners are related |
+| **Punnett square** | The parents: `Aa`, `AaBb`, `X^A X^a` and `X^A Y`, or `I^A i` | Offspring and ratios of phenotypes and genotypes |
+| **Phylogenetic tree** | Newick text from MEGA, IQ-TREE and others, or indented names | Cladogram, or branch lengths to scale with a scale bar; support values |
+| **Pathway** | `Glucose -> Glucose 6-phosphate : Hexokinase`, and `ATP -\| Phosphofructokinase` for inhibition | The arrangement with branches |
+| **Identification key** | `1a Leaves like needles -> 2` | The branching chart; missing or repeated numbers are reported |
+| **Layout of a field experiment** | Treatments and the number of blocks | The draw by lot: randomised blocks, completely randomised, or Latin square. The same draw number gives the same plan. |
+
+Also for biology: **cycle**, **labelled illustration** (your own photograph), **experimental procedure** and **practical class infographic**.
+
+#### General templates
+
+**Process**, **flowchart** with yes/no decisions, **comparison** (table or chart), **concept map or classification**, **Venn diagram** for two or three groups, **timeline** (even or to scale), **graphical abstract**, **poster** (A3) and **blank canvas**. Most templates have **Copy a prompt for this topic** for an AI chat: paste the reply back and the fields are filled in. FieldClass itself never connects to an AI. Check what an AI wrote.
+
+The drawings are schematic and not to scale.
+
+#### The editor
+
+- **Tools on the left:** boxes (12 shapes), text, arrows, labels with leader lines, 172 icons in groups with a search box, drawings to label, pictures, number badges, tables, charts and scale bars. Click two boxes with the arrow tool to connect them; the arrow follows when a box moves.
+- **Move and resize:** drag things; use the handles to resize. When several things are selected, the blue handle at the lower right resizes them together, with their text.
+- **⛓ Group** (Ctrl+G) keeps things together; double-click selects one part of a group. **🔒 Lock** protects a thing from being moved or deleted; select it in the list of layers to unlock it.
+- **Pictures:** choose **Crop** and move the four sliders. Under **Scale bar** write how wide the whole picture is in reality; the bar gets the right length and keeps it when you resize or crop the picture.
+- **The whole page** (when nothing is selected): show the labels as names, numbers or lines to fill in, with the answers listed beside it; use the colours of a slide theme; and set the steps.
+- **Keys:** Delete, arrow keys (Shift ×10), Ctrl+Z / Ctrl+Y, Ctrl+D duplicates, Ctrl+C / Ctrl+V.
+
+#### Step by step on a slide
+
+Choose **One after another** to let the parts appear in their order: a pedigree by generation, a Punnett square by cell, a process by step. Or select a part and set **Appears at step**. **🖥 Put on a slide** takes the steps along: each click shows the next part. The diagram can also take the colours of the presentation. In PowerPoint and PDF the complete diagram is shown.
+
+#### Save and open
+
+**PNG at 300 dpi** (for print, Word or a slide), **PDF** at the page size, and **SVG**. An SVG saved by FieldClass can be opened again with **📂 Open an SVG file** and changed in every part, so you can send a diagram to a colleague. An SVG from another program opens as one picture that you can crop and label. Page sizes: slide (16 : 9), A4 portrait or landscape, A3 poster and square.
+
+Diagrams are listed in the resource library as *Infographic* under their course and topics, each syllabus topic links to them, pictures used in them are included in backups, and *Export teaching data* includes them.
+
+### Blackboard
+
+Teaching Studio → **🖍 Blackboard** (the button at the top, or Create → Blackboard) opens a board over the whole screen. It is made for a classroom touch screen, a pen tablet and online classes, and works with a mouse too. Everything is saved while you write. Close the board with **✕** and open it again next week.
+
+- **Write:** pen, highlighter, eight chalk colours and any other colour, four thicknesses. A pen that measures pressure gives thicker and thinner lines. When you use a pen, your hand on the screen does not write; *More → Fingers write too* changes this.
+- **Graph lines:** a new board has the lines of graph paper. Under the board button you can choose lines, squares, dots, axes or a plain board, and the colour: green, black, blue, whiteboard or cream. The chalk colours change with the board, so your writing stays readable.
+- **Shapes:** line, arrow, double arrow, rectangle, circle, triangle, axes of a graph and table; filled or dashed. **Snap to the lines** makes corners meet the graph paper. Hold Shift for level lines, squares and circles.
+- **Text:** tap and type. `H~2~O` gives H₂O and `x^2^` gives x². Tap the text again with the text tool to change it.
+- **Eraser:** rubs out like a duster, or takes whole lines (tap the eraser again to choose, also its size). It does not touch pictures.
+- **Select:** tap a thing, or draw a box around several; then move, resize, recolour, copy or delete.
+- **Pointer:** a **trail** that follows your movement and goes away by itself, a **dot**, or a **spotlight** that darkens the rest of the page. Press while you move and the trail stays about two seconds: underline or circle something, and nothing has to be rubbed out. Tap the pointer again to choose the kind and its colour.
+- **Curtain** (*More → Curtain*): pull it down to show the page little by little.
+- **Neat lines:** hold the pen still for a moment at the end of a line or a circle, and it becomes straight or round. Letters are not changed. You can switch this off under *More*.
+- **Pages:** ‹ and › turn the page, **＋** adds one, and the page number opens all pages, where you copy, move or delete them.
+- **Reset** clears this page or resets the whole board. Both can be taken back with **Undo**.
+- **Clock and timer** are in the tools; a running timer is shown on the board.
+- **More room:** press **H** to hide or show the tools and **F** for full screen on or off, or use the two buttons at the end of the zoom bar. While the tools are hidden, a small button at the lower right brings them back.
+
+**Write on your pictures and PDF files.** *＋ Write on a PDF or pictures* on the Blackboard page, or the picture button on the board, opens them as pages to write on: a figure, a photograph, a question paper or your lecture slides. You can also put a picture, one of the drawings without labels (cell, heart, flower…) or one of your own diagrams on the page and label it with the class. Paste with Ctrl+V or drop files on the board.
+
+From version 1.85 FieldClass asks how to open a PDF:
+
+- **Whole PDF, to scroll:** all pages under each other, as in a PDF reader. Scroll with the mouse wheel, two fingers or the bar at the right, and write anywhere.
+- **Page by page:** one page fills the screen, and the arrows turn the page.
+- **As pages of the board:** the pages come between the pages of your board. A PDF is never put inside another PDF.
+
+For the first two, each PDF gets its own **tab** at the top, beside the tab of the board. Change between them with a click; every tab stays where you left it. **＋ PDF** opens another file, and **Scroll** and **Page by page** at the right change the way you read. Closing a tab takes its pages and your writing on them off the board; **Undo** brings them back. You can also open only some pages, for example 1-5, 8. The first page appears at once, also with a long PDF, because a page is drawn only when you come to it. When you save, choose **Only this tab** or **Only the pages that I wrote on**.
+
+**Zoom.** The bar at the lower right shows the zoom. **−** and **＋** change it, and a click on the number shows the whole page again.
+
+- **Enlarge a part:** tap the magnifying glass and draw a box round the part that the class must see.
+- **Page as wide as the screen:** for a PDF or picture in portrait form. The next pages open the same way, and Page Down goes through the page and then to the next one.
+- **Move the page:** tap the four arrows and drag, or hold the space bar while you drag.
+- **On a touch screen** use two fingers. **With a mouse** turn the wheel; when the page is enlarged, the wheel moves it, and Ctrl + wheel zooms.
+
+Zooming changes only what you see. The PDF always holds the whole page.
+
+**Save as PDF.** The **PDF** button saves all pages or only this one; on white paper with dark lines to save ink, and with or without the graph lines. A page with your picture or PDF keeps the size of the original. *More → Save this page as a picture* gives a PNG file.
+
+**A folder on this computer.** *📁 Also save boards in a folder on this computer…* (Chrome and Edge on a computer) lets you choose a folder. Each board that you changed is then saved there as PDF when you close it. Your original files are never changed. The board itself, with everything still changeable, is kept in this browser and in your full backups; *Export teaching data* does not hold boards.
+
+**Online classes.** *More → Window to share in an online class* opens a second window with the board only. Share that window in Google Meet, Zoom or Teams: your students see the writing, and your tools stay out of sight.
+
+Keys: P pen, M highlighter, E eraser, S shapes, T text, V select, L pointer, Z or A enlarge a part, space bar + drag to move, 1–8 colours, N new page, arrows to turn the page, G all pages, H hide or show the tools, F full screen, + − 0 zoom, Ctrl+Z undo, Ctrl+Y redo, **?** a list of all keys.
+
+### Resource library
+
+Study materials, presentations, infographics, question papers, videos, websites, practical manuals, reference documents and worksheets — **each linked to its course and to one or more topics** (or to the whole course). A resource can be a **web link**, a **file attached** to FieldClass (up to 10 MB; kept in this browser and included in backup files), or the **location** of a file on your computer or a drive. PDFs, pictures, plain text, audio and video open in a new tab; web pages (HTML), SVG and XML files are always downloaded instead, because they can contain code that would otherwise run inside FieldClass. Search by title, topic, notes or tags; filter by course, topic and type; view by course and topic or as one list. Saved exam papers and student quizzes appear automatically as question papers. Each topic in the syllabus links to its resources.
+
+**Attached files and backups.** *Download backup* includes attached files. Automatic folder backups write them once to a separate file, `fieldclass_attachments_….json` (one for each computer), in the backup folder; restore that file (Settings & Backup → Restore) to bring the attachments back on another computer.
+
+### Schedule & assignments
+
+Classes and deadlines; upcoming ones also appear on the Home Dashboard. Planned lectures with a date are listed too. Export as CSV.
+
+### Question bank
+
+Add questions — MCQ, true/false, fill in the blank, short answer, long answer, diagram, practical and case-based — with course, topic, marks, difficulty (easy, moderate, difficult), Bloom’s level and an answer or key. Filter by course, topic (drop-down) or type. Import many at once with the **CSV template**, or exchange questions with colleagues as a FieldClass question file.
+
+**🤖 Create questions with AI** builds a prompt from the course’s syllabus topics and their content, which you copy into an AI assistant of your choice; paste its reply (JSON) back with **📥 Import JSON**. Imported questions are selected for review — check every question before using it. The **usage report** shows when and where each question was used.
+
+### Exam papers
+
+1. **Paper details** — title, course, institution, time, full marks, instructions and language: English, Bengali or bilingual.
+2. **Blueprint** — one row per section (question type, number of questions, marks each, difficulty, words the topic should contain). **🎲 Generate paper from blueprint** draws matching questions from the bank. A new blueprint starts from the question types and marks already in your bank, so it can be generated straight away.
+3. **Draft** — swap, reorder or shuffle questions.
+4. **Output** — save to *Saved papers*, print or save as PDF (question paper and answer key separately), or export to Word or text.
+
+### Student quizzes
+
+In the question bank select MCQ or true/false questions and click **📱 Student quiz**. The quiz is one HTML file that works offline on students’ phones; share it by any messenger. Students’ results come back as small files or codes that you import in **Student quizzes** to see scores and averages.
+
+## 13. Document Studio
+
+*Private PDF tools that never upload your files.* 
+
+![The Document Studio: names are blacked out in an invented report](images/document-studio.png)
+
+### The tools
+
+Merge PDFs (and images as pages), organise pages (reorder, rotate, delete), split or extract pages, images → PDF (e.g. photographed field sheets), PDF → images, compress, make handouts and booklets, add watermarks and page numbers, inspect and remove metadata, and extract text. The PDF engines are built into the app; files are held in memory only and nothing is uploaded. The original file is never changed; every tool saves a new copy. Merge, organise and split keep the bookmarks, links and fillable fields that belong to the pages you use, and tell you what could not be kept. A PDF that is protected against changes can be turned into images, read, blacked out, or compressed with the strong method. For the other tools, first take off the password under **Password**. 
+
+### Preview, and a practice file
+
+**👁 Preview first** shows the result page by page before anything is saved. After saving, **Go on with this new file** takes the result straight into another tool, or opens it on the blackboard. No PDF at hand? **Try it with a practice PDF** makes an invented lesson of 8 slides.
+
+### Compress a file
+
+**🗜 Compress** has three methods. **Smaller pictures** makes only the pictures smaller: the text stays text and can still be searched. It suits slides and reports with photos. **Clean-up only** changes nothing in the look and saves little. **Strong** turns every page into a picture; it suits scans, but the text can no longer be searched.
+
+### Handouts and booklets
+
+**🖨 Handouts & booklet** puts 2, 4, 6 or 9 pages or slides on one sheet of paper, or 1 to 3 with lines for notes, with a heading in any language. To print PowerPoint slides this way, save them as a PDF first. **Booklet** puts the pages in the right order for folding: print on both sides, choose “flip on short edge”, and fold the pile in the middle.
+
+### Black out names and other text (from version 1.95)
+
+**🔲 Black out text** takes names, roll numbers, addresses, signatures or faces out of a copy.
+
+1. Write the words, one on each line, and press **Find and cover**. **Cover e-mail addresses** and **Cover long numbers** look for these by themselves.
+2. Go through **every page**. Draw a box over anything else: words inside pictures, handwriting and scans are found only with OCR, and not always. **Same box on all pages** helps with a name in the header.
+3. Press **Black out and save copy**, open the new file and look at it once more.
+
+A page with a black box becomes a picture that was painted black before it was stored, so nothing is left under the box. The other pages stay text, but only what is shown on them is copied. Author, title, bookmarks, comments, attached files, scripts and form fields are left out. The finished file is opened again and searched before you get it, and you are told when a covered word still stands on another page. To make the pages searchable again, use **Read scanned pages (OCR)** on the new file.
+
+### Black out a screenshot or photo (from version 1.95)
+
+**Screenshots and photos.** **Black out text** also opens PNG, JPG and WebP pictures, for example a WhatsApp chat or a mark list. Paste a screenshot with **Ctrl+V**, or choose several at once. The result is a picture of the same size, or one PDF; the place, the camera and other hidden data of a photo are left out. When OCR has been set up once (**Read scanned pages (OCR)**), **Find and cover** reads the words in pictures and scans by itself, also when one letter was misread. OCR still misses some words, so check every line. Profile photos and faces must be covered by hand.
+
+### What blacking out cannot do
+
+**What it cannot do for you.** It does not know who can be recognised from the rest of the text, such as “the only woman in the class of 1998”. The length of a box can give away a short word. A black box drawn in a word processor or with a highlighter in a PDF reader only covers the text, and it can be copied from under it: use this tool instead. Send the new file, not the original.
+
+### Set or remove a password (from version 1.95)
+
+**🔒 Password** saves a copy that is encrypted with AES-256 and opens only with the password. **A forgotten password cannot be recovered by anyone**, so keep the original, and send the password separately from the file. You can also ask reader programs not to allow printing, copying or changes. This is only a request that some programs ignore. For a file that already has a password, the same tool saves a copy without it, when you know the password. After that, all tools can use the file.
+
+### Can screenshots be stopped?
+
+**Can screenshots of a PDF be stopped?** No. The PDF standard has a request against printing and copying, but none against screenshots, and a phone can always photograph the screen. Black out what the reader must not see. To find out where a copy came from, open **What about screenshots?** in the tool **Password** and write the reader’s name on every page, one copy for each reader.
+
+### Metadata and privacy
+
+**🛡 Metadata & privacy** shows what a PDF carries besides its pages: author, software and dates, attached files, scripts, form data and comments. Tick what you want to remove and save a cleaned copy; from version 1.85.1 the finished copy is searched before you get it. Copies that were cleaned with an earlier version can still store removed attachments and comments: clean the original again. **Hidden pages** are pages that are stored in the file but not shown. Versions before 1.86 could leave them in a PDF made with Split / extract, Organise pages or Merge, when a link or a form field led to a page that was not taken. If you shared such a file, make it again. Names in the text or pictures of the pages are not removed.
+
+### Read scanned pages (OCR)
+
+**🔎 Read scanned pages (OCR)** turns scans and photos of pages into searchable text with the Tesseract engine. It needs a one-time download of the engine and language models (English and Bengali); after that it works offline, and during recognition the engine has no network access.
 
 ## 14. Limitations
 
@@ -1355,7 +1385,6 @@ FieldClass is a single file that runs offline in your browser. That keeps your w
 
 - Student quizzes are offline files, not supervised exams: they cannot stop students from looking things up or sharing answers. Only multiple-choice and true/false questions are marked automatically.
 - Questions written with an AI assistant must be checked for accuracy, ambiguity and the answer key before use.
-
 
 ## 15. Troubleshooting & FAQ
 

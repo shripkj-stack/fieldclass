@@ -42,3 +42,13 @@ test('every chapter of the guide opens; search results can be reached with the k
   const { page } = app; expect(await page.evaluate(() => { go('help'); return UG.filter(c => { try { helpShow(c.id); return !document.getElementById('ugBody').textContent.includes(c.title); } catch (e) { return true; } }).map(c => c.id); })).toEqual([]);
   await page.evaluate(() => helpSearch('backup')); const r = page.locator('.ugres').first(); await r.focus(); await page.keyboard.press('Enter'); await expect(page.locator('#ugBody h2')).toBeVisible();
 });
+
+test('the guide: every part of a chapter can be reached, and the printed guide has working links', async ({ app }) => {
+  const { page } = app;
+  await page.evaluate(() => { go('help'); helpShow('documents'); });
+  await page.getByRole('navigation', { name: 'In this chapter' }).getByRole('button', { name: 'Set or remove a password' }).click();
+  await expect(page.locator('#ugBody h3:focus')).toContainText('Set or remove a password');
+  // printed: all links inside the document lead somewhere, every chapter is listed once, and the icon font is in it
+  const r = await page.evaluate(() => { const d = new DOMParser().parseFromString(ugDocHTML('9.9', '1 January 2027', { fonts: ugFontRule() }), 'text/html'), L = [...d.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute('href').slice(1)); return { dead: L.filter(x => !d.getElementById(x)), n: d.querySelectorAll('.ugrow').length, all: UG.length, order: UG.map(c => c.id).join() === Object.values(UG_AREAS).flatMap(a => a[1]).join(), font: d.querySelector('style').textContent.includes('FC Icons"; font-display') || /FC Icons/.test(ugFontRule()), v: d.body.textContent.includes('version 9.9') }; });
+  expect(r).toEqual({ dead: [], n: r.all, all: r.all, order: true, font: true, v: true });
+});
