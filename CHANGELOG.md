@@ -1,5 +1,9 @@
 # Changelog
 
+## Not released yet
+- **Videos 17 and 18**, Point pattern and Spatial autocorrelation, open from the Video button on these pages; their practice files are in `examples/`.
+- **Repaired:** with positions in degrees, the two spatial tools also named “Home range” under “How far the method is checked” and in the Analysis history. No result was wrong.
+
 ## 1.94 — 2026-12-28
 **Spatial statistics: are points clustered, and are neighbours alike?** No existing result changes.
 
