@@ -120,8 +120,8 @@ function hwcalc(){let p=+document.getElementById('allelep').value;if(!(p>=0&&p<=
 function convertUnit(){let x=+document.getElementById('convval').value,t=document.getElementById('convtype').value,fn={'cm-m':v=>v/100,'m-cm':v=>v*100,'mm-cm':v=>v/10,'um-mm':v=>v/1000,'ml-l':v=>v/1000,'l-ml':v=>v*1000,'c-f':v=>v*9/5+32,'f-c':v=>(v-32)*5/9},labels={'cm-m':'m','m-cm':'cm','mm-cm':'cm','um-mm':'mm','ml-l':'L','l-ml':'mL','c-f':'°F','f-c':'°C'};if(!Number.isFinite(x)){document.getElementById('convout').innerHTML='<p class="muted">Enter a value.</p>';return}document.getElementById('convout').innerHTML=`<div class="notice" style="margin-top:10px">Result: <b>${fn[t](x)}</b> ${labels[t]}</div>`}
 function backup(){v10ExportBackup()}
 
-function editCell(el){let d=state.datasets.find(x=>x.id===currentDataset);if(!d)return;let r=+el.dataset.ri,c=+el.dataset.ci;d.rows[r][c]=el.textContent.trim();ensureSchema(d);el.classList.toggle('invalidcell',!!validateValue(d.rows[r][c],d.schema[d.columns[c]]));save()}
-function editSelectCell(el){let d=state.datasets.find(x=>x.id===currentDataset);if(!d)return;d.rows[+el.dataset.ri][+el.dataset.ci]=el.value;save();datasetEditor()}
+function editCell(el){if(fcCellMoved(el,el.textContent.trim()))return;let d=state.datasets.find(x=>x.id===currentDataset);if(!d)return;let r=+el.dataset.ri,c=+el.dataset.ci;d.rows[r][c]=el.textContent.trim();ensureSchema(d);el.classList.toggle('invalidcell',!!validateValue(d.rows[r][c],d.schema[d.columns[c]]));save()}
+function editSelectCell(el){if(fcCellMoved(el,el.value))return;let d=state.datasets.find(x=>x.id===currentDataset);if(!d)return;d.rows[+el.dataset.ri][+el.dataset.ci]=el.value;save();datasetEditor()}
 
 function renameColumn(i){renameVariable(i)}
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.96.1 — 2026-12-28
+**Repairs for work in two windows.** With one window open, nothing was affected. No statistical result changes, and the format of saved work stays the same.
+- **Repaired, a value could reach the wrong row:** with a dataset open in one window, and a row above deleted in the other, a correction in the first window was written one row too low. The table is now drawn again, and an entry you are typing goes to its own row or, if that is not certain, is not written and is shown to you.
+- **Repaired, an open form could undo the other window's change:** saving a form that was open wrote all its old fields back. Fields you did not touch now follow the other window, and FieldClass asks when both changed the same field. A record deleted in the other window is kept if you save its form.
+- **Repaired, one of two versions could be lost:** when both windows changed the same record at the same time, only records with a name or title kept both versions. Now every kind of record does, also questions, lectures, evidence, screening decisions, effect sizes and ratings.
+- **New, Compare the versions:** the second version is kept beside your work, not among it, so it is never counted as one more study. See what differs and keep one, use the other, or keep both. Undo is there.
+- **If you worked in two windows before:** look through datasets that you edited in one window while deleting rows in the other.
+- One problem was found by an outside technical audit of 1.96, the other two while repairing it.
+
 ## 1.96 — 2026-12-28
 **A new logo, and a test guide that also covers field studies.** No statistical result changes, and saved work is not touched.
 - **“Which test should I use?” now asks about the design** for species diversity, for “How many animals are there?” (new) and for combining studies. It names the method, says why, lists what to make sure of, and opens the right page. Before, it only listed links, and mark–recapture was missing.

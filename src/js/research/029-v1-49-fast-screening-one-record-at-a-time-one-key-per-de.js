@@ -102,7 +102,7 @@ function newDataset(){openForm({title:'New dataset',fields:[{key:'name',label:'D
  onSave:v=>{const cols=v.cols?v.cols.split(',').map(x=>x.trim()).filter(Boolean):['Record_ID','Variable_1','Variable_2'];const d={id:Date.now(),name:v.name,description:v.description,columns:cols,rows:[cols.map(()=>'')],schema:{}};ensureSchema(d);d.schema[cols[0]].required=true;state.datasets.push(d);save();currentDataset=d.id;datasetEditor()}})}
 function renameDataset(){datasetMetadata()}
 function renameVariable(i){const d=dlCur();if(!d)return;ensureSchema(d);const old=d.columns[i];openForm({title:'Rename variable',values:{name:old},fields:[{key:'name',label:'New name',required:true,full:true}],validate:v=>dlNameCheck(d,v.name,old),
- onSave:v=>{const n=v.name.trim();if(n===old)return;d.columns[i]=n;d.schema[n]=d.schema[old]||{type:'text',required:false,choices:[],min:null,max:null};delete d.schema[old];(state.dataValidationRules||[]).forEach(r=>{if(r.datasetId===d.id&&r.column===old)r.column=n});save();datasetEditor()}})}
+ onSave:v=>{const n=v.name.trim();if(n===old)return;i=d.columns.indexOf(old);/* it may have moved (another window) */if(i<0){appAlert(`The variable “${old}” is no longer in this dataset. It was changed in another window.`);return}d.columns[i]=n;d.schema[n]=d.schema[old]||{type:'text',required:false,choices:[],min:null,max:null};delete d.schema[old];(state.dataValidationRules||[]).forEach(r=>{if(r.datasetId===d.id&&r.column===old)r.column=n});save();datasetEditor()}})}
 
 /* ---------- Data Quality: validation rules ---------- */
 function v10ValidationUI(){const d=v09Dataset();if(!d){appAlert('Select a dataset first.');return}openForm({title:`Add validation rule — ${d.name}`,values:{type:'required',col:'0'},fields:[

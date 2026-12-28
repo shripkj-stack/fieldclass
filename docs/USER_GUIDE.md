@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.96)
+# FieldClass: Biology Research & Teaching — User guide (version 1.96.1)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -47,9 +47,13 @@ From version 1.65 the workspace is kept in the browser's database in parts, one 
 
 You can open FieldClass in two windows or tabs, for example to read a result beside your data. From version 1.77 each window takes over what the other one saves. In earlier versions the window that saved last could overwrite the datasets of the other, so keep one window open there.
 
-A message tells you when something came from the other window. Click **Show on this page** to see it; the page is not redrawn by itself, because you may be filling in a form.
+A message tells you when something came from the other window. Click **Show on this page** to see it; a page is not redrawn by itself, because you may be filling in a form.
 
-If the same record was changed in both windows, both versions are kept. The other one has “(from the other window)” after its name. Compare them and delete the one that you do not need.
+If the same record was changed in both windows, both versions are kept, whatever kind of record it is: a question, an evidence record, an effect size or a dataset. The window that saved last keeps its version in your work. The other version is kept beside your work, so it is never counted as one more study or question. Press **Compare the versions** in the message, on the Home page or in Settings & Backup. You see what differs, and choose **Keep the one in use**, **Use the other version** or, where it makes sense, **Keep both as separate records**. Each choice can be undone right after it.
+
+**A form that was open** while the other window saved the same record takes over what was changed there in the fields you did not touch. If you both changed the same field, FieldClass shows you the other value before it saves.
+
+**A table of data** is drawn again when the other window changed it. An entry you are typing goes to its own row; if that row can no longer be told for certain, nothing is written and your entry is shown, so that you can type it again.
 
 This works for the same file in the same browser on one computer. It does not connect two computers or two browsers.
 

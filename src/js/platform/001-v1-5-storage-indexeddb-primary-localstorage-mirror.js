@@ -32,12 +32,12 @@ function idbWriteParts(parts,savedAt,sync){return new Promise((res,rej)=>{try{co
 function fcWsTake(was,R){let now;try{now=fcWsParts(state)}catch(e){idbWritten=null;idbRev='';return}const X=fcWsMerge(was,now,R.parts,fcWsNewId);
  for(const k of new Set([...Object.keys(now),...Object.keys(X.parts)])){if(k==='_savedAt'||k==='appVersion'||now[k]===X.parts[k])continue;if(!(k in X.parts)){delete state[k];continue}
   const v=JSON.parse(X.parts[k]),old=state[k];
-  if(Array.isArray(v)&&Array.isArray(old)&&k!=='analyses'){const by=new Map(old.filter(r=>r&&r.id!==undefined).map(r=>[String(r.id),r]));
+  if(Array.isArray(v)&&Array.isArray(old)&&k!=='analyses'){const by=new Map(old.filter(r=>r&&r.id!==undefined).map(r=>[String(r.id),r]));fcStep('fcSeenNote',k,old,v);
    const next=v.map(r=>{const o=r&&r.id!==undefined?by.get(String(r.id)):null;if(!o)return r;if(JSON.stringify(o)!==JSON.stringify(r)){for(const q of Object.keys(o))if(!(q in r))delete o[q];Object.assign(o,r)}return o});old.length=0;fcPush(old,next)}
   else state[k]=v}
  normalizeState(false);fcStep('fcAnLogAfterWindows');fcStep('rvAuditReset');
  if(idbPending!==null||fcWsPlan(R.parts,fcWsParts(state)).put.some(k=>k!=='_savedAt'&&k!=='appVersion'))save();else fcMirror(fcWsParts(state));
- fcStep('fcWsTold',R)}
+ fcStep('fcWsTold',{...R,copies:R.copies+X.copies});fcStep('fcTwoWinTable')}
 /* The other open windows are told about a save, and take it over at once */
 let fcWsChan=null;try{fcWsChan=new BroadcastChannel(KEY)}catch(e){}
 function fcWsTell(){try{if(fcWsChan)fcWsChan.postMessage('saved')}catch(e){}}
@@ -49,7 +49,7 @@ window.addEventListener('focus',()=>{let r='';try{r=localStorage.getItem(FC_REV_
 function idbGetParts(keys){return new Promise((res,rej)=>{try{const os=idbDB.transaction(IDB_STORE,'readonly').objectStore(IDB_STORE),got={};let n=keys.length;if(!n)return res(got);
  for(const k of keys){const q=os.get(FC_WS_PREFIX+k);q.onsuccess=()=>{if(q.result!==undefined)got[k]=q.result;if(!--n)res(got)};q.onerror=()=>rej(q.error)}}catch(e){rej(e)}})}
 function idbQueue(job){idbPending=job;if(idbBusy)return;idbBusy=true;(async()=>{while(idbPending!==null){const j=idbPending;idbPending=null;try{await idbWriteParts(j.parts,j.savedAt,j.sync);idbLastOK=Date.now();if(lsMirrorOK)saveWarned=false}catch(e){idbWritten=null;storageEngine='localStorage (IndexedDB failed)';if(!lsMirrorOK)storageWarn('changes could not be saved ('+(e&&e.name||e)+'). Browser storage may be full or blocked.')}}idbBusy=false})()}
-function save(){if(!storageReady)return true;fcStep('rvAuditStep');state._savedAt=Date.now();state.appVersion=APP_VERSION;backupDirty=true;fcStep('fcwChanged');let parts;try{parts=fcWsParts(state)}catch(e){storageWarn('the workspace could not be serialised ('+e.message+').');return false}
+function save(){if(!storageReady)return true;fcStep('fcSeenCheck');fcStep('rvAuditStep');state._savedAt=Date.now();state.appVersion=APP_VERSION;backupDirty=true;fcStep('fcwChanged');let parts;try{parts=fcWsParts(state)}catch(e){storageWarn('the workspace could not be serialised ('+e.message+').');return false}
  if(idbDB){/* not when another window has just saved: the second copy follows when both are combined */let r='';try{r=localStorage.getItem(FC_REV_KEY)||''}catch(e){}if(!r||!idbRev||r===idbRev)fcMirror(parts);idbQueue({parts,savedAt:state._savedAt})}
  else{fcMirror(parts);if(!lsMirrorOK){storageWarn('changes could not be saved to browser storage. Storage may be full or blocked.');return false}}
  return true}

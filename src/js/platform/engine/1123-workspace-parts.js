@@ -30,26 +30,50 @@ function fcWsRestore(meta,got){const st={},missing=[],bad=[];
    base = the parts both copies started from, mine = this window now, theirs = what the other window saved. A kind of
    record that only one side changed is taken from that side. When both changed it, lists are combined record by record:
    additions and changes of both sides are kept, a deletion counts unless the other side changed that record, and when
-   both sides changed the same record this window's version stays and, for your own work, the other version is added as
-   a copy. base = {} when it is not known: then nothing counts as deleted. newId() makes an id for such a copy.
-   Returns {parts, added, copies, foreign: the kinds that now differ from mine}. */
+   both sides changed the same record this window's version stays and the other one is kept whole in otherVersions
+   (v1.96.1), outside the data, so that it is never counted as one more study, answer or animal. The two are not mixed
+   field by field, because fields can belong together (an effect and its variance); only a dataset is, see fcWsMergeData.
+   base = {} when it is not known: then nothing counts as deleted. newId() makes the ids of the kept versions.
+   Returns {parts, added, copies: how many versions were kept, conflicts, foreign: the kinds that now differ from mine}. */
+/* Lists that the app writes by itself: a second version of these has nothing to compare */
+const FC_WS_AUTO=new Set(['otherVersions','reviews','analyses','trash','auditLog','dataQualityLogs','reviewLog','paperLog','metaHistory','extractionVersions','datasetVersions']);
+/* Work kept as one record: an exam paper and an observation being recorded */
+const FC_WS_WORK=new Set(['examWorking','behaviourRec']);
+const FC_WS_STAMPS=new Set(['updated','modified','at','order']);/* fields that say when or where, not what */
+function fcWsDiff(a,b){a=a||{};b=b||{};return [...new Set([...Object.keys(a),...Object.keys(b)])].filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k]))}
+/* What a record is called, for the list of kept versions */
+function fcWsName(r){for(const k of ['title','name','question','study','topic','outcome','database','student','label'])if(r&&typeof r[k]==='string'&&r[k].trim())return r[k].trim().slice(0,120);return ''}
+function fcWsKept(list,rec,rv){return {list,rid:rec&&rec.id!==undefined?rec.id:null,...(rv&&rv!=='main'?{rv}:{}),label:fcWsName(rec),rec}}
+/* Add kept versions to the list, each once */
+function fcWsKeepIn(list,conflicts,newId,at){const L=Array.isArray(list)?list.slice():[];let n=0;for(const c of conflicts){const t=JSON.stringify(c.rec);if(L.some(o=>o.list===c.list&&String(o.rid)===String(c.rid)&&(o.rv||'')===(c.rv||'')&&JSON.stringify(o.rec)===t))continue;L.push({id:newId('ov'+(L.length+1)),at,...c});n++}return {list:L,n}}
+/* One side only gained fields that the record did not have, as when a page completes an old record: that is no second
+   version. The other side's record with these fields, or null. */
+function fcWsMergeAdded(b,m,t){const J=JSON.stringify,ch=x=>fcWsDiff(b,x).filter(k=>!FC_WS_STAMPS.has(k)&&J(m[k])!==J(t[k])),dm=ch(m),dt=ch(t),
+  gained=(d,o)=>d.every(k=>!(k in b)&&!o.includes(k)),put=(to,from,d)=>{const o={...to};for(const k of d)o[k]=from[k];return o};
+ return gained(dm,dt)?put(t,m,dm):gained(dt,dm)?put(m,t,dt):null}
+/* One dataset changed in both windows: the values in one, the name, description or a variable's settings in the other,
+   go together. The same part in both, or a change of the columns against any change of the table, does not (null). */
+function fcWsMergeData(b,m,t){const s=k=>!FC_WS_STAMPS.has(k),dm=fcWsDiff(b,m).filter(s),dt=fcWsDiff(b,t).filter(s),T=new Set(['columns','rows','schema']),col=x=>x.includes('columns'),tab=x=>x.some(k=>T.has(k));
+ if(dm.some(k=>dt.includes(k)&&JSON.stringify(m[k])!==JSON.stringify(t[k]))||(col(dm)&&tab(dt))||(col(dt)&&tab(dm)))return null;
+ const o={...m};for(const k of dt)if(t[k]===undefined)delete o[k];else o[k]=t[k];if(t.updated>o.updated)o.updated=t.updated;return o}
 function fcWsRecKeys(list){const seen=new Map();return list.map(r=>{const k=r&&typeof r==='object'&&r.id!==undefined&&r.id!==null?'i'+r.id:'t'+JSON.stringify(r),n=seen.get(k)||0;seen.set(k,n+1);return n?k+'#'+n:k})}
-function fcWsMergeList(B,M,T,copy,newId){const kb=fcWsRecKeys(B),km=fcWsRecKeys(M),kt=fcWsRecKeys(T),tx=(K,L)=>new Map(K.map((k,i)=>[k,JSON.stringify(L[i])])),b=tx(kb,B),m=tx(km,M),t=tx(kt,T),out=[],keys=[];let added=0,copies=0;
+function fcWsMergeList(B,M,T,kind){const kb=fcWsRecKeys(B),km=fcWsRecKeys(M),kt=fcWsRecKeys(T),tx=(K,L)=>new Map(K.map((k,i)=>[k,JSON.stringify(L[i])])),b=tx(kb,B),m=tx(km,M),t=tx(kt,T),out=[],keys=[],conflicts=[];let added=0;
  M.forEach((r,i)=>{const k=km[i],mine=m.get(k),th=t.get(k),bs=b.get(k);
   if(th===undefined){if(bs!==undefined&&bs===mine)return;out.push(r);keys.push(k);return}      // deleted there: gone, unless it was changed here
   if(mine===th||bs===th){out.push(r);keys.push(k);return}
   if(bs===mine){out.push(T[kt.indexOf(k)]);keys.push(k);return}
-  out.push(r);keys.push(k);const o=copy&&bs!==undefined?JSON.parse(th):null;if(!o||o.id===undefined)return;
-  const f=['name','title'].find(x=>typeof o[x]==='string');if(!f)return;o.id=newId(o.id);o[f]+=' (from the other window)';out.push(o);keys.push('c'+k);copies++});
+  const o=k[0]==='i'&&r&&typeof r==='object'&&!FC_WS_AUTO.has(kind)?JSON.parse(th):null;   // changed in both
+  if(o&&bs!==undefined){const B0=JSON.parse(bs),g=fcWsMergeAdded(B0,r,o)||(kind==='datasets'?fcWsMergeData(B0,r,o):null);if(g){out.push(g);keys.push(k);return}}
+  out.push(r);keys.push(k);if(o&&fcWsDiff(r,o).some(f=>!FC_WS_STAMPS.has(f)))conflicts.push(o)});
  T.forEach((r,i)=>{const k=kt[i];if(m.has(k))return;const bs=b.get(k);if(bs!==undefined&&bs===t.get(k))return;   // deleted here
   /* put it after the record it follows there, or first */
   let at=0;for(let j=i-1;j>=0;j--){const q=keys.indexOf(kt[j]);if(q>=0){at=q+1;break}}if(i>0&&!at)at=out.length;
   out.splice(at,0,r);keys.splice(at,0,k);added++});
- return {list:out,added,copies}}
-function fcWsMerge(base,mine,theirs,newId){const out={},foreign=[];let added=0,copies=0;base=base||{};
+ return {list:out,added,conflicts}}
+function fcWsMerge(base,mine,theirs,newId,nested){const out={},foreign=[],conflicts=[];let added=0,copies=0,rvNow='';base=base||{};
  /* v1.85: the other window may have another review open; compare both with the review that is open here */
- if(mine.reviews!==undefined||theirs.reviews!==undefined){const id=rvwCur({reviewId:mine.reviewId?JSON.parse(mine.reviewId):''}),R=mine.reviews?JSON.parse(mine.reviews):[],t=(R.find(r=>String(r.id)===id)||{}).title;theirs=rvwAlignParts(theirs,id,t);if(Object.keys(base).length)base=rvwAlignParts(base,id,t);
-  if(mine.reviews!==undefined&&theirs.reviews!==undefined){const T=JSON.parse(theirs.reviews),B=base.reviews?JSON.parse(base.reviews):[];let ch=false;R.forEach(m=>{const x=T.find(r=>String(r.id)===String(m.id)),b=B.find(r=>String(r.id)===String(m.id));if(!x||!m.data||!x.data||JSON.stringify(m.data)===JSON.stringify(x.data))return;const g=fcWsMerge(b&&b.data?fcWsParts(b.data):{},fcWsParts(m.data),fcWsParts(x.data),newId);if(JSON.stringify(m.data)!==fcWsJoin(g.parts))ch=true;added+=g.added;copies+=g.copies;m.data=x.data=JSON.parse(fcWsJoin(g.parts));if(b&&m.title===b.title)m.title=x.title;else x.title=m.title});
+ if(mine.reviews!==undefined||theirs.reviews!==undefined){const id=rvwCur({reviewId:mine.reviewId?JSON.parse(mine.reviewId):''}),R=mine.reviews?JSON.parse(mine.reviews):[],t=(R.find(r=>String(r.id)===id)||{}).title;theirs=rvwAlignParts(theirs,id,t);if(Object.keys(base).length)base=rvwAlignParts(base,id,t);rvNow=id;
+  if(mine.reviews!==undefined&&theirs.reviews!==undefined){const T=JSON.parse(theirs.reviews),B=base.reviews?JSON.parse(base.reviews):[];let ch=false;R.forEach(m=>{const x=T.find(r=>String(r.id)===String(m.id)),b=B.find(r=>String(r.id)===String(m.id));if(!x||!m.data||!x.data||JSON.stringify(m.data)===JSON.stringify(x.data))return;const g=fcWsMerge(b&&b.data?fcWsParts(b.data):{},fcWsParts(m.data),fcWsParts(x.data),newId,true);for(const c of g.conflicts)conflicts.push(fcWsKept(c.list,c.rec,String(m.id)));if(JSON.stringify(m.data)!==fcWsJoin(g.parts))ch=true;added+=g.added;m.data=x.data=JSON.parse(fcWsJoin(g.parts));if(b&&m.title===b.title)m.title=x.title;else x.title=m.title});
    if(ch){foreign.push('reviews')}mine={...mine,reviews:JSON.stringify(R)};theirs={...theirs,reviews:JSON.stringify(T)}}}
  for(const k of [...Object.keys(mine),...Object.keys(theirs).filter(x=>!(x in mine))]){const b=base[k],m=mine[k],t=theirs[k];
   if(m===t||t===b){if(m!==undefined)out[k]=m;continue}
@@ -58,12 +82,14 @@ function fcWsMerge(base,mine,theirs,newId){const out={},foreign=[];let added=0,c
   if(t===undefined){out[k]=m;continue}
   const M=JSON.parse(m),T=JSON.parse(t),B=b===undefined?undefined:JSON.parse(b);let r=m;
   if(k==='analysisLog')r=JSON.stringify(fcWsMergeLog(B,M,T));
-  else if(Array.isArray(M)&&Array.isArray(T)){const own=!!(FC_WS[k]&&FC_WS[k].mine),x=fcWsMergeList(Array.isArray(B)?B:[],M,T,own&&k!=='analyses'&&k!=='analysisPlans',newId);r=JSON.stringify(x.list);if(own)added+=x.added;copies+=x.copies}
+  else if(Array.isArray(M)&&Array.isArray(T)){const own=!!(FC_WS[k]&&FC_WS[k].mine),x=fcWsMergeList(Array.isArray(B)?B:[],M,T,k);r=JSON.stringify(x.list);if(own)added+=x.added;for(const o of x.conflicts)conflicts.push(fcWsKept(k,o,RVW_KEYS.includes(k)?rvNow:''))}
+  else if(FC_WS_WORK.has(k)&&M&&T)conflicts.push(fcWsKept(k,T))
   else if(FC_WS[k]&&FC_WS[k].kind==='settings'&&M&&T&&!Array.isArray(M)&&!Array.isArray(T)){const o={...M},B0=B&&typeof B==='object'?B:{},J=JSON.stringify;
    for(const q of new Set([...Object.keys(M),...Object.keys(T)]))if(J(M[q])===J(B0[q])){if(T[q]===undefined)delete o[q];else o[q]=T[q]}r=J(o)}
   else if(k==='_savedAt')r=String(Math.max(M,T));
   out[k]=r;if(r!==m)foreign.push(k)}
- return {parts:out,added,copies,foreign:[...new Set(foreign)].filter(k=>k!=='_savedAt'&&k!=='appVersion')}}
+ if(conflicts.length&&!nested){const g=fcWsKeepIn(out.otherVersions?JSON.parse(out.otherVersions):[],conflicts,newId,Date.now());copies=g.n;if(g.n){out.otherVersions=JSON.stringify(g.list);foreign.push('otherVersions')}}
+ return {parts:out,added,copies,conflicts,foreign:[...new Set(foreign)].filter(k=>k!=='_savedAt'&&k!=='appVersion')}}
 /* The tamper-evident log is a chain, so the entries of this window are written again after those of the other window.
    A record that both windows know may need one more entry; the page adds it (fcAnLogAppend) when it takes the result over. */
 function fcWsMergeLog(B,M,T){const E=x=>x&&Array.isArray(x.entries)?x.entries:[],b=E(B),m=E(M),t=E(T);if(!m.length)return T;if(!t.length)return M;

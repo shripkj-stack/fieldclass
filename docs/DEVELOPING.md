@@ -245,6 +245,12 @@ the groups, `cvProfile()` finds the intervals. `biology/1177-…` is one page pr
   combines both copies before anything is written. `fcWsTake()` then updates `state` in place, so an open form keeps its record. Windows
   tell each other with a `BroadcastChannel`; the `storage` event and `focus` are the fallback. `1175-two-windows.js` shows the message.
   A new kind of record needs nothing extra, but records of a list should have an `id`.
+- **Two versions of a record (v1.96.1).** What both windows changed is kept whole in `state.otherVersions` (`fcWsKept`), outside the data, for
+  every list except those in `FC_WS_AUTO`. Fields are not mixed, because an effect and its variance belong together. Two exceptions:
+  `fcWsMergeAdded` (a page completed an old record) and `fcWsMergeData` (one dataset, different parts). `FC_SEEN` in `1175-two-windows.js`
+  remembers what the other window changed until this page shows it again; `fcSeenCheck()` runs before every save and `openForm()` asks
+  `fcSeenForm()`, which finds the record by `values.id`: pass the record, or a copy with its `id`, as `values`.
+- **Never write by position after a wait.** Another window may have deleted a row. The dataset table checks with `fcCellMoved()`.
 - **Long lists.** Use `fcMax(list)`, `fcMin(list)` and `fcPush(to, list)` (`platform/engine/000b-lists.js`), not `Math.max(...list)` or `push(...list)`: a browser stops
   with an error above about 125,000 values. `check_source.mjs` refuses the old form.
 - **Logo.** `fcLogoShapes(small)` in `platform/engine/031-…js` holds the shapes once; `fcLogoSVG()` there and `brtdDrawIcon()` (canvas,
@@ -490,7 +496,7 @@ as downloads on the workflow run.
 | `home_range.spec.mjs` | home range: the example, metres and degrees, choices, warnings, refusals, files for GIS, escaping |
 | `cox.spec.mjs` | Cox regression: the example, groups and reference, strata, repeated individuals, missing cells, refusals, warnings, escaping |
 | `curves.spec.mjs` | enzyme kinetics and growth curves: the examples, groups, inhibitors, refusals, warnings; the button of the narrow side menu |
-| `two-windows.spec.mjs` | two windows keep the work of both; 200,000 rows; the logo, the name and the faults of the v1.76 audit |
+| `two-windows.spec.mjs` | two and three windows keep the work of all; open forms, editors and table cells; comparing versions; 200,000 rows; the logo, the name and the faults of the v1.76 audit |
 | `paste.spec.mjs` | every example pasted as spreadsheet cells gives the same result; thousands, headings, two columns, refusals, the notes |
 | `back-reset.spec.mjs`, `water-quality.spec.mjs`, `shortcut.spec.mjs` | Back and Forward, links to the page above, Reset with Undo in every calculation; water quality; steps for the Windows shortcut |
 | `phone.spec.mjs` | at 360 px: the menu panel and the keyboard in it, nothing wider than the screen, fields of 16 px, results brought into view; the reports of the smaller tools |

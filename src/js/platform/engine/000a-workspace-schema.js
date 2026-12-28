@@ -35,7 +35,7 @@ const FC_WORKSPACE=[
  ['quizzes','list','Quizzes',{mine:1,lazy:1}],['quizResults','list','Quiz results',{mine:1,lazy:1}],['examWorking','record','Exam paper being written'],
  ['coverageCfg','settings','Syllabus coverage settings'],['lecUI','settings','Lecture planner view'],['questionPromptCfg','settings','AI question prompt settings'],
  // You and the app
- ['profile','settings','Your profile'],['trash','list','Recently deleted',{lazy:1}],['welcomeDone','value','Welcome card hidden',{type:'boolean',def:false}],
+ ['profile','settings','Your profile'],['trash','list','Recently deleted',{lazy:1}],['otherVersions','list','Versions kept from another window',{lazy:1}],['welcomeDone','value','Welcome card hidden',{type:'boolean',def:false}],
  ['useAs','value','How you use FieldClass',{type:'string',def:''}],
  ['appVersion','value','FieldClass version',{type:'string',def:''}],['_savedAt','value','Last saved',{type:'number',def:0}]];
 const FC_WS=Object.fromEntries(FC_WORKSPACE.map(([key,kind,label,o])=>[key,{key,kind,label,...(o||{})}]));
