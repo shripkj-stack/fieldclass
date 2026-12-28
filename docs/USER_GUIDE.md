@@ -9,7 +9,7 @@
 ## Contents
 
 1. [Getting started](#1-getting-started) — What FieldClass is, opening it, where your work is kept, backups, privacy and removing your data.
-2. [Video tutorials](#2-video-tutorials) — Eighteen short narrated videos (2–5 minutes each) that show FieldClass step by step.
+2. [Video tutorials](#2-video-tutorials) — Nineteen short narrated videos (2–5 minutes each) that show FieldClass step by step.
 3. [What FieldClass can do](#3-what-fieldclass-can-do) — Why use FieldClass, how it helps keep results honest, and every module and analysis on one page.
 4. [Home Dashboard](#4-home-dashboard) — Overview of your workspace, tasks and deadlines, and your profile.
 5. [Data Laboratory (Scientific Data Manager)](#5-data-laboratory-scientific-data-manager) — Design data sheets for your study, enter and check data, export documented Excel and CSV files.
@@ -254,7 +254,7 @@ The menu opens from the ☰ button at the top left, so the page has the whole wi
 
 ## 2. Video tutorials
 
-*Eighteen short narrated videos (2–5 minutes each) that show FieldClass step by step.* 
+*Nineteen short narrated videos (2–5 minutes each) that show FieldClass step by step.* 
 
 The videos are on YouTube, so watching them needs an internet connection; FieldClass itself keeps working offline. On pages that have a video, a **▶ Video** button appears in the top bar next to **📖 Help**. On Home and in this guide it opens the list of all videos; on a tool page it opens the video about that tool.
 
@@ -278,10 +278,11 @@ The videos are on YouTube, so watching them needs an internet connection; FieldC
 | 16 | [Home range from GPS positions: kernel, MCP and overlap](https://youtu.be/fInlnHVYZyQ) — Import positions, find a typing mistake with the warnings and the map, and measure areas and overlap<br>*In FieldClass: Biology Toolkit → Home range* | 3:55 |
 | 17 | [Point pattern analysis: Ripley’s K and Clark–Evans, step by step](https://youtu.be/YgoNv9p208k) — Import mapped positions, describe the plot, test each group against random patterns, and read the chart<br>*In FieldClass: Biology Toolkit → Point pattern* | 3:41 |
 | 18 | [Spatial autocorrelation and Moran’s I, step by step](https://youtu.be/4jOmSedlOGY) — Import places with a value, choose the neighbours, read the map, and see how far the similarity reaches<br>*In FieldClass: Biology Toolkit → Spatial autocorrelation* | 3:41 |
+| 19 | [Black out names in a PDF or screenshot, and lock it with a password, step by step](https://youtu.be/V2xbA92kYYo) — Remove names and numbers from a PDF or a screenshot, check that they are really gone, and set or remove a password<br>*In FieldClass: Document Studio → Black out text, and Password* | 3:18 |
 
-Videos 1, 2 and 11 show version 1.76, video 12 shows version 1.84, video 13 shows version 1.85, video 14 shows version 1.91.1, videos 15 and 16 show version 1.93, and videos 17 and 18 show version 1.94. Videos 3 to 10 were recorded before version 1.69, so the colours, icons and the position of some buttons differ from what you see now; the steps are the same.
+Videos 1, 2 and 11 show version 1.76, video 12 shows version 1.84, video 13 shows version 1.85, video 14 shows version 1.91.1, videos 15 and 16 show version 1.93, videos 17 and 18 show version 1.94, and video 19 shows version 1.95.1. Videos 3 to 10 were recorded before version 1.69, so the colours, icons and the position of some buttons differ from what you see now; the steps are the same.
 
-All eighteen: [FieldClass tutorials playlist](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
+All nineteen: [FieldClass tutorials playlist](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
 
 ### News of new versions
 

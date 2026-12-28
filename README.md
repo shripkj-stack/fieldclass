@@ -44,6 +44,7 @@ Short narrated tutorials on the [**FieldClass YouTube channel**](https://www.you
 | 16 | [Home range from GPS positions: kernel, MCP and overlap](https://youtu.be/fInlnHVYZyQ) | 3:55 |
 | 17 | [Point pattern analysis: Ripley’s K and Clark–Evans, step by step](https://youtu.be/YgoNv9p208k) | 3:41 |
 | 18 | [Spatial autocorrelation and Moran’s I, step by step](https://youtu.be/4jOmSedlOGY) | 3:41 |
+| 19 | [Black out names in a PDF or screenshot, and lock it with a password, step by step](https://youtu.be/V2xbA92kYYo) | 3:18 |
 
 The videos are screen recordings of FieldClass with its built-in example data (video 9 uses a demo course, question bank and simulated class results; video 10 uses invented references and effect sizes); the narration uses an AI-generated voice.
 
