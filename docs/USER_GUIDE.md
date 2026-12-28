@@ -9,7 +9,7 @@
 ## Contents
 
 1. [Getting started](#1-getting-started) — What FieldClass is, opening it, where your work is kept, backups, privacy and removing your data.
-2. [Video tutorials](#2-video-tutorials) — Fourteen short narrated videos (2–5 minutes each) that show FieldClass step by step.
+2. [Video tutorials](#2-video-tutorials) — Sixteen short narrated videos (2–5 minutes each) that show FieldClass step by step.
 3. [What FieldClass can do](#3-what-fieldclass-can-do) — Why use FieldClass, how it helps keep results honest, and every module and analysis on one page.
 4. [Home Dashboard](#4-home-dashboard) — Overview of your workspace, tasks and deadlines, and your profile.
 5. [Data Laboratory (Scientific Data Manager)](#5-data-laboratory-scientific-data-manager) — Design data sheets for your study, enter and check data, export documented Excel and CSV files.
@@ -254,7 +254,7 @@ The menu opens from the ☰ button at the top left, so the page has the whole wi
 
 ## 2. Video tutorials
 
-*Fourteen short narrated videos (2–5 minutes each) that show FieldClass step by step.* 
+*Sixteen short narrated videos (2–5 minutes each) that show FieldClass step by step.* 
 
 The videos are on YouTube, so watching them needs an internet connection; FieldClass itself keeps working offline. On pages that have a video, a **▶ Video** button appears in the top bar next to **📖 Help**. On Home and in this guide it opens the list of all videos; on a tool page it opens the video about that tool.
 
@@ -274,10 +274,12 @@ The videos are on YouTube, so watching them needs an internet connection; FieldC
 | 12 | [Digital blackboard and presentations for teachers](https://youtu.be/AQta8DUGECc) — Write on a PDF or a picture, zoom, point, save the board, import slides and present them<br>*In FieldClass: Teaching Studio: Blackboard and Presentations* | 3:22 |
 | 13 | [Literature review step by step: import, screening, PRISMA, meta-analysis and citations](https://youtu.be/ALt5p8HqV_A) — Import references, screen them, collect the data, make a forest plot, and write with citations<br>*In FieldClass: Research Hub* | 3:04 |
 | 14 | [Repeat your statistics on new data: Excel import, Analysis history and recipes](https://youtu.be/qrxpQk45o3c) — Import an Excel file, run the tests once, save a recipe, and run it again on next year’s data<br>*In FieldClass: Statistics Lab → Analysis history* | 4:40 |
+| 15 | [Cox regression step by step: hazard ratios from an Excel file](https://youtu.be/eTP5w-HtfT4) — Import an Excel file, add several factors, read the hazard ratios in plain words, and check them<br>*In FieldClass: Biology Toolkit → Cox regression* | 3:59 |
+| 16 | [Home range from GPS positions: kernel, MCP and overlap](https://youtu.be/fInlnHVYZyQ) — Import positions, find a typing mistake with the warnings and the map, and measure areas and overlap<br>*In FieldClass: Biology Toolkit → Home range* | 3:55 |
 
-Videos 1, 2 and 11 show version 1.76, video 12 shows version 1.84, video 13 shows version 1.85, and video 14 shows version 1.91.1. Videos 3 to 10 were recorded before version 1.69, so the colours, icons and the position of some buttons differ from what you see now; the steps are the same.
+Videos 1, 2 and 11 show version 1.76, video 12 shows version 1.84, video 13 shows version 1.85, video 14 shows version 1.91.1, and videos 15 and 16 show version 1.93. Videos 3 to 10 were recorded before version 1.69, so the colours, icons and the position of some buttons differ from what you see now; the steps are the same.
 
-All fourteen: [FieldClass tutorials playlist](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
+All sixteen: [FieldClass tutorials playlist](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
 
 ### News of new versions
 

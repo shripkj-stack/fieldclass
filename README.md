@@ -40,6 +40,8 @@ Short narrated tutorials on the [**FieldClass YouTube channel**](https://www.you
 | 12 | [Digital blackboard and presentations for teachers: import PDF, zoom, present, save](https://youtu.be/AQta8DUGECc) | 3:22 |
 | 13 | [Literature review step by step: import, screening, PRISMA, meta-analysis and citations](https://youtu.be/ALt5p8HqV_A) | 3:04 |
 | 14 | [Repeat your statistics on new data: Excel import, Analysis history and recipes](https://youtu.be/qrxpQk45o3c) | 4:40 |
+| 15 | [Cox regression step by step: hazard ratios from an Excel file](https://youtu.be/eTP5w-HtfT4) | 3:59 |
+| 16 | [Home range from GPS positions: kernel, MCP and overlap](https://youtu.be/fInlnHVYZyQ) | 3:55 |
 
 The videos are screen recordings of FieldClass with its built-in example data (video 9 uses a demo course, question bank and simulated class results; video 10 uses invented references and effect sizes); the narration uses an AI-generated voice.
 
