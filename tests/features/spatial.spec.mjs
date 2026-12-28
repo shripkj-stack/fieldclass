@@ -28,6 +28,11 @@ test('plots of another shape, points outside, one species, evenly spaced points'
   await page.locator('#spPlot').selectOption('auto'); await run(page, 'sp'); await expect(o.locator('[data-plaus="pp-plot-guessed"]')).toHaveCount(1); await page.locator('#spPlot').selectOption('rect'); await run(page, 'sp'); await expect(o).toContainText('Give the size of the plot');
 });
 
+test('going from box to box with mouse and keyboard keeps every size of the plot', async ({ app }) => {
+  const { page } = app; await start(page, 'points', 'x,y\n1,1\n12,3\n4,5\n16,6\n8,8\n2,9'); await page.locator('#spX0').click(); await page.keyboard.type('0'); await page.locator('#spX1').click(); await page.keyboard.type('20'); await page.keyboard.press('Tab'); await page.keyboard.type('0'); await page.keyboard.press('Tab'); await page.keyboard.type('10');
+  await run(page, 'sp'); expect(await page.evaluate(() => SP.res.area)).toBe(200); await page.locator('#spPlot').selectOption('auto'); await page.locator('#spPlot').selectOption('rect'); expect(await page.evaluate(() => ['spX0', 'spX1', 'spY0', 'spY1'].map(k => document.getElementById(k).value))).toEqual(['0', '20', '0', '10']);
+});
+
 test('latitude and longitude give the same result as metres', async ({ app }) => {
   const { page } = app, g = rnd(11), P = Array.from({ length: 40 }, () => [500000 + g() * 300, 2480000 + g() * 200]), C = [[500000, 2480000], [500300, 2480000], [500300, 2480200], [500000, 2480200]];
   const [ll, cc] = await page.evaluate(([P, C]) => [P, C].map(A => A.map(p => hrUtmBack(p[0], p[1], 45, false))), [P, C]);
