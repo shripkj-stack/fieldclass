@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.94)
+# FieldClass: Biology Research & Teaching — User guide (version 1.95)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -1207,13 +1207,25 @@ The **Open population: size and arrivals** card in Mark–recapture uses the sam
 
 *Private PDF tools that never upload your files.* 
 
-Merge PDFs (and images as pages), organise pages (reorder, rotate, delete), split or extract pages, images → PDF (e.g. photographed field sheets), PDF → images, compress, make handouts and booklets, add watermarks and page numbers, inspect and remove metadata, and extract text. The PDF engines are built into the app; files are held in memory only and nothing is uploaded. The original file is never changed; every tool saves a new copy. Merge, organise and split keep the bookmarks, links and fillable fields that belong to the pages you use, and tell you what could not be kept. A PDF that is protected against changes can be turned into images, read, or compressed with the strong method, but not edited. 
+Merge PDFs (and images as pages), organise pages (reorder, rotate, delete), split or extract pages, images → PDF (e.g. photographed field sheets), PDF → images, compress, make handouts and booklets, add watermarks and page numbers, inspect and remove metadata, and extract text. The PDF engines are built into the app; files are held in memory only and nothing is uploaded. The original file is never changed; every tool saves a new copy. Merge, organise and split keep the bookmarks, links and fillable fields that belong to the pages you use, and tell you what could not be kept. A PDF that is protected against changes can be turned into images, read, blacked out, or compressed with the strong method. For the other tools, first take off the password under **Password**. 
 
 **👁 Preview first** shows the result page by page before anything is saved. After saving, **Go on with this new file** takes the result straight into another tool, or opens it on the blackboard. No PDF at hand? **Try it with a practice PDF** makes an invented lesson of 8 slides.
 
 **🗜 Compress** has three methods. **Smaller pictures** makes only the pictures smaller: the text stays text and can still be searched. It suits slides and reports with photos. **Clean-up only** changes nothing in the look and saves little. **Strong** turns every page into a picture; it suits scans, but the text can no longer be searched.
 
 **🖨 Handouts & booklet** puts 2, 4, 6 or 9 pages or slides on one sheet of paper, or 1 to 3 with lines for notes, with a heading in any language. To print PowerPoint slides this way, save them as a PDF first. **Booklet** puts the pages in the right order for folding: print on both sides, choose “flip on short edge”, and fold the pile in the middle.
+
+**🔲 Black out text (from version 1.95)** takes names, roll numbers, addresses, signatures or faces out of a copy.
+
+1. Write the words, one on each line, and press **Find and cover**. **Cover e-mail addresses** and **Cover long numbers** look for these by themselves.
+2. Go through **every page**. Draw a box over anything else: words inside pictures, handwriting and scans are not found. **Same box on all pages** helps with a name in the header.
+3. Press **Black out and save copy**, open the new file and look at it once more.
+
+A page with a black box becomes a picture that was painted black before it was stored, so nothing is left under the box. The other pages stay text, but only what is shown on them is copied. Author, title, bookmarks, comments, attached files, scripts and form fields are left out. The finished file is opened again and searched before you get it, and you are told when a covered word still stands on another page. To make the pages searchable again, use **Read scanned pages (OCR)** on the new file.
+
+**What it cannot do for you.** It does not know who can be recognised from the rest of the text, such as “the only woman in the class of 1998”. The length of a box can give away a short word. A black box drawn in a word processor or with a highlighter in a PDF reader only covers the text, and it can be copied from under it: use this tool instead. Send the new file, not the original.
+
+**🔒 Password (from version 1.95)** saves a copy that is encrypted with AES-256 and opens only with the password. **A forgotten password cannot be recovered by anyone**, so keep the original, and send the password separately from the file. You can also ask reader programs not to allow printing, copying or changes. This is only a request that some programs ignore. For a file that already has a password, the same tool saves a copy without it, when you know the password. After that, all tools can use the file.
 
 **🛡 Metadata & privacy** shows what a PDF carries besides its pages: author, software and dates, attached files, scripts, form data and comments. Tick what you want to remove and save a cleaned copy; from version 1.85.1 the finished copy is searched before you get it. Copies that were cleaned with an earlier version can still store removed attachments and comments: clean the original again. **Hidden pages** are pages that are stored in the file but not shown. Versions before 1.86 could leave them in a PDF made with Split / extract, Organise pages or Merge, when a link or a form field led to a page that was not taken. If you shared such a file, make it again. Names in the text or pictures of the pages are not removed.
 

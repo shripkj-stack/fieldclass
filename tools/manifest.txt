@@ -280,7 +280,9 @@ src/js/research/1196-evidence.js
 src/js/research/1197-cite.js
 src/js/research/1198-example-review.js
 src/js/documents/engine/1200-handouts-pictures.js
+src/js/documents/engine/1211-black-out-and-passwords.js
 src/js/documents/1200-handouts-pictures.js
+src/js/documents/1211-black-out-and-passwords.js
 src/js/platform/engine/1201-folder.js
 src/js/platform/1201-folder.js
 src/js/platform/engine/1203-work-copy.js
