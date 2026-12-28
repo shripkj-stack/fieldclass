@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.95.1 — 2026-12-28
+**A repair for “Black out text”.** No statistical result changes.
+- **Repaired:** when a second file was opened right after the first one, a message (“the worker is being destroyed”) could stand in place of the page. Saved files were not affected.
+- **New:** “Larger view” shows the page as wide as the window, so that boxes can be drawn more exactly.
+- Practice files for blacking out names are in `examples/`.
+
 ## 1.95 — 2026-12-28
 **Document Studio: black out names, and set a password.** No statistical result changes.
 
