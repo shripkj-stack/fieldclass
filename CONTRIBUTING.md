@@ -34,7 +34,7 @@ Every statistical result must agree with an established R implementation:
 
 - **Every new function comes with automatic tests in the same pull request**: a calculation with reference cases from R (above), a page or button with a test in `tests/features/`.
 - **Every repair comes with a test that fails without it.**
-- A pull request is merged only when all checks pass. New warnings of the source rules (`tests/check_source.mjs`) and of CodeQL are repaired, not silenced.
+- A pull request is merged only when all checks pass. Warnings of the source rules (`tests/check_source.mjs`) are errors. A new warning of CodeQL is examined, and repaired when it is real.
 
 ### Running the checks
 

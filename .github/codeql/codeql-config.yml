@@ -3,3 +3,4 @@ paths-ignore:
   - fieldclass.html      # built from src/
   - src/vendor           # libraries by others; versions and hashes in tools/vendor.json
   - validation/datasets
+  - tests                # not part of the app

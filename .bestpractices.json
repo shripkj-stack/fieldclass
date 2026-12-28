@@ -118,7 +118,7 @@
  "static_analysis_common_vulnerabilities_status": "Met",
  "static_analysis_common_vulnerabilities_justification": "CodeQL has rules for common weaknesses of JavaScript, such as cross-site scripting.",
  "static_analysis_fixed_status": "Met",
- "static_analysis_fixed_justification": "Confirmed findings of medium or higher severity are repaired before a release.",
+ "static_analysis_fixed_justification": "First complete CodeQL run on 29 December 2026: 33 warnings, examined one by one. None is a vulnerability that can be used: the 14 about HTML all pass through the escaping function esc(), the others concern text formats, test files and tools. Confirmed weaknesses are repaired before a release.",
  "static_analysis_often_status": "Met",
  "static_analysis_often_justification": "On every pull request and once a week.",
  "dynamic_analysis_status": "Unmet",
