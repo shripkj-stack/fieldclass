@@ -22,8 +22,14 @@ function pdftFindWord(M,word,whole){const q=pdftFold(word).replace(/\s+/g,' ').t
 function pdftLetters(t){let s='';const at=[];for(let i=0;i<t.length;i++)if(!/\p{M}/u.test(t[i])&&t[i]!=='\u200c'&&t[i]!=='\u200d'){s+=t[i];at.push(i)}return {s,at}}
 const PDFT_NOLETTER=/[\0-\x08\ufffd\ue000-\uf8ff]/;
 function pdftLoose(t,q){const out=[],n=q.length,go=(i,j,ok)=>{if(i===n)return ok*2>=n&&(j===t.length||t[j]===' ')?j:PDFT_NOLETTER.test(t[j]||'')?go(i,j+1,ok):-1;if(j>=t.length)return -1;if(PDFT_NOLETTER.test(t[j])){for(let k=0;k<=4&&i+k<=n;k++){const r=go(i+k,j+1,ok);if(r>=0)return r}return -1}return t[j]===q[i]?go(i+1,j+1,ok+1):-1};for(let j=0;j<t.length;j++)if(t[j]!==' '&&(!j||t[j-1]===' ')){const r=go(0,j,0);if(r>j&&PDFT_NOLETTER.test(t.slice(j,r)))out.push([j,r])}return out}
+/* words read from a picture (OCR), as items of the page; k = points for one pixel */
+function pdftOcrItems(L,k){return L.filter(w=>w.s&&w.s.trim()&&w.x1>w.x0&&w.y1>w.y0).map(w=>{const h=(w.y1-w.y0)*k/1.06;return {s:w.s.trim(),x:w.x0*k,y:w.y1*k-h*.12,ux:1,uy:0,vx:0,vy:-1,w:(w.x1-w.x0)*k,h,eol:true,rtl:false,font:'sans-serif'}})}
+/* number of letters that differ (changed, added or left out), at most max + 1 */
+function pdftDiffer(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]}
+/* OCR misreads single letters: words of 5 letters or more are also found when one letter differs, from 9 letters on when two differ */
+function pdftFindNear(M,word){const q=pdftFold(word).replace(/\s+/g,' ').trim(),max=q.length<5?0:q.length<9?1:2,n=q.split(' ').length,W=[...M.t.matchAll(/[^ ]+/g)].map(m=>{const a=m.index+(/^[^\p{L}\p{N}]*/u.exec(m[0])[0].length),b=m.index+m[0].replace(/[^\p{L}\p{M}\p{N}]+$/u,'').length;return [a,Math.max(a,b)]}),out=[];if(max)for(let i=0;i+n<=W.length;i++){const a=W[i][0],b=W[i+n-1][1];if(b>a&&pdftDiffer(M.t.slice(a,b),q,max)<=max)out.push([a,b])}return out}
 const PDFT_KINDS={mail:/[\p{L}\p{N}._%+\-]+@[\p{L}\p{N}\-]+(?:\.[\p{L}\p{N}\-]+)+/gu,number:/\+?\(?\p{Nd}(?:[ .\-\/()]{0,2}\p{Nd}){9,}/gu};
-function pdftFindKind(M,kind){return [...M.t.matchAll(PDFT_KINDS[kind])].map(m=>[m.index,m.index+m[0].length])}
+function pdftFindKind(M,kind){return [...M.t.matchAll(PDFT_KINDS[kind])]/* a row of short numbers, such as 101 102 103 104, is not a phone number */.filter(m=>kind!=='number'||/\p{Nd}{4}/u.test(m[0])).map(m=>[m.index,m.index+m[0].length])}
 /* the frame round the letters from … to, in the page as it is shown: one frame for each piece of text. vt = matrix of the page view; part(item, k) = share of the length before letter k */
 function pdftFrames(items,M,from,to,vt,part){const G=new Map();for(let i=from;i<to;i++){const [j,k,n]=M.at[i];if(!n||M.t[i]===' ')continue;const g=G.get(j);if(g){g[0]=Math.min(g[0],k);g[1]=Math.max(g[1],k+n)}else G.set(j,[k,k+n])}
  return [...G].map(([j,[a,b]])=>pdftFrame(items[j],a,b,vt,part))}

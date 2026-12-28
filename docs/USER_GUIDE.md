@@ -1218,14 +1218,18 @@ Merge PDFs (and images as pages), organise pages (reorder, rotate, delete), spli
 **🔲 Black out text (from version 1.95)** takes names, roll numbers, addresses, signatures or faces out of a copy.
 
 1. Write the words, one on each line, and press **Find and cover**. **Cover e-mail addresses** and **Cover long numbers** look for these by themselves.
-2. Go through **every page**. Draw a box over anything else: words inside pictures, handwriting and scans are not found. **Same box on all pages** helps with a name in the header.
+2. Go through **every page**. Draw a box over anything else: words inside pictures, handwriting and scans are found only with OCR, and not always. **Same box on all pages** helps with a name in the header.
 3. Press **Black out and save copy**, open the new file and look at it once more.
 
 A page with a black box becomes a picture that was painted black before it was stored, so nothing is left under the box. The other pages stay text, but only what is shown on them is copied. Author, title, bookmarks, comments, attached files, scripts and form fields are left out. The finished file is opened again and searched before you get it, and you are told when a covered word still stands on another page. To make the pages searchable again, use **Read scanned pages (OCR)** on the new file.
 
+**Screenshots and photos.** **Black out text** also opens PNG, JPG and WebP pictures, for example a WhatsApp chat or a mark list. Paste a screenshot with **Ctrl+V**, or choose several at once. The result is a picture of the same size, or one PDF; the place, the camera and other hidden data of a photo are left out. When OCR has been set up once (**Read scanned pages (OCR)**), **Find and cover** reads the words in pictures and scans by itself, also when one letter was misread. OCR still misses some words, so check every line. Profile photos and faces must be covered by hand.
+
 **What it cannot do for you.** It does not know who can be recognised from the rest of the text, such as “the only woman in the class of 1998”. The length of a box can give away a short word. A black box drawn in a word processor or with a highlighter in a PDF reader only covers the text, and it can be copied from under it: use this tool instead. Send the new file, not the original.
 
 **🔒 Password (from version 1.95)** saves a copy that is encrypted with AES-256 and opens only with the password. **A forgotten password cannot be recovered by anyone**, so keep the original, and send the password separately from the file. You can also ask reader programs not to allow printing, copying or changes. This is only a request that some programs ignore. For a file that already has a password, the same tool saves a copy without it, when you know the password. After that, all tools can use the file.
+
+**Can screenshots of a PDF be stopped?** No. The PDF standard has a request against printing and copying, but none against screenshots, and a phone can always photograph the screen. Black out what the reader must not see. To find out where a copy came from, open **What about screenshots?** in the tool **Password** and write the reader’s name on every page, one copy for each reader.
 
 **🛡 Metadata & privacy** shows what a PDF carries besides its pages: author, software and dates, attached files, scripts, form data and comments. Tick what you want to remove and save a cleaned copy; from version 1.85.1 the finished copy is searched before you get it. Copies that were cleaned with an earlier version can still store removed attachments and comments: clean the original again. **Hidden pages** are pages that are stored in the file but not shown. Versions before 1.86 could leave them in a PDF made with Split / extract, Organise pages or Merge, when a link or a form field led to a page that was not taken. If you shared such a file, make it again. Names in the text or pictures of the pages are not removed.
 

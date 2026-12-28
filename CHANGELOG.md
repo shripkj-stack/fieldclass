@@ -5,7 +5,9 @@
 
 **New**
 - **Black out text:** find words, e-mail addresses and long numbers, or draw boxes over text, pictures and faces. A page with a box becomes a picture that was painted black before it was stored; the other pages stay text, and only what they show is copied. Author, title, bookmarks, comments, attached files, scripts and form fields are left out. The finished file is opened again and searched before it is saved.
+- **Screenshots and photos** can be blacked out too: open or paste (Ctrl+V) PNG, JPG or WebP pictures and save them as pictures again, or as one PDF. With OCR set up, names in pictures and scans are found by themselves, also in tables with lines.
 - **Password:** save a copy that is encrypted with AES-256 (PDF 2.0, revision 6), with optional requests not to print, copy or change. For a file with a password that you know, save a copy without it; files protected with RC4 and AES since PDF 1.1 can be read.
+- A PDF cannot stop screenshots. The tool says so, and helps to write the reader's name on every page instead.
 - Checked with qpdf: 15 kinds of protected files, and copies that hide text in forms, comments, layers, thumbnails and shared pictures.
 - **Videos 17 and 18**, Point pattern and Spatial autocorrelation, open from the Video button on these pages; their practice files are in `examples/`.
 - **Repaired:** with positions in degrees, the two spatial tools also named “Home range” under “How far the method is checked” and in the Analysis history. No result was wrong.
