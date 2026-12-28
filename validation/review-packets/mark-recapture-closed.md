@@ -11,7 +11,7 @@ You do not need to approve: a review that finds problems is just as valuable, an
 
 *Method card `mark-recapture-closed` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Biology Toolkit → Mark–recapture  
 **Computed by:** `bioChapman`  
 **Engine contract:** `fcRun('mark-recapture-closed', …)` — the page, its R script and the R validation all use this one path.  
@@ -55,7 +55,7 @@ With R = 0 only Chapman's estimate exists (Lincoln–Petersen is infinite).
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `marked-two-catches`: Turtles of a pond, marked on Monday and caught again on Thursday → **Lincoln–Petersen with Chapman’s correction**. Two catches of a closed population; Chapman’s form has much less bias in small samples, and needs about 7 recaptures (Chapman 1951; Seber 1982).
 
 ## Simulation studies
 

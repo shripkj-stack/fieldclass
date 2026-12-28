@@ -2,7 +2,7 @@
 
 *Method card `meta-random-effects` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Meta-Analysis Studio → Model  
 **Computed by:** `metaFit`, `metaReg`, `metaPredict`, `metaTauREML`, `metaTauDL`  
 **Engine contract:** `fcRun('meta-random-effects', …)` — the page, its R script and the R validation all use this one path.  
@@ -60,7 +60,7 @@
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `meta-one-effect`: Effect of shade on seedling growth, one result from each of 18 field studies → **Random-effects model (REML, Knapp–Hartung) with a prediction interval**. True effects differ between species and places, so their mean and variation are estimated; Knapp–Hartung keeps the error rate with few studies (Borenstein et al. 2010; IntHout et al. 2014).
 
 ## Simulation studies
 

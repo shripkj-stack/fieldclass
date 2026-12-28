@@ -2,7 +2,7 @@
 
 *Method card `hill-numbers` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Biology Toolkit → Rarefaction & extrapolation  
 **Computed by:** `inxValCompute`  
 **Engine contract:** `fcRun('hill-numbers', …)` — the page, its R script and the R validation all use this one path.  
@@ -50,7 +50,8 @@ Edge cases with no doubletons, one singleton, no singletons and tiny samples are
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `diversity-two-unequal-samples`: Birds of a logged and an unlogged forest, one list each with different numbers of birds → **Rarefaction and extrapolation at equal sample coverage**. Richness rises with the number of individuals, so samples of different size are compared at the same coverage, not by raw indices (Chao et al. 2014).
+- `richness-from-counts`: Total number of beetle species, from the individuals of one large light-trap catch → **Asymptotic richness (Chao1) with coverage**. The numbers of species caught once and twice give a lower limit for the total (Chao 1984; Chao et al. 2014).
 
 ## Scientific validation (plausibility checks)
 

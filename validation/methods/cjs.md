@@ -2,7 +2,7 @@
 
 *Method card `cjs` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Biology Toolkit → Open population survival  
 **Computed by:** `cjsFit`, `cjsGof`  
 **Engine contract:** `fcRun('cjs', …)` — the page, its R script and the R validation all use this one path.  
@@ -50,7 +50,7 @@ Maximum likelihood of apparent survival φ and recapture p (constant, time or gr
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `marked-open-survival`: Ringed gulls seen again each year; what share survives? → **Cormack–Jolly–Seber**. Survival must be separated from the chance of being seen again (Lebreton et al. 1992).
 
 ## Scientific validation (plausibility checks)
 

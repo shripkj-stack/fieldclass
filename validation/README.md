@@ -109,7 +109,7 @@ the Analysis history can be traced to the validated methods and their reference 
 
 ## 5. Methodological validation (`scenarios.json`)
 
-30 design scenarios — two or three independent groups, normal, skewed, with outliers or unequal spread, scores, paired and repeated measures, nested designs, paired yes/no outcomes, correlation versus prediction, sparse and large contingency tables, goodness of fit, counts with many zeros, tiny groups — each with data, the method a statistician would choose and why (with references). `tests/features/scenarios.spec.mjs` runs each through the test guide and checks the recommended method and the warnings it must give (for example, that counts call for a count model, or that very small groups are flagged).
+49 design scenarios — two or three independent groups, normal, skewed, with outliers or unequal spread, scores, paired and repeated measures, nested designs, paired yes/no outcomes, correlation versus prediction, sparse and large contingency tables, goodness of fit, counts with many zeros, tiny groups, diversity and composition, marked animals and other counts of animals, meta-analysis — each with data, the method a statistician would choose and why (with references). `tests/features/scenarios.spec.mjs` runs each through the test guide and checks the recommended method and the warnings it must give (for example, that counts call for a count model, or that very small groups are flagged).
 
 ## 6. Scientific validation (`plausibility.json`)
 

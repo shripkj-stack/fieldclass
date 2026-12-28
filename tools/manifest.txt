@@ -105,6 +105,7 @@ src/js/statistics/046-v1-34-mixed-models-simulated-residual-checks-dharma-appr.j
 src/js/statistics/engine/047-v1-36-assumption-checks-and-extra-tests-for-the-which-te.js
 src/js/statistics/047-v1-36-assumption-checks-and-extra-tests-for-the-which-te.js
 src/js/statistics/engine/048-v1-36-which-test-should-i-use-guided-test-choice-with-da.js
+src/js/statistics/engine/1212-guide-field-questions.js
 src/js/statistics/048-v1-36-which-test-should-i-use-guided-test-choice-with-da.js
 src/js/platform/engine/049-v1-37-user-guide-one-source-for-the-in-app-help-page-the.js
 src/js/platform/049-v1-37-user-guide-one-source-for-the-in-app-help-page-the.js

@@ -2,7 +2,7 @@
 
 *Method card `schnabel` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Biology Toolkit → Mark–recapture  
 **Computed by:** `markSchnabel`  
 **Engine contract:** `fcRun('schnabel', …)` — the page, its R script and the R validation all use this one path.  
@@ -44,7 +44,7 @@ Chapman-modified Schnabel N̂ = ΣCₜMₜ/(ΣRₜ + 1); Schumacher–Eschmeyer 
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `marked-several-catches`: Snails in a walled garden, caught and marked on six evenings of one week → **Schnabel and Schumacher–Eschmeyer**. Several catches of a closed population are used together (Schnabel 1938; Schumacher & Eschmeyer 1943).
 
 ## Scientific validation (plausibility checks)
 

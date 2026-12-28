@@ -9,7 +9,7 @@ const S = JSON.parse(fs.readFileSync(path.join(ROOT, 'validation/scenarios.json'
 let asked = 0;
 for (const s of S) {
   // models ask instead whether observations are grouped (mstruct), and about blocks and dependence in space or time
-  ctx.c = s.answers; const own = s.answers.design === 'nested' || s.answers.goal === 'model', applies = vm.runInContext('fcUnitApplies(c)', ctx);
+  ctx.c = s.answers; const own = s.answers.design === 'nested' || ['model', 'diversity', 'popsize', 'meta'].includes(s.answers.goal), applies = vm.runInContext('fcUnitApplies(c)', ctx);
   if (applies === own) { fail.push(`${s.id}: the unit question is ${applies ? 'asked' : 'not asked'}`); continue }
   if (!applies) continue; asked++;
   const w = vm.runInContext("fcUnitNote({...c,unit:'cluster'})", ctx), u = vm.runInContext("fcUnitNote({...c,unit:'unsure'})", ctx), n = vm.runInContext("fcUnitNote({...c,unit:'same'})", ctx);
@@ -18,4 +18,4 @@ for (const s of S) {
   if (n) fail.push(`${s.id}: a note although every value is an independent individual`);
 }
 if (fail.length) { console.log(fail.join('\n')); process.exit(1) }
-console.log(`Experimental-unit prompts: asked in ${asked} of ${S.length} design scenarios (the rest are nested designs, already a mixed model, or models, which ask about grouping, blocks and dependence); each warns of pseudoreplication for a larger unit.`);
+console.log(`Experimental-unit prompts: asked in ${asked} of ${S.length} design scenarios (the rest are nested designs, already a mixed model, or questions that ask about their own design); each warns of pseudoreplication for a larger unit.`);

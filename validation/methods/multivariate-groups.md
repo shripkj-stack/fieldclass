@@ -2,7 +2,7 @@
 
 *Method card `multivariate-groups` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Biology Toolkit → Many sites  
 **Computed by:** `msPermanova`, `msAnosim`, `msBetadisper`  
 **Engine contract:** `fcRun('multivariate-groups', …)` — the page, its R script and the R validation all use this one path.  
@@ -46,7 +46,7 @@ Pseudo-F from sums of squared distances; ANOSIM R from ranked distances; PERMDIS
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `composition-replicates`: Soil fungi in six cores from each of three land uses → **PERMANOVA with PERMDISP and an ordination**. Differences in composition are tested on the dissimilarities by permutation; unequal spread can also give a small p-value (Anderson 2001; Anderson & Walsh 2013).
 
 ## Scientific validation (plausibility checks)
 

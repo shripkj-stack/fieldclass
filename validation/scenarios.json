@@ -777,6 +777,484 @@
     "by": null,
     "date": null
    }
+  },
+  {
+   "id": "diversity-one-sample",
+   "design": "Trees of one forest plot, counted by species",
+   "answers": {
+    "goal": "diversity",
+    "dwhat": "one"
+   },
+   "inputs": {},
+   "expect": "field:diversity-indices",
+   "expect_label": "Diversity indices of one sample",
+   "method": "diversity-indices",
+   "rationale": "One sample can be described by its number of species and their evenness; an index is not comparable with other places unless the sampling was equal (Magurran 2004).",
+   "why_contains": [],
+   "plan_contains": [
+    "random sample of the community",
+    "how much you sampled"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "diversity-two-unequal-samples",
+   "design": "Birds of a logged and an unlogged forest, one list each with different numbers of birds",
+   "answers": {
+    "goal": "diversity",
+    "dwhat": "cmp",
+    "dreps": "one"
+   },
+   "inputs": {},
+   "expect": "field:hill-numbers",
+   "expect_label": "Rarefaction and extrapolation at equal sample coverage",
+   "method": "hill-numbers",
+   "rationale": "Richness rises with the number of individuals, so samples of different size are compared at the same coverage, not by raw indices (Chao et al. 2014).",
+   "why_contains": [],
+   "plan_contains": [
+    "equal sample coverage",
+    "these places only",
+    "twice the smaller sample"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "diversity-replicate-plots",
+   "design": "Plant diversity in ten mown and ten unmown plots",
+   "answers": {
+    "goal": "diversity",
+    "dwhat": "cmp",
+    "dreps": "reps"
+   },
+   "inputs": {},
+   "expect": "field:diversity-indices",
+   "expect_label": "An index for each plot, then a comparison of the plots",
+   "method": "diversity-indices",
+   "rationale": "The plot is the replicate; adding the plots together and testing individuals is pseudoreplication (Hurlbert 1984).",
+   "why_contains": [],
+   "plan_contains": [
+    "Your samples are the replicates",
+    "pseudoreplication",
+    "Compare groups or conditions"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "composition-two-lists",
+   "design": "Fish species of two lakes, one catch each",
+   "answers": {
+    "goal": "diversity",
+    "dwhat": "comp",
+    "dreps": "one"
+   },
+   "inputs": {},
+   "expect": "field:similarity-indices",
+   "expect_label": "Similarity indices, without a test",
+   "method": "similarity-indices",
+   "rationale": "With one sample per place there is no measure of variation within a place, so a difference cannot be tested (Magurran 2004).",
+   "why_contains": [],
+   "plan_contains": [
+    "not test it",
+    "Bray–Curtis"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "composition-replicates",
+   "design": "Soil fungi in six cores from each of three land uses",
+   "answers": {
+    "goal": "diversity",
+    "dwhat": "comp",
+    "dreps": "reps"
+   },
+   "inputs": {},
+   "expect": "field:multivariate-groups",
+   "expect_label": "PERMANOVA with PERMDISP and an ordination",
+   "method": "multivariate-groups",
+   "rationale": "Differences in composition are tested on the dissimilarities by permutation; unequal spread can also give a small p-value (Anderson 2001; Anderson & Walsh 2013).",
+   "why_contains": [],
+   "plan_contains": [
+    "PERMDISP",
+    "PERMANOVA"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "richness-from-visits",
+   "design": "Butterflies of a reserve, presence or absence on 15 visits",
+   "answers": {
+    "goal": "diversity",
+    "dwhat": "rich",
+    "drec": "pa"
+   },
+   "inputs": {},
+   "expect": "field:incidence-richness",
+   "expect_label": "Chao2 and jackknife with an accumulation curve",
+   "method": "incidence-richness",
+   "rationale": "Species seen on only one or two visits carry the information on the missing ones; no counts are needed (Chao 1987).",
+   "why_contains": [],
+   "plan_contains": [
+    "Chao2",
+    "lower limit"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "richness-from-counts",
+   "design": "Total number of beetle species, from the individuals of one large light-trap catch",
+   "answers": {
+    "goal": "diversity",
+    "dwhat": "rich",
+    "drec": "count"
+   },
+   "inputs": {},
+   "expect": "field:hill-numbers",
+   "expect_label": "Asymptotic richness (Chao1) with coverage",
+   "method": "hill-numbers",
+   "rationale": "The numbers of species caught once and twice give a lower limit for the total (Chao 1984; Chao et al. 2014).",
+   "why_contains": [],
+   "plan_contains": [
+    "Chao1",
+    "lower limit"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "marked-two-catches",
+   "design": "Turtles of a pond, marked on Monday and caught again on Thursday",
+   "answers": {
+    "goal": "popsize",
+    "pdata": "mark",
+    "pclosed": "closed",
+    "pocc": "2"
+   },
+   "inputs": {},
+   "expect": "field:mark-recapture-closed",
+   "expect_label": "Lincoln–Petersen with Chapman’s correction",
+   "method": "mark-recapture-closed",
+   "rationale": "Two catches of a closed population; Chapman’s form has much less bias in small samples, and needs about 7 recaptures (Chapman 1951; Seber 1982).",
+   "why_contains": [],
+   "plan_contains": [
+    "Chapman",
+    "No births, deaths or movement",
+    "at least 7"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "marked-several-catches",
+   "design": "Snails in a walled garden, caught and marked on six evenings of one week",
+   "answers": {
+    "goal": "popsize",
+    "pdata": "mark",
+    "pclosed": "closed",
+    "pocc": "3"
+   },
+   "inputs": {},
+   "expect": "field:schnabel",
+   "expect_label": "Schnabel and Schumacher–Eschmeyer",
+   "method": "schnabel",
+   "rationale": "Several catches of a closed population are used together (Schnabel 1938; Schumacher & Eschmeyer 1943).",
+   "why_contains": [],
+   "plan_contains": [
+    "Schnabel",
+    "all catches together"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "marked-open-number",
+   "design": "Voles in a meadow, trapped every month for two years; how many are there?",
+   "answers": {
+    "goal": "popsize",
+    "pdata": "mark",
+    "pclosed": "open",
+    "popen": "N"
+   },
+   "inputs": {},
+   "expect": "field:popan",
+   "expect_label": "Jolly–Seber (POPAN)",
+   "method": "popan",
+   "rationale": "Animals are born, die and move during two years, so estimators for closed populations are biased (Schwarz & Arnason 1996).",
+   "why_contains": [],
+   "plan_contains": [
+    "Lincoln–Petersen and Schnabel would be wrong",
+    "At least three catches"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "marked-open-survival",
+   "design": "Ringed gulls seen again each year; what share survives?",
+   "answers": {
+    "goal": "popsize",
+    "pdata": "mark",
+    "pclosed": "open",
+    "popen": "S"
+   },
+   "inputs": {},
+   "expect": "field:cjs",
+   "expect_label": "Cormack–Jolly–Seber",
+   "method": "cjs",
+   "rationale": "Survival must be separated from the chance of being seen again (Lebreton et al. 1992).",
+   "why_contains": [],
+   "plan_contains": [
+    "apparent survival",
+    "goodness-of-fit"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "removal-passes",
+   "design": "Trout in a closed stretch of a stream, three passes with electrofishing",
+   "answers": {
+    "goal": "popsize",
+    "pdata": "remove"
+   },
+   "inputs": {},
+   "expect": "field:removal",
+   "expect_label": "Removal estimate",
+   "method": "removal",
+   "rationale": "The decline of the catch at equal effort gives the number at the start (Zippin 1958; Carle & Strub 1978).",
+   "why_contains": [],
+   "plan_contains": [
+    "same effort",
+    "catch must fall"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "distances-from-lines",
+   "design": "Deer seen from 14 walked lines, with their distance from the line",
+   "answers": {
+    "goal": "popsize",
+    "pdata": "dist"
+   },
+   "inputs": {},
+   "expect": "field:distance-sampling",
+   "expect_label": "Distance sampling",
+   "method": "distance-sampling",
+   "rationale": "The detection function corrects for the animals missed further away (Buckland et al. 2001).",
+   "why_contains": [],
+   "plan_contains": [
+    "always seen",
+    "60 sightings"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "counts-repeated-visits",
+   "design": "Frogs calling at 40 ponds, counted on four evenings",
+   "answers": {
+    "goal": "popsize",
+    "pdata": "count"
+   },
+   "inputs": {},
+   "expect": "field:n-mixture",
+   "expect_label": "N-mixture model",
+   "method": "n-mixture",
+   "rationale": "Variation between visits separates numbers from detection, but the estimate depends strongly on the assumptions (Royle 2004; Barker et al. 2018).",
+   "why_contains": [],
+   "plan_contains": [
+    "rests heavily on the model",
+    "20 sites"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "seen-or-not",
+   "design": "Otter signs noted as present or absent at 60 river sections on three visits",
+   "answers": {
+    "goal": "popsize",
+    "pdata": "det"
+   },
+   "inputs": {},
+   "expect": "field:occupancy",
+   "expect_label": "Single-season occupancy",
+   "method": "occupancy",
+   "rationale": "Repeated visits separate absence from missed presence; the result is the share of sites, not a number of animals (MacKenzie et al. 2002).",
+   "why_contains": [],
+   "plan_contains": [
+    "not the number of animals",
+    "two visits"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "meta-one-effect",
+   "design": "Effect of shade on seedling growth, one result from each of 18 field studies",
+   "answers": {
+    "goal": "meta",
+    "mwhat": "overall",
+    "mper": "one"
+   },
+   "inputs": {},
+   "expect": "field:meta-random-effects",
+   "expect_label": "Random-effects model (REML, Knapp–Hartung) with a prediction interval",
+   "method": "meta-random-effects",
+   "rationale": "True effects differ between species and places, so their mean and variation are estimated; Knapp–Hartung keeps the error rate with few studies (Borenstein et al. 2010; IntHout et al. 2014).",
+   "why_contains": [],
+   "plan_contains": [
+    "Knapp–Hartung",
+    "prediction interval",
+    "fixed-effect model answers a narrower question"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "meta-several-effects",
+   "design": "Effect of nitrogen on soil respiration, with several doses and years per study",
+   "answers": {
+    "goal": "meta",
+    "mwhat": "overall",
+    "mper": "several"
+   },
+   "inputs": {},
+   "expect": "field:meta-multilevel",
+   "expect_label": "Three-level meta-analysis",
+   "method": "meta-multilevel",
+   "rationale": "Results of one study are not independent; a level for the study keeps the interval honest (Van den Noortgate et al. 2013).",
+   "why_contains": [],
+   "plan_contains": [
+    "Results from one study are alike",
+    "too narrow"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "meta-moderator",
+   "design": "Does the effect of warming on plant height depend on latitude? One result from each of 45 studies",
+   "answers": {
+    "goal": "meta",
+    "mwhat": "why",
+    "mper": "one"
+   },
+   "inputs": {},
+   "expect": "field:meta-regression",
+   "expect_label": "Meta-regression",
+   "method": "meta-regression",
+   "rationale": "A moderator is tested in a model that keeps the remaining variation between studies (Thompson & Higgins 2002).",
+   "why_contains": [],
+   "plan_contains": [
+    "10 studies for each moderator",
+    "not a cause"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
+  },
+  {
+   "id": "meta-moderator-several",
+   "design": "Does the effect of grazing depend on rainfall? Several plant groups per study",
+   "answers": {
+    "goal": "meta",
+    "mwhat": "why",
+    "mper": "several"
+   },
+   "inputs": {},
+   "expect": "field:meta-multilevel",
+   "expect_label": "Three-level model with moderators",
+   "method": "meta-multilevel",
+   "rationale": "Several results per study and a moderator need both in one model (Nakagawa & Santos 2012).",
+   "why_contains": [],
+   "plan_contains": [
+    "moderators",
+    "name or number of its study"
+   ],
+   "check": "scenario",
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null
+   }
   }
  ]
 }

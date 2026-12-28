@@ -2,7 +2,7 @@
 
 *Method card `occupancy` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Biology Toolkit → Occupancy  
 **Computed by:** `occFit`  
 **Engine contract:** `fcRun('occupancy', …)` — the page, its R script and the R validation all use this one path.  
@@ -47,7 +47,7 @@ Maximum likelihood of ψ (occupancy) and p (detection) from detection histories,
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `seen-or-not`: Otter signs noted as present or absent at 60 river sections on three visits → **Single-season occupancy**. Repeated visits separate absence from missed presence; the result is the share of sites, not a number of animals (MacKenzie et al. 2002).
 
 ## Scientific validation (plausibility checks)
 

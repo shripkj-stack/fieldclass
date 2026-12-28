@@ -2,7 +2,7 @@
 
 *Method card `diversity-indices` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Biology Toolkit → Diversity  
 **Computed by:** `bioDiversity`, `bioRarefy`, `divDominanceHTML`  
 **Engine contract:** `fcRun('diversity-indices', …)` — the page, its R script and the R validation all use this one path.  
@@ -53,7 +53,8 @@ Species with 0 individuals are ignored; a single species gives H' = 0.
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `diversity-one-sample`: Trees of one forest plot, counted by species → **Diversity indices of one sample**. One sample can be described by its number of species and their evenness; an index is not comparable with other places unless the sampling was equal (Magurran 2004).
+- `diversity-replicate-plots`: Plant diversity in ten mown and ten unmown plots → **An index for each plot, then a comparison of the plots**. The plot is the replicate; adding the plots together and testing individuals is pseudoreplication (Hurlbert 1984).
 
 ## Scientific validation (plausibility checks)
 

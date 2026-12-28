@@ -369,7 +369,9 @@
     "meta-few-studies",
     "meta-ratio-large"
    ],
-   "scenarios": [],
+   "scenarios": [
+    "meta-one-effect"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,
@@ -462,7 +464,9 @@
    "no_reference": null,
    "notes": null,
    "plausibility": [],
-   "scenarios": [],
+   "scenarios": [
+    "meta-moderator"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,
@@ -590,7 +594,10 @@
    "no_reference": null,
    "notes": null,
    "plausibility": [],
-   "scenarios": [],
+   "scenarios": [
+    "meta-several-effects",
+    "meta-moderator-several"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,
@@ -2083,7 +2090,10 @@
    "no_reference": null,
    "notes": null,
    "plausibility": [],
-   "scenarios": [],
+   "scenarios": [
+    "diversity-one-sample",
+    "diversity-replicate-plots"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,
@@ -2127,7 +2137,9 @@
    "no_reference": null,
    "notes": null,
    "plausibility": [],
-   "scenarios": [],
+   "scenarios": [
+    "composition-two-lists"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,
@@ -2222,7 +2234,9 @@
     "mr-few-recaptures",
     "mr-impossible"
    ],
-   "scenarios": [],
+   "scenarios": [
+    "marked-two-catches"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,
@@ -2350,7 +2364,9 @@
    "no_reference": null,
    "notes": null,
    "plausibility": [],
-   "scenarios": [],
+   "scenarios": [
+    "marked-several-catches"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,
@@ -2401,7 +2417,9 @@
     "removal-low-p",
     "removal-no-decline"
    ],
-   "scenarios": [],
+   "scenarios": [
+    "removal-passes"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,
@@ -2673,7 +2691,9 @@
    "no_reference": null,
    "notes": null,
    "plausibility": [],
-   "scenarios": [],
+   "scenarios": [
+    "richness-from-visits"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,
@@ -2862,7 +2882,10 @@
    "plausibility": [
     "inext-extrapolation"
    ],
-   "scenarios": [],
+   "scenarios": [
+    "diversity-two-unequal-samples",
+    "richness-from-counts"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,
@@ -2962,7 +2985,9 @@
    "no_reference": null,
    "notes": null,
    "plausibility": [],
-   "scenarios": [],
+   "scenarios": [
+    "composition-replicates"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,
@@ -3588,7 +3613,9 @@
    "no_reference": null,
    "notes": null,
    "edges_open": {},
-   "scenarios": [],
+   "scenarios": [
+    "distances-from-lines"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,
@@ -3744,7 +3771,9 @@
    "no_reference": null,
    "notes": null,
    "edges_open": {},
-   "scenarios": [],
+   "scenarios": [
+    "counts-repeated-visits"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,
@@ -4019,7 +4048,9 @@
    "no_reference": null,
    "notes": null,
    "plausibility": [],
-   "scenarios": [],
+   "scenarios": [
+    "seen-or-not"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,
@@ -4067,7 +4098,9 @@
     "cjs-boundary",
     "cjs-overdispersion"
    ],
-   "scenarios": [],
+   "scenarios": [
+    "marked-open-survival"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,
@@ -4110,7 +4143,9 @@
    "no_reference": null,
    "notes": null,
    "plausibility": [],
-   "scenarios": [],
+   "scenarios": [
+    "marked-open-number"
+   ],
    "review": {
     "status": "awaiting review",
     "by": null,

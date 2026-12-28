@@ -1,7 +1,10 @@
 # Changelog
 
 ## 1.96 — 2026-12-28
-**A new logo.** No statistical result changes, and saved work is not touched.
+**A new logo, and a test guide that also covers field studies.** No statistical result changes, and saved work is not touched.
+- **“Which test should I use?” now asks about the design** for species diversity, for “How many animals are there?” (new) and for combining studies. It names the method, says why, lists what to make sure of, and opens the right page. Before, it only listed links, and mark–recapture was missing.
+- 19 more study designs are tested (49 in all), so 35 of the 84 methods have passed every check that comes before an independent review; it was 19.
+- **Repaired:** in the dose–response chart a point at 100% or 0% was cut off at the edge.
 - The upper arm of the F is now a damselfly that rests on the tip of a young shoot, with a leaf at the middle of the stem. The F is white and the C green, on the same blue sky and green field. It is used in the menu, the browser tab, the desktop icon, the web package and the printed guide.
 - At sizes below 36 pixels, as in a browser tab, a simpler F with thicker lines is drawn, so that both letters stay readable.
 - **Good to know:** a desktop icon made earlier keeps the old picture until you make it again under Update & install.

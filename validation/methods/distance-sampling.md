@@ -2,7 +2,7 @@
 
 *Method card `distance-sampling` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Biology Toolkit → Distance sampling  
 **Computed by:** `dsFit`, `dsDensity`, `dsGof`  
 **Engine contract:** `fcRun('distance-sampling', …)` — the page, its R script and the R validation all use this one path.  
@@ -57,7 +57,7 @@ SE of p by the delta method with the outer product of the scores, as in mrds. En
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `distances-from-lines`: Deer seen from 14 walked lines, with their distance from the line → **Distance sampling**. The detection function corrects for the animals missed further away (Buckland et al. 2001).
 
 ## Scientific validation (plausibility checks)
 

@@ -2,7 +2,7 @@
 
 *Method card `meta-regression` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Meta-Analysis Studio → Meta-regression  
 **Computed by:** `metaReg`, `metaDesign`  
 **Engine contract:** `fcRun('meta-regression', …)` — the page, its R script and the R validation all use this one path.  
@@ -51,7 +51,7 @@ Categorical moderators use treatment coding with the first level as reference, a
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `meta-moderator`: Does the effect of warming on plant height depend on latitude? One result from each of 45 studies → **Meta-regression**. A moderator is tested in a model that keeps the remaining variation between studies (Thompson & Higgins 2002).
 
 ## Scientific validation (plausibility checks)
 

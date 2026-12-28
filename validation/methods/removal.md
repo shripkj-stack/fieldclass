@@ -2,7 +2,7 @@
 
 *Method card `removal` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Biology Toolkit → Removal  
 **Computed by:** `removalEst`  
 **Engine contract:** `fcRun('removal', …)` — the page, its R script and the R validation all use this one path.  
@@ -51,7 +51,7 @@ When catches do not decline no estimate exists: refused.
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `removal-passes`: Trout in a closed stretch of a stream, three passes with electrofishing → **Removal estimate**. The decline of the catch at equal effort gives the number at the start (Zippin 1958; Carle & Strub 1978).
 
 ## Scientific validation (plausibility checks)
 

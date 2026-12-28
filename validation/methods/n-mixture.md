@@ -2,7 +2,7 @@
 
 *Method card `n-mixture` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Biology Toolkit → Repeated counts  
 **Computed by:** `nmFit`, `nmStable`, `nmGof`  
 **Engine contract:** `fcRun('n-mixture', …)` — the page, its R script and the R validation all use this one path.  
@@ -55,7 +55,7 @@ The sum over N ends at the highest count + 100, as in unmarked. BFGS from two st
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `counts-repeated-visits`: Frogs calling at 40 ponds, counted on four evenings → **N-mixture model**. Variation between visits separates numbers from detection, but the estimate depends strongly on the assumptions (Royle 2004; Barker et al. 2018).
 
 ## Scientific validation (plausibility checks)
 

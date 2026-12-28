@@ -2,7 +2,7 @@
 
 *Method card `popan` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Biology Toolkit → Open population size  
 **Computed by:** `popFitGroup`  
 **Engine contract:** `fcRun('popan', …)` — the page, its R script and the R validation all use this one path.  
@@ -47,7 +47,7 @@ Superpopulation N, entry probabilities, φ and p by maximum likelihood; derived 
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `marked-open-number`: Voles in a meadow, trapped every month for two years; how many are there? → **Jolly–Seber (POPAN)**. Animals are born, die and move during two years, so estimators for closed populations are biased (Schwarz & Arnason 1996).
 
 ## Scientific validation (plausibility checks)
 

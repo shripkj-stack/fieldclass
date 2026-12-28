@@ -2,7 +2,7 @@
 
 *Method card `similarity-indices` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Biology Toolkit → Diversity  
 **Computed by:** `bioSimilarity`  
 **Engine contract:** `fcRun('similarity-indices', …)` — the page, its R script and the R validation all use this one path.  
@@ -44,7 +44,7 @@ Bray–Curtis = 1 − 2Σmin(a,b)/Σ(a + b); Morisita–Horn; Jaccard and Søren
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `composition-two-lists`: Fish species of two lakes, one catch each → **Similarity indices, without a test**. With one sample per place there is no measure of variation within a place, so a difference cannot be tested (Magurran 2004).
 
 ## Scientific validation (plausibility checks)
 

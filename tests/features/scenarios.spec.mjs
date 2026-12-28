@@ -34,3 +34,22 @@ test('the Validation page and its report show the method registry', async ({ app
   expect(report).toContain('<h2>Method registry</h2>');
   expect((report.match(/<tr><td>/g) || []).length).toBe(n);
 });
+
+test('questions about diversity, numbers of animals and meta-analysis lead to the page of the method', async ({ app }) => {
+  const { page } = app;
+  await page.evaluate(() => { state.testGuide = null; go('testguide'); });
+  const main = page.locator('#content');
+  const press = n => main.getByRole('button', { name: n }).first().click();
+  await press(/How many animals are there/);
+  await expect(main).not.toContainText('Recommendation');
+  await press(/Catch, mark and release/); await press(/^Hardly/); await press(/^Twice/);
+  await expect(main).toContainText('Lincoln–Petersen with Chapman’s correction');
+  // an earlier answer that changes takes the later questions with it
+  await press(/^Yes/); await expect(main).not.toContainText('Recommendation');
+  await press(/How many animals there are/); await expect(main).toContainText('Jolly–Seber model');
+  // every method opens on its own page, and on its own part of the page
+  const got = await page.evaluate(() => { const r = {}; for (const id of Object.keys(FG_TEXT)) { if (id.startsWith('meta')) continue; tgOpenField(id); r[id] = document.getElementById('tlTitle').textContent + ' / ' + (document.querySelector('.tlsub .active')?.textContent || ''); } return r; });
+  expect(got).toMatchObject({ 'diversity-indices': 'Diversity indices / ', 'hill-numbers': 'Rarefaction & extrapolation / ', 'similarity-indices': 'Compare communities / ', 'multivariate-groups': 'Many sites: cluster & ordination / ', 'incidence-richness': 'Richness & accumulation / ', 'mark-recapture-closed': 'Mark–recapture & removal / Two samples (Chapman)', schnabel: 'Mark–recapture & removal / Several samples (Schnabel)', removal: 'Mark–recapture & removal / Removal', cjs: 'Mark–recapture & removal / Survival (CJS)', popan: 'Mark–recapture & removal / Size and arrivals (POPAN)', 'distance-sampling': 'Distance sampling / ', 'n-mixture': 'Repeated counts / ', occupancy: 'Occupancy & detection / ' });
+  await page.evaluate(() => tgOpenField('meta-random-effects'));
+  await expect(page.locator('#metaModel')).toHaveValue('reml'); await expect(page.locator('#metaKH')).toHaveValue('yes');
+});

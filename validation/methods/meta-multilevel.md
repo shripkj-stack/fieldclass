@@ -2,7 +2,7 @@
 
 *Method card `meta-multilevel` · generated from `validation/methods.json` — edit the registry, then run `python tools/methods.py`.*
 
-**Status:** level 3 of 5 — Hard cases complete (next: no design scenario in the test guide yet).  
+**Status:** level 4 of 5 — Design checked (next: awaiting independent review).  
 **In FieldClass:** Meta-Analysis Studio → Multilevel model  
 **Computed by:** `mlFit`, `mlPredict`  
 **Engine contract:** `fcRun('meta-multilevel', …)` — the page, its R script and the R validation all use this one path.  
@@ -50,7 +50,8 @@ Variance components may be estimated at 0 (boundary); the likelihood-ratio test 
 
 ## Methodological validation (design scenarios)
 
-None yet.
+- `meta-several-effects`: Effect of nitrogen on soil respiration, with several doses and years per study → **Three-level meta-analysis**. Results of one study are not independent; a level for the study keeps the interval honest (Van den Noortgate et al. 2013).
+- `meta-moderator-several`: Does the effect of grazing depend on rainfall? Several plant groups per study → **Three-level model with moderators**. Several results per study and a moderator need both in one model (Nakagawa & Santos 2012).
 
 ## Simulation studies
 
