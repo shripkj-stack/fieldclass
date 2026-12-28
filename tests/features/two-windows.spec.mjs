@@ -1,4 +1,5 @@
 // v1.77: FieldClass open in two windows never loses work; long data files; the logo and name; the audit faults.
+import fs from 'node:fs';
 import { test, expect, watch, open, FILE_URL, HTTP_URL } from './_app.mjs';
 
 const add = (p, name) => p.evaluate(n => { state.datasets.push({ id: Date.now() + Math.random(), name: n, columns: ['a'], rows: [{ a: 1 }] }); save(); }, name);
@@ -68,4 +69,8 @@ test('one species, the note of Many sites, the name and the logo', async ({ app 
   await expect(page.locator('#pbn_msComm')).toHaveText('Read: 2 rows and 3 columns, and the headings.');
   // the icon: blue above, green below, transparent corner when it is not maskable
   expect(await page.evaluate(() => [16, 256].map(S => { const x = brtdIconCanvas(S).getContext('2d'), p = (a, b) => [...x.getImageData(Math.floor(a * S), Math.floor(b * S), 1, 1).data]; return [p(.5, .02), p(.5, .97), p(0, 0)[3] < 9]; }))).toEqual(Array(2).fill([[31, 86, 196, 255], [14, 107, 79, 255], true]));
+  // the C is green, the stem of the F white, the leaf yellow, at small and large sizes
+  expect(await page.evaluate(() => [32, 256].map(S => { const x = brtdIconCanvas(S).getContext('2d'), p = (a, b) => [...x.getImageData(Math.floor(a / 512 * S), Math.floor(b / 512 * S), 1, 1).data].slice(0, 3).join(); return [p(S < 36 ? 72 : 88, 256), p(208, 290), p(290, 262)]; }))).toEqual(Array(2).fill(['127,232,168', '255,255,255', '255,203,69']));
+  // the copy in the documents is the same drawing
+  expect((await page.evaluate(() => fcLogoSVG(512, ''))).replace(' aria-hidden="true" focusable="false"', '')).toBe(fs.readFileSync(new URL('../../docs/logo.svg', import.meta.url), 'utf8').trim().replace(' role="img" aria-label="FieldClass logo"', ''));
 });

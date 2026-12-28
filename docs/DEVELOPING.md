@@ -247,7 +247,8 @@ the groups, `cvProfile()` finds the intervals. `biology/1177-…` is one page pr
   A new kind of record needs nothing extra, but records of a list should have an `id`.
 - **Long lists.** Use `fcMax(list)`, `fcMin(list)` and `fcPush(to, list)` (`platform/engine/000b-lists.js`), not `Math.max(...list)` or `push(...list)`: a browser stops
   with an error above about 125,000 values. `check_source.mjs` refuses the old form.
-- **Logo.** `brtdDrawIcon()` (canvas) and `fcLogoSVG()` in `platform/engine/031-…js` draw the same picture; `docs/logo.svg` is a copy.
+- **Logo.** `fcLogoShapes(small)` in `platform/engine/031-…js` holds the shapes once; `fcLogoSVG()` there and `brtdDrawIcon()` (canvas,
+  in `platform/031-…js`) draw them, the canvas with the simpler shapes below 36 pixels. `docs/logo.svg` is a copy of `fcLogoSVG(512,'')`; a test compares the two.
 
 ### Pasting from a spreadsheet (v1.76)
 

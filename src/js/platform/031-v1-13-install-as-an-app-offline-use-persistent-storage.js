@@ -1,6 +1,12 @@
 /* ===================== v1.13 — install as an app, offline use, persistent storage ===================== */
 var BRTD_APP_NAME='FieldClass',BRTD_SHORT='FieldClass',FC_FULL_NAME='FieldClass: Biology Research & Teaching';
 
+function brtdDrawIcon(ctx,S,maskable){const L=FC_LOGO,small=S<36;ctx.save();ctx.scale(S/512,S/512);
+ ctx.beginPath();if(maskable||!ctx.roundRect)ctx.rect(0,0,512,512);else ctx.roundRect(0,0,512,512,116);ctx.fillStyle=L.sky;ctx.fill();ctx.save();ctx.clip();
+ ctx.fillStyle=L.field;ctx.fill(new Path2D(FC_LOGO_FIELD));ctx.restore();
+ const z=maskable?.8:small?1.1:1;ctx.translate(256,256);ctx.scale(z,z);ctx.translate(-256,-256);
+ ctx.lineCap='round';fcLogoShapes(small).forEach(p=>{const q=new Path2D(p.d);ctx.save();if(p.fly){ctx.translate(L.flyAt[0],L.flyAt[1]);ctx.rotate(L.flyAt[2]*Math.PI/180)}
+  if(p.s){ctx.strokeStyle=p.s;ctx.lineWidth=p.w;ctx.stroke(q)}if(p.f){ctx.fillStyle=p.f;ctx.fill(q)}ctx.restore()});ctx.restore()}
 function brtdIconCanvas(S,maskable){const c=document.createElement('canvas');c.width=c.height=S;brtdDrawIcon(c.getContext('2d'),S,maskable);return c}
 async function brtdIconPNG(S,maskable){const b=await new Promise(r=>brtdIconCanvas(S,maskable).toBlob(r,'image/png'));return new Uint8Array(await b.arrayBuffer())}
 async function brtdICO(sizes=[16,24,32,48,64,128,256]){const pngs=[];for(const s of sizes)pngs.push(await brtdIconPNG(s));const head=6+16*sizes.length,total=head+pngs.reduce((a,p)=>a+p.length,0),buf=new Uint8Array(total),dv=new DataView(buf.buffer);dv.setUint16(2,1,true);dv.setUint16(4,sizes.length,true);let off=head;

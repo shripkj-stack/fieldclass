@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.96 — 2026-12-28
+**A new logo.** No statistical result changes, and saved work is not touched.
+- The upper arm of the F is now a damselfly that rests on the tip of a young shoot, with a leaf at the middle of the stem. The F is white and the C green, on the same blue sky and green field. It is used in the menu, the browser tab, the desktop icon, the web package and the printed guide.
+- At sizes below 36 pixels, as in a browser tab, a simpler F with thicker lines is drawn, so that both letters stay readable.
+- **Good to know:** a desktop icon made earlier keeps the old picture until you make it again under Update & install.
+
 ## 1.95.1 — 2026-12-28
 **A repair for “Black out text”.** No statistical result changes.
 - **Repaired:** when a second file was opened right after the first one, a message (“the worker is being destroyed”) could stand in place of the page. Saved files were not affected.
