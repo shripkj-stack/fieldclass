@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.93)
+# FieldClass: Biology Research & Teaching — User guide (version 1.94)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -299,7 +299,7 @@ FieldClass brings what a biologist needs, from data sheet to published result, i
 | | |
 |---|---|
 | 🔒 **Private by design** | Runs offline from one file, with no account and no upload. Unpublished data, student records and drafts never leave your computer. |
-| ✅ **Checked against R** | 2927 of 2927 reference values agree with R, including 275 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
+| ✅ **Checked against R** | 2990 of 2990 reference values agree with R, including 283 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
 | 🔁 **Repeatable in R** | Every analysis exports an R script that re-runs it and prints MATCH or DIFFERS for each value, so a reviewer can check your numbers. |
 | 📝 **Writes your methods** | Each result comes with a methods paragraph that names the test, its settings and the references to cite. |
 | 🧭 **Helps you choose** | The test guide asks about your design, checks the assumptions and explains why it recommends a test. |
@@ -371,6 +371,8 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 | Dispersion pattern ✓ | Random, clumped or regular pattern from quadrat counts | Biology Toolkit |
 | Vegetation: IVI & PCQ ✓ | Importance value index and point-centred quarter method | Biology Toolkit |
 | Dose–response (LC50) ✓ | LC50/LD50 by probit or logit, Abbott’s correction, heterogeneity, fiducial limits, comparison of groups | Biology Toolkit |
+| Point pattern ✓ | Clustered, evenly spaced or random: Ripley’s K and L and the Clark–Evans index from mapped positions, in a plot of any shape | Biology Toolkit |
+| Spatial autocorrelation ✓ | Moran’s I for places with a value, with a permutation test, a map and a correlogram that shows how far the similarity reaches | Biology Toolkit |
 | Home range ✓ | Minimum convex polygons and kernel areas (95% and core) from GPS or radio-tracking positions, map, overlap of animals, check of the number and independence of positions, GeoJSON and KML | Biology Toolkit |
 | Survival & development ✓ | Kaplan–Meier curves, log-rank and Peto–Peto tests, median times | Biology Toolkit |
 | Cox regression ✓ | Which factors make an event come sooner or later: hazard ratios with intervals, strata, repeated individuals, test of proportional hazards, expected curves | Biology Toolkit |
@@ -985,6 +987,36 @@ Two habitats sampled with different effort cannot be compared by their raw speci
 
 For toxicity and insecticide bioassays: one row per container or dose with the dose, number exposed and number dead (dose 0 = controls). The tab fits a probit (or logit) line on log dose, corrects for control mortality with **Abbott’s formula**, tests goodness of fit (heterogeneity χ²) and gives LC10, LC50, LC90 (any levels you choose) with **fiducial limits**; if the data are heterogeneous, the heterogeneity factor and t-values are used (Finney 1971). With a group column (population, strain, compound) each group gets its own line and the LC50s are compared with the ratio test. Control mortality above 20% is flagged as invalid. 
 
+### Spatial statistics: clustered points and similar neighbours (from version 1.94)
+
+Two tools answer two different questions. **Point pattern** looks at *where* things are: are nests, trees, burrows or colonies clustered, evenly spaced, or spread at random? **Spatial autocorrelation** looks at *values* measured at places: do places close together have similar soil, cover or density?
+
+**Point pattern**
+
+1. Map **every** individual in a plot, and paste or load one row for each position.
+2. Choose the columns for X and Y, and give the **size of the plot**. For a plot of another shape, type its corners in order.
+3. Press **Calculate**.
+
+The curve **L(r) − r** (Ripley) shows the number of neighbours at every distance. Above the grey band: more neighbours than at random, so the points are clustered at that distance. Below it: fewer, so they keep apart. The test compares your points with 199 random patterns in the same plot, over all distances at once. **R** of Clark and Evans looks only at the nearest neighbour: below 1 closer than at random, above 1 farther apart.
+
+**The plot matters.** Empty ground is part of the pattern, so do not draw the limits round the points. A result also belongs to its distance: territories can be evenly spaced within a wood that is itself a cluster. And clusters can come from the animals or plants, or from better ground; the test cannot tell them apart.
+
+**Spatial autocorrelation**
+
+1. Paste or load one row for each place: its position and the value measured there.
+2. Choose the columns. You can leave the choice of the neighbours to FieldClass, or give a distance or a number of nearest places.
+3. Press **Calculate**.
+
+**Moran’s I** is near 0 when neighbours are no more alike than other places. Above 0, places close together have similar values; below 0, they differ more than at random. The **correlogram** repeats this for classes of distance and shows how far the similarity reaches.
+
+**Why it matters for other tests:** when places close together are alike, twenty samples from one corner do not count as twenty independent samples, and t-tests, ANOVA and regression give p values that are too small. Take samples farther apart than the similarity reaches, or use a model that allows for it. To check a model, paste its **residuals** with their positions; the p value is then approximate.
+
+A trend over the whole area, such as a slope from wet to dry, also gives a high Moran’s I. Look at the map before you interpret it.
+
+**How many do you need?** About 30 points or places, better 50 or more. FieldClass warns when there are fewer, when points share the same position, and when a place has no neighbour.
+
+**Not included:** maps of interpolated values (kriging), patterns of two species against each other, clusters on uneven ground (inhomogeneous K), local Moran’s I, and spatial regression. Use the R packages *spatstat*, *spdep* and *gstat* for these.
+
 ### Home range: the area an animal uses (from version 1.93)
 
 From positions of known animals, taken with a GPS collar, by radio tracking or from sightings, FieldClass calculates how large the area of each animal is, where its core is, and how much of it is shared with others.
@@ -1250,7 +1282,7 @@ In the question exports, questions without a recorded answer are left out, and y
 
 ### Statistical validation
 
-The **Statistical Validation** page compares FieldClass with values computed in R for 598 reference cases (2927 values, all modules, including 275 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 82 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
+The **Statistical Validation** page compares FieldClass with values computed in R for 611 reference cases (2990 values, all modules, including 283 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 84 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
 
 ### Citing FieldClass
 

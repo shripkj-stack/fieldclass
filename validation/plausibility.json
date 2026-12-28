@@ -1376,6 +1376,111 @@
      }
     ]
    }
+  },
+  {
+   "id": "pp-plot-guessed",
+   "method": "point-pattern",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "the limits of the plot are not given",
+   "rationale": "Empty ground round the points is left out, so density, edge correction and random patterns are wrong.",
+   "reference": "Baddeley A, Rubak E, Turner R (2015) Spatial Point Patterns, chapter 3",
+   "examples": {
+    "trigger": [
+     {
+      "guess": true
+     }
+    ],
+    "ok": [
+     {
+      "guess": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "pp-few-points",
+   "method": "point-pattern",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "fewer than 30 points",
+   "rationale": "The test has little power.",
+   "reference": "Rule of thumb of FieldClass",
+   "examples": {
+    "trigger": [
+     {
+      "n": 12
+     }
+    ],
+    "ok": [
+     {
+      "n": 30
+     }
+    ]
+   }
+  },
+  {
+   "id": "pp-same-place",
+   "method": "point-pattern",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "two or more points at the same position",
+   "rationale": "A random pattern has no equal positions; rounding or double entries look like clusters.",
+   "reference": "Baddeley A, Rubak E, Turner R (2015) Spatial Point Patterns, chapter 3",
+   "examples": {
+    "trigger": [
+     {
+      "same": 2
+     }
+    ],
+    "ok": [
+     {
+      "same": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "sa-few-places",
+   "method": "spatial-autocorrelation",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "fewer than 30 places",
+   "rationale": "The test has little power and the z test is approximate.",
+   "reference": "Legendre P, Fortin MJ (1989) Vegetatio 80: 107–138",
+   "examples": {
+    "trigger": [
+     {
+      "n": 15
+     }
+    ],
+    "ok": [
+     {
+      "n": 30
+     }
+    ]
+   }
+  },
+  {
+   "id": "sa-no-neighbour",
+   "method": "spatial-autocorrelation",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "a place without a neighbour within the chosen distance",
+   "rationale": "These places do not count in Moran's I.",
+   "reference": "Bivand RS, Wong DWS (2018) TEST 27: 716–748",
+   "examples": {
+    "trigger": [
+     {
+      "iso": 3
+     }
+    ],
+    "ok": [
+     {
+      "iso": 0
+     }
+    ]
+   }
   }
  ]
 }

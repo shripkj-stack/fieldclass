@@ -92,7 +92,7 @@ test('the tools of the Biology Toolkit that read a dataset can be repeated', asy
   test.setTimeout(300000);
   const { page } = app;
   const T = await page.evaluate(async () => { const W = ms => new Promise(r => setTimeout(r, ms)), out = [];
-    for (const [tab, box] of [['distance', 'dsText'], ['feeding', 'frText'], ['network', 'niText'], ['waterquality', 'bwText'], ['behaviour', 'bhText'], ['doseresp', 'drText'], ['survival', 'svText'], ['cox', 'cxText'], ['home', 'hmText'], ['circular', 'ciText'], ['enzyme', 'ezText'], ['growth', 'gwText']]) {
+    for (const [tab, box] of [['distance', 'dsText'], ['feeding', 'frText'], ['network', 'niText'], ['waterquality', 'bwText'], ['behaviour', 'bhText'], ['doseresp', 'drText'], ['survival', 'svText'], ['cox', 'cxText'], ['home', 'hmText'], ['points', 'spText'], ['moran', 'saText'], ['circular', 'ciText'], ['enzyme', 'ezText'], ['growth', 'gwText']]) {
       go('biology'); bioSetTab(tab); await W(50); const ex = [...document.querySelectorAll('#bioBody button')].find(b => /UseExample|useExample/.test(b.dataset.onclick || '')); ex.click(); await W(150);
       const P = xaTableParse(fcAnField(box).value), id = 100 + out.length; const d = { id, name: 'Example ' + tab, description: '', columns: P.cols, rows: P.rows, schema: {} }; ensureSchema(d); state.datasets.push(d); out.push([tab, box, id, P.cols.length, P.rows.length]); }
     return out; });

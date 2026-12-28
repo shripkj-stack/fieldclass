@@ -226,6 +226,16 @@
    "sha": "fc4f26b2c9f590b8",
    "first": "3.670 0.525 20 41 2.0500 7.5237 3.6701 1 1 1 1 69.7317"
   },
+  "biology > points > Point pattern": {
+   "n": 28,
+   "sha": "4ab2cc148cce14d5",
+   "first": "2 84 200 0.42 4 200 -0.200 20.400 511.522 5 0 0"
+  },
+  "biology > moran > Spatial autocorrelation": {
+   "n": 20,
+   "sha": "99ec4c4d99c20e17",
+   "first": "20 1.71 0.687 -0.0180 001 0.00111 5211.522 5 31.1 3.5 999 00.20"
+  },
   "biology > ivi > Quadrats (IVI)": {
    "n": 45,
    "sha": "b2972e2f37e81ba6",

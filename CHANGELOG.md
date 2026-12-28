@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.94 — 2026-12-28
+**Spatial statistics: are points clustered, and are neighbours alike?** No existing result changes.
+
+**New**
+- **Point pattern** (Biology Toolkit → Field, vegetation and laboratory): are nests, trees, burrows or colonies clustered, evenly spaced or random? Ripley's K and L and the Clark–Evans index from mapped positions, in a rectangle or a plot of any shape, for all points or one species, tested against random patterns.
+- **Spatial autocorrelation:** do places close together have similar values? Moran's I with a permutation test, a map, and a correlogram that shows how far the similarity reaches. Also for the residuals of a model.
+- Positions in metres or in latitude and longitude, R script and methods text for both.
+- **Warnings:** an estimated plot, few points or places, equal positions, and places without a neighbour.
+- Checked against the R packages spatstat and spdep: 13 new cases with 63 values, all equal. The app now compares 2,990 values with R.
+- **Videos 15 and 16**, Cox regression and Home range, open from the Video button on these pages; their practice files are in `examples/`.
+
+**Not included:** kriging, patterns of two species, inhomogeneous patterns, local Moran's I and spatial regression.
+
 ## 1.93 — 2026-12-27
 **Home range: how large is the area that an animal uses?** No existing result changes.
 

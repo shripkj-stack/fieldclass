@@ -3370,6 +3370,123 @@
    }
   },
   {
+   "id": "point-pattern",
+   "name": "Point pattern: Ripley's K and L, Clark–Evans index",
+   "page": "Biology Toolkit → Point pattern",
+   "app": [
+    "ppRun"
+   ],
+   "cases": [
+    "^c94_pp_"
+   ],
+   "reference": "spatstat.explore::Kest(correction = \"isotropic\"), clarkevans(correction = c(\"none\", \"Donnelly\")); the simulation test with the same random patterns in both programs",
+   "specification": {
+    "summary": "Ripley's K with isotropic edge correction in a rectangle or any simple polygon; L(r) = sqrt(K(r) / pi); test of the largest |L(r) - r| against random patterns in the same plot; Clark and Evans' index.",
+    "details": "K(r) = area / (n (n - 1)) times the sum over ordered pairs within r of 1 / (share of the circle round the first point, through the second, that lies inside the plot), at most 100. Distances: 51 values from 0 to a quarter of the shorter side, or the user's choice. p = (1 + number of random patterns with a difference at least as large) / (patterns + 1), with 199 or 999 patterns of the same number of points (99 above 1,000 points) and a fixed seed; the grey band is the 5% point of the same differences, so the curve leaves it exactly when p is at most 0.05. Clark–Evans R = mean nearest-neighbour distance / (0.5 / sqrt(density)); for rectangles also with Donnelly's correction; two-sided p from the same random patterns.",
+    "references": [
+     "Ripley (1977) J R Stat Soc B 39: 172–212",
+     "Clark & Evans (1954) Ecology 35: 445–453",
+     "Donnelly (1978) in Hodder, Simulation Methods in Archaeology: 91–95",
+     "Baddeley, Rubak & Turner (2015) Spatial Point Patterns"
+    ]
+   },
+   "assumptions": [
+    [
+     "Every individual in the plot was mapped",
+     "not checked; stated on the page"
+    ],
+    [
+     "The plot limits are known",
+     "entered by the user; warning when they are estimated from the points"
+    ],
+    [
+     "The same density everywhere in the plot (homogeneity)",
+     "not checked; the page says that clusters can come from better ground"
+    ],
+    [
+     "Positions are not rounded",
+     "warning when several points share one position"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Rows without a usable position are named and left out by the page.",
+    "unbalanced": "There is one group of points.",
+    "singular": "No matrix is inverted.",
+    "convergence": "No iteration.",
+    "ci_df": "No interval is given."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [
+    "pp-plot-guessed",
+    "pp-few-points",
+    "pp-same-place"
+   ],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "spatial-autocorrelation",
+   "name": "Spatial autocorrelation: Moran's I and correlogram",
+   "page": "Biology Toolkit → Spatial autocorrelation",
+   "app": [
+    "saRun"
+   ],
+   "cases": [
+    "^c94_sa_"
+   ],
+   "reference": "spdep::moran.test(alternative = \"two.sided\", zero.policy = TRUE) with nb2listw(style = \"W\"); dnearneigh(), knearneigh(); p.adjust(method = \"holm\")",
+   "specification": {
+    "summary": "Moran's I with row-standardised weights; permutation test; z test under randomisation; correlogram over classes of distance with Holm's correction.",
+    "details": "Neighbours: places within a distance (default: the smallest that gives every place a neighbour) or the k nearest places; places at the same distance as the k-th all count. Places without a neighbour do not count in n (adjust.n of spdep). Permutation p = (1 + number of permutations whose I lies at least as far from its expected value) / 1000. Correlogram: classes of equal width up to half of the largest distance, at most 20; classes with fewer than 30 pairs are not tested.",
+    "references": [
+     "Moran (1950) Biometrika 37: 17–23",
+     "Cliff & Ord (1981) Spatial Processes",
+     "Bivand & Wong (2018) TEST 27: 716–748"
+    ]
+   },
+   "assumptions": [
+    [
+     "No trend over the whole area (stationarity)",
+     "not checked; stated in the guide"
+    ],
+    [
+     "Enough places",
+     "warning below 30; refused below 8"
+    ],
+    [
+     "Values are measurements, not residuals",
+     "the page says that p is approximate for residuals"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Rows without a position or value are named and left out by the page.",
+    "singular": "No matrix is inverted.",
+    "convergence": "No iteration.",
+    "ci_df": "No interval is given."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [
+    "sa-few-places",
+    "sa-no-neighbour"
+   ],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
    "id": "circular",
    "name": "Circular statistics (mean direction, Rayleigh test, Watson–Williams)",
    "page": "Biology Toolkit → Activity & directions",

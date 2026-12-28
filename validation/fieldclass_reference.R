@@ -3522,6 +3522,35 @@ add("c93_home_utm", MHR, "Latitude and longitude to UTM zone 45N", as.list(hl), 
 hd <- data.frame(lat = c(-16.8, -16.75, -16.9, -17.1), lon = c(179.95, -179.98, 179.7, -179.9)); hv <- sf::st_coordinates(sf::st_transform(sf::st_as_sf(hd, coords = c("lon", "lat"), crs = 4326), 32760))
 add("c93_home_dateline", MHR, "Positions south of the equator on both sides of 180 degrees", as.list(hd), list(hr_x = num(hv[, 1]), hr_y = num(hv[, 2]), hr_zone = 60), "sf::st_transform (PROJ), EPSG:4326 to EPSG:32760")
 
+## ---- Added analyses (v1.94): spatial statistics ----
+MPP <- "Biology Toolkit: point pattern"; MSA <- "Biology Toolkit: spatial autocorrelation"
+SPP <- "spatstat.explore::Kest (isotropic), clarkevans"; SSA <- "spdep::moran.test (row-standardised, randomisation, two-sided)"
+suppressPackageStartupMessages({ library(spatstat.geom); library(spatstat.random); library(spatstat.explore); library(spdep) })
+pp_case <- function(id, name, P, ring, rect, rmax, sims = NULL, edge = NULL) { P <- unname(as.matrix(P)); ring <- unname(as.matrix(ring)); r <- seq(0, rmax, length.out = 51)
+  W <- if (rect) owin(range(ring[, 1]), range(ring[, 2])) else owin(poly = list(x = ring[, 1], y = ring[, 2])); mk <- function(q) ppp(q[, 1], q[, 2], window = W, check = FALSE)
+  Lf <- function(q) sqrt(suppressWarnings(Kest(mk(q), r = r, correction = "isotropic", nlarge = Inf))$iso / pi); L <- Lf(P); dev <- max(abs(L - r)); nn <- mean(nndist(mk(P)))
+  ref <- list(pp_L = L[c(11, 21, 31, 41, 51)], pp_R = num(clarkevans(mk(P), correction = if (rect) c("none", "Donnelly") else "none")), pp_nn = nn, pp_T = dev); I <- list(P = P, ring = ring, rect = rect, rmax = rmax)
+  if (!is.null(sims)) { sims <- lapply(sims, function(q) unname(as.matrix(q))); S <- sapply(sims, function(q) max(abs(Lf(q) - r))); N <- sapply(sims, function(q) mean(nndist(mk(q)))); m <- length(sims) + 1
+    ref$pp_p <- (1 + sum(S >= dev)) / m; ref$pp_pnn <- min(1, 2 * (1 + min(sum(N <= nn), sum(N >= nn))) / m); I$sims <- sims }
+  if (!rect) ref$pp_R <- I(ref$pp_R)
+  if (is.null(edge)) add(id, MPP, name, I, ref, SPP) else add(id, MPP, name, I, ref, SPP, edge) }
+sa_test <- function(y, B) { B[is.na(B)] <- FALSE; storage.mode(B) <- "double"; dimnames(B) <- NULL; moran.test(y, mat2listw(B, style = "W", zero.policy = TRUE), zero.policy = TRUE, alternative = "two.sided") }
+sa_case <- function(id, name, P, y, near, I, width, bands, edge = NULL) { P <- unname(as.matrix(P)); D <- as.matrix(dist(P)); diag(D) <- NA; m <- sa_test(y, near(D))
+  b <- lapply(seq_len(bands), function(k) sa_test(y, D > (if (k > 1) (k - 1) * width * (1 + 1e-9) else -1) & D <= k * width * (1 + 1e-9)))
+  ref <- list(sa_I = num(m$estimate[1]), sa_E = num(m$estimate[2]), sa_V = num(m$estimate[3]), sa_z = num(m$statistic), sa_p = num(m$p.value), sa_bI = I(sapply(b, function(z) num(z$estimate[1]))), sa_bp = I(p.adjust(sapply(b, function(z) num(z$p.value)), "holm")))
+  I <- c(list(P = P, y = y, width = width, bands = bands, allBands = TRUE), I); if (is.null(edge)) add(id, MSA, name, I, ref, SSA) else add(id, MSA, name, I, ref, SSA, edge) }
+pp_box <- function(w, h) cbind(c(0, w, w, 0), c(0, 0, h, h))
+set.seed(9401); pc <- round(coords(rMatClust(.05, 1.2, 8, win = owin(c(0, 20), c(0, 10)))), 3)
+pp_case("c94_pp_cluster", "Clustered points in a plot of 20 x 10", pc, pp_box(20, 10), TRUE, 2.5)
+ps <- lapply(1:19, function(i) round(coords(runifpoint(30, owin(c(0, 20), c(0, 10)))), 3)); pr <- round(coords(rSSI(1.6, 30, owin(c(0, 20), c(0, 10)))), 3)
+pp_case("c94_pp_regular", "Evenly spaced points, with 19 given random patterns for the test", pr, pp_box(20, 10), TRUE, 2.5, sims = ps)
+pl <- cbind(c(0, 30, 30, 12, 12, 0), c(0, 0, 10, 10, 25, 25)); po <- round(coords(runifpoint(60, owin(poly = list(x = pl[, 1], y = pl[, 2])))), 3)
+pp_case("c94_pp_polygon", "Points in an L-shaped plot", po, pl, FALSE, 6)
+set.seed(9402); sp <- round(cbind(runif(50, 0, 200), runif(50, 0, 160)), 1); sy <- round(sp[, 1] / 60 + sin(sp[, 2] / 30) + rnorm(50, 0, .5), 3)
+reach <- max(apply(as.matrix(dist(sp)) + diag(1e9, 50), 1, min))
+sa_case("c94_sa_distance", "Fifty places, neighbours within the smallest distance that gives everyone one", sp, sy, function(D) D <= reach * (1 + 1e-9), list(), 25, 4)
+sa_case("c94_sa_nearest", "The same places, five nearest neighbours", sp, sy, function(D) D <= apply(D, 1, function(v) sort(v)[5]) * (1 + 1e-9), list(k = 5), 40, 3)
+
 out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
             metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, na = "null", pretty = TRUE), "fieldclass_reference.json")

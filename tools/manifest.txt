@@ -262,6 +262,7 @@ src/js/biology/engine/1169-biotic-index.js
 src/js/biology/engine/1176-curve-fitting.js
 src/js/biology/engine/1208-cox-regression.js
 src/js/biology/engine/1209-home-range.js
+src/js/biology/engine/1210-spatial-statistics.js
 src/js/validation/engine/1152-field-method-cases.js
 src/js/platform/1122-analysis-history.js
 src/js/platform/1125-engine-worker.js
@@ -300,6 +301,7 @@ src/js/biology/1170-biotic-index.js
 src/js/biology/1177-curve-fitting.js
 src/js/biology/1208-cox-regression.js
 src/js/biology/1209-home-range.js
+src/js/biology/1210-spatial-statistics.js
 src/js/biology/1166-small-tool-reports.js
 src/js/platform/1167-phone.js
 src/js/platform/1168-back-reset.js

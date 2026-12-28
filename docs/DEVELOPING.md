@@ -211,6 +211,13 @@ recorder (`brTap`, `brRows`). The recorder keeps a log of taps with clock times 
 count, so a session survives a closed page. Reference cases start with `c71_` and are run by `valField`
 (`validation/engine/1152-field-method-cases.js`). Pages: `biology/1153-…` and `1154-…`.
 
+### Spatial statistics (v1.94)
+
+`biology/engine/1210-spatial-statistics.js`: `ppRun()` for points in a plot (`ppStats()` gives K, L and the nearest-neighbour distance; `ppArcBox()` is the
+direct edge correction for rectangles, `ppArc()` the general one for polygons) and `saRun()` for Moran's I and the correlogram. The grey band and the
+p value come from the same differences, so the curve leaves the band exactly when p is at most 0.05. Random patterns use a fixed seed; the reference
+cases `c94_pp_*` check the test with random patterns that are given to both programs. They need the R packages spatstat and spdep.
+
 ### Home range (v1.93)
 
 `biology/engine/1209-home-range.js`: `hrAnimal()` gives polygons, kernel areas, outlines, growth and Schoener's ratio of one animal; `hrOverlap()` puts all
@@ -478,6 +485,7 @@ as downloads on the workflow run.
 | `lab-calculators.spec.mjs` | percentage solutions, buffer recipe and dissolved-oxygen saturation give hand-checked answers; a dilution above the stock and a temperature outside 0–40 °C are refused |
 | `analysis-plan.spec.mjs` | a plan is written, locked and versioned with a reason; results on its dataset are marked exploratory, then planned, in the page and the methods text; a change to a locked version is detected |
 | `look.spec.mjs` | the Statistics Lab list and its pages, a result of every test in light and dark, the Home page, the app’s own icons and no text under 12 px |
+| `spatial.spec.mjs` | point pattern and spatial autocorrelation: examples, plots of any shape, species, degrees, warnings, refusals, escaping |
 | `home_range.spec.mjs` | home range: the example, metres and degrees, choices, warnings, refusals, files for GIS, escaping |
 | `cox.spec.mjs` | Cox regression: the example, groups and reference, strata, repeated individuals, missing cells, refusals, warnings, escaping |
 | `curves.spec.mjs` | enzyme kinetics and growth curves: the examples, groups, inhibitors, refusals, warnings; the button of the narrow side menu |

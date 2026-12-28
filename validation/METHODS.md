@@ -2,9 +2,9 @@
 
 *Generated from `validation/methods.json` by `python tools/methods.py`; checked on every change.*
 
-82 methods · 598 R reference cases · 82 on the engine contract · hard cases: 326 covered, 0 open · 0 of 82 reviewed.
+84 methods · 611 R reference cases · 84 on the engine contract · hard cases: 333 covered, 0 open · 0 of 84 reviewed.
 
-Status ladder: 1 = Implemented (1) · 2 = Benchmarked (0) · 3 = Hard cases complete (62) · 4 = Design checked (19) · 5 = Independently reviewed (0). A level counts only when every level below it is reached; nothing is marked as checked below level 4.
+Status ladder: 1 = Implemented (1) · 2 = Benchmarked (0) · 3 = Hard cases complete (64) · 4 = Design checked (19) · 5 = Independently reviewed (0). A level counts only when every level below it is reached; nothing is marked as checked below level 4.
 
 Each method has a card with its mathematical specification, R reference implementation, assumptions, reference cases, hard cases, design scenarios, plausibility checks and review status.
 
@@ -82,6 +82,8 @@ fcRun: ✅ the method runs through the engine contract (one path for page, R scr
 | [Kaplan–Meier survival and log-rank tests](methods/survival.md) | 3 | 10 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
 | [Cox proportional-hazards regression](methods/cox-regression.md) | 3 | 13 | ✅ | — | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | awaiting review |
 | [Home range: minimum convex polygons and kernel areas](methods/home-range.md) | 3 | 13 | ✅ | — | ✅ | ✅ | ✅ | ✅ | — | — | — | awaiting review |
+| [Point pattern: Ripley's K and L, Clark–Evans index](methods/point-pattern.md) | 3 | 7 | ✅ | — | ✅ | ✅ | ✅ | — | — | — | — | awaiting review |
+| [Spatial autocorrelation: Moran's I and correlogram](methods/spatial-autocorrelation.md) | 3 | 6 | ✅ | — | ✅ | ✅ | ✅ | ✅ | — | — | — | awaiting review |
 | [Circular statistics (mean direction, Rayleigh test, Watson–Williams)](methods/circular.md) | 3 | 8 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |
 | [Distance sampling (line and point transects)](methods/distance-sampling.md) | 3 | 11 | ✅ | — | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | awaiting review |
 | [Time budgets of behaviour](methods/behaviour-time-budget.md) | 3 | 5 | ✅ | — | ✅ | ✅ | ✅ | ✅ | — | — | ✅ | awaiting review |

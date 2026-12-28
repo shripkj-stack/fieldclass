@@ -195,3 +195,5 @@ body.bdon{overflow:hidden}.bd{position:fixed;inset:0;z-index:95;background:#0b15
 .cxhead{margin:14px 0 6px;font-size:14px}#cxCols .cxrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}#cxCols .cxrow>:first-child{grid-column:1/-1}#cxCols>.bioload{margin-top:14px}
 #cxCols .cxrow+.cxrow{margin-top:14px!important;padding-top:12px;border-top:1px solid var(--line)}
 .hmgap{height:12px}
+.spplot{margin:14px 0 12px;padding:12px;border:1px solid var(--line);border-radius:10px}
+.spbox{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}

@@ -32,4 +32,6 @@ function valCox(id,I){const col=v=>Array.isArray(v)?v:[v],o={time:col(I.time),st
 function valHome(id,I){const run=i=>fcRun('home-range',i).raw;if(I.lat){const R=run({op:'hrProject',lat:I.lat,lon:I.lon});return {hr_x:R.P.map(p=>p[0]),hr_y:R.P.map(p=>p[1]),hr_zone:R.zone}}
  if(I.S){const R=run({op:'hrOverlap',S:I.S,h:I.h,grid:I.grid,extent:I.extent});return {hr_ov:R.HR.flat(),hr_ba:R.BA.flat()}}
  const R=run({op:'hrAnimal',P:I.P,h:I.h,mcp:[50,90,95,100],ud:[50,90,95],grid:I.grid,extent:I.extent,timed:true});if(R.error)return {error:R.error};return {hr_mcp:R.mcp.map(m=>m.area),hr_h:R.href,hr_ud:R.ud.map(k=>k.area),hr_V:R.V,hr_grow:(I.first||[]).map(k=>R.grow.find(g=>g[0]===k)[1])}}
+function valSpatial(id,I){if(id.startsWith('c94_sa_')){const R=fcRun('spatial-autocorrelation',{op:'saRun',perm:0,...I}).raw;if(R.error)return {error:R.error};return {sa_I:R.I,sa_E:R.E,sa_V:R.V,sa_z:R.z,sa_p:R.p,sa_bI:R.bands.map(b=>b.I),sa_bp:R.bands.map(b=>b.adj)}}
+ const R=fcRun('point-pattern',{op:'ppRun',steps:50,...I,sims:I.sims||[]}).raw;if(R.error)return {error:R.error};return {pp_L:[10,20,30,40,50].map(k=>R.L[k]),pp_R:I.rect?[R.R,R.RD]:[R.R],pp_nn:R.nn,pp_T:R.T,...(I.sims?{pp_p:R.p,pp_pnn:R.pnn}:{})}}
 /*fc-engine:end*/

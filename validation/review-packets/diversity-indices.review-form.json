@@ -1,8 +1,8 @@
 {
  "method": "diversity-indices",
  "method_name": "Diversity, richness, evenness and dominance indices",
- "fieldclass_version": "1.93",
- "packet_sha256": "cd79a1f5aa13271474c1ae77cad571a616bb902eceb3ad99a6257504af1e2488",
+ "fieldclass_version": "1.94",
+ "packet_sha256": "605a56694fc9c56ca2b9f7ac4d915f46983846e81e16c92b0c7a7e7474e5ad89",
  "reviewer": {
   "name": "",
   "affiliation": "",
@@ -54,5 +54,5 @@
  },
  "verdict": "",
  "comments": "",
- "statement": "I, [name], reviewed the method Diversity, richness, evenness and dominance indices in FieldClass 1.93 using the packet with SHA-256 cd79a1f5aa132714…, and the answers above are my own."
+ "statement": "I, [name], reviewed the method Diversity, richness, evenness and dominance indices in FieldClass 1.94 using the packet with SHA-256 605a56694fc9c56c…, and the answers above are my own."
 }

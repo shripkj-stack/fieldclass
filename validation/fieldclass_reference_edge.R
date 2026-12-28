@@ -1089,6 +1089,35 @@ add("c93_home_apart", MHR, "Two animals that share nothing: overlap 0", list(S =
 add("c93_home_same", MHR, "All positions at one place: refused", list(P = cbind(rep(100, 8), rep(200, 8))), setNames(list(), character(0)), "kernelUD: bandwidth 0", c("zeros_constant"), expect = "error")
 add("c93_home_four", MHR, "Four positions: refused", list(P = h5[1:4, ]), setNames(list(), character(0)), "mcp: at least 5 relocations are required", c("small"), expect = "error")
 
+## ---- Added analyses (v1.94): spatial statistics ----
+MPP <- "Biology Toolkit: point pattern"; MSA <- "Biology Toolkit: spatial autocorrelation"
+SPP <- "spatstat.explore::Kest (isotropic), clarkevans"; SSA <- "spdep::moran.test (row-standardised, randomisation, two-sided)"
+suppressPackageStartupMessages({ library(spatstat.geom); library(spatstat.random); library(spatstat.explore); library(spdep) })
+pp_case <- function(id, name, P, ring, rect, rmax, sims = NULL, edge = NULL) { P <- unname(as.matrix(P)); ring <- unname(as.matrix(ring)); r <- seq(0, rmax, length.out = 51)
+  W <- if (rect) owin(range(ring[, 1]), range(ring[, 2])) else owin(poly = list(x = ring[, 1], y = ring[, 2])); mk <- function(q) ppp(q[, 1], q[, 2], window = W, check = FALSE)
+  Lf <- function(q) sqrt(suppressWarnings(Kest(mk(q), r = r, correction = "isotropic", nlarge = Inf))$iso / pi); L <- Lf(P); dev <- max(abs(L - r)); nn <- mean(nndist(mk(P)))
+  ref <- list(pp_L = L[c(11, 21, 31, 41, 51)], pp_R = num(clarkevans(mk(P), correction = if (rect) c("none", "Donnelly") else "none")), pp_nn = nn, pp_T = dev); I <- list(P = P, ring = ring, rect = rect, rmax = rmax)
+  if (!is.null(sims)) { sims <- lapply(sims, function(q) unname(as.matrix(q))); S <- sapply(sims, function(q) max(abs(Lf(q) - r))); N <- sapply(sims, function(q) mean(nndist(mk(q)))); m <- length(sims) + 1
+    ref$pp_p <- (1 + sum(S >= dev)) / m; ref$pp_pnn <- min(1, 2 * (1 + min(sum(N <= nn), sum(N >= nn))) / m); I$sims <- sims }
+  if (!rect) ref$pp_R <- I(ref$pp_R)
+  if (is.null(edge)) add(id, MPP, name, I, ref, SPP) else add(id, MPP, name, I, ref, SPP, edge) }
+sa_test <- function(y, B) { B[is.na(B)] <- FALSE; storage.mode(B) <- "double"; dimnames(B) <- NULL; moran.test(y, mat2listw(B, style = "W", zero.policy = TRUE), zero.policy = TRUE, alternative = "two.sided") }
+sa_case <- function(id, name, P, y, near, I, width, bands, edge = NULL) { P <- unname(as.matrix(P)); D <- as.matrix(dist(P)); diag(D) <- NA; m <- sa_test(y, near(D))
+  b <- lapply(seq_len(bands), function(k) sa_test(y, D > (if (k > 1) (k - 1) * width * (1 + 1e-9) else -1) & D <= k * width * (1 + 1e-9)))
+  ref <- list(sa_I = num(m$estimate[1]), sa_E = num(m$estimate[2]), sa_V = num(m$estimate[3]), sa_z = num(m$statistic), sa_p = num(m$p.value), sa_bI = I(sapply(b, function(z) num(z$estimate[1]))), sa_bp = I(p.adjust(sapply(b, function(z) num(z$p.value)), "holm")))
+  I <- c(list(P = P, y = y, width = width, bands = bands, allBands = TRUE), I); if (is.null(edge)) add(id, MSA, name, I, ref, SSA) else add(id, MSA, name, I, ref, SSA, edge) }
+pp_box <- function(w, h) cbind(c(0, w, w, 0), c(0, 0, h, h))
+set.seed(9403); p5 <- round(cbind(runif(5, 0, 12), runif(5, 0, 8)), 2)
+pp_case("c94_pp_five", "Five points, the smallest number accepted", p5, pp_box(12, 8), TRUE, 2, edge = c("small"))
+pt <- cbind(sample(0:12, 40, TRUE), sample(0:8, 40, TRUE)); pp_case("c94_pp_ties", "Positions rounded to whole metres: points at the same place and on the edge", pt, pp_box(12, 8), TRUE, 2.3, edge = c("ties"))
+pz <- cbind(c(0, 40, 0), c(0, 0, 9)); pq <- round(coords(runifpoint(25, owin(poly = list(x = pz[, 1], y = pz[, 2])))), 3)
+pp_case("c94_pp_triangle", "A narrow triangular plot, distances up to its short side", pq, pz, FALSE, 8.7, edge = c("zeros_constant"))
+add("c94_pp_four", MPP, "Four points: refused", list(P = p5[1:4, ], ring = pp_box(12, 8), rect = TRUE), setNames(list(), character(0)), "too few points", c("small"), expect = "error")
+g8 <- as.matrix(expand.grid(0:5, 0:5)) * 10; gy <- round(rnorm(36), 2); sa_case("c94_sa_ties", "A regular grid: many equal distances, four nearest neighbours", g8, gy, function(D) D <= apply(D, 1, function(v) sort(v)[4]) * (1 + 1e-9), list(k = 4), 12, 2, edge = c("ties"))
+s8 <- round(cbind(runif(8, 0, 50), runif(8, 0, 50)), 1); r8 <- max(apply(as.matrix(dist(s8)) + diag(1e9, 8), 1, min)); sa_case("c94_sa_eight", "Eight places, the smallest number accepted", s8, round(rnorm(8), 2), function(D) D <= r8 * (1 + 1e-9), list(), 40, 1, edge = c("small"))
+si <- rbind(round(cbind(runif(24, 0, 60), runif(24, 0, 60)), 1), c(400, 400), c(500, 10)); sa_case("c94_sa_alone", "Two places far from all others have no neighbour", si, round(rnorm(26), 2), function(D) D <= 25 * (1 + 1e-9), list(d = 25), 30, 2, edge = c("unbalanced"))
+add("c94_sa_same", MSA, "The same value everywhere: refused", list(P = g8, y = rep(3, 36)), setNames(list(), character(0)), "moran.test: variance 0", c("zeros_constant"), expect = "error")
+
 out <- list(generated = format(Sys.Date()), R = R.version.string, metafor = as.character(packageVersion("metafor")),
             lme4 = as.character(packageVersion("lme4")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, null = "null", na = "null"), "fieldclass_reference_edge.json")
