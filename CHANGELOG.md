@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.97 — not released yet
+## 1.97 — 2026-12-29
 **No wrong number that looks right.** No correct statistical result changes (one faulty one does, see life table), and the format of saved work stays the same.
 
 **Excel sheets with many columns**
