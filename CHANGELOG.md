@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.99.1 — not released yet
+## 1.99.1 — 2026-12-29
 **A repair for phones.** Statistical methods, results and the format of saved work are unchanged.
 - **Repaired:** on a phone with a new version of Chrome, the side menu was longer than the screen and could not be scrolled. *Update & install* and *Settings & Backup* were out of reach. Found by the author on his own Android phone. This concerned the file and the web app.
 - **Repaired:** the button *Install FieldClass* said nothing when the browser refused to install, or when the phone added no icon. It now says what happened and what to do, step by step for Android.
