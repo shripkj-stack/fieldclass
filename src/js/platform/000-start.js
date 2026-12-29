@@ -5,6 +5,10 @@
    (for an async step, a promise that never rejects). */
 function fcStep(name,...args){const f=window[name];if(typeof f!=='function')return undefined;try{const r=f(...args);return r&&typeof r.then==='function'?r.catch(e=>{console.warn('FieldClass step '+name,e)}):r}catch(e){console.warn('FieldClass step '+name,e);return undefined}}
 
+/* moving with the Tab key: the page scrolls far enough that the bar at the top does not cover the field (look.css, v1.98) */
+addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('fckeys')},true);addEventListener('pointerdown',()=>document.documentElement.classList.remove('fckeys'),true);
+/* scrolling glides, unless the computer is set to reduce motion (v1.98) */
+function fcSmooth(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}
 document.addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('sidebarVersion');if(e)e.textContent=`Version ${APP_VERSION} · works offline · private`});
 
 function loadStoredState(){for(const k of [KEY,'brtd_v04','brtd_v03','brtd_v02','brtd_v01']){let raw=null;try{raw=localStorage.getItem(k)}catch(e){return {}}if(!raw)continue;try{let o=JSON.parse(raw);if(o&&typeof o==='object')return o}catch(e){try{localStorage.setItem(k+'_corrupt_'+Date.now(),raw)}catch(_){}alert('Stored workspace data ('+k+') could not be read. A copy was kept and an older/empty workspace is loaded.')}}return {}}

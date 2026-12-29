@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.97)
+# FieldClass: Biology Research & Teaching — User guide (version 1.98)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -107,8 +107,8 @@ To see FieldClass with data in it before entering your own, click **🧪 Explore
 
 Browsers can clear stored data (for example when you “clear browsing data”). Protect your work in **Settings & Backup**: 
 
-- **Download backup** saves the whole workspace as one `.json` file. **Restore backup** first shows what the file contains (how many datasets, projects, questions… are new or different) and lets you **replace** the workspace with it or **merge** it in — useful for combining work from a laptop and a college computer. Before any restore, merge or reset, a **safety copy** of the current workspace is kept in the browser (the last 3, under Settings → Safety copies), and the message that appears has an **Undo** button. 
-- **Automatic backups to a folder** (Chrome and Edge): choose a folder, for example in OneDrive or Google Drive, and FieldClass writes a backup there every few minutes while you work, keeping the most recent files. 
+- **Download backup** saves the whole workspace as one `.json` file. **Restore backup** first shows what the file contains (how many datasets, projects, questions… are new or different) and lets you **replace** the workspace with it or **merge** it in — useful for combining work from a laptop and a college computer. Before any restore, merge or reset, a **safety copy** of the current workspace is kept in the browser (the last 3, under Settings → Safety copies), and the message that appears has an **Undo** button. **Damaged backup files.** If a backup was cut off or damaged, for example because a USB drive was unplugged too early, FieldClass shows what can still be read and what is missing (from version 1.98). Choose **Merge** to add it to your work. A dataset of which only the first rows are left gets the mark “(incomplete)” in its name. FieldClass also says when the contents were changed after the file was saved, or when a newer version made it. 
+- **Automatic backups to a folder** (Chrome and Edge): choose a folder, for example in OneDrive or Google Drive, and FieldClass writes a backup there every few minutes while you work, keeping the most recent files. The last file of each of the seven latest days stays as well. 
 - **Second backup folder (optional)**: FieldClass can write the same backup to a second folder as well, so a copy survives if one disk fails or is lost. Choose a folder on a different drive, a USB stick, or a folder synced by Google Drive for desktop or OneDrive — the cloud program then keeps an off-site copy, while FieldClass itself only writes to your computer. If the second drive is unplugged, backups continue in the first folder and a note at the top of the window says so; click **Try again** when the drive is back. The browser does not reveal which drive a folder is on, so make sure the two folders really are on different drives. 
 - **Ask the browser to keep this data** makes the browser treat your workspace as persistent storage. In Chrome and Edge FieldClass now asks for this by itself once you have entered your own work.
 - **🔒 Backup protection** (optional): set a password and every backup file you download, and every automatic backup, is encrypted (AES-256), so a copy on a USB stick, shared drive or cloud folder cannot be read by anyone else. Restoring asks for the password, here or on another computer; an optional hint is shown then. **If the password is forgotten, protected backups cannot be opened by anyone** — write it down. **Check the password**, **Change password** and **Turn off** are in the same card. The workspace in the browser is not encrypted.
@@ -1356,6 +1356,8 @@ FieldClass is a single file that runs offline in your browser. That keeps your w
 
 ### Your data and storage
 
+- **Large data (from version 1.98, measured with Chrome).** With 10,000 references and a dataset of 100,000 rows, every page opened in less than a second on a computer that was slowed down six times. PDFs with 1,000 pages, and scans of 113 MB, were opened, split and compressed; PDFs of up to 470 MB were opened on the blackboard. More memory helps with large scans.
+- **The largest amount.** A browser can save about 130 MB for one kind of record, such as all your datasets together, and half of that when the text is in Bengali or another non-Latin script. If a change cannot be saved, a red bar says so on every page until it is solved.
 - Your work is kept in this browser on this computer. Another browser, another computer or a copy of the file in another folder opens with an empty workspace; move work with a backup file, or with the FieldClass folder on a USB drive (**Settings & Backup**).
 - Clearing the browser's data (history, cookies and site data) can delete the workspace. Keep backups: download a backup file regularly, or use automatic folder backups (Chrome and Edge only).
 - There is no cloud copy and no automatic sync between computers. The workspace in the browser is not encrypted. Backups, and the copy of your work in the FieldClass folder, are encrypted only when you set a password under 🔒 Backup protection; project folders and PDFs never are. Protect the computer and these files as you would any research data.

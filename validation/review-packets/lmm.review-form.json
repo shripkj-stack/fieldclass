@@ -1,8 +1,8 @@
 {
  "method": "lmm",
  "method_name": "Linear mixed models (REML/ML, Satterthwaite df, R², crossed and nested random effects, random slopes)",
- "fieldclass_version": "1.97",
- "packet_sha256": "2793290c33bc2251fa3eda2bee1d1b50cb23aaa17a3d4d7073aa81a353a580a8",
+ "fieldclass_version": "1.98",
+ "packet_sha256": "353244a6fe504f25faffdf7a7a89275f69c952d32f7e2770fbc4b7ccf737a007",
  "reviewer": {
   "name": "",
   "affiliation": "",
@@ -54,5 +54,5 @@
  },
  "verdict": "",
  "comments": "",
- "statement": "I, [name], reviewed the method Linear mixed models (REML/ML, Satterthwaite df, R², crossed and nested random effects, random slopes) in FieldClass 1.97 using the packet with SHA-256 2793290c33bc2251…, and the answers above are my own."
+ "statement": "I, [name], reviewed the method Linear mixed models (REML/ML, Satterthwaite df, R², crossed and nested random effects, random slopes) in FieldClass 1.98 using the packet with SHA-256 353244a6fe504f25…, and the answers above are my own."
 }

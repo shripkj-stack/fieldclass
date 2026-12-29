@@ -52,7 +52,7 @@ async function fcProtSettingsCard(){ … }
 stopping the page, and returns the step's result, so a step can also return a value
 (`return [...own, ...(fcStep('t153Resources') || [])]`) or change one (`h = fcStep('grResRowTools', m, h) ?? h`).
 Where a function returns early, its main part is kept under a versioned name (`homeV145`, `abBackupNowV144`,
-`fcRestoreFileV139`…) and the function itself is a short list: main part, then steps.
+`abBackupNowV143`…) and the function itself is a short list: main part, then steps.
 
 To find a function and see which steps it runs:
 
@@ -500,6 +500,7 @@ as downloads on the workflow run.
 | `html-injection.spec.mjs` | a workspace with HTML in every field runs none of it, on any page, tab, quiz code or dialog |
 | `accessibility.spec.mjs` | axe-core WCAG 2.1 A/AA on every page, tab, chart type and the main dialogs, light and dark |
 | `messages.spec.mjs` | toasts with Undo after a delete and a reset, form errors announced, the safety net for unexpected errors |
+| `backup-reader.spec.mjs` | cut-off, changed, empty, newer and protected backup files; attached files after the decision; daily automatic backups |
 | `workspace-schema.spec.mjs` | every key the app writes is in `FC_WORKSPACE`; a damaged backup is repaired on restore; `fcUpdate` |
 | `scenarios.spec.mjs` | the test guide recommends the right method, with the right warnings, for each design in `validation/scenarios.json`; the method registry on the Validation page |
 | `plausibility.spec.mjs` | implausible results are flagged on the page (length–weight exponent, τ² at 0 with few studies) |
@@ -536,6 +537,13 @@ version can legitimately move a last digit; read its summary before a release.
 **After a release is published**, `sign-release.yml` rebuilds the file, compares it with the released one and signs it.
 `publish-npm.yml` puts the same file on npmjs.org as the package `fieldclass` (`tools/package.py`). It does nothing until the owner
 has set up the package there with this workflow as trusted publisher and set the repository variable `NPM_READY` to `true`.
+
+**Backup files (v1.98).** Every backup is written by `fcBackupText()` and opened by `fcBackupOpen()` (`1218-backup-reader.js`). The file holds
+`check`, the SHA-256 of the state as compact JSON; a program that changes a file should leave it out. `engine/1217-backup-reader.js` reads
+as much as possible of a cut or damaged file (`fcBackupRead`): it goes on at the next record by its line and indentation, so keep one line
+for each kind of record. `tests/backup_reader.mjs` cuts a file at every character and damages every byte: no record may come out changed or
+under another kind. A new field that a page cannot do without goes into `FC_WS_SHAPE` (`000a-workspace-schema.js`), which repairs a wrong
+shape on loading. One database entry holds at most about 127 MB in Chrome: `idbPut` keeps larger safety copies and files as a Blob.
 
 **Release gate.** In the repository's settings, protect the `main` branch so that changes are accepted only when the
 three jobs pass (Settings → Branches → Add rule → *Require status checks to pass*).

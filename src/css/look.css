@@ -203,7 +203,7 @@ html[data-theme="dark"] .a-research{--c:#6fdca6;--s:#14322a}html[data-theme="dar
 .ugtoch{font-size:12px;font-weight:600;color:var(--c);margin:10px 10px 2px}.ugtocbtn.active,html[data-theme="dark"] .ugtocbtn.active{background:var(--s);box-shadow:inset 3px 0 0 var(--c)}.ugtocbtn>span:first-child{color:var(--c)}
 .ughead{display:flex;gap:16px;align-items:flex-start;background:var(--s);border-radius:12px;padding:18px 20px;margin:0 0 16px}.ughead .ugicon{flex:none;width:46px;height:46px;border-radius:12px;background:var(--c);color:var(--card);font-size:24px;line-height:46px;text-align:center}.ughead p{margin:0;color:var(--text-2)}.ughead .ugarea{font-size:12px;font-weight:600;color:var(--c)}.ughead .ugh2{font-size:23px;line-height:1.2;margin:1px 0 4px}
 .ugparts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}button.ugpart,html[data-theme="dark"] button.ugpart{background:transparent;color:var(--c);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:500;box-shadow:none;min-height:0}button.ugpart:hover{background:var(--s)}
-.ugbody h3{color:var(--c);font-size:17px;margin:28px 0 8px;scroll-margin-top:80px}.ugbody h3:focus{outline:0}.ugv{display:inline-block;font-size:12px;font-weight:600;background:var(--s);border-radius:99px;padding:1px 9px;vertical-align:2px}
+.ugbody h3{color:var(--c);font-size:17px;margin:28px 0 8px;scroll-margin-top:4px}.ugbody h3:focus{outline:0}.ugv{display:inline-block;font-size:12px;font-weight:600;background:var(--s);border-radius:99px;padding:1px 9px;vertical-align:2px}
 .ugbody ol{list-style:none;counter-reset:n;padding:0}.ugbody ol>li{counter-increment:n;position:relative;padding-left:36px;margin:0 0 10px;min-height:26px}.ugbody ol>li::before{content:counter(n);position:absolute;left:0;top:-1px;width:25px;height:25px;border-radius:50%;background:var(--s);color:var(--c);font-size:13px;font-weight:700;line-height:25px;text-align:center}.ugbody ul li::marker{color:var(--c)}
 .ugbody table.ugt{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}.ugbody .ugt th{background:var(--s);color:var(--c);border:0;padding:9px 12px;font-weight:600}.ugbody .ugt td{border:0;border-top:1px solid var(--line);padding:8px 12px}.ugbody .ugt td:first-child{font-weight:600}.ugbody .ugtn td:first-child{color:var(--c)}.ugbody .ugt2 td:first-child{width:27%}.ugbody .ugt3:not(.ugtn) td:first-child{width:21%}
 @media(max-width:820px){.ughead{padding:14px;gap:12px}.ughead .ugh2{font-size:20px}}
@@ -220,3 +220,10 @@ html[data-theme="dark"] .a-research{--c:#6fdca6;--s:#14322a}html[data-theme="dar
 .dmtypes{max-height:52vh;overflow:auto}.tablewrap.dmtypes td:first-child{font-weight:600;overflow-wrap:anywhere;min-width:110px}.dmtypes .check{display:flex;gap:8px;align-items:flex-start;font-weight:400}.dmtypes .check input{width:auto;margin-top:3px}
 .tablewrap.dmtypes select{min-width:205px}
 .tablewrap.dmtypes table{min-width:0;width:100%;table-layout:auto}.tablewrap.dmtypes td{white-space:normal;min-width:0}
+/* v1.98 */
+.fcbnote{margin:10px 0 0;white-space:normal}.fcblist{margin:6px 0;padding-left:20px}
+.bkbar.fcsavebar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--danger-soft);border-color:var(--danger-line);color:var(--danger-text)}
+/* the element with the keyboard focus is never under the bar at the top (WCAG 2.2, 2.4.11) */
+html.fckeys{scroll-padding:80px 0 16px}
+@media(min-width:900px){.ugtoc{max-height:calc(100vh - 90px);overflow-y:auto;top:76px;padding:4px}}
+.fccmp th:not(:first-child){text-align:right}

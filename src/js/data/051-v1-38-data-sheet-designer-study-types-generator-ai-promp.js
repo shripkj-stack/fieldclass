@@ -194,7 +194,7 @@ function sheetDesignPage(){const S=dsCfg(),f=S.f;if(!f.type)S.f=dsDefaults('beha
  <div class="toolbar" style="margin-top:12px"><button data-onclick="dsBuild()">⚙ Build the data sheet</button><button class="secondary" data-onclick="dsToggleAI()">🤖 Get help from an AI (optional)</button></div>
  <div id="dsAI" style="display:${S.aiOpen?'block':'none'}">${dsAIHTML()}</div></div>
  <div id="dsReview">${S.spec?dsReviewHTML():''}</div>`}
-function dsToggleAI(){dsSave();const S=dsCfg();S.aiOpen=!S.aiOpen;save();sheetDesignPage();if(S.aiOpen)setTimeout(()=>document.getElementById('dsAI').scrollIntoView({behavior:'smooth',block:'start'}),50)}
+function dsToggleAI(){dsSave();const S=dsCfg();S.aiOpen=!S.aiOpen;save();sheetDesignPage();if(S.aiOpen)setTimeout(()=>document.getElementById('dsAI').scrollIntoView({behavior:fcSmooth(),block:'start'}),50)}
 function dsAIHTML(){const S=dsCfg(),F=S.f,draft=S.aiDraft!==false;let p='';try{p=dmAIPrompt(F,draft?dmGenerate(F):null)}catch(e){p=''}
  return `<div class="ugnote" style="margin-top:14px"><b>How it works.</b> Copy the prompt into an AI assistant you trust (e.g. ChatGPT, Claude, Gemini) and paste its JSON reply below. Only the text of the form above is in the prompt — none of your data. The AI’s design is checked and shown for review before anything is created.</div>
  <label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:6px 0"><input type="checkbox" ${draft?'checked':''} style="width:auto" data-onchange="dsSave();dsCfg().aiDraft=this.checked;save();sheetDesignPage()"> Include FieldClass’s draft for the AI to improve (recommended)</label>
@@ -206,7 +206,7 @@ function dsUseAI(){dsSave();const S=dsCfg(),txt=(document.getElementById('dsRepl
  if(F.prefill&&sp.tables.length){const t0=sp.tables[0],names=t0.variables.map(v=>v.name.toLowerCase()),bv=base.tables[0].variables,br=base.tables[0].rows;if(br.length){t0.rows=br.map(row=>t0.variables.map((v,ci)=>{const j=bv.findIndex(b=>b.name.toLowerCase()===names[ci]);return j>=0?row[j]:''}))}}
  S.spec=sp;S.source='ai';save();sheetDesignPage();dsScroll()}
 function dsBuild(){dsSave();const S=dsCfg();S.spec=dmGenerate(S.f);S.source='builtin';save();sheetDesignPage();dsScroll()}
-function dsScroll(){setTimeout(()=>{const e=document.getElementById('dsReview');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+function dsScroll(){setTimeout(()=>{const e=document.getElementById('dsReview');if(e)e.scrollIntoView({behavior:fcSmooth(),block:'start'})},60)}
 function dsReviewHTML(){const S=dsCfg(),sp=S.spec,w=dmCheckSpec(sp);
  const tables=sp.tables.map((t,ti)=>`<div style="margin:14px 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>Sheet</b><input value="${esc(t.name)}" data-onchange="dsTabSet(${ti},'name',this.value)" style="width:160px"><span class="muted" style="font-size:12px">one row =</span><input value="${esc(t.rowUnit||'')}" data-onchange="dsTabSet(${ti},'rowUnit',this.value)" style="flex:1;min-width:200px">${sp.tables.length>1?`<button class="secondary small" data-onclick="dsTabDel(${ti})">Remove sheet</button>`:''}</div>
  <div class="tablewrap" style="overflow-x:auto"><table class="dsvars"><thead><tr><th></th><th>Variable</th><th>Type</th><th>Unit</th><th>Allowed values (;)</th><th>Min</th><th>Max</th><th title="Required">Req.</th><th title="Unique ID">ID</th><th>Description (shown as help in Excel)</th><th></th></tr></thead><tbody>${t.variables.map((v,i)=>`<tr>

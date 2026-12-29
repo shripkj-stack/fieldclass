@@ -1,4 +1,4 @@
-// WCAG 2.1 A/AA checks with axe-core, light and dark, on every page (with the sample workspace),
+// WCAG 2.2 A/AA checks with axe-core, light and dark, on every page (with the sample workspace),
 // every Teaching Studio, Biology Toolkit and Document Studio tab, every chart type, and the main dialogs.
 import { test, expect, axe, PAGES } from './_app.mjs';
 
@@ -32,3 +32,12 @@ for (const theme of ['light', 'dark']) {
     expect(found).toEqual({});
   });
 }
+
+test('the field with the keyboard focus can be seen on every page, also when going backwards', async ({ app }) => {
+  const { page } = app; test.setTimeout(240_000); await page.evaluate(() => fcLoadSample()); await page.waitForTimeout(600); const bad = [];
+  for (const p of ['home', 'research', 'prisma', 'sheetdesign', 'dataquality', 'groupchart', 'meta', 'teaching', 'help', 'settings']) {
+    await page.evaluate(p => { go(p); window.scrollTo(0, 1e6); [...document.querySelectorAll('#content button,#content input,#content select,#content a')].filter(e => e.offsetParent).pop()?.focus(); }, p);
+    for (let i = 0; i < 40; i++) { await page.keyboard.press('Shift+Tab'); const r = await page.evaluate(() => { const e = document.activeElement; if (!e || !e.closest('#content')) return 'end'; const R = e.getBoundingClientRect(); if (R.width < 2) return ''; const bar = document.querySelector('.topbar').getBoundingClientRect(); return R.bottom <= bar.bottom || R.top >= innerHeight ? (e.id || e.className || e.tagName) + ' ' + e.innerText.slice(0, 20) : ''; }); if (r === 'end') break; if (r) bad.push(p + ': ' + r); }
+  }
+  expect(bad).toEqual([]);
+});

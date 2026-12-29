@@ -91,7 +91,7 @@ function tgRender(){const S=TG.res,o=document.getElementById('tgOut');if(!S||!o)
  <div class="card" style="margin-top:15px"><h3 class="paneltitle">Data checks</h3>${checks}<p class="muted" style="font-size:12px;margin:8px 0 0">Normality: Shapiro–Wilk test (Royston’s algorithm, as R’s <code>shapiro.test</code>) with skewness and Tukey’s fences (mild outliers beyond 1.5 × IQR, extreme beyond 3 × IQR). With small samples normality tests have little power; with large samples they flag trivial departures — look at the Q–Q plots: points close to the line mean roughly normal.</p></div>`}
 /* ---------- open the chosen test with the data ---------- */
 function tgSetVal(id,v){const el=document.getElementById(id);if(el)el.value=v}
-function tgScrollTo(id){setTimeout(()=>{const el=document.getElementById(id);slShowFor(el);if(el)(el.closest('.card')||el).scrollIntoView({behavior:'smooth',block:'start'})},60);
+function tgScrollTo(id){setTimeout(()=>{const el=document.getElementById(id);slShowFor(el);if(el)(el.closest('.card')||el).scrollIntoView({behavior:fcSmooth(),block:'start'})},60);
  setTimeout(()=>{const el=document.getElementById(id);if(!el)return;el.classList.remove('fcflash');void el.offsetWidth;el.classList.add('fcflash');setTimeout(()=>el.classList.remove('fcflash'),2600)},350)}
 
 function tgRun(id){const S=TG.res;if(!S)return;const {D}=S;

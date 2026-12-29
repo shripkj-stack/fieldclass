@@ -1,6 +1,6 @@
 // Storage split (v1.65): the workspace is kept as one database entry per kind of record; a save writes only the
 // entries that changed; a workspace saved by an earlier version (one 'state' entry) is upgraded with a safety copy.
-import { test, expect, open } from './_app.mjs';
+import { test, expect, answer, open } from './_app.mjs';
 
 const keys = page => page.evaluate(() => new Promise(res => { const os = idbDB.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE), q = os.getAllKeys(); q.onsuccess = () => res(q.result.map(String)); }));
 
@@ -69,4 +69,15 @@ test('a damaged part is reported, kept, and the rest of the workspace still load
   expect(said.join(' ')).toMatch(/could not be read \(literature\)/);
   expect(await page.evaluate(() => state.projects.map(p => p.title))).toEqual(['Still here']);
   expect((await keys(page)).some(k => k.startsWith('ws_damaged_'))).toBe(true);
+});
+
+test('changes that cannot be saved stay announced on every page until saving works again', async ({ app }) => {
+  const { page } = app; await page.evaluate(() => { window.__w = idbWriteParts; idbWriteParts = () => Promise.reject(new DOMException('full', 'QuotaExceededError')); window.__m = fcMirror; fcMirror = () => { lsMirrorOK = false; }; state.projects.push({ id: 1, title: 'Unsaved' }); save(); });
+  const bar = page.locator('#fcSaveBar'); await expect(bar).toContainText('Your latest changes are not saved. The browser storage may be full or blocked (QuotaExceededError)'); await answer(page, 'OK'); await page.evaluate(() => go('stats')); await expect(bar).toBeVisible();
+  const [d] = await Promise.all([page.waitForEvent('download'), bar.getByRole('button', { name: 'Download backup' }).click()]); expect(d.suggestedFilename()).toContain('fieldclass_backup'); await page.evaluate(() => { idbWriteParts = window.__w; fcMirror = window.__m; save(); }); await expect(bar).toHaveCount(0);
+  expect(await page.evaluate(() => fcSaveWhy({ projects: '[]', datasets: 'a'.repeat(131e6) }))).toContain('“Datasets” is too large for the browser: 131 MB');
+});
+
+test('a very large safety copy or attached file is kept as a file object and comes back unchanged', async ({ app }) => {
+  const { page } = app; expect(await page.evaluate(async () => { const t = 'ক'.repeat(70e6); await idbPut('zz1', t); const a = await idbGet('zz1'); await idbPut('zz2', { name: 'a', data: new Uint8Array(140e6).fill(7).buffer }); const b = await idbGet('zz2'); await idbPut('zz3', 'small'); const c = await idbGetRaw('zz3'); for (const k of ['zz1', 'zz2', 'zz3']) await idbDel(k); return [a === t, b.data instanceof ArrayBuffer, b.data.byteLength, new Uint8Array(b.data)[139999999], c]; })).toEqual([true, true, 140000000, 7, 'small']);
 });

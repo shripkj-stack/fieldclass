@@ -4,7 +4,9 @@ let bioTab=null,/* the open tool; null: the list */ bioLast={},bioInputs={divTex
 /* ---------- page shell ---------- */
 function bioSetTab(t){fcStep('rsBlur');bioSaveInputs();bioTab=t;biology()}
 function bioSaveInputs(){document.querySelectorAll('[data-bio]').forEach(el=>{bioInputs[el.dataset.bio]=el.value})}
-function bioTA(key,ph,rows=8){return `<textarea data-bio="${key}" id="bta_${key}" placeholder="${esc(ph)}" style="width:100%;min-height:${rows*1.6}em;font-family:ui-monospace,Consolas,monospace;font-size:13px">${esc(bioInputs[key]||'')}</textarea>${/…/.test(ph)?'':`<div style="margin-top:6px"><button type="button" class="secondary fcex" data-onclick="bioUseExample('${key}')">Use example data</button></div>`}`}
+/* the name of a data box for screen readers: the tool, and which box it is */
+function bioTaName(key){const t=BIO_TABS.find(x=>x[0]===bioTab);return `Data: ${t?t[1]:'Biology Toolkit'}${/[a-z](A|B)$/.test(key)?', table '+key.slice(-1):''}`}
+function bioTA(key,ph,rows=8){return `<textarea data-bio="${key}" id="bta_${key}" aria-label="${esc(bioTaName(key))}" placeholder="${esc(ph)}" style="width:100%;min-height:${rows*1.6}em;font-family:ui-monospace,Consolas,monospace;font-size:13px">${esc(bioInputs[key]||'')}</textarea>${/…/.test(ph)?'':`<div style="margin-top:6px"><button type="button" class="secondary fcex" data-onclick="bioUseExample('${key}')">Use example data</button></div>`}`}
 function bioIn(key,ph,type='number',extra=''){return `<input data-bio="${key}" type="${type}" value="${esc(bioInputs[key]||'')}" placeholder="${esc(ph)}" ${extra}>`}
 
 function bioExport(key){let r=bioLast[key];if(!r){appAlert('Calculate first.');return}downloadCSV(r.file,r.rows)}

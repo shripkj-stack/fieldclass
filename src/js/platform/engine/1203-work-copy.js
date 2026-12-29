@@ -11,8 +11,8 @@ function fcwParse(n){const m=/^(Work|Attached files) of (.+) \(([2-9a-hjkmnp-z]{
 function fcwBackupTag(n){const m=/^(?:brtd|fieldclass)_autobackup_\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d(?:_([2-9a-hjkmnp-z]{5}))?\.json$/.exec(n);return m?m[1]||'':null}
 /* which automatic backups may this computer delete? Its own beyond the newest `keep`. Unmarked files from before 1.89 count as its own only
    when it wrote such files into this folder (old) and no other computer uses the folder */
-function fcwPrune(names,tag,keep,old){const L=names.map(n=>({n,t:fcwBackupTag(n)})).filter(x=>x.t!==null),alone=!L.some(x=>x.t&&x.t!==tag),mine=L.filter(x=>x.t===tag||(x.t===''&&old&&alone)).map(x=>x.n);
- const at=n=>n.replace(/^[a-z]+_autobackup_/,'').slice(0,19);return mine.sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0).slice(0,Math.max(0,mine.length-Math.max(1,keep)))}
+function fcwPrune(names,tag,keep,old,days=0){const L=names.map(n=>({n,t:fcwBackupTag(n)})).filter(x=>x.t!==null),alone=!L.some(x=>x.t&&x.t!==tag),mine=L.filter(x=>x.t===tag||(x.t===''&&old&&alone)).map(x=>x.n);
+ const at=n=>n.replace(/^[a-z]+_autobackup_/,'').slice(0,19);mine.sort((a,b)=>at(a)<at(b)?-1:at(a)>at(b)?1:0);const stay=new Set(fcwDaily(mine,at,days));return mine.slice(0,Math.max(0,mine.length-Math.max(1,keep))).filter(n=>!stay.has(n))}
 /* the copy is about to lose much: keep the earlier one beside it */
 function fcwShrinks(before,now){return before>=5&&now<before/2}
 /*fc-engine:end*/

@@ -289,8 +289,10 @@ src/js/documents/1200-handouts-pictures.js
 src/js/documents/1211-black-out-and-passwords.js
 src/js/platform/engine/1201-folder.js
 src/js/platform/1201-folder.js
+src/js/platform/engine/1217-backup-reader.js
 src/js/platform/engine/1203-work-copy.js
 src/js/platform/1203-work-copy.js
+src/js/platform/1218-backup-reader.js
 src/js/platform/1204-handler-names.js
 src/js/platform/engine/1206-problem-report.js
 src/js/platform/1206-problem-report.js

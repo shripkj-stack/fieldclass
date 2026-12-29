@@ -15,25 +15,22 @@ async function fcEncryptText(text,P){P=P||FC_PROT;const gz=typeof CompressionStr
 async function fcSeal(text){await fcProtLoad();if(!fcProtOn())return text;return fcEncryptText(text)}
 
 async function fcOpenSealed(o,password){if(o.encrypted!==FC_ENC_NAME||o.format!==1)throw new Error('This protected backup was made by a newer version of FieldClass. Update FieldClass and try again.');
- const iter=+o.kdf.iterations;if(!(iter>=10000&&iter<=10000000))throw new Error('The file is damaged (unexpected key settings).');
+ const iter=+(o.kdf||{}).iterations;if(!(iter>=10000&&iter<=10000000))throw new Error('The file is damaged (unexpected key settings).');
  const key=await fcDeriveKey(password,fcUnB64(o.kdf.salt),iter);let plain;
  try{plain=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:fcUnB64(o.iv)},key,fcUnB64(o.data)))}catch(e){const err=new Error('Wrong password, or the file has been changed or damaged.');err.wrongPassword=true;throw err}
- if(o.gzip)plain=await fcGunzip(plain);return new TextDecoder().decode(plain)}
+ try{if(o.gzip)plain=await fcGunzip(plain)}catch(e){throw new Error('The file is damaged.')}return new TextDecoder().decode(plain)}
 /* restore: unlock protected files first, then hand the plain backup to the normal restore (preview, replace or merge, attachments) */
 function fcAskPassword(o,name,again){return new Promise(res=>{let done=false;t152Modal({title:'Protected backup',width:520,ok:'Unlock',html:`<p style="margin-top:0">${esc(name)} is protected with a password${o.exported?` (saved ${esc(new Date(o.exported).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}))}${o.version?', FieldClass '+esc(o.version):''})`:''}.</p>${again?'<div class="notice" style="margin:0 0 10px;background:var(--danger-soft);border-color:var(--danger-line);color:var(--danger-text)">Wrong password, or the file has been changed or damaged. Try again.</div>':''}
  <label class="field">Password<input type="password" id="fcPw" autocomplete="current-password"></label>${o.hint?`<p class="muted" style="font-size:13px;margin:6px 0 0">Hint: ${esc(o.hint)}</p>`:''}`,
  onOpen:r=>{const i=r.querySelector('#fcPw');setTimeout(()=>i.focus(),30);i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();r.closest('#tModal')?.querySelector('[data-ok]')?.click()}})},
  onOk:r=>{const v=r.querySelector('#fcPw').value;if(!v)return 'Enter the password.';done=true;res(v)}});const m=document.getElementById('tModal');if(m)new MutationObserver((_,obs)=>{if(!document.body.contains(m)){obs.disconnect();if(!done)res(null)}}).observe(document.body,{childList:true})})}
-/* Restore (a step of fcRestoreFile): a password-protected backup asks for the password and returns the unlocked
-   file; any other file is returned as it is; null means cancelled. */
-async function fcUnsealForRestore(f,input){let o=null;
- if(f.size<600*1024*1024){try{const t=await f.text();if(t.trimStart().startsWith('{')&&t.includes('"encrypted"')){const p=JSON.parse(t);if(fcIsSealed(p))o=p}}catch(e){}}
- if(!o)return f;if(input)input.value='';
- for(let tries=0;tries<10;tries++){const pw=await fcAskPassword(o,f.name,tries>0);if(pw===null)return null;try{const text=await fcOpenSealed(o,pw);tToast('Backup unlocked.');return new File([text],f.name,{type:'application/json'})}catch(e){if(!e.wrongPassword){appAlert(e.message,'Protected backup');return null}}}
- return null}
 /* manual download goes through the same seal */
-async function v10ExportBackup(){setTimeout(abMarkManual,0);let files={};try{files=await t152FilesExport()}catch(e){console.warn(e)}const payload={app:'FieldClass',version:APP_VERSION,exported:new Date().toISOString(),state};if(Object.keys(files).length)payload.files=files;
- const text=await fcSeal(JSON.stringify(payload,null,2));download(text,'fieldclass_backup_v'+APP_VERSION+'_'+tToday()+(fcProtOn()?'_protected':'')+'.json','application/json');if(fcProtOn())tToast('Backup downloaded, protected with your password.')}
+async function v10ExportBackup(){setTimeout(abMarkManual,0);const name='fieldclass_backup_v'+APP_VERSION+'_'+tToday(),prot=()=>fcProtOn()?'_protected':'',parts=await t152FileParts(FCB_PART);
+ try{const one=parts.length<2,text=await fcSeal(await fcBackupText({},2,one&&parts.length?await t152FilesExport(parts[0]):null));download(text,name+prot()+'.json','application/json');
+  /* attached files that are too many for one file come in files of their own */
+  if(!one)for(let i=0;i<parts.length;i++){await new Promise(r=>setTimeout(r,700));download(await fcSeal(JSON.stringify({app:'FieldClass',version:APP_VERSION,exported:new Date().toISOString(),fieldclassAttachments:true,part:[i+1,parts.length],files:await t152FilesExport(parts[i])})),`${name}_attached_files_${i+1}_of_${parts.length}${prot()}.json`,'application/json')}
+  if(!one)appAlert(`Your attached files are too large for one file. ${fcPl(parts.length+1,'file')} were downloaded: the backup, and ${fcPl(parts.length,'file')} with the attached files. Keep them together. To restore, open the backup first, then the others one by one.`,'Backup downloaded');else if(fcProtOn())tToast('Backup downloaded, protected with your password.')}
+ catch(e){fcErr('The backup could not be made. Your work is safe in this browser. Close other tabs and programs and try again.',e)}}
 
 async function fcProtSetup(change){await fcProtLoad();t152Modal({title:change?'Change the backup password':'Protect backups with a password',width:600,ok:change?'Change password':'Protect backups',html:`<p style="margin-top:0">${change?'New backups will use the new password. <b>Backups made before keep the old password</b> — keep it (or make a fresh backup now) until you no longer need them.':'Backup files you download and automatic backups in your backup folders will be <b>encrypted</b> (AES-256). Anyone who finds a backup file — on a USB stick, a shared drive or a cloud folder — cannot read it without the password.'}</p>
  <label class="field">Password (at least 8 characters)<input type="password" id="fcP1" autocomplete="new-password"></label><div class="fcpwbar" aria-hidden="true"><i id="fcPwBar"></i></div><p class="muted" id="fcPwTxt" style="font-size:12px;margin:2px 0 8px">A few unrelated words make a strong password that is easy to remember.</p>

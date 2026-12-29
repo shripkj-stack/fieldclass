@@ -77,5 +77,5 @@ test('closing the window: asked only while a calculation runs', async ({ browser
 test('a backup file can be checked without changing the workspace', async ({ app }) => {
   const { page } = app; await addD(page, 1, 'Lake'); await page.evaluate(() => go('settings')); const f = page.locator('label', { hasText: 'Check a backup file' }).locator('input'); const good = Buffer.from(JSON.stringify({ app: 'FieldClass', exported: '2026-12-20T10:00:00Z', state: { datasets: [{ id: 9, name: 'Q', columns: ['a'], rows: [['1']] }], projects: [{ id: 1, title: 'P' }] } }));
   await f.setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: good }); await expect(page.locator('#appMsg')).toContainText('This backup can be restored'); await answer(page, 'OK'); expect(await names(page)).toEqual(['Lake']);
-  await f.setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: good.subarray(0, 90) }); await expect(page.locator('#appMsg')).toContainText('cannot be restored'); await answer(page, 'OK');
+  await f.setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: good.subarray(0, 90) }); await expect(page.locator('#appMsg')).toContainText('nothing in it can be read'); await answer(page, 'OK');
 });

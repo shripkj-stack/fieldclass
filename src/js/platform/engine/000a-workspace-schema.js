@@ -50,5 +50,22 @@ function fcWsRepair(st){const fixed=[];
   else if(d.kind==='record'){if(v!==undefined&&v!==null&&(typeof v!=='object'||Array.isArray(v))){st[d.key]=null;fixed.push(d.label)}}
   else if(d.kind==='value'&&(v===undefined||v===null)){if(d.fill)st[d.key]=d.def}
   else if(d.kind==='value'&&typeof v!==d.type){st[d.key]=d.type==='string'?String(v):d.def;if(d.type!=='string')fixed.push(d.label)}}
- return fixed}
+ fcWsShape(st,fixed);if(Array.isArray(st.reviews))for(const r of st.reviews)if(r&&r.data&&typeof r.data==='object')fcWsShape(r.data,fixed);
+ return [...new Set(fixed)]}
+/* v1.98: the fields inside a record that a page cannot do without. l = a list, r = a list of records (what is no record is taken out),
+   s = text; a capital letter: also put there when it is missing. Everything else a page can show or leave out by itself */
+const FC_WS_SHAPE={manuscripts:{blocks:'r'},metaHistory:{studyData:'r'},analysisPlans:{versions:'R'},recipes:{steps:'R'},courseTopics:{unit:'s'},lectures:{topicIds:'L',methods:'l'},paperDrafts:{sections:'r'},
+ quizzes:{created:'S',questions:'R'},importBatches:{skipped:'l'},analyses:{methods:'L',results:'R'},dvCfg:{vars:'l'},metaRegCfg:{selected:'l'},extractCfg:{fields:'r'},analysisLog:{entries:'r'},examWorking:{blueprint:'r'}};
+function fcWsShape(st,fixed){const isO=x=>!!x&&typeof x==='object';
+ for(const k in FC_WS_SHAPE){const F=FC_WS_SHAPE[k],v=st[k];if(!isO(v))continue;for(const o of Array.isArray(v)?v:[v]){if(!isO(o)||Array.isArray(o))continue;
+  for(const f in F){const t=F[f],low=t.toLowerCase(),x=o[f],none=x===undefined;if(none&&t===low)continue;let bad=false;
+   if(low==='s'){if(typeof x!=='string'){bad=!none&&x!==null&&!(typeof x==='number'&&low===t);o[f]=isO(x)||none||x===null?'':String(x)}}
+   else if(!Array.isArray(x)){if(x===null&&t===low)continue;bad=!none;const V=isO(x)?Object.values(x):[];o[f]=V.length&&V.every(isO)?V:[]/* a list that was stored as an object keeps its records */}
+   else if(low==='r'&&!x.every(isO)){bad=true;o[f]=x.filter(isO)}
+   if(bad)fixed.push(FC_WS[k].label)}}}
+ if(Array.isArray(st.datasets))for(const d of st.datasets){if(!isO(d))continue;/* a row that is nothing stays as an empty row, so that the others keep their place; a row in another form is left as it is */if(Array.isArray(d.rows)&&!d.rows.every(isO)){d.rows=d.rows.map(r=>isO(r)?r:[]);fixed.push(FC_WS.datasets.label)}
+  if(isO(d.schema))for(const c of Object.keys(d.schema))if(!isO(d.schema[c])){delete d.schema[c];fixed.push(FC_WS.datasets.label)}}
+ if(Array.isArray(st.analysisPlans))for(const p of st.analysisPlans)if(isO(p)&&!p.versions.length)p.versions.push({v:1,status:'draft',alpha:0.05,aim:'',items:[],reason:'',created:Number(p.created)||0});
+ const w=st.examWorking;if(isO(w)&&isO(w.draft)?!Array.isArray(w.draft.sections):isO(w)&&w.draft){delete w.draft;fixed.push(FC_WS.examWorking.label)}
+ const g=st.sheetDesigner;if(isO(g)&&g.spec&&!(isO(g.spec)&&Array.isArray(g.spec.tables))){g.spec=null;fixed.push(FC_WS.sheetDesigner.label)}}
 /*fc-engine:end*/

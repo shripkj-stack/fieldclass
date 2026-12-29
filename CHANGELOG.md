@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.98 — not released yet
+**Proven on ordinary computers.** The statistical methods and their results are the same as in 1.97. Backups can be exchanged with 1.97 in both directions.
+
+**Damaged backups**
+- **New, a cut-off or damaged backup can still be used:** FieldClass shows what can be read and what is missing, and adds it to your work with Merge. Before, such a file was refused completely. A dataset with missing rows is marked “(incomplete)”.
+- **New, a check value in every backup:** FieldClass says when the contents were changed after the file was saved, for example by a failing USB drive.
+- **New:** a warning when a backup was made with a newer version, and plain words for an empty file, a wrong file and a protected file that is not complete.
+- **New, automatic backups go back further:** beside the newest files, the last one of each of the seven latest days is kept. “Find the newest backup” passes over files that are not complete.
+- **Repaired:** the attached files of a backup were already put into the browser when you only looked at it and chose Cancel. A damaged attached file is now left out, and FieldClass says so. Many large attached files are downloaded in several files.
+- **Repaired:** 62 kinds of damage inside a record, such as a quiz without questions, stopped a page. They are now repaired on opening, and FieldClass says so.
+
+**Large files and slow computers**
+- **Repaired, large PDFs on the blackboard:** a PDF above about 127 MB could not be opened. PDFs of 246 and 473 MB were opened in the test.
+- **New:** when changes cannot be saved, a bar says so on every page, with the reason and a button for a backup. Before, there was one message only.
+- The measured limits are in the user guide, under Limitations.
+
+**Keyboard and screen reader**
+- **Repaired:** when you went backwards with Shift+Tab, the bar at the top could cover the selected field. The pages are now tested with the rules of WCAG 2.2.
+- **Repaired:** the data boxes of the Biology Toolkit have names for screen readers, the contents list of the guide can be scrolled on low screens, and pages do not glide when your computer is set to reduce motion.
+
 ## 1.97 — 2026-12-29
 **No wrong number that looks right.** No correct statistical result changes (one faulty one does, see life table), and the format of saved work stays the same.
 

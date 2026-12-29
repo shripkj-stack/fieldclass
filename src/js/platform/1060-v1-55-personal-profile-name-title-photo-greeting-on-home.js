@@ -8,7 +8,7 @@ function pfAvatarHTML(p,size){p=p||pf();return p.photo?`<img src="${p.photo}" al
 function pfRenderAvatar(){const a=document.querySelector('.topright .avatar');if(!a)return;const p=pf(),nm=pfFull(p);
  if(a.tagName!=='BUTTON'){const b=document.createElement('button');b.type='button';b.className='avatar';a.replaceWith(b)}
  const b=document.querySelector('.topright .avatar');b.innerHTML=pfAvatarHTML(p,32);b.classList.toggle('hasphoto',!!p.photo);
- const lab=nm?`Your profile: ${nm}`:'Add your name and photo';b.title=lab;b.setAttribute('aria-label',lab);b.onclick=()=>pfEdit()}
+ const lab=nm?`Your profile: ${nm}`:'Add your name and photo';b.title=lab;const ini=p.photo?'':b.textContent.trim();b.setAttribute('aria-label',ini?ini+', '+lab:lab);/* the name holds what is seen (WCAG 2.5.3) */b.onclick=()=>pfEdit()}
 async function pfPhotoData(file){if(!file)return '';if(!/^image\//.test(file.type)||/heic|heif/i.test(file.type+file.name))throw new Error('Choose a JPEG, PNG or WebP picture (HEIC photos from iPhones need converting first).');if(file.size>25*1024*1024)throw new Error('That picture is larger than 25 MB.');
  const url=URL.createObjectURL(file);try{const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(new Error('That picture could not be read.'));img.src=url});
   const s=Math.min(img.naturalWidth,img.naturalHeight),N=256,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,N,N);g.imageSmoothingQuality='high';g.drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,N,N);return c.toDataURL('image/jpeg',.86)}finally{URL.revokeObjectURL(url)}}
