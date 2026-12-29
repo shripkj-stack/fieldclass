@@ -25,7 +25,7 @@ T('the browser accepts it for installation; opens offline with the work', async 
   web.put('a'); const p = await visit(context, web.url + '/a/'); await ready(p);
   const cdp = await context.newCDPSession(p), m = await cdp.send('Page.getAppManifest'), M = JSON.parse(m.data);
   expect(m.errors).toEqual([]); expect((await cdp.send('Page.getInstallabilityErrors')).installabilityErrors.filter(e => e.errorId !== 'in-incognito')).toEqual([]);
-  expect((await cdp.send('Page.getAppId')).appId).toBe(web.url + '/a/'); expect(M.icons.map(i => i.purpose)).toEqual(['any', 'any', 'maskable']); expect(M.screenshots.map(s => s.form_factor)).toEqual(['wide', 'wide', 'narrow']);
+  const id = (await cdp.send('Page.getAppId')).appId; if (id !== undefined) expect(id).toBe(web.url + '/a/'); /* the small headless browser does not tell it */ expect([M.id, M.start_url]).toEqual([undefined, './']); expect(M.icons.map(i => i.purpose)).toEqual(['any', 'any', 'maskable']); expect(M.screenshots.map(s => s.form_factor)).toEqual(['wide', 'wide', 'narrow']);
   for (const i of [...M.icons, ...M.screenshots]) expect(await p.evaluate(async ({ src, sizes }) => { const b = await createImageBitmap(await (await fetch(src)).blob()); return `${b.width}x${b.height}` === sizes; }, i)).toBe(true);
   expect(web.log.filter(x => x === '/a/index.html').length).toBeLessThanOrEqual(2); // the visit and the copy for offline use
   await p.evaluate(async () => { state.projects.push({ id: 'pw1', title: 'Lichens on the old wall' }); save(); await storageFlush(); });
