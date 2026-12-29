@@ -1,0 +1,50 @@
+# Publishes a release on npmjs.org as the package "fieldclass" (v1.97). The package holds the same file as the GitHub release.
+# No password or key is stored: npm accepts this workflow as a "trusted publisher", and adds a signed statement of origin.
+# It does nothing until the owner has set the package up on npmjs.org and set the repository variable NPM_READY to true.
+name: Publish on npm
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of a published release, for example v1.97
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  npm:
+    name: Rebuild, compare and publish
+    if: vars.NPM_READY == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: The file of the release is the one that this source gives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/build.py --check
+          mkdir -p "$RUNNER_TEMP/release"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern fieldclass.html --dir "$RUNNER_TEMP/release"
+          cmp fieldclass.html "$RUNNER_TEMP/release/fieldclass.html"
+          python3 tools/package.py "$RUNNER_TEMP/package" "$TAG"
+      - name: Publish, unless this version is there already
+        working-directory: ${{ runner.temp }}/package
+        run: |
+          V=$(node -p "require('./package.json').version")
+          if npm view "fieldclass@$V" version 2>/dev/null | grep -qx "$V"; then echo "$V is published already"; else npm publish; fi

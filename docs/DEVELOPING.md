@@ -533,6 +533,10 @@ regenerates both reference files and compares them with the committed ones (`too
 `validation/datasets/make_r_datasets.R` reproduces the test datasets. It is not a required check, because a new R package
 version can legitimately move a last digit; read its summary before a release.
 
+**After a release is published**, `sign-release.yml` rebuilds the file, compares it with the released one and signs it.
+`publish-npm.yml` puts the same file on npmjs.org as the package `fieldclass` (`tools/package.py`). It does nothing until the owner
+has set up the package there with this workflow as trusted publisher and set the repository variable `NPM_READY` to `true`.
+
 **Release gate.** In the repository's settings, protect the `main` branch so that changes are accepted only when the
 three jobs pass (Settings → Branches → Add rule → *Require status checks to pass*).
 
