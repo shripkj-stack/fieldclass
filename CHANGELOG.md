@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.99 — not released yet
+## 1.99 — 2026-12-29
 **FieldClass as an app that can be installed.** The statistical methods, their results and the format of saved work are the same as in 1.98. The file for ordinary use, opened from a folder, works as before.
 
 **When FieldClass is opened from a web address (https)**
