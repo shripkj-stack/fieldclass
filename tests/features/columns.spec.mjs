@@ -50,3 +50,9 @@ test('life table: a missing number of daughters is not counted as 0', async ({ a
   const { page } = app; const out = page.locator('#ltOut'), run = t => page.evaluate(t => { go('biology'); bioSetTab('population'); const e = document.querySelector('[data-bio="ltText"]') || document.getElementById('bta_ltText'); e.value = t; e.dispatchEvent(new Event('input', { bubbles: true })); ltRun(); }, t);
   await run('0, 100, 0\n1, 50, 1\n2, 20,\n3, 5, 1'); await expect(out).toContainText('missing for age 2'); await run('0, 100, 0\n1, 50, 1\n2, 20, 0\n3, 5, 1'); await expect(out).toContainText('daughters'); await expect(out).not.toContainText('missing'); await run('0, 100\n1, 50\n2, 20'); await expect(out).not.toContainText('missing');
 });
+
+test('an Excel sheet: the list of types opens after the sheet was chosen', async ({ app }) => {
+  const { page } = app; await page.evaluate(async () => { go('data'); await ensureXLSX(); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Plot', 'Manure', 'Height'], ['P1', 'None', 25], ['P2', 'Dung', 31], ['P3', 'Dung', -999], ['P4', 'None', 22]]), 'Plots'); dmImportExcel(new File([XLSX.write(wb, { type: 'array', bookType: 'xlsx' })], 'plots.xlsx')); });
+  await expect(form(page)).toContainText('Import an Excel sheet'); await form(page).locator('button[type=submit]').click(); await expect(form(page)).toContainText('Your file is imported'); await expect(form(page).getByLabel('Type of Height')).toHaveValue('number'); await form(page).locator('[data-dmm]').check(); await form(page).getByRole('button', { name: 'Use these types' }).click();
+  await expect(form(page)).toHaveCount(0); expect(await page.evaluate(() => { const d = state.datasets.at(-1); return [d.rows.map(r => r[2]), d.columns.map(c => d.schema[c].type)]; })).toEqual([[25, 31, '', 22], ['text', 'text', 'number']]);
+});
