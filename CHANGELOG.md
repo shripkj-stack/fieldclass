@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.99.1 — not released yet
+**A repair for phones.** Statistical methods, results and the format of saved work are unchanged.
+- **Repaired:** on a phone with a new version of Chrome, the side menu was longer than the screen and could not be scrolled. *Update & install* and *Settings & Backup* were out of reach. Found by the author on his own Android phone. This concerned the file and the web app.
+- **Repaired:** the button *Install FieldClass* said nothing when the browser refused to install, or when the phone added no icon. It now says what happened and what to do, step by step for Android.
+- The user guide and the README name the address of the web app: https://shripkj-stack.github.io/fieldclass/.
+
 ## 1.99 — 2026-12-29
 **FieldClass as an app that can be installed.** The statistical methods, their results and the format of saved work are the same as in 1.98. The file for ordinary use, opened from a folder, works as before.
 

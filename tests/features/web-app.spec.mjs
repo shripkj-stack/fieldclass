@@ -80,3 +80,14 @@ test('opened as a file nothing changes; the web package made in the app is a com
   (await import('node:child_process')).execFileSync('python3', ['-I', '-m', 'zipfile', '-e', dir + '/x.zip', dir + '/out']); expect(fs.readdirSync(dir + '/out').sort()).toEqual(['README.txt', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'index.html', 'manifest.webmanifest', 'sw.js']);
   make(dir + '/tool'); expect(fs.readFileSync(dir + '/out/sw.js', 'utf8')).toBe(fs.readFileSync(dir + '/tool/sw.js', 'utf8')); expect(fs.readFileSync(dir + '/out/sw.js', 'utf8')).toContain(sha); expect(fs.readFileSync(dir + '/out/index.html').equals(HTML)).toBe(true); expect(e).toEqual([]); fs.rmSync(dir, { recursive: true });
 });
+
+T('the install button on Android always answers: refused, installed, no icon', async ({ browser, web }) => {
+  web.put('a'); const ctx = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36' });
+  const p = await visit(ctx, web.url + '/a/'); await ready(p); await p.evaluate(() => go('update')); const C = p.locator('#installCard'), D = p.locator('#appMsg');
+  await expect(C).toContainText('Add to Home screen'); await C.getByRole('button', { name: 'More help' }).tap(); await expect(D).toContainText('Home screen shortcuts'); await D.getByRole('button', { name: 'OK' }).tap(); await expect(D).toHaveCount(0);
+  const offer = how => p.evaluate(how => { const e = new Event('beforeinstallprompt', { cancelable: true }); e.userChoice = how === 'refuse' ? new Promise(() => {}) : Promise.resolve({ outcome: how }); e.prompt = () => { window.asked = navigator.userActivation.isActive; return how === 'refuse' ? Promise.reject(new DOMException('no', 'NotAllowedError')) : e.userChoice; }; window.dispatchEvent(e); }, how), B = C.getByRole('button', { name: 'Install FieldClass' });
+  await offer('refuse'); await B.tap(); await expect(D).toContainText('Open in Chrome'); expect(await p.evaluate(() => window.asked)).toBe(true); expect(await axe(p, '#appMsg')).toEqual([]); await D.getByRole('button', { name: 'OK' }).tap();
+  await offer('dismissed'); await B.tap(); await expect(B).toHaveCount(0); await expect(D).toHaveCount(0);
+  await p.evaluate(() => { BRTD_PWA.wait = 500; }); await offer('accepted'); await B.tap(); await expect(p.locator('#appToasts')).toContainText('is being installed'); await p.locator('#appToasts').getByRole('button', { name: 'What to do' }).tap(); await expect(D).toContainText('Home screen shortcuts'); await D.getByRole('button', { name: 'OK' }).tap();
+  await offer('accepted'); await p.evaluate(() => window.dispatchEvent(new Event('appinstalled'))); await expect(C).toContainText('Installed.'); await p.screenshot({ path: test.info().outputPath('x.png') }); expect(p.errs).toEqual([]); await ctx.close();
+});

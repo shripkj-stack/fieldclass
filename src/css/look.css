@@ -110,7 +110,7 @@ table.sltab{width:100%;min-width:0!important;border-collapse:separate;border-spa
 /* v1.74 — phones: the menu opens from a button and covers the page, so that the page has the full width */
 #navBtn,.navback{display:none}summary{min-height:24px}
 @media screen and (max-width:720px){#navBtn{display:inline-grid;place-items:center;flex:0 0 44px;height:44px;padding:0;margin-left:-8px}#navBtn svg{width:22px;height:22px}
- html .sidebar.fcsb{position:fixed;z-index:60;top:0;bottom:0;left:0;height:auto;width:min(280px,84vw);transform:translateX(-102%);visibility:hidden;transition:transform .18s,visibility 0s .18s}
+ html .sidebar.fcsb{position:fixed;z-index:60;top:0;bottom:0;left:0;height:auto;/* the menu of .sidebar has align-self:flex-start; newer browsers use it here too, and the menu became longer than the screen without scrolling */align-self:stretch;max-height:100vh;max-height:100dvh;padding-bottom:max(24px,env(safe-area-inset-bottom));width:min(280px,84vw);transform:translateX(-102%);visibility:hidden;transition:transform .18s,visibility 0s .18s}
  html.nav-open .sidebar.fcsb{transform:none;visibility:visible;transition:transform .18s}html.nav-open .navback{display:block;position:fixed;inset:0;z-index:59;background:rgba(9,16,28,.5)}html.nav-open body{overflow:hidden}
  .sidebar.fcsb button.ghost{min-height:44px}.sidebar.fcsb .navsub button.ghost{min-height:40px}
  #content :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea),#tModal :is(input:not([type=checkbox]):not([type=radio]),select,textarea),.topright .search{font-size:16px!important}

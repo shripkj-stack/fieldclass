@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.99)
+# FieldClass: Biology Research & Teaching — User guide (version 1.99.1)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -171,10 +171,10 @@ Erase everything also removes the backup password, so new backups are no longer 
 
 ### Using FieldClass from a web address
 
-FieldClass is normally opened from the file on your computer. It can also be put on a web address, by you or by your college. Then it can be **installed as an app** on a computer, a phone or a tablet. It gets an icon and a window of its own, and it opens and works without internet after the first visit.
+FieldClass is normally opened from the file on your computer. You can also open it at [shripkj-stack.github.io/fieldclass](https://shripkj-stack.github.io/fieldclass/), where nothing else is published, or put it on a web address of your own. From there it can be **installed as an app** on a computer, a phone or a tablet. It gets an icon and a window of its own, and it opens and works without internet after the first visit.
 
 - **Chrome or Edge on a computer:** open the address, then **Update & install → Install FieldClass**, or the install icon in the address bar.
-- **Android:** the menu of Chrome → **Install app**.
+- **Android:** the menu **⋮** of Chrome → **Install app** or **Add to Home screen**. If you came from a link in WhatsApp or Gmail, choose **Open in Chrome** first. If no icon appears, allow **Home screen shortcuts** for Chrome in the settings of the phone (**Apps → Chrome → Permissions**); some phones, for example of Xiaomi, Vivo or Oppo, need this.
 - **iPhone and iPad:** in Safari, **Share → Add to Home Screen**. Do this before you start working, because the installed app has a workspace of its own.
 
 **The work of the file does not move by itself.** Each web address, browser and device has its own workspace. Download a backup in the copy that you used until now, and restore it in the installed app.

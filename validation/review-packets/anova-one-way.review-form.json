@@ -1,8 +1,8 @@
 {
  "method": "anova-one-way",
  "method_name": "One-way ANOVA with effect sizes",
- "fieldclass_version": "1.99",
- "packet_sha256": "ce553e450fdc8bbe64c844cde60744b215f2053cae134450120946c563d7cdcd",
+ "fieldclass_version": "1.99.1",
+ "packet_sha256": "630601f4fcb6b4a6c4f2a10108faf165e6702edef2f92e372c904ef3ca2c4add",
  "reviewer": {
   "name": "",
   "affiliation": "",
@@ -54,5 +54,5 @@
  },
  "verdict": "",
  "comments": "",
- "statement": "I, [name], reviewed the method One-way ANOVA with effect sizes in FieldClass 1.99 using the packet with SHA-256 ce553e450fdc8bbe…, and the answers above are my own."
+ "statement": "I, [name], reviewed the method One-way ANOVA with effect sizes in FieldClass 1.99.1 using the packet with SHA-256 630601f4fcb6b4a6…, and the answers above are my own."
 }

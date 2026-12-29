@@ -13,6 +13,14 @@ test('phone: the menu opens from a button, closes by itself and keeps the keyboa
   await btn.click(); await page.setViewportSize({ width: 1200, height: 800 }); await expect(side).toBeVisible(); await expect(btn).toBeHidden(); expect(await page.evaluate(() => document.querySelector('.main').inert)).toBe(false);
 });
 
+test('phone: the last entries of the menu can be reached on small screens', async ({ app }) => {
+  const { page } = app; const side = page.locator('.sidebar');
+  for (const [width, height] of [[360, 560], [360, 740], [412, 780]]) { await page.setViewportSize({ width, height }); await page.getByRole('button', { name: 'Menu', exact: true }).click(); await expect(side).toBeVisible(); await expect.poll(async () => (await side.boundingBox()).x).toBe(0);
+    const b = await side.boundingBox(); expect(b.y + b.height).toBeLessThanOrEqual(height + 1); // not longer than the screen: it scrolls inside
+    await page.mouse.move(100, 300); await page.mouse.wheel(0, 3000); const s = side.locator('[data-page=settings]'); await expect.poll(async () => { const x = await s.boundingBox(); return x.y + x.height <= height; }).toBe(true);
+    await s.click(); await expect.poll(() => page.evaluate(() => current)).toBe('settings'); await expect(side).toBeHidden(); }
+});
+
 test('phone: every page and tool fits the screen, with fields that do not make the page zoom', async ({ app }) => {
   test.setTimeout(180_000); const { page } = app; await phone(page);
   const bad = await page.evaluate(async () => {
