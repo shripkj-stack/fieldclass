@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.98 — not released yet
+## 1.98 — 2026-12-29
 **Proven on ordinary computers.** The statistical methods and their results are the same as in 1.97. Backups can be exchanged with 1.97 in both directions.
 
 **Damaged backups**
