@@ -50,12 +50,16 @@ The videos are screen recordings of FieldClass with its built-in example data (v
 
 ## How to get FieldClass
 
+**Use it in the browser, or install it as an app:** open **[shripkj-stack.github.io/fieldclass](https://shripkj-stack.github.io/fieldclass/)** on a computer, a phone or a tablet. After the first visit it also works without internet. To install it, use the install icon of Chrome or Edge, *Install app* in the menu of Chrome on Android, or *Share → Add to Home Screen* in Safari on iPhone and iPad.
+
+**Or keep it as a file,** for example for a USB drive, for confidential work, or for a computer that is never online: follow the steps below. The web app and the file have separate workspaces; move your work with a backup.
+
 1. **Download:** click **[Download FieldClass (latest version)](https://github.com/shripkj-stack/fieldclass/releases/latest/download/fieldclass.html)**. The file (about 7 MB) is saved to your Downloads folder.
    *Or* open the [Releases page](https://github.com/shripkj-stack/fieldclass/releases), choose a version and click `fieldclass.html` under **Assets**.
 2. **Move it** somewhere permanent, e.g. Documents. Always open it from the same place: your work is stored in the browser for that file location.
 3. **Open it** by double-clicking. It opens in your browser (Chrome or Edge recommended; Firefox also works). No installation, no account and no internet needed.
 4. **Back up your work:** use *Settings & Backup → Download backup* regularly, or set up automatic backups (optionally to a second folder on another drive).
-5. **On a phone:** download the file, then open it from the Files app in Chrome. The menu is behind the ☰ button. If someone has put FieldClass on a web address, you can also install it from there as an app. (Hosting it yourself? Use an address with nothing else on it: see *Using FieldClass from a web address* in the [user guide](docs/USER_GUIDE.md).)
+5. **On a phone:** download the file, then open it from the Files app in Chrome. The menu is behind the ☰ button. The web app above is easier on a phone. (Hosting it yourself? Use an address with nothing else on it: see *Using FieldClass from a web address* in the [user guide](docs/USER_GUIDE.md).)
 6. **To update:** open *Update & install* in the side menu (from version 1.82), or download the new version and replace the old file in the same place. Your workspace stays.
 
 **Prefer to watch?** The [Getting started video](https://youtu.be/VmqKOH0DvGo) (3 minutes) shows these steps.
