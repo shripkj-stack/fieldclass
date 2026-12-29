@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.99 — not released yet
+**FieldClass as an app that can be installed.** The statistical methods, their results and the format of saved work are the same as in 1.98. The file for ordinary use, opened from a folder, works as before.
+
+**When FieldClass is opened from a web address (https)**
+- **New, installation as an app** on Windows, Mac, Linux, Android, iPhone and iPad, with pictures in the install window and a menu on the icon (Statistics Lab, Biology Toolkit, Data Laboratory, Teaching Studio).
+- **New, Update now:** a new version is fetched from the same address and waits until you load it. FieldClass saves your work first. Before, the version could change while other windows were open, and Update & install explained how to replace a file, which an installed app does not have.
+- **New, the offline copy is checked:** the page is kept only when its SHA-256 is that of the version it belongs to. A half-finished upload is refused, and the version you have goes on working.
+- **Repaired:** the app was downloaded twice for offline use (14 MB in place of 7), possibly from an old copy in the cache of the browser. Two copies in different folders of one address deleted each other's offline copy, and were taken for one app.
+- **Repaired:** the first visit could stop while loading, mostly in a private window, because the offline copy was made before the page was complete. On an ordinary host the app is now downloaded only once.
+- **Repaired:** Update & install showed the instructions for the file when it was opened just after the start.
+- The start card says that a web address has a workspace of its own, and how to bring your work with a backup.
+- **Good to know, one address, one workspace:** a browser keeps saved work for a whole address, not for one folder. The guide, the start card and the web package say so, and advise an address with nothing else on it.
+
+**On a phone**
+- **Repaired:** the buttons under Component updates were squeezed to a few letters; each component now has a block of its own.
+
+**For developers:** `node tools/pwa.mjs FOLDER` makes the folder for a web address. `pages.yml` puts each signed release on GitHub Pages, when the owner has turned it on.
+
 ## 1.98 — 2026-12-29
 **Proven on ordinary computers.** The statistical methods and their results are the same as in 1.97. Backups can be exchanged with 1.97 in both directions.
 

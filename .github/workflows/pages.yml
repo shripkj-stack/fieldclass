@@ -1,0 +1,57 @@
+# Puts each signed release on GitHub Pages, from where FieldClass can be installed as an app (v1.99).
+# It starts after "Sign the release" has finished well, so only a file that was rebuilt from the source, compared and signed is published.
+# It does nothing until the owner has set Settings > Pages > Source to "GitHub Actions" and the repository variable PAGES_READY to true.
+name: Publish the web app
+
+on:
+  workflow_run:
+    workflows: [Sign the release]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    name: Rebuild, compare and publish
+    if: vars.PAGES_READY == 'true' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      attestations: read # to check the signature of the release
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Find the latest release
+        run: echo "TAG=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 20
+      - name: The file of the release is the one that this source gives, and it is signed
+        run: |
+          python3 tools/build.py --check
+          mkdir -p "$RUNNER_TEMP/release"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern fieldclass.html --dir "$RUNNER_TEMP/release"
+          cmp fieldclass.html "$RUNNER_TEMP/release/fieldclass.html"
+          gh attestation verify fieldclass.html --repo "$GITHUB_REPOSITORY"
+          node tools/pwa.mjs "$RUNNER_TEMP/site"
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/site
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

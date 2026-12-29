@@ -538,6 +538,15 @@ version can legitimately move a last digit; read its summary before a release.
 `publish-npm.yml` puts the same file on npmjs.org as the package `fieldclass` (`tools/package.py`). It does nothing until the owner
 has set up the package there with this workflow as trusted publisher and set the repository variable `NPM_READY` to `true`.
 
+**Web app (v1.99).** `node tools/pwa.mjs FOLDER` makes the folder for a web address: `index.html` (the same bytes as `fieldclass.html`), `sw.js`,
+`manifest.webmanifest`, icons and screenshots (from `web/`). The manifest and the worker are written by `platform/engine/1219-web-app.js`, which the
+web package in Update & install uses too. The worker holds the SHA-256 of the page and refuses any other page. It never takes over by itself:
+the page sends `fc-use-now` after everything is saved (`brtdPwaUpdate`). Do not change `start_url`, and do not add an `id`: installed apps
+would become different apps. Storage belongs to the origin, not to the folder: two copies on one host share one workspace
+(the offline copies are kept apart), and other pages of that host can read it. `pages.yml` publishes the folder on GitHub Pages after `sign-release.yml` has finished. It does nothing until the owner
+has set *Settings → Pages → Source* to *GitHub Actions* and the repository variable `PAGES_READY` to `true`.
+Test: `web-app.spec.mjs`.
+
 **Backup files (v1.98).** Every backup is written by `fcBackupText()` and opened by `fcBackupOpen()` (`1218-backup-reader.js`). The file holds
 `check`, the SHA-256 of the state as compact JSON; a program that changes a file should leave it out. `engine/1217-backup-reader.js` reads
 as much as possible of a cut or damaged file (`fcBackupRead`): it goes on at the next record by its line and indentation, so keep one line

@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.98)
+# FieldClass: Biology Research & Teaching — User guide (version 1.99)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -171,7 +171,23 @@ Erase everything also removes the backup password, so new backups are no longer 
 
 ### Using FieldClass from a web address
 
-FieldClass is normally opened from the file on your computer. If someone puts it on a server, it should be served over `https://`; served over plain `http://` from another computer, FieldClass shows a red warning, because the page could be altered on the way.
+FieldClass is normally opened from the file on your computer. It can also be put on a web address, by you or by your college. Then it can be **installed as an app** on a computer, a phone or a tablet. It gets an icon and a window of its own, and it opens and works without internet after the first visit.
+
+- **Chrome or Edge on a computer:** open the address, then **Update & install → Install FieldClass**, or the install icon in the address bar.
+- **Android:** the menu of Chrome → **Install app**.
+- **iPhone and iPad:** in Safari, **Share → Add to Home Screen**. Do this before you start working, because the installed app has a workspace of its own.
+
+**The work of the file does not move by itself.** Each web address, browser and device has its own workspace. Download a backup in the copy that you used until now, and restore it in the installed app.
+
+**New versions.** When you are online, the browser fetches a new version from the same address. FieldClass tells you, and you choose when to load it with **Update now**. It never changes while you work.
+
+**To put it on a web address,** open **Update & install → Install & offline use → Put FieldClass on a web address** and make the web package. Put all its files in one folder of a web host. The address must begin with `https://`; served over plain `http://` from another computer, FieldClass shows a red warning, because the page could be altered on the way.
+
+**Choose the address carefully.** The browser keeps saved work for a whole address (`college.edu`), not for one folder of it (`college.edu/fieldclass`). The work stays on the device of each person: nobody sees it by opening the same address, and the host does not receive it. But all pages of one address can reach what the browser keeps for it. So:
+
+- **Use an address with nothing else on it,** for example `fieldclass.college.edu`. If another page of the same address is harmful or was hacked, it could read, change or delete the work of the people who open it.
+- **Keep only one copy of FieldClass on an address.** Copies in two folders share one workspace, and **Erase everything** in one also empties the other.
+- **For confidential work,** such as question papers before the exam or names with marks, use the FieldClass file on your own computer.
 
 ### Updating to a new version 
 
@@ -255,7 +271,7 @@ If Windows still blocks the file, the same box shows how to make the shortcut by
 
 ### On a phone 
 
-Download the file to the phone and open it from the Files app in Chrome. For a phone or tablet installation from a web address, see **Update & install → Install & offline use**.
+Download the file to the phone and open it from the Files app in Chrome. To install it as an app instead, see **Using FieldClass from a web address**.
 
 The menu opens from the ☰ button at the top left, so the page has the whole width of the screen. When you press a Run button, the page moves to the result. Swipe a wide chart or table sideways to see all of it.
 

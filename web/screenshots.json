@@ -1,0 +1,5 @@
+[
+ { "file": "screenshot-home.png", "wide": true, "label": "Home Dashboard" },
+ { "file": "screenshot-statistics.png", "wide": true, "label": "Statistics Lab: a test with its result in plain words" },
+ { "file": "screenshot-phone.png", "wide": false, "label": "FieldClass on a phone" }
+]
