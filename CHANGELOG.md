@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.97 — not released yet
+**No wrong number that looks right.** No correct statistical result changes (one faulty one does, see life table), and the format of saved work stays the same.
+
+**Excel sheets with many columns**
+- **New, FieldClass asks which columns you want** when you paste a table that holds more than the test needs. Before, the box for three or more groups took every column of numbers as a group, also plot numbers or a second measurement. It now asks in the boxes for one list, two groups, pairs and several groups. A simple table, with one column for each group, is pasted as before.
+- **New, the types of the columns are recognised** when you import an Excel or CSV file: number, date or text. You see the list at once, with the cells that do not fit, and can correct it there or later under ⚙ Variable. Before, every column was “text”, so a wrong entry was not marked. Numbers such as 007 stay text.
+
+**Codes for “not measured”**
+- **New:** a number such as −99 or −999 that lies far from your other values is pointed out under the box and after an import. One click treats it as missing. Nothing is changed without your click.
+
+**Inside the calculations**
+- **New, a second guard:** each statistical method now refuses input that it cannot use, such as a word or an infinite number in a list, rows of different length, or lists that belong together but differ in length. The pages already checked what you type; the methods now also check by themselves. 747 damaged inputs are tried on every change, and all are refused. The 2990 values compared with R are the same as before.
+
+- **Repaired, life table:** when the number of daughters was missing for one age, it was counted as 0 without a word. FieldClass now asks you to write 0 or leave the column out. If you made a life table with an empty cell in that column, run it again.
+- **Repaired:** an infinite value in a table of species and samples stopped the page. It is now refused with the row.
+
+**For those who want to check the file**
+- **New, a signed release:** GitHub builds the file again from the source, compares it with the file of the release and signs a statement of where it comes from. The list of the libraries inside is added to the release. How to check a copy: SECURITY.md.
+- Small tidy-ups after an automatic code check (CodeQL); none of the points could be used for an attack.
+
 ## 1.96.1 — 2026-12-29
 **Repairs for the blackboard and for work in two windows.** No statistical result changes, and the format of saved work stays the same.
 

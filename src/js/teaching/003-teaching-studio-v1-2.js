@@ -31,7 +31,7 @@ function openForm(cfg){
   else ctl=`<input id="${id}" name="${f.key}" type="${f.type||'text'}" value="${esc(val)}"${req}${ph}${f.min!==undefined?` min="${f.min}"`:''}${f.max!==undefined?` max="${f.max}"`:''}${f.step?` step="${f.step}"`:''}${f.type==='password'?' autocomplete="off"':''}>`;
   const tag=f.type==='checkbox'||f.type==='custom'?'div':'label';return `<${tag} class="field ${f.full?'full':''}" data-key="${f.key}"><span>${esc(f.label)}${f.required?' <span style="color:var(--danger-strong)" aria-hidden="true">*</span>':''}</span>${ctl}${f.help?`<span class="muted" style="font-size:12px">${esc(f.help)}</span>`:''}</${tag}>`;
  };
- const wrap=fcModalShell(cfg,`<form id="tModalForm" novalidate>${cfg.intro?`<p class="muted" style="margin:0 0 12px;font-size:13px">${cfg.intro}</p>`:''}<div class="formgrid">${cfg.fields.map(fieldHTML).join('')}</div>${FC_MODAL_ERR}<div class="toolbar" style="justify-content:flex-end;margin-top:16px"><button type="button" class="secondary" data-onclick="tCloseModal()">Cancel</button><button type="submit">${esc(cfg.submitLabel||'Save')}</button></div></form>`);
+ const wrap=fcModalShell(cfg,`<form id="tModalForm" novalidate>${cfg.intro?`<p class="muted" style="margin:0 0 12px;font-size:13px">${cfg.intro}</p>`:''}<div class="formgrid">${cfg.fields.map(fieldHTML).join('')}</div>${FC_MODAL_ERR}<div class="toolbar" style="justify-content:flex-end;margin-top:16px"><button type="button" class="secondary" data-onclick="tCloseModal()">${esc(cfg.cancelLabel||'Cancel')}</button><button type="submit">${esc(cfg.submitLabel||'Save')}</button></div></form>`);
  const form=wrap.querySelector('form');
  const read=()=>{let out={};cfg.fields.forEach(f=>{if(f.type==='custom'){out[f.key]=f.read(form);return}let el=form.querySelector('#tf_'+f.key);out[f.key]=f.type==='checkbox'?el.checked:f.type==='number'?(el.value===''?'':Number(el.value)):el.value.trim()});return out};
  const applyShow=()=>{let cur=read();cfg.fields.forEach(f=>{if(!f.showIf)return;let box=form.querySelector(`[data-key="${f.key}"]`);box.classList.toggle('hidden',!f.showIf(cur))})};
@@ -41,7 +41,7 @@ function openForm(cfg){
  wrap._onCancel=cfg.onCancel;let dirty=false;form.addEventListener('input',()=>{dirty=true});
  wrap.addEventListener('mousedown',e=>{if(e.target===wrap&&!dirty)tCloseModal()});
  document.addEventListener('keydown',tModalKey);
- setTimeout(()=>form.querySelector('input,textarea,select')?.focus(),20);
+ setTimeout(()=>{if(!form.contains(document.activeElement))form.querySelector('input,textarea,select')?.focus()},20);
 }
 
 /* ---------- page shell ---------- */

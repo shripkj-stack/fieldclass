@@ -1,0 +1,53 @@
+# Signs a published release (v1.97). Nothing is asked of the person who publishes: the release is made by hand as before.
+# The job builds fieldclass.html again from the tagged source. Only when the file of the release is the same, byte for byte,
+# does GitHub sign a statement of where it was built (Sigstore), and the statement and the list of libraries are added to the release.
+# Anyone can check a copy:  gh attestation verify fieldclass.html --repo shripkj-stack/fieldclass
+name: Sign the release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of a published release, for example v1.97
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  sign:
+    name: Rebuild, compare and sign
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # adds the two files to the release
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ github.event.release.tag_name || inputs.tag }}
+          persist-credentials: false
+      - name: The file of the release is the one that this source gives
+        run: |
+          python3 tools/build.py --check
+          mkdir -p "$RUNNER_TEMP/release"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern fieldclass.html --dir "$RUNNER_TEMP/release"
+          cmp fieldclass.html "$RUNNER_TEMP/release/fieldclass.html"
+          python3 tools/sbom.py "$RUNNER_TEMP/release/fieldclass.cdx.json"
+      - name: Sign
+        id: sign
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/release/fieldclass.html
+      - name: Add the signature and the list of libraries to the release
+        env:
+          BUNDLE: ${{ steps.sign.outputs.bundle-path }}
+        run: |
+          cp "$BUNDLE" "$RUNNER_TEMP/release/fieldclass.html.sigstore.json"
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber "$RUNNER_TEMP/release/fieldclass.html.sigstore.json" "$RUNNER_TEMP/release/fieldclass.cdx.json"

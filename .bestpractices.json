@@ -76,7 +76,7 @@
  "test_policy_status": "Met",
  "test_policy_justification": "Every new function and every repair comes with a test: https://github.com/shripkj-stack/fieldclass/blob/main/CONTRIBUTING.md",
  "tests_are_added_status": "Met",
- "tests_are_added_justification": "Version 1.96.1 added tests for two windows and the blackboard: https://github.com/shripkj-stack/fieldclass/tree/main/tests/features",
+ "tests_are_added_justification": "Version 1.97 added tests for damaged input of every method and for tables with many columns: https://github.com/shripkj-stack/fieldclass/tree/main/tests/features",
  "tests_documented_added_status": "Met",
  "tests_documented_added_justification": "https://github.com/shripkj-stack/fieldclass/blob/main/CONTRIBUTING.md",
  "warnings_status": "Met",

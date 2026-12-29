@@ -90,7 +90,12 @@ A method made of several engine functions has `ops` instead of `run`: one operat
 checks that every reference case reaches its method through `fcRun`. Small helpers choose the method where one engine
 function serves several (`fcEffectMethod`, `fcXaMethod`, `fcMmMethod`, `fcMmFamMethod`).
 
-To add a method: add its entry to `FC_ENGINES` with the id it has in `validation/methods.json`, call it from pages only
+**Input that cannot be used (v1.97).** Before an engine starts, `fcRun` checks its input against the rules in `FC_NEED`
+(`engine/1214-input-checks.js`): finite numbers, tables with equal rows, lists of equal length. Input that passes is not changed.
+Each method has a rule or a reason in `FC_NEED_NONE`. `tests/wrong_input.mjs` damages the inputs of the reference cases one
+by one and fails when a method still gives a result.
+
+To add a method: add its rule to `FC_NEED`, its entry to `FC_ENGINES` with the id it has in `validation/methods.json`, call it from pages only
 through `fcRun('<id>', …)`, and run `npm run checks` and `python tools/methods.py`.
 
 ### Analysis records and dataset versions (v1.64)
@@ -271,6 +276,12 @@ boxes and writes the note under each box; `pbKind()` says what a box holds. A ne
 further work; a box for a list of values goes into `PB_LIST`. A tool that needs no heading reads its lines with
 `pbLines(bioLines(text))`. Text that is not from a spreadsheet is not changed, because a comma then separates values.
 `paste.spec.mjs` pastes every example as cells, with and without a heading row.
+
+**Mixed tables and column types (v1.97).** `engine/1215-columns.js` decides, `1216-mixed-tables.js` asks. `pbMixed()` says whether a
+pasted table has columns that do not belong in the box; then `pbAsk()` opens the question and fills the box after the answer.
+`fcColumnType()` reads the type of an imported column (`dmTypesRead`, `dmTypesAsk`); it never changes a cell. `fcMissCode()` finds
+−99, −999 … only when they lie clearly apart from the other values. A group may be called “None”: `PB_NOG`, not `PB_NA`, says
+which group names are missing.
 
 ### Back, Reset and water quality (v1.75)
 
@@ -460,7 +471,7 @@ request, as three jobs — source checks and validation, the feature tests in Ch
 Firefox and WebKit (Safari's engine); the feature tests' reports (with a screenshot and a trace of any failure) are kept
 as downloads on the workflow run.
 
-- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`, `tests/review.mjs`, `tests/engine_contract.mjs`, `analysis_records.mjs`, `workspace_parts.mjs`, `analysis_log.mjs`, from 1.66 `multiple_testing.mjs`, `design_prompts.mjs`, `lab_calculators.mjs`, and from 1.67 `analysis_plan.mjs`, `simulations.mjs`, `test_reviews.py` and `review_packet.py --check`, and from 1.68 `interop.mjs`, `project_workflow.mjs` and `tools/schema.mjs --check`, and from 1.69 `statistics_lab_results.mjs`, from 1.70 `tool_findings.mjs`) checks the source
+- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`, `tests/review.mjs`, `tests/engine_contract.mjs`, `wrong_input.mjs`, `analysis_records.mjs`, `workspace_parts.mjs`, `analysis_log.mjs`, from 1.66 `multiple_testing.mjs`, `design_prompts.mjs`, `lab_calculators.mjs`, and from 1.67 `analysis_plan.mjs`, `simulations.mjs`, `test_reviews.py` and `review_packet.py --check`, and from 1.68 `interop.mjs`, `project_workflow.mjs` and `tools/schema.mjs --check`, and from 1.69 `statistics_lab_results.mjs`, from 1.70 `tool_findings.mjs`) checks the source
   rules — one definition per function, separate engines, colour tokens, third-party records, one way into each method
   on the engine contract — runs the R validation in Node from the engine files alone (main and hard cases), runs the
   plausibility rules on their examples, checks the review-reproducibility calculations, and runs every method on the

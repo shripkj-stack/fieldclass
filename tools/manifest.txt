@@ -109,6 +109,7 @@ src/js/statistics/engine/1212-guide-field-questions.js
 src/js/statistics/048-v1-36-which-test-should-i-use-guided-test-choice-with-da.js
 src/js/platform/engine/049-v1-37-user-guide-one-source-for-the-in-app-help-page-the.js
 src/js/platform/engine/1213-user-guide-look.js
+src/js/platform/engine/1214-input-checks.js
 src/js/platform/049-v1-37-user-guide-one-source-for-the-in-app-help-page-the.js
 src/js/data/engine/050-v1-38-fieldclass-excel-writer-data-validation-dropdowns.js
 src/js/data/050-v1-38-fieldclass-excel-writer-data-validation-dropdowns.js
@@ -155,6 +156,7 @@ src/js/validation/engine/073-v1-40-validation-page-added-analyses.js
 src/js/validation/073-v1-40-validation-page-added-analyses.js
 src/js/platform/074-v1-40-user-guide-try-it-actions.js
 src/js/platform/engine/1171-paste.js
+src/js/platform/engine/1215-columns.js
 src/js/platform/engine/075-sidebar-fixed-while-scrolling-section-sub-pages-collapse.js
 src/js/platform/075-sidebar-fixed-while-scrolling-section-sub-pages-collapse.js
 src/js/biology/engine/076-v1-42-many-sites-indicator-species-indval-simper-constra.js
@@ -310,6 +312,7 @@ src/js/biology/1166-small-tool-reports.js
 src/js/platform/1167-phone.js
 src/js/platform/1168-back-reset.js
 src/js/platform/1172-paste.js
+src/js/platform/1216-mixed-tables.js
 src/js/platform/1175-two-windows.js
 src/js/teaching/engine/1181-slide-design.js
 src/js/teaching/engine/1178-slide-elements.js

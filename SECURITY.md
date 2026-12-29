@@ -31,3 +31,12 @@ A wrong number in a result is not a security matter: please use the public [issu
 - Tests open files with hostile content on every change (`html-injection.spec.mjs`).
 
 **Known limit:** the workspace inside the browser is not encrypted. Anyone who can use the same account on the computer can read it. Protect the account with a password, and use protected backups on USB sticks and shared drives.
+
+## Is my copy the real one?
+
+From version 1.97 each release has a signature. GitHub builds `fieldclass.html` again from the source of the release and signs only if the released file is the same, byte for byte (`.github/workflows/sign-release.yml`).
+
+- **With the GitHub command-line tool:** `gh attestation verify fieldclass.html --repo shripkj-stack/fieldclass`
+- **Without it, on Windows:** `certutil -hashfile fieldclass.html SHA256`, and compare the result with the SHA-256 shown beside the file on the [release page](https://github.com/shripkj-stack/fieldclass/releases/latest).
+
+The signature says where the file was built. It does not say that the software is free of errors. The libraries inside are listed in `fieldclass.cdx.json` (CycloneDX) of the release.

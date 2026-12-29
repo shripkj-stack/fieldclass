@@ -40,7 +40,7 @@ function pwBlockState(b,records,statusOf){const own=(records||[]).find(r=>r.id==
  return {code:'ok',label:''}}
 function pwManuscriptIssues(m,records,statusOf){return (m.blocks||[]).filter(b=>b.type==='result').map(b=>({block:b,state:pwBlockState(b,records,statusOf)})).filter(x=>x.state.code!=='ok')}
 /* the manuscript as Markdown; sources: add which analysis each number comes from, as an HTML comment */
-function pwMarkdown(m,opt){opt=opt||{};let t=0,f=0;const md=s=>String(s).replace(/\|/g,'\\|').replace(/\n/g,' ');
+function pwMarkdown(m,opt){opt=opt||{};let t=0,f=0;const md=s=>String(s).replace(/\\/g,'\\\\').replace(/\|/g,'\\|').replace(/\n/g,' ');
  return (m.blocks||[]).map(b=>{if(b.type==='table'){t++;return `Table: ${md(b.caption||b.title||'')}\n\n| ${(b.rows[0]||[]).map(md).join(' | ')} |\n|${(b.rows[0]||[]).map(()=>':--').join('|')}|\n${b.rows.slice(1).map(r=>`| ${r.map(c=>md(opt.text?opt.text(String(c)):c)).join(' | ')} |`).join('\n')}`}
   if(b.type!=='result'&&b.type!=='pic')return (b.heading?`## ${b.heading}\n\n`:'')+(opt.text?opt.text(b.text||''):b.text||'').trim();const src=opt.sources&&b.type==='result'?`\n\n<!-- FieldClass analysis ${b.an}, run ${new Date(b.ran).toISOString()} -->`:'';
   if(b.form==='table'){t++;return `Table: ${md(b.title)}${b.dsName?` (${md(b.dsName)}${b.v?`, version ${b.v}`:''})`:''}\n\n| Statistic | Value |\n|:--|--:|\n${b.results.map(r=>`| ${md(r[0])} | ${pwCell(r[0],r[1])} |`).join('\n')}`+src}
@@ -102,7 +102,7 @@ function qmdYaml(v){return '"'+String(v??'').replace(/\\/g,'\\\\').replace(/"/g,
 /* text typed by the user, kept from being read as code chunks or raw HTML; Markdown is left alone */
 function qmdText(t){return String(t||'').replace(/^(\s*)(`{3,}|~{3,})/gm,'$1\\$2').replace(/<(?=[a-z/!])/gi,'&lt;').trim()}
 /* o {project, authors:[name], date, analyses:[{rec, script|null, status, plan}], results:Set of ids, datasets:[{name,file,rows,cols,v}], manuscripts, refs:n, version, at, figureName} */
-function pwQuarto(o){const p=o.project,L=[],add=(...t)=>fcPush(L,t),row=c=>'| '+c.map(x=>String(x??'').replace(/\|/g,'\\|').replace(/\n/g,' ')).join(' | ')+' |';
+function pwQuarto(o){const p=o.project,L=[],add=(...t)=>fcPush(L,t),row=c=>'| '+c.map(x=>String(x??'').replace(/\\/g,'\\\\').replace(/\|/g,'\\|').replace(/\n/g,' ')).join(' | ')+' |';
  add('---','title: '+qmdYaml(p.title));if((o.authors||[]).length)add('author:',...o.authors.map(a=>'  - '+qmdYaml(a)));add('date: '+qmdYaml(o.date),'format:','  html:','    toc: true','    embed-resources: true','    code-fold: true','  docx: default','execute:','  warning: false','  message: false');if(o.refs)add('bibliography: references.json',"nocite: '@*'");add('---','',`<!-- Made by FieldClass ${o.version} on ${o.at}. Render with: quarto render report.qmd -->`,'');
  add('## Question','');const Q=[['Aim',p.aim],['Hypotheses',p.hypotheses],['Design',p.design],['Experimental unit',p.unit],['Registration',p.registration]].filter(x=>String(x[1]||'').trim());if(p.description)add(qmdText(p.description),'');Q.forEach(([k,v])=>add(`**${k}.** ${qmdText(v)}`,''));if(!Q.length&&!p.description)add('*No question was recorded in FieldClass.*','');
  add('## Data','');if(o.datasets.length)add(row(['Dataset','File','Rows','Variables','Version']),'|:--|:--|--:|--:|--:|',...o.datasets.map(d=>row([d.name,'`'+d.file+'`',d.rows,d.cols,d.v||'—'])),'','The data dictionary, units and allowed values are in `datapackage.json` (Frictionless Data Package).','');else add('*No dataset is linked to this project.*','');

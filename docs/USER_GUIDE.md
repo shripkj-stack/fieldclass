@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 1.96.1)
+# FieldClass: Biology Research & Teaching — User guide (version 1.97)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -196,6 +196,10 @@ The line under each box says what was read, for example “Read: 21 rows and 5 c
 **Two boxes at once.** In tests with two boxes, such as Group 1 and Group 2, copy both columns and paste them into the first box; FieldClass fills both and takes the names from the headings. A column of groups beside a column of values also works.
 
 **Three or more groups.** Paste one column for each group with the names in the first row, or a group column and a value column, or one row for each group with its name first.
+
+**Tables with many columns.** If the table that you copied holds more than the test needs, such as plot numbers, dates or several measurements, FieldClass asks which columns you want. Choose the column with the values and the column with the groups, or the columns to compare.
+
+**Codes for missing values.** Many field sheets use −99 or −999 for “not measured”. When such a number lies far from your other values, the line under the box points it out, and **Treat −999 as missing** writes NA in its place. FieldClass never does this by itself, because the number might be real.
 
 **Numbers.** 1,234 and 1,23,456 are read as whole numbers when they are pasted from a spreadsheet, and decimal commas (12,5) are changed to points. If you type numbers yourself, a comma separates two values, so write 1234 and 12.5.
 
@@ -446,7 +450,7 @@ The Excel workbook contains a **README** (how to fill it in), the **data sheet**
 
 ### Bring filled sheets back 
 
-**📥 Import Excel / CSV**: a workbook made by FieldClass is recognised from its Data_Dictionary — every variable comes back with its type, unit, allowed values, limits and required/unique settings, and invalid entries are highlighted at once. Any other Excel sheet or CSV file is imported as plain data. 
+**📥 Import Excel / CSV**: a workbook made by FieldClass is recognised from its Data_Dictionary — every variable comes back with its type, unit, allowed values, limits and required/unique settings, and invalid entries are highlighted at once. Any other Excel sheet or CSV file is imported too. FieldClass then shows what it recognised in each column (number, date or text), the cells that do not fit, and codes that probably mean “not measured”. Correct a type there, or later with **⚙ Variable**. A cell is changed only when you tick the box beside it. 
 
 ### Work with a dataset
 

@@ -36,7 +36,7 @@ test('two columns fill both boxes; wrong tables are refused with a reason', asyn
   const { page } = app; await page.evaluate(() => { go('stats'); slOpen('two'); });
   await paste(page, '#tt1', [['Compost', 'Cow dung'], [12, 9], [14, 11], [15, '']]); expect([await val(page, 'tt1'), await val(page, 'tt2'), await val(page, 'sl_two_a'), await val(page, 'sl_two_b')]).toEqual(['12\n14\n15', '9\n11', 'Compost', 'Cow dung']);
   await page.locator('[data-sl=two]').getByRole('button', { name: 'Reset' }).click(); await paste(page, '#tt1', [['Site', 'Height'], ['North', 3], ['South', 5], ['North', 4], ['South', 7]]); expect([await val(page, 'tt1'), await val(page, 'tt2'), await val(page, 'sl_two_b')]).toEqual(['3\n4', '5\n7', 'South']);
-  await paste(page, '#tt1', [['A', 1], ['B', 2], ['C', 3]]); await expect(page.locator('#appMsg')).toContainText('3 different names'); await page.keyboard.press('Escape'); await paste(page, '#tt1', [[1, 2, 3], [4, 5, 6]]); await expect(page.locator('#appMsg')).toContainText('3 columns of numbers'); await page.keyboard.press('Escape'); expect(await val(page, 'tt1')).toBe('3\n4');
+  await paste(page, '#tt1', [['A', 1], ['B', 2], ['C', 3]]); await expect(page.locator('#appMsg')).toContainText('3 different names'); await page.keyboard.press('Escape'); await paste(page, "#tt1", [[1, 2, 3], [4, 5, 6]]); await expect(page.locator("#tModal")).toContainText("Which columns do you want to use?"); await page.keyboard.press("Escape"); expect(await val(page, 'tt1')).toBe('3\n4');
   await page.evaluate(() => slOpen('paired')); await paste(page, '#pr1', [['Before', 'After'], [5, 6], ['', 7], [8, 9]]); expect(await page.evaluate(() => [parseNums('pr1'), parseNums('pr2')])).toEqual([[5, 8], [6, 9]]);
 });
 

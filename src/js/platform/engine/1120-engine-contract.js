@@ -21,8 +21,11 @@ const FC_RUN_OBSERVERS=[];
 /* observers are told when the method has finished (a long fit counts from its end) */
 function fcRun(id,input,opt){const r=fcRunCore(id,input,opt);for(const f of FC_RUN_OBSERVERS)try{f(id)}catch(e){}return r}
 function fcRunCore(id,input,opt){const E=FC_ENGINES[id];if(!E)throw new Error('No engine is registered for the method “'+id+'”.');input=input||{};opt=opt||{};
- let raw;if(E.run)raw=E.run(input,opt);else{const op=input.op||Object.keys(E.ops)[0],f=E.ops[op];if(!f)throw new Error('The method “'+id+'” has no operation “'+op+'”.');raw=f(input)}
- const meta={id,contract:FC_ENGINE_CONTRACT,fn:E.fn,op:E.run?undefined:(input.op||Object.keys(E.ops)[0])};
+ const op=E.run?undefined:(input.op||Object.keys(E.ops)[0]),f=E.run||E.ops[op];if(!f)throw new Error('The method “'+id+'” has no operation “'+op+'”.');
+ const meta={id,contract:FC_ENGINE_CONTRACT,fn:E.fn,op};
+ /* v1.97: input that cannot be used is refused before the engine starts (1214-input-checks.js). Is a list only empty, the engine may say so in its own words */
+ const N=fcNeedRules(id,op),bad=N?fcNeedCheck(N,E.run?input:fcNeedInput(id,op,E,input)):'';let raw;
+ if(bad){if(bad.empty)try{raw=f(input,opt)}catch(e){raw=null}if(!raw||typeof raw!=='object'||!raw.error)raw={error:bad.text}}else raw=f(input,opt);
  /* an engine may return a number, an array or null: only an object carrying .error is a refusal */
  if(raw&&typeof raw==='object'&&!Array.isArray(raw)&&raw.error)return {method:meta,input:fcRunInputInfo(input),error:raw.error,raw};
  if(!E.run)return {method:meta,input:fcRunInputInfo(input),warnings:raw&&Array.isArray(raw.warnings)?raw.warnings.slice():[],values:raw,raw};
