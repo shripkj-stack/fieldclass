@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 2.0)
+# FieldClass: Biology Research & Teaching — User guide (version 2.1)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -336,7 +336,7 @@ FieldClass brings what a biologist needs, from data sheet to published result, i
 | | |
 |---|---|
 | 🔒 **Private by design** | Runs offline from one file, with no account and no upload. Unpublished data, student records and drafts never leave your computer. |
-| ✅ **Checked against R** | 2990 of 2990 reference values agree with R, including 283 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
+| ✅ **Checked against R** | 3116 of 3116 reference values agree with R, including 303 hard cases. Re-run the whole check yourself on the Statistical Validation page. |
 | 🔁 **Repeatable in R** | Every analysis exports an R script that re-runs it and prints MATCH or DIFFERS for each value, so a reviewer can check your numbers. |
 | 📝 **Writes your methods** | Each result comes with a methods paragraph that names the test, its settings and the references to cite. |
 | 🧭 **Helps you choose** | The test guide asks about your design, checks the assumptions and explains why it recommends a test. |
@@ -713,6 +713,20 @@ Checks built in: for ANCOVA the page tests whether the slopes differ between gro
 
 **Counts with many zeros.** Field counts often have more zeros than a Poisson or negative binomial model expects — quadrats of unsuitable habitat, sites the species never reached, surveys missed by chance (Martin et al. 2005). Choose a **zero-inflated** model (zeros from two sources: structural and chance) or a **hurdle** model (one process decides zero or not, another how many), each with a Poisson or negative binomial count part. Under the variable roles, tick which variables enter the zero part. The results compare all six count models by AIC with the number of zeros each expects, then give the count-part coefficients (rate ratios), the zero-part coefficients (odds ratios) and predicted counts for each group. Results agree with the pscl package (zeroinfl, hurdle). Try **Use example data: many zeros (reef fish)**. 
 
+### Bayesian analyses: how strong is the evidence? (from version 2.1)
+
+An ordinary test asks how surprising the data would be if there were no effect. A **Bayesian** analysis starts from what was believed before the study (the **prior**), adds the data, and shows what is known now. Two things follow: it can say that the data speak **for** “no difference”, not only that none was found, and an interval can be read in the natural way: with 95% probability the value lies inside.
+
+- **Compare two groups, Compare paired measurements, Relate two measurements:** press the **Bayesian** button below the ordinary tests. It uses the same data. Under **Options of the Bayesian test** you can choose the prior, and ask about one direction only.
+- **Estimate a proportion:** how common is something, such as germination, infection or survival, in one group or in two? Type how many had it, and of how many. Earlier data of the same kind can be taken into account.
+- **Meta-Analysis Studio → 6. Bayesian:** a random-effects model for the studies you entered. It is most useful with few studies, where the ordinary methods can hardly say how much the studies differ. You also see what to expect in a new study.
+
+**The Bayes factor** (BF₁₀) says how many times more likely the data are with an effect than without one. FieldClass uses these words: 1 to 3 weak, 3 to 10 moderate, 10 to 30 strong, 30 to 100 very strong, above 100 extremely strong evidence. Below 1/3 the data speak for “no effect” in the same steps. From 1/3 to 3 the data do not decide: collect more. A Bayes factor is **not a p value**, and it does not say how large an effect is; read the interval for that.
+
+**Choosing the prior.** The first choice in each list is a common one for biology. Choose before you look at the result, and name it in your paper; the methods text does this for you. The table **Does the answer depend on the prior?** repeats the analysis with other priors. When the conclusion changes, the data are too few to decide by themselves: say so. For mean differences in a meta-analysis (in cm, grams and so on) you must give the scale of the prior in that unit.
+
+**What it cannot do.** It does not repair dependent observations, outliers or a poor design. FieldClass calculates everything directly, without simulation, so the same data always give the same numbers. For Bayesian models with several factors, random effects or moderators use R (brms or rstanarm).
+
 ### Power & sample size
 
 **Statistics Lab → Power & sample size** answers “how many replicates do I need?” for two-group, paired and one-sample t-tests, one-way ANOVA, two proportions and correlation. Enter the smallest difference that matters biologically and the variability you expect (from a pilot study or the literature); choose whether to find the sample size, the power, or the smallest detectable effect. The power curve shows how power grows with sample size. The data-sheet designer links here with your number of treatment groups. 
@@ -1077,7 +1091,7 @@ In the question exports, questions without a recorded answer are left out, and y
 
 ### Statistical validation
 
-The **Statistical Validation** page compares FieldClass with values computed in R for 611 reference cases (2990 values, all modules, including 283 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 84 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
+The **Statistical Validation** page compares FieldClass with values computed in R for 650 reference cases (3116 values, all modules, including 303 hard cases such as missing values, ties, tiny samples, unbalanced groups and singular fits). Every method has each of the eight kinds of hard case either checked against R or shown, with the reason, not to apply. Below the results, the **Method registry** lists the 88 statistical methods: open one to see what it computes, its assumptions and how FieldClass handles them, which hard cases are checked, which study designs should lead to it, which plausibility checks it has and its **level** on the status ladder (1 implemented → 5 independently reviewed). Methods marked **fcRun** run through the engine contract: the page, the R script and this validation compute them through one and the same call, so what is checked against R is exactly what you run. Click **▶ Run all checks** the first time; the result is kept for next time and **▶ Run validation again** repeats the checks. They run on your own computer; the reference R script and results are also on GitHub. 
 
 ### Citing FieldClass
 
@@ -1406,7 +1420,7 @@ FieldClass is a single file that runs offline in your browser. That keeps your w
 - The standard fixed- and random-effects models assume that every effect size is independent. When a study gives several effect sizes, use the **multilevel model**, and choose the grouping (study, paper or research group) that matches how the effects are related.
 - The multilevel model needs at least two groups and more effect sizes than coefficients. Cluster-robust tests become unreliable with few studies; FieldClass warns when their degrees of freedom fall below 4.
 - Funnel plots, Egger's test and trim-and-fill can suggest publication bias but cannot prove that it is absent. Making all effects point in the same direction, and choosing the right effect size for each study, are your decisions.
-- Not included: phylogenetic meta-analysis, network meta-analysis, Bayesian models, and multivariate models for several correlated outcomes with known covariances. For these, export the R script and continue in R (metafor, brms).
+- Not included: phylogenetic meta-analysis, network meta-analysis, Bayesian models with moderators or several levels, and multivariate models for several correlated outcomes with known covariances. For these, export the R script and continue in R (metafor, brms).
 
 ### Systematic reviews
 

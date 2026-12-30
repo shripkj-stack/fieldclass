@@ -3551,6 +3551,84 @@ reach <- max(apply(as.matrix(dist(sp)) + diag(1e9, 50), 1, min))
 sa_case("c94_sa_distance", "Fifty places, neighbours within the smallest distance that gives everyone one", sp, sy, function(D) D <= reach * (1 + 1e-9), list(), 25, 4)
 sa_case("c94_sa_nearest", "The same places, five nearest neighbours", sp, sy, function(D) D <= apply(D, 1, function(v) sort(v)[5]) * (1 + 1e-9), list(k = 5), 40, 3)
 
+## ---------------- Bayesian analyses (v2.1) ----------------
+# Bayes factors: BayesFactor (two-sided). Distributions of the parameters and one-sided tests: exact integrals, because
+# BayesFactor simulates them, and dt() with ncp loses digits for extreme values. Meta-analysis: bayesmeta with a fine grid.
+suppressPackageStartupMessages({ library(BayesFactor); library(bayesmeta) })
+MBY <- "Statistics Lab / Bayesian"
+by_grid <- function(f, lo, hi, m = 4000) {
+  x <- seq(lo, hi, length.out = m + 1); h <- x[2] - x[1]; y <- f(x)
+  d <- c(-3 * y[1] + 4 * y[2] - y[3], y[-(1:2)] - y[1:(m - 1)], 3 * y[m + 1] - 4 * y[m] + y[m - 1]) / (2 * h)
+  C <- c(0, cumsum((y[-1] + y[-(m + 1)]) / 2) * h) - h^2 / 12 * (d - d[1]); s <- splinefun(x, C); Z <- C[m + 1]
+  list(Z = Z, q = sapply(c(.5, .025, .975), function(p) uniroot(function(v) s(v) / Z - p, c(lo, hi), tol = 1e-13)$root), up = 1 - s(0) / Z)
+}
+by_lt <- function(d, t, df, N) sapply(d, function(d) {
+  g <- function(s) df * log(s) - df * s^2 / 2 - (t * s - d * sqrt(N))^2 / 2
+  s0 <- (t * d * sqrt(N) + sqrt(t^2 * d^2 * N + 4 * (df + t^2) * df)) / (2 * (df + t^2)); w <- 1 / sqrt(df / s0^2 + df + t^2)
+  g(s0) + log(integrate(function(s) exp(g(s) - g(s0)), max(0, s0 - 12 * w), s0 + 14 * w, rel.tol = 1e-12, subdivisions = 2000)$value) })
+by_t <- function(id, label, a, b, paired = FALSE, r = sqrt(2) / 2, side = 0, range = NULL, ...) {
+  tt <- if (paired) t.test(a, b, paired = TRUE) else t.test(a, b, var.equal = TRUE); t <- unname(tt$statistic); df <- unname(tt$parameter)
+  N <- if (paired) length(a) else 1 / (1 / length(a) + 1 / length(b)); w <- sqrt((df + t^2) / df / N); R <- max(14, 60 / sqrt(df + 1)) * w; m <- t / sqrt(N)
+  lo <- if (side > 0) 0 else if (side < 0 && t > 0) -8 / (t * sqrt(N)) - R / 4 else min(m - R, -R); hi <- if (side < 0) 0 else max(m + R, R)
+  l0 <- by_lt(0, t, df, N); lm <- by_lt(m, t, df, N); G <- by_grid(function(x) exp(by_lt(x, t, df, N) - lm) * dcauchy(x, 0, r), lo, hi)
+  bf <- extractBF(if (paired) ttestBF(a, b, paired = TRUE, rscale = r) else ttestBF(a, b, rscale = r))$bf
+  if (side == 0) stopifnot(abs(log(G$Z * exp(lm - l0) / bf)) < 1e-6)
+  add(id, MBY, label, list(a = a, b = b, paired = paired, r = r, side = side), c(list(by_bf = if (side) 2 * G$Z * exp(lm - l0) else bf, by_q = G$q), if (!side) list(by_up = G$up)),
+      if (side) "exact integration (noncentral t, Cauchy prior)" else "BayesFactor::ttestBF; exact integration", ...)
+}
+by_cor <- function(id, label, x, y, k = 1 / 3, side = 0, ...) {
+  r <- cor(x, y); n <- length(x)
+  ll <- function(p) sapply(p, function(p) (n - 1) / 2 * log(1 - p^2) - (n - 1) * log(1 - p * r) + log(integrate(function(w) exp(-(n - 1) * log((cosh(w) - p * r) / (1 - p * r))), 0, 12 / sqrt((n - 1) / (1 - p * r)) + 40 / n, rel.tol = 1e-12, subdivisions = 4000)$value))
+  R <- max(12 / sqrt(n - 1), 40 / (n - 1 + 2 / k)); z <- atanh(r); lr <- ll(r)
+  # above |z| = 17 the correlation is 1 in double precision
+  G <- by_grid(function(u) exp(ll(tanh(u)) - lr) * dbeta((tanh(u) + 1) / 2, 1 / k, 1 / k) / 2 / cosh(u)^2, if (side > 0) 0 else max(-17, min(z, 0) - R), if (side < 0) 0 else min(17, max(z, 0) + R))
+  bf <- G$Z * exp(lr - ll(0)); if (side == 0) stopifnot(abs(log(bf / extractBF(correlationBF(x, y, rscale = k))$bf)) < 1e-5)
+  add(id, MBY, label, list(x = x, y = y, k = k, side = side), c(list(by_bf = if (side) 2 * bf else bf, by_q = tanh(G$q)), if (!side) list(by_up = G$up)), "BayesFactor::correlationBF; exact integration (Jeffreys 1961; Ly et al. 2016)", ...)
+}
+by_beta <- function(a, b) qbeta(c(.5, .025, .975), a, b)
+by_prop <- function(id, label, x, n, a = 1, b = 1, p0 = NULL, ...) add(id, MBY, label, c(list(x = x, n = n, a = a, b = b), if (!is.null(p0)) list(p0 = p0)),
+  c(list(by_q = by_beta(a + x, b + n - x)), if (!is.null(p0)) list(by_bf = exp(lbeta(a + x, b + n - x) - lbeta(a, b) - x * log(p0) - (n - x) * log(1 - p0)), by_up = pbeta(p0, a + x, b + n - x, lower.tail = FALSE))), "qbeta, pbeta, lbeta", ...)
+by_prop2 <- function(id, label, x1, n1, x2, n2, a = 1, b = 1, ...) {
+  A <- a + c(x1, x2); B <- b + c(n1 - x1, n2 - x2)
+  # over the logit of p2, so that a density that is infinite at 0 does no harm
+  below <- function(d) integrate(function(u) { p <- plogis(u); dbeta(p, A[2], B[2]) * p * (1 - p) * pbeta(p + d, A[1], B[1]) }, -200, 0, rel.tol = 1e-11, subdivisions = 5000)$value +
+    integrate(function(u) { p <- plogis(u); dbeta(p, A[2], B[2]) * p * (1 - p) * pbeta(p + d, A[1], B[1]) }, 0, 200, rel.tol = 1e-11, subdivisions = 5000)$value
+  q <- sapply(c(.5, .025, .975), function(p) uniroot(function(d) below(d) - p, c(-1, 1), tol = 1e-12)$root)
+  bf <- exp(sum(lbeta(A, B)) - lbeta(a + x1 + x2, b + n1 + n2 - x1 - x2) - lbeta(a, b))
+  if (a == 1 && b == 1) stopifnot(abs(log(bf / extractBF(contingencyTableBF(matrix(c(x1, x2, n1 - x1, n2 - x2), 2), "indepMulti", fixedMargin = "rows"))$bf)) < 1e-8)
+  add(id, MBY, label, list(x1 = x1, n1 = n1, x2 = x2, n2 = n2, a = a, b = b), list(by_q = q, by_one = by_beta(A[1], B[1]), by_two = by_beta(A[2], B[2]), by_bf = bf, by_up = 1 - below(0)), "BayesFactor::contingencyTableBF (uniform prior); integration of beta distributions", ...)
+}
+by_meta <- function(id, label, y, se, tau = "hn", scale = .5, s0 = NULL, ...) {
+  pr <- switch(tau, hn = function(t) dhalfnormal(t, scale), hc = function(t) dhalfcauchy(t, scale), uni = "uniform")
+  m <- if (is.null(s0)) bayesmeta(y, se, tau.prior = pr, interval.type = "central", delta = 1e-5, epsilon = 1e-8) else bayesmeta(y, se, tau.prior = pr, mu.prior = c(0, s0), interval.type = "central", delta = 1e-5, epsilon = 1e-8)
+  v <- c("median", "95% lower", "95% upper")
+  add(id, "Meta-Analysis Studio / Bayesian", label, c(list(y = y, se = se, tau = tau), if (tau != "uni") list(scale = scale), if (!is.null(s0)) list(s0 = s0)),
+      c(list(by_mu = num(m$summary[v, "mu"]), by_tau = num(m$summary[v, "tau"]), by_pred = num(m$summary[v, "theta"]), by_up = 1 - m$pposterior(mu = 0), by_each = num(m$theta[v, ])),
+        if (!is.null(s0)) list(by_bf = 1 / num(m$bayesfactor["actual", "mu=0"])),
+        if (tau != "uni") list(by_bft = if (!is.null(s0)) 1 / num(m$bayesfactor["actual", "tau=0"]) else by_bft(y, se, pr))), "bayesmeta::bayesmeta(interval.type = \"central\")", ...)
+}
+# bayesmeta gives the Bayes factor of tau = 0 only with a proper prior for mu; the constant of a flat prior cancels, so it is integrated here
+by_bft <- function(y, se, pr) { l <- function(t) sapply(t, function(t) { v <- 1 / (se^2 + t^2); m <- sum(v * y) / sum(v); sum(log(v)) / 2 - sum(v * (y - m)^2) / 2 - log(sum(v)) / 2 }); l0 <- l(0)
+  integrate(function(u) { t <- exp(u); exp(l(t) - l0) * pr(t) * t }, -40, 0, rel.tol = 1e-11, subdivisions = 4000)$value + integrate(function(u) { t <- exp(u); exp(l(t) - l0) * pr(t) * t }, 0, 30, rel.tol = 1e-11, subdivisions = 4000)$value }
+by_a <- c(42, 38, 51, 47, 35, 44, 49, 40, 46, 39); by_b <- c(31, 36, 28, 33, 40, 29, 34, 30, 37, 32)
+by_t("by_t_clear", "Seedling height with two kinds of manure: a clear difference", by_a, by_b)
+set.seed(2101); by_n1 <- round(rnorm(40, 20, 4), 1); by_n2 <- round(rnorm(45, 20.2, 4), 1)
+by_t("by_t_none", "Two similar groups: evidence for no difference", by_n1, by_n2)
+by_t("by_t_wide", "The same groups with a wide prior", by_n1, by_n2, r = 1)
+by_t("by_t_up", "One direction: is the first group higher?", round(rnorm(18, 11, 2), 2), round(rnorm(21, 9.6, 2), 2), side = 1)
+by_t("by_t_against", "One direction, against the data", by_a, by_b, side = -1)
+by_t("by_t_paired", "Earthworms before and after mulching", c(14, 9, 22, 17, 11, 25, 8, 19, 13, 16), c(21, 12, 30, 19, 18, 33, 10, 27, 15, 24), paired = TRUE)
+by_x <- c(26.1, 27.4, 28.0, 28.8, 29.5, 30.1, 30.6, 31.2, 31.9, 32.4, 33.0, 33.8); by_y <- c(18, 21, 19, 25, 24, 28, 27, 31, 29, 34, 33, 36)
+by_cor("by_cor_strong", "Soil moisture and seedlings", by_x, by_y)
+by_u <- round(rnorm(60, 50, 9), 1); by_v <- round(rnorm(60, 12, 3), 1)
+by_cor("by_cor_none", "Two unrelated measurements, every correlation equally likely before", by_u, by_v, k = 1)
+by_w <- round(.05 * by_u + rnorm(60, 10, 1.2), 2); by_cor("by_cor_narrow", "A weak relationship with a narrow prior", by_u, by_w, k = 1 / sqrt(27)); by_cor("by_cor_up", "Only positive correlations", by_u, by_w, side = 1); by_cor("by_cor_down", "Only negative correlations, against the data", by_u, by_w, side = -1)
+by_prop("by_prop_half", "34 of 50, compared with one half", 34, 50, p0 = .5); by_prop("by_prop_prior", "Earlier data (12 of 30) as the prior", 34, 50, 13, 19)
+by_prop2("by_prop_two", "Germination with and without smoke", 34, 50, 21, 50); by_prop2("by_prop_jeff", "Infected fish in two ponds, Jeffreys' prior", 9, 120, 4, 87, .5, .5)
+by_my <- c(1.21, .33, .86, -.12, 1.45, .52, .97, .18); by_ms <- c(.31, .22, .4, .28, .45, .19, .35, .26)
+by_meta("by_meta_hn", "Eight studies, half-normal prior of tau", by_my, by_ms); by_meta("by_meta_hc", "The same, half-Cauchy prior of tau and a normal prior of the mean", by_my, by_ms, "hc", .5, 1)
+by_meta("by_meta_uni", "The same, uniform prior of tau", by_my, by_ms, "uni"); by_meta("by_meta_hn1", "The same, wide priors", by_my, by_ms, "hn", 1, 2)
+
 out <- list(generated = format(Sys.time(), "%Y-%m-%d"), R = R.version.string,
             metafor = as.character(packageVersion("metafor")), vegan = as.character(packageVersion("vegan")), cases = cases)
 writeLines(toJSON(out, auto_unbox = TRUE, digits = NA, na = "null", pretty = TRUE), "fieldclass_reference.json")

@@ -65,4 +65,20 @@ t('exact p-values with ties agree with counting every arrangement', () => {
   // without ties nothing changes
   assert.equal($(`statMannWhitney([1,2,3,4],[5,6,7,9],'exact').p`), $(`statMannWhitney([1,2,3,4],[5,6,7,9]).p`));
 });
+t('Bayesian: the sentence follows the Bayes factor, not the difference alone', () => {
+  const o = `{l1:'<b>Fern',l2:'Moss',measure:'height'}`, T = (a, b, x = '') => $(`byFindT(byTwo({a:${a},b:${b},r:.7071${x}}),${o})`);
+  const yes = T('[9,10,11,12,10,9]', '[4,5,4,6,5,5]'); assert.match(yes.h, /^Mean height was higher for &lt;b&gt;Fern \(10\.2\) than for Moss/); assert.match(yes.m, /times more likely with a difference than with no difference: (very|extremely) strong evidence/);
+  assert.match(T('[1,2,3,4,2,3]', '[2,3,3,4,3,2]').h, /^It stays open whether mean height differs/);
+  const same = $(`(()=>{const a=Array.from({length:80},(_,i)=>i%9),b=Array.from({length:80},(_,i)=>(i*2)%9);return byFindT(byTwo({a,b,r:1}),${o})})()`); assert.match(same.h, /was much the same/); assert.match(same.m, /more likely with no difference than with a difference/);
+  assert.match(T('[4,5,4,6,5,5]', '[9,10,11,12,10,9]', ',side:1').h, /speak against a higher mean for/);
+});
+t('Bayesian: words of evidence, huge and tiny numbers', () => {
+  assert.deepEqual([2, 4, 20, 50, 500].map(v => $(`byWord(Math.log(${v}))`)), ['weak', 'moderate', 'strong', 'very strong', 'extremely strong']);
+  assert.equal($(`byBF(2821.86)`), '3.3 × 10<sup>1225</sup>'); assert.equal($(`byBF(-2821.86)`).slice(-16), '<sup>−1226</sup>'); assert.equal($(`byBF(Math.log(9999.99999))`), '10000');
+});
+t('Bayesian proportions and meta-analysis', () => {
+  assert.match($(`byFindP({...byProp({x:0,n:20}),two:null},{what:'mites',l1:''})`).h, /^The proportion with mites is about 3\.2%\.$/);
+  const P = $(`(()=>{const R=byProp2({x1:3,n1:40,x2:30,n2:40});return byFindP(R,{what:'',l1:'A',l2:'B'})})()`); assert.match(P.h, /was higher for B \(74\.\d%\) than for A/);
+  const M = s => $(`byFindM(byMeta({y:${s},se:[.2,.2,.2,.2],tau:'hn',scale:.5}),'risk ratio',true)`); assert.match(M('[.7,.9,.8,.6]').h, /together show an effect: risk ratio 2\.1/); assert.match(M('[.7,-.9,.3,-.2]').h, /is uncertain/); assert.match(M('[.7,-.9,.3,-.2]').m, /above 1|below 1/);
+});
 console.log(`Statistics Lab results: ${n} checks of the sentences, the escaping and the pictures passed.`);

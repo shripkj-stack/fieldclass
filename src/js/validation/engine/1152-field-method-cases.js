@@ -34,4 +34,10 @@ function valHome(id,I){const run=i=>fcRun('home-range',i).raw;if(I.lat){const R=
  const R=run({op:'hrAnimal',P:I.P,h:I.h,mcp:[50,90,95,100],ud:[50,90,95],grid:I.grid,extent:I.extent,timed:true});if(R.error)return {error:R.error};return {hr_mcp:R.mcp.map(m=>m.area),hr_h:R.href,hr_ud:R.ud.map(k=>k.area),hr_V:R.V,hr_grow:(I.first||[]).map(k=>R.grow.find(g=>g[0]===k)[1])}}
 function valSpatial(id,I){if(id.startsWith('c94_sa_')){const R=fcRun('spatial-autocorrelation',{op:'saRun',perm:0,...I}).raw;if(R.error)return {error:R.error};return {sa_I:R.I,sa_E:R.E,sa_V:R.V,sa_z:R.z,sa_p:R.p,sa_bI:R.bands.map(b=>b.I),sa_bp:R.bands.map(b=>b.adj)}}
  const R=fcRun('point-pattern',{op:'ppRun',steps:50,...I,sims:I.sims||[]}).raw;if(R.error)return {error:R.error};return {pp_L:[10,20,30,40,50].map(k=>R.L[k]),pp_R:I.rect?[R.R,R.RD]:[R.R],pp_nn:R.nn,pp_T:R.T,...(I.sims?{pp_p:R.p,pp_pnn:R.pnn}:{})}}
+/* v2.1 — Bayesian analyses (by_) */
+function valBayes(id,I){const run=(m,i)=>fcRun(m,i).raw,q=v=>[v.median,v.lo,v.hi];
+ if(id.startsWith('by_t_')){const R=run('bayes-t-test',{op:I.paired?'byPairs':'byTwo',a:I.a,b:I.b,r:I.r,side:I.side||0});return R.error?{error:R.error}:{by_bf:R.bf,by_q:q(R),...(I.side?{}:{by_up:R.pUp})}}
+ if(id.startsWith('by_cor_')){const R=run('bayes-correlation',{x:I.x,y:I.y,k:I.k,side:I.side||0});return R.error?{error:R.error}:{by_bf:R.bf,by_q:q(R),...(I.side?{}:{by_up:R.pUp})}}
+ if(id.startsWith('by_prop_')){const R=run('bayes-proportion',{op:I.x2===undefined?'byProp':'byProp2',...I});if(R.error)return {error:R.error};return I.x2===undefined?{by_q:q(R),...(I.p0?{by_bf:R.bf10,by_up:R.pAbove}:{})}:{by_q:q(R),by_one:q(R.one),by_two:q(R.two),by_bf:R.bf10,by_up:R.pUp}}
+ const R=run('bayes-meta',{y:I.y,se:I.se,tau:I.tau,scale:I.scale,s0:I.s0??null});return R.error?{error:R.error}:{by_mu:q(R.mu),by_tau:q(R.tau),by_pred:q(R.pred),by_up:R.pUp,by_each:R.each.flatMap(q),...(I.s0?{by_bf:R.bf0}:{}),...(I.tau==='uni'?{}:{by_bft:R.bfTau})}}
 /*fc-engine:end*/

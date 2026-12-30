@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.1 — 2026-12-30
+**How strong is the evidence? Bayesian analyses, beside the ordinary ones.** No earlier result changes, and saved work is the same. 3116 of 3116 values agree with R (2990 in 2.0).
+
+**New**
+- **Bayesian t-test** (two groups or pairs) and **Bayesian correlation**: a button beside the ordinary tests, on the same data. The Bayes factor says how strongly the data speak for an effect, or for no effect. The effect size has an interval that can be read as a probability.
+- **Estimate a proportion** (Statistics Lab): one group or two, such as germination, infection or survival, with or without earlier data.
+- **Bayesian meta-analysis** (Meta-Analysis Studio → 6. Bayesian): useful above all with few studies; with the effect to expect in a new study.
+- Every one of them shows whether the conclusion depends on the prior, writes the methods text, and exports an R script. Data can be loaded from a dataset, and the analyses can be part of a recipe.
+
+**For developers**
+- Four methods (`statistics/engine/1221-bayes.js`), 39 reference cases computed with BayesFactor, bayesmeta and exact integrals in R. Nothing is simulated.
+
 ## 2.0 — 2026-12-30
 **Files go where you want them, and home ranges are safer to read.** Your saved work and the 2990 reference values are unchanged.
 

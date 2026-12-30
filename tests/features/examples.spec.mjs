@@ -60,6 +60,13 @@ test('every example gives its frozen result', async ({ app, browserName }) => {
     await sec.getByRole('button', { name: 'Use example data' }).click(); await page.selectOption('#' + sel, 'exact'); await sec.locator('.slrun button', { hasText: btn }).click(); await page.waitForTimeout(400);
     await snap(`stats > ${key} > exact with ties`); keep(out);
   }
+  // Bayesian analyses with other options, and in the Meta-Analysis Studio (v2.1)
+  for (const [name, code] of [['t-test, one direction', () => { go('stats'); slOpen('two'); exStats('tt1'); document.getElementById('by_two_side').value = '-1'; runBayesT(); }], ['pairs, one direction, wide prior', () => { go('stats'); slOpen('paired'); exStats('pr1'); document.getElementById('by_paired_side').value = '-1'; document.getElementById('by_paired_r').value = '1'; runBayesPaired(); }],
+    ['correlation, one direction', () => { go('stats'); slOpen('corr'); exStats('corrx'); document.getElementById('by_corr_side').value = '1'; document.getElementById('by_corr_r').value = '1'; runBayesCorr(); }], ['a proportion against 50%', () => { go('stats'); slOpen('prop'); exStats('prx1'); for (const k of ['prx2', 'prn2']) document.getElementById(k).value = ''; document.getElementById('prp0').value = '50'; document.getElementById('prPrior').value = 'jeff'; runBayesProp(); }],
+    ['meta-analysis', async () => { state.metaStudies = []; go('meta'); await exMetaLoad(); await new Promise(r => setTimeout(r, 200)); fsShow('bayes'); runBayesMeta(); }], ['meta-analysis, half-Cauchy and normal prior', () => { document.getElementById('byMTau').value = 'hc:0.5'; document.getElementById('byMMu').value = 'norm'; runBayesMeta(); }], ['meta-analysis, uniform prior', () => { document.getElementById('byMTau').value = 'uni'; document.getElementById('byMMu').value = 'flat'; runBayesMeta(); }]]) {
+    out = []; await page.evaluate(`(${code})()`); await page.waitForTimeout(300); await snap('Bayesian > ' + name); keep(out.slice(0, 1));
+  }
+  await page.evaluate(() => { state.metaStudies = []; state.metaAnalysis = null; save(); });
   // the Biology Toolkit (v1.70): each tool, each method on its page
   for (const tab of await page.evaluate(() => BIO_TABS.map(x => x[0]))) {
     const units = await page.evaluate(k => { go('biology'); bioSetTab(k); return [...document.querySelectorAll('.tlunit')].map(u => u.dataset.t); }, tab);

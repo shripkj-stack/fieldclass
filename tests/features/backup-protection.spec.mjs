@@ -7,6 +7,7 @@ const PW = 'correct horse battery';
 async function protect(page, pw = PW, hint = 'xkcd comic') {
   await page.evaluate(() => go('settings'));
   await page.getByRole('button', { name: 'Protect backups with a password…' }).click();
+  await expect(page.locator('#fcP1')).toBeFocused(); /* the window puts the cursor there 30 ms after it opens */
   await page.fill('#fcP1', pw); await page.fill('#fcP2', pw); await page.fill('#fcPh', hint);
   await page.click('#tModal [data-ok]');
   await expect(page.locator('#tModalErr'), 'cannot turn on without confirming the password is written down').toContainText(/written/i);
