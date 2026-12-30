@@ -54,7 +54,7 @@ test('PDF pages, Word and text become slides; slides go into an open presentatio
   expect(await last(page, d => d.slides.slice(1).map(s => [s.title, s.text]))).toEqual([['Rocks', 'Igneous\nSedimentary'], ['Soil', 'Sand\nClay']]);
   // slides of another presentation
   await page.evaluate(() => t154Reuse()); await page.waitForSelector('.t154pick'); await page.locator('.t154pick input').nth(2).check(); await ok(page);
-  expect(await last(page, d => d.slides.length)).toBe(4);
+  await expect.poll(() => last(page, d => d.slides.length)).toBe(4); // the slide is added just after the window has closed
 });
 
 test('files that cannot be read are explained', async ({ app }) => {

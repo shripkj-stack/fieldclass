@@ -34,7 +34,7 @@ test('every control of every page has a name; no control is for the mouse only',
 test('a problem report holds no research data', async ({ app }) => {
   const { page } = app; await page.evaluate(() => { state.datasets.push({ id: 1, name: 'Secret mangrove', columns: ['toxin'], rows: [['3']], schema: {} }); state.projects.push({ id: 1, title: 'Hidden project' }); save(); const e = new Error('The column “toxin” of "Secret mangrove" in C:\\Users\\Rana Das\\thesis.xlsx has 9876543210 for rana@uni.edu'); e.stack = "TypeError: x\n    at runTtest (file:///D:/Rana%20Das/private/fieldclass.html:10:20)\n    at go (file:///home/rana/x.html:1:2)"; FC_ERRORS.push({ at: '2026-12-27', page: 'data', msg: e.message, stack: e.stack }); go('opinion'); });
   await page.getByRole('button', { name: 'Report a problem…' }).click(); await page.locator('#prWhat').fill('I clicked Calculate.'); const t = await page.locator('#prText').inputValue();
-  for (const x of ['toxin', 'Secret', 'mangrove', 'Hidden', 'Rana', 'rana', 'thesis', 'uni.edu', '9876543210', 'private']) expect(t, x).not.toContain(x); for (const x of ['I clicked Calculate.', 'datasets: 1', 'at runTtest ([page]:10:20)', 'Version: 1.', '[path]']) expect(t).toContain(x);
+  for (const x of ['toxin', 'Secret', 'mangrove', 'Hidden', 'Rana', 'rana', 'thesis', 'uni.edu', '9876543210', 'private']) expect(t, x).not.toContain(x); for (const x of ['I clicked Calculate.', 'datasets: 1', 'at runTtest ([page]:10:20)', 'Version: ' + await page.evaluate(() => APP_VERSION), '[path]']) expect(t).toContain(x);
   const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save as a file' }).click()]); expect(d.suggestedFilename()).toMatch(/^fieldclass_problem_report_.*\.txt$/);
 });
 
