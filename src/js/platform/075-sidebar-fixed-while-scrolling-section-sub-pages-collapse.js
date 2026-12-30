@@ -1,7 +1,7 @@
 
 /* v2.0: a second click on the open section closes its list; opening another page brings it back */
 let sbShut='';
-function sbFold(p){const box=document.querySelector(`.sidebar .navsub[data-parent="${p}"]`);if(!box||current!==p||[...content.querySelectorAll('.slback')].some(x=>x.offsetParent))return false;sbShut=sbShut===p?'':p;sbSync();return true}
+function sbFold(p){const box=document.querySelector(`.sidebar .navsub[data-parent="${p}"]`);if(!box||current!==p||[...content.querySelectorAll('.slback')].some(x=>x.offsetParent))return false;sbShut=sbShut===p?'':p;sbSync();FK.key=0;/* with the keyboard the focus stays on the button */return true}
 function sbCollapsed(){try{return localStorage.getItem(SB_KEY)==='collapsed'}catch(e){return false}}
 function sbApply(){const c=sbCollapsed();document.documentElement.classList.toggle('sb-collapsed',c);const b=document.getElementById('sbToggle');if(b){const t=c?'Expand the menu':'Collapse the menu to icons';b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-expanded',String(!c));b.textContent=c?'»':'«'}}
 function sbToggle(){try{localStorage.setItem(SB_KEY,sbCollapsed()?'open':'collapsed')}catch(e){}sbApply()}

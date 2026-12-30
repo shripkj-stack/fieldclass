@@ -15,7 +15,7 @@ test('menu: a second click closes the list, a third opens it, another page start
   // from a page of the section the first click goes to the section, the second closes
   await nav(page, 'stats').click(); expect(await page.evaluate(() => current)).toBe('stats'); await expect(box(page, 'stats')).toBeVisible(); await nav(page, 'stats').click(); await expect(box(page, 'stats')).toBeHidden();
   // with the keyboard
-  await nav(page, 'stats').focus(); await page.keyboard.press('Enter'); await expect(box(page, 'stats')).toBeVisible(); await expect(nav(page, 'stats')).toBeFocused();
+  await nav(page, 'stats').focus(); for (const open of [true, false, true]) { await page.keyboard.press('Enter'); await expect(box(page, 'stats')).toBeVisible({ visible: open }); await page.waitForTimeout(150); /* another page would now have moved the focus to its heading */ await expect(nav(page, 'stats')).toBeFocused(); }
 });
 
 test('menu: from a tool, the click goes back to the overview and leaves the list open', async ({ app }) => {
