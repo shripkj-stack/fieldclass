@@ -47,6 +47,6 @@ test('an unexpected error shows a note with details, not a broken page', async (
   await expect(t).toContainText('Something went wrong');
   await t.getByRole('button', { name: 'Details' }).click();
   // Safari's engine hides an error's message from a page opened as a file ("Script error."); the note still appears
-  await expect(page.locator('#prText')).toHaveValue(browserName === 'webkit' ? /Version: 1\.\d+/ : /is not allowed in a button/);
+  await expect(page.locator('#prText')).toHaveValue(browserName === 'webkit' ? /Version: \d+\.\d+/ : /is not allowed in a button/);
   errors.splice(0, errors.length, ...errors.filter(e => !e.includes('testFailureXYZ')));
 });
