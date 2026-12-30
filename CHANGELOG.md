@@ -1,11 +1,17 @@
 # Changelog
 
-## 2.2.1 — not released yet
-**Settings & Backup in order.** Only the arrangement of the page changed: every setting works as before, and saved work and results are the same.
+## 2.2.1 — 2026-12-31
+**Settings & Backup in order, with the place of your backups.** Every setting works as before; saved work, backups and results are the same.
+
+**New**
+- **Backup location** shows where automatic backups go, for the first and the second folder, and where a downloaded backup goes. The browser tells FieldClass only the names of folders; you can add the full path once (**Add full path…**), and copy it from there later. It stays in this browser.
 
 **Better**
 - The page has six named sections: Back up and restore, Folders and files, Get something back, Profile and appearance, Practice and updates, Storage and removal. The links to them stay in place while you scroll, and the section that you are reading is marked.
 - Backup and restore come first. “Reset workspace” and “Erase everything” come last, away from the backup buttons.
+
+**For developers**
+- The details for Zenodo named version 2.1 in release 2.2; a check now compares the version in all files.
 
 ## 2.2 — 2026-12-31
 **Backups no longer interrupt your work.** No result changes: the reference values are the same as in 2.1. The backup files have the same format, and versions 2.1 and 2.2 open each other’s files.

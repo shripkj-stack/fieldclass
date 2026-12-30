@@ -16,7 +16,7 @@ function setArrange(){const top=content.querySelector(':scope > .welcome');if(!t
  const rest=secs[4].querySelector('.setcols>div');cards.forEach(c=>{if(!used.has(c)&&!c.parentElement.closest('.card'))rest.append(c)});
  content.querySelectorAll(':scope > .grid').forEach(g=>{if(!g.children.length)g.remove()});
  const n=document.createElement('nav');n.className='setnav';n.setAttribute('aria-label','Sections of this page');n.innerHTML=SET_PARTS.map(([id,t])=>`<button type="button" class="secondary small" data-onclick="setJump('${id}')">${esc(t)}</button>`).join('');
- top.after(n);content.append(...secs);setMark()}
+ top.after(n);content.append(...secs);setMark();fpFill()}
 /* the link of the section that is being read is marked, and kept in sight on a narrow screen */
 function setMark(){const n=content.querySelector(':scope > .setnav');if(!n)return;const line=n.getBoundingClientRect().bottom+40,S=[...content.querySelectorAll(':scope > .setsec')];let i=0;S.forEach((s,k)=>{if(s.getBoundingClientRect().top<=line)i=k});
  [...n.children].forEach((b,k)=>{const on=k===i;if(b.classList.contains('active')===on)return;b.classList.toggle('active',on);if(on){b.setAttribute('aria-current','true');n.scrollLeft=b.offsetLeft-n.offsetLeft-12}else b.removeAttribute('aria-current')})}

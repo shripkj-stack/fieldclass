@@ -149,6 +149,8 @@ The folder holds ordinary files that anyone with the drive can read. Backup prot
 
 **Is a backup good?** From version 1.89 FieldClass reads every automatic backup back after writing it, and deletes older ones only when the new one is correct. To test any backup file yourself, choose it under **Settings & Backup → Check a backup file**: you see what is in it, and nothing is changed.
 
+**Where are my backups? (from version 2.2.1)** **Backup location** in Settings & Backup shows the folder, for example *FieldClass › Backups*. A browser never tells a page the drive or the full path. Click **Add full path…** and paste it once, as copied from the address bar of File Explorer: from then on the whole path is shown, with **Copy path** beside it. The path is only a note for you. It stays in this browser, is not part of a backup, and is no longer shown when you choose another folder.
+
 **Backups are made in the background (from version 2.2).** You can go on working while a backup or a copy of your work is being made, also with a large workspace and many attached files. A change that you make meanwhile goes into the next backup. The backup files are the same as before: versions 2.1 and 2.2 open each other’s files.
 
 ### 💾 Where should files be saved? (from version 2.0)
