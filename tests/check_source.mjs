@@ -114,6 +114,9 @@ for (const f of ['README.md', 'SECURITY.md', 'CONTRIBUTING.md', 'CODE_OF_CONDUCT
 { const BAD = /\.(exe|dll|so|dylib|a|o|lib|jar|war|class|pyc|pyd|wasm|node|msi|dmg|apk|deb|rpm|bin)$/i, SKIP = new Set(['node_modules', '.git', 'test-results', 'playwright-report', '__pycache__']);
   const go = d => { for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) { if (SKIP.has(e.name)) continue; const p = d ? d + '/' + e.name : e.name; if (e.isDirectory()) go(p); else if (BAD.test(e.name)) problems.push(`${p}: compiled files do not belong in the repository`); } }; go(''); }
 
+// 8. The version is the same everywhere it is written (v2.2.1): 2.2 was published with the Zenodo details of 2.1.
+{ const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), v = (/APP_VERSION='([^']+)'/.exec(rd('src/js/platform/engine/000-start.js')) || [])[1];
+  for (const [f, rx] of [['.zenodo.json', /"version": "([^"]+)"/], ['CITATION.cff', /^version: "([^"]+)"/m], ['README.md', /badge\/version-([\d.]+)-/], ['README.md', /\(version ([\d.]+)\) \[Software\]/], ['docs/USER_GUIDE.md', /User guide \(version ([\d.]+)\)/], ['CHANGELOG.md', /^## ([\d.]+) /m]]) { const m = rx.exec(rd(f)); if (!m || m[1] !== v) problems.push(`${f}: version ${m ? m[1] : 'not found'}, but the app is ${v}`); } }
 if (problems.length) { problems.forEach(p => console.log(p)); console.log(`\n${problems.length} problem(s). Fold a second definition into a step (fcStep); move engine code that needs the page into the file beside engine/, or pass what it needs as arguments.`); process.exit(1); }
 console.log(`Every function is defined once (${Object.keys(defs).length} functions).`);
 console.log(`Colours typed into style attributes: ${typed} (limit ${MAX_TYPED_COLOURS}).`);
