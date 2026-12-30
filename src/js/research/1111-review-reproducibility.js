@@ -249,7 +249,7 @@ async function rvPackageFiles(){const F=[],add=(n,t)=>F.push([n,t]),day=new Date
  add('README.md',rvReadme(software,PR.n,man.length));add('MANIFEST-SHA256.txt',rvManifest(man));
  {const rm=F.find(f=>f[0]==='README.md')[1],mt=F.find(f=>f[0]==='MANIFEST-SHA256.txt')[1];add('ro-crate-metadata.json',ioReviewCrate([...man,['README.md',enc.encode(rm).length,await rvSha256(rm)],['MANIFEST-SHA256.txt',enc.encode(mt).length,await rvSha256(mt)]]))}
  return F}
-async function rvPackage(){try{const F=await rvPackageFiles(),day=new Date().toISOString().slice(0,10),zip=fxZip(F);download(zip,`review_reproducibility_package_${day}.zip`,'application/zip');rvLog('workspace','exported','Reproducibility package',{files:F.length});save();fcToast(`Reproducibility package: ${F.length} files`)}
+async function rvPackage(){try{const F=await rvPackageFiles(),day=new Date().toISOString().slice(0,10),zip=fxZip(F);if(!await download(zip,`review_reproducibility_package_${day}.zip`,'application/zip'))return;rvLog('workspace','exported','Reproducibility package',{files:F.length});save();fcToast(`Reproducibility package: ${F.length} files`)}
  catch(e){(window.fcErr||console.error)(e);appAlert('The package could not be made: '+e.message)}}
 function rvRobvisScript(){const tools=Object.keys(RV_ROB).filter(t=>rvList('robAssessments').some(a=>a.tool===t)),map={rob2:'ROB2',robins:'ROBINS-I',syrcle:'Generic',cee:'Generic'};
  // robvis colours judgements by name: the CEE tool's "Medium" is drawn as "Some concerns". The generic template is

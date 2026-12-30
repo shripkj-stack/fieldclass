@@ -17,7 +17,6 @@ function openDataset(id){currentDataset=id;go('data')}
 
 function filterRows(q){let rows=document.querySelectorAll('#tablewrap tbody tr');rows.forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q.toLowerCase())?'':'none')}
 function exportDataset(id){let d=state.datasets.find(x=>x.id===id);if(!d)return;let csv=[d.columns,...d.rows].map(row=>row.map(csvCell).join(',')).join('\r\n');download(csv,(d.name.replace(/[^a-z0-9-_]/gi,'_')||'dataset')+'.csv','text/csv;charset=utf-8')}
-function download(data,name,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 
 function downloadCSV(name,rows){download('\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),name,'text/csv;charset=utf-8')}
 

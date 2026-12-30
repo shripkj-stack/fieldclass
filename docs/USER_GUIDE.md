@@ -147,6 +147,18 @@ The folder holds ordinary files that anyone with the drive can read. Backup prot
 
 **Is a backup good?** From version 1.89 FieldClass reads every automatic backup back after writing it, and deletes older ones only when the new one is correct. To test any backup file yourself, choose it under **Settings & Backup → Check a backup file**: you see what is in it, and nothing is changed.
 
+### 💾 Where should files be saved? (from version 2.0)
+
+Tables, figures, reports, question papers and backups that you download can go to three places. Choose under **Settings & Backup → Where should files be saved?**
+
+- **Downloads folder:** the browser saves them, as before.
+- **Ask me each time:** the window “Save as” opens, and you choose the folder and the name.
+- **My FieldClass folder:** they go to *Saved files*, in a folder for each part of FieldClass, for example *Saved files / Biology*. A file with the same name is not written over; the new one gets a number.
+
+The last two need Chrome or Edge on a computer, and the choice is for this computer only. If the chosen way is not possible, for example when the USB drive is not connected or a long calculation has just ended, the file goes to Downloads and a message tells you. When you cancel “Save as” for a backup, FieldClass does not count it as a backup.
+
+**Protect the folder:** anyone who has the folder or the drive can read the copy of your work and the backups in it, unless you set a password under **Backup protection**. Nobody can open them if you forget the password. Tables, figures and documents are never encrypted, so that other programs can open them.
+
 ### Deleted something by mistake?
 
 Deleted datasets, rows, projects, literature records, questions, courses, quizzes, effect sizes and other items go to **Recently deleted** (Settings & Backup) for 30 days. Click **Undo** in the message that appears, or **Restore** in the list; the item goes back where it was. Larger items (a dataset, project, course, quiz or manuscript) ask before deleting. Recently deleted is included in backups. 
