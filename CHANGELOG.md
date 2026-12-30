@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.1 — not released yet
+## 2.1 — 2026-12-30
 **How strong is the evidence? Bayesian analyses, beside the ordinary ones.** No earlier result changes, and saved work is the same. 3116 of 3116 values agree with R (2990 in 2.0).
 
 **New**
