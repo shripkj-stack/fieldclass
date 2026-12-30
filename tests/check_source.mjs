@@ -69,7 +69,7 @@ for (const f of files) { const src = fs.readFileSync(path.join(ROOT, f), 'utf8')
 if (typed > MAX_TYPED_COLOURS) problems.push(`${typed} colours are typed into style="…" attributes (at most ${MAX_TYPED_COLOURS}): use var(--…) tokens from src/css/main.css`);
 // ---- rule 4: vendor records ----
 const vendor = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/vendor.json'), 'utf8'));
-for (const f of fs.readdirSync(path.join(ROOT, 'src/vendor')).filter(f => f !== 'README.md')) {
+for (const f of fs.readdirSync(path.join(ROOT, 'src/vendor')).filter(f => /\.b64$/.test(f))) {
   const rec = vendor.find(v => v.file === 'src/vendor/' + f), buf = fs.readFileSync(path.join(ROOT, 'src/vendor', f));
   if (!rec) problems.push(`src/vendor/${f} has no record in tools/vendor.json`);
   else if (crypto.createHash('sha256').update(buf).digest('hex') !== rec.sha256) problems.push(`src/vendor/${f} changed: update its version, bytes and sha256 in tools/vendor.json`);
@@ -106,6 +106,13 @@ if (inline > MAX_INLINE_STYLES) problems.push(`${inline} style="…" attributes 
 // 7. The guide in the app has every section of docs/USER_GUIDE.md (v1.79).
 { const plain = t => t.replace(/<[^>]+>|&\w+;/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), app = files.filter(f => /\/(049|085)-/.test(f)).map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n');
   const have = new Set([...app.matchAll(/<h[34][^>]*>(.*?)<\/h[34]>/g)].map(m => plain(m[1]))); for (const m of fs.readFileSync(path.join(ROOT, 'docs/USER_GUIDE.md'), 'utf8').matchAll(/^#{3,4} (.*)$/gm)) if (!have.has(plain(m[1]))) problems.push(`the guide in the app has no section “${m[1].trim()}” (docs/USER_GUIDE.md has)`); }
+
+// 8. Every address that the project gives to people is https, never http (OSPS-BR-03.01).
+for (const f of ['README.md', 'SECURITY.md', 'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'THIRD_PARTY_NOTICES.md', 'CITATION.cff', '.zenodo.json', 'docs/USER_GUIDE.md', 'docs/DEVELOPING.md', 'src/vendor/README.md', 'validation/README.md', ...fs.readdirSync(path.join(ROOT, '.github/ISSUE_TEMPLATE')).map(f => '.github/ISSUE_TEMPLATE/' + f)])
+  for (const m of fs.readFileSync(path.join(ROOT, f), 'utf8').matchAll(/http:\/\/(?!localhost|127\.0\.0\.1)[^\s)"'>`]+/g)) problems.push(`${f}: ${m[0]} must be https`);
+// 9. Nothing compiled in the repository: programs, libraries, archives of code (OSPS-QA-05).
+{ const BAD = /\.(exe|dll|so|dylib|a|o|lib|jar|war|class|pyc|pyd|wasm|node|msi|dmg|apk|deb|rpm|bin)$/i, SKIP = new Set(['node_modules', '.git', 'test-results', 'playwright-report', '__pycache__']);
+  const go = d => { for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) { if (SKIP.has(e.name)) continue; const p = d ? d + '/' + e.name : e.name; if (e.isDirectory()) go(p); else if (BAD.test(e.name)) problems.push(`${p}: compiled files do not belong in the repository`); } }; go(''); }
 
 if (problems.length) { problems.forEach(p => console.log(p)); console.log(`\n${problems.length} problem(s). Fold a second definition into a step (fcStep); move engine code that needs the page into the file beside engine/, or pass what it needs as arguments.`); process.exit(1); }
 console.log(`Every function is defined once (${Object.keys(defs).length} functions).`);

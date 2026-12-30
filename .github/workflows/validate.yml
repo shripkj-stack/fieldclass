@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 20
+      - name: The embedded libraries are the ones published on npm, byte for byte
+        run: node tools/vendor_check.mjs
       - name: Install test tools and Chromium
         working-directory: tests
         run: |
@@ -31,7 +33,7 @@ jobs:
       - name: "Exports read by other software and checked against the official schemas"
         run: |
           sudo apt-get install -y -qq pandoc
-          python3 -m pip install -q --break-system-packages frictionless==5.21.0 python-dwca-reader==0.17.1 rocrate==0.17.0 jsonschema==4.26.0 lxml==6.2.1
+          python3 -m pip install -q --break-system-packages --require-hashes -r tests/requirements.txt
           node tests/interop.mjs --write /tmp/io
           sh tests/interop_schemas.sh /tmp/xsd
           python3 tests/interop_external.py /tmp/io /tmp/xsd

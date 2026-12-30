@@ -18,4 +18,6 @@ Also embedded, in `src/js/teaching/043-v1-21-bengali-bilingual-papers.js`: the *
 
 Downloaded only when you ask, never embedded: the **Tesseract.js** OCR engine and its language data (Document Studio → Read scanned pages), and newer versions of the libraries above (Settings → Component updates), both from the public npm registry with integrity checks.
 
-**Updating a library:** replace its file here, update its record in `tools/vendor.json` (version, `bytes`, `sha256`), run `python tools/build.py` and the tests, and note the change in `CHANGELOG.md`. Settings → Component updates can also fetch, self-test and save newer versions on a user's own computer.
+**Are they the real ones?** `node tools/vendor_check.mjs` downloads the packages named in `package.json` (fixed versions, checked with the SHA-512 values of the lock file) and compares every file here with the published one, byte for byte. It runs on every change.
+
+**Updating a library:** change its version in `package.json` here and run `npm install --package-lock-only --ignore-scripts`, replace its file, update its record in `tools/vendor.json` (version, `bytes`, `sha256`), run `python tools/build.py` and the tests, and note the change in `CHANGELOG.md`. Settings → Component updates can also fetch, self-test and save newer versions on a user's own computer.

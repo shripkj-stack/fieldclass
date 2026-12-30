@@ -32,7 +32,7 @@ def build():
     if missing: sys.exit('Missing source files:\n  ' + '\n  '.join(missing))
     listed = set(paths)
     unlisted = [os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, '/') for d, _, fs in os.walk(os.path.join(ROOT, 'src')) for f in fs]
-    unlisted = [p for p in unlisted if p not in listed and not p.endswith('README.md') and p not in (EMB_JSON, EMB_R)]  # READMEs explain folders; they are not built
+    unlisted = [p for p in unlisted if p not in listed and not p.endswith('README.md') and p not in (EMB_JSON, EMB_R, 'src/vendor/package.json', 'src/vendor/package-lock.json')]  # READMEs explain folders, the two lists name the packages of src/vendor/; they are not built
     if unlisted: sys.exit('Files in src/ that are not in tools/manifest.txt:\n  ' + '\n  '.join(sorted(unlisted)))
     out = []
     for p in paths:

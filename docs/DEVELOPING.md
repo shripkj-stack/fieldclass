@@ -389,7 +389,13 @@ exported files and charts, which need fixed colours).
 ## Third-party code
 
 The libraries embedded in `src/vendor/` are listed with version, licence and SHA-256 in `tools/vendor.json`
-(`src/vendor/README.md`); `npm run checks` fails if one changes without its record.
+(`src/vendor/README.md`); `npm run checks` fails if one changes without its record. `src/vendor/package.json` and its lock file name the npm packages
+they come from. `node tools/vendor_check.mjs` downloads these and compares every packed file, and the Bengali font, with the published one, byte for byte; it runs
+on every change. So nobody has to trust the packed files: what is inside can be read in the packages.
+
+**What the repository holds.** This is the only repository of FieldClass; its wiki and its web page are made from it. It holds no compiled program. `fieldclass.html`
+is generated, but it is text and is kept here on purpose: the archive of each release on Zenodo is a copy of the repository, and has to hold an app that still opens
+in many years. `python tools/build.py --check` proves on every change that it is exactly what `src/` gives.
 
 ### Start-up
 

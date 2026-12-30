@@ -12,7 +12,13 @@ Open an [issue](https://github.com/shripkj-stack/fieldclass/issues/new/choose) a
 
 Please say which version you use (bottom of the sidebar) and which browser. Do not attach data you are not allowed to share; a small made-up example that shows the problem is enough.
 
+**What happens then.** You get an answer in the issue. Wrong results and lost work come first, then everything else that stops people from working. When a fault is repaired, the issue names the version, and the [change log](CHANGELOG.md) describes it. FieldClass is maintained by one person beside teaching, so please allow some time.
+
 A weakness that could harm users is reported **privately**: see the [security policy](SECURITY.md).
+
+## Questions and proposals
+
+Questions about using FieldClass, and proposals for changes, are discussed in public in the [issues](https://github.com/shripkj-stack/fieldclass/issues): open one, or join one that is there. For a larger change please do so before you write code.
 
 ## Changing the code
 
@@ -49,5 +55,7 @@ npm test
 The first command checks that `fieldclass.html` is exactly what `src/` builds; `npm test` runs the full validation suite (all reference values computed with R) and opens every page in a headless browser. The same check runs automatically on every push and pull request (GitHub Actions).
 
 ## Ground rules
+
+Never put a password, a key, or real data of students or studies into an issue or a pull request. GitHub looks for keys and stops them, but it does not recognise everything.
 
 Please be kind and constructive; see the [Code of Conduct](CODE_OF_CONDUCT.md). By contributing you agree that your contribution is released under the project's [MIT licence](LICENSE).

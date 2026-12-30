@@ -2,3 +2,17 @@ tests/node_modules/
 tests/test-results/
 tests/playwright-report/
 __pycache__/
+# never in the repository: keys, passwords, and work of users (backups, workspaces)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+.npmrc
+fieldclass_backup*.json
+fieldclass_autobackup*.json
+fieldclass_attachments*.json

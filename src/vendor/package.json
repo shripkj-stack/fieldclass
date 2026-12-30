@@ -1,0 +1,12 @@
+{
+  "name": "fieldclass-embedded-libraries",
+  "private": true,
+  "description": "The libraries inside fieldclass.html, with fixed versions. Nothing is installed from here into the app: tools/vendor_check.mjs downloads these packages and checks that the packed files in this folder are the published ones, byte for byte.",
+  "license": "MIT",
+  "dependencies": {
+    "@e965/xlsx": "0.20.3",
+    "@fontsource/noto-serif-bengali": "5.3.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438"
+  }
+}

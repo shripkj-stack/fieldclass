@@ -4,6 +4,10 @@
 
 Only the [latest release](https://github.com/shripkj-stack/fieldclass/releases/latest) gets repairs. FieldClass is under continuous development, so please update before you report: **Update & install** in the menu.
 
+## Security contact
+
+Pathik Kr Jana ([@shripkj-stack](https://github.com/shripkj-stack)), who maintains FieldClass. Please write through the private form below, which reaches him directly.
+
 ## Reporting a weakness
 
 **Please do not open a public issue for a weakness that could harm users.** Report it privately:
