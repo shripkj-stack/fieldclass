@@ -3,7 +3,13 @@
    that copy through the ordinary restore (preview, safety copy, Undo). Nothing is taken over without a click, and no computer ever writes
    or deletes a file of another one.
    FCW.st: 'ok' | 'wait' (changes not copied yet) | 'busy' | 'err' */
-const FCW={me:null,st:'wait',busy:false,again:false,t:null,ms:0,err:'',at:0};
+const FCW={me:null,st:'wait',busy:false,again:false,t:null,ms:0,err:'',at:0,since:0,limit:0};
+/* v2.0: a drive may stop answering, and the browser then waits without an end. Nothing is broken off (an older copy could then replace a newer one), but the user is told.
+   The time allowed: one minute, and one second for each megabyte */
+const FC_SLOW='The drive may be slow, or it no longer answers. Your work is safe in this browser. If nothing changes, close FieldClass, check the drive, and open FieldClass again.';
+function fcWatch(p,ms,say){const t=setTimeout(say,ms);return p.finally(()=>clearTimeout(t))}
+function fcwStuck(){return FCW.busy&&FCW.since>0&&Date.now()-FCW.since>FCW.limit}
+function fcwTime(text){FCW.limit+=text.length/1000;return text}
 /* the mark and the name of this computer (this browser); kept outside the workspace, so a restore does not carry it to another one */
 async function fcwMe(){if(FCW.me)return FCW.me;let m=null;try{m=await idbGet('fcDevice')}catch(e){}if(!m||!m.tag){const os=/Windows/.test(navigator.userAgent)?'Windows':/Mac/.test(navigator.userAgent)?'Mac':/CrOS/.test(navigator.userAgent)?'Chromebook':/Linux/.test(navigator.userAgent)?'Linux':'';m={tag:fcwTag(crypto.getRandomValues(new Uint8Array(5))),name:`${os?os+' ':''}computer`};try{await idbPut('fcDevice',m)}catch(e){}}return FCW.me=FCW.me||m}
 /* write a file and read it back: the same text, readable as a backup, and with protection on it opens with the key */
@@ -15,30 +21,30 @@ function fcwChanged(){if(!fcwOn())return;if(!FCW.busy&&FCW.st==='ok'){FCW.st='wa
 function fcwPlan(){if(FCW.t||FCD.st!=='on')return;FCW.t=setTimeout(()=>{FCW.t=null;fcwWrite()},Math.max(window.FCW_WAIT||12000,FCW.ms*20))}
 /* the work without the time of saving: the same text means that nothing changed */
 async function fcwSig(){const {_savedAt,appVersion,...s}=state;return rvSha256(JSON.stringify(s))}
-async function fcwWrite(){if(!fcwOn()||FCD.st!=='on'||!storageReady||window.__fcErasing)return false;if(FCW.busy){FCW.again=true;return false}const me=await fcwMe();if(FCW.busy){FCW.again=true;return false}FCW.busy=true;FCW.again=false;const t0=performance.now();let ok=false;
+async function fcwWrite(){if(!fcwOn()||FCD.st!=='on'||!storageReady||window.__fcErasing)return false;if(FCW.busy){FCW.again=true;return false}const me=await fcwMe();if(FCW.busy){FCW.again=true;return false}FCW.busy=true;FCW.again=false;FCW.since=Date.now();FCW.limit=window.FCW_LIMIT||60000;const t0=performance.now();let ok=false;
  try{const n=fcUserItems(),sig=me.tag+(fcProtOn()?'p':'')+await fcwSig(),name=fcwFile('work',me.name,me.tag),d=await fcdDir(FCW_DIR),had=(await fcdNames(d)).includes(name);
   if(had&&sig===abCfg.wsSig){FCW.st='ok';FCW.err='';ok=true}
   /* an empty workspace makes no copy */
   else if(!had&&!n){FCW.st='ok';FCW.err='';abCfg.wsAt=null;ok=true}
   else{FCW.st='busy';fcwChip();
    if(had&&fcwShrinks(+abCfg.wsItems||0,n)){const old=await fcdRead(d,name),N=await fcdNames(d);let b=ioStamp(),k=fcwFile('work',me.name,me.tag,b);for(let i=2;N.includes(k);i++)k=fcwFile('work',me.name,me.tag,`${b} ${i}`);await fcdWrite(d,k,old)}
-   await fcwPut(d,name,await fcBackupText({workCopy:true,computer:me}));
-   const refs=[...t152FileRefs()].sort(),fs=me.tag+(fcProtOn()?'p':'')+refs.join(','),fn=fcwFile('files',me.name,me.tag);if(refs.length&&(fs!==abCfg.wsFiles||!(await fcdNames(d)).includes(fn))){await fcwPut(d,fn,JSON.stringify({app:'FieldClass',version:APP_VERSION,exported:new Date().toISOString(),fieldclassAttachments:true,files:await t152FilesExport()}));abCfg.wsFiles=fs}
+   await fcwPut(d,name,fcwTime(await fcBackupText({workCopy:true,computer:me})));
+   const refs=[...t152FileRefs()].sort(),fs=me.tag+(fcProtOn()?'p':'')+refs.join(','),fn=fcwFile('files',me.name,me.tag);if(refs.length&&(fs!==abCfg.wsFiles||!(await fcdNames(d)).includes(fn))){await fcwPut(d,fn,fcwTime(JSON.stringify({app:'FieldClass',version:APP_VERSION,exported:new Date().toISOString(),fieldclassAttachments:true,files:await t152FilesExport()})));abCfg.wsFiles=fs}
    abCfg.wsSig=sig;abCfg.wsItems=n;abCfg.wsAt=new Date().toISOString();await abSaveCfg();FCW.st='ok';FCW.err='';ok=true}}
  catch(e){FCW.st='err';FCW.err=e&&e.message||String(e);if(e&&/^(NotFoundError|InvalidStateError|NotReadableError)$/.test(e.name))FCD.st='missing';else if(e&&e.name==='NotAllowedError')FCD.st='ask';console.warn('copy of the work',e)}
  finally{FCW.busy=false;FCW.ms=performance.now()-t0;fcwChip();fcwCardLine();if(FCW.again&&ok){FCW.st='wait';fcwChip();fcwPlan()}}return ok}
 /* the folder is ready (again) */
 function fcwStart(){if(!fcwOn()||FCD.st!=='on')return;fcwChip();setTimeout(async()=>{await fcwWrite();await fcwLook(false)},400)}
 /* a drive that was unplugged comes back by itself; a failed copy is tried again */
-setInterval(async()=>{if(!fcwOn()||FCW.busy)return;if(FCD.st==='missing'){FCD.st=await fcdPerm(false);if(FCD.st==='on')fcwStart()}else if(FCD.st==='on'&&FCW.st==='err')await fcwWrite()},20000);
+setInterval(async()=>{if(!fcwOn())return;if(FCW.busy){if(fcwStuck())fcwChip();return}if(FCD.st==='missing'){FCD.st=await fcdPerm(false);if(FCD.st==='on')fcwStart()}else if(FCD.st==='on'&&FCW.st==='err')await fcwWrite()},20000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&fcwOn()&&FCW.st==='wait'&&FCD.st==='on'){clearTimeout(FCW.t);FCW.t=null;fcwWrite()}});
 
 /* ---------- the sign in the top bar ---------- */
 function fcwClock(t){return t?new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):''}
-function fcwState(){if(FCD.st==='missing')return ['red','Folder not found','The FieldClass folder cannot be opened. Is the drive connected? Your work is safe in this browser.'];if(FCD.st==='ask')return ['amber','Allow folder','The browser needs your permission for the FieldClass folder again. Until then no copy is written.'];if(FCW.st==='err')return ['red','Not copied','The copy could not be written: '+FCW.err];if(FCW.st==='busy')return ['amber','Copying…','A copy of your work is being written to the FieldClass folder. Do not unplug the drive now.'];if(FCW.st==='wait')return ['amber','Not copied yet','The latest changes are copied to the FieldClass folder in a few seconds.'];return ['green',abCfg.wsAt?'Copied '+(Date.now()-Date.parse(abCfg.wsAt)<864e5?fcwClock(abCfg.wsAt):fcAgo(abCfg.wsAt)):'Folder ready','A copy of all your work is in the FieldClass folder.']}
+function fcwState(){if(FCD.st==='missing')return ['red','Folder not found','The FieldClass folder cannot be opened. Is the drive connected? Your work is safe in this browser.'];if(FCD.st==='ask')return ['amber','Allow folder','The browser needs your permission for the FieldClass folder again. Until then no copy is written.'];if(fcwStuck())return ['red','Drive is slow','The copy is not finished yet. '+FC_SLOW];if(FCW.st==='err')return ['red','Not copied','The copy could not be written: '+FCW.err];if(FCW.st==='busy')return ['amber','Copying…','A copy of your work is being written to the FieldClass folder. Do not unplug the drive now.'];if(FCW.st==='wait')return ['amber','Not copied yet','The latest changes are copied to the FieldClass folder in a few seconds.'];return ['green',abCfg.wsAt?'Copied '+(Date.now()-Date.parse(abCfg.wsAt)<864e5?fcwClock(abCfg.wsAt):fcAgo(abCfg.wsAt)):'Folder ready','A copy of all your work is in the FieldClass folder.']}
 function fcwChip(){let b=document.getElementById('fcwBtn');if(!fcwOn()||FCD.st==='no'||FCD.st==='off'){if(b)b.remove();return}if(!b){const c=document.getElementById('clockBtn');if(!c)return;b=document.createElement('button');b.id='fcwBtn';b.type='button';b.className='fcbkstat';b.onclick=fcwMenu;c.before(b)}const [lv,s,l]=fcwState();b.dataset.lv=lv;b.innerHTML=`<span class="fcbkdot" aria-hidden="true"></span><span class="fcbktxt">📁 ${esc(s)}</span>`;b.title=l;b.setAttribute('aria-label',`FieldClass folder: ${s}. ${l}`)}
 async function fcwMenu(){if(FCD.st!=='on'){if(!await fcdReady())return;fcwChip()}const [,s,l]=fcwState();const a=await appDialog({title:'Copy of your work',html:`<b>📁 ${esc(s)}</b>\n${esc(l)}\n\n<b>Before you unplug a USB drive:</b> click “Copy now” and wait for the message. Then eject the drive in ${/Windows/.test(navigator.userAgent)?'Windows':'your system'}.`,buttons:[{label:'Close',value:0,cancel:true},{label:'Open work from the folder…',value:2},{label:'Copy now',value:1,primary:true}]});if(a===1)await FCX.fcwNow();if(a===2)await fcwList()}
-FCX.fcwNow=async()=>{if(!await fcdReady())return;clearTimeout(FCW.t);FCW.t=null;while(FCW.busy)await new Promise(r=>setTimeout(r,60));const ok=await fcwWrite();if(ok)fcToast(abCfg.wsAt?'✓ All your work is copied to the folder and was read back. You can eject the drive now.':'There is no work to copy yet.',{kind:'ok',timeout:10000});else appAlert(`The copy could not be written. Your work is safe in this browser.\n\n${FCW.err}`,'Copy of your work')};
+FCX.fcwNow=async()=>{if(!await fcdReady())return;clearTimeout(FCW.t);FCW.t=null;const slow=()=>{fcwChip();appAlert('The copy is not finished yet. '+FC_SLOW,'Copy of your work')};while(FCW.busy){if(fcwStuck()){slow();return}await new Promise(r=>setTimeout(r,60))}let told=false;const iv=setInterval(()=>{if(fcwStuck()&&!told){told=true;slow()}},1000);let ok;try{ok=await fcwWrite()}finally{clearInterval(iv)}if(ok)fcToast(abCfg.wsAt?'✓ All your work is copied to the folder and was read back. You can eject the drive now.':'There is no work to copy yet.',{kind:'ok',timeout:10000});else appAlert(`The copy could not be written. Your work is safe in this browser.\n\n${FCW.err}`,'Copy of your work')};
 FCX.fcwList=()=>fcwList();
 
 /* ---------- work of another computer ---------- */

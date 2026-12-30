@@ -19,7 +19,8 @@ async function abBackupNowV144(manual){const ok=await abBackupNowV143(manual);if
  if(current==='settings')settings();return ok}
 /* Automatic backup: the workspace to one or two folders (v1.43, v1.44), then the attached files (v1.52), then the
    backup status (v1.57). */
-async function abBackupNow(manual){const ok=await abBackupNowV144(manual);await fcStep('t152BackupAttachments',ok);await fcStep('fcAfterBackup',ok);return ok}
+async function abBackupNow(manual){if(abRunning&&manual)tToast('A backup is being written already.');
+ return fcWatch((async()=>{const ok=await abBackupNowV144(manual);await fcStep('t152BackupAttachments',ok);await fcStep('fcAfterBackup',ok);return ok})(),window.FCW_LIMIT||300000,()=>fcToast('The backup in your backup folder is not finished yet. '+FC_SLOW,{kind:'warn',timeout:60000}))}
 async function ab2Choose(){if(!abSupported()){appAlert('This browser cannot write to folders. Use Chrome or Edge on a computer.');return}if(!abDir){appAlert('Choose the first backup folder first.');return}
  let d;try{d=await window.showDirectoryPicker({id:'fieldclass-backups-2',mode:'readwrite',startIn:'desktop'})}catch(e){if(e&&e.name!=='AbortError')fcErr('FieldClass could not use that folder. Choose a folder you can save files in, such as Documents, and try again.',e);return}
  try{if(await abDir.isSameEntry(d)){appAlert('That is the first backup folder. Choose a folder on a different drive, a USB stick or a cloud-synced folder.');return}

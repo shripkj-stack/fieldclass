@@ -1,4 +1,7 @@
 
+/* v2.0: a second click on the open section closes its list; opening another page brings it back */
+let sbShut='';
+function sbFold(p){const box=document.querySelector(`.sidebar .navsub[data-parent="${p}"]`);if(!box||current!==p||[...content.querySelectorAll('.slback')].some(x=>x.offsetParent))return false;sbShut=sbShut===p?'':p;sbSync();return true}
 function sbCollapsed(){try{return localStorage.getItem(SB_KEY)==='collapsed'}catch(e){return false}}
 function sbApply(){const c=sbCollapsed();document.documentElement.classList.toggle('sb-collapsed',c);const b=document.getElementById('sbToggle');if(b){const t=c?'Expand the menu':'Collapse the menu to icons';b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-expanded',String(!c));b.textContent=c?'»':'«'}}
 function sbToggle(){try{localStorage.setItem(SB_KEY,sbCollapsed()?'open':'collapsed')}catch(e){}sbApply()}
@@ -10,10 +13,10 @@ function sbInit(){const side=document.querySelector('.sidebar');if(!side||side.d
  sbApply();sbSync()}
 function sbSync(){const side=document.querySelector('.sidebar');if(!side)return;const p=typeof current==='string'?current:'home';
  const parent=Object.keys(SB_SUB).find(k=>SB_SUB[k].some(([s])=>s===p))||p;
- side.querySelectorAll('.navsub').forEach(box=>{box.hidden=box.dataset.parent!==parent});
+ side.querySelectorAll('.navsub').forEach(box=>{const k=box.dataset.parent;box.hidden=k!==parent||(k===sbShut&&p===k);const b=side.querySelector(`button[data-page="${k}"]`);if(b)b.setAttribute('aria-expanded',String(!box.hidden))});
  side.querySelectorAll('button[data-page]').forEach(b=>{const inSub=!!b.closest('.navsub'),on=inSub?b.dataset.page===p:b.dataset.page===parent;b.classList.toggle('active',on);if(on&&(inSub||parent===p))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  const a=side.querySelector('.navsub:not([hidden]) button.active')||side.querySelector('.nav > button.active');if(a){const sr=side.getBoundingClientRect(),r=a.getBoundingClientRect();if(r.top<sr.top+8)side.scrollTop-=sr.top+8-r.top;else if(r.bottom>sr.bottom-8)side.scrollTop+=r.bottom-(sr.bottom-8)}}
-function go(p){fcStep('fcSeenForget');fcStep('rsBeforeGo');if(p==='biology')bioTab=null;content.classList.remove('toolpage');fcStep('fcTraceReset');goBase(p);fcStep('rsAfterGo');sbSync();fcStep('abRenderBarV143');fcStep('pfRenderAvatar');fcStep('fcBkStatus');fcStep('fkPage',p)}
+function go(p){if(p!==current)sbShut='';fcStep('fcSeenForget');fcStep('rsBeforeGo');if(p==='biology')bioTab=null;content.classList.remove('toolpage');fcStep('fcTraceReset');goBase(p);fcStep('rsAfterGo');sbSync();fcStep('abRenderBarV143');fcStep('pfRenderAvatar');fcStep('fcBkStatus');fcStep('fkPage',p)}
 (function(){try{sbInit()}catch(e){console.warn('sidebar',e)}})();
 
 async function exMetaLoad(){

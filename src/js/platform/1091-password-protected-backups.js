@@ -26,8 +26,11 @@ function fcAskPassword(o,name,again){return new Promise(res=>{let done=false;t15
  onOk:r=>{const v=r.querySelector('#fcPw').value;if(!v)return 'Enter the password.';done=true;res(v)}});const m=document.getElementById('tModal');if(m)new MutationObserver((_,obs)=>{if(!document.body.contains(m)){obs.disconnect();if(!done)res(null)}}).observe(document.body,{childList:true})})}
 /* manual download goes through the same seal */
 /* counted as a backup only when the file was really saved (v2.0: “Save as” can be cancelled) */
-async function v10ExportBackup(){const name='fieldclass_backup_v'+APP_VERSION+'_'+tToday(),prot=()=>fcProtOn()?'_protected':'',parts=await t152FileParts(FCB_PART);
- try{const one=parts.length<2,text=await fcSeal(await fcBackupText({},2,one&&parts.length?await t152FilesExport(parts[0]):null));if(!await download(text,name+prot()+'.json','application/json'))return;if(one)abMarkManual();let whole=true;
+let FCB_AT=0;/* a second click while the backup is being made does not start another one */
+async function v10ExportBackup(){if(Date.now()-FCB_AT<20000){tToast('The backup is being made already.');return}FCB_AT=Date.now();let W=null;try{const parts=await t152FileParts(FCB_PART);
+ if(parts.length||fcWsLength(idbWritten||{})>3e7){W=fcToast('Making the backup…',{icon:'💾',timeout:600000});await new Promise(r=>setTimeout(r,40))}await fcExportBackup(parts,()=>{FCB_AT=0;if(W)W.remove()})}finally{FCB_AT=0;if(W)W.remove()}}
+async function fcExportBackup(parts,ready){const name='fieldclass_backup_v'+APP_VERSION+'_'+tToday(),prot=()=>fcProtOn()?'_protected':'';
+ try{const one=parts.length<2,text=await fcSeal(await fcBackupText({},2,one&&parts.length?await t152FilesExport(parts[0]):null));if(one)ready();await new Promise(r=>setTimeout(r,0));if(!await download(text,name+prot()+'.json','application/json'))return;if(one)abMarkManual();let whole=true;
   /* attached files that are too many for one file come in files of their own */
   if(!one)for(let i=0;i<parts.length;i++){await new Promise(r=>setTimeout(r,700));if(!await download(await fcSeal(JSON.stringify({app:'FieldClass',version:APP_VERSION,exported:new Date().toISOString(),fieldclassAttachments:true,part:[i+1,parts.length],files:await t152FilesExport(parts[i])})),`${name}_attached_files_${i+1}_of_${parts.length}${prot()}.json`,'application/json'))whole=false}
   if(!one&&whole)abMarkManual();if(!one&&!whole)appAlert('Not all files with your attached files were saved, so this backup is not complete. Make it again and save every file.','Backup not complete');

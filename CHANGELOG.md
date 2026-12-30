@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0 — not released yet
+## 2.0 — 2026-12-30
 **Files go where you want them, and home ranges are safer to read.** Your saved work and the 2990 reference values are unchanged.
 
 **New**
@@ -10,6 +10,9 @@
 - Update & install in the downloaded file names the address of the web app.
 
 **Repaired**
+- **Menu:** a second click on Statistics Lab, Data Laboratory or Research Hub closes the list of its pages again. A small arrow shows which entries have a list.
+- **Backups and copies with large attached files** stop the page for a shorter time, and a message says that the backup is being made. The files themselves are the same as before.
+- **A drive that no longer answers:** “Copying…” stayed for ever and “Copy now” gave no answer. FieldClass now says that the drive is slow, and what to do.
 - **Home range, times with AM and PM:** “2:30 PM” was read as 2:30 at night. If your times had AM and PM, calculate again: the areas stay the same, but Schoener’s ratio, the interval and the curve of the growing area can change. Dates that do not exist, such as 31/02/2025, are refused and named; names of months are read.
 - **Excel import:** seconds were lost; a time without a date came in as 1899-12-31; in countries with summer time a time in the skipped hour was shifted.
 - **Pasted tables:** decimal commas in every column of a table with semicolons; quotation marks in tables with tabs or semicolons, and within a text; numbers such as 1,5E-07; the code for “missing” in tables with semicolons.

@@ -59,7 +59,7 @@ This works for the same file in the same browser on one computer. It does not co
 
 ### Finding your way 
 
-The sidebar on the left opens each module, grouped in the order of a study, each group with its own colour: **Research & data** (Research Hub, Data Laboratory, Data Quality & Excel), **Analysis** (Statistics Lab, Meta-Analysis Studio, Biology Toolkit) and **Teaching & documents** (Teaching Studio, Document Studio); Help, Validation and Settings are under **System**. The « button folds the sidebar to icons, and the line at its foot confirms that your work is saved in this browser. The search box at the top (shortcut `Ctrl`+`K`) searches all your projects, references, datasets, questions and tools at once. Type a tool, a test or part of a title.      
+The sidebar on the left opens each module, grouped in the order of a study, each group with its own colour: **Research & data** (Research Hub, Data Laboratory, Data Quality & Excel), **Analysis** (Statistics Lab, Meta-Analysis Studio, Biology Toolkit) and **Teaching & documents** (Teaching Studio, Document Studio); Help, Validation and Settings are under **System**. A small arrow marks the modules that have a list of pages, such as Statistics Lab: click once to open the list, and once more to close it. The « button folds the sidebar to icons, and the line at its foot confirms that your work is saved in this browser. The search box at the top (shortcut `Ctrl`+`K`) searches all your projects, references, datasets, questions and tools at once. Type a tool, a test or part of a title.      
 
 | Module | Use it for |
 |---|---|
@@ -133,7 +133,7 @@ From version 1.87 FieldClass can keep your files in one folder, on this computer
 
 **PDFs of papers.** On the **References** page click **＋ Add PDFs…** and choose many files at once. FieldClass reads the first two pages, finds the reference by its DOI, its title or the file name, and shows you the list to check. Each PDF is copied to the folder with a clear name, such as *Rahman 2021 Shade and the growth of tree seedlings.pdf*; your original file is not changed. **📄 PDF** opens the paper from the list and from Fast screening. If you put PDFs into the folders yourself, click **Look in the folder**.
 
-**With a USB drive, on several computers (from version 1.89).** Your work itself stays in the browser. A copy of all of it goes to the folder *Workspace* a few seconds after each change; **📁 Copied** in the top bar shows the time.
+**With a USB drive, on several computers (from version 1.89).** Your work itself stays in the browser. A copy of all of it goes to the folder *Workspace* a few seconds after each change; **📁 Copied** in the top bar shows the time. If a drive answers slowly or not at all, the top bar says **Drive is slow** (from version 2.0). Your work is safe in the browser. If the sign stays, close FieldClass, check the drive, and open FieldClass again.
 
 1. **At the first computer:** choose the USB drive as the place for the FieldClass folder. In Settings, give the computer a name, for example *College*.
 2. **Before you unplug the drive:** click **📁 Copied → Copy now**, wait for the message, and eject the drive in Windows.

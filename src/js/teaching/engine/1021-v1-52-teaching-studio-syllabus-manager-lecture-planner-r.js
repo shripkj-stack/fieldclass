@@ -65,6 +65,6 @@ function t152ParseOutline(text){const units=[],topics=[],warn=[];let unit='',t=n
 function t152ParseDates(s){return String(s||'').split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean).map(x=>{let m=x.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;m=x.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})$/);if(m){const y=m[3].length===2?'20'+m[3]:m[3];return `${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`}return null}).filter(Boolean)}
 /* ---------- Teaching Resource Library ---------- */
 function t152ResIcon(k){return (RES_TYPES.find(x=>x[0]===k)||['','📎'])[1]}
-function t152B64(buf){const u8=new Uint8Array(buf);let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(s)}
-function t152FromB64(b){const s=atob(b),u8=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u8[i]=s.charCodeAt(i);return u8.buffer}
+function t152B64(buf){const u8=new Uint8Array(buf);if(typeof u8.toBase64==='function')return u8.toBase64();let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(s)}
+function t152FromB64(b){if(typeof Uint8Array.fromBase64==='function')return Uint8Array.fromBase64(b).buffer;const s=atob(b),u8=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u8[i]=s.charCodeAt(i);return u8.buffer}
 /*fc-engine:end*/
