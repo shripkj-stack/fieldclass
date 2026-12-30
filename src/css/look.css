@@ -234,6 +234,8 @@ html.fckeys{scroll-padding:80px 0 16px}
 /* v2.1: Bayesian tests */
 .byopts>summary{cursor:pointer;font-weight:600;font-size:14px}.byoptsin{display:flex;flex-direction:column;gap:10px;margin-top:10px}.byh{margin:0 0 8px;font-size:14px}.sltab tr.byused th,.sltab tr.byused td{font-weight:700}#byMetaOut{margin-top:16px}.field[hidden],.slfields[hidden]{display:none}
 /* v2.2.1: Settings & Backup in sections */
-.setnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}.setsec{margin:0 0 36px;scroll-margin-top:76px}.sethead{margin:0 0 12px}#content .sethead h3{font-size:20px;font-weight:600;margin:0}.sethead h3:focus{outline:none}.sethead p{margin:4px 0 0;font-size:14px}
+/* the links stay under the top bar; on a narrow screen they are one row that can be swiped */
+.setnav{position:sticky;top:64px;z-index:4;display:flex;gap:8px;margin:0 0 20px;padding:10px 0;overflow-x:auto;scrollbar-width:thin;background:var(--bg);border-bottom:1px solid var(--line)}.setnav button{flex:none}#content .setnav button.active{background:var(--blue-soft);color:var(--on-soft);border-color:var(--link)}
+.setsec{margin:0 0 36px}.setsec:last-child{min-height:calc(100vh - 180px)}.setsec,.setsec .card,.setsec h3,.setsec button,.setsec input,.setsec select{scroll-margin-top:136px}.sethead{margin:0 0 12px}#content .sethead h3{font-size:20px;font-weight:600;margin:0}.sethead h3:focus{outline:none}.sethead p{margin:4px 0 0;font-size:14px}
 .setcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.setcols>div{display:grid;gap:16px;min-width:0}.setcols>div>.card{margin:0!important;min-width:0}.setcols>div:empty{display:none}.setcols .pfcard>div:nth-child(2){flex:1 1 200px!important}
 @media(max-width:900px){.setcols{grid-template-columns:minmax(0,1fr)}}@media print{.setnav{display:none!important}}

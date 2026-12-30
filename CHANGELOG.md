@@ -4,7 +4,7 @@
 **Settings & Backup in order.** Only the arrangement of the page changed: every setting works as before, and saved work and results are the same.
 
 **Better**
-- The page has six named sections: Back up and restore, Folders and files, Get something back, Profile and appearance, Practice and updates, Storage and removal. Links at the top go to each section.
+- The page has six named sections: Back up and restore, Folders and files, Get something back, Profile and appearance, Practice and updates, Storage and removal. The links to them stay in place while you scroll, and the section that you are reading is marked.
 - Backup and restore come first. “Reset workspace” and “Erase everything” come last, away from the backup buttons.
 
 ## 2.2 — 2026-12-31

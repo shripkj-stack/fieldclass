@@ -105,7 +105,7 @@ To see FieldClass with data in it before entering your own, click **🧪 Explore
 
 ### Back up your work 
 
-From version 2.2.1 the page has six sections: **Back up and restore**, **Folders and files**, **Get something back**, **Profile and appearance**, **Practice and updates**, **Storage and removal**. Links at the top go to each of them.
+From version 2.2.1 the page has six sections: **Back up and restore**, **Folders and files**, **Get something back**, **Profile and appearance**, **Practice and updates**, **Storage and removal**. The links to them stay at the top while you scroll, and the section that you are reading is marked.
 
 Browsers can clear stored data (for example when you “clear browsing data”). Protect your work in **Settings & Backup**: 
 
