@@ -6,13 +6,15 @@ function pbTsv(text){const t=String(text||'').replace(/\r\n?/g,'\n'),R=[[]];let 
  let L=R.map(r=>r.map(x=>x.replace(/[\u00a0\u2007\u202f]/g,' ').trim()));while(L.length&&L[L.length-1].every(x=>x===''))L.pop();let w=Math.max(0,fcMax(L.map(r=>{let k=r.length;while(k&&r[k-1]==='')k--;return k})));return L.map(r=>Array.from({length:w},(_,j)=>r[j]??''))}
 const pbIsNum=x=>x!==''&&Number.isFinite(Number(x));
 /* 1,234 and 1,23,456 are thousands; 12,5 and 0,25 are decimals. When the table holds clear decimals with a comma, all commas in numbers are decimals. */
-const PB_TH=/^[+-]?[1-9]\d{0,2}(,\d{2,3})*,\d{3}(\.\d+)?$/,PB_DEC=/^[+-]?(\d+,\d{1,2}|0,\d+|\d{4,},\d+|\d+,\d{4,})$/;
+const PB_TH=/^[+-]?[1-9]\d{0,2}(,\d{2,3})*,\d{3}(\.\d+)?$/,PB_DEC=/^[+-]?(\d+,\d{1,2}|0,\d+|\d{4,},\d+|\d+,\d{4,}|\d+,\d+e[+-]?\d+)$/i;
 function pbNums(rows){const minus=x=>/^[\u2212\u2013]\s?[\d.,]+$/.test(x)?'-'+x.slice(1).trim():x,all=rows.map(r=>r.map(minus)),dec=all.some(r=>r.some(x=>PB_DEC.test(x)))&&!all.some(r=>r.some(x=>/^[+-]?\d*\.\d+$/.test(x)||/,\d{3}\./.test(x)));let thousands=0,decimals=0;
- return {rows:all.map(r=>r.map(x=>{if(dec&&/^[+-]?\d+,\d+$/.test(x)){decimals++;return x.replace(',','.')}if(PB_TH.test(x)){thousands++;return x.replace(/,/g,'')}return x})),thousands,decimals}}
+ return {rows:all.map(r=>r.map(x=>{if(dec&&/^[+-]?\d+,\d+(?:e[+-]?\d+)?$/i.test(x)){decimals++;return x.replace(',','.')}if(PB_TH.test(x)){thousands++;return x.replace(/,/g,'')}return x})),thousands,decimals}}
 /* is the first row a heading? No number in it, and a number below it */
 function pbHasHead(rows){return rows.length>1&&rows[0].some(x=>x!=='')&&rows[0].every(x=>!pbIsNum(x))&&!rows[0].every(x=>PB_NA.test(x))&&rows.slice(1).some(r=>r.some(pbIsNum))}
 /* the cells of a typed or pasted text, for the note under a box */
-function pbGrid(text){const L=String(text||'').replace(/\r/g,'').split('\n').filter(l=>l.trim()&&!l.trim().startsWith('#'));if(!L.length)return [];const s=L.some(l=>l.includes('\t'))?/\t/:L.some(l=>l.includes(','))?/,/:L.some(l=>l.includes(';'))?/;/:null;return L.map(l=>(s?l.split(s):[l]).map(x=>x.trim()))}
+/* what divides the columns. “1,5;2,5” is two numbers with decimal commas: when every line has the same number of semicolons and all commas stand inside numbers, it is the semicolon (v2.0) */
+function pbSep(L){if(L.some(l=>l.includes('\t')))return '\t';const k=(l,c)=>l.split(c).length-1,semi=L.reduce((a,l)=>a+k(l,';'),0),comma=L.reduce((a,l)=>a+k(l,','),0);if(semi>comma)return ';';if(!comma)return null;const n=k(L[0],';');return n&&L.every(l=>k(l,';')===n&&!/,/.test(l.replace(/\d,(?=\d)/g,'')))?';':','}
+function pbGrid(text){const L=String(text||'').replace(/\r/g,'').split('\n').filter(l=>l.trim()&&!l.trim().startsWith('#'));if(!L.length)return [];const s=pbSep(L);return L.map(l=>(s?l.split(s):[l]).map(x=>x.trim()))}
 /* lines of a table for tools that need no heading: the heading is left out */
 function pbLines(L){if(L.length<2)return L;const R=L.map(l=>l.split(/\t/).length>1?l.split(/\t/):l.split(/[,;]/)).map(r=>r.map(x=>x.trim()));return R[0].length>1&&pbHasHead([R[0],...R.slice(1)])?L.slice(1):L}
 /* a list of values: a first line such as “Plot 1” above the values is a heading, not a value */

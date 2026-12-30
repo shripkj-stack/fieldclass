@@ -46,19 +46,19 @@ function refParseBib(text){const s=String(text).replace(/^﻿/,''),out=[];let i=
 function refAuthors(a){const t=String(a||'').trim();if(!t)return [];return t.includes(';')?t.split(/\s*;\s*/).filter(Boolean):t.split(/\s+and\s+/i).filter(Boolean)}
 function refBibEsc(v){let t=String(v||'').replace(/[\r\n]+/g,' ').replace(/([&%$#_])/g,'\\$1');let d=0;for(const c of t){if(c==='{')d++;else if(c==='}'){if(d===0){t=t.replace(/[{}]/g,'');d=0;break}d--}}if(d!==0)t=t.replace(/[{}]/g,'');return t}
 function csvFromObjects(arr,keys){let rows=[keys,...arr.map(o=>keys.map(k=>o[k]??''))];return rows.map(row=>row.map(csvCell).join(',')).join('\r\n')}
-function parseCSV(text,sep=','){let out=[],row=[],val='',q=false;for(let i=0;i<text.length;i++){let c=text[i];if(q){if(c==='\"'&&text[i+1]==='\"'){val+='\"';i++}else if(c==='\"')q=false;else val+=c}else{if(c==='\"')q=true;else if(c===sep){row.push(val);val=''}else if(c==='\n'){row.push(val.replace(/\r$/,''));out.push(row);row=[];val=''}else val+=c}}row.push(val.replace(/\r$/,''));if(row.some(x=>x!==''))out.push(row);return out}
+function parseCSV(text,sep=','){let out=[],row=[],val='',q=false;for(let i=0;i<text.length;i++){let c=text[i];if(q){if(c==='\"'&&text[i+1]==='\"'){val+='\"';i++}else if(c==='\"')q=false;else val+=c}else{if(c==='\"')q=true;else if(c===sep){row.push(val);val=''}else if(c==='\r'&&(i+1===text.length||text[i+1]==='\n'))continue;else if(c==='\n'){row.push(val);out.push(row);row=[];val=''}else val+=c}}row.push(val);if(row.some(x=>x!==''))out.push(row);return out}
 /* v1.47: CSV files from Excel in many regional settings use semicolons (and decimal commas), and some exports use tabs */
 var FC_CSV_LAST={sep:',',dec:0};
 function csvDetectSep(text){const lines=String(text).split(/\r?\n/).filter(l=>l.trim()).slice(0,20);const count=(l,ch)=>{let n=0,q=false;for(const c of l){if(c==='"')q=!q;else if(!q&&c===ch)n++}return n};
  const score=ch=>{const c=lines.map(l=>count(l,ch));if(!c.length||!c[0])return 0;const same=c.filter(x=>x===c[0]).length/c.length;return c[0]*(same>=0.8?2:1)};
  const sc={',':score(','),';':score(';'),'\t':score('\t')};return Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][1]>0?Object.entries(sc).sort((a,b)=>b[1]-a[1])[0][0]:','}
 function parseCSVFile(text){const sep=csvDetectSep(text);let rows=parseCSV(text,sep),dec=0;
- if(sep===';')rows=rows.map(r=>r.map(v=>{const t=String(v).trim();if(/^[-+]?\d+,\d+$/.test(t)){dec++;return t.replace(',','.')}return v}));
- rows=rows.map(r=>r.map(v=>typeof v==='string'&&/^'(?:[\s\u00a0\u3000\ufeff]*[=+\-@\uff1d\uff0b\uff0d\uff20]|[\t\r\n])/.test(v)?v.slice(1):v));
+ if(sep===';')rows=rows.map(r=>r.map(v=>{const t=String(v).trim();if(/^[-+]?\d+,\d+(?:e[-+]?\d+)?$/i.test(t)){dec++;return t.replace(',','.')}return v}));
+ rows=rows.map(r=>r.map(v=>typeof v==='string'&&/^'+(?:[\s\u00a0\u3000\ufeff]*[=+\-@\uff1d\uff0b\uff0d\uff20]|[\t\r\n])/.test(v)?v.slice(1):v));
  FC_CSV_LAST={sep,dec};return rows}
 function csvSepNote(){const f=FC_CSV_LAST;if(f.sep===',')return '';return ` The file was read as ${f.sep===';'?'semicolon':'tab'}-separated${f.dec?`; ${f.dec} decimal comma${f.dec===1?' was':'s were'} changed to decimal points`:''}.`}
 /* v1.48: a text cell that starts with = + - @ (or a tab or return) is opened by Excel as a formula; prefix it with ' so it stays text. Numbers such as -5 or +2.5e3 are left alone. */
-function csvSafeText(v){const t=String(v??'');if(typeof v==='number'||!/^[\s\u00a0\u3000\ufeff]*[=+\-@\uff1d\uff0b\uff0d\uff20]|^[\t\r\n]/.test(t))return t;if(/^\s*[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?\s*$/.test(t))return t;return "'"+t}
+function csvSafeText(v){const t=String(v??'');/* a text that begins with ' and one of these signs gets one more, since the import takes one away */if(/^'+(?:[\s\u00a0\u3000\ufeff]*[=+\-@\uff1d\uff0b\uff0d\uff20]|[\t\r\n])/.test(t))return "'"+t;if(typeof v==='number'||!/^[\s\u00a0\u3000\ufeff]*[=+\-@\uff1d\uff0b\uff0d\uff20]|^[\t\r\n]/.test(t))return t;if(/^\s*[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?\s*$/.test(t))return t;return "'"+t}
 function csvCell(v){return '"'+csvSafeText(v).replace(/"/g,'""')+'"'}
 function csvRow(line){return parseCSV(String(line??''))[0]||[]}
 function safeUrl(u){u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:''}

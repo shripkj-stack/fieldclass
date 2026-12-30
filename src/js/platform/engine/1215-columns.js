@@ -8,7 +8,7 @@ const FC_MISS_AT=c=>new RegExp('(^|[\\s,;:])[-\\u2212]'+(-c)+'(?:\\.0+)?(?=$|[\\
 function fcMissText(text,kind){const t=String(text||'').replace(/\r/g,'');if(!/[-\u2212]99/.test(t))return null;
  if(kind!=='table'){const v=(kind==='groups'?t.split('\n').map(l=>l.replace(/^[^:]*:/,'')).join('\n'):t).split(/[\s,;]+/).filter(Boolean).map(x=>Number(x.replace('\u2212','-'))),m=fcMissCode(v);return m&&{...m,text:t.replace(FC_MISS_AT(m.code),'$1NA')}}
  const G=pbGrid(t),w=Math.max(0,fcMax(G.map(r=>r.length))),at=new Map();for(let j=0;j<w;j++){const m=fcMissCode(G.map(r=>r[j]===undefined||r[j]===''?NaN:Number(r[j])));if(m)at.set(j,m)}if(!at.size)return null;
- const s=/\t/.test(t)?'\t':/,/.test(t)?',':/;/.test(t)?';':null;let n=0;const out=t.split('\n').map(l=>{if(!l.trim()||l.trim().startsWith('#'))return l;return (s?l.split(s):[l]).map((x,j)=>{const m=at.get(j);if(!m||x.trim()===''||Number(x)!==m.code)return x;n++;return x.replace(x.trim(),'NA')}).join(s||'')}).join('\n');
+ const s=pbSep(t.split('\n').filter(l=>l.trim()&&!l.trim().startsWith('#')));let n=0;const out=t.split('\n').map(l=>{if(!l.trim()||l.trim().startsWith('#'))return l;return (s?l.split(s):[l]).map((x,j)=>{const m=at.get(j);if(!m||x.trim()===''||Number(x)!==m.code)return x;n++;return x.replace(x.trim(),'NA')}).join(s||'')}).join('\n');
  return {code:[...at.values()][0].code,n,text:out}}
 /* one column of a dataset: its type, the cells that do not fit, and what probably means “missing” */
 function fcColumnType(vals){const v=[],na=[];for(const x of vals){const s=String(x??'').trim();if(s==='')continue;if(PB_NA.test(s))na.push(s);else v.push(s)}const n=v.length;if(!n)return {type:'text',bad:[],na:0};

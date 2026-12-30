@@ -1,8 +1,8 @@
 {
  "method": "meta-random-effects",
  "method_name": "Fixed- and random-effects meta-analysis (inverse variance, DerSimonian–Laird, REML, Knapp–Hartung, prediction interval)",
- "fieldclass_version": "1.99.1",
- "packet_sha256": "dee37bb5a4e9cdcdc9649f6d08f24156416340932f805f2caadaaf38d6ce486d",
+ "fieldclass_version": "2.0",
+ "packet_sha256": "3fec4fbb2a934b4479cccc4cdc48a5aea44597bcce5ff6a446ee45e28c2195f3",
  "reviewer": {
   "name": "",
   "affiliation": "",
@@ -54,5 +54,5 @@
  },
  "verdict": "",
  "comments": "",
- "statement": "I, [name], reviewed the method Fixed- and random-effects meta-analysis (inverse variance, DerSimonian–Laird, REML, Knapp–Hartung, prediction interval) in FieldClass 1.99.1 using the packet with SHA-256 dee37bb5a4e9cdcd…, and the answers above are my own."
+ "statement": "I, [name], reviewed the method Fixed- and random-effects meta-analysis (inverse variance, DerSimonian–Laird, REML, Knapp–Hartung, prediction interval) in FieldClass 2.0 using the packet with SHA-256 3fec4fbb2a934b44…, and the answers above are my own."
 }

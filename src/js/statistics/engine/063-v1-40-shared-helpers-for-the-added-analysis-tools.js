@@ -1,11 +1,14 @@
 /*fc-engine:begin*/
 /* Computation from 063-v1-40-shared-helpers-for-the-added-analysis-tools.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 /* ===================== v1.40: shared helpers for the added analysis tools ===================== */
-function xaNum(s){if(s===null||s===undefined)return NaN;let t=String(s).trim();if(!t)return NaN;if(/^-?\d+,\d+$/.test(t))t=t.replace(',','.');const v=Number(t);return Number.isFinite(v)?v:NaN}
+function xaNum(s){if(s===null||s===undefined)return NaN;let t=String(s).trim();if(!t)return NaN;if(/^[-+]?\d+,\d+(?:e[-+]?\d+)?$/i.test(t))t=t.replace(',','.');const v=Number(t);return Number.isFinite(v)?v:NaN}
+/* one line of a table → its cells. A cell that begins with a quotation mark ends with the next single one ("" is a mark in the text), and the separator may stand in it; elsewhere quotation marks are only text (v2.0) */
+function xaCells(l,dl){const out=[];let i=0;for(;;){let j=i;while(j<l.length&&l[j]!==dl&&/\s/.test(l[j]))j++;let c=null;if(l[j]==='"'){let k=j+1,t='';for(;k<l.length;k++)if(l[k]==='"'){if(l[k+1]==='"'){t+='"';k++}else break}else t+=l[k];let e=k+1;while(e<l.length&&l[e]!==dl&&/\s/.test(l[e]))e++;if(k<l.length&&(e>=l.length||l[e]===dl)){c=t.trim();i=e}}
+ if(c===null){let e=l.indexOf(dl,i);if(e<0)e=l.length;c=l.slice(i,e).trim();i=e}out.push(c);if(i>=l.length)return out;i++}}
 /* parse a pasted table (tab, comma, semicolon or spaces); header row detected */
 function xaTableParse(text){const lines=String(text||'').replace(/\r/g,'').split('\n').map(l=>l.replace(/\s+$/,'')).filter(l=>l.trim()&&!/^\s*#/.test(l));if(!lines.length)return {cols:[],rows:[]};
- const t=lines.slice(0,20).join('\n'),dl=t.includes('\t')?'\t':(t.split(';').length>t.split(',').length?';':(t.includes(',')?',':null));
- const split=l=>{if(!dl)return l.trim().split(/\s+/);if(dl!==',')return l.split(dl).map(c=>c.trim());const out=[];let cur='',q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(ch==='"'){if(q&&l[i+1]==='"'){cur+='"';i++}else q=!q}else if(ch===','&&!q){out.push(cur.trim());cur=''}else cur+=ch}out.push(cur.trim());return out};
+ const dl=pbSep(lines.slice(0,20));
+ const split=l=>dl?xaCells(l,dl):l.trim().split(/\s+/);
  let rows=lines.map(split);const w=fcMax(rows.map(r=>r.length));rows=rows.map(r=>{while(r.length<w)r.push('');return r});
  const isN=v=>Number.isFinite(dl===';'?xaNum(v):Number(String(v).trim()))&&String(v).trim()!=='';let header=false;
  if(rows.length>1){const f=rows[0];const nonNum=f.filter(v=>!isN(v)).length;if(nonNum===f.length)header=true;else if(nonNum>0)header=f.some((v,j)=>!isN(v)&&rows.slice(1).some(r=>isN(r[j])))}

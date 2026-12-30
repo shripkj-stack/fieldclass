@@ -95,6 +95,15 @@ function serves several (`fcEffectMethod`, `fcXaMethod`, `fcMmMethod`, `fcMmFamM
 Each method has a rule or a reason in `FC_NEED_NONE`. `tests/wrong_input.mjs` damages the inputs of the reference cases one
 by one and fails when a method still gives a result.
 
+**Fuzzing (from 2.0).** `tests/fuzz.js` gives random input to everything that reads tables, CSV and Excel files, reference files, dates and times:
+the reader always ends, a value is read as written or refused, and what FieldClass writes it also reads back. It runs in `npm run checks` with a
+fixed seed. Search further with `FC_FUZZ_RUNS=5000 FC_FUZZ_SEED=$RANDOM node fuzz.js`, also with `TZ=America/New_York`. Add every fault that is found
+as an ordinary assertion at the end of the file. (The name ends in `.js`, not `.mjs`, because the OpenSSF Scorecard looks only there. fast-check 5 needs Node 22 and
+reports failures in another way: do not update it without checking that a wrong property still fails.)
+
+**Saving files (from 2.0).** Every file goes through `download(data, name, type)` in `platform/1220-where-files-go.js`. It answers with a promise: `false`
+when the user cancelled “Save as”. Wait for it before you record that something was saved. Never make a download link of your own.
+
 To add a method: add its rule to `FC_NEED`, its entry to `FC_ENGINES` with the id it has in `validation/methods.json`, call it from pages only
 through `fcRun('<id>', …)`, and run `npm run checks` and `python tools/methods.py`.
 
@@ -471,7 +480,7 @@ request, as three jobs — source checks and validation, the feature tests in Ch
 Firefox and WebKit (Safari's engine); the feature tests' reports (with a screenshot and a trace of any failure) are kept
 as downloads on the workflow run.
 
-- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`, `tests/review.mjs`, `tests/engine_contract.mjs`, `wrong_input.mjs`, `analysis_records.mjs`, `workspace_parts.mjs`, `analysis_log.mjs`, from 1.66 `multiple_testing.mjs`, `design_prompts.mjs`, `lab_calculators.mjs`, and from 1.67 `analysis_plan.mjs`, `simulations.mjs`, `test_reviews.py` and `review_packet.py --check`, and from 1.68 `interop.mjs`, `project_workflow.mjs` and `tools/schema.mjs --check`, and from 1.69 `statistics_lab_results.mjs`, from 1.70 `tool_findings.mjs`) checks the source
+- **`npm run checks`** (`tests/check_source.mjs`, `tests/validate_node.mjs`, `tests/plausibility.mjs`, `tests/review.mjs`, `tests/engine_contract.mjs`, `wrong_input.mjs`, `fuzz.js`, `analysis_records.mjs`, `workspace_parts.mjs`, `analysis_log.mjs`, from 1.66 `multiple_testing.mjs`, `design_prompts.mjs`, `lab_calculators.mjs`, and from 1.67 `analysis_plan.mjs`, `simulations.mjs`, `test_reviews.py` and `review_packet.py --check`, and from 1.68 `interop.mjs`, `project_workflow.mjs` and `tools/schema.mjs --check`, and from 1.69 `statistics_lab_results.mjs`, from 1.70 `tool_findings.mjs`) checks the source
   rules — one definition per function, separate engines, colour tokens, third-party records, one way into each method
   on the engine contract — runs the R validation in Node from the engine files alone (main and hard cases), runs the
   plausibility rules on their examples, checks the review-reproducibility calculations, and runs every method on the

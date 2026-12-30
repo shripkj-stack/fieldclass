@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.0 — not released yet
+**Files go where you want them, and home ranges are safer to read.** Your saved work and the 2990 reference values are unchanged.
+
+**New**
+- **Where should files be saved?** (Settings & Backup): the Downloads folder as before, “Save as” each time, or the FieldClass folder under *Saved files*. A file is never written over; when the chosen way is not possible, it goes to Downloads with a message. A cancelled backup does not count as a backup. In Chrome and Edge on a computer.
+- The card of the FieldClass folder offers a password when the copy of the work and the backups in it are not protected.
+- **Home range:** a warning when the reference bandwidth does not suit the positions (several separate places, or a narrow strip), with the area at 60% of it and a button to use it. The bandwidth can be 80% or 60% of the reference bandwidth; the methods text and the R script say so.
+- Update & install in the downloaded file names the address of the web app.
+
+**Repaired**
+- **Home range, times with AM and PM:** “2:30 PM” was read as 2:30 at night. If your times had AM and PM, calculate again: the areas stay the same, but Schoener’s ratio, the interval and the curve of the growing area can change. Dates that do not exist, such as 31/02/2025, are refused and named; names of months are read.
+- **Excel import:** seconds were lost; a time without a date came in as 1899-12-31; in countries with summer time a time in the skipped hour was shifted.
+- **Pasted tables:** decimal commas in every column of a table with semicolons; quotation marks in tables with tabs or semicolons, and within a text; numbers such as 1,5E-07; the code for “missing” in tables with semicolons.
+- **Data Package and other CSV files:** an empty cell in a table of one column was lost.
+
+**For developers**
+- **Fuzzing** with fast-check: 18 rules for everything that reads tables, files, references, dates and times (`tests/fuzz.js`). It found most of the faults above.
+
 ## 1.99.1 — 2026-12-29
 **A repair for phones.** Statistical methods, results and the format of saved work are unchanged.
 - **Repaired:** on a phone with a new version of Chrome, the side menu was longer than the screen and could not be scrolled. *Update & install* and *Settings & Backup* were out of reach. Found by the author on his own Android phone. This concerned the file and the web app.

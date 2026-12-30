@@ -6,7 +6,7 @@
 function ioXml(v){return String(v??'').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function ioSlug(v,def='data'){const t=String(v||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);return t||def}
 /* a CSV cell exactly as recorded: these files are read by programs, so nothing is added in front of a value */
-function ioCsv(cols,rows){const c=v=>{const t=v==null?'':String(v);return /[",\r\n]/.test(t)||/^\s|\s$/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};return [cols,...rows].map(r=>r.map(c).join(',')).join('\r\n')+'\r\n'}
+function ioCsv(cols,rows){const c=v=>{const t=v==null?'':String(v);return /[",\r\n]/.test(t)||/^\s|\s$/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};/* a row of one empty cell would be a blank line, and be lost */return [cols,...rows].map(r=>r.map(c).join(',')||(r.length?'""':'')).join('\r\n')+'\r\n'}
 function ioParseCsv(text){const s=String(text).replace(/^\uFEFF/,''),out=[];let row=[],v='',q=false,had=false;
  for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'){if(s[i+1]==='"'){v+='"';i++}else q=false}else v+=c}else if(c==='"'){q=true;had=true}else if(c===','){row.push(v);v='';had=true}else if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;if(had||v!==''||row.length){row.push(v);out.push(row)}row=[];v='';had=false}else{v+=c;had=true}}
  if(had||v!==''||row.length){row.push(v);out.push(row)}return out}

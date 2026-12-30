@@ -121,12 +121,12 @@
  "static_analysis_fixed_justification": "First complete CodeQL run on 29 December 2026: 33 warnings, examined one by one. None is a vulnerability that can be used: the 14 about HTML all pass through the escaping function esc(), the others concern text formats, test files and tools. Confirmed weaknesses are repaired before a release.",
  "static_analysis_often_status": "Met",
  "static_analysis_often_justification": "On every pull request and once a week.",
- "dynamic_analysis_status": "Unmet",
- "dynamic_analysis_justification": "No separate tool such as a fuzzer. The browser tests open files with hostile content on every change (tests/features/html-injection.spec.mjs).",
+ "dynamic_analysis_status": "Met",
+ "dynamic_analysis_justification": "Property-based tests (fuzzing) with fast-check run on every change: random tables, CSV, Excel and reference files, dates and times (tests/fuzz.js). The browser tests open files with hostile content on every change (tests/features/html-injection.spec.mjs).",
  "dynamic_analysis_unsafe_status": "N/A",
  "dynamic_analysis_unsafe_justification": "The software is written in JavaScript, which is memory-safe.",
- "dynamic_analysis_enable_assertions_status": "Unmet",
- "dynamic_analysis_enable_assertions_justification": "No separate dynamic analysis tool is used.",
+ "dynamic_analysis_enable_assertions_status": "Met",
+ "dynamic_analysis_enable_assertions_justification": "Every property in tests/fuzz.js is an assertion that must hold for each random input.",
  "dynamic_analysis_fixed_status": "Met",
  "dynamic_analysis_fixed_justification": "No finding of medium or higher severity is open."
 }
