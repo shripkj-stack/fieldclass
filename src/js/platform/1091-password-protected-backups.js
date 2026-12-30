@@ -7,12 +7,10 @@ async function fcDeriveKey(password,salt,iter,extractable=false){const base=awai
  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},base,{name:'AES-GCM',length:256},extractable,['encrypt','decrypt'])}
 async function fcProtLoad(){if(FC_PROT)return FC_PROT;try{const p=idbDB&&await idbGet(FC_PROT_KEY);FC_PROT=p&&p.on&&p.key?p:{on:false}}catch(e){FC_PROT={on:false}}return FC_PROT}
 function fcProtOn(){return !!(FC_PROT&&FC_PROT.on&&FC_PROT.key)}
-/* encrypt a backup text with the stored key (or a given one) */
-async function fcEncryptText(text,P){P=P||FC_PROT;const gz=typeof CompressionStream==='function',iv=crypto.getRandomValues(new Uint8Array(12)),plain=await fcGzip(new TextEncoder().encode(text),gz);
- const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},P.key,plain));let meta={};try{const m=JSON.parse(text);meta={version:m.version,exported:m.exported,automatic:!!m.automatic,attachments:!!m.fieldclassAttachments}}catch(e){}
+/* encrypt a backup (a text, or its bytes with meta) with the stored key (or a given one) */
+async function fcEncryptText(text,P,about){P=P||FC_PROT;const gz=typeof CompressionStream==='function',iv=crypto.getRandomValues(new Uint8Array(12)),plain=await fcGzip(typeof text==='string'?new TextEncoder().encode(text):text,gz);
+ const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},P.key,plain));let meta=about||{};if(!about)try{const m=JSON.parse(text);meta={version:m.version,exported:m.exported,automatic:!!m.automatic,attachments:!!m.fieldclassAttachments}}catch(e){}
  return JSON.stringify({app:'FieldClass',encrypted:FC_ENC_NAME,format:1,...meta,note:'This FieldClass backup is protected with a password. Open FieldClass, go to Settings & Backup → Restore backup, choose this file and enter the password.',hint:P.hint||undefined,kdf:{name:'PBKDF2-SHA-256',iterations:P.iter,salt:fcB64(P.salt)},iv:fcB64(iv),gzip:gz,data:fcB64(ct)})}
-/* every backup file FieldClass writes goes through here */
-async function fcSeal(text){await fcProtLoad();if(!fcProtOn())return text;return fcEncryptText(text)}
 
 async function fcOpenSealed(o,password){if(o.encrypted!==FC_ENC_NAME||o.format!==1)throw new Error('This protected backup was made by a newer version of FieldClass. Update FieldClass and try again.');
  const iter=+(o.kdf||{}).iterations;if(!(iter>=10000&&iter<=10000000))throw new Error('The file is damaged (unexpected key settings).');
@@ -30,9 +28,9 @@ let FCB_AT=0;/* a second click while the backup is being made does not start ano
 async function v10ExportBackup(){if(Date.now()-FCB_AT<20000){tToast('The backup is being made already.');return}FCB_AT=Date.now();let W=null;try{const parts=await t152FileParts(FCB_PART);
  if(parts.length||fcWsLength(idbWritten||{})>3e7){W=fcToast('Making the backup…',{icon:'💾',timeout:600000});await new Promise(r=>setTimeout(r,40))}await fcExportBackup(parts,()=>{FCB_AT=0;if(W)W.remove()})}finally{FCB_AT=0;if(W)W.remove()}}
 async function fcExportBackup(parts,ready){const name='fieldclass_backup_v'+APP_VERSION+'_'+tToday(),prot=()=>fcProtOn()?'_protected':'';
- try{const one=parts.length<2,text=await fcSeal(await fcBackupText({},2,one&&parts.length?await t152FilesExport(parts[0]):null));if(one)ready();await new Promise(r=>setTimeout(r,0));if(!await download(text,name+prot()+'.json','application/json'))return;if(one)abMarkManual();let whole=true;
+ try{const one=parts.length<2,M=await fcBackupMake({indent:2,files:one?parts[0]:null});if(one)ready();if(!await download(M.bytes,name+prot()+'.json','application/json'))return;if(one)abMarkManual();let whole=true;
   /* attached files that are too many for one file come in files of their own */
-  if(!one)for(let i=0;i<parts.length;i++){await new Promise(r=>setTimeout(r,700));if(!await download(await fcSeal(JSON.stringify({app:'FieldClass',version:APP_VERSION,exported:new Date().toISOString(),fieldclassAttachments:true,part:[i+1,parts.length],files:await t152FilesExport(parts[i])})),`${name}_attached_files_${i+1}_of_${parts.length}${prot()}.json`,'application/json'))whole=false}
+  if(!one)for(let i=0;i<parts.length;i++){await new Promise(r=>setTimeout(r,700));if(!await download((await fcBackupMake({only:true,extra:{fieldclassAttachments:true,part:[i+1,parts.length]},files:parts[i]})).bytes,`${name}_attached_files_${i+1}_of_${parts.length}${prot()}.json`,'application/json'))whole=false}
   if(!one&&whole)abMarkManual();if(!one&&!whole)appAlert('Not all files with your attached files were saved, so this backup is not complete. Make it again and save every file.','Backup not complete');
   else if(!one)appAlert(`Your attached files are too large for one file. ${fcPl(parts.length+1,'file')} were downloaded: the backup, and ${fcPl(parts.length,'file')} with the attached files. Keep them together. To restore, open the backup first, then the others one by one.`,'Backup downloaded');else if(fcProtOn())tToast('Backup downloaded, protected with your password.')}
  catch(e){fcErr('The backup could not be made. Your work is safe in this browser. Close other tabs and programs and try again.',e)}}

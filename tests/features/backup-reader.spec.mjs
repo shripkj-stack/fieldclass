@@ -27,7 +27,7 @@ test('a changed digit, a newer version, attached files after the decision, damag
 test('files that cannot be used are refused in plain words, and nothing changes', async ({ app }) => {
   const { page } = app; await seed(page); const before = await page.evaluate(() => JSON.stringify(state.projects) + JSON.stringify(state.datasets));
   for (const [t, say] of [['', 'This file is empty'], ['\0\0\0\0', 'holds no data'], ['<!doctype html>', 'not a FieldClass backup'], ['{"app":"FieldClass","ver', 'damaged at its beginning'], ['{"a":1}', 'not a FieldClass backup'], ['[1]', 'not a FieldClass backup']]) { await put(page, 'x.json', t); await expect(M(page)).toContainText(say); await expect(M(page)).toContainText('Your workspace was not changed'); await answer(page, 'OK'); }
-  await page.evaluate(async () => { const salt = crypto.getRandomValues(new Uint8Array(16)); FC_PROT = { on: true, salt, iter: 20000, key: await fcDeriveKey('green river stone', salt, 20000), hint: '' }; }); const sealed = await page.evaluate(async () => fcSeal(await fcBackupText({}, 2)));
+  await page.evaluate(async () => { const salt = crypto.getRandomValues(new Uint8Array(16)); FC_PROT = { on: true, salt, iter: 20000, key: await fcDeriveKey('green river stone', salt, 20000), hint: '' }; }); const sealed = await page.evaluate(async () => fcEncryptText(await fcBackupText({}, 2)));
   await put(page, 'p.json', sealed.slice(0, sealed.length - 40)); await expect(M(page)).toContainText('protected with a password and is not complete'); await answer(page, 'OK');
   expect(await page.evaluate(() => JSON.stringify(state.projects) + JSON.stringify(state.datasets))).toBe(before);
 });

@@ -418,15 +418,15 @@ async function t152FileKeys(){if(!idbDB)return [];return new Promise(res=>{try{c
 /* the attached files in groups that fit into one backup file each (bytes) */
 const FCB_PART=180*1024*1024;
 async function t152FileParts(max){const P=[];let b=0;for(const fid of t152FileRefs()){const f=await t152FileGet(fid);if(!f)continue;const z=(f.size||(f.data&&f.data.byteLength)||0);if(!P.length||b+z>max){P.push([]);b=0}P[P.length-1].push(fid);b+=z}return P}
-async function t152FilesExport(only){const out={};for(const fid of only||t152FileRefs()){const f=await t152FileGet(fid);if(f)out[fid]={name:f.name,type:f.type,size:f.size,data:t152B64(f.data)}}return out}
 /* returns {n: put here, bad: damaged and left out} */
 async function t152FilesImport(files){let n=0,bad=0;if(!files||typeof files!=='object')return {n,bad};for(const [fid,f] of Object.entries(files)){if(!/^f[\w.-]+$/.test(fid)||!f||typeof f.data!=='string'){bad++;continue}try{if(await t152FileGet(fid))continue;const data=t152FromB64(f.data);if(Number.isFinite(f.size)&&f.size!==data.byteLength){bad++;continue}await idbPut('fcfile:'+fid,{name:String(f.name||'file'),type:String(f.type||'application/octet-stream'),size:data.byteLength,data,saved:Date.now()});n++}catch(e){bad++;console.warn('file import',e)}}return {n,bad}}
 async function t152FilesSize(){let n=0,b=0;for(const fid of t152FileRefs()){const f=await t152FileGet(fid);if(f){n++;b+=f.size||0}}return {n,b}}
 
 /* ---------- integration: backups with attachments, restore, schedule, overview, sample ---------- */
 /* Automatic backup (a step of abBackupNow): attached files, written once to fieldclass_attachments_<mark of this computer>.json */
-async function t152BackupAttachments(ok){try{const me=await fcwMe(),refs=[...t152FileRefs()].sort(),sig=me.tag+refs.join(',');if(ok&&abDir&&refs.length&&sig!==abCfg.filesSig){const payload=JSON.stringify({app:'FieldClass',version:APP_VERSION,exported:new Date().toISOString(),fieldclassAttachments:true,files:await t152FilesExport()});
-  /* v1.89: one file for each computer, read back after writing */const w1=d=>fcwPut(d,`fieldclass_attachments_${me.tag}.json`,payload);await w1(abDir);if(abDir2)try{await w1(abDir2)}catch(e){}abCfg.filesSig=sig;await abSaveCfg()}}catch(e){console.warn('attachments backup',e)}}
+let T152_FILES_SAID=false;
+async function t152BackupAttachments(ok){try{const me=await fcwMe(),refs=[...t152FileRefs()].sort(),sig=me.tag+refs.join(',');if(ok&&abDir&&refs.length&&sig!==abCfg.filesSig){const made=await fcBackupMake({only:true,extra:{fieldclassAttachments:true},files:refs});
+  /* v1.89: one file for each computer, read back after writing */const w1=d=>fcwPut(d,`fieldclass_attachments_${me.tag}.json`,made);await w1(abDir);if(abDir2)try{await w1(abDir2)}catch(e){}abCfg.filesSig=sig;await abSaveCfg()}}catch(e){console.warn('attachments backup',e);/* v2.2: said once, not only written to the console */if(!T152_FILES_SAID){T152_FILES_SAID=true;fcToast('The attached files could not be written to your backup folder. '+(e&&e.message||''),{kind:'warn',timeout:60000})}}}
 /* planned lectures appear in the class schedule and the overview */
 function t152LecPseudo(){return state.lectures.filter(l=>l.date&&l.status!=='Cancelled').map(l=>{const c=t152Course(l.courseId);return c?{id:'lec:'+l.id,date:l.date,time:l.time||'',course:c.title,topic:`Lecture ${l.no} · ${t152LecTitle(l)}${l.status==='Postponed'?' (postponed)':''}`,location:'',notes:'',done:l.status==='Taught',_lec:true}:null}).filter(Boolean)}
 function t152WithLectures(fn){return function(){t152Norm();const add=t152LecPseudo(),n=state.teachingSchedule.length;fcPush(state.teachingSchedule,add);try{return fn.apply(this,arguments)}finally{state.teachingSchedule.splice(n,add.length)}}}

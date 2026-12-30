@@ -296,6 +296,7 @@ src/js/platform/engine/1217-backup-reader.js
 src/js/platform/engine/1203-work-copy.js
 src/js/platform/1203-work-copy.js
 src/js/platform/1218-backup-reader.js
+src/js/platform/1222-backup-worker.js
 src/js/platform/1204-handler-names.js
 src/js/platform/engine/1206-problem-report.js
 src/js/platform/1206-problem-report.js

@@ -93,7 +93,7 @@ async function bootStorage(){
  storageReady=true;render();
  setTimeout(()=>{save();autoBackupInit();(async()=>{try{if(navigator.storage&&navigator.storage.persisted&&!(await navigator.storage.persisted()))await navigator.storage.persist()}catch(e){}})()},0)}
 
-let abDir=null,abState='unsupported',abCfg={...AB_DEFAULT},abTimer=null,abRunning=false;
+let abDir=null,abState='unsupported',abCfg={...AB_DEFAULT},abTimer=null,abRunning=false,abMade=null;
 function abSupported(){return typeof window.showDirectoryPicker==='function'}
 async function abLoadCfgV143(){if(!idbDB)return;try{const c=await idbGet('backupConfig');if(c)abCfg={...AB_DEFAULT,...c};abDir=(await idbGet('backupDir'))||null}catch(e){}}
 async function abSaveCfg(){if(idbDB)try{await idbPut('backupConfig',abCfg)}catch(e){}}
@@ -103,8 +103,8 @@ async function abTick(){if(abState!=='on'||!backupDirty||abRunning)return;/* an 
 
 async function abBackupNowV143(manual){if(!abDir){appAlert('Choose a backup folder first.');return false}if(abRunning)return false;abRunning=true;
  try{let p=await abDir.queryPermission({mode:'readwrite'});if(p!=='granted'&&manual)p=await abDir.requestPermission({mode:'readwrite'});if(p!=='granted'){abState='paused';abRenderBar();return false}
-  const name=abFileName(new Date(),(await fcwMe()).tag);backupDirty=false;/* a change from here on belongs to the next backup */const payload=await fcBackupText({automatic:true},1);
-  await abWriteTo(abDir,name,payload,abCfg.oldNames);
+  const name=abFileName(new Date(),(await fcwMe()).tag);backupDirty=false;/* a change from here on belongs to the next backup */const made=await fcBackupMake({extra:{automatic:true},indent:1});
+  await abWriteTo(abDir,name,made,abCfg.oldNames);abMade=made;/* for the second folder */
   abCfg.lastBackupAt=new Date().toISOString();abCfg.lastFile=name;abCfg.lastError=null;abState='on';await abSaveCfg();abRenderBar();if(manual)tToast('Backup written: '+name);if(current==='settings')settings();return true}
  catch(e){backupDirty=true;abCfg.lastError=(e&&e.message)||String(e);await abSaveCfg();abState=e&&e.name==='NotAllowedError'?'paused':abState;abRenderBar();if(manual)appAlert('Automatic backup failed: '+abCfg.lastError);return false}
  finally{abRunning=false}}

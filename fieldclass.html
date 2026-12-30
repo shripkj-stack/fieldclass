@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1EZ+BNBd3jARbiQOgTxwK9ATF39MReyumo+7Eh559I4=' 'sha256-22INYAr9Sp/CyRCYNX4ZPwhuF+rs7iL03XWRiHWhU94=' 'sha256-ydOhMa6oua2/z2nUPoQgRBedhBeYrbgJJgAkvDphDoM=' 'sha256-B4H+IfEJomIpzGzZeiavsEtiBDCKvYiDp4ihghwgLwU=' 'sha256-WFVQg+XW0Q8PK0VSOtghmxeEhhEEXTPMBVWMepqyIJY=' 'sha256-1TysdyZluypddErZedAbC73NZuYz2+f+vrt7h2jw+58=' 'sha256-kAcRNLfB7lds69V22tfNoAeh+ar9cG/7nPIv+ENKtSA=' 'sha256-pV+OdtogW4LfpQ3CIwd+careaHBxt/X8OVAU0h79Aa0=' 'sha256-wIpQWfZ4QbEV3V7L4/gSKWINK7KC0xuao7lqJsHRvrY=' 'sha256-3p/jsymU+VPeUYdlfgkN1Zg7vWjWLQwrS78jkW4bfqc=' 'sha256-0CIhlRn8UssQsyknF/LMyFurY473NgiHeD/4orsjVog=' 'sha256-clUhxCZkZ2cPpgSf0PowO/93fDBo/909cxBsUsJlWUs=' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline' blob: data:; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob: data: https://registry.npmjs.org https://api.github.com/repos/shripkj-stack/fieldclass/releases/ https://raw.githubusercontent.com/shripkj-stack/fieldclass/; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; manifest-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#14243b">
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1EZ+BNBd3jARbiQOgTxwK9ATF39MReyumo+7Eh559I4=' 'sha256-BR5+wsomyi78xhdtYBf7vgfWfIxZVijiwzG7DCanPT8=' 'sha256-ydOhMa6oua2/z2nUPoQgRBedhBeYrbgJJgAkvDphDoM=' 'sha256-s6BSkr1mLRP7xue32phmBllk/sGU2kisBvxDKaz07lU=' 'sha256-WFVQg+XW0Q8PK0VSOtghmxeEhhEEXTPMBVWMepqyIJY=' 'sha256-1TysdyZluypddErZedAbC73NZuYz2+f+vrt7h2jw+58=' 'sha256-kAcRNLfB7lds69V22tfNoAeh+ar9cG/7nPIv+ENKtSA=' 'sha256-pV+OdtogW4LfpQ3CIwd+careaHBxt/X8OVAU0h79Aa0=' 'sha256-wIpQWfZ4QbEV3V7L4/gSKWINK7KC0xuao7lqJsHRvrY=' 'sha256-3p/jsymU+VPeUYdlfgkN1Zg7vWjWLQwrS78jkW4bfqc=' 'sha256-NUCOvAXC/9Z5dSrJD+IqYwN6kKKsjE1Sgq4Bt/zgoBU=' 'sha256-clUhxCZkZ2cPpgSf0PowO/93fDBo/909cxBsUsJlWUs=' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline' blob: data:; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob: data: https://registry.npmjs.org https://api.github.com/repos/shripkj-stack/fieldclass/releases/ https://raw.githubusercontent.com/shripkj-stack/fieldclass/; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; manifest-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#14243b">
 <title>FieldClass: Biology Research &amp; Teaching</title>
 <script>try{var t=localStorage.getItem("fieldclass_theme");if(t==="dark"||(t==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <style>/* v1.69 icon font, made by tools/icons.py from Lucide (https://lucide.dev, ISC licence, © Lucide contributors): the symbols in the pages are drawn as line icons in the colour of the text. */
@@ -1362,7 +1362,7 @@ function fcPush(to,a){for(const v of a===to?a.slice():a)to.push(v);return to.len
 /*fc-engine:end*/
 /*fc-engine:begin*/
 /* Computation from 000-start.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
-const APP_VERSION='2.1';
+const APP_VERSION='2.2';
 /* v1.46: video tutorials (defined early: the Home page uses them on first render) */
 const FC_CHANNEL='https://whatsapp.com/channel/0029Vb9TvfGGehEPOzVdm31r';
 const FC_PLAYLIST='https://www.youtube.com/playlist?list=PLO2b0mnKBkYE';
@@ -1636,7 +1636,7 @@ async function bootStorage(){
  storageReady=true;render();
  setTimeout(()=>{save();autoBackupInit();(async()=>{try{if(navigator.storage&&navigator.storage.persisted&&!(await navigator.storage.persisted()))await navigator.storage.persist()}catch(e){}})()},0)}
 
-let abDir=null,abState='unsupported',abCfg={...AB_DEFAULT},abTimer=null,abRunning=false;
+let abDir=null,abState='unsupported',abCfg={...AB_DEFAULT},abTimer=null,abRunning=false,abMade=null;
 function abSupported(){return typeof window.showDirectoryPicker==='function'}
 async function abLoadCfgV143(){if(!idbDB)return;try{const c=await idbGet('backupConfig');if(c)abCfg={...AB_DEFAULT,...c};abDir=(await idbGet('backupDir'))||null}catch(e){}}
 async function abSaveCfg(){if(idbDB)try{await idbPut('backupConfig',abCfg)}catch(e){}}
@@ -1646,8 +1646,8 @@ async function abTick(){if(abState!=='on'||!backupDirty||abRunning)return;/* an 
 
 async function abBackupNowV143(manual){if(!abDir){appAlert('Choose a backup folder first.');return false}if(abRunning)return false;abRunning=true;
  try{let p=await abDir.queryPermission({mode:'readwrite'});if(p!=='granted'&&manual)p=await abDir.requestPermission({mode:'readwrite'});if(p!=='granted'){abState='paused';abRenderBar();return false}
-  const name=abFileName(new Date(),(await fcwMe()).tag);backupDirty=false;/* a change from here on belongs to the next backup */const payload=await fcBackupText({automatic:true},1);
-  await abWriteTo(abDir,name,payload,abCfg.oldNames);
+  const name=abFileName(new Date(),(await fcwMe()).tag);backupDirty=false;/* a change from here on belongs to the next backup */const made=await fcBackupMake({extra:{automatic:true},indent:1});
+  await abWriteTo(abDir,name,made,abCfg.oldNames);abMade=made;/* for the second folder */
   abCfg.lastBackupAt=new Date().toISOString();abCfg.lastFile=name;abCfg.lastError=null;abState='on';await abSaveCfg();abRenderBar();if(manual)tToast('Backup written: '+name);if(current==='settings')settings();return true}
  catch(e){backupDirty=true;abCfg.lastError=(e&&e.message)||String(e);await abSaveCfg();abState=e&&e.name==='NotAllowedError'?'paused':abState;abRenderBar();if(manual)appAlert('Automatic backup failed: '+abCfg.lastError);return false}
  finally{abRunning=false}}
@@ -7148,7 +7148,7 @@ const UG=[
 <p><b>PDFs of papers.</b> On the <b>References</b> page click <b>＋ Add PDFs…</b> and choose many files at once. FieldClass reads the first two pages, finds the reference by its DOI, its title or the file name, and shows you the list to check. Each PDF is copied to the folder with a clear name, such as <i>Rahman 2021 Shade and the growth of tree seedlings.pdf</i>; your original file is not changed. <b>📄 PDF</b> opens the paper from the list and from Fast screening. If you put PDFs into the folders yourself, click <b>Look in the folder</b>.</p>
 <p><b>With a USB drive, on several computers (from version 1.89).</b> Your work itself stays in the browser. A copy of all of it goes to the folder <i>Workspace</i> a few seconds after each change; <b>📁 Copied</b> in the top bar shows the time. If a drive answers slowly or not at all, the top bar says <b>Drive is slow</b> (from version 2.0). Your work is safe in the browser. If the sign stays, close FieldClass, check the drive, and open FieldClass again.</p><ol><li><b>At the first computer:</b> choose the USB drive as the place for the FieldClass folder. In Settings, give the computer a name, for example <i>College</i>.</li><li><b>Before you unplug the drive:</b> click <b>📁 Copied → Copy now</b>, wait for the message, and eject the drive in Windows.</li><li><b>At the other computer:</b> open FieldClass and click <b>Open my FieldClass folder…</b> on Home (or <b>Settings &amp; Backup → FieldClass folder → Choose a place…</b>). Click <b>Open…</b> beside the copy. You see what is in it and what would change.</li><li><b>Choose Replace or Merge.</b> <i>Replace everything</i> makes the work here exactly the copy. <i>Merge</i> adds what is new and keeps what exists only here. A safety copy is kept first, and <b>Undo</b> goes back.</li><li><b>When you come back,</b> a message tells you that newer work of the other computer is in the folder. Nothing is taken over before you click.</li></ol><p>Each computer writes and deletes only its own files, so one cannot destroy the copy of another. Your work also stays in the browser of every computer where you opened it: on a shared computer, use <b>Erase everything…</b> in Settings when you finish. The browser asks for permission each time you open FieldClass: click <b>Allow folder</b> in the top bar. A USB drive can be lost or break, so keep a second copy elsewhere.</p>
 <p>The folder holds ordinary files that anyone with the drive can read. Backup protection covers the backups and the copy of your work, not the project folders and PDFs. Before you share or archive a project folder, take out the PDFs that you may not share.</p>
-<p><b>Is a backup good?</b> From version 1.89 FieldClass reads every automatic backup back after writing it, and deletes older ones only when the new one is correct. To test any backup file yourself, choose it under <b>Settings &amp; Backup → Check a backup file</b>: you see what is in it, and nothing is changed.</p>
+<p><b>Is a backup good?</b> From version 1.89 FieldClass reads every automatic backup back after writing it, and deletes older ones only when the new one is correct. To test any backup file yourself, choose it under <b>Settings &amp; Backup → Check a backup file</b>: you see what is in it, and nothing is changed.</p><p><b>Backups are made in the background (from version 2.2).</b> You can go on working while a backup or a copy of your work is being made, also with a large workspace and many attached files. A change that you make meanwhile goes into the next backup. The backup files are the same as before: versions 2.1 and 2.2 open each other’s files.</p>
 <h3>💾 Where should files be saved? (from version 2.0)</h3>
 <p>Tables, figures, reports, question papers and backups that you download can go to three places. Choose under <b>Settings &amp; Backup → Where should files be saved?</b></p>
 <ul>
@@ -7599,7 +7599,7 @@ ${BIO_TABS.map(([k,l])=>`<tr><td style="white-space:normal">${l} ✓</td><td sty
 <p>Keys: P pen, M highlighter, E eraser, S shapes, T text, V select, L pointer, Z or A enlarge a part, space bar + drag to move, 1–8 colours, N new page, arrows to turn the page, G all pages, H hide or show the tools, F full screen, + − 0 zoom, Ctrl+Z undo, Ctrl+Y redo, <b>?</b> a list of all keys.</p>
 <h3>Resource library</h3>
 <p>Study materials, presentations, infographics, question papers, videos, websites, practical manuals, reference documents and worksheets — <b>each linked to its course and to one or more topics</b> (or to the whole course). A resource can be a <b>web link</b>, a <b>file attached</b> to FieldClass (up to 10 MB; kept in this browser and included in backup files), or the <b>location</b> of a file on your computer or a drive. PDFs, pictures, plain text, audio and video open in a new tab; web pages (HTML), SVG and XML files are always downloaded instead, because they can contain code that would otherwise run inside FieldClass. Search by title, topic, notes or tags; filter by course, topic and type; view by course and topic or as one list. Saved exam papers and student quizzes appear automatically as question papers. Each topic in the syllabus links to its resources.</p>
-<div class="ugnote"><b>Attached files and backups.</b> <i>Download backup</i> includes attached files. Automatic folder backups write them once to a separate file, <code>fieldclass_attachments_….json</code> (one for each computer), in the backup folder; restore that file (Settings &amp; Backup → Restore) to bring the attachments back on another computer.</div>
+<div class="ugnote"><b>Attached files and backups.</b> <i>Download backup</i> includes attached files. Automatic folder backups write them once to a separate file, <code>fieldclass_attachments_….json</code> (one for each computer), in the backup folder; restore that file (Settings &amp; Backup → Restore) to bring the attachments back on another computer. One such file holds at most about 380 MB of attached files. With more, FieldClass tells you; use <i>Download backup</i> then, which makes several files.</div>
 <h3>Schedule &amp; assignments</h3><p>Classes and deadlines; upcoming ones also appear on the Home Dashboard. Planned lectures with a date are listed too. Export as CSV.</p>
 <h3>Question bank</h3>
 <p>Add questions — MCQ, true/false, fill in the blank, short answer, long answer, diagram, practical and case-based — with course, topic, marks, difficulty (easy, moderate, difficult), Bloom’s level and an answer or key. Filter by course, topic (drop-down) or type. Import many at once with the <b>CSV template</b>, or exchange questions with colleagues as a FieldClass question file.</p>
@@ -10424,13 +10424,13 @@ async function abLoadCfg(){await abLoadCfgV143();abCfg={...AB2_DEFAULT,...abCfg}
 async function ab2Perm(ask){if(!abDir2)return 'off';let p='prompt';try{p=await abDir2.queryPermission({mode:'readwrite'});if(p!=='granted'&&ask)p=await abDir2.requestPermission({mode:'readwrite'})}catch(e){if(e&&e.name==='NotFoundError')return 'missing';p='prompt'}return p==='granted'?'on':'paused'}
 async function autoBackupInit(){await autoBackupInitV143();if(abDir2&&abSupported()){ab2State=await ab2Perm(false);abRenderBar();if(current==='settings')settings()}await fcStep('fcdInit');if(current==='settings')settings()}
 /* write one backup file into a folder, read it back, and only then delete older ones: those of this computer beyond abCfg.keep, except the last one of each of the 7 latest days (v1.98) */
-async function abWriteTo(dir,name,payload,old){await fcwPut(dir,name,payload);abCfg.checkedAt=new Date().toISOString();
+async function abWriteTo(dir,name,made,old){await fcwPut(dir,name,made);abCfg.checkedAt=new Date().toISOString();
  const names=[];for await(const [n,h] of dir.entries())if(h.kind==='file')names.push(n);for(const n of fcwPrune(names,(await fcwMe()).tag,abCfg.keep,old,7))try{await dir.removeEntry(n)}catch(e){}}
-async function ab2Backup(manual,name0){if(!abDir2)return null;let st=await ab2Perm(manual);if(st!=='on'){ab2State=st;return false}
- const name=name0||abFileName(new Date(),(await fcwMe()).tag),payload=await fcBackupText({automatic:true},1);
- try{await abWriteTo(abDir2,name,payload,abCfg.oldNames2);abCfg.last2At=new Date().toISOString();abCfg.last2File=name;abCfg.last2Error=null;ab2State='on';ab2Hidden=false;return true}
+async function ab2Backup(manual,name0,made0){if(!abDir2)return null;let st=await ab2Perm(manual);if(st!=='on'){ab2State=st;return false}
+ const name=name0||abFileName(new Date(),(await fcwMe()).tag),made=made0||await fcBackupMake({extra:{automatic:true},indent:1});
+ try{await abWriteTo(abDir2,name,made,abCfg.oldNames2);abCfg.last2At=new Date().toISOString();abCfg.last2File=name;abCfg.last2Error=null;ab2State='on';ab2Hidden=false;return true}
  catch(e){abCfg.last2Error=(e&&e.message)||String(e);ab2State=e&&(e.name==='NotFoundError'||e.name==='NotReadableError'||e.name==='InvalidStateError')?'missing':e&&e.name==='NotAllowedError'?'paused':'missing';return false}}
-async function abBackupNowV144(manual){const ok=await abBackupNowV143(manual);if(!abDir2||!abDir)return ok;const before=ab2State,ok2=await ab2Backup(manual,ok?abCfg.lastFile:null);await abSaveCfg();abRenderBar();
+async function abBackupNowV144(manual){const ok=await abBackupNowV143(manual),made=abMade;abMade=null;if(!abDir2||!abDir)return ok;const before=ab2State,ok2=await ab2Backup(manual,ok?abCfg.lastFile:null,ok?made:null);await abSaveCfg();abRenderBar();
  if(manual&&ok2===false)tToast(ab2State==='paused'?'Second backup folder: permission needed':'Second backup folder not available — the backup was written to the first folder only');
  else if(!manual&&ok2===false&&before==='on'&&ab2State==='missing')tToast('Second backup folder not available (drive unplugged?). Backups continue in the first folder.');
  if(current==='settings')settings();return ok}
@@ -11174,15 +11174,15 @@ async function t152FileKeys(){if(!idbDB)return [];return new Promise(res=>{try{c
 /* the attached files in groups that fit into one backup file each (bytes) */
 const FCB_PART=180*1024*1024;
 async function t152FileParts(max){const P=[];let b=0;for(const fid of t152FileRefs()){const f=await t152FileGet(fid);if(!f)continue;const z=(f.size||(f.data&&f.data.byteLength)||0);if(!P.length||b+z>max){P.push([]);b=0}P[P.length-1].push(fid);b+=z}return P}
-async function t152FilesExport(only){const out={};for(const fid of only||t152FileRefs()){const f=await t152FileGet(fid);if(f)out[fid]={name:f.name,type:f.type,size:f.size,data:t152B64(f.data)}}return out}
 /* returns {n: put here, bad: damaged and left out} */
 async function t152FilesImport(files){let n=0,bad=0;if(!files||typeof files!=='object')return {n,bad};for(const [fid,f] of Object.entries(files)){if(!/^f[\w.-]+$/.test(fid)||!f||typeof f.data!=='string'){bad++;continue}try{if(await t152FileGet(fid))continue;const data=t152FromB64(f.data);if(Number.isFinite(f.size)&&f.size!==data.byteLength){bad++;continue}await idbPut('fcfile:'+fid,{name:String(f.name||'file'),type:String(f.type||'application/octet-stream'),size:data.byteLength,data,saved:Date.now()});n++}catch(e){bad++;console.warn('file import',e)}}return {n,bad}}
 async function t152FilesSize(){let n=0,b=0;for(const fid of t152FileRefs()){const f=await t152FileGet(fid);if(f){n++;b+=f.size||0}}return {n,b}}
 
 /* ---------- integration: backups with attachments, restore, schedule, overview, sample ---------- */
 /* Automatic backup (a step of abBackupNow): attached files, written once to fieldclass_attachments_<mark of this computer>.json */
-async function t152BackupAttachments(ok){try{const me=await fcwMe(),refs=[...t152FileRefs()].sort(),sig=me.tag+refs.join(',');if(ok&&abDir&&refs.length&&sig!==abCfg.filesSig){const payload=JSON.stringify({app:'FieldClass',version:APP_VERSION,exported:new Date().toISOString(),fieldclassAttachments:true,files:await t152FilesExport()});
-  /* v1.89: one file for each computer, read back after writing */const w1=d=>fcwPut(d,`fieldclass_attachments_${me.tag}.json`,payload);await w1(abDir);if(abDir2)try{await w1(abDir2)}catch(e){}abCfg.filesSig=sig;await abSaveCfg()}}catch(e){console.warn('attachments backup',e)}}
+let T152_FILES_SAID=false;
+async function t152BackupAttachments(ok){try{const me=await fcwMe(),refs=[...t152FileRefs()].sort(),sig=me.tag+refs.join(',');if(ok&&abDir&&refs.length&&sig!==abCfg.filesSig){const made=await fcBackupMake({only:true,extra:{fieldclassAttachments:true},files:refs});
+  /* v1.89: one file for each computer, read back after writing */const w1=d=>fcwPut(d,`fieldclass_attachments_${me.tag}.json`,made);await w1(abDir);if(abDir2)try{await w1(abDir2)}catch(e){}abCfg.filesSig=sig;await abSaveCfg()}}catch(e){console.warn('attachments backup',e);/* v2.2: said once, not only written to the console */if(!T152_FILES_SAID){T152_FILES_SAID=true;fcToast('The attached files could not be written to your backup folder. '+(e&&e.message||''),{kind:'warn',timeout:60000})}}}
 /* planned lectures appear in the class schedule and the overview */
 function t152LecPseudo(){return state.lectures.filter(l=>l.date&&l.status!=='Cancelled').map(l=>{const c=t152Course(l.courseId);return c?{id:'lec:'+l.id,date:l.date,time:l.time||'',course:c.title,topic:`Lecture ${l.no} · ${t152LecTitle(l)}${l.status==='Postponed'?' (postponed)':''}`,location:'',notes:'',done:l.status==='Taught',_lec:true}:null}).filter(Boolean)}
 function t152WithLectures(fn){return function(){t152Norm();const add=t152LecPseudo(),n=state.teachingSchedule.length;fcPush(state.teachingSchedule,add);try{return fn.apply(this,arguments)}finally{state.teachingSchedule.splice(n,add.length)}}}
@@ -12983,12 +12983,10 @@ async function fcDeriveKey(password,salt,iter,extractable=false){const base=awai
  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},base,{name:'AES-GCM',length:256},extractable,['encrypt','decrypt'])}
 async function fcProtLoad(){if(FC_PROT)return FC_PROT;try{const p=idbDB&&await idbGet(FC_PROT_KEY);FC_PROT=p&&p.on&&p.key?p:{on:false}}catch(e){FC_PROT={on:false}}return FC_PROT}
 function fcProtOn(){return !!(FC_PROT&&FC_PROT.on&&FC_PROT.key)}
-/* encrypt a backup text with the stored key (or a given one) */
-async function fcEncryptText(text,P){P=P||FC_PROT;const gz=typeof CompressionStream==='function',iv=crypto.getRandomValues(new Uint8Array(12)),plain=await fcGzip(new TextEncoder().encode(text),gz);
- const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},P.key,plain));let meta={};try{const m=JSON.parse(text);meta={version:m.version,exported:m.exported,automatic:!!m.automatic,attachments:!!m.fieldclassAttachments}}catch(e){}
+/* encrypt a backup (a text, or its bytes with meta) with the stored key (or a given one) */
+async function fcEncryptText(text,P,about){P=P||FC_PROT;const gz=typeof CompressionStream==='function',iv=crypto.getRandomValues(new Uint8Array(12)),plain=await fcGzip(typeof text==='string'?new TextEncoder().encode(text):text,gz);
+ const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},P.key,plain));let meta=about||{};if(!about)try{const m=JSON.parse(text);meta={version:m.version,exported:m.exported,automatic:!!m.automatic,attachments:!!m.fieldclassAttachments}}catch(e){}
  return JSON.stringify({app:'FieldClass',encrypted:FC_ENC_NAME,format:1,...meta,note:'This FieldClass backup is protected with a password. Open FieldClass, go to Settings & Backup → Restore backup, choose this file and enter the password.',hint:P.hint||undefined,kdf:{name:'PBKDF2-SHA-256',iterations:P.iter,salt:fcB64(P.salt)},iv:fcB64(iv),gzip:gz,data:fcB64(ct)})}
-/* every backup file FieldClass writes goes through here */
-async function fcSeal(text){await fcProtLoad();if(!fcProtOn())return text;return fcEncryptText(text)}
 
 async function fcOpenSealed(o,password){if(o.encrypted!==FC_ENC_NAME||o.format!==1)throw new Error('This protected backup was made by a newer version of FieldClass. Update FieldClass and try again.');
  const iter=+(o.kdf||{}).iterations;if(!(iter>=10000&&iter<=10000000))throw new Error('The file is damaged (unexpected key settings).');
@@ -13006,9 +13004,9 @@ let FCB_AT=0;/* a second click while the backup is being made does not start ano
 async function v10ExportBackup(){if(Date.now()-FCB_AT<20000){tToast('The backup is being made already.');return}FCB_AT=Date.now();let W=null;try{const parts=await t152FileParts(FCB_PART);
  if(parts.length||fcWsLength(idbWritten||{})>3e7){W=fcToast('Making the backup…',{icon:'💾',timeout:600000});await new Promise(r=>setTimeout(r,40))}await fcExportBackup(parts,()=>{FCB_AT=0;if(W)W.remove()})}finally{FCB_AT=0;if(W)W.remove()}}
 async function fcExportBackup(parts,ready){const name='fieldclass_backup_v'+APP_VERSION+'_'+tToday(),prot=()=>fcProtOn()?'_protected':'';
- try{const one=parts.length<2,text=await fcSeal(await fcBackupText({},2,one&&parts.length?await t152FilesExport(parts[0]):null));if(one)ready();await new Promise(r=>setTimeout(r,0));if(!await download(text,name+prot()+'.json','application/json'))return;if(one)abMarkManual();let whole=true;
+ try{const one=parts.length<2,M=await fcBackupMake({indent:2,files:one?parts[0]:null});if(one)ready();if(!await download(M.bytes,name+prot()+'.json','application/json'))return;if(one)abMarkManual();let whole=true;
   /* attached files that are too many for one file come in files of their own */
-  if(!one)for(let i=0;i<parts.length;i++){await new Promise(r=>setTimeout(r,700));if(!await download(await fcSeal(JSON.stringify({app:'FieldClass',version:APP_VERSION,exported:new Date().toISOString(),fieldclassAttachments:true,part:[i+1,parts.length],files:await t152FilesExport(parts[i])})),`${name}_attached_files_${i+1}_of_${parts.length}${prot()}.json`,'application/json'))whole=false}
+  if(!one)for(let i=0;i<parts.length;i++){await new Promise(r=>setTimeout(r,700));if(!await download((await fcBackupMake({only:true,extra:{fieldclassAttachments:true,part:[i+1,parts.length]},files:parts[i]})).bytes,`${name}_attached_files_${i+1}_of_${parts.length}${prot()}.json`,'application/json'))whole=false}
   if(!one&&whole)abMarkManual();if(!one&&!whole)appAlert('Not all files with your attached files were saved, so this backup is not complete. Make it again and save every file.','Backup not complete');
   else if(!one)appAlert(`Your attached files are too large for one file. ${fcPl(parts.length+1,'file')} were downloaded: the backup, and ${fcPl(parts.length,'file')} with the attached files. Keep them together. To restore, open the backup first, then the others one by one.`,'Backup downloaded');else if(fcProtOn())tToast('Backup downloaded, protected with your password.')}
  catch(e){fcErr('The backup could not be made. Your work is safe in this browser. Close other tabs and programs and try again.',e)}}
@@ -16676,28 +16674,26 @@ const FCW={me:null,st:'wait',busy:false,again:false,t:null,ms:0,err:'',at:0,sinc
 const FC_SLOW='The drive may be slow, or it no longer answers. Your work is safe in this browser. If nothing changes, close FieldClass, check the drive, and open FieldClass again.';
 function fcWatch(p,ms,say){const t=setTimeout(say,ms);return p.finally(()=>clearTimeout(t))}
 function fcwStuck(){return FCW.busy&&FCW.since>0&&Date.now()-FCW.since>FCW.limit}
-function fcwTime(text){FCW.limit+=text.length/1000;return text}
+function fcwTime(made){FCW.limit+=made.bytes.length/1000;return made}
 /* the mark and the name of this computer (this browser); kept outside the workspace, so a restore does not carry it to another one */
 async function fcwMe(){if(FCW.me)return FCW.me;let m=null;try{m=await idbGet('fcDevice')}catch(e){}if(!m||!m.tag){const os=/Windows/.test(navigator.userAgent)?'Windows':/Mac/.test(navigator.userAgent)?'Mac':/CrOS/.test(navigator.userAgent)?'Chromebook':/Linux/.test(navigator.userAgent)?'Linux':'';m={tag:fcwTag(crypto.getRandomValues(new Uint8Array(5))),name:`${os?os+' ':''}computer`};try{await idbPut('fcDevice',m)}catch(e){}}return FCW.me=FCW.me||m}
-/* write a file and read it back: the same text, readable as a backup, and with protection on it opens with the key */
-async function fcwPut(dir,name,payload){const text=await fcSeal(payload),bad=()=>{throw new Error(`The file “${name}” could not be read back correctly. Check the drive, or choose another folder.`)};await fcdWrite(dir,name,text);
- const back=new TextDecoder().decode(await fcdRead(dir,name)||new Uint8Array());if(back!==text)bad();if(text!==payload){try{const o=JSON.parse(back);let p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:fcUnB64(o.iv)},FC_PROT.key,fcUnB64(o.data)));if(o.gzip)p=await fcGunzip(p);if(new TextDecoder().decode(p)!==payload)bad()}catch(e){bad()}}}
+/* write a file (made by fcBackupMake) and read it back: the same bytes, and with protection on it opens with the key */
+async function fcwPut(dir,name,made){await fcdWrite(dir,name,made.bytes);if(!await fcBackupSame(()=>fcdRead(dir,name),made))throw new Error(`The file “${name}” could not be read back correctly. Check the drive, or choose another folder.`)}
 function fcwOn(){return !!FCD.dir&&!abCfg.wsOff}
 /* a step of save() */
 function fcwChanged(){if(!fcwOn())return;if(!FCW.busy&&FCW.st==='ok'){FCW.st='wait';fcwChip()}else if(FCW.busy)FCW.again=true;fcwPlan()}
 function fcwPlan(){if(FCW.t||FCD.st!=='on')return;FCW.t=setTimeout(()=>{FCW.t=null;fcwWrite()},Math.max(window.FCW_WAIT||12000,FCW.ms*20))}
-/* the work without the time of saving: the same text means that nothing changed */
-async function fcwSig(){const {_savedAt,appVersion,...s}=state;return rvSha256(JSON.stringify(s))}
 async function fcwWrite(){if(!fcwOn()||FCD.st!=='on'||!storageReady||window.__fcErasing)return false;if(FCW.busy){FCW.again=true;return false}const me=await fcwMe();if(FCW.busy){FCW.again=true;return false}FCW.busy=true;FCW.again=false;FCW.since=Date.now();FCW.limit=window.FCW_LIMIT||60000;const t0=performance.now();let ok=false;
- try{const n=fcUserItems(),sig=me.tag+(fcProtOn()?'p':'')+await fcwSig(),name=fcwFile('work',me.name,me.tag),d=await fcdDir(FCW_DIR),had=(await fcdNames(d)).includes(name);
-  if(had&&sig===abCfg.wsSig){FCW.st='ok';FCW.err='';ok=true}
+ try{const name=fcwFile('work',me.name,me.tag),d=await fcdDir(FCW_DIR),had=(await fcdNames(d)).includes(name),n=fcUserItems(),
+   /* the mark is the check value of the work without the time of saving: the same mark means that nothing changed */made=had||n?await fcBackupMake({extra:{workCopy:true,computer:me},sig:me.tag,had:had&&abCfg.wsSig}):{};
+  if(made.same){FCW.st='ok';FCW.err='';ok=true}
   /* an empty workspace makes no copy */
-  else if(!had&&!n){FCW.st='ok';FCW.err='';abCfg.wsAt=null;ok=true}
+  else if(!made.bytes){FCW.st='ok';FCW.err='';abCfg.wsAt=null;ok=true}
   else{FCW.st='busy';fcwChip();
    if(had&&fcwShrinks(+abCfg.wsItems||0,n)){const old=await fcdRead(d,name),N=await fcdNames(d);let b=ioStamp(),k=fcwFile('work',me.name,me.tag,b);for(let i=2;N.includes(k);i++)k=fcwFile('work',me.name,me.tag,`${b} ${i}`);await fcdWrite(d,k,old)}
-   await fcwPut(d,name,fcwTime(await fcBackupText({workCopy:true,computer:me})));
-   const refs=[...t152FileRefs()].sort(),fs=me.tag+(fcProtOn()?'p':'')+refs.join(','),fn=fcwFile('files',me.name,me.tag);if(refs.length&&(fs!==abCfg.wsFiles||!(await fcdNames(d)).includes(fn))){await fcwPut(d,fn,fcwTime(JSON.stringify({app:'FieldClass',version:APP_VERSION,exported:new Date().toISOString(),fieldclassAttachments:true,files:await t152FilesExport()})));abCfg.wsFiles=fs}
-   abCfg.wsSig=sig;abCfg.wsItems=n;abCfg.wsAt=new Date().toISOString();await abSaveCfg();FCW.st='ok';FCW.err='';ok=true}}
+   await fcwPut(d,name,fcwTime(made));
+   const refs=[...t152FileRefs()].sort(),fs=me.tag+(fcProtOn()?'p':'')+refs.join(','),fn=fcwFile('files',me.name,me.tag);if(refs.length&&(fs!==abCfg.wsFiles||!(await fcdNames(d)).includes(fn))){await fcwPut(d,fn,fcwTime(await fcBackupMake({only:true,extra:{fieldclassAttachments:true},files:refs})));abCfg.wsFiles=fs}
+   abCfg.wsSig=made.sig;abCfg.wsItems=n;abCfg.wsAt=new Date().toISOString();await abSaveCfg();FCW.st='ok';FCW.err='';ok=true}}
  catch(e){FCW.st='err';FCW.err=e&&e.message||String(e);if(e&&/^(NotFoundError|InvalidStateError|NotReadableError)$/.test(e.name))FCD.st='missing';else if(e&&e.name==='NotAllowedError')FCD.st='ask';console.warn('copy of the work',e)}
  finally{FCW.busy=false;FCW.ms=performance.now()-t0;fcwChip();fcwCardLine();if(FCW.again&&ok){FCW.st='wait';fcwChip();fcwPlan()}}return ok}
 /* the folder is ready (again) */
@@ -16773,6 +16769,52 @@ function fcBackupNotes(O){const N=[],b=O.broken;if(O.newer)N.push(`<b>Made with 
  return N.map(x=>`<div class="notice warn fcbnote">${x}</div>`).join('')}
 /* the attached files of a backup; files that are here already are not changed */
 async function fcBackupFiles(files){const r=await t152FilesImport(files);if(r.n||r.bad)setTimeout(()=>{appNotice(`Restored ${fcPl(r.n,'attached file')}.${r.bad?` ${fcPl(r.bad,'attached file')} in the backup ${r.bad===1?'is':'are'} damaged and ${r.bad===1?'was':'were'} left out.`:''}`)},400);return r}
+/* ===================== v2.2 — backups are made in the background =====================
+   A backup of a large workspace, or one with large attached files, stopped the page for seconds. The page now only takes a snapshot of the
+   workspace, as it does for every save. The rest (the text of the file, the check value, the password protection, the conversion of attached
+   files, and the check of the file that was read back) is done in a worker, which ends with the backup.
+   The file has the same format as before. The page does the same work with the same code when a worker is not available, fails, or does not
+   answer. FC_BKW_OFF = true turns the worker off; FC_BKW counts how the backups were made. */
+let FC_BKW_OFF=false;const FC_BKW={worker:0,page:0,why:''};
+/* everything that a backup needs from the page, taken in one moment (no await before it) */
+function fcBackupSnap(){return fcWsJoin(fcWsParts(state))}
+/* The work itself: runs in the worker, and on the page as the fallback. It uses only the functions in FC_BKW_FN.
+   add: an attached file; make: the bytes of the finished file, and what is needed to check it; check: is this the file that was written? */
+function fcbOps(){let files={};const enc=new TextEncoder(),keep=x=>{const {_savedAt,appVersion,...s}=x;return s};return {
+ add(x){files[x.fid]={name:x.f.name,type:x.f.type,size:x.f.size,data:t152B64(x.f.data)};return true},
+ async make(j){const F=files;files={};const {head,snap,indent}=j,more=Object.keys(F).length?{files:F}:{};let sig='',text;
+  if(snap!=null){const st=JSON.parse(snap);if(j.sig){sig=j.sig+await rvSha256(JSON.stringify(keep(st)));if(sig===j.had)return {same:true,sig}}
+   const h=await rvSha256(snap);text=JSON.stringify({...head,check:'@@CHECK@@',state:st,...more},null,indent).replace('"@@CHECK@@"',()=>h?JSON.stringify('sha256:'+h):'null')}
+  else text=JSON.stringify({...head,...more},null,indent);
+  let bytes=enc.encode(text),plain='';text='';
+  if(j.lock){plain=await rvSha256(bytes);bytes=enc.encode(await fcEncryptText(bytes,j.lock,{version:head.version,exported:head.exported,automatic:!!head.automatic,attachments:!!head.fieldclassAttachments}))}
+  const hash=await rvSha256(bytes);if(!hash||(j.lock&&!plain))throw new Error('no check value');return {bytes,hash,plain,sig}},
+ /* the same bytes; and with protection on, the file opens with the key and holds the same backup */
+ async check(j){if(await rvSha256(j.bytes)!==j.hash)return false;if(!j.lock)return true;
+  try{const o=JSON.parse(new TextDecoder().decode(j.bytes));let p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:fcUnB64(o.iv)},j.lock.key,fcUnB64(o.data)));if(o.gzip)p=await fcGunzip(p);return await rvSha256(p)===j.plain}catch(e){return false}}}}
+const FC_BKW_FN=()=>[fcbOps,rvSha256,fcGzip,fcGunzip,fcEncryptText,fcB64,fcUnB64,t152B64];
+const FC_BKW_BOOT=`
+;var OPS=fcbOps();self.onmessage=async function(e){var d=e.data;try{var r=await OPS[d.op](d.x);postMessage({n:d.n,r:r},r&&r.bytes?[r.bytes.buffer]:[])}catch(err){postMessage({n:d.n,error:String(err&&err.message||err),big:!!err&&err.name==='RangeError'})}};postMessage({ready:true});`;
+/* a worker for one backup: ask(op, x, transfer, bytes) and end(). An answer may take one minute, and one second for each megabyte */
+function fcbWorker(){return new Promise((res,rej)=>{const src=FC_BKW_FN().map(String).join('\n')+`\nconst FC_ENC_NAME=${JSON.stringify(FC_ENC_NAME)};let FC_PROT=null;`+FC_BKW_BOOT,url=URL.createObjectURL(new Blob([src],{type:'text/javascript'})),k=new Worker(url),wait=new Map();let n=0,on=false;
+ const end=()=>{clearTimeout(t);k.terminate();URL.revokeObjectURL(url);wait.clear()},fail=m=>{const L=[...wait.values()],e=new Error(m);end();if(!on)rej(e);L.forEach(p=>p.no(e))},t=setTimeout(()=>fail('no answer at the start'),window.FC_BKW_LIMIT||15000);
+ k.onerror=e=>{if(e.preventDefault)e.preventDefault();fail(e.message||'the worker failed')};k.onmessageerror=()=>fail('an answer could not be read');
+ k.onmessage=e=>{const d=e.data||{};if(d.ready){on=true;clearTimeout(t);URL.revokeObjectURL(url);res({end,ask:(op,x,move=[],size=0)=>new Promise((ok,no)=>{const i=++n,late=setTimeout(()=>fail('no answer'),(window.FC_BKW_LIMIT||60000)+size/1000);wait.set(i,{ok:v=>{clearTimeout(late);ok(v)},no:v=>{clearTimeout(late);no(v)}});try{k.postMessage({n:i,op,x},move)}catch(err){wait.delete(i);clearTimeout(late);no(err)}})});return}
+  const p=wait.get(d.n);if(!p)return;wait.delete(d.n);if(d.error!==undefined)p.no(d.big?fcbTooBig():new Error(d.error));else p.ok(d.r)}})}
+/* a browser cannot hold a longer text; trying again on the page would only stop it */
+function fcbTooBig(){return Object.assign(new Error('Your attached files together are too large for one file (at most about 380 MB). Use “Download backup” in Settings & Backup: it makes several files.'),{big:true})}
+/* job(ask) in the worker; when that is not possible, the whole job once more on the page */
+async function fcbRun(job){let W=null;if(!FC_BKW_OFF&&typeof Worker==='function')try{W=await fcbWorker();const r=await job(W.ask);FC_BKW.worker++;return r}catch(e){if(e&&e.big)throw e;FC_BKW.why=e&&e.message||String(e);console.warn('The backup is made on the page instead.',FC_BKW.why)}finally{if(W)W.end()}
+ const O=fcbOps();FC_BKW.page++;return job(async(op,x)=>O[op](x))}
+/* Make the file of a backup. o.extra: added at its beginning; o.files: the attached files to put in; o.only: attached files without the workspace;
+   o.sig and o.had: the mark of the work, and the mark of the last copy (nothing is made when they are the same).
+   Returns {bytes, hash, plain, lock, sig} for fcwPut and download, or {same:true, sig} */
+async function fcBackupMake(o){const snap=o.only?null:fcBackupSnap(),head={app:'FieldClass',version:APP_VERSION,exported:new Date().toISOString(),...(o.extra||{})};await fcProtLoad();
+ const lock=fcProtOn()?{key:FC_PROT.key,iter:FC_PROT.iter,salt:FC_PROT.salt,hint:FC_PROT.hint}:null,sig=o.sig?o.sig+(lock?'p':''):'';
+ const R=await fcbRun(async ask=>{let size=snap?snap.length*2:0;for(const fid of o.files||[]){const f=await t152FileGet(fid);if(!f)continue;const data=f.data instanceof ArrayBuffer?f.data:new Uint8Array(f.data||0).slice().buffer,z=data.byteLength;size+=z*2;await ask('add',{fid,f:{name:f.name,type:f.type,size:f.size,data}},[data],z)}
+  return ask('make',{head,snap,indent:o.indent,lock,sig,had:o.had},[],size)});R.lock=lock;return R}
+/* does the file hold what fcBackupMake made? read() gives its bytes */
+function fcBackupSame(read,M){return fcbRun(async ask=>{const b=await read();return !!b&&ask('check',{bytes:b,hash:M.hash,plain:M.plain,lock:M.lock},[b.buffer],b.length*2)})}
 /* Written by tools/handlers.mjs. Do not edit: run node tools/handlers.mjs after adding a button.
    The only names that the text of a button (data-onclick="…") may use, and the only properties. */
 const FC_ON_NAMES={

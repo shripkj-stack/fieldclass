@@ -522,6 +522,7 @@ as downloads on the workflow run.
 | `html-injection.spec.mjs` | a workspace with HTML in every field runs none of it, on any page, tab, quiz code or dialog |
 | `accessibility.spec.mjs` | axe-core WCAG 2.1 A/AA on every page, tab, chart type and the main dialogs, light and dark |
 | `messages.spec.mjs` | toasts with Undo after a delete and a reset, form errors announced, the safety net for unexpected errors |
+| `backup-worker.spec.mjs` | backups from the worker and from the page are the same bytes; protected files; a worker that fails; both folders |
 | `backup-reader.spec.mjs` | cut-off, changed, empty, newer and protected backup files; attached files after the decision; daily automatic backups |
 | `workspace-schema.spec.mjs` | every key the app writes is in `FC_WORKSPACE`; a damaged backup is repaired on restore; `fcUpdate` |
 | `scenarios.spec.mjs` | the test guide recommends the right method, with the right warnings, for each design in `validation/scenarios.json`; the method registry on the Validation page |
@@ -569,12 +570,19 @@ would become different apps. Storage belongs to the origin, not to the folder: t
 has set *Settings → Pages → Source* to *GitHub Actions* and the repository variable `PAGES_READY` to `true`.
 Test: `web-app.spec.mjs`.
 
-**Backup files (v1.98).** Every backup is written by `fcBackupText()` and opened by `fcBackupOpen()` (`1218-backup-reader.js`). The file holds
+**Backup files (v1.98).** Every backup is written by `fcBackupMake()` (v2.2, below) and opened by `fcBackupOpen()` (`1218-backup-reader.js`). The file holds
 `check`, the SHA-256 of the state as compact JSON; a program that changes a file should leave it out. `engine/1217-backup-reader.js` reads
 as much as possible of a cut or damaged file (`fcBackupRead`): it goes on at the next record by its line and indentation, so keep one line
 for each kind of record. `tests/backup_reader.mjs` cuts a file at every character and damages every byte: no record may come out changed or
 under another kind. A new field that a page cannot do without goes into `FC_WS_SHAPE` (`000a-workspace-schema.js`), which repairs a wrong
 shape on loading. One database entry holds at most about 127 MB in Chrome: `idbPut` keeps larger safety copies and files as a Blob.
+
+**Backups in the background (v2.2).** `fcBackupMake(o)` in `1222-backup-worker.js` takes a snapshot of the workspace in one moment (the same work as
+one save) and makes the file in a worker of its own: text, check value, protection, base64 of attached files. `fcwPut()` writes the bytes and
+`fcBackupSame()` compares the file that was read back, by SHA-256 and, when protected, by opening it. The worker is built from the functions in
+`FC_BKW_FN` with their own source, so these may use nothing else of the page. When the worker cannot start, fails, or does not answer in time, the
+whole job runs once more on the page with the same functions. `fcBackupText()` stays for the recovery screen and safety copies, and is the reference in
+`backup-worker.spec.mjs`: both must give the same bytes.
 
 **Release gate.** In the repository's settings, protect the `main` branch so that changes are accepted only when the
 three jobs pass (Settings → Branches → Add rule → *Require status checks to pass*).

@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 2.1)
+# FieldClass: Biology Research & Teaching — User guide (version 2.2)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -146,6 +146,8 @@ Each computer writes and deletes only its own files, so one cannot destroy the c
 The folder holds ordinary files that anyone with the drive can read. Backup protection covers the backups and the copy of your work, not the project folders and PDFs. Before you share or archive a project folder, take out the PDFs that you may not share.
 
 **Is a backup good?** From version 1.89 FieldClass reads every automatic backup back after writing it, and deletes older ones only when the new one is correct. To test any backup file yourself, choose it under **Settings & Backup → Check a backup file**: you see what is in it, and nothing is changed.
+
+**Backups are made in the background (from version 2.2).** You can go on working while a backup or a copy of your work is being made, also with a large workspace and many attached files. A change that you make meanwhile goes into the next backup. The backup files are the same as before: versions 2.1 and 2.2 open each other’s files.
 
 ### 💾 Where should files be saved? (from version 2.0)
 
@@ -1311,7 +1313,7 @@ Keys: P pen, M highlighter, E eraser, S shapes, T text, V select, L pointer, Z o
 
 Study materials, presentations, infographics, question papers, videos, websites, practical manuals, reference documents and worksheets — **each linked to its course and to one or more topics** (or to the whole course). A resource can be a **web link**, a **file attached** to FieldClass (up to 10 MB; kept in this browser and included in backup files), or the **location** of a file on your computer or a drive. PDFs, pictures, plain text, audio and video open in a new tab; web pages (HTML), SVG and XML files are always downloaded instead, because they can contain code that would otherwise run inside FieldClass. Search by title, topic, notes or tags; filter by course, topic and type; view by course and topic or as one list. Saved exam papers and student quizzes appear automatically as question papers. Each topic in the syllabus links to its resources.
 
-**Attached files and backups.** *Download backup* includes attached files. Automatic folder backups write them once to a separate file, `fieldclass_attachments_….json` (one for each computer), in the backup folder; restore that file (Settings & Backup → Restore) to bring the attachments back on another computer.
+**Attached files and backups.** *Download backup* includes attached files. Automatic folder backups write them once to a separate file, `fieldclass_attachments_….json` (one for each computer), in the backup folder; restore that file (Settings & Backup → Restore) to bring the attachments back on another computer. One such file holds at most about 380 MB of attached files. With more, FieldClass tells you; use *Download backup* then, which makes several files.
 
 ### Schedule & assignments
 

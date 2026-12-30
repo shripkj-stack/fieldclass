@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.2 — not released yet
+**Backups no longer interrupt your work.** No result changes: the reference values are the same as in 2.1. The backup files have the same format, and versions 2.1 and 2.2 open each other’s files.
+
+**Better**
+- Backups, the copy of your work in the FieldClass folder, and the check of the written file are made in the background. On a slow computer (simulated) with 10,000 references, 100,000 rows of data and 120 MB of attached files, the page was stopped for up to 1.8 seconds at a time before, and now for about 0.2 seconds.
+- With two backup folders, the backup is made once and written to both, so both hold exactly the same file.
+- When attached files cannot be written to the backup folder, for example because together they are larger than about 380 MB, you are told. Before, this was not shown.
+
+**For developers**
+- `platform/1222-backup-worker.js`; the page does the same work with the same code when a worker is not available. New test: `backup-worker.spec.mjs`.
+
 ## 2.1 — 2026-12-30
 **How strong is the evidence? Bayesian analyses, beside the ordinary ones.** No earlier result changes, and saved work is the same. 3116 of 3116 values agree with R (2990 in 2.0).
 

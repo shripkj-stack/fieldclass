@@ -9,28 +9,26 @@ const FCW={me:null,st:'wait',busy:false,again:false,t:null,ms:0,err:'',at:0,sinc
 const FC_SLOW='The drive may be slow, or it no longer answers. Your work is safe in this browser. If nothing changes, close FieldClass, check the drive, and open FieldClass again.';
 function fcWatch(p,ms,say){const t=setTimeout(say,ms);return p.finally(()=>clearTimeout(t))}
 function fcwStuck(){return FCW.busy&&FCW.since>0&&Date.now()-FCW.since>FCW.limit}
-function fcwTime(text){FCW.limit+=text.length/1000;return text}
+function fcwTime(made){FCW.limit+=made.bytes.length/1000;return made}
 /* the mark and the name of this computer (this browser); kept outside the workspace, so a restore does not carry it to another one */
 async function fcwMe(){if(FCW.me)return FCW.me;let m=null;try{m=await idbGet('fcDevice')}catch(e){}if(!m||!m.tag){const os=/Windows/.test(navigator.userAgent)?'Windows':/Mac/.test(navigator.userAgent)?'Mac':/CrOS/.test(navigator.userAgent)?'Chromebook':/Linux/.test(navigator.userAgent)?'Linux':'';m={tag:fcwTag(crypto.getRandomValues(new Uint8Array(5))),name:`${os?os+' ':''}computer`};try{await idbPut('fcDevice',m)}catch(e){}}return FCW.me=FCW.me||m}
-/* write a file and read it back: the same text, readable as a backup, and with protection on it opens with the key */
-async function fcwPut(dir,name,payload){const text=await fcSeal(payload),bad=()=>{throw new Error(`The file “${name}” could not be read back correctly. Check the drive, or choose another folder.`)};await fcdWrite(dir,name,text);
- const back=new TextDecoder().decode(await fcdRead(dir,name)||new Uint8Array());if(back!==text)bad();if(text!==payload){try{const o=JSON.parse(back);let p=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:fcUnB64(o.iv)},FC_PROT.key,fcUnB64(o.data)));if(o.gzip)p=await fcGunzip(p);if(new TextDecoder().decode(p)!==payload)bad()}catch(e){bad()}}}
+/* write a file (made by fcBackupMake) and read it back: the same bytes, and with protection on it opens with the key */
+async function fcwPut(dir,name,made){await fcdWrite(dir,name,made.bytes);if(!await fcBackupSame(()=>fcdRead(dir,name),made))throw new Error(`The file “${name}” could not be read back correctly. Check the drive, or choose another folder.`)}
 function fcwOn(){return !!FCD.dir&&!abCfg.wsOff}
 /* a step of save() */
 function fcwChanged(){if(!fcwOn())return;if(!FCW.busy&&FCW.st==='ok'){FCW.st='wait';fcwChip()}else if(FCW.busy)FCW.again=true;fcwPlan()}
 function fcwPlan(){if(FCW.t||FCD.st!=='on')return;FCW.t=setTimeout(()=>{FCW.t=null;fcwWrite()},Math.max(window.FCW_WAIT||12000,FCW.ms*20))}
-/* the work without the time of saving: the same text means that nothing changed */
-async function fcwSig(){const {_savedAt,appVersion,...s}=state;return rvSha256(JSON.stringify(s))}
 async function fcwWrite(){if(!fcwOn()||FCD.st!=='on'||!storageReady||window.__fcErasing)return false;if(FCW.busy){FCW.again=true;return false}const me=await fcwMe();if(FCW.busy){FCW.again=true;return false}FCW.busy=true;FCW.again=false;FCW.since=Date.now();FCW.limit=window.FCW_LIMIT||60000;const t0=performance.now();let ok=false;
- try{const n=fcUserItems(),sig=me.tag+(fcProtOn()?'p':'')+await fcwSig(),name=fcwFile('work',me.name,me.tag),d=await fcdDir(FCW_DIR),had=(await fcdNames(d)).includes(name);
-  if(had&&sig===abCfg.wsSig){FCW.st='ok';FCW.err='';ok=true}
+ try{const name=fcwFile('work',me.name,me.tag),d=await fcdDir(FCW_DIR),had=(await fcdNames(d)).includes(name),n=fcUserItems(),
+   /* the mark is the check value of the work without the time of saving: the same mark means that nothing changed */made=had||n?await fcBackupMake({extra:{workCopy:true,computer:me},sig:me.tag,had:had&&abCfg.wsSig}):{};
+  if(made.same){FCW.st='ok';FCW.err='';ok=true}
   /* an empty workspace makes no copy */
-  else if(!had&&!n){FCW.st='ok';FCW.err='';abCfg.wsAt=null;ok=true}
+  else if(!made.bytes){FCW.st='ok';FCW.err='';abCfg.wsAt=null;ok=true}
   else{FCW.st='busy';fcwChip();
    if(had&&fcwShrinks(+abCfg.wsItems||0,n)){const old=await fcdRead(d,name),N=await fcdNames(d);let b=ioStamp(),k=fcwFile('work',me.name,me.tag,b);for(let i=2;N.includes(k);i++)k=fcwFile('work',me.name,me.tag,`${b} ${i}`);await fcdWrite(d,k,old)}
-   await fcwPut(d,name,fcwTime(await fcBackupText({workCopy:true,computer:me})));
-   const refs=[...t152FileRefs()].sort(),fs=me.tag+(fcProtOn()?'p':'')+refs.join(','),fn=fcwFile('files',me.name,me.tag);if(refs.length&&(fs!==abCfg.wsFiles||!(await fcdNames(d)).includes(fn))){await fcwPut(d,fn,fcwTime(JSON.stringify({app:'FieldClass',version:APP_VERSION,exported:new Date().toISOString(),fieldclassAttachments:true,files:await t152FilesExport()})));abCfg.wsFiles=fs}
-   abCfg.wsSig=sig;abCfg.wsItems=n;abCfg.wsAt=new Date().toISOString();await abSaveCfg();FCW.st='ok';FCW.err='';ok=true}}
+   await fcwPut(d,name,fcwTime(made));
+   const refs=[...t152FileRefs()].sort(),fs=me.tag+(fcProtOn()?'p':'')+refs.join(','),fn=fcwFile('files',me.name,me.tag);if(refs.length&&(fs!==abCfg.wsFiles||!(await fcdNames(d)).includes(fn))){await fcwPut(d,fn,fcwTime(await fcBackupMake({only:true,extra:{fieldclassAttachments:true},files:refs})));abCfg.wsFiles=fs}
+   abCfg.wsSig=made.sig;abCfg.wsItems=n;abCfg.wsAt=new Date().toISOString();await abSaveCfg();FCW.st='ok';FCW.err='';ok=true}}
  catch(e){FCW.st='err';FCW.err=e&&e.message||String(e);if(e&&/^(NotFoundError|InvalidStateError|NotReadableError)$/.test(e.name))FCD.st='missing';else if(e&&e.name==='NotAllowedError')FCD.st='ask';console.warn('copy of the work',e)}
  finally{FCW.busy=false;FCW.ms=performance.now()-t0;fcwChip();fcwCardLine();if(FCW.again&&ok){FCW.st='wait';fcwChip();fcwPlan()}}return ok}
 /* the folder is ready (again) */
