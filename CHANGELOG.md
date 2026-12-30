@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.2 — not released yet
+## 2.2 — 2026-12-31
 **Backups no longer interrupt your work.** No result changes: the reference values are the same as in 2.1. The backup files have the same format, and versions 2.1 and 2.2 open each other’s files.
 
 **Better**
