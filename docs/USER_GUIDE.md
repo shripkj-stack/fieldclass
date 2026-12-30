@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 2.2)
+# FieldClass: Biology Research & Teaching — User guide (version 2.2.1)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -104,6 +104,8 @@ FieldClass itself sends nothing. Your answers are kept in this browser, so you c
 To see FieldClass with data in it before entering your own, click **🧪 Explore a sample workspace** on the Home Dashboard (or **Load sample workspace** in Settings & Backup). It adds a small invented review — 40 references with two reviewers’ screening decisions and 29 effect sizes — a simulated dataset, a course with questions, and two tasks, all marked “Sample”. Your own records are not touched, and **Remove sample data** takes out only the sample records.
 
 ### Back up your work 
+
+From version 2.2.1 the page has six sections: **Back up and restore**, **Folders and files**, **Get something back**, **Profile and appearance**, **Practice and updates**, **Storage and removal**. Links at the top go to each of them.
 
 Browsers can clear stored data (for example when you “clear browsing data”). Protect your work in **Settings & Backup**: 
 

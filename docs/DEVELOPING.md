@@ -522,6 +522,7 @@ as downloads on the workflow run.
 | `html-injection.spec.mjs` | a workspace with HTML in every field runs none of it, on any page, tab, quiz code or dialog |
 | `accessibility.spec.mjs` | axe-core WCAG 2.1 A/AA on every page, tab, chart type and the main dialogs, light and dark |
 | `messages.spec.mjs` | toasts with Undo after a delete and a reset, form errors announced, the safety net for unexpected errors |
+| `settings-order.spec.mjs` | Settings & Backup: six sections, no card lost |
 | `backup-worker.spec.mjs` | backups from the worker and from the page are the same bytes; protected files; a worker that fails; both folders |
 | `backup-reader.spec.mjs` | cut-off, changed, empty, newer and protected backup files; attached files after the decision; daily automatic backups |
 | `workspace-schema.spec.mjs` | every key the app writes is in `FC_WORKSPACE`; a damaged backup is repaired on restore; `fcUpdate` |

@@ -233,3 +233,7 @@ html.fckeys{scroll-padding:80px 0 16px}
 
 /* v2.1: Bayesian tests */
 .byopts>summary{cursor:pointer;font-weight:600;font-size:14px}.byoptsin{display:flex;flex-direction:column;gap:10px;margin-top:10px}.byh{margin:0 0 8px;font-size:14px}.sltab tr.byused th,.sltab tr.byused td{font-weight:700}#byMetaOut{margin-top:16px}.field[hidden],.slfields[hidden]{display:none}
+/* v2.2.1: Settings & Backup in sections */
+.setnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}.setsec{margin:0 0 36px;scroll-margin-top:76px}.sethead{margin:0 0 12px}#content .sethead h3{font-size:20px;font-weight:600;margin:0}.sethead h3:focus{outline:none}.sethead p{margin:4px 0 0;font-size:14px}
+.setcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.setcols>div{display:grid;gap:16px;min-width:0}.setcols>div>.card{margin:0!important;min-width:0}.setcols>div:empty{display:none}.setcols .pfcard>div:nth-child(2){flex:1 1 200px!important}
+@media(max-width:900px){.setcols{grid-template-columns:minmax(0,1fr)}}@media print{.setnav{display:none!important}}

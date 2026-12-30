@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.1 — not released yet
+**Settings & Backup in order.** Only the arrangement of the page changed: every setting works as before, and saved work and results are the same.
+
+**Better**
+- The page has six named sections: Back up and restore, Folders and files, Get something back, Profile and appearance, Practice and updates, Storage and removal. Links at the top go to each section.
+- Backup and restore come first. “Reset workspace” and “Erase everything” come last, away from the backup buttons.
+
 ## 2.2 — 2026-12-31
 **Backups no longer interrupt your work.** No result changes: the reference values are the same as in 2.1. The backup files have the same format, and versions 2.1 and 2.2 open each other’s files.
 
