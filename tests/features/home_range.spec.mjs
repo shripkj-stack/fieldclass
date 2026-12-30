@@ -56,3 +56,29 @@ test('refusals in plain words; changing the kind of coordinates; names from the 
   const x = '<img src=x onerror=alert(1)>'; await start(page, `Animal ${x},x,y\n` + [...P, ...P.map(p => [p[0] + 900, p[1]])].map((p, i) => `${i < 20 ? x : 'b'},${p.join()}`).join('\n')); await run(page); await expect(o.locator('.tlfound')).toContainText('used'); expect(await page.locator('#bioBody img').count()).toBe(0);
   await page.locator('.fcreset').first().click(); await expect(page.locator('#bta_hmText')).toHaveValue(''); await expect(o).toHaveText(''); expect(T.length).toBeGreaterThan(0);
 });
+
+// evenly scattered over a circle; pos() above puts its positions along a spiral line
+const disc = (n, f = i => [0, 0]) => Array.from({ length: n }, (_, i) => { const a = 2 * Math.PI * ((i * 0.5698402910) % 1), r = 200 * Math.sqrt((i * 0.7548776662) % 1), c = f(i); return [500000 + c[0] + r * Math.cos(a), 2480000 + c[1] + r * Math.sin(a)].map(v => +v.toFixed(1)); });
+test('v2.0: several centres are recognised, 60% of the reference bandwidth, and the R script uses the same rule', async ({ app }) => {
+  const { page } = app, o = page.locator('#hmOut'), w = o.locator('[data-plaus="hr-wide-kernel"]');
+  const two = disc(60, i => i % 2 ? [0, 0] : [1500, 300]), far = disc(60, i => i % 2 ? [3000, 3000] : [9000, 3000]), one = disc(60);
+  await start(page, 'Animal,x,y\n' + [['Otter', two], ['Fox', far], ['Hare', one]].flatMap(([n, L]) => L.map(p => [n, ...p].join())).join('\n')); await run(page);
+  await expect(w).toContainText('Fox, Otter: the positions seem to lie in several separate places'); await expect(w).not.toContainText('Hare'); await expect(w).toContainText('those of Fox, Otter, even 60% is too much');
+  const a = await areas(page), h = await page.evaluate(() => HM.res.A.map(a => a.h)); await o.getByRole('button', { name: 'Calculate with 60% of the reference bandwidth' }).click(); await page.waitForFunction(() => HM.res && HM.res.f === 0.6 && !FC_BUSY_ON.size);
+  const b = await areas(page), h2 = await page.evaluate(() => HM.res.A.map(a => a.h / a.href)); expect(h2.map(v => +v.toFixed(9))).toEqual([.6, .6, .6]); expect(b[0][2]).toBeLessThan(.6 * a[0][2]); expect(b.map(x => x[3])).toEqual(a.map(x => x[3])); expect(h.every(v => v > 0)).toBe(true);
+  await expect(o.getByRole('button', { name: /Calculate with 60%/ })).toHaveCount(0); await expect(w).toContainText('You use 60% of it.'); await expect(o).toContainText('60% of the reference bandwidth'); await expect(page.locator('[data-bio="hmRule"]')).toHaveValue('0.6');
+  const s = await page.evaluate(() => ({ t: RXM.home().t, r: rxScript(RX_LAST.home), f: RX_LAST.home.files.map(f => [f.name, f.content]) })); expect(s.t).toContain('60% of the reference bandwidth'); expect(s.r).toContain('href(P[[i]]) * 0.6'); expect(s.r).toContain('estUDm');
+  if (process.env.FC_RHOME) { fs.mkdirSync(process.env.FC_RHOME, { recursive: true }); fs.writeFileSync(process.env.FC_RHOME + '/home.R', s.r); for (const [n, c] of s.f) fs.writeFileSync(process.env.FC_RHOME + '/' + n, c); }
+  await page.locator('[data-bio="hmH"]').fill('120'); await run(page); await expect(w).toHaveCount(0); expect(await page.evaluate(() => HM.res.A.map(a => a.h))).toEqual([120, 120, 120]);
+  // an oval area with one centre gives no warning, with few or many positions
+  for (const n of [30, 200]) { await page.locator('[data-bio="hmH"]').fill(''); await start(page, 'x,y\n' + disc(n).map(p => p.join()).join('\n'), { hmRule: '1' }); await run(page); await expect(w).toHaveCount(0); }
+});
+
+test('v2.0: AM and PM, dates with the name of the month, and dates that do not exist', async ({ app }) => {
+  const { page } = app, o = page.locator('#hmOut'), P = Array.from({ length: 40 }, (_, i) => [500000 + 40 * i, 2480000 + 300 * Math.sin(i / 6)]), t = i => new Date(Date.UTC(2025, 10, 3, 6) + i * 3 * 36e5);
+  const p2 = v => String(v).padStart(2, '0'), day = d => `${p2(d.getUTCDate())}/${p2(d.getUTCMonth() + 1)}/2025`, f24 = d => `${day(d)} ${p2(d.getUTCHours())}:00`, f12 = d => `${day(d)} ${d.getUTCHours() % 12 || 12}:00 ${d.getUTCHours() < 12 ? 'AM' : 'PM'}`, iso = d => d.toISOString().slice(0, 16).replace('T', ' ');
+  const V = []; for (const f of [f24, f12, iso]) { await start(page, 'x,y,Time\n' + P.map((p, i) => [...p, f(t(i))].join()).join('\n')); await run(page); V.push(await page.evaluate(() => [HM.res.A[0].V, Math.round(HM.res.A[0].step * 24)])); }
+  expect(V[1]).toEqual(V[0]); expect(V[2]).toEqual(V[0]); expect(V[0][1]).toBe(3); expect(V[0][0]).toBeLessThan(.2);
+  await start(page, 'x,y,Date\n' + P.map((p, i) => [...p, i === 3 ? '31/02/2025' : `${p2(1 + i % 28)}/03/2025`].join()).join('\n')); await run(page); await expect(o).toContainText('row 4: “31/02/2025”');
+  await start(page, 'x,y,Date\n' + P.slice(0, 11).map((p, i) => [...p, `${p2(1 + i)}/03/2025`].join()).join('\n')); await run(page); await expect(o).toContainText('were read as day, month, year');
+});

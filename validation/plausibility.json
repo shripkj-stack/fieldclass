@@ -1303,6 +1303,38 @@
    }
   },
   {
+   "id": "hr-wide-kernel",
+   "method": "home-range",
+   "where": "engine",
+   "implemented_in": "src/js/validation/engine/1100-plausibility.js",
+   "condition": "with 60% of the reference bandwidth the 95% kernel is smaller than 1.21 − 1.085 n^(−1/6) (at most 0.85) of that with the reference bandwidth",
+   "rationale": "The reference bandwidth suits one round centre. With several centres or a narrow strip it smooths too much and the area is far too large.",
+   "reference": "Gitzen RA et al. (2006) J Wildl Manage 70: 1334–1344; the limit is from simulated animals with one centre (FieldClass)",
+   "examples": {
+    "trigger": [
+     {
+      "wide": [
+       {
+        "name": "A",
+        "ref": "973",
+        "small": "412",
+        "far": true
+       }
+      ],
+      "share": 1,
+      "unit": "ha"
+     }
+    ],
+    "ok": [
+     {
+      "wide": [],
+      "share": 1,
+      "unit": "ha"
+     }
+    ]
+   }
+  },
+  {
    "id": "hr-still-growing",
    "method": "home-range",
    "where": "engine",

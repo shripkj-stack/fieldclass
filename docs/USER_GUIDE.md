@@ -826,11 +826,11 @@ From positions of known animals, taken with a GPS collar, by radio tracking or f
 
 **Kernel 95%** is the smallest area in which the animal is expected 95% of the time; **kernel 50%** is its core. **MCP** (minimum convex polygon) is the polygon round all positions, or round the 95% or 50% closest to their centre. Polygons are easy to compare with older studies, but they include places that the animal never visited.
 
-**The bandwidth h** decides how smooth the kernel is. When the box is empty, the reference bandwidth is used. It smooths too much when an animal has several centres; then try a smaller h, for example 60 to 80% of it, use the same rule for all animals, and say so in your report.
+**The bandwidth h** decides how smooth the kernel is. FieldClass uses the reference bandwidth, unless you choose 80% or 60% of it, or enter your own h. The reference bandwidth suits an animal with one centre. When the positions lie in several separate places, or along a narrow strip such as a river, it smooths too much, and the kernel area can be many times too large. FieldClass warns about this and offers 60%. Use the same rule for all animals, look at the map, and say in your report what you used. For places that lie very far apart even 60% is too much: enter a smaller h, or analyse each place separately.
 
 **Are there enough positions?** Kernel areas need at least 30 positions for each animal, better 50 or more. The curve under the map shows whether the polygon still grows with every new position. FieldClass warns when it does.
 
-**Are the positions independent?** Positions every few minutes say little new. With dates, FieldClass gives Schoener’s ratio, which is near 2 for independent positions, and warns below 1.6.
+**Are the positions independent?** Positions every few minutes say little new. With dates, FieldClass gives Schoener’s ratio, which is near 2 for independent positions, and warns below 1.6. Write the date as `2025-11-30`, `30/11/2025` or `30 Nov 2025`, and the time as `14:30` or `2:30 PM`. (Before version 2.0, AM and PM were ignored. If your times had them, calculate again: the areas stay the same, but the ratio, the interval and the curve can change.)
 
 **Overlap:** the share of each home range that another animal used too, and Bhattacharyya’s affinity (0 = nothing shared, 1 = the same use of the area). Animals that share an area need not be there at the same time.
 

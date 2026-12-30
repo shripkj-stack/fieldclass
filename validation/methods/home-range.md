@@ -12,7 +12,7 @@
 
 Minimum convex polygons round all positions or the given share closest to the centre; kernel areas of the utilisation distribution with a bivariate normal kernel; share of the home range used by another animal; Bhattacharyya's affinity; Schoener's ratio.
 
-MCP: positions whose distance from the arithmetic centre is not above its quantile (type 7). Kernel: reference bandwidth h = sqrt((var x + var y) / 2) n^(-1/6) or the user's own; the density of a position counts within 4 h; the area is that of the grid cells with the highest density that together hold the wanted share. Grid: cells of h / 5 (at most 400 along a side) and a margin of 4.2 h. Overlap on one grid for all animals, each with its own bandwidth. Latitude and longitude are projected to the UTM zone of the mean longitude (WGS 84, series of Krüger). Outlines for the map are marching-squares contours at the level that divides the cells.
+MCP: positions whose distance from the arithmetic centre is not above its quantile (type 7). Kernel: reference bandwidth h = sqrt((var x + var y) / 2) n^(-1/6), 80% or 60% of it, or the user's own; the density of a position counts within 4 h; the area is that of the grid cells with the highest density that together hold the wanted share. Grid: cells of h / 5 (at most 400 along a side) and a margin of 4.2 h. Overlap on one grid for all animals, each with its own bandwidth. Latitude and longitude are projected to the UTM zone of the mean longitude (WGS 84, series of Krüger). Outlines for the map are marching-squares contours at the level that divides the cells.
 
 **References:** Mohr (1947) Am Midl Nat 37: 223–249; Worton (1989) Ecology 70: 164–168; Calenge (2006) Ecol Modell 197: 516–519; Fieberg & Kochanny (2005) J Wildl Manage 69: 1346–1359; Swihart & Slade (1985) Ecology 66: 1176–1184; Karney (2011) J Geod 85: 475–485
 
@@ -23,7 +23,7 @@ MCP: positions whose distance from the arithmetic centre is not above its quanti
 | Positions represent the use of the area over the period | not checked; stated in the guide |
 | Successive positions are independent (kernel) | Schoener's ratio when dates are given; warning below 1.6 |
 | Enough positions | warning below 30, and when the polygon still grew by more than 5% with the last fifth; refused below 5 |
-| One centre, or a bandwidth that suits several | the page says that the reference bandwidth smooths too much with several centres; own bandwidth possible |
+| One centre, or a bandwidth that suits several | warning when the 95% kernel shrinks strongly with 60% of the reference bandwidth; 80%, 60% or an own bandwidth possible |
 
 ## Numerical validation (reference cases)
 
@@ -63,6 +63,7 @@ None yet.
 ## Scientific validation (plausibility checks)
 
 - `hr-few-positions` (warns when fewer than 30 positions of an animal): Kernel areas from few positions are biased, mostly upwards, and vary much. *Seaman DE et al. (1999) J Wildl Manage 63: 739–747*
+- `hr-wide-kernel` (warns when with 60% of the reference bandwidth the 95% kernel is smaller than 1.21 − 1.085 n^(−1/6) (at most 0.85) of that with the reference bandwidth): The reference bandwidth suits one round centre. With several centres or a narrow strip it smooths too much and the area is far too large. *Gitzen RA et al. (2006) J Wildl Manage 70: 1334–1344; the limit is from simulated animals with one centre (FieldClass)*
 - `hr-still-growing` (warns when the first 80% of the positions give less than 95% of the final polygon): The area still depends on how long the animal was observed. *Harris S et al. (1990) Mammal Review 20: 97–123*
 - `hr-not-independent` (warns when Schoener's ratio below 1.6 when dates are given (2 is expected for independent positions)): Autocorrelated positions carry less information than their number suggests, and areas are often too small. *Swihart RK, Slade NA (1985) Ecology 66: 1176–1184*
 - `hr-far-position` (warns when a position more than 8 times as far from the centre as the median position): A typing or GPS error changes the 100% polygon and the bandwidth strongly. *Rule of thumb of FieldClass*

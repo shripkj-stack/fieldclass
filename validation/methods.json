@@ -3343,7 +3343,7 @@
    "reference": "adehabitatHR::mcp(), kernelUD(h = \"href\"), kernel.area(), kerneloverlap(method = \"HR\", \"BA\"); sf::st_transform() for UTM coordinates",
    "specification": {
     "summary": "Minimum convex polygons round all positions or the given share closest to the centre; kernel areas of the utilisation distribution with a bivariate normal kernel; share of the home range used by another animal; Bhattacharyya's affinity; Schoener's ratio.",
-    "details": "MCP: positions whose distance from the arithmetic centre is not above its quantile (type 7). Kernel: reference bandwidth h = sqrt((var x + var y) / 2) n^(-1/6) or the user's own; the density of a position counts within 4 h; the area is that of the grid cells with the highest density that together hold the wanted share. Grid: cells of h / 5 (at most 400 along a side) and a margin of 4.2 h. Overlap on one grid for all animals, each with its own bandwidth. Latitude and longitude are projected to the UTM zone of the mean longitude (WGS 84, series of Krüger). Outlines for the map are marching-squares contours at the level that divides the cells.",
+    "details": "MCP: positions whose distance from the arithmetic centre is not above its quantile (type 7). Kernel: reference bandwidth h = sqrt((var x + var y) / 2) n^(-1/6), 80% or 60% of it, or the user's own; the density of a position counts within 4 h; the area is that of the grid cells with the highest density that together hold the wanted share. Grid: cells of h / 5 (at most 400 along a side) and a margin of 4.2 h. Overlap on one grid for all animals, each with its own bandwidth. Latitude and longitude are projected to the UTM zone of the mean longitude (WGS 84, series of Krüger). Outlines for the map are marching-squares contours at the level that divides the cells.",
     "references": [
      "Mohr (1947) Am Midl Nat 37: 223–249",
      "Worton (1989) Ecology 70: 164–168",
@@ -3368,7 +3368,7 @@
     ],
     [
      "One centre, or a bandwidth that suits several",
-     "the page says that the reference bandwidth smooths too much with several centres; own bandwidth possible"
+     "warning when the 95% kernel shrinks strongly with 60% of the reference bandwidth; 80%, 60% or an own bandwidth possible"
     ]
    ],
    "edges_not_applicable": {
@@ -3382,6 +3382,7 @@
    "notes": null,
    "plausibility": [
     "hr-few-positions",
+    "hr-wide-kernel",
     "hr-still-growing",
     "hr-not-independent",
     "hr-far-position"

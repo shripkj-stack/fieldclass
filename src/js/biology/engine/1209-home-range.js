@@ -35,17 +35,31 @@ function hrRings(z,G,L){const {xg,yg}=G,nx=xg.length,ny=yg.length,next=new Map()
 function hrGrow(P){const n=P.length,ks=[...new Set(Array.from({length:Math.min(60,n-2)},(_,i,m=Math.min(60,n-2))=>m<2?n:Math.round(3+i*(n-3)/(m-1))))];return ks.map(k=>{const r=msHull(P.slice(0,k));return [k,r.length>2?Math.abs(hrRingArea(r)):0]})}
 /* Schoener's ratio: mean squared step between successive positions over the mean squared distance from the centre; near 2 when they are independent */
 function hrSchoener(P){const n=P.length;if(n<3)return NaN;let t=0;for(let i=1;i<n;i++)t+=(P[i][0]-P[i-1][0])**2+(P[i][1]-P[i-1][1])**2;return t/(n-1)/(hrVar(P.map(p=>p[0]))+hrVar(P.map(p=>p[1])))}
-/* o: {P: [[x, y], …] in metres and in the order of time, h?: own bandwidth, mcp: [50,95,100], ud: [50,95], timed?, grid?, extent?, shapes?} */
+/* does the reference bandwidth suit these positions? With 60% of it the 95% kernel of one round or oval centre shrinks only a little, and less the more positions there are.
+   With several centres or a long narrow area it shrinks much more. The limit is that of simulated animals with one centre (v2.0) */
+const HR_SMALL=.6;function hrFit(P,href){const a=h=>{const G=hrGridFor(P,h,h);return hrLevels(hrDensity(P,h,G),G.cell,[95])[0].n*G.cell*G.cell},ref=a(href),small=a(HR_SMALL*href),limit=Math.min(.85,1.21-1.085*Math.pow(P.length,-1/6));return {ref,small,ratio:small/ref,limit,wide:small/ref<limit}}
+/* o: {P: [[x, y], …] in metres and in the order of time, h?: own bandwidth, f?: a share of the reference bandwidth, check?, mcp: [50,95,100], ud: [50,95], timed?, grid?, extent?, shapes?} */
 function hrAnimal(o){const P=o.P,n=P.length;if(n<5)return {error:'At least 5 positions are needed for a home range.'};const mcp=(o.mcp||[50,95,100]).map(p=>hrMcp(P,p)),href=hrRef(P);if(!(href>0))return {error:'All positions are at the same place, so there is no area.'};
- const h=o.h>0?o.h:href,G=o.grid?hrGrid(P,o.grid,o.extent??.5):hrGridFor(P,h,h),z=hrDensity(P,h,G),pc=o.ud||[50,95],lv=hrLevels(z,G.cell,pc);
- return {n,mcp,h,href,own:o.h>0,box:hrBox(G),coarse:G.cell>h/2,ud:pc.map((p,i)=>({pct:p,area:lv[i].n*G.cell*G.cell,...(o.shapes===false?{}:{polys:hrRings(z,G,lv[i].level)})})),grow:hrGrow(P),V:o.timed?hrSchoener(P):null}}
+ const h=o.h>0?o.h:o.f>0?o.f*href:href,G=o.grid?hrGrid(P,o.grid,o.extent??.5):hrGridFor(P,h,h),z=hrDensity(P,h,G),pc=o.ud||[50,95],lv=hrLevels(z,G.cell,pc);
+ return {n,mcp,h,href,own:o.h>0,box:hrBox(G),coarse:G.cell>h/2,ud:pc.map((p,i)=>({pct:p,area:lv[i].n*G.cell*G.cell,...(o.shapes===false?{}:{polys:hrRings(z,G,lv[i].level)})})),grow:hrGrow(P),V:o.timed?hrSchoener(P):null,...(o.check&&!(o.h>0)?{fit:hrFit(P,href)}:{})}}
 /* share of the home range of the row animal that the column animal uses too (HR), and Bhattacharyya's affinity (BA), on one grid for all */
-function hrOverlap(o){const S=o.S,pct=o.pct||95,h=S.map(P=>o.h>0?o.h:hrRef(P)),all=S.flat(),G=o.grid?hrGrid(all,o.grid,o.extent??.5):hrGridFor(all,fcMin(h),fcMax(h),500),a=G.cell*G.cell,Z=S.map((P,i)=>hrDensity(P,h[i],G)),L=Z.map(z=>hrLevels(z,G.cell,[pct])[0]),In=Z.map((z,i)=>z.map(v=>v>L[i].level?1:0)),HR=S.map(()=>[]),BA=S.map(()=>[]);
+function hrOverlap(o){const S=o.S,pct=o.pct||95,h=S.map(P=>o.h>0?o.h:(o.f>0?o.f:1)*hrRef(P)),all=S.flat(),G=o.grid?hrGrid(all,o.grid,o.extent??.5):hrGridFor(all,fcMin(h),fcMax(h),500),a=G.cell*G.cell,Z=S.map((P,i)=>hrDensity(P,h[i],G)),L=Z.map(z=>hrLevels(z,G.cell,[pct])[0]),In=Z.map((z,i)=>z.map(v=>v>L[i].level?1:0)),HR=S.map(()=>[]),BA=S.map(()=>[]);
  for(let i=0;i<S.length;i++)for(let j=0;j<=i;j++){let k=0,b=0;const x=In[i],y=In[j],u=Z[i],v=Z[j];for(let c=0;c<x.length;c++){k+=x[c]*y[c];if(u[c]>0&&v[c]>0)b+=Math.sqrt(u[c]*v[c])}HR[i][j]=k/L[i].n;HR[j][i]=k/L[j].n;BA[i][j]=BA[j][i]=b*a}
  return {pct,HR,BA,h,box:hrBox(G),coarse:G.cell>fcMin(h)/2}}
-/* a date with or without a time, or a plain number → a number that grows with time (days). dm: day before month when both are possible */
-function hrTime(s,md){const t=String(s??'').trim();if(!t)return NaN;let m=t.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[T ,]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/),y,mo,d;if(m){y=+m[1];mo=+m[2];d=+m[3]}else if((m=t.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})(?:[ ,]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/))){y=+m[3];if(y<100)y+=2000;d=+m[md?2:1];mo=+m[md?1:2]}else return /^-?\d+(\.\d+)?$/.test(t)?+t:NaN;if(mo<1||mo>12||d<1||d>31)return NaN;return Date.UTC(y,mo-1,d,+(m[4]||0),+(m[5]||0),+(m[6]||0))/864e5}
-function hrTimes(L){const a=L.map(s=>hrTime(s,false)),b=L.map(s=>hrTime(s,true)),k=v=>v.filter(Number.isFinite).length;return k(b)>k(a)?b:a}
+/* the time of day at the end of a date → days: "6:30", "06:30:15", "2:30 PM", "9 am", with or without a time zone. Anything else is not guessed: NaN (v2.0; AM and PM were ignored before) */
+function hrClock(t){t=t.trim();if(!t)return 0;const m=t.match(/^(\d{1,2})(?:[:.](\d{2})(?::(\d{2})(?:[.,]\d{1,9})?)?)?\s*(?:([ap])\.?\s?m\.?)?\s*(z|utc|gmt|ist|[+-]\d{2}:?\d{2})?$/i);if(!m)return NaN;let h=+m[1];const mi=+(m[2]||0),s=+(m[3]||0),ap=(m[4]||'').toLowerCase(),z=(m[5]||'').toLowerCase();
+ if((m[2]===undefined&&!ap)||mi>59||s>59||h>23||(ap==='a'&&h>12)||(ap&&!h))return NaN;if(ap==='a'&&h===12)h=0;else if(ap==='p'&&h<12)h+=12;
+ const k=z.match(/^([+-])(\d{2}):?(\d{2})$/),off=z==='ist'?5.5:k?(k[1]==='-'?-1:1)*(+k[2]+ +k[3]/60):0;return (h+mi/60+s/3600-off)/24}
+const HR_MONTH={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+/* a date with or without a time, or a plain number → a number that grows with time (days). md: month before day when both are possible */
+function hrTime(s,md){const t=String(s??'').trim();if(!t)return NaN;let m,y,mo,d;const Y=v=>v.length<3?2000+ +v:+v,M=v=>{const k=v.toLowerCase(),n=HR_MONTH[k.slice(0,3)];return n&&['january','february','march','april','may','june','july','august','september','october','november','december','sept'][k==='sept'?12:n-1].startsWith(k)?n:0};
+ if((m=t.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[T ,]+(\S.*))?$/))){y=+m[1];mo=+m[2];d=+m[3]}else if((m=t.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})(?:[ ,]+(\S.*))?$/))){y=Y(m[3]);d=+m[md?2:1];mo=+m[md?1:2]}
+ else if((m=t.match(/^(\d{1,2})[- ./]?([A-Za-z]{3,9})\.?[- ,./]+(\d{4}|\d{2})(?:[ ,]+(\S.*))?$/))){d=+m[1];mo=M(m[2]);y=Y(m[3])}else if((m=t.match(/^([A-Za-z]{3,9})\.? (\d{1,2}),? (\d{4})(?:[ ,]+(\S.*))?$/))){mo=M(m[1]);d=+m[2];y=+m[3]}
+ else return /^-?\d+(\.\d+)?$/.test(t)?+t:NaN;
+ const at=Date.UTC(y,mo-1,d),q=new Date(at);if(!(mo>=1&&mo<=12)||q.getUTCFullYear()!==y||q.getUTCMonth()!==mo-1||q.getUTCDate()!==d)return NaN;return at/864e5+hrClock(m[4]||'')}
+/* all dates of a column in one way: day before month, unless more of them can be read the other way. open: both ways are possible and give other days */
+function hrDates(L){const a=L.map(s=>hrTime(s,false)),b=L.map(s=>hrTime(s,true)),k=v=>v.filter(Number.isFinite).length,ka=k(a),kb=k(b);return {t:kb>ka?b:a,open:ka>0&&ka===kb&&a.some((v,i)=>Number.isFinite(v)&&Math.abs(v-b[i])>.5)}}
+const hrTimes=L=>hrDates(L).t;
 /* shapes: [{name, kind, pct, area (m²), n, polys: [[ring, …], …] in metres}] with zone → GeoJSON or KML in degrees */
 function hrGeo(shapes,zone,south,kind){const ll=p=>{const q=hrUtmBack(p[0],p[1],zone,south);return [+(((q[1]+180)%360+360)%360-180).toFixed(7),+q[0].toFixed(7)]},ring=(r,out)=>{let c=r.map(ll);if((hrRingArea(r)>0)!==out)c.reverse();return [...c,c[0]]},poly=P=>P.map((r,i)=>ring(r,i===0));
  if(kind==='geojson')return JSON.stringify({type:'FeatureCollection',features:shapes.map(s=>({type:'Feature',properties:{animal:s.name,method:s.kind,percent:s.pct,area_ha:+(s.area/1e4).toPrecision(8),positions:s.n},geometry:{type:'MultiPolygon',coordinates:s.polys.map(poly)}}))});
