@@ -70,7 +70,7 @@
  "test_invocation_status": "Met",
  "test_invocation_justification": "npm test in the folder tests.",
  "test_most_status": "Met",
- "test_most_justification": "Every page is opened, every example is run, and the statistical methods are compared with 2,990 values from R. The share of branches covered is not measured.",
+ "test_most_justification": "Every page is opened, every example is run, and the statistical methods are compared with 3,116 values from R. The share of branches covered is not measured.",
  "test_continuous_integration_status": "Met",
  "test_continuous_integration_justification": "GitHub Actions run all tests on every pull request: https://github.com/shripkj-stack/fieldclass/actions",
  "test_policy_status": "Met",

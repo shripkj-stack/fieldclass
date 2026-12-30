@@ -9,7 +9,7 @@ function metaModEditorHTML(){const cols=metaModColumns(),cfg=metaRegCfg();if(!st
  <tbody>${fcPageSlice('mod',state.metaStudies).rows.map(r=>`<tr><td style="white-space:normal">${esc(r.study)}</td>${cols.map(c=>`<td><input value="${esc(metaModValue(r,c))}" aria-label="${esc(c)}: ${esc(r.study)}" data-onchange="metaSetMod('${r.id}',${esc(JSON.stringify(c))},this.value)" style="width:130px;padding:5px"></td>`).join('')}</tr>`).join('')}</tbody></table></div>${fcPager('mod',fcPageSlice('mod',state.metaStudies),"document.getElementById('metaModEditor').innerHTML=metaModEditorHTML()")}`}
 function metaSetMod(id,col,val){const r=state.metaStudies.find(x=>String(x.id)===String(id));if(!r)return;if(col==='Moderator')r.moderator=val.trim();else{r.mods=r.mods||{};r.mods[col]=val.trim()}save();metaRefreshPanels(true)}
 
-function metaRefreshPanels(keepEditor){const e=document.getElementById('metaModEditor');if(e&&!keepEditor)e.innerHTML=metaModEditorHTML();const s=document.getElementById('metaRegSetup');if(s)s.innerHTML=metaRegSetupHTML();const f=document.getElementById('forestOpts');if(f)f.innerHTML=forestOptsHTML();mlRefresh()}
+function metaRefreshPanels(keepEditor){const e=document.getElementById('metaModEditor');if(e&&!keepEditor)e.innerHTML=metaModEditorHTML();const s=document.getElementById('metaRegSetup');if(s)s.innerHTML=metaRegSetupHTML();const f=document.getElementById('forestOpts');if(f)f.innerHTML=forestOptsHTML();mlRefresh();fcStep('byMetaPanel')}
 
 /* ---------- meta-regression ---------- */
 function metaRegSetupHTML(){const cols=metaModColumns(),cfg=metaRegCfg();if(!cols.length)return '<p class="muted" style="font-size:13px">No moderators yet. Add a moderator column above, or fill the “Moderator” field when entering studies.</p>';

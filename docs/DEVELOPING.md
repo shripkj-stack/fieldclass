@@ -225,6 +225,13 @@ recorder (`brTap`, `brRows`). The recorder keeps a log of taps with clock times 
 count, so a session survives a closed page. Reference cases start with `c71_` and are run by `valField`
 (`validation/engine/1152-field-method-cases.js`). Pages: `biology/1153-…` and `1154-…`.
 
+### Bayesian analyses (v2.1)
+
+`statistics/engine/1221-bayes.js`: `byT`, `byCor`, `byProp`, `byProp2` and `byMeta`. Nothing is simulated: every integral is a sum over an even grid (trapezoidal rule, on a
+scale where the integrand falls to zero at both ends), and quantiles come from the cubic through four points (`byGrid`). A density that is cut off at 0 needs the values just outside (`gl`, `gr`).
+Bayes factors are kept as logarithms (`logbf`), because clear data give numbers beyond 1e308. The reference cases `by_*` use BayesFactor and bayesmeta where these are exact, and
+integrals in R elsewhere: BayesFactor simulates posteriors and approximates one-sided tests, and R's `dt()` with `ncp` loses digits in the far tails.
+
 ### Spatial statistics (v1.94)
 
 `biology/engine/1210-spatial-statistics.js`: `ppRun()` for points in a plot (`ppStats()` gives K, L and the nearest-neighbour distance; `ppArcBox()` is the

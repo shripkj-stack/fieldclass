@@ -17,7 +17,8 @@ const run = async (page, id, dsId) => { await page.evaluate(({ id, dsId }) => { 
 const TESTS = [
   ['two', 'ttest', 'runTtest()', { v: 'Height', g: 'Soil' }], ['two', 'mw', 'runMannWhitney()', { v: 'Leaves', g: 'Soil' }], ['paired', 'paired', 'runPaired()', { a: 'Before', b: 'Height' }], ['paired', 'signrank', 'runSignedRank()', { a: 'Before', b: 'Height' }],
   ['anova', 'anova', 'runAnova()', { v: 'Height', g: 'Light' }], ['anova', 'kruskal', 'runKruskal()', { v: 'Height', g: 'Light' }], ['corr', 'corr', 'runCorr()', { x: 'Height', y: 'Leaves' }], ['corr', 'linreg', 'runLinReg()', { x: 'Height', y: 'Leaves' }],
-  ['chi', 'chi', 'runChi()', { r: 'Soil', c: 'Alive' }], ['chi', 'fisher', 'runFisher()', { r: 'Soil', c: 'Alive' }], ['gof', 'gof', 'runGof()', { g: 'Light', e: '1:1:1' }], ['mcnemar', 'mcnemar', 'runMcNemar()', { a: 'Alive', b: 'Later' }], ['desc', 'desc', 'calcStats()', { v: 'Height' }], ['friedman', 'friedman', 'runFriedman()', {}]];
+  ['chi', 'chi', 'runChi()', { r: 'Soil', c: 'Alive' }], ['chi', 'fisher', 'runFisher()', { r: 'Soil', c: 'Alive' }], ['gof', 'gof', 'runGof()', { g: 'Light', e: '1:1:1' }], ['mcnemar', 'mcnemar', 'runMcNemar()', { a: 'Alive', b: 'Later' }], ['desc', 'desc', 'calcStats()', { v: 'Height' }], ['friedman', 'friedman', 'runFriedman()', {}],
+  ['two', 'bayest', 'runBayesT()', { v: 'Height', g: 'Soil' }], ['paired', 'bayespaired', 'runBayesPaired()', { a: 'Before', b: 'Height' }], ['corr', 'bayescorr', 'runBayesCorr()', { x: 'Height', y: 'Leaves' }], ['prop', 'bayesprop', 'runBayesProp()', { g: 'Alive', a: 'yes', h: 'Soil' }]];
 /* by hand: open the test, load the dataset with the box, press the button */
 async function byHand(page, [key, , btn, roles], id) {
   await page.evaluate(k => { go('stats'); slOpen(k); }, key);

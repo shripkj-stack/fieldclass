@@ -107,7 +107,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq libgmp-dev libglpk-dev libudunits2-dev libcurl4-openssl-dev libgdal-dev libgeos-dev libproj-dev
           Rscript -e '
             pk <- c("jsonlite", "metafor", "metadat", "vegan", "lme4", "lmerTest", "glmmTMB", "performance", "rstatix", "multcompView",
-                    "car", "emmeans", "pwr", "circular", "pscl", "clubSandwich", "psych", "e1071", "FSA", "indicspecies", "betapart", "iNEXT", "ggplot2", "robvis", "sf", "adehabitatHR", "spatstat.geom", "spatstat.random", "spatstat.explore", "spdep")
+                    "car", "emmeans", "pwr", "circular", "pscl", "clubSandwich", "psych", "e1071", "FSA", "indicspecies", "betapart", "iNEXT", "ggplot2", "robvis", "sf", "adehabitatHR", "spatstat.geom", "spatstat.random", "spatstat.explore", "spdep", "BayesFactor", "bayesmeta")
             install.packages(pk)
             miss <- pk[!vapply(pk, requireNamespace, logical(1), quietly = TRUE)]
             if (length(miss)) stop("not installed: ", paste(miss, collapse = ", "))

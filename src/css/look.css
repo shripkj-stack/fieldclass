@@ -230,3 +230,6 @@ html[data-theme="dark"] .a-research{--c:#6fdca6;--s:#14322a}html[data-theme="dar
 html.fckeys{scroll-padding:80px 0 16px}
 @media(min-width:900px){.ugtoc{max-height:calc(100vh - 90px);overflow-y:auto;top:76px;padding:4px}}
 .fccmp th:not(:first-child){text-align:right}
+
+/* v2.1: Bayesian tests */
+.byopts>summary{cursor:pointer;font-weight:600;font-size:14px}.byoptsin{display:flex;flex-direction:column;gap:10px;margin-top:10px}.byh{margin:0 0 8px;font-size:14px}.sltab tr.byused th,.sltab tr.byused td{font-weight:700}#byMetaOut{margin-top:16px}.field[hidden],.slfields[hidden]{display:none}

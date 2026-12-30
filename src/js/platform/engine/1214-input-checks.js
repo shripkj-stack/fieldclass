@@ -30,6 +30,7 @@ const FC_NEED={
  'multivariate-groups':'m D;= D,groups','mantel mtDist':'m rows','mantel mtTest':'m D1,D2;= D1,D2','indicator-species msIndVal':'t X;= X,groups','indicator-species msIndStat':'t X;= X,gi','indicator-species msSimper':'t X;= X,groups',
  'constrained-ordination':'m R.X;t R.Y;= R.X,R.Y','beta-partitioning bpCore':'t X','beta-partitioning bpGroups':'t X;= X,groups','dose-response':'r rows:dose,n,dead',
  'survival kmFit':'c time;c status;= time,status','survival survDiff':'c time;c status;= time,status,group','cox-regression coxFit':'c time;c status;= time,status',
+ 'bayes-t-test byTwo':'n a,b','bayes-t-test byPairs':'n a,b;= a,b','bayes-correlation':'n x,y;= x,y','bayes-proportion byProp':'s x,n','bayes-proportion byProp2':'s x1,n1,x2,n2','bayes-meta':'n y;c se;= y,se',
  'point-pattern':'m P,ring','spatial-autocorrelation':'m P;n y;= P,y','home-range hrAnimal':'m P','home-range hrProject':'n lat,lon;= lat,lon','circular ciDesc':'n rad','circular ciWatsonWilliams':'g groups',
  'occupancy':'o P.y','n-mixture nmFit':'o P.y','distance-sampling dsFit':'c x;s w','distance-sampling dsDensity':'r T:L,n','behaviour-time-budget bhBudget':'r R:s?','behaviour-sequences bhQuasi':'t N',
  'functional-diversity':'t X.A','matrix-population mpAnalyse':'t A','matrix-population mpProject':'t A;c n0','functional-response frFit':'r D:N,e','functional-response frShape':'r D:N,e','biotic-index':'t V','nonlinear-curves':'r D:x,y','interaction-network':'t W',

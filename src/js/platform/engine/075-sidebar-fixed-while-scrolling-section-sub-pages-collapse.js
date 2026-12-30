@@ -6,6 +6,7 @@ const SB_SUB={research:[['project','🧭','Project workflow'],['prisma','🔀','
 const SB_KEY='fieldclass_sidebar';
 /* ---------- example data for tools that had none ---------- */
 const EX_STATS={
+ prx1:{t:'Seeds of a savanna tree that germinated: 34 of 50 after smoke treatment, 21 of 50 without (invented)',v:{prx1:'34',prn1:'50',prx2:'21',prn2:'50',prp0:'',sl_prop_w:'germination',sl_prop_a:'With smoke',sl_prop_b:'Without smoke'}},
  statvals:{t:'Shell length (mm) of 14 pond snails',v:{statvals:'28.4, 29.1, 27.8, 28.9, 30.2, 28.1, 29.6, 27.5, 28.8, 29.3, 28.0, 29.9, 28.6, 29.0',sl_desc_m:'shell length (mm)'}},
  tt1:{t:'Height (cm) of 20 tomato seedlings grown with compost or with cow dung',v:{tt1:'42, 38, 51, 47, 35, 44, 49, 40, 46, 39',tt2:'31, 36, 28, 33, 40, 29, 34, 30, 37, 32',sl_two_a:'Compost',sl_two_b:'Cow dung',sl_two_m:'seedling height (cm)'}},
  pr1:{t:'Earthworms per quadrat in the same 10 plots, before (1) and after (2) mulching',v:{pr1:'14, 9, 22, 17, 11, 25, 8, 19, 13, 16',pr2:'21, 12, 30, 19, 18, 33, 10, 27, 15, 24',sl_paired_a:'Before mulching',sl_paired_b:'After mulching',sl_paired_m:'number of earthworms per quadrat'}},

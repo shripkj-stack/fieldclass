@@ -3513,6 +3513,200 @@
    }
   },
   {
+   "id": "bayes-t-test",
+   "name": "Bayesian t-test (two groups and pairs)",
+   "page": "Statistics Lab → Compare two groups; Compare paired measurements",
+   "app": [
+    "byTwo",
+    "byPairs"
+   ],
+   "cases": [
+    "^by_t_"
+   ],
+   "reference": "BayesFactor::ttestBF(rscale = r); one direction and the posterior by exact integration",
+   "specification": {
+    "summary": "Bayes factor of a Cauchy(0, r) prior on the effect size δ against δ = 0, from the pooled (or paired) t statistic; posterior median and central 95% credible interval of δ; one direction: the prior is cut at 0 and doubled.",
+    "details": "The noncentral t likelihood is integrated over the standard deviation and the product with the prior over δ, both with the trapezoidal rule on grids that are fine compared with the width of the curve. BayesFactor simulates the posterior and the one-sided case; the reference values are therefore exact integrals in R, and the two-sided Bayes factor is also compared with BayesFactor. Shown again for r = 0.5, 0.707, 1 and 1.414.",
+    "references": [
+     "Rouder et al. (2009) Psychon Bull Rev 16: 225–237",
+     "Kass & Raftery (1995) J Am Stat Assoc 90: 773–795"
+    ]
+   },
+   "assumptions": [
+    [
+     "Independent observations",
+     "not checked (study design)"
+    ],
+    [
+     "Roughly normal data, equal variances",
+     "Shapiro–Wilk and Brown–Forsythe in the test guide; the Bayesian test pools the variances"
+    ],
+    [
+     "The prior was chosen before the data were seen",
+     "stated on the page; the table with other priors shows whether it matters"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Blanks and NA are left out by the page, which says how many.",
+    "singular": "No model is fitted; data without spread are refused.",
+    "convergence": "No iteration: every integral is a sum over a fixed grid."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "bayes-correlation",
+   "name": "Bayesian correlation",
+   "page": "Statistics Lab → Relate two measurements",
+   "app": [
+    "byCorr"
+   ],
+   "cases": [
+    "^by_cor_"
+   ],
+   "reference": "BayesFactor::correlationBF(rscale = k); one direction and the posterior by exact integration",
+   "specification": {
+    "summary": "Bayes factor of a stretched beta(1/k, 1/k) prior on Pearson's ρ against ρ = 0 (Jeffreys); posterior median and central 95% credible interval of ρ.",
+    "details": "Exact likelihood of r given ρ as Jeffreys' integral, on the scale of atanh ρ. Refused when r is exactly 1 or −1, or one column is constant.",
+    "references": [
+     "Jeffreys (1961) Theory of Probability",
+     "Ly, Verhagen & Wagenmakers (2016) J Math Psychol 72: 19–32"
+    ]
+   },
+   "assumptions": [
+    [
+     "A straight-line relationship, both measurements roughly normal",
+     "scatter plot on the page of the ordinary correlation"
+    ],
+    [
+     "Independent pairs",
+     "not checked (study design)"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Blanks and NA are left out by the page, which says how many.",
+    "unbalanced": "There are no groups.",
+    "convergence": "No iteration: every integral is a sum over a fixed grid."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "bayes-proportion",
+   "name": "One or two proportions with a beta prior",
+   "page": "Statistics Lab → Estimate a proportion",
+   "app": [
+    "byProp",
+    "byProp2"
+   ],
+   "cases": [
+    "^by_prop_"
+   ],
+   "reference": "qbeta(), pbeta(), lbeta(); BayesFactor::contingencyTableBF(\"indepMulti\") for a uniform prior",
+   "specification": {
+    "summary": "Beta posterior with median and central 95% credible interval; Bayes factor against a fixed proportion, or of two different proportions against a common one; distribution of the difference by integration.",
+    "details": "Priors: beta(1, 1), beta(½, ½), or beta(1 + x₀, 1 + n₀ − x₀) from earlier data. The same prior is used for both groups and for the common proportion.",
+    "references": [
+     "Gelman et al. (2013) Bayesian Data Analysis, 3rd ed., ch. 2",
+     "Günel & Dickey (1974) Biometrika 61: 545–557"
+    ]
+   },
+   "assumptions": [
+    [
+     "Independent individuals, each counted once",
+     "stated on the page"
+    ],
+    [
+     "Earlier data come from the same kind of place and method",
+     "stated on the page when they are used"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "Blanks and NA are left out by the page, which says how many.",
+    "ties": "Counts of two categories have no ties.",
+    "singular": "No model is fitted.",
+    "convergence": "No iteration: every integral is a sum over a fixed grid."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
+   "id": "bayes-meta",
+   "name": "Bayesian random-effects meta-analysis",
+   "page": "Meta-Analysis Studio → Bayesian",
+   "app": [
+    "byMeta"
+   ],
+   "cases": [
+    "^by_meta_"
+   ],
+   "reference": "bayesmeta::bayesmeta(interval.type = \"central\", delta = 1e-5, epsilon = 1e-8)",
+   "specification": {
+    "summary": "Normal–normal random-effects model with a half-normal, half-Cauchy or uniform prior for τ and a flat or normal prior for μ; posterior medians and central 95% credible intervals of μ, τ, the effect in a new study and the effect of each study; Bayes factors for μ = 0 (normal prior only) and τ = 0.",
+    "details": "For a given τ everything is normal; τ is integrated with the trapezoidal rule on the scale τ = c·sinh(x). No simulation. A uniform prior needs at least 3 studies (the posterior is improper otherwise); the page asks for 5. Repeated with other priors, and shown beside REML with the modified Knapp–Hartung interval.",
+    "references": [
+     "Röver (2020) J Stat Softw 93(6)",
+     "Röver et al. (2021) Res Synth Methods 12: 448–474"
+    ]
+   },
+   "assumptions": [
+    [
+     "Independent studies, one effect each",
+     "not checked; the section for several effects per study has another model"
+    ],
+    [
+     "Normal effects with known variances",
+     "as in the ordinary meta-analysis"
+    ],
+    [
+     "The scale of the prior fits the effect measure",
+     "mean differences ask for a scale in their own unit"
+    ]
+   ],
+   "edges_not_applicable": {
+    "missing": "The dataset of the Studio holds complete effects only.",
+    "convergence": "No iteration: every integral is a sum over a fixed grid."
+   },
+   "edges_open": {},
+   "no_reference": null,
+   "notes": null,
+   "plausibility": [],
+   "scenarios": [],
+   "review": {
+    "status": "awaiting review",
+    "by": null,
+    "date": null,
+    "version": null
+   }
+  },
+  {
    "id": "circular",
    "name": "Circular statistics (mean direction, Rayleigh test, Watson–Williams)",
    "page": "Biology Toolkit → Activity & directions",

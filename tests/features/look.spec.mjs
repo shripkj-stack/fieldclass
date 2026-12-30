@@ -1,11 +1,11 @@
 // v1.69: the Statistics Lab pages with the new result layout, Home, the icon font and the text sizes.
 import { test, expect, PAGES } from './_app.mjs';
 
-const RUN = { two: ['runTtest', 'runMannWhitney'], paired: ['runPaired', 'runSignedRank'], anova: ['runAnova', 'runKruskal'], friedman: ['runFriedman'], corr: ['runCorr', 'runLinReg'], chi: ['runChi'], gof: ['runGof'], mcnemar: ['runMcNemar'], desc: ['calcStats'] };
+const RUN = { two: ['runTtest', 'runMannWhitney', 'runBayesT'], paired: ['runPaired', 'runSignedRank', 'runBayesPaired'], anova: ['runAnova', 'runKruskal'], friedman: ['runFriedman'], corr: ['runCorr', 'runLinReg', 'runBayesCorr'], prop: ['runBayesProp'], chi: ['runChi'], gof: ['runGof'], mcnemar: ['runMcNemar'], desc: ['calcStats'] };
 
 test('the Statistics Lab lists the tests, and each opens on its own page', async ({ app }) => {
   const { page } = app; await page.evaluate(() => go('stats'));
-  await expect(page.locator('.slitem')).toHaveCount(15); await page.getByRole('button', { name: /^Compare two groups/ }).click();
+  await expect(page.locator('.slitem')).toHaveCount(16); await page.getByRole('button', { name: /^Compare two groups/ }).click();
   await expect(page.getByRole('heading', { name: 'Compare two groups' })).toBeVisible(); await expect(page.locator('#anovaGroups')).toBeHidden();
   await page.locator('[data-exkey="tt1"]').click(); await page.getByRole('button', { name: 'Run t-test' }).click();
   const out = page.locator('#ttout'); await expect(out.locator('.slmain')).toHaveText('Mean seedling height (cm) was higher for Compost (43.1) than for Cow dung (33.0).');

@@ -12,7 +12,7 @@ FC_RUN_OBSERVERS.push(id=>{FC_RUN_TRACE.add(id);FC_RUN_LAST=Date.now()});
    step of the same analysis (a page that fits in one step and draws its result in the next) */
 function fcTraceReset(){FC_RUN_TRACE=new Set()}
 function fcTraceStart(){if(Date.now()-FC_RUN_LAST>1500)FC_RUN_TRACE=new Set()}
-const FC_AN_META=new Set(['meta','metabias','metaloo','metareg','metasub','metaml']);
+const FC_AN_META=new Set(['meta','metabias','metaloo','metareg','metasub','metaml','bmeta']);
 
 /* ---------- which data an analysis used ---------- */
 function fcAnField(k){return content.querySelector(`[data-bio="${CSS.escape(k)}"]`)||document.getElementById(k)}

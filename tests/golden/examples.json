@@ -11,6 +11,11 @@
    "sha": "895de4f897fdd18d",
    "first": "43.0 32.5 0.0009 3035404550 1 94.5000 3.3273 0.0009 0.8900 10 43.0000 10"
   },
+  "stats > two > Bayesian t-test": {
+   "n": 33,
+   "sha": "b778fb89029cd132",
+   "first": "43.1 33.0 201 95 0.770 3.14 -1012345 95 10 201 01 0.0050"
+  },
   "stats > paired > Paired t-test": {
    "n": 19,
    "sha": "f4d44a33c1fde1af",
@@ -20,6 +25,11 @@
    "n": 12,
    "sha": "da95c410d5abd401",
    "first": "20.0 15.0 0.0054 1015202530 0.0000 -2.7793 0.0054 0.8789 10 1 2 50"
+  },
+  "stats > paired > Bayesian paired t-test": {
+   "n": 36,
+   "sha": "84ef20826a0acc72",
+   "first": "20.9 15.4 179 95 -2.83 -0.648 -4 -3 -2 -101 95 10"
   },
   "stats > anova > Run ANOVA": {
    "n": 42,
@@ -46,6 +56,11 @@
    "sha": "d62ad81de1574fe3",
    "first": "2.40 0.0001 95 1.95 2.85 93 20253035283032 95 2.40261 9524 2.8529 0.2021"
   },
+  "stats > corr > Bayesian correlation": {
+   "n": 33,
+   "sha": "3593a6cff9eb1f97",
+   "first": "1198 95 0.597 0.966 00.20 40.60 81 95 10 1198 01 0.0008"
+  },
   "stats > chi > Run chi-square": {
    "n": 8,
    "sha": "a30c4e8c8ccd5d08",
@@ -66,6 +81,11 @@
    "sha": "e6bf995bca6c88f2",
    "first": "65 45 0.2891 25 0204060 95 6 2 30.693 12.99 0.2891 1.125"
   },
+  "stats > prop > Calculate": {
+   "n": 33,
+   "sha": "58073d712c454a18",
+   "first": "67.5 42.2 7.20 95 6.3 42.9 20406080 95 67.5 54.1 79.2 42.2"
+  },
   "stats > desc > Calculate": {
    "n": 27,
    "sha": "d1b3fe1951a200b8",
@@ -80,6 +100,41 @@
    "n": 10,
    "sha": "2fcc8470c5137516",
    "first": "20.0 15.0 0.0020 1015202530 0.0000 0.0020 10 1 2 4.6"
+  },
+  "Bayesian > t-test, one direction": {
+   "n": 46,
+   "sha": "436fd851359c8461",
+   "first": "43.1 33.0 9.04 95 -0.395 -0.0031 -0.8 -0.6 -0.4 -0.200 20.4 95"
+  },
+  "Bayesian > pairs, one direction, wide prior": {
+   "n": 71,
+   "sha": "5432e78ba2a75e66",
+   "first": "43.1 33.0 9.04 95 -0.395 -0.0031 -0.8 -0.6 -0.4 -0.200 20.4 95"
+  },
+  "Bayesian > correlation, one direction": {
+   "n": 108,
+   "sha": "86c8d51ed777ac49",
+   "first": "43.1 33.0 9.04 95 -0.395 -0.0031 -0.8 -0.6 -0.4 -0.200 20.4 95"
+  },
+  "Bayesian > a proportion against 50%": {
+   "n": 135,
+   "sha": "aa944a232c35c818",
+   "first": "43.1 33.0 9.04 95 -0.395 -0.0031 -0.8 -0.6 -0.4 -0.200 20.4 95"
+  },
+  "Bayesian > meta-analysis": {
+   "n": 82,
+   "sha": "abc36edd7429fc92",
+   "first": "0.713 95 0.212 1.22 99.5 0 -0.606 2.04 00.511 5 95 0.7130"
+  },
+  "Bayesian > meta-analysis, half-Cauchy and normal prior": {
+   "n": 84,
+   "sha": "2540f1941b7205eb",
+   "first": "0.672 95 0.137 1.17 99.0 0 -0.788 2.09 00.511 5 95 0.6720"
+  },
+  "Bayesian > meta-analysis, uniform prior": {
+   "n": 80,
+   "sha": "552427f0cac17933",
+   "first": "0.716 95 0.0668 1.38 98.2 0 -1.10 2.55 -0.500 511.52 95 0.7160"
   },
   "biology > diversity > Species abundance data": {
    "n": 136,
