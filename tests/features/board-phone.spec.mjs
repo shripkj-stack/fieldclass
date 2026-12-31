@@ -1,0 +1,22 @@
+// v2.3: the blackboard on a phone: touch, the Back gesture, and a browser that refuses all storage.
+import { test, expect, FILE_URL } from './_app.mjs';
+import fs from 'node:fs'; import http from 'node:http';
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+const st = f => f.evaluate(() => [current, !!BD, !!document.querySelector('.bd')]);
+test('Back closes the board and keeps the page; then a new board opens', async ({ app }) => {
+  const { page } = app; await page.setViewportSize({ width: 390, height: 800 }); await page.evaluate(() => { go('home'); }); await page.evaluate(() => { go('teaching'); teachSetTab('boards'); }); const open = page.getByRole('button', { name: 'New blackboard' }).first();
+  for (let i = 0; i < 2; i++) { await open.click(); await expect.poll(() => st(page)).toEqual(['teaching', true, true]); await page.locator('.bd [data-p="more"]').click(); const r = await page.locator('.bdpop').boundingBox(); expect(r.y).toBeGreaterThanOrEqual(0);
+    await page.evaluate(() => history.back()); await expect(page.locator('.bdpop')).toBeHidden(); expect(await st(page)).toEqual(['teaching', true, true]); await page.evaluate(() => history.back()); await expect.poll(() => st(page)).toEqual(['teaching', false, false]); }
+  await page.evaluate(() => history.back()); await expect.poll(() => page.evaluate(() => current)).toBe('home');
+});
+test('a board that was left behind does not stop the next one, and a failure is said', async ({ app }) => {
+  const { page } = app; await page.evaluate(() => { go('teaching'); teachSetTab('boards'); bdStart(); BD.ov.remove(); bdStart(); }); await expect.poll(() => st(page)).toEqual(['teaching', true, true]); await page.evaluate(() => bdClose()); await expect.poll(() => st(page)).toEqual(['teaching', false, false]);
+  await page.evaluate(() => { window.RO = ResizeObserver; window.ResizeObserver = undefined; bdStart(); window.ResizeObserver = RO; }); await expect(page.locator('#appMsg')).toContainText('could not be opened in this browser'); expect(await st(page)).toEqual(['teaching', false, false]);
+});
+test('no storage at all: said at once with the way to the web app; the board takes a picture and a PDF', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'the locked window is made for Chromium'); const html = fs.readFileSync(new URL(FILE_URL), 'utf8'), errors = []; page.on('pageerror', e => errors.push(e.message));
+  const srv = http.createServer((q, r) => { r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); r.end(q.url === '/a' ? html : '<!doctype html><meta name="viewport" content="width=device-width"><body style="margin:0"><script>fetch("/a").then(r=>r.text()).then(t=>{const f=document.createElement("iframe");f.setAttribute("sandbox","allow-scripts allow-forms allow-downloads");f.style.cssText="border:0;width:100vw;height:100vh";f.srcdoc=t;document.body.append(f)})</script>'); }); await new Promise(r => srv.listen(0, r));
+  await page.setViewportSize({ width: 390, height: 800 }); await page.goto(`http://127.0.0.1:${srv.address().port}/w`); await expect.poll(() => page.frames().length).toBe(2); const f = page.frames()[1]; await f.waitForFunction(() => typeof storageReady !== 'undefined' && storageReady); await expect(f.locator('#fcSaveBar')).toContainText('its file manager'); await expect(f.locator('#fcSaveBar a')).toHaveAttribute('href', /^https:\/\/shripkj-stack\.github\.io\/fieldclass\/$/); await expect(f.locator('#appMsg')).toHaveCount(0);
+  await f.evaluate(() => go('teaching')); await f.evaluate(() => teachSetTab('boards')); await f.setInputFiles('input[data-onchange^="bdStartFiles"]', { name: 'leaf.png', mimeType: 'image/png', buffer: PNG }); await expect.poll(() => f.evaluate(() => !!BD && !!BD.pages[0].im && !!BD_IM[BD.pages[0].im])).toBe(true);
+  await f.evaluate(() => { bdP().it.push({ k: 'pen', c: 0, w: 4, p: [10, 10, 200, 200] }); bdDirty(); }); await f.locator('.bd [data-a="close"]').click(); await expect.poll(() => f.evaluate(() => [!!BD, state.boards.length])).toEqual([false, 1]); await f.locator('.bdact').getByRole('button', { name: 'Open' }).click(); await expect.poll(() => f.evaluate(() => BD && BD.pages[0].it.length)).toBe(1); await expect(f.locator('#appMsg')).toHaveCount(0); expect(errors).toEqual([]); await new Promise(r => srv.close(r));
+});

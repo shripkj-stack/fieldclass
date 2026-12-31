@@ -23,7 +23,7 @@ function brtdContext(){const p=location.protocol,localHost=/^(localhost|127\.0\.
 var BRTD_PWA={deferred:null,sw:null,swState:'none',installed:false,next:'',mine:false};
 const upWebApp=()=>brtdContext().web&&!!BRTD_PWA.sw;
 function brtdHeadLink(rel,href){if(document.querySelector(`link[rel="${rel}"]`))return;const l=document.createElement('link');l.rel=rel;l.href=href;document.head.appendChild(l)}
-function brtdPwaBoot(){brtdSetFavicon();const c=brtdContext();if(!c.web||!('serviceWorker' in navigator))return;const SW=navigator.serviceWorker;
+function brtdPwaBoot(){brtdSetFavicon();const c=brtdContext();if(!c.web||!('serviceWorker' in navigator))return;let SW;try{SW=navigator.serviceWorker}catch(e){/* refused in a locked window; before v2.3 the whole program stopped here */return}
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();BRTD_PWA.deferred=e;brtdInstallRefresh()});window.addEventListener('appinstalled',()=>{BRTD_PWA.installed=true;BRTD_PWA.deferred=null;tToast('Installed. Open it from the Start menu, dock or home screen.');brtdInstallRefresh()});
  let had=!!SW.controller;SW.addEventListener('controllerchange',()=>{if(!had){had=true;return}if(BRTD_PWA.mine){location.reload();return}
   /* another window changed to the new version: this one goes on with the old one until the user agrees, so that nothing open is lost */

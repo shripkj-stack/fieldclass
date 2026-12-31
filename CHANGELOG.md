@@ -12,6 +12,9 @@
 - Very common passwords, and passwords made of a few characters, are now called weak whatever their length.
 
 **Repaired**
+- Phones: *Back* closes a blackboard, a slide show or fast screening. Before, the page behind it changed and the board stayed in front.
+- Phones: when the file is opened from the file manager, the browser may allow no storage at all. The blackboard, also with a PDF or pictures, now works there until the window is closed, and FieldClass says at once that nothing can be saved, with a button to the web app.
+- If a blackboard cannot be opened, FieldClass says why. In a locked window the program no longer stops while it starts.
 - If this browser had lost an attached file, the next automatic backup could replace the only file that still held it. That file is now kept.
 - An error in the second backup folder was not noticed for attached files. It is now shown, and the files are written the next time.
 

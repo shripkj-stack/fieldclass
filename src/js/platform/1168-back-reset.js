@@ -12,6 +12,9 @@ function navPop(e){const s=e.state;if(!s||!s.fc&&s.fc!==0)return;
  /* an open dialog or menu closes first, and the page stays */
  const box=document.getElementById('appMsg')||document.getElementById('tModal'),menu=document.documentElement.classList.contains('nav-open');
  if((box||menu)&&s.fc<NAV.i){try{history.pushState({fc:NAV.i,w:navWhere()},'')}catch(x){}if(menu)phNav(false);else document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return}
+ /* a board, a slide show or the screening window fills the screen: Back closes it, and the page behind it stays (v2.3) */
+ const full=typeof BD!=='undefined'&&BD?()=>BD.popk?bdPop(null):bdClose():typeof T154S!=='undefined'&&T154S?t154ShowEnd:document.getElementById('fsOverlay')?fsClose:null;
+ if(full&&s.fc<NAV.i){try{history.pushState({fc:NAV.i,w:navWhere()},'')}catch(x){}full();return}
  NAV.i=s.fc;navShow(s.w);navBtn();const y=NAV.y[s.fc]||0;window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y))}
 FCX.navBack=()=>{if(NAV.i>0)history.back()};
 /* the link to the page above, at the same place on every inner page */
