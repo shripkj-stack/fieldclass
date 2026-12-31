@@ -718,6 +718,19 @@ html.fckeys{scroll-padding:80px 0 16px}
 @media(prefers-reduced-motion:reduce){.fscard{transition:none}.fscard:hover,.fscard:focus-visible{transform:none}}
 /* a card that is scrolled to does not hide its heading under the top bar */
 #content .card,#content .slout,#content .slout>[id]{scroll-margin-top:80px}
+/* v2.4: phones. Whole words, lines of a readable length, every tab in sight, and links that a finger can hit */
+@media(max-width:760px){
+ /* a table keeps its words whole; when it is then wider than the screen, it scrolls inside its frame */
+ #content .tablewrap table :is(td,th),#content .toolcard td,#content table.sltab :is(td,th){overflow-wrap:break-word}#content :is(td,th) button{white-space:nowrap;overflow-wrap:normal}
+ /* Teaching Studio: all pages of a section, not only the first two; the text of a question or a resource above its buttons */
+ #content .t1541sub{flex-wrap:wrap!important;overflow:visible;row-gap:0}#content .t1541sub .ttab{flex:0 0 auto}
+ .tq>div:not(.toolbar),.tdq>div:not(.toolbar){flex:1 1 calc(100% - 44px)!important}.t152res>div:nth-child(2){flex:1 1 calc(100% - 60px)!important}.t152res>.toolbar,.tq>.toolbar{margin-left:auto!important}
+ .t152chead{flex-wrap:wrap}.t152chead>div:nth-child(2){flex:1 1 calc(100% - 60px)!important}
+ /* what a finger must hit */
+ .slback{min-height:40px;padding:8px 8px 8px 0}#content summary{padding-top:8px;padding-bottom:8px}button.ugpart,html[data-theme="dark"] button.ugpart,.t152type{min-height:38px}
+ #content #ahKind{min-width:140px}
+ .bioivibar{grid-template-columns:118px 1fr 44px!important}.bioivibar>:first-child{white-space:normal!important;overflow:visible!important;overflow-wrap:break-word}}
+@media(max-width:480px){#clockBtn [data-ftc]{display:none}#clockBtn svg{display:inline-block!important}}
 </style></head><body>
 <div class="app"><aside class="sidebar"><div class="brand"><div class="brandicon"></div><div class="brandtext"><h1>FieldClass</h1><small>Biology Research &amp; Teaching</small></div></div>
 <div class="navlabel">Workspace</div><div class="nav" id="nav"><button class="ghost active" data-page="home"><span class="ico">🏠</span><span class="navtext">Home Dashboard</span></button><button class="ghost" data-page="research"><span class="ico">📚</span><span class="navtext">Research Hub</span></button><button class="ghost" data-page="data"><span class="ico">📊</span><span class="navtext">Data Laboratory</span></button><button class="ghost" data-page="dataquality"><span class="ico">🧹</span><span class="navtext">Data Quality & Excel</span></button><button class="ghost" data-page="stats"><span class="ico">🧮</span><span class="navtext">Statistics Lab</span></button><button class="ghost" data-page="meta"><span class="ico">🌲</span><span class="navtext">Meta-Analysis Studio</span></button><button class="ghost" data-page="teaching"><span class="ico">🎓</span><span class="navtext">Teaching Studio</span></button><button class="ghost" data-page="biology"><span class="ico">🧬</span><span class="navtext">Biology Toolkit</span></button><button class="ghost" data-page="documents"><span class="ico">📁</span><span class="navtext">Document Studio</span></button></div>

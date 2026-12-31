@@ -56,3 +56,23 @@ test('the smaller tools give a methods text with references and an R script', as
   for (const k of ['schnabel', 'removal', 'two', 'logistic', 'dd', 'hwe', 'pcq']) { expect(r[k].n, k).toBeGreaterThan(1); expect(r[k].refs, k).toBeGreaterThan(1); }
   await page.evaluate(() => { bioSetTab('lab'); hweRun(); }); await expect(page.locator('#hweOut').getByRole('button', { name: 'Methods text' })).toBeVisible();
 });
+
+// v2.4: text that is squeezed to one word a line, words cut in two, and tabs outside the screen
+test('phone: words stay whole, text is not squeezed and every tab is in sight', async ({ app }) => {
+  test.setTimeout(240_000); const { page } = app; await phone(page); await page.evaluate(() => fcLoadSample()); await page.waitForTimeout(800);
+  const bad = await page.evaluate(async () => {
+    const out = [], wait = ms => new Promise(r => setTimeout(r, ms));
+    const look = n => { for (const e of document.querySelectorAll('#content *')) {
+      if (!e.offsetParent || /^(SCRIPT|STYLE|OPTION|TEXTAREA|CODE|PRE)$/.test(e.tagName) || e.closest('svg,pre,code')) continue;
+      const own = [...e.childNodes].filter(t => t.nodeType === 3).map(t => t.textContent).join('').trim(); if (!own) continue;
+      for (const t of e.childNodes) if (t.nodeType === 3) for (const m of t.textContent.matchAll(/\p{L}{3,15}/gu)) { const g = document.createRange(); g.setStart(t, m.index); g.setEnd(t, m.index + m[0].length);
+        if (new Set([...g.getClientRects()].filter(q => q.width > 0).map(q => Math.round(q.top))).size > 1) out.push(n + ': word cut in two: ' + m[0]); }
+      if (own.length >= 14 && own.split(/\s+/).length >= 3 && !e.closest('td,th')) { const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect(), s = getComputedStyle(e), lh = parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.4;
+        if (q.width < 92 && q.height / lh >= 4) out.push(n + ': squeezed: ' + own.slice(0, 40)); } }
+      for (const e of document.querySelectorAll('#content [role=tab]')) if (e.offsetParent) { const r = e.getBoundingClientRect(); if (r.right > innerWidth + 1 || r.left < -1) out.push(n + ': tab outside the screen: ' + e.textContent.trim()); } };
+    for (const [k] of WS_TOOLS) { go(k); await wait(60); look(k); }
+    for (const [k] of TEACH_TABS) { teachTab = k; go('teaching'); await wait(60); look('teaching ' + k); }
+    for (const [k] of BIO_TABS) { go('biology'); bioSetTab(k); await wait(20); const c = document.getElementById('content'), ex = [...c.querySelectorAll('button')].find(b => b.offsetParent && /example/i.test(b.textContent)); if (ex) { ex.click(); await wait(20); const run = [...c.querySelectorAll('button')].find(b => b.offsetParent && !b.disabled && /^(Run|Calculate|Compare|Fit|Estimate|Analy)/.test(b.textContent.trim())); if (run) { run.click(); await wait(120); } } look('biology ' + k); }
+    return [...new Set(out)]; });
+  expect(bad).toEqual([]);
+});

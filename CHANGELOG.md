@@ -10,6 +10,10 @@
 **Repaired**
 - The heading of a result or a card is no longer hidden under the top bar when the page scrolls to it.
 - Phones: the questions of a draft paper in the exam builder can be read; they were one word wide.
+- Phones: words in tables are no longer cut in two (*Scopu-s*, *Domi-nance*); a wide table scrolls inside its frame.
+- Phones: all pages of a Teaching Studio section can be seen; *Exam builder*, *Saved papers* and others were outside the screen.
+- Phones: the questions of the question bank, the resource library and the course list use the full width, with their buttons below.
+- Phones: *Open* buttons in Review reproducibility, full species names beside the IVI bars, larger links and folding headings for a finger, and more room for the search field (the clock is a sign only).
 - The red sign *Not backed up* no longer appears after only trying the examples.
 
 **For reviewers and developers**
