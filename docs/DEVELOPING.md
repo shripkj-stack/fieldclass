@@ -608,3 +608,10 @@ A slide with `layout: 'free'` holds its elements in `els` (`{k: 'text'|'img'|'pa
 come from the slide master and cannot be selected. `t154ReadPptx` reads a .pptx: placeholders inherit place, size and colour from layout, master and theme (`pxChain`).
 Colours in slides are written `color: #…` with a space, because `dark.css` changes `color:#…` of pages. Pictures are named by `dkSlideFiles(slide)`; use it wherever files are counted or exported.
 The show keeps its state in `T154S` and draws every place in `S.stages` (the main slide and the projector window), so both always agree.
+
+## Release rhythm
+
+From January 2027 the improvements of a week are collected on one branch (`release-X.Y`) and published together, normally
+on Saturday. If a week brings nothing worth an update, there is no version. A fault that can lose work, give a wrong
+number, stop the program or weaken security does not wait: it is published at once as `X.Y.1`, made from the released
+version and holding nothing else.

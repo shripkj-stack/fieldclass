@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.4 — not released yet
+**The first weekly version.** From January 2027 the improvements of a week are published together. No result changes.
+
+**New**
+- Video 20, *Settings and backup*, opens from Settings & Backup. Video 21 shows how a method is reviewed; Statistical Validation links to it.
+
+**For reviewers and developers**
+- A review form that opens in the browser: the packet, the ten questions, the verdict and *Save my review* on one page (`tools/review_form.py`, `tools/review_form.html`, `tests/features/review-form.spec.mjs`).
+
 ## 2.3 — 2026-12-31
 **All your attached files are in the automatic backup, and long pages are easier on a phone.** No result changes.
 
