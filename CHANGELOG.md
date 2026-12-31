@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.3 — not released yet
+## 2.3 — 2026-12-31
 **All your attached files are in the automatic backup, and long pages are easier on a phone.** No result changes.
 
 **Better**
