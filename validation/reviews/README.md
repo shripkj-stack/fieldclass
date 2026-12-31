@@ -9,11 +9,14 @@ Nobody edits a method's review status in `validation/methods.json`: `tools/metho
    are already in `validation/review-packets/`). The packet holds the method card, every reference case with its inputs
    and R values, the hard cases, design scenarios, simulation studies, plausibility checks and a checklist of ten items.
 2. The reviewer, a statistician or ecologist who did not write the method, works through the checklist with the
-   packet, the app of that version and, if they wish, R. They fill in the review form that comes with the packet
-   (`<method-id>.review-form.json`): name, affiliation, ORCID, date, an answer for each item (yes, no or not
-   applicable, with comments), a verdict and the signed statement with their name.
-3. The returned form is saved here as `<method-id>_<YYYY-MM-DD>_<surname>.json` and committed. The form carries the
-   SHA-256 of the packet the reviewer checked, so the review states exactly what was reviewed.
+   packet, the app of that version and, if they wish, R. They fill in the review form: a page for the browser that
+   holds the packet and the questions, works without internet and saves the finished review as a file
+   (`python tools/review_form.py <folder>` makes it from `<method-id>.review-form.json`). It asks for
+   name, affiliation, ORCID, date, an answer for each item (yes, no or not applicable, with comments), a verdict,
+   consent to publication, and the signed statement with their name.
+3. If the reviewer agrees to publication, the returned file is saved here, unchanged, as
+   `<method-id>_<YYYY-MM-DD>_<surname>.json` and committed. The form carries the SHA-256 of the packet the reviewer
+   checked, so the review states exactly what was reviewed.
 
 ## What the verdict does
 
