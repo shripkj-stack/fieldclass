@@ -66,7 +66,7 @@ test.describe('folder backups (served over http, needed for the browser file sys
 
     // Another browser opens FieldClass empty
     const other = await freshApp(browser, HTTP_URL), q = other.page;
-    await expect(q.locator('#fcRecover')).toBeVisible();
+    await q.getByRole('button', { name: 'I used FieldClass before' }).click(); await expect(q.locator('#fcRecover')).toHaveAttribute('open', '');
     expect(await level(q)).toBeNull();
     await q.evaluate(async files => {
       const root = await navigator.storage.getDirectory(), d = await root.getDirectoryHandle('copy', { create: true });

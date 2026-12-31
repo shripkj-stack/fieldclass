@@ -34,8 +34,8 @@ test('collecting: table of the online form, last answer counts, scores, hostile 
 });
 
 test('easy start: teacher, researcher and student; other pages one click away; kept after a reload', async ({ app }) => {
-  const { page } = app; const nav = k => page.locator(`#nav [data-page="${k}"]`); await expect(page.locator('.uapick')).toBeVisible(); await expect(nav('meta')).toBeVisible(); await page.locator('.uarow button', { hasText: 'Teacher' }).click();
-  await expect(page.locator('.uapick')).toHaveCount(0); await expect(page.getByRole('heading', { name: 'First steps for a teacher' })).toBeVisible(); await expect(nav('meta')).toBeHidden(); await expect(nav('teaching')).toBeVisible(); await expect(page.locator('#nav .fcgroup', { hasText: 'Research' })).toBeHidden();
+  const { page } = app; const nav = k => page.locator(`#nav [data-page="${k}"]`); await expect(page.locator('.fs')).toBeVisible(); await expect(nav('meta')).toBeVisible(); await page.locator('.fsroles button', { hasText: 'Teacher' }).click();
+  await expect(page.locator('.fs')).toHaveCount(0); await expect(page.getByRole('heading', { name: 'First steps for a teacher' })).toBeVisible(); await expect(nav('meta')).toBeHidden(); await expect(nav('teaching')).toBeVisible(); await expect(page.locator('#nav .fcgroup', { hasText: 'Research' })).toBeHidden();
   await page.locator('#uaMore').click(); await expect(nav('meta')).toBeVisible(); await page.locator('#uaMore').click(); await page.evaluate(() => go('meta')); await expect(nav('meta')).toBeVisible(); await page.waitForTimeout(700);
   await page.reload(); await page.waitForFunction(() => storageReady === true); await expect(nav('meta')).toBeHidden();
   for (const role of ['teacher', 'researcher', 'student']) { const n = await page.evaluate(r => { uaSet(r); return UA[r].steps.length; }, role); for (let i = 0; i < n; i++) { await page.evaluate(() => go('home')); await page.locator('.sllist .slitem').nth(i).click(); await page.waitForTimeout(150); expect(await page.evaluate(() => { const ok = !!BD || current !== 'home'; if (BD) bdClose(); return ok; })).toBe(true); } }
@@ -49,5 +49,5 @@ test('one question after five days of use, and never again; erase removes everyt
 });
 
 test('phone, dark mode and accessibility', async ({ app }) => {
-  const { page } = app; await page.setViewportSize({ width: 390, height: 844 }); expect(await axe(page, '.uapick')).toEqual([]); await page.evaluate(() => go('opinion')); await tick(page, 'b:diversity'); expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true); expect(await axe(page, '#content')).toEqual([]); await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; }); expect(await axe(page, '#content')).toEqual([]);
+  const { page } = app; await page.setViewportSize({ width: 390, height: 844 }); expect(await axe(page, '.fs')).toEqual([]); await page.evaluate(() => go('opinion')); await tick(page, 'b:diversity'); expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true); expect(await axe(page, '#content')).toEqual([]); await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; }); expect(await axe(page, '#content')).toEqual([]);
 });

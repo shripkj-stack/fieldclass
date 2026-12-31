@@ -101,7 +101,7 @@ FieldClass itself sends nothing. Your answers are kept in this browser, so you c
 
 ### Try the sample workspace
 
-To see FieldClass with data in it before entering your own, click **🧪 Explore a sample workspace** on the Home Dashboard (or **Load sample workspace** in Settings & Backup). It adds a small invented review — 40 references with two reviewers’ screening decisions and 29 effect sizes — a simulated dataset, a course with questions, and two tasks, all marked “Sample”. Your own records are not touched, and **Remove sample data** takes out only the sample records.
+To see FieldClass with data in it before entering your own, click **Look around with sample data** on the Home Dashboard (or **Load sample workspace** in Settings & Backup). It adds a small invented review — 40 references with two reviewers’ screening decisions and 29 effect sizes — a simulated dataset, a course with questions, and two tasks, all marked “Sample”. Your own records are not touched, and **Remove sample data** takes out only the sample records.
 
 ### Back up your work 
 
@@ -117,7 +117,7 @@ Browsers can clear stored data (for example when you “clear browsing data”).
 
 **Backup status.** A small indicator in the top bar shows when you last backed up — green (recent), amber (more than a day ago, many changes since, or automatic backups paused) or red (never, or more than a week ago); click it to go to the backup settings. A yellow bar at the top of the window also reminds you when the workspace has never been backed up or a lot of work has been added since the last backup.
 
-**Opened FieldClass and found it empty?** The Home Dashboard then offers to bring your work back: **Find the newest backup in a folder…** (Chrome and Edge) looks through a backup folder you choose and restores the most recent backup, then its attached files; **Restore a backup file…** opens any backup file. 
+**Opened FieldClass and found it empty?** Click **I used FieldClass before** on the Home Dashboard: **Find the newest backup in a folder…** (Chrome and Edge) looks through a backup folder you choose and restores the most recent backup, then its attached files; **Restore a backup file…** opens any backup file. 
 
 ### 📁 One folder for your files (from version 1.87)
 
@@ -454,6 +454,8 @@ A summary of everything in FieldClass. Each area is explained in the chapter nam
 *Overview of your workspace, tasks and deadlines, and your profile.* 
 
 ![The Home Dashboard with the sample workspace](screenshot.png)
+
+**On your first visit** you see a short start page: three examples that open ready made (a question paper, a comparison of two groups, a diversity index), the pages for a teacher, a researcher or a student, and **I used FieldClass before**, which brings back earlier work. It goes away when you have work of your own, or when you click **Go to the normal Home**.
 
 The page starts with the project you are working on: its five steps (question, data or evidence, analysis, result, report), what each holds and what to do next; **Open project** opens its workflow page. **What would you like to do?** leads to the test guide, the field methods and the teaching tools. Below are your own **Tasks** (**Add task**) and what is **Coming up**: manuscript and assignment deadlines in the next 14 days, classes and planned lectures in the next 7. **Recent work** takes you straight back to your datasets and analyses.
 

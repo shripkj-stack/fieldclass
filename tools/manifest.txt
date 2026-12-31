@@ -303,6 +303,7 @@ src/js/platform/1224-folder-path.js
 src/js/platform/1225-attached-files-in-parts.js
 src/js/platform/1226-to-top.js
 src/js/platform/1227-password-fields.js
+src/js/platform/1228-first-screen.js
 src/js/platform/1204-handler-names.js
 src/js/platform/engine/1206-problem-report.js
 src/js/platform/1206-problem-report.js

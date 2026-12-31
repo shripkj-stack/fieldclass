@@ -4,7 +4,13 @@
 **The first weekly version.** From January 2027 the improvements of a week are published together. No result changes.
 
 **New**
+- A simple first screen for new users: three examples that open ready made (a question paper, two groups with a t-test, species diversity), the pages for a teacher, a researcher or a student, and *I used FieldClass before* to bring back earlier work. It does not appear when there is work in FieldClass (`platform/1228-first-screen.js`).
 - Video 20, *Settings and backup*, opens from Settings & Backup. Video 21 shows how a method is reviewed; Statistical Validation links to it.
+
+**Repaired**
+- The heading of a result or a card is no longer hidden under the top bar when the page scrolls to it.
+- Phones: the questions of a draft paper in the exam builder can be read; they were one word wide.
+- The red sign *Not backed up* no longer appears after only trying the examples.
 
 **For reviewers and developers**
 - A review form that opens in the browser: the packet, the ten questions, the verdict and *Save my review* on one page (`tools/review_form.py`, `tools/review_form.html`, `tests/features/review-form.spec.mjs`).
