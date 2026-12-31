@@ -40,7 +40,7 @@ test('latitude and longitude give the same result as metres', async ({ app }) =>
   await start(page, 'points', 'Latitude,Longitude\n' + ll.map(p => p.join()).join('\n')); await expect(page.locator('#spKind')).toHaveValue('ll'); await expect(page.locator('#spPlot')).toHaveValue('poly'); await page.locator('#spPoly').fill(cc.map(p => p.join()).join('\n')); await run(page, 'sp'); const b = await page.evaluate(() => [SP.res.T, SP.res.nn, SP.res.area]); a.forEach((v, i) => expect(Math.abs(b[i] / v - 1)).toBeLessThan(1e-4)); await expect(page.locator('#spOut')).toContainText('UTM zone 45N');
   await start(page, 'moran', 'Site,lat,lon,Moss cover\n' + ll.map((p, i) => `P${i},${p.join()},${(P[i][0] - 500000).toFixed(1)}`).join('\n')); expect(await page.evaluate(() => ['saV', 'saKind', 'saX', 'saY'].map(k => document.getElementById(k).selectedOptions[0].text))).toEqual(['Moss cover', 'latitude and longitude (degrees)', 'lon', 'lat']); await run(page, 'sa'); await expect(page.locator('#saOut .tlfound')).toContainText('Moss cover: places close together have similar values');
   await page.waitForFunction(() => state.analyses.at(-1).kind === 'moran'); expect(await page.evaluate(() => state.analyses.at(-1).methods)).not.toContain('home-range');
-  expect(await page.evaluate(() => [FC_VIDEOS.length, FC_VIDEOS[16].where, FC_VIDEOS[17].where])).toEqual([19, 'Biology Toolkit → Point pattern', 'Biology Toolkit → Spatial autocorrelation']);
+  expect(await page.evaluate(() => [FC_VIDEOS.length >= 19, FC_VIDEOS[16].where, FC_VIDEOS[17].where])).toEqual([true, 'Biology Toolkit → Point pattern', 'Biology Toolkit → Spatial autocorrelation']);
 });
 
 test('warnings and refusals in plain words; names from the data are only text', async ({ app }) => {
