@@ -163,6 +163,8 @@ Tables, figures, reports, question papers and backups that you download can go t
 
 The last two need Chrome or Edge on a computer, and the choice is for this computer only. If the chosen way is not possible, for example when the USB drive is not connected or a long calculation has just ended, the file goes to Downloads and a message tells you. When you cancel “Save as” for a backup, FieldClass does not count it as a backup.
 
+**Setting the password:** While you type a password you can press **Show** to read it, a line says whether the second typing is the same, and a sign appears when Caps Lock is on (from version 2.3). **Suggest a strong password** writes a random one, and **Print a note with the password…** prints a page to keep in a safe place. The password is tried out before it is used. Settings & Backup shows when you last checked that you still know it: do that now and then with **Check the password**.
+
 **Protect the folder:** anyone who has the folder or the drive can read the copy of your work and the backups in it, unless you set a password under **Backup protection**. Nobody can open them if you forget the password. Tables, figures and documents are never encrypted, so that other programs can open them.
 
 ### Deleted something by mistake?

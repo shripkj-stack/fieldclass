@@ -1,0 +1,12 @@
+/* ===================== v2.3 — help while a password is typed =====================
+   Show / Hide on every password box, a sign when Caps Lock is on, “the same as above?” while the second one is typed, a suggested password,
+   and a note to print. Nothing here stores a password. */
+/* a button Show / Hide in the box; boxes: the inputs that it shows together */
+function fcPwEye(i,boxes=[i]){if(!i||i.closest('.fcpw'))return;const l=i.closest('label'),name=l?[...l.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').trim():'';if(name&&!i.getAttribute('aria-label'))i.setAttribute('aria-label',name);
+ const w=document.createElement('span'),b=document.createElement('button'),c=document.createElement('span');w.className='fcpw';i.before(w);w.append(i,b);c.className='fcpwcaps';c.setAttribute('role','status');w.after(c);b.type='button';b.className='fcpweye';
+ const say=()=>{const on=i.type==='text';b.textContent=on?'Hide':'Show';b.setAttribute('aria-label',on?'Hide the password':'Show the password');b.setAttribute('aria-pressed',String(on))};i._pwSay=say;say();
+ b.onclick=e=>{e.preventDefault();const t=i.type==='text'?'password':'text';boxes.forEach(x=>{if(x){x.type=t;if(x._pwSay)x._pwSay()}});i.focus()};
+ const caps=e=>{c.textContent=e.getModifierState&&e.getModifierState('CapsLock')?'Caps Lock is on.':''};i.addEventListener('keydown',caps);i.addEventListener('keyup',caps);i.addEventListener('blur',()=>{c.textContent=''})}
+/* the line under the second box */
+function fcPwSameLine(a,b,out){if(!a||!b||!out)return;const f=()=>{const r=fcPwSame(a.value,b.value);out.textContent=r.text;out.dataset.st=r.st};a.addEventListener('input',f);b.addEventListener('input',f);b.addEventListener('blur',()=>{if(b.value&&b.value!==a.value){out.textContent='The two passwords are not the same.';out.dataset.st='bad'}});f()}
+async function fcPwNote(pw,hint){const me=await fcwMe();t152Print(`<h1>FieldClass: password of my backups</h1><p style="font:700 20pt/1.6 Consolas,Menlo,monospace;border:2px solid #333;padding:10px 16px;overflow-wrap:anywhere;white-space:pre-wrap">${esc(pw)}</p>${hint?`<p><b>Hint in the backup files:</b> ${esc(hint)}</p>`:''}<p><b>Written on:</b> ${esc(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))} · <b>Computer:</b> ${esc(me.name)}</p><p>Without this password, nobody can open the protected backups. Keep this page in a safe place, away from the backup drive.</p><p>To restore: FieldClass → Settings &amp; Backup → Restore from a backup file.</p>`,'FieldClass backup password')}

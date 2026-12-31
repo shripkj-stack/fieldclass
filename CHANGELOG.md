@@ -8,6 +8,8 @@
 - When you open the work of another computer, or the newest backup in a folder, all files with attached files are read. The password is asked once.
 - Statistical Validation can be read on a phone: the results and the method registry are in groups that open, and you can search for a method.
 - A button *Top* on phones and tablets brings you back to the top of a long page, for example in Help & user guide.
+- Passwords: *Show* on every password box, a line that says while you type whether the second password is the same, a sign for Caps Lock, a suggested strong password, and a note to print. A new backup password is tried out before it is used, and Settings & Backup shows when you last checked it.
+- Very common passwords, and passwords made of a few characters, are now called weak whatever their length.
 
 **Repaired**
 - If this browser had lost an attached file, the next automatic backup could replace the only file that still held it. That file is now kept.
