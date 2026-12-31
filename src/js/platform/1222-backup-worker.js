@@ -31,7 +31,7 @@ function fcbWorker(){return new Promise((res,rej)=>{const src=FC_BKW_FN().map(St
  k.onmessage=e=>{const d=e.data||{};if(d.ready){on=true;clearTimeout(t);URL.revokeObjectURL(url);res({end,ask:(op,x,move=[],size=0)=>new Promise((ok,no)=>{const i=++n,late=setTimeout(()=>fail('no answer'),(window.FC_BKW_LIMIT||60000)+size/1000);wait.set(i,{ok:v=>{clearTimeout(late);ok(v)},no:v=>{clearTimeout(late);no(v)}});try{k.postMessage({n:i,op,x},move)}catch(err){wait.delete(i);clearTimeout(late);no(err)}})});return}
   const p=wait.get(d.n);if(!p)return;wait.delete(d.n);if(d.error!==undefined)p.no(d.big?fcbTooBig():new Error(d.error));else p.ok(d.r)}})}
 /* a browser cannot hold a longer text; trying again on the page would only stop it */
-function fcbTooBig(){return Object.assign(new Error('Your attached files together are too large for one file (at most about 380 MB). Use “Download backup” in Settings & Backup: it makes several files.'),{big:true})}
+function fcbTooBig(){return Object.assign(new Error('This is too large for one backup file. Your work is safe in this browser.'),{big:true})}
 /* job(ask) in the worker; when that is not possible, the whole job once more on the page */
 async function fcbRun(job){let W=null;if(!FC_BKW_OFF&&typeof Worker==='function')try{W=await fcbWorker();const r=await job(W.ask);FC_BKW.worker++;return r}catch(e){if(e&&e.big)throw e;FC_BKW.why=e&&e.message||String(e);console.warn('The backup is made on the page instead.',FC_BKW.why)}finally{if(W)W.end()}
  const O=fcbOps();FC_BKW.page++;return job(async(op,x)=>O[op](x))}

@@ -7,10 +7,10 @@ const FCB_SAY={empty:'This file is empty. The copying was probably interrupted.'
  other:'This file is not a FieldClass backup.',nothing:'This backup is damaged at its beginning, and nothing in it can be read.',sealed:'This backup is protected with a password and is not complete. A protected file can only be opened as a whole.'};
 const FCB_ELSE='\n\nYour workspace was not changed. Choose an earlier backup file, for example from the folder “Backups”, or from Settings & Backup > Safety copies.';
 /* opens a file: unlocks it, reads what can be read. Returns {data, broken, changed, newer} or null when the user was told why not, or cancelled */
-async function fcBackupOpen(f,input,title='Restore backup'){const no=m=>{appAlert(m+FCB_ELSE,title);return null};let text;
+async function fcBackupOpen(f,input,title='Restore backup',mem=null){const no=m=>{appAlert(m+FCB_ELSE,title);return null};let text;
  try{if(f.size>FCB_MAX)return no(`This file is too large for the browser (${fmtBytes(f.size)}; the limit is ${fmtBytes(FCB_MAX)}).`);text=await f.text()}catch(e){fcErr('The file could not be read.',e);return null}finally{if(input)input.value=''}
  let R=fcBackupRead(text),sealed=false;if(R.data&&!R.broken&&R.data.encrypted){if(!fcIsSealed(R.data))return no('This protected backup is damaged.');const o=R.data;sealed=true;R=null;
-  for(let tries=0;tries<10&&!R;tries++){const pw=await fcAskPassword(o,f.name,tries>0);if(pw===null)return null;try{R=fcBackupRead(await fcOpenSealed(o,pw));tToast('Backup unlocked.')}catch(e){if(!e.wrongPassword)return no(e.message)}}if(!R)return null}
+  for(let tries=0;tries<10&&!R;tries++){/* mem: the password of the file before, while several files are opened together */const pw=tries===0&&mem&&mem.pw||await fcAskPassword(o,f.name,tries>0);if(pw===null)return null;try{R=fcBackupRead(await fcOpenSealed(o,pw));if(mem)mem.pw=pw;tToast('Backup unlocked.')}catch(e){if(!e.wrongPassword)return no(e.message)}}if(!R)return null}
  if(R.error)return no(FCB_SAY[R.error]||FCB_SAY.other);const d=R.data;if(d.fieldclassAttachments)return {...R,sealed};
  const st=d.state||d;if(!st||typeof st!=='object'||!Array.isArray(st.datasets))return no(FCB_SAY.other);
  const m=/^sha256:([0-9a-f]{64})$/.exec(d.check||''),h=m&&!R.broken?await rvSha256(fcBackupCheckText(st)):'';

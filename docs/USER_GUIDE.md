@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 2.2.1)
+# FieldClass: Biology Research & Teaching — User guide (version 2.3)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -1317,7 +1317,7 @@ Keys: P pen, M highlighter, E eraser, S shapes, T text, V select, L pointer, Z o
 
 Study materials, presentations, infographics, question papers, videos, websites, practical manuals, reference documents and worksheets — **each linked to its course and to one or more topics** (or to the whole course). A resource can be a **web link**, a **file attached** to FieldClass (up to 10 MB; kept in this browser and included in backup files), or the **location** of a file on your computer or a drive. PDFs, pictures, plain text, audio and video open in a new tab; web pages (HTML), SVG and XML files are always downloaded instead, because they can contain code that would otherwise run inside FieldClass. Search by title, topic, notes or tags; filter by course, topic and type; view by course and topic or as one list. Saved exam papers and student quizzes appear automatically as question papers. Each topic in the syllabus links to its resources.
 
-**Attached files and backups.** *Download backup* includes attached files. Automatic folder backups write them once to a separate file, `fieldclass_attachments_….json` (one for each computer), in the backup folder; restore that file (Settings & Backup → Restore) to bring the attachments back on another computer. One such file holds at most about 380 MB of attached files. With more, FieldClass tells you; use *Download backup* then, which makes several files.
+**Attached files and backups.** *Download backup* includes attached files. Automatic folder backups write them once to a separate file, `fieldclass_attachments_….json` (one for each computer), in the backup folder; restore that file (Settings & Backup → Restore) to bring the attachments back on another computer. From version 2.3, large collections are divided into several files by themselves, for example *fieldclass_attachments_….json* and *…_2.json*: keep them together. When you open your work or the newest backup from a folder, all of them are read. Only a file that changed is written again. If this browser has lost an attached file, the older backup that still holds it is kept beside the new one, with “before” and the date in its name. A single file of more than 380 MB cannot be in a backup; FieldClass names it, so that you can keep a copy yourself.
 
 ### Schedule & assignments
 

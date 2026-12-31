@@ -4,7 +4,7 @@
 function fcLevelBadge(id){const M=typeof FC_METHODS!=='undefined'?FC_METHODS.methods.find(m=>m.id===id):null;if(!M)return '';
  const ok=M.level>=4,tip=`Level ${M.level} of 5: ${FC_METHODS.levels[M.level]}${M.next?' — next: '+M.next:''}. Click for the method card.`;
  return `<button class="small secondary fclevel" data-level="${M.level}" title="${esc(tip)}" data-onclick="fcOpenMethodCard('${esc(id)}')" style="${ok?'border-color:var(--ok-line);background:var(--ok-soft);color:var(--ok-text)':''}">${esc(M.name.split(' (')[0])} · level ${M.level}/5 ${esc(FC_METHODS.levels[M.level])}</button>`}
-function fcOpenMethodCard(id){go('validation');setTimeout(()=>{const d=document.getElementById('valm_'+id);if(d){d.open=true;d.scrollIntoView({block:'start'})}},60)}
+function fcOpenMethodCard(id){go('validation');setTimeout(()=>{const d=document.getElementById('valm_'+id);if(d){const g=d.closest('.valgrp');if(g)g.open=true;d.open=true;d.scrollIntoView({block:'start'})}},60)}
 function fcResultStatusHTML(kind){const sp=RX_LAST[kind],rec=sp&&sp._rec;if(!rec)return '';const ms=(rec.methods||[]).filter(id=>typeof FC_METHODS!=='undefined'&&FC_METHODS.methods.some(m=>m.id===id));
  let h=(typeof fcPlanStatusHTML==='function'?fcPlanStatusHTML(rec):'')+(ms.length?`<div class="fcstatus" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px"><span class="muted" style="font-size:12px">How far the method is checked:</span>${ms.map(fcLevelBadge).join('')}</div>`:'');
  const T=fcTestsOnSameData(state.analyses,rec,RX_CHECK_P);

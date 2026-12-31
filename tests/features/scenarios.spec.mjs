@@ -27,9 +27,9 @@ test('the test guide recommends the right method for every design scenario', asy
 test('the Validation page and its report show the method registry', async ({ app }) => {
   const { page } = app;
   await page.evaluate(() => go('validation'));
-  await expect(page.locator('#valMethods')).toBeVisible({ timeout: 60000 });
+  await expect(page.locator('#valRegistry')).toBeVisible({ timeout: 60000 });
   const n = await page.evaluate(() => FC_METHODS.methods.length);
-  await expect(page.locator('#valMethods + .card details.valcase')).toHaveCount(n);
+  await expect(page.locator('#valRegistry + .card details.valcase')).toHaveCount(n);
   const report = await page.evaluate(() => valMethodsReport());
   expect(report).toContain('<h2>Method registry</h2>');
   expect((report.match(/<tr><td>/g) || []).length).toBe(n);

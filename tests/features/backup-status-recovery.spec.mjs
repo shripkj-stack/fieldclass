@@ -78,8 +78,7 @@ test.describe('folder backups (served over http, needed for the browser file sys
     await q.fill('#fcPw', 'pass word 123'); await q.click('#tModal [data-ok]');
     await answer(q, 'Replace');
     await q.waitForFunction(() => state.projects.some(p => p.title === 'AUTO-SECRET'));
-    await answer(q, 'Restore attached files');
-    await q.fill('#fcPw', 'pass word 123'); await q.click('#tModal [data-ok]');
+    await answer(q, 'Restore attached files');/* the password is asked once for all files (v2.3) */
     await q.waitForFunction(() => t152FileGet('ftest').then(f => !!f));
     await q.evaluate(() => go('home'));
     await expect(q.locator('#fcRecover'), 'the recovery card goes once work is back').toHaveCount(0);

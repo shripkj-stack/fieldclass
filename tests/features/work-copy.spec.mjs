@@ -2,7 +2,7 @@
 import { test, expect, answer, freshApp, open, HTTP_URL } from './_app.mjs';
 test.use({ appUrl: HTTP_URL });
 /** the drive as {path: base64}; a folder of the browser's own file system stands for it */
-const dump = page => page.evaluate(async () => { const out = {}, go = async (d, p) => { for await (const [n, h] of d.entries()) if (h.kind === 'file') { const u = new Uint8Array(await (await h.getFile()).arrayBuffer()); let s = ''; for (const b of u) s += String.fromCharCode(b); out[p + n] = btoa(s); } else { out[p + n + '/'] = ''; await go(h, p + n + '/'); } }; await go(await (await navigator.storage.getDirectory()).getDirectoryHandle('usb', { create: true }), ''); return out; });
+const dump = page => page.evaluate(async () => { const out = {}, go = async (d, p) => { for await (const [n, h] of d.entries()) if (h.kind === 'file') { let u; try { u = new Uint8Array(await (await h.getFile()).arrayBuffer()); } catch (e) { continue; /* the browser's own temporary file of a write went away */ } let s = ''; for (const b of u) s += String.fromCharCode(b); out[p + n] = btoa(s); } else { out[p + n + '/'] = ''; await go(h, p + n + '/'); } }; await go(await (await navigator.storage.getDirectory()).getDirectoryHandle('usb', { create: true }), ''); return out; });
 /** carry the drive to another computer */
 const carry = (page, F) => page.evaluate(async F => { const r = await navigator.storage.getDirectory(), dir = async (P, x = r) => { for (const n of P) x = await x.getDirectoryHandle(n, { create: true }); return x; }, u = await r.getDirectoryHandle('usb', { create: true });
   const have = async (d, p, out) => { for await (const [n, h] of d.entries()) { if (h.kind === 'file') out.push([d, n, p + n]); else await have(h, p + n + '/', out); } return out; };

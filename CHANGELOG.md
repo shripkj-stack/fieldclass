@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.3 — not released yet
+**All your attached files are in the automatic backup, and long pages are easier on a phone.** No result changes.
+
+**Better**
+- Attached files of more than about 180 MB together are divided into several backup files, in the backup folders and in the FieldClass folder. Before, more than about 380 MB could not be written at all. After a change, only the file concerned is written again.
+- When you open the work of another computer, or the newest backup in a folder, all files with attached files are read. The password is asked once.
+- Statistical Validation can be read on a phone: the results and the method registry are in groups that open, and you can search for a method.
+- A button *Top* on phones and tablets brings you back to the top of a long page, for example in Help & user guide.
+
+**Repaired**
+- If this browser had lost an attached file, the next automatic backup could replace the only file that still held it. That file is now kept.
+- An error in the second backup folder was not noticed for attached files. It is now shown, and the files are written the next time.
+
+**For developers**
+- `platform/1225-attached-files-in-parts.js`, `fcwSplit` in `engine/1203-work-copy.js`, `platform/1226-to-top.js`. Version 2.2.1 reads the first of several files by itself; the others can be opened there with *Restore from a backup file*.
+
 ## 2.2.1 — 2026-12-31
 **Settings & Backup in order, with the place of your backups.** Every setting works as before; saved work, backups and results are the same.
 

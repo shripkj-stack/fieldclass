@@ -38,7 +38,7 @@ test('a worker that cannot start, stops, answers with an error or not at all: th
     window.FC_BKW_LIMIT = 700; window.Worker = function (u) { const k = new Real(u), post = k.postMessage.bind(k); k.postMessage = (m, t) => { if (m.op !== 'make') post(m, t); }; return k; }; out.push(await T());
     window.Worker = function () { return { postMessage() { }, terminate() { } }; }; out.push(await T());
     /* too large for one text: said, and not tried again on the page */window.FC_BKW_LIMIT = 0; const n = FC_BKW.page; window.Worker = function (u) { const k = new Real(u), post = k.postMessage.bind(k); k.postMessage = (m, t) => m.op === 'make' ? k.onmessage({ data: { n: m.n, error: 'Invalid string length', big: true } }) : post(m, t); return k; };
-    try { await T(); } catch (e) { out.push([e.message.includes('380 MB'), FC_BKW.page - n]); } window.Worker = Real; return out; }))
+    try { await T(); } catch (e) { out.push([e.message.includes('too large for one backup file'), FC_BKW.page - n]); } window.Worker = Real; return out; }))
     .toEqual([[133336, 500, 'no workers'], [133336, 500, 'refused'], [133336, 500, 'out of memory'], [133336, 500, 'no answer'], [133336, 500, 'no answer at the start'], [true, 0]]);
 });
 
@@ -62,6 +62,6 @@ test.describe('folders', () => {
   });
   test('attached files that cannot be written to the folder: the user is told', async ({ app }) => {
     const { page } = app; await fill(page); await setup(page); await page.evaluate(async () => { const real = fcBackupMake; window.fcBackupMake = o => o.only ? Promise.reject(fcbTooBig()) : real(o); await abBackupNow(false); window.fcBackupMake = real; });
-    await expect(page.locator('#appToasts')).toContainText('at most about 380 MB');
+    await expect(page.locator('#appToasts')).toContainText('too large for one backup file');
   });
 });

@@ -524,6 +524,8 @@ as downloads on the workflow run.
 | `messages.spec.mjs` | toasts with Undo after a delete and a reset, form errors announced, the safety net for unexpected errors |
 | `folder-path.spec.mjs` | the place of the backups: names from the browser, full path added by the user |
 | `settings-order.spec.mjs` | Settings & Backup: six sections, no card lost |
+| `attached-parts.spec.mjs` | attached files in several backup files: nothing lost, nothing written without need |
+| `validation-phone.spec.mjs` | Statistical Validation in groups, search, the button to the top |
 | `backup-worker.spec.mjs` | backups from the worker and from the page are the same bytes; protected files; a worker that fails; both folders |
 | `backup-reader.spec.mjs` | cut-off, changed, empty, newer and protected backup files; attached files after the decision; daily automatic backups |
 | `workspace-schema.spec.mjs` | every key the app writes is in `FC_WORKSPACE`; a damaged backup is repaired on restore; `fcUpdate` |
