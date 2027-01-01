@@ -28,7 +28,6 @@ Short narrated tutorials on the [**FieldClass YouTube channel**](https://www.you
 |---|---|---|
 | 1 | [FieldClass in 3 minutes: an overview of the whole app](https://youtu.be/Lvbu7LDZWoA) | 2:40 |
 | 2 | [Getting started: download, back up and open from your desktop](https://youtu.be/VmqKOH0DvGo) | 2:41 |
-| 4 | [Species diversity indices and comparing communities (Shannon, Simpson, Hutcheson's t, similarity)](https://youtu.be/RmQq1QQqL3A) | 3:10 |
 | 5 | [Mark–recapture: population size and survival (Lincoln–Petersen, Schnabel, Cormack–Jolly–Seber, POPAN)](https://youtu.be/XBDlxNWAxBw) | 3:22 |
 | 6 | [LC50 from a dose–response bioassay (probit analysis, Abbott's correction, fiducial limits)](https://youtu.be/MmTU1iuHHrU) | 2:26 |
 | 7 | [GLMs and zero-inflated counts (Poisson, negative binomial, zero-inflated and hurdle models)](https://youtu.be/0Ca5d099gpc) | 3:02 |
@@ -47,6 +46,7 @@ Short narrated tutorials on the [**FieldClass YouTube channel**](https://www.you
 | 20 | [Never lose your work: settings and backup in FieldClass, step by step](https://youtu.be/w-a8KRmV8RA) | 3:29 |
 | 21 | [How to review a statistical method in FieldClass, step by step (for statisticians and ecologists)](https://youtu.be/LDOJWQqeKME) | 3:28 |
 | 22 | [Which statistical test should I use? t-test, ANOVA, paired test and chi-square, step by step](https://youtu.be/1DhdgjKRP5o) | 4:14 |
+| 23 | [Species diversity of two sites: Shannon index, evenness, comparison and rarefaction](https://youtu.be/xjyPqA4q-mI) | 4:01 |
 
 The videos are screen recordings of FieldClass with its built-in example data (video 9 uses a demo course, question bank and simulated class results; video 10 uses invented references and effect sizes); the narration uses an AI-generated voice.
 

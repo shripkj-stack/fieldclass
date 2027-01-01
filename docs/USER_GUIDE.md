@@ -305,7 +305,6 @@ The videos are on YouTube, so watching them needs an internet connection; FieldC
 |---|---|---|
 | 1 | [FieldClass in 3 minutes](https://youtu.be/Lvbu7LDZWoA) — A tour of the whole app<br>*In FieldClass: Home Dashboard* | 2:40 |
 | 2 | [Getting started: download, back up and open from your desktop](https://youtu.be/VmqKOH0DvGo) — Where to keep the file, backups, and an icon on the desktop<br>*In FieldClass: Settings & Backup* | 2:41 |
-| 4 | [Species diversity indices and comparing communities](https://youtu.be/RmQq1QQqL3A) — Shannon, Simpson, evenness, the Hutcheson t-test and similarity<br>*In FieldClass: Biology Toolkit → Diversity indices, Compare communities* | 3:10 |
 | 5 | [Mark–recapture: population size and survival](https://youtu.be/XBDlxNWAxBw) — Lincoln–Petersen, Schnabel, Cormack–Jolly–Seber and POPAN<br>*In FieldClass: Biology Toolkit → Mark–recapture & removal* | 3:22 |
 | 6 | [LC50 from a dose–response bioassay](https://youtu.be/MmTU1iuHHrU) — Probit analysis, Abbott’s correction and fiducial limits<br>*In FieldClass: Biology Toolkit → Dose–response (LC50)* | 2:26 |
 | 7 | [GLMs and zero-inflated counts](https://youtu.be/0Ca5d099gpc) — Poisson, negative binomial, zero-inflated and hurdle models<br>*In FieldClass: Statistics Lab → Linear models & GLMs* | 3:02 |
@@ -324,8 +323,9 @@ The videos are on YouTube, so watching them needs an internet connection; FieldC
 | 20 | [Never lose your work: settings and backup in FieldClass, step by step](https://youtu.be/w-a8KRmV8RA) — Make a first backup, let FieldClass write backups to a folder, keep a locked second copy, check a backup, and get your work back<br>*In FieldClass: Settings & Backup* | 3:29 |
 | 21 | [How to review a statistical method in FieldClass, step by step (for statisticians and ecologists)](https://youtu.be/LDOJWQqeKME) — Open the review form, read the packet, try a case in FieldClass and in R, answer ten questions and give a verdict<br>*In FieldClass: Statistical Validation → Method registry* | 3:28 |
 | 22 | [Which statistical test should I use? t-test, ANOVA, paired test and chi-square](https://youtu.be/1DhdgjKRP5o) — Three questions, four examples from an Excel file, and the most common mistake (pseudoreplication)<br>*In FieldClass: Statistics Lab → Which test should I use?* | 4:14 |
+| 23 | [Species diversity of two sites: Shannon index, evenness, comparison and rarefaction](https://youtu.be/xjyPqA4q-mI) — Paste a species list from Excel, read the indices in plain words, compare two sites, and compare samples of different size fairly<br>*In FieldClass: Biology Toolkit → Diversity indices, Compare communities, Rarefaction & extrapolation* | 4:01 |
 
-Videos 1, 2 and 11 show version 1.76, video 12 shows version 1.84, video 13 shows version 1.85, video 14 shows version 1.91.1, videos 15 and 16 show version 1.93, videos 17 and 18 show version 1.94, video 19 shows version 1.95.1, videos 20 and 21 show version 2.3, and video 22 shows version 2.4. Videos 4 to 10 were recorded before version 1.69, so the colours, icons and the position of some buttons differ from what you see now; the steps are the same.
+Videos 1, 2 and 11 show version 1.76, video 12 shows version 1.84, video 13 shows version 1.85, video 14 shows version 1.91.1, videos 15 and 16 show version 1.93, videos 17 and 18 show version 1.94, video 19 shows version 1.95.1, videos 20 and 21 show version 2.3, and videos 22 and 23 show version 2.4. Videos 5 to 10 were recorded before version 1.69, so the colours, icons and the position of some buttons differ from what you see now; the steps are the same.
 
 All twenty-one: [FieldClass tutorials playlist](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
 
