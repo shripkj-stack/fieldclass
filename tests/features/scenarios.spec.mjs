@@ -53,3 +53,17 @@ test('questions about diversity, numbers of animals and meta-analysis lead to th
   await page.evaluate(() => tgOpenField('meta-random-effects'));
   await expect(page.locator('#metaModel')).toHaveValue('reml'); await expect(page.locator('#metaKH')).toHaveValue('yes');
 });
+
+test('the names of the groups go with the data from the guide to the test', async ({ app }) => {
+  const { page } = app;
+  await page.evaluate(() => {
+    state.datasets.push({ id: 1, name: 'Birds', columns: ['sex', 'wing length (mm)'], rows: [...[75, 74, 76, 75, 77, 73].map(v => ['Female', v]), ...[78, 77, 79, 78, 80, 76].map(v => ['Male', v])] });
+    state.testGuide = null; Object.assign(tgCfg(), { goal: 'groups', outcome: 'meas', ng: '2', design: 'ind', unit: 'same', src: 'dataset', ds: 1, c: { g: 'sex', v: 'wing length (mm)' } }); go('testguide'); tgCheck(); tgRun('welch_t');
+  });
+  await expect(page.locator('#ttout .slmain')).toHaveText('Mean wing length (mm) was higher for Male (78.0) than for Female (75.0).');
+  // typed values have no names: nothing is left over from the last test
+  await page.evaluate(() => { const c = tgCfg(); c.src = 'paste'; c.design = 'paired'; c.t.p1 = '12, 14, 16, 18, 13'; c.t.p2 = '10, 11, 13, 15, 12'; go('testguide'); tgCheck(); tgRun('paired_t'); });
+  await expect(page.locator('#prout .slmain')).toContainText('Condition 1');
+  await page.evaluate(() => { const c = tgCfg(); c.design = 'ind'; c.t.groups = 'Group 1: 12, 14, 16, 18\nGroup 2: 10, 11, 13, 15'; go('testguide'); tgCheck(); tgRun('welch_t'); });
+  await expect(page.locator('#ttout .slmain')).toContainText('Group 1 (15.0) and Group 2');
+});

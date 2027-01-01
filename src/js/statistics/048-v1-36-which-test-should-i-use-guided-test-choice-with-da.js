@@ -95,17 +95,19 @@ function tgScrollTo(id){setTimeout(()=>{const el=document.getElementById(id);slS
  setTimeout(()=>{const el=document.getElementById(id);if(!el)return;el.classList.remove('fcflash');void el.offsetWidth;el.classList.add('fcflash');setTimeout(()=>el.classList.remove('fcflash'),2600)},350)}
 
 function tgRun(id){const S=TG.res;if(!S)return;const {D}=S;
- if(['welch_t','student_t','mwu'].includes(id)){go('stats');tgSetVal('tt1',D.groups[0].vals.join(', '));tgSetVal('tt2',D.groups[1].vals.join(', '));tgSetVal('ttmethod',id==='student_t'?'student':'welch');id==='mwu'?runMannWhitney():runTtest();tgScrollTo('ttout');return}
- if(['paired_t','wsr'].includes(id)){go('stats');tgSetVal('pr1',D.x.join(', '));tgSetVal('pr2',D.y.join(', '));id==='wsr'?runSignedRank():runPaired();tgScrollTo('prout');return}
- if(id==='anova_tukey'){go('stats');tgSetVal('anovaGroups',tgGroupLines(D.groups));const t=document.getElementById('anovaTukey');if(t)t.checked=true;runAnova();tgScrollTo('anovaout');return}
+ if(['welch_t','student_t','mwu'].includes(id)){go('stats');tgSetVal('tt1',D.groups[0].vals.join(', '));tgSetVal('tt2',D.groups[1].vals.join(', '));tgNames('sl_two_',{a:D.groups[0].label,b:D.groups[1].label});tgSetVal('ttmethod',id==='student_t'?'student':'welch');id==='mwu'?runMannWhitney():runTtest();tgScrollTo('ttout');return}
+ if(['paired_t','wsr'].includes(id)){go('stats');tgSetVal('pr1',D.x.join(', '));tgSetVal('pr2',D.y.join(', '));tgNames('sl_paired_',{a:D.names[0],b:D.names[1]});id==='wsr'?runSignedRank():runPaired();tgScrollTo('prout');return}
+ if(id==='anova_tukey'){go('stats');tgSetVal('anovaGroups',tgGroupLines(D.groups));tgNames('sl_anova_',{});const t=document.getElementById('anovaTukey');if(t)t.checked=true;runAnova();tgScrollTo('anovaout');return}
  if(id==='welch_gh'||id==='kw_dunn'){const g=gcCfg();if(D.src&&D.src.ds){g.src='dataset';g.ds=D.src.ds;g.gcol=D.src.g;g.vcol=D.src.v}else{g.src='paste';g.text=tgGroupLines(D.groups)}g.test=id==='welch_gh'?'gh':'dunn';save();go('groupchart');return}
- if(['pearson','spearman','linreg'].includes(id)){go('stats');tgSetVal('corrx',D.x.join(', '));tgSetVal('corry',D.y.join(', '));tgSetVal('corrmethod',id==='spearman'?'spearman':'pearson');id==='linreg'?runLinReg():runCorr();tgScrollTo('corrout');return}
+ if(['pearson','spearman','linreg'].includes(id)){go('stats');tgSetVal('corrx',D.x.join(', '));tgSetVal('corry',D.y.join(', '));tgNames('sl_corr_',{x:D.names[0],y:D.names[1]});tgSetVal('corrmethod',id==='spearman'?'spearman':'pearson');id==='linreg'?runLinReg():runCorr();tgScrollTo('corrout');return}
  if(id==='chisq'||id==='fisher'){go('stats');tgSetVal('chiTable',D.rows.map(r=>r.join(', ')).join('; '));id==='fisher'?runFisher():runChi();tgScrollTo('chiout');return}
  if(id==='gof'||id==='binom'){go('stats');tgSetVal('gofText',D.rows.map(r=>`${r.label}, ${r.obs}, ${r.exp}`).join('\n'));runGof();tgScrollTo('gofout');return}
  if(id==='friedman'){go('stats');tgSetVal('frTable',['Subject, '+D.cond.join(', '),...D.M.map((r,i)=>`${D.ids[i]}, ${r.join(', ')}`)].join('\n'));runFriedman();tgScrollTo('frout');return}
  if(id==='lmm_rm'){const c=mmCfg();let ds;if(D.src&&D.src.ds){ds=tById(state.datasets,D.src.ds);c.ds=ds.id;c.y=D.src.v;c.preds=[D.src.cond];c.g1=D.src.subj}
   else{ds={id:Date.now(),name:'Repeated measures (from test guide)',columns:['Subject','Condition','Value'],rows:D.M.flatMap((r,i)=>r.map((v,j)=>[D.ids[i],D.cond[j],String(v)]))};ensureSchema(ds);state.datasets.push(ds);c.ds=ds.id;c.y='Value';c.preds=['Condition'];c.g1='Subject'}
   c.types=Object.assign(c.types||{},{[c.preds[0]]:'fac'});c.fam='gaussian';c.g2='';c.nested=false;c.reml='reml';save();go('mixed');if(!(D.src&&D.src.ds))setTimeout(()=>appAlert('A dataset “Repeated measures (from test guide)” was created in the Data Laboratory for the mixed model. Click Fit model.'),80);return}}
+/* the names of the groups and of the measurement go with the data, so that the result says "Female" and not "Group 1" */
+function tgNames(prefix,names){const c=tgCfg(),ds=state.datasets.length&&c.src==='dataset';for(const [k,v] of Object.entries(names))tgSetVal(prefix+k,/^(Group|Condition) \d+$|^[XY]$/.test(v||'')?'':v||'');if(ds&&document.getElementById(prefix+'m')&&!prefix.startsWith('sl_paired'))tgSetVal(prefix+'m',c.c.v||'');else tgSetVal(prefix+'m','')}
 /* buttons on the Statistics Lab cards: open the guide with that card's data */
 function tgFromCard(kind){const c=tgCfg();c.src='paste';const v=id=>(document.getElementById(id)||{}).value||'';
  if(kind==='ttest'){Object.assign(c,{goal:'groups',outcome:'meas',ng:'2',design:'ind'});c.t.groups=`Group 1: ${v('tt1')}\nGroup 2: ${v('tt2')}`}
