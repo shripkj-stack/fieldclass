@@ -5,7 +5,7 @@
 
 **New**
 - A simple first screen for new users: three examples that open ready made (a question paper, two groups with a t-test, species diversity), the pages for a teacher, a researcher or a student, and *I used FieldClass before* to bring back earlier work. It does not appear when there is work in FieldClass (`platform/1228-first-screen.js`).
-- Video 20, *Settings and backup*, opens from Settings & Backup. Video 21 shows how a method is reviewed; Statistical Validation links to it.
+- Video 20, *Settings and backup*, opens from Settings & Backup. Video 21 shows how a method is reviewed; Statistical Validation links to it. Video 22, *Which statistical test should I use?*, opens from the Statistics Lab and the test guide; it replaces video 3.
 
 **Repaired**
 - The heading of a result or a card is no longer hidden under the top bar when the page scrolls to it.
