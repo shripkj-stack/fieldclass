@@ -15,6 +15,7 @@
 - Phones: the questions of the question bank, the resource library and the course list use the full width, with their buttons below.
 - Phones: *Open* buttons in Review reproducibility, full species names beside the IVI bars, larger links and folding headings for a finger, and more room for the search field (the clock is a sign only).
 - *Which test should I use?* now hands the names of the groups and of the measurement to the test. The result says “higher for Male than for Female”; before, it said “Group 1” and “Group 2”.
+- Rarefaction & extrapolation says “about 1 species was probably missed”, not “were”.
 - The red sign *Not backed up* no longer appears after only trying the examples.
 
 **For reviewers and developers**
