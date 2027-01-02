@@ -1,23 +1,16 @@
 # Changelog
 
-## 2.4 — not released yet
+## 2.4 — 2027-01-02
 **The first weekly version.** From January 2027 the improvements of a week are published together. No result changes.
 
 **New**
 - A simple first screen for new users: three examples that open ready made (a question paper, two groups with a t-test, species diversity), the pages for a teacher, a researcher or a student, and *I used FieldClass before* to bring back earlier work. It does not appear when there is work in FieldClass (`platform/1228-first-screen.js`).
 - Video 20, *Settings and backup*, opens from Settings & Backup. Video 21 shows how a method is reviewed; Statistical Validation links to it. Video 22, *Which statistical test should I use?*, opens from the Statistics Lab and the test guide; it replaces video 3. Video 23, *Species diversity of two sites*, opens from Diversity indices, Compare communities and Rarefaction & extrapolation; it replaces video 4.
-
 - Exam papers: *Answer any five of eight*. Write the number under **Answer any** in the blueprint or the draft; the instruction, the section marks and the full marks follow, in print, Word and text. Papers saved before are unchanged.
 - Question bank: import questions from Excel, with a column for each option. The new Excel template has a page that explains the columns. The CSV files of earlier versions still work.
-- Scientific names are in italics in every chart: *Shorea robusta*, *C. cerinorubellum*, *Quercus* sp. Exported pictures, slides and manuscripts have them too. Settings & Backup → Profile and appearance turns this off, or takes your own list (`platform/engine/1229-scientific-names.js`).
 
 **Repaired**
-- **Tables with an empty top-left cell, pasted from Excel:** Interaction networks, Water quality, Functional diversity, Repeated counts and Occupancy read the headings one column too far to the left and left out the last column, without a message. The names and all columns are now read correctly. If your table had an empty top-left cell in one of these five tools, run the analysis again. Tables with a word in that cell, such as *Site*, were always read correctly.
-- The same for tables whose heading has no cell above the row names, as R writes them; here Many sites was affected too.
-- Importing questions: a correct answer written in full (*Left ventricle*) was stored as its first letter. FieldClass now finds the option, and lists questions whose correct answer is not clear.
-- Exam builder: after a question was swapped, the list moved up by one row, so a second click swapped the next question. It now stays in place.
-- Data visualisation → *Box & bar plots*: the link at the top now goes back to Data visualisation, not to the Statistics Lab. From the test guide it goes back to the test guide.
-- The button for a Word paper says *.docx*, which is the file you get.
+- The **▶ Video** buttons of the Statistics Lab, the test guide and the diversity tools opened two old videos; they open videos 22 and 23.
 - The heading of a result or a card is no longer hidden under the top bar when the page scrolls to it.
 - Phones: the questions of a draft paper in the exam builder can be read; they were one word wide.
 - Phones: words in tables are no longer cut in two (*Scopu-s*, *Domi-nance*); a wide table scrolls inside its frame.
@@ -30,6 +23,17 @@
 
 **For reviewers and developers**
 - A review form that opens in the browser: the packet, the ten questions, the verdict and *Save my review* on one page (`tools/review_form.py`, `tools/review_form.html`, `tests/features/review-form.spec.mjs`).
+
+## 2.3.1 — 2027-01-02
+**Corrections. Please update: one of them concerns results.** Your saved work does not change.
+
+- **Tables with an empty top-left cell, pasted from Excel:** Interaction networks, Water quality, Functional diversity, Repeated counts and Occupancy read the headings one column too far to the left and left out the last column, without a message. The names and all columns are now read correctly. **If your table had an empty top-left cell in one of these five tools, run the analysis again.** Tables with a word in that cell, such as *Site*, were always read correctly.
+- The same for tables whose heading has no cell above the row names, as R writes them; here Many sites was affected too.
+- Question bank, importing a CSV file: a correct answer written in full (*Left ventricle*) was stored as its first letter, so the answer key could be wrong. FieldClass now finds the option, and names the questions whose correct answer is not clear. Please check the answer key of questions that you imported in this way.
+- Exam builder: after a question was swapped, the list moved up by one row, so a second click swapped the next question. It now stays in place.
+- Scientific names are in italics in every chart: *Shorea robusta*, *C. cerinorubellum*, *Quercus* sp. Exported pictures, slides and manuscripts have them too. Settings & Backup → Profile and appearance turns this off, or takes your own list (`platform/engine/1229-scientific-names.js`).
+- Data visualisation → *Box & bar plots*: the link at the top goes back to Data visualisation, not to the Statistics Lab.
+- The button for a Word paper says *.docx*, which is the file you get.
 
 ## 2.3 — 2026-12-31
 **All your attached files are in the automatic backup, and long pages are easier on a phone.** No result changes.

@@ -52,3 +52,14 @@ test('warnings and refusals in plain words; names from the data are only text', 
   const x = '<img src=x onerror=alert(1)>', g = rnd(5); await start(page, 'moran', `x,y,${x}\n` + Array.from({ length: 12 }, () => [g() * 9, g() * 9, g()].join()).join('\n')); await run(page, 'sa'); await expect(q.locator('[data-plaus="sa-few-places"]')).toHaveCount(1); expect(await page.locator('#bioBody img').count()).toBe(0);
   await start(page, 'points', `kind,x,y\n` + Array.from({ length: 12 }, () => [x, g() * 9, g() * 9].join()).join('\n'), { ...box, spG: '0' }); await run(page, 'sp'); await expect(o.locator('.tlfound')).toContainText('points'); expect(await page.locator('#bioBody img').count()).toBe(0);
 });
+
+test('every page opens a current video, never one that was replaced', async ({ app }) => {
+  const { page } = app;
+  const r = await page.evaluate(() => {
+    const out = [], see = k => { const v = fcVidFor(); if (v) out.push([k, v.n, !!v.old]); };
+    for (const p of Object.keys(pages)) { go(p); see(p); }
+    for (const t of BIO_TABS) { go('biology'); bioSetTab(t[0]); see(t[0]); } return out;
+  });
+  expect(r.filter(x => x[2])).toEqual([]);
+  const n = Object.fromEntries(r); expect([n.stats, n.testguide, n.settings, n.diversity, n.compare, n.inext]).toEqual([22, 22, 20, 23, 23, 23]);
+});

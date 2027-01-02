@@ -82,3 +82,11 @@ test('"answer any" counts in the marks, the instruction and the printed paper', 
   expect(r.mixed).toBe(10);
   expect(r.bn).toContain('৫টি');
 });
+
+test('a CSV file of questions: the correct answer may be a letter or the text of the option', async ({ app }) => {
+  const { page } = app;
+  await page.evaluate(() => { state.questions = []; go('teaching'); teachImportQuestionsCSV({ target: { files: [new File(['Question,Type,Options,Correct\nQ1,MCQ,Atrium | Left ventricle | Aorta,Left ventricle\nQ2,MCQ,x | y | z,c\nQ3,MCQ,x | y,w\nQ4,True/False,,F\nQ5,MCQ,a | b | c,(b)\n'], 'q.csv')], value: '' } }); });
+  await page.waitForFunction(() => state.questions.length === 5);
+  expect(await page.evaluate(() => state.questions.map(q => q.correct).join('|'))).toBe('B|C||B|B');
+  await expect(page.getByText('1 question without a clear correct answer').first()).toBeVisible();
+});
