@@ -330,6 +330,13 @@
             "null"
           ]
         },
+        "sciNames": {
+          "description": "Scientific names in charts",
+          "type": [
+            "object",
+            "null"
+          ]
+        },
         "questions": {
           "description": "Question bank",
           "type": "array",

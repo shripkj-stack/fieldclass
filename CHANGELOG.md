@@ -9,6 +9,7 @@
 
 - Exam papers: *Answer any five of eight*. Write the number under **Answer any** in the blueprint or the draft; the instruction, the section marks and the full marks follow, in print, Word and text. Papers saved before are unchanged.
 - Question bank: import questions from Excel, with a column for each option. The new Excel template has a page that explains the columns. The CSV files of earlier versions still work.
+- Scientific names are in italics in every chart: *Shorea robusta*, *C. cerinorubellum*, *Quercus* sp. Exported pictures, slides and manuscripts have them too. Settings & Backup → Profile and appearance turns this off, or takes your own list (`platform/engine/1229-scientific-names.js`).
 
 **Repaired**
 - Importing questions: a correct answer written in full (*Left ventricle*) was stored as its first letter. FieldClass now finds the option, and lists questions whose correct answer is not clear.
