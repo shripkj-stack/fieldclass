@@ -5,6 +5,8 @@ Nobody edits a method's review status in `validation/methods.json`: `tools/metho
 
 ## How a review is done
 
+A video shows the eight steps for a reviewer (3½ minutes): https://youtu.be/LDOJWQqeKME
+
 1. The author generates the method's packet: `python tools/review_packet.py <method-id>` (the ten most-used methods
    are already in `validation/review-packets/`). The packet holds the method card, every reference case with its inputs
    and R values, the hard cases, design scenarios, simulation studies, plausibility checks and a checklist of ten items.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.2 — 2027-01-02
+**The video links open the new videos.** Nothing else changes.
+
+- The **▶ Video** buttons of the Statistics Lab, the test guide and the diversity tools opened two old videos. They now open *Which statistical test should I use?* (video 22) and *Species diversity of two sites* (video 23), which replace videos 3 and 4. Settings & Backup opens video 20, *Never lose your work*. Statistical Validation links to video 21, *How to review a statistical method*. The lists in the user guide and the README are up to date.
+
 ## 2.3.1 — 2027-01-02
 **Corrections. Please update: one of them concerns results.** Your saved work does not change.
 

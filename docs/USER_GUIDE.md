@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 2.3.1)
+# FieldClass: Biology Research & Teaching — User guide (version 2.3.2)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -9,7 +9,7 @@
 ## Contents
 
 1. [Getting started](#1-getting-started) — What FieldClass is, opening it, where your work is kept, backups, privacy and removing your data.
-2. [Video tutorials](#2-video-tutorials) — Nineteen short narrated videos (2–5 minutes each) that show FieldClass step by step.
+2. [Video tutorials](#2-video-tutorials) — Twenty-one short narrated videos (2–5 minutes each) that show FieldClass step by step.
 3. [What FieldClass can do](#3-what-fieldclass-can-do) — Why use FieldClass, how it helps keep results honest, and every module and analysis on one page.
 4. [Home Dashboard](#4-home-dashboard) — Overview of your workspace, tasks and deadlines, and your profile.
 5. [Data Laboratory (Scientific Data Manager)](#5-data-laboratory-scientific-data-manager) — Design data sheets for your study, enter and check data, export documented Excel and CSV files.
@@ -297,7 +297,7 @@ The menu opens from the ☰ button at the top left, so the page has the whole wi
 
 ## 2. Video tutorials
 
-*Nineteen short narrated videos (2–5 minutes each) that show FieldClass step by step.* 
+*Twenty-one short narrated videos (2–5 minutes each) that show FieldClass step by step.* 
 
 The videos are on YouTube, so watching them needs an internet connection; FieldClass itself keeps working offline. On pages that have a video, a **▶ Video** button appears in the top bar next to **📖 Help**. On Home and in this guide it opens the list of all videos; on a tool page it opens the video about that tool.
 
@@ -305,8 +305,6 @@ The videos are on YouTube, so watching them needs an internet connection; FieldC
 |---|---|---|
 | 1 | [FieldClass in 3 minutes](https://youtu.be/Lvbu7LDZWoA) — A tour of the whole app<br>*In FieldClass: Home Dashboard* | 2:40 |
 | 2 | [Getting started: download, back up and open from your desktop](https://youtu.be/VmqKOH0DvGo) — Where to keep the file, backups, and an icon on the desktop<br>*In FieldClass: Settings & Backup* | 2:41 |
-| 3 | [Which statistical test should I use?](https://youtu.be/Uin0JPhuasY) — The step-by-step test guide, from question to result<br>*In FieldClass: Statistics Lab → Which test should I use?* | 3:08 |
-| 4 | [Species diversity indices and comparing communities](https://youtu.be/RmQq1QQqL3A) — Shannon, Simpson, evenness, the Hutcheson t-test and similarity<br>*In FieldClass: Biology Toolkit → Diversity indices, Compare communities* | 3:10 |
 | 5 | [Mark–recapture: population size and survival](https://youtu.be/XBDlxNWAxBw) — Lincoln–Petersen, Schnabel, Cormack–Jolly–Seber and POPAN<br>*In FieldClass: Biology Toolkit → Mark–recapture & removal* | 3:22 |
 | 6 | [LC50 from a dose–response bioassay](https://youtu.be/MmTU1iuHHrU) — Probit analysis, Abbott’s correction and fiducial limits<br>*In FieldClass: Biology Toolkit → Dose–response (LC50)* | 2:26 |
 | 7 | [GLMs and zero-inflated counts](https://youtu.be/0Ca5d099gpc) — Poisson, negative binomial, zero-inflated and hurdle models<br>*In FieldClass: Statistics Lab → Linear models & GLMs* | 3:02 |
@@ -322,10 +320,14 @@ The videos are on YouTube, so watching them needs an internet connection; FieldC
 | 17 | [Point pattern analysis: Ripley’s K and Clark–Evans, step by step](https://youtu.be/YgoNv9p208k) — Import mapped positions, describe the plot, test each group against random patterns, and read the chart<br>*In FieldClass: Biology Toolkit → Point pattern* | 3:41 |
 | 18 | [Spatial autocorrelation and Moran’s I, step by step](https://youtu.be/4jOmSedlOGY) — Import places with a value, choose the neighbours, read the map, and see how far the similarity reaches<br>*In FieldClass: Biology Toolkit → Spatial autocorrelation* | 3:41 |
 | 19 | [Black out names in a PDF or screenshot, and lock it with a password, step by step](https://youtu.be/V2xbA92kYYo) — Remove names and numbers from a PDF or a screenshot, check that they are really gone, and set or remove a password<br>*In FieldClass: Document Studio → Black out text, and Password* | 3:18 |
+| 20 | [Never lose your work: settings and backup in FieldClass, step by step](https://youtu.be/w-a8KRmV8RA) — Make a first backup, let FieldClass write backups to a folder, keep a locked second copy, check a backup, and get your work back<br>*In FieldClass: Settings & Backup* | 3:29 |
+| 21 | [How to review a statistical method in FieldClass, step by step (for statisticians and ecologists)](https://youtu.be/LDOJWQqeKME) — Open the review form, read the packet, try a case in FieldClass and in R, answer ten questions and give a verdict<br>*In FieldClass: Statistical Validation → Method registry* | 3:28 |
+| 22 | [Which statistical test should I use? t-test, ANOVA, paired test and chi-square](https://youtu.be/1DhdgjKRP5o) — Three questions, four examples from an Excel file, and the most common mistake (pseudoreplication)<br>*In FieldClass: Statistics Lab → Which test should I use?* | 4:14 |
+| 23 | [Species diversity of two sites: Shannon index, evenness, comparison and rarefaction](https://youtu.be/xjyPqA4q-mI) — Paste a species list from Excel, read the indices in plain words, compare two sites, and compare samples of different size fairly<br>*In FieldClass: Biology Toolkit → Diversity indices, Compare communities, Rarefaction & extrapolation* | 4:01 |
 
-Videos 1, 2 and 11 show version 1.76, video 12 shows version 1.84, video 13 shows version 1.85, video 14 shows version 1.91.1, videos 15 and 16 show version 1.93, videos 17 and 18 show version 1.94, and video 19 shows version 1.95.1. Videos 3 to 10 were recorded before version 1.69, so the colours, icons and the position of some buttons differ from what you see now; the steps are the same.
+Videos 1, 2 and 11 show version 1.76, video 12 shows version 1.84, video 13 shows version 1.85, video 14 shows version 1.91.1, videos 15 and 16 show version 1.93, videos 17 and 18 show version 1.94, video 19 shows version 1.95.1, and videos 20 to 23 show version 2.3 or newer. Videos 5 to 10 were recorded before version 1.69, so the colours, icons and the position of some buttons differ from what you see now; the steps are the same.
 
-All nineteen: [FieldClass tutorials playlist](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
+All twenty-one: [FieldClass tutorials playlist](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE).
 
 ### News of new versions
 

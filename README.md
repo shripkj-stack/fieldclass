@@ -6,7 +6,7 @@
 
 *FieldClass* (formerly *Biology Research & Teaching Desktop*) is named for the two places it serves: research in the field and teaching in class. It is not connected with FieldClass AI or Fieldglass.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-2.3.1-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) [![validation](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml/badge.svg)](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/shripkj-stack/fieldclass/badge)](https://scorecard.dev/viewer/?uri=github.com/shripkj-stack/fieldclass) ![validated](https://img.shields.io/badge/validated%20against%20R-3116%2F3116%20checks-brightgreen) [![video tutorials](https://img.shields.io/badge/YouTube-video%20tutorials-red?logo=youtube)](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE) [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18966/baseline)](https://www.bestpractices.dev/projects/18966)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728987.svg)](https://doi.org/10.5281/zenodo.24728987) ![version](https://img.shields.io/badge/version-2.3.2-blue) ![licence](https://img.shields.io/badge/licence-MIT-green) [![validation](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml/badge.svg)](https://github.com/shripkj-stack/fieldclass/actions/workflows/validate.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/shripkj-stack/fieldclass/badge)](https://scorecard.dev/viewer/?uri=github.com/shripkj-stack/fieldclass) ![validated](https://img.shields.io/badge/validated%20against%20R-3116%2F3116%20checks-brightgreen) [![video tutorials](https://img.shields.io/badge/YouTube-video%20tutorials-red?logo=youtube)](https://www.youtube.com/playlist?list=PLO2b0mnKBkYE) [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18966/baseline)](https://www.bestpractices.dev/projects/18966)
 
 A single-file, offline web application for biology research and teaching: statistics (t-tests, ANOVA and GLMs, including zero-inflated and hurdle count models, to generalised linear mixed models with random slopes, power analysis) with a guided test choice, meta-analysis (including multilevel models for several effect sizes per study), community ecology (diversity, rarefaction and extrapolation with Hill numbers, cluster analysis, NMDS, PERMANOVA, indicator species, CCA and RDA, beta-diversity partitioning), field-ecology methods including distance sampling, behaviour recording and analysis, occupancy with imperfect detection, Cormack–Jolly–Seber survival with goodness-of-fit tests and Jolly–Seber population size, dose–response (LC50), survival curves, circular statistics, data visualisation (histograms, scatter plots, line graphs, correlation matrices, heatmaps and more), systematic-review tools (two-reviewer screening, PRISMA 2020, risk of bias with RoB 2, ROBINS-I, SYRCLE and the CEE tool, GRADE certainty, and a reproducibility package with provenance, audit trail and analysis scripts), a question bank with exam papers and student quizzes, and PDF tools. All data stay on the user's computer. Calculations are validated against R (3116 checks in 650 reference cases, including hard cases such as missing values, ties, tiny samples and singular fits), the guided test choice is checked on standard study designs, implausible results are flagged, and every analysis can be exported as an R script that re-runs it and confirms that R gives the same numbers.
 
@@ -28,8 +28,6 @@ Short narrated tutorials on the [**FieldClass YouTube channel**](https://www.you
 |---|---|---|
 | 1 | [FieldClass in 3 minutes: an overview of the whole app](https://youtu.be/Lvbu7LDZWoA) | 2:40 |
 | 2 | [Getting started: download, back up and open from your desktop](https://youtu.be/VmqKOH0DvGo) | 2:41 |
-| 3 | [Which statistical test should I use? The step-by-step test guide](https://youtu.be/Uin0JPhuasY) | 3:08 |
-| 4 | [Species diversity indices and comparing communities (Shannon, Simpson, Hutcheson's t, similarity)](https://youtu.be/RmQq1QQqL3A) | 3:10 |
 | 5 | [Mark–recapture: population size and survival (Lincoln–Petersen, Schnabel, Cormack–Jolly–Seber, POPAN)](https://youtu.be/XBDlxNWAxBw) | 3:22 |
 | 6 | [LC50 from a dose–response bioassay (probit analysis, Abbott's correction, fiducial limits)](https://youtu.be/MmTU1iuHHrU) | 2:26 |
 | 7 | [GLMs and zero-inflated counts (Poisson, negative binomial, zero-inflated and hurdle models)](https://youtu.be/0Ca5d099gpc) | 3:02 |
@@ -45,6 +43,10 @@ Short narrated tutorials on the [**FieldClass YouTube channel**](https://www.you
 | 17 | [Point pattern analysis: Ripley’s K and Clark–Evans, step by step](https://youtu.be/YgoNv9p208k) | 3:41 |
 | 18 | [Spatial autocorrelation and Moran’s I, step by step](https://youtu.be/4jOmSedlOGY) | 3:41 |
 | 19 | [Black out names in a PDF or screenshot, and lock it with a password, step by step](https://youtu.be/V2xbA92kYYo) | 3:18 |
+| 20 | [Never lose your work: settings and backup in FieldClass, step by step](https://youtu.be/w-a8KRmV8RA) | 3:29 |
+| 21 | [How to review a statistical method in FieldClass, step by step (for statisticians and ecologists)](https://youtu.be/LDOJWQqeKME) | 3:28 |
+| 22 | [Which statistical test should I use? t-test, ANOVA, paired test and chi-square, step by step](https://youtu.be/1DhdgjKRP5o) | 4:14 |
+| 23 | [Species diversity of two sites: Shannon index, evenness, comparison and rarefaction](https://youtu.be/xjyPqA4q-mI) | 4:01 |
 
 The videos are screen recordings of FieldClass with its built-in example data (video 9 uses a demo course, question bank and simulated class results; video 10 uses invented references and effect sizes); the narration uses an AI-generated voice.
 
@@ -118,7 +120,7 @@ The calculations are checked against R (R version 4.3.3 (2024-02-29); metafor, v
 
 Please cite FieldClass with its all-versions DOI (see [`CITATION.cff`](CITATION.cff); GitHub's *Cite this repository* button gives APA and BibTeX) and state the version you used. Each version also has its own DOI, listed on the [Zenodo record](https://doi.org/10.5281/zenodo.24728987).
 
-> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 2.3.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
+> Jana, P.K. (2026) *FieldClass: an offline workspace for biology research and teaching* (version 2.3.2) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24728987
 
 Source code: https://github.com/shripkj-stack/fieldclass
 

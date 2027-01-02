@@ -40,7 +40,7 @@ test('latitude and longitude give the same result as metres', async ({ app }) =>
   await start(page, 'points', 'Latitude,Longitude\n' + ll.map(p => p.join()).join('\n')); await expect(page.locator('#spKind')).toHaveValue('ll'); await expect(page.locator('#spPlot')).toHaveValue('poly'); await page.locator('#spPoly').fill(cc.map(p => p.join()).join('\n')); await run(page, 'sp'); const b = await page.evaluate(() => [SP.res.T, SP.res.nn, SP.res.area]); a.forEach((v, i) => expect(Math.abs(b[i] / v - 1)).toBeLessThan(1e-4)); await expect(page.locator('#spOut')).toContainText('UTM zone 45N');
   await start(page, 'moran', 'Site,lat,lon,Moss cover\n' + ll.map((p, i) => `P${i},${p.join()},${(P[i][0] - 500000).toFixed(1)}`).join('\n')); expect(await page.evaluate(() => ['saV', 'saKind', 'saX', 'saY'].map(k => document.getElementById(k).selectedOptions[0].text))).toEqual(['Moss cover', 'latitude and longitude (degrees)', 'lon', 'lat']); await run(page, 'sa'); await expect(page.locator('#saOut .tlfound')).toContainText('Moss cover: places close together have similar values');
   await page.waitForFunction(() => state.analyses.at(-1).kind === 'moran'); expect(await page.evaluate(() => state.analyses.at(-1).methods)).not.toContain('home-range');
-  expect(await page.evaluate(() => [FC_VIDEOS.length, FC_VIDEOS[16].where, FC_VIDEOS[17].where])).toEqual([19, 'Biology Toolkit → Point pattern', 'Biology Toolkit → Spatial autocorrelation']);
+  expect(await page.evaluate(() => [FC_VIDEOS.length >= 19, FC_VIDEOS[16].where, FC_VIDEOS[17].where])).toEqual([true, 'Biology Toolkit → Point pattern', 'Biology Toolkit → Spatial autocorrelation']);
 });
 
 test('warnings and refusals in plain words; names from the data are only text', async ({ app }) => {
@@ -51,4 +51,15 @@ test('warnings and refusals in plain words; names from the data are only text', 
   await start(page, 'moran', 'x,y,v\n' + Array.from({ length: 10 }, (_, i) => `${i},${i * 2 % 5},3`).join('\n')); await run(page, 'sa'); await expect(q).toContainText('All values are the same');
   const x = '<img src=x onerror=alert(1)>', g = rnd(5); await start(page, 'moran', `x,y,${x}\n` + Array.from({ length: 12 }, () => [g() * 9, g() * 9, g()].join()).join('\n')); await run(page, 'sa'); await expect(q.locator('[data-plaus="sa-few-places"]')).toHaveCount(1); expect(await page.locator('#bioBody img').count()).toBe(0);
   await start(page, 'points', `kind,x,y\n` + Array.from({ length: 12 }, () => [x, g() * 9, g() * 9].join()).join('\n'), { ...box, spG: '0' }); await run(page, 'sp'); await expect(o.locator('.tlfound')).toContainText('points'); expect(await page.locator('#bioBody img').count()).toBe(0);
+});
+
+test('every page opens a current video, never one that was replaced', async ({ app }) => {
+  const { page } = app;
+  const r = await page.evaluate(() => {
+    const out = [], see = k => { const v = fcVidFor(); if (v) out.push([k, v.n, !!v.old]); };
+    for (const p of Object.keys(pages)) { go(p); see(p); }
+    for (const t of BIO_TABS) { go('biology'); bioSetTab(t[0]); see(t[0]); } return out;
+  });
+  expect(r.filter(x => x[2])).toEqual([]);
+  const n = Object.fromEntries(r); expect([n.stats, n.testguide, n.settings, n.diversity, n.compare, n.inext]).toEqual([22, 22, 20, 23, 23, 23]);
 });
