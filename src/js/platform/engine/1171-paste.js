@@ -15,6 +15,10 @@ function pbHasHead(rows){return rows.length>1&&rows[0].some(x=>x!=='')&&rows[0].
 /* what divides the columns. “1,5;2,5” is two numbers with decimal commas: when every line has the same number of semicolons and all commas stand inside numbers, it is the semicolon (v2.0) */
 function pbSep(L){if(L.some(l=>l.includes('\t')))return '\t';const k=(l,c)=>l.split(c).length-1,semi=L.reduce((a,l)=>a+k(l,';'),0),comma=L.reduce((a,l)=>a+k(l,','),0);if(semi>comma)return ';';if(!comma)return null;const n=k(L[0],';');return n&&L.every(l=>k(l,';')===n&&!/,/.test(l.replace(/\d,(?=\d)/g,'')))?';':','}
 function pbGrid(text){const L=String(text||'').replace(/\r/g,'').split('\n').filter(l=>l.trim()&&!l.trim().startsWith('#'));if(!L.length)return [];const s=pbSep(L);return L.map(l=>(s?l.split(s):[l]).map(x=>x.trim()))}
+/* v2.4: a table with names of rows whose heading has no cell for them (as R writes it): the heading has one cell fewer than every row below.
+   Only when it is certain: each row begins with a name of its own and ends with a number, and the heading does not begin with a word such as Site. */
+function pbNoCorner(text,R){const l=String(text||'').replace(/\r/g,'').split('\n').find(x=>x.trim()&&!x.trim().startsWith('#'))||'',n=l.split('\t').length,B=R.slice(1);if(n<2||!l.includes('\t')||B.length<2||!l.split('\t').every(x=>x.trim()&&!pbIsNum(x.trim()))||/^(sites?|plots?|samples?|species|taxon|taxa|famil(y|ies)|genus|names?|id|unit|visit|date|row|code|animal|plant|station|quadrat|transect)\b/i.test(l.trim()))return false;
+ return B.every(r=>r.length===n+1&&r[0]!==''&&!pbIsNum(r[0])&&pbIsNum(r[n]))&&new Set(B.map(r=>r[0])).size===B.length}
 /* lines of a table for tools that need no heading: the heading is left out */
 function pbLines(L){if(L.length<2)return L;const R=L.map(l=>l.split(/\t/).length>1?l.split(/\t/):l.split(/[,;]/)).map(r=>r.map(x=>x.trim()));return R[0].length>1&&pbHasHead([R[0],...R.slice(1)])?L.slice(1):L}
 /* a list of values: a first line such as “Plot 1” above the values is a heading, not a value */

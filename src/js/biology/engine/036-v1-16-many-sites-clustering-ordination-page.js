@@ -3,7 +3,7 @@
 /* ---------- parsing ---------- */
 function msSplitRows(text){const lines=String(text||'').replace(/\r/g,'').split('\n').map(l=>l.replace(/\s+$/,'')).filter(l=>l.trim()&&!l.trim().startsWith('#'));if(!lines.length)return [];const tab=lines.some(l=>l.includes('\t')),semi=!tab&&lines[0].split(';').length>lines[0].split(',').length;return lines.map(l=>tab?l.split('\t'):semi?l.split(';'):(parseCSV(l+'\n')[0]||[])).map(r=>r.map(c=>c.trim()))}
 function msNum(v){if(v===''||v==null)return 0;const x=Number(String(v).replace(/,/g,'.').replace(/\s/g,''));return x}
-function msParseComm(text,orient){let rows=msSplitRows(text);const notes=[],errors=[];if(rows.length<2)return {errors:['Paste a table with a header row and at least 3 sites.']};
+function msParseComm(text,orient){let rows=msSplitRows(text);if(rows.length>1&&pbNoCorner(text,rows))rows[0]=['',...rows[0]];const notes=[],errors=[];if(rows.length<2)return {errors:['Paste a table with a header row and at least 3 sites.']};
  if(orient==='species'){const w=fcMax(rows.map(r=>r.length));rows=Array.from({length:w},(_,j)=>rows.map(r=>r[j]??''))}
  const head=rows[0],body=rows.slice(1).filter(r=>r.some((c,i)=>i>0&&c!==''));const p=head.length-1;
  const textCols=[];for(let j=1;j<=p;j++){const vals=body.map(r=>r[j]??'').filter(v=>v!=='');if(vals.length&&vals.every(v=>!Number.isFinite(msNum(v))))textCols.push(j)}

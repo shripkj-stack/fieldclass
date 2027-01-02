@@ -53,3 +53,18 @@ test('tables: empty corner, thousands, commas in names, cells that are not numbe
   await page.evaluate(() => bioSetTab('diversity')); await paste(page, '#bta_divText', [['Species', 'Plot 1'], ['Tiger', 3], ['Gaur', 5]]); expect(await page.evaluate(() => parseAbundance(document.getElementById('bta_divText').value).items.map(x => [x.name, x.count]))).toEqual([['Tiger', 3], ['Gaur', 5]]);
   await page.evaluate(() => bioSetTab('feeding')); await paste(page, '#bta_frText', [['offered', 'eaten'], [2, 1], [4, '<2'], [8, 5], [16, 9], [32, 11], [64, 15]]); await expect(note(page, 'bta_frText')).toContainText('Not numbers: “<2”');
 });
+
+test('a table with an empty top-left cell, or without one, keeps every column under its own name', async ({ app }) => {
+  const { page } = app;
+  const r = await page.evaluate(() => {
+    const body = 'Shorea\t12\t3\t0\nMadhuca\t2\t9\t4\nTerminalia\t0\t5\t11', H = 'Apis\tBombus\tXylocopa\n';
+    const o = t => { const T = occTable(t); return [T.cols.join(), T.names.join(), T.vals.map(r => r.join()).join('|')].join(' / '); };
+    const m = t => { const M = msParseComm(t, 'sites'); return [M.species.join(), M.sites.join(), M.X.map(r => r.join()).join('|')].join(' / '); };
+    return { named: o('Plant\t' + H + body), empty: o('\t' + H + body), none: o(H + body), blankColumn: o(('\tPlant\t' + H + body).split('\n').map((l, i) => i ? '\t' + l : l).join('\n')), commas: o((',' + H + body).replace(/\t/g, ',')),
+      many: m('\t' + H + body), manyNone: m(H + body), site: occTable('Site\tA\tB\na\t1\t0\t5\nb\t0\t1\t6').cols.join(), gaps: occTable('\tA\tB\tC\na\t1\t0\t\nb\t0\t1\t1').vals.map(r => r.map(v => v ?? 'NA').join()).join('|'), plain: occTable('a\t1\t0\nb\t0\t1').cols.join() };
+  });
+  const good = 'Apis,Bombus,Xylocopa / Shorea,Madhuca,Terminalia / 12,3,0|2,9,4|0,5,11';
+  for (const k of ['named', 'empty', 'none', 'blankColumn', 'commas', 'many', 'manyNone']) expect(r[k], k).toBe(good);
+  expect(r.site, 'a column of notes without a heading is not a shift').toBe('A,B');
+  expect(r.gaps).toBe('1,0,NA|0,1,1'); expect(r.plain).toBe('V1,V2');
+});

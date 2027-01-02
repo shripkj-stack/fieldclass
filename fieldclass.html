@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1EZ+BNBd3jARbiQOgTxwK9ATF39MReyumo+7Eh559I4=' 'sha256-/kSLNsptoTUAHhfRU7DiISR7Z+60nGYQdsQ3T3P+dHA=' 'sha256-ydOhMa6oua2/z2nUPoQgRBedhBeYrbgJJgAkvDphDoM=' 'sha256-fJNqD5NuqWOsn/IrCOgfQEgUhwmfuM762tOgfoBg3fg=' 'sha256-WFVQg+XW0Q8PK0VSOtghmxeEhhEEXTPMBVWMepqyIJY=' 'sha256-1TysdyZluypddErZedAbC73NZuYz2+f+vrt7h2jw+58=' 'sha256-d813EphIu9zTkRv19r3UbTVG7bSsK/DFS24zV7whXio=' 'sha256-pV+OdtogW4LfpQ3CIwd+careaHBxt/X8OVAU0h79Aa0=' 'sha256-wIpQWfZ4QbEV3V7L4/gSKWINK7KC0xuao7lqJsHRvrY=' 'sha256-3p/jsymU+VPeUYdlfgkN1Zg7vWjWLQwrS78jkW4bfqc=' 'sha256-mkzsd1YAshampIMKK7IYfcu5qcH+xZ1Ims4xW19VXuo=' 'sha256-yNCdgvlC35xPpNV/LKB6z6NGL28r/752TJP/vSku3vw=' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline' blob: data:; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob: data: https://registry.npmjs.org https://api.github.com/repos/shripkj-stack/fieldclass/releases/ https://raw.githubusercontent.com/shripkj-stack/fieldclass/; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; manifest-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#14243b">
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1EZ+BNBd3jARbiQOgTxwK9ATF39MReyumo+7Eh559I4=' 'sha256-Bfsm7KXUafVC5hUvY7WbYiDXf5htB8ucSucIxE8bvfA=' 'sha256-ydOhMa6oua2/z2nUPoQgRBedhBeYrbgJJgAkvDphDoM=' 'sha256-fJNqD5NuqWOsn/IrCOgfQEgUhwmfuM762tOgfoBg3fg=' 'sha256-WFVQg+XW0Q8PK0VSOtghmxeEhhEEXTPMBVWMepqyIJY=' 'sha256-1TysdyZluypddErZedAbC73NZuYz2+f+vrt7h2jw+58=' 'sha256-d813EphIu9zTkRv19r3UbTVG7bSsK/DFS24zV7whXio=' 'sha256-pV+OdtogW4LfpQ3CIwd+careaHBxt/X8OVAU0h79Aa0=' 'sha256-wIpQWfZ4QbEV3V7L4/gSKWINK7KC0xuao7lqJsHRvrY=' 'sha256-3p/jsymU+VPeUYdlfgkN1Zg7vWjWLQwrS78jkW4bfqc=' 'sha256-sQ+Jb7CXzLoRj893Ol8XmbOQBxXXy411nXfRKQGZQkQ=' 'sha256-yNCdgvlC35xPpNV/LKB6z6NGL28r/752TJP/vSku3vw=' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline' blob: data:; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob: data: https://registry.npmjs.org https://api.github.com/repos/shripkj-stack/fieldclass/releases/ https://raw.githubusercontent.com/shripkj-stack/fieldclass/; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self' blob: data:; manifest-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#14243b">
 <title>FieldClass: Biology Research &amp; Teaching</title>
 <script>try{var t=localStorage.getItem("fieldclass_theme");if(t==="dark"||(t==="system"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <style>/* v1.69 icon font, made by tools/icons.py from Lucide (https://lucide.dev, ISC licence, © Lucide contributors): the symbols in the pages are drawn as line icons in the colour of the text. */
@@ -4963,7 +4963,7 @@ function msNMDSAsync(D,k,opt,onProg){return new Promise(res=>{const st=fcRun('mu
 /* ---------- parsing ---------- */
 function msSplitRows(text){const lines=String(text||'').replace(/\r/g,'').split('\n').map(l=>l.replace(/\s+$/,'')).filter(l=>l.trim()&&!l.trim().startsWith('#'));if(!lines.length)return [];const tab=lines.some(l=>l.includes('\t')),semi=!tab&&lines[0].split(';').length>lines[0].split(',').length;return lines.map(l=>tab?l.split('\t'):semi?l.split(';'):(parseCSV(l+'\n')[0]||[])).map(r=>r.map(c=>c.trim()))}
 function msNum(v){if(v===''||v==null)return 0;const x=Number(String(v).replace(/,/g,'.').replace(/\s/g,''));return x}
-function msParseComm(text,orient){let rows=msSplitRows(text);const notes=[],errors=[];if(rows.length<2)return {errors:['Paste a table with a header row and at least 3 sites.']};
+function msParseComm(text,orient){let rows=msSplitRows(text);if(rows.length>1&&pbNoCorner(text,rows))rows[0]=['',...rows[0]];const notes=[],errors=[];if(rows.length<2)return {errors:['Paste a table with a header row and at least 3 sites.']};
  if(orient==='species'){const w=fcMax(rows.map(r=>r.length));rows=Array.from({length:w},(_,j)=>rows.map(r=>r[j]??''))}
  const head=rows[0],body=rows.slice(1).filter(r=>r.some((c,i)=>i>0&&c!==''));const p=head.length-1;
  const textCols=[];for(let j=1;j<=p;j++){const vals=body.map(r=>r[j]??'').filter(v=>v!=='');if(vals.length&&vals.every(v=>!Number.isFinite(msNum(v))))textCols.push(j)}
@@ -9417,6 +9417,10 @@ function pbHasHead(rows){return rows.length>1&&rows[0].some(x=>x!=='')&&rows[0].
 /* what divides the columns. “1,5;2,5” is two numbers with decimal commas: when every line has the same number of semicolons and all commas stand inside numbers, it is the semicolon (v2.0) */
 function pbSep(L){if(L.some(l=>l.includes('\t')))return '\t';const k=(l,c)=>l.split(c).length-1,semi=L.reduce((a,l)=>a+k(l,';'),0),comma=L.reduce((a,l)=>a+k(l,','),0);if(semi>comma)return ';';if(!comma)return null;const n=k(L[0],';');return n&&L.every(l=>k(l,';')===n&&!/,/.test(l.replace(/\d,(?=\d)/g,'')))?';':','}
 function pbGrid(text){const L=String(text||'').replace(/\r/g,'').split('\n').filter(l=>l.trim()&&!l.trim().startsWith('#'));if(!L.length)return [];const s=pbSep(L);return L.map(l=>(s?l.split(s):[l]).map(x=>x.trim()))}
+/* v2.4: a table with names of rows whose heading has no cell for them (as R writes it): the heading has one cell fewer than every row below.
+   Only when it is certain: each row begins with a name of its own and ends with a number, and the heading does not begin with a word such as Site. */
+function pbNoCorner(text,R){const l=String(text||'').replace(/\r/g,'').split('\n').find(x=>x.trim()&&!x.trim().startsWith('#'))||'',n=l.split('\t').length,B=R.slice(1);if(n<2||!l.includes('\t')||B.length<2||!l.split('\t').every(x=>x.trim()&&!pbIsNum(x.trim()))||/^(sites?|plots?|samples?|species|taxon|taxa|famil(y|ies)|genus|names?|id|unit|visit|date|row|code|animal|plant|station|quadrat|transect)\b/i.test(l.trim()))return false;
+ return B.every(r=>r.length===n+1&&r[0]!==''&&!pbIsNum(r[0])&&pbIsNum(r[n]))&&new Set(B.map(r=>r[0])).size===B.length}
 /* lines of a table for tools that need no heading: the heading is left out */
 function pbLines(L){if(L.length<2)return L;const R=L.map(l=>l.split(/\t/).length>1?l.split(/\t/):l.split(/[,;]/)).map(r=>r.map(x=>x.trim()));return R[0].length>1&&pbHasHead([R[0],...R.slice(1)])?L.slice(1):L}
 /* a list of values: a first line such as “Plot 1” above the values is a heading, not a value */
@@ -9578,7 +9582,7 @@ function sbSync(){const side=document.querySelector('.sidebar');if(!side)return;
  side.querySelectorAll('.navsub').forEach(box=>{const k=box.dataset.parent;box.hidden=k!==parent||(k===sbShut&&p===k);const b=side.querySelector(`button[data-page="${k}"]`);if(b)b.setAttribute('aria-expanded',String(!box.hidden))});
  side.querySelectorAll('button[data-page]').forEach(b=>{const inSub=!!b.closest('.navsub'),on=inSub?b.dataset.page===p:b.dataset.page===parent;b.classList.toggle('active',on);if(on&&(inSub||parent===p))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  const a=side.querySelector('.navsub:not([hidden]) button.active')||side.querySelector('.nav > button.active');if(a){const sr=side.getBoundingClientRect(),r=a.getBoundingClientRect();if(r.top<sr.top+8)side.scrollTop-=sr.top+8-r.top;else if(r.bottom>sr.bottom-8)side.scrollTop+=r.bottom-(sr.bottom-8)}}
-function go(p){if(p!==current)sbShut='';fcStep('fcSeenForget');fcStep('rsBeforeGo');if(p==='biology')bioTab=null;content.classList.remove('toolpage');fcStep('fcTraceReset');goBase(p);fcStep('rsAfterGo');sbSync();fcStep('abRenderBarV143');fcStep('pfRenderAvatar');fcStep('fcBkStatus');fcStep('fkPage',p)}
+function go(p){if(p!==current)sbShut='';fcStep('fcSeenForget');fcStep('rsBeforeGo');fcStep('navCame',p);if(p==='biology')bioTab=null;content.classList.remove('toolpage');fcStep('fcTraceReset');goBase(p);fcStep('rsAfterGo');sbSync();fcStep('abRenderBarV143');fcStep('pfRenderAvatar');fcStep('fcBkStatus');fcStep('fkPage',p)}
 (function(){try{sbInit()}catch(e){console.warn('sidebar',e)}})();
 
 async function exMetaLoad(){
@@ -9913,7 +9917,9 @@ function rxMMPrep(){const P=rxMMPrepBase();const R=MM.res;if(!P||!R||!R.M.D.rs)r
 /* Computation from 078-v1-42-biology-toolkit-single-season-occupancy-mackenzie.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 function occLogit(x){return 1/(1+Math.exp(-x))}
 function occIsNA(v){return v===undefined||v===null||/^(|na|n\/a|-|\.)$/i.test(String(v).trim())}
-function occTable(text){const L=bioLines(text).map(bioSplit);if(!L.length)return null;const isNum=v=>!occIsNA(v)&&Number.isFinite(Number(v));const head=L[0].slice(1).some(v=>v!==''&&!isNum(v))||!isNum(L[0][1]);
+/* v2.4: the cell above the names may be empty, as Excel copies it. Lines keep a tab at their start, so the headings stay above their own columns */
+function occTable(text){let K=String(text||'').replace(/\r/g,'').split('\n').filter(l=>l.trim()&&!l.trim().startsWith('#')).map(l=>l.replace(/^[^\S\t]+|\s+$/g,''));while(K.length&&K.every(l=>l[0]==='\t'))K=K.map(l=>l.slice(1));
+ const L=K.map(bioSplit);if(!L.length)return null;if(pbNoCorner(text,L))L[0].unshift('');const isNum=v=>!occIsNA(v)&&Number.isFinite(Number(v));const head=L[0].slice(1).some(v=>v!==''&&!isNum(v))||!isNum(L[0][1]);
  const cols=head?L[0].slice(1):L[0].slice(1).map((_,j)=>'V'+(j+1)),rows=(head?L.slice(1):L).filter(r=>r.length>1);return {cols,names:rows.map(r=>r[0]),vals:rows.map(r=>cols.map((_,j)=>r[j+1]))}}
 function occZ(v){const ok=v.filter(Number.isFinite),m=ok.reduce((a,b)=>a+b,0)/ok.length,sd=Math.sqrt(ok.reduce((a,b)=>a+(b-m)**2,0)/(ok.length-1));return {z:v.map(x=>Number.isFinite(x)?(x-m)/(sd||1):NaN),m,sd}}
 /* model: psiCov = site covariate name or ''; pCov = '' | 'visit' | site covariate name */
@@ -19076,9 +19082,11 @@ function navPop(e){const s=e.state;if(!s||!s.fc&&s.fc!==0)return;
  NAV.i=s.fc;navShow(s.w);navBtn();const y=NAV.y[s.fc]||0;window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y))}
 FCX.navBack=()=>{if(NAV.i>0)history.back()};
 /* the link to the page above, at the same place on every inner page */
-const NAV_UP={...Object.fromEntries(Object.entries(SB_SUB).flatMap(([p,L])=>L.map(([k])=>[k,p])))},NAV_NAME={research:'Research Hub',data:'Data Laboratory',stats:'Statistics Lab',meta:'Meta-Analysis Studio'};
-function navUp(){const up=NAV_UP[current],w=up&&content.querySelector(':scope > .welcome');if(!w||w.querySelector('.slback')||current==='project'&&(PRJ.id!=null||PRJ.ms!=null))return;
- [...w.querySelectorAll('button')].filter(b=>b.textContent.trim()==='← '+NAV_NAME[up]).forEach(b=>b.remove());const b=document.createElement('button');b.type='button';b.className='linklike slback';b.dataset.fcx='navUp';b.dataset.id=up;b.textContent='← '+(NAV_NAME[up]||pages[up]);(w.querySelector(':scope > div')||w).prepend(b)}
+const NAV_UP={...Object.fromEntries(Object.entries(SB_SUB).flatMap(([p,L])=>L.map(([k])=>[k,p])))},NAV_NAME={research:'Research Hub',data:'Data Laboratory',stats:'Statistics Lab',meta:'Meta-Analysis Studio',dataviz:'Data visualisation',testguide:'Which test should I use?'};
+/* v2.4: Group charts opens from Data visualisation (Box & bar plots) and from the test guide as well; the link then goes back there */
+let navFrom='';function navCame(p){if(p!==current)navFrom=p==='groupchart'&&(current==='dataviz'||current==='testguide')?current:''}
+function navUp(){const up=(current==='groupchart'&&navFrom)||NAV_UP[current],w=up&&content.querySelector(':scope > .welcome');if(!w||w.querySelector('.slback')||current==='project'&&(PRJ.id!=null||PRJ.ms!=null))return;
+ [...w.querySelectorAll('button')].filter(b=>['← '+NAV_NAME[up],'← '+NAV_NAME[NAV_UP[current]]].includes(b.textContent.trim())).forEach(b=>b.remove());const b=document.createElement('button');b.type='button';b.className='linklike slback';b.dataset.fcx='navUp';b.dataset.id=up;b.textContent='← '+(NAV_NAME[up]||pages[up]);(w.querySelector(':scope > div')||w).prepend(b)}
 FCX.navUp=k=>{go(k);window.scrollTo(0,0)};
 
 /* ---------- Reset ---------- */

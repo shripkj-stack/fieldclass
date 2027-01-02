@@ -12,8 +12,11 @@
 - Scientific names are in italics in every chart: *Shorea robusta*, *C. cerinorubellum*, *Quercus* sp. Exported pictures, slides and manuscripts have them too. Settings & Backup → Profile and appearance turns this off, or takes your own list (`platform/engine/1229-scientific-names.js`).
 
 **Repaired**
+- **Tables with an empty top-left cell, pasted from Excel:** Interaction networks, Water quality, Functional diversity, Repeated counts and Occupancy read the headings one column too far to the left and left out the last column, without a message. The names and all columns are now read correctly. If your table had an empty top-left cell in one of these five tools, run the analysis again. Tables with a word in that cell, such as *Site*, were always read correctly.
+- The same for tables whose heading has no cell above the row names, as R writes them; here Many sites was affected too.
 - Importing questions: a correct answer written in full (*Left ventricle*) was stored as its first letter. FieldClass now finds the option, and lists questions whose correct answer is not clear.
 - Exam builder: after a question was swapped, the list moved up by one row, so a second click swapped the next question. It now stays in place.
+- Data visualisation → *Box & bar plots*: the link at the top now goes back to Data visualisation, not to the Statistics Lab. From the test guide it goes back to the test guide.
 - The button for a Word paper says *.docx*, which is the file you get.
 - The heading of a result or a card is no longer hidden under the top bar when the page scrolls to it.
 - Phones: the questions of a draft paper in the exam builder can be read; they were one word wide.

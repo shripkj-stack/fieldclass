@@ -77,3 +77,12 @@ test('models, mixed models, power, charts and the sheet designer have a Reset wi
   await page.evaluate(() => { go('groupchart'); gcCfg().text = GC_EXAMPLE; save(); groupChartPage(); }); await page.getByRole('button', { name: 'Reset', exact: true }).click(); await expect(page.locator('[data-gc=text]')).toHaveValue(''); await page.locator('#appToasts').getByRole('button', { name: 'Undo' }).last().click(); await expect(page.locator('[data-gc=text]')).not.toHaveValue('');
   for (const k of ['mixed', 'dataviz', 'sheetdesign']) { await page.evaluate(k => go(k), k); await page.getByRole('button', { name: 'Reset', exact: true }).click(); await expect(page.locator('#content h2')).toBeVisible(); await expect(page.getByRole('button', { name: 'Reset', exact: true })).toHaveCount(1); }
 });
+
+test('Group charts leads back to the page that opened it', async ({ app }) => {
+  const { page } = app, back = page.locator('#content .slback');
+  await page.evaluate(() => go('dataviz')); await page.getByRole('button', { name: /Box & bar plots/ }).click();
+  await expect(back).toHaveText('← Data visualisation'); await expect(page.getByRole('button', { name: '← Statistics Lab' })).toHaveCount(0);
+  await page.evaluate(() => groupChartPage()); await expect(back).toHaveText('← Data visualisation');
+  await back.click(); await expect(page.locator('#content h2').first()).toHaveText('Data visualisation'); await expect(back).toHaveText('← Statistics Lab');
+  await page.evaluate(() => { go('stats'); go('groupchart'); }); await expect(back).toHaveText('← Statistics Lab');
+});

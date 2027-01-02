@@ -2,7 +2,9 @@
 /* Computation from 078-v1-42-biology-toolkit-single-season-occupancy-mackenzie.js: pure functions and constants (no page, no workspace). Checked by tests/check_engines.mjs. */
 function occLogit(x){return 1/(1+Math.exp(-x))}
 function occIsNA(v){return v===undefined||v===null||/^(|na|n\/a|-|\.)$/i.test(String(v).trim())}
-function occTable(text){const L=bioLines(text).map(bioSplit);if(!L.length)return null;const isNum=v=>!occIsNA(v)&&Number.isFinite(Number(v));const head=L[0].slice(1).some(v=>v!==''&&!isNum(v))||!isNum(L[0][1]);
+/* v2.4: the cell above the names may be empty, as Excel copies it. Lines keep a tab at their start, so the headings stay above their own columns */
+function occTable(text){let K=String(text||'').replace(/\r/g,'').split('\n').filter(l=>l.trim()&&!l.trim().startsWith('#')).map(l=>l.replace(/^[^\S\t]+|\s+$/g,''));while(K.length&&K.every(l=>l[0]==='\t'))K=K.map(l=>l.slice(1));
+ const L=K.map(bioSplit);if(!L.length)return null;if(pbNoCorner(text,L))L[0].unshift('');const isNum=v=>!occIsNA(v)&&Number.isFinite(Number(v));const head=L[0].slice(1).some(v=>v!==''&&!isNum(v))||!isNum(L[0][1]);
  const cols=head?L[0].slice(1):L[0].slice(1).map((_,j)=>'V'+(j+1)),rows=(head?L.slice(1):L).filter(r=>r.length>1);return {cols,names:rows.map(r=>r[0]),vals:rows.map(r=>cols.map((_,j)=>r[j+1]))}}
 function occZ(v){const ok=v.filter(Number.isFinite),m=ok.reduce((a,b)=>a+b,0)/ok.length,sd=Math.sqrt(ok.reduce((a,b)=>a+(b-m)**2,0)/(ok.length-1));return {z:v.map(x=>Number.isFinite(x)?(x-m)/(sd||1):NaN),m,sd}}
 /* model: psiCov = site covariate name or ''; pCov = '' | 'visit' | site covariate name */
