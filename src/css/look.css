@@ -277,3 +277,7 @@ html.fckeys{scroll-padding:80px 0 16px}
  #content #ahKind{min-width:140px}
  .bioivibar{grid-template-columns:118px 1fr 44px!important}.bioivibar>:first-child{white-space:normal!important;overflow:visible!important;overflow-wrap:break-word}}
 @media(max-width:480px){#clockBtn [data-ftc]{display:none}#clockBtn svg{display:inline-block!important}}
+/* 2.4: the blueprint of an exam paper with "Answer any"; a file button looks like its neighbours */
+.bptable{min-width:800px}.bptable th,.bptable td{min-width:0!important;padding-left:7px;padding-right:7px}.bptable select{padding-left:8px;max-width:128px}
+label.tfilebtn.secondary.small{background:var(--panel);color:var(--text);border:1px solid var(--ctl);font-size:13px;padding:8px 11px}
+.bptable td:first-child input{width:96px!important}.bptable td:nth-child(n+3):nth-child(-n+5) input{width:58px!important}.bptable th{white-space:normal}

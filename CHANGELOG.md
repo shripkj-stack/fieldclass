@@ -7,7 +7,12 @@
 - A simple first screen for new users: three examples that open ready made (a question paper, two groups with a t-test, species diversity), the pages for a teacher, a researcher or a student, and *I used FieldClass before* to bring back earlier work. It does not appear when there is work in FieldClass (`platform/1228-first-screen.js`).
 - Video 20, *Settings and backup*, opens from Settings & Backup. Video 21 shows how a method is reviewed; Statistical Validation links to it. Video 22, *Which statistical test should I use?*, opens from the Statistics Lab and the test guide; it replaces video 3. Video 23, *Species diversity of two sites*, opens from Diversity indices, Compare communities and Rarefaction & extrapolation; it replaces video 4.
 
+- Exam papers: *Answer any five of eight*. Write the number under **Answer any** in the blueprint or the draft; the instruction, the section marks and the full marks follow, in print, Word and text. Papers saved before are unchanged.
+- Question bank: import questions from Excel, with a column for each option. The new Excel template has a page that explains the columns. The CSV files of earlier versions still work.
+
 **Repaired**
+- Importing questions: a correct answer written in full (*Left ventricle*) was stored as its first letter. FieldClass now finds the option, and lists questions whose correct answer is not clear.
+- The button for a Word paper says *.docx*, which is the file you get.
 - The heading of a result or a card is no longer hidden under the top bar when the page scrolls to it.
 - Phones: the questions of a draft paper in the exam builder can be read; they were one word wide.
 - Phones: words in tables are no longer cut in two (*Scopu-s*, *Domi-nance*); a wide table scrolls inside its frame.

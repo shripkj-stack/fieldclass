@@ -34,7 +34,7 @@ function tDocx(d,mode,fonts){const L=tPaperLabels(d),bnUse=!!(fonts&&tPaperHasBe
  if(key)body+=P(R(L.keyShort,{b:true}),{jc:'center',after:120});
  body+=P(R(`${L.time}: ${L.bn&&d.bnDigits!==false?bnNum(d.duration||'—'):(d.duration||'—')}`,{b:true})+`<w:r><w:tab/></w:r>`+R(`${L.full}: ${L.num(full)}`,{b:true}),{tabs:`<w:tab w:val="right" w:pos="${TW}"/>`,after:120});
  if(d.instructions&&!key)body+=P(R(d.instructions,{i:true,sz:11}),{after:160});
- d.sections.filter(s=>s.questions.length).forEach(s=>{const sm=s.questions.reduce((a,q)=>a+tMarks(q),0);body+=P(R(L.sec(s.name),{b:true,u:true,sz:12.5})+(key?'':R(`   (${L.marks(sm)})`,{sz:11})),{jc:'center',before:200,after:60,keep:true});if(s.instructions&&!key)body+=P(R(s.instructions,{i:true,sz:11}),{jc:'center',after:100,keep:true});
+ d.sections.filter(s=>s.questions.length).forEach(s=>{const sm=tSecMarks(s);body+=P(R(L.sec(s.name),{b:true,u:true,sz:12.5})+(key?'':R(`   (${L.marks(sm)})`,{sz:11})),{jc:'center',before:200,after:60,keep:true});if(s.instructions&&!key)body+=P(R(s.instructions,{i:true,sz:11}),{jc:'center',after:100,keep:true});
   s.questions.forEach(q=>{n++;const hasFig=qimgValid(q.image),choice=tIsChoice(q);body+=P(R(L.qnum(n)+'.',{b:true})+`<w:r><w:tab/></w:r>`+R(q.question)+`<w:r><w:tab/></w:r>`+R(`[${L.num(tMarks(q))}]`),{tabs:`<w:tab w:val="left" w:pos="454"/><w:tab w:val="right" w:pos="${TW}"/>`,ind:'w:left="454" w:hanging="454"',before:120,after:60,keep:hasFig||(choice&&!key)});
    if(hasFig)body+=fig(q.image);else if(q.figure)body+=P(R(`[${L.figNeeded}: ${q.figure}]`,{i:true,color:'B91C1C'}),{ind:'w:left="454"'});
    if(choice&&!key)body+=opts(q);

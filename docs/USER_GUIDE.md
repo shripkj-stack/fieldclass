@@ -1331,15 +1331,15 @@ Classes and deadlines; upcoming ones also appear on the Home Dashboard. Planned 
 
 ### Question bank
 
-Add questions — MCQ, true/false, fill in the blank, short answer, long answer, diagram, practical and case-based — with course, topic, marks, difficulty (easy, moderate, difficult), Bloom’s level and an answer or key. Filter by course, topic (drop-down) or type. Import many at once with the **CSV template**, or exchange questions with colleagues as a FieldClass question file.
+Add questions — MCQ, true/false, fill in the blank, short answer, long answer, diagram, practical and case-based — with course, topic, marks, difficulty (easy, moderate, difficult), Bloom’s level and an answer or key. Filter by course, topic (drop-down) or type. Write many at once in Excel: download the **Excel template**, fill it in, and click **Import Excel / CSV**. Options have a column each (Option A to D); the column *Correct* takes the letter or the text of the option. FieldClass lists the questions whose correct answer is not clear. Or exchange questions with colleagues as a FieldClass question file.
 
 **🤖 Create questions with AI** builds a prompt from the course’s syllabus topics and their content, which you copy into an AI assistant of your choice; paste its reply (JSON) back with **📥 Import JSON**. Imported questions are selected for review — check every question before using it. The **usage report** shows when and where each question was used.
 
 ### Exam papers
 
 1. **Paper details** — title, course, institution, time, full marks, instructions and language: English, Bengali or bilingual.
-2. **Blueprint** — one row per section (question type, number of questions, marks each, difficulty, words the topic should contain). **🎲 Generate paper from blueprint** draws matching questions from the bank. A new blueprint starts from the question types and marks already in your bank, so it can be generated straight away.
-3. **Draft** — swap, reorder or shuffle questions.
+2. **Blueprint** — one row per section (question type, number of questions, *answer any*, marks each, difficulty, words the topic should contain). **🎲 Generate paper from blueprint** draws matching questions from the bank. A new blueprint starts from the question types and marks already in your bank, so it can be generated straight away. For a choice such as *any five of eight*, write 8 questions and 5 under **Answer any**: the instruction and the marks follow.
+3. **Draft** — swap, reorder or shuffle questions, and change *any … of …* of a section.
 4. **Output** — save to *Saved papers*, print or save as PDF (question paper and answer key separately), or export to Word or text.
 
 ### Student quizzes

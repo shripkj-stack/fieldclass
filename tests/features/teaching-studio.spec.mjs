@@ -35,3 +35,48 @@ test('diagrams open and export as SVG and PNG', async ({ app }) => {
   expect(r.svg).toBeGreaterThan(1000);
   expect(r.png).toBeGreaterThan(10000);
 });
+
+test('questions come from Excel and CSV, and the correct answer is found', async ({ app }) => {
+  const { page } = app;
+  const r = await page.evaluate(async () => {
+    go('teaching'); teachSetTab('questions'); await ensureXLSX();
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['Notes'], ['not the questions']]), 'Read me');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([Q_XLSX_HEAD, ...Q_XLSX_ROWS, ['Which organ makes bile?', 'Physiology', 'Digestion', 'mcq', 1, 'easy', '', 'Gall bladder', 'Liver', 'Pancreas', '', 'liver', '']]), 'Questions');
+    const ev = f => ({ target: { files: [f], value: 'x' } });
+    await teachImportQuestionsCSV(ev(new File([XLSX.write(wb, { type: 'array', bookType: 'xlsx' })], 'q.xlsx')));
+    await teachImportQuestionsCSV(ev(new File(['Question,Type,Marks,Options,Correct\nOld file,MCQ,2,x | y | z,c\nNo key,MCQ,1,x | y,w\n'], 'q.csv')));
+    return { q: state.questions.map(q => [q.question, q.type, q.marks, q.options.length, q.correct]), text: document.body.innerText };
+  });
+  expect(r.q.length).toBe(7);
+  expect(r.q[0].slice(1)).toEqual(['MCQ', 1, 4, 'D']);
+  expect(r.q[4].slice(1)).toEqual(['MCQ', 1, 3, 'B']);
+  expect(r.q[5].slice(1)).toEqual(['MCQ', 2, 3, 'C']);
+  expect(r.q[6][4], 'an unclear answer stays empty').toBe('');
+  expect(r.text).toContain('without a clear correct answer');
+});
+
+test('"answer any" counts in the marks, the instruction and the printed paper', async ({ app }) => {
+  const { page } = app;
+  const r = await page.evaluate(() => {
+    state.questions = Array.from({ length: 9 }, (_, i) => ({ id: i + 1, question: 'Question ' + i, subject: 'Zoology', topic: 'T', type: 'Short answer', marks: 4, difficulty: 'Easy', options: [], correct: '', answer: '' }));
+    const w = tExamState(); w.draft = tNewDraft(); w.blueprint = [{ name: 'Section A', type: 'Short answer', count: 8, any: '5', marks: 4, difficulty: '', topic: '', instructions: 'Answer all questions.' }];
+    go('teaching'); teachSetTab('exam'); teachGenerateFromBlueprint();
+    const d = tExamState().draft, s = d.sections[0], out = { total: tDraftTotal(d), ins: s.instructions, general: d.instructions, print: tPaperHTML(d, 'paper') };
+    teachSetAny(0, ''); out.all = [tDraftTotal(tExamState().draft), tExamState().draft.sections[0].instructions];
+    tExamState().draft.sections[0].instructions = 'My own words'; teachSetAny(0, '3'); out.own = [tDraftTotal(tExamState().draft), tExamState().draft.sections[0].instructions];
+    out.old = tDraftTotal({ sections: [{ questions: [{ marks: 2 }, { marks: 3 }] }] });
+    out.mixed = tSecMarks({ any: 1, questions: [{ marks: 2 }, { marks: 10 }] });
+    out.bn = tAnyText(5, 'bn'); return out;
+  });
+  expect(r.total).toBe(20);
+  expect(r.ins).toBe('Answer any five questions.');
+  expect(r.general).not.toContain('Answer all');
+  expect(r.print).toContain('Answer any five questions.');
+  expect(r.print).toContain('20 marks');
+  expect(r.all).toEqual([32, 'Answer all questions.']);
+  expect(r.own).toEqual([12, 'My own words']);
+  expect(r.old, 'a paper of an earlier version').toBe(5);
+  expect(r.mixed).toBe(10);
+  expect(r.bn).toContain('৫টি');
+});
