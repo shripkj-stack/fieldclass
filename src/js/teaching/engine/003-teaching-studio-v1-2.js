@@ -24,6 +24,8 @@ function tIsChoice(q){return (q.type==='MCQ'||q.type==='True/False')&&tOptions(q
 function tCorrectText(q){let i=tKeyIndex(q),o=tOptions(q);return i>=0&&o[i]!==undefined?`(${OPT_LETTERS[i].toLowerCase()}) ${o[i]}`:''}
 function tDueBadge(date,kind){let d=tDaysUntil(date);if(d===null)return '';if(d<0)return kind==='due'?`<span class="status" style="background:#fdecec;color:var(--danger-strong)">${-d}d overdue</span>`:'<span class="status">Past</span>';if(d===0)return '<span class="status planned">Today</span>';if(d===1)return '<span class="status planned">Tomorrow</span>';return `<span class="status progress">in ${d}d</span>`}
 const Q_CSV_HEAD=['Question','Subject','Topic','Type','Marks','Difficulty','Bloom','Options','Correct','Answer'];
+/* the letter of the correct option from a table cell: A, (b), 3, or the text of the option; '' when it fits none */
+function tKeyFrom(v,opts){const s=String(v??'').trim();if(!s)return '';const low=x=>String(x).trim().toLowerCase(),i=opts.findIndex(o=>low(o)===low(s));if(i>=0)return OPT_LETTERS[i];const m=/^(?:option\s*)?\(?([a-h]|[1-8])\)?[.)]?$/i.exec(s);if(!m)return '';const c=m[1].toUpperCase(),k=/\d/.test(c)?+c-1:OPT_LETTERS.indexOf(c);return k<Math.max(opts.length,1)||!opts.length?OPT_LETTERS[k]:''}
 function tDraftTotal(d){return d.sections.reduce((s,sec)=>s+sec.questions.reduce((a,q)=>a+tMarks(q),0),0)}
 function tDraftCount(d){return d.sections.reduce((s,sec)=>s+sec.questions.length,0)}
 function tPickBalanced(pool,n){let by={},out=[];tShuffle(pool).forEach(q=>{(by[q.difficulty||'?']||=[]).push(q)});let keys=Object.keys(by);while(out.length<n&&keys.some(k=>by[k].length)){for(const k of keys){if(out.length>=n)break;if(by[k].length)out.push(by[k].shift())}}return out}

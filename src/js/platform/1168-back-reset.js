@@ -18,9 +18,11 @@ function navPop(e){const s=e.state;if(!s||!s.fc&&s.fc!==0)return;
  NAV.i=s.fc;navShow(s.w);navBtn();const y=NAV.y[s.fc]||0;window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y))}
 FCX.navBack=()=>{if(NAV.i>0)history.back()};
 /* the link to the page above, at the same place on every inner page */
-const NAV_UP={...Object.fromEntries(Object.entries(SB_SUB).flatMap(([p,L])=>L.map(([k])=>[k,p])))},NAV_NAME={research:'Research Hub',data:'Data Laboratory',stats:'Statistics Lab',meta:'Meta-Analysis Studio'};
-function navUp(){const up=NAV_UP[current],w=up&&content.querySelector(':scope > .welcome');if(!w||w.querySelector('.slback')||current==='project'&&(PRJ.id!=null||PRJ.ms!=null))return;
- [...w.querySelectorAll('button')].filter(b=>b.textContent.trim()==='← '+NAV_NAME[up]).forEach(b=>b.remove());const b=document.createElement('button');b.type='button';b.className='linklike slback';b.dataset.fcx='navUp';b.dataset.id=up;b.textContent='← '+(NAV_NAME[up]||pages[up]);(w.querySelector(':scope > div')||w).prepend(b)}
+const NAV_UP={...Object.fromEntries(Object.entries(SB_SUB).flatMap(([p,L])=>L.map(([k])=>[k,p])))},NAV_NAME={research:'Research Hub',data:'Data Laboratory',stats:'Statistics Lab',meta:'Meta-Analysis Studio',dataviz:'Data visualisation',testguide:'Which test should I use?'};
+/* v2.4: Group charts opens from Data visualisation (Box & bar plots) and from the test guide as well; the link then goes back there */
+let navFrom='';function navCame(p){if(p!==current)navFrom=p==='groupchart'&&(current==='dataviz'||current==='testguide')?current:''}
+function navUp(){const up=(current==='groupchart'&&navFrom)||NAV_UP[current],w=up&&content.querySelector(':scope > .welcome');if(!w||w.querySelector('.slback')||current==='project'&&(PRJ.id!=null||PRJ.ms!=null))return;
+ [...w.querySelectorAll('button')].filter(b=>['← '+NAV_NAME[up],'← '+NAV_NAME[NAV_UP[current]]].includes(b.textContent.trim())).forEach(b=>b.remove());const b=document.createElement('button');b.type='button';b.className='linklike slback';b.dataset.fcx='navUp';b.dataset.id=up;b.textContent='← '+(NAV_NAME[up]||pages[up]);(w.querySelector(':scope > div')||w).prepend(b)}
 FCX.navUp=k=>{go(k);window.scrollTo(0,0)};
 
 /* ---------- Reset ---------- */

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.3.1 — 2027-01-02
+**Corrections. Please update: one of them concerns results.** Your saved work does not change.
+
+- **Tables with an empty top-left cell, pasted from Excel:** Interaction networks, Water quality, Functional diversity, Repeated counts and Occupancy read the headings one column too far to the left and left out the last column, without a message. The names and all columns are now read correctly. **If your table had an empty top-left cell in one of these five tools, run the analysis again.** Tables with a word in that cell, such as *Site*, were always read correctly.
+- The same for tables whose heading has no cell above the row names, as R writes them; here Many sites was affected too.
+- Question bank, importing a CSV file: a correct answer written in full (*Left ventricle*) was stored as its first letter, so the answer key could be wrong. FieldClass now finds the option, and names the questions whose correct answer is not clear. Please check the answer key of questions that you imported in this way.
+- Exam builder: after a question was swapped, the list moved up by one row, so a second click swapped the next question. It now stays in place.
+- Scientific names are in italics in every chart: *Shorea robusta*, *C. cerinorubellum*, *Quercus* sp. Exported pictures, slides and manuscripts have them too. Settings & Backup → Profile and appearance turns this off, or takes your own list (`platform/engine/1229-scientific-names.js`).
+- Data visualisation → *Box & bar plots*: the link at the top goes back to Data visualisation, not to the Statistics Lab.
+- The button for a Word paper says *.docx*, which is the file you get.
+
 ## 2.3 — 2026-12-31
 **All your attached files are in the automatic backup, and long pages are easier on a phone.** No result changes.
 

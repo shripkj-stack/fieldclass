@@ -25,7 +25,7 @@ const FC_WORKSPACE=[
  ['auditLog','list','Audit log'],['datasetVersions','list','Dataset versions',{lazy:1}],['sheetDesigner','settings','Data sheet designer'],
  // Statistics Lab and data visualisation
  ['testGuide','record','Test guide answers'],['mixedCfg','settings','Mixed model settings'],['behaviourRec','record','Field recorder of behaviour'],['groupChart','settings','Group chart settings'],
- ['multiSite','settings','Many-sites settings'],['analyses','list','Analysis history',{mine:1,lazy:1}],['analysisLog','record','Analysis log (tamper-evident)'],['analysisPlans','list','Analysis plans',{mine:1}],['recipes','list','Analysis recipes',{mine:1}],['dvCfg','settings','Data visualisation settings'],
+ ['multiSite','settings','Many-sites settings'],['analyses','list','Analysis history',{mine:1,lazy:1}],['analysisLog','record','Analysis log (tamper-evident)'],['analysisPlans','list','Analysis plans',{mine:1}],['recipes','list','Analysis recipes',{mine:1}],['dvCfg','settings','Data visualisation settings'],['sciNames','settings','Scientific names in charts'],
  // Teaching Studio
  ['questions','list','Question bank',{mine:1}],['courses','list','Courses',{mine:1}],['courseTopics','list','Syllabus topics'],
  ['programmes','list','Programmes'],['syllabusVersions','list','Syllabus versions'],['lectures','list','Lectures',{mine:1}],
@@ -55,7 +55,7 @@ function fcWsRepair(st){const fixed=[];
 /* v1.98: the fields inside a record that a page cannot do without. l = a list, r = a list of records (what is no record is taken out),
    s = text; a capital letter: also put there when it is missing. Everything else a page can show or leave out by itself */
 const FC_WS_SHAPE={manuscripts:{blocks:'r'},metaHistory:{studyData:'r'},analysisPlans:{versions:'R'},recipes:{steps:'R'},courseTopics:{unit:'s'},lectures:{topicIds:'L',methods:'l'},paperDrafts:{sections:'r'},
- quizzes:{created:'S',questions:'R'},importBatches:{skipped:'l'},analyses:{methods:'L',results:'R'},dvCfg:{vars:'l'},metaRegCfg:{selected:'l'},extractCfg:{fields:'r'},analysisLog:{entries:'r'},examWorking:{blueprint:'r'}};
+ quizzes:{created:'S',questions:'R'},importBatches:{skipped:'l'},analyses:{methods:'L',results:'R'},dvCfg:{vars:'l'},metaRegCfg:{selected:'l'},extractCfg:{fields:'r'},analysisLog:{entries:'r'},examWorking:{blueprint:'r'},sciNames:{also:'s',never:'s'}};
 function fcWsShape(st,fixed){const isO=x=>!!x&&typeof x==='object';
  for(const k in FC_WS_SHAPE){const F=FC_WS_SHAPE[k],v=st[k];if(!isO(v))continue;for(const o of Array.isArray(v)?v:[v]){if(!isO(o)||Array.isArray(o))continue;
   for(const f in F){const t=F[f],low=t.toLowerCase(),x=o[f],none=x===undefined;if(none&&t===low)continue;let bad=false;

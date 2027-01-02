@@ -55,3 +55,31 @@ test('sample dataset opens in every chart type', async ({ app }) => {
     await expect(page.locator('#dvFig svg'), cfg.type).toHaveCount(1);
   }
 });
+
+test('scientific names are in italics in the charts, on the page and in the exported file', async ({ app }) => {
+  const { page } = app;
+  const r = await page.evaluate(async () => {
+    const it = s => [...new DOMParser().parseFromString(s, 'image/svg+xml').querySelectorAll('tspan[font-style="italic"]')].map(e => e.textContent), wait = () => new Promise(r => setTimeout(r, 60));
+    const c = gcCfg(); c.text = 'Ceriagrion cerinorubellum: 3,4,5,6,5\nIschnura senegalensis: 7,8,9,8,7\nHouse sparrow: 1,2,3,2,2'; c.src = 'paste'; c.title = 'Eggs of Shorea robusta & co'; state.groupChart = c; go('groupchart'); gcUpdate(); await wait();
+    const svg = document.querySelector('#gcFig svg'), out = { page: it(svg.outerHTML), file: it(figPrepare(svg).xml), all: svg.textContent };
+    sciSet('off', true); gcUpdate(); await wait(); out.off = it(document.querySelector('#gcFig svg').outerHTML);
+    sciSet('off', false); sciSet('never', 'Ischnura senegalensis'); sciSet('also', 'House'); gcUpdate(); await wait(); out.own = it(document.querySelector('#gcFig svg').outerHTML); state.sciNames = {};
+    out.forest = it(sciMark('<svg xmlns="http://www.w3.org/2000/svg"><text x="1">Passer domesticus 2020</text><text x="1">Smith 2019</text></svg>', sciCfg()));
+    go('settings'); out.card = !!document.querySelector('#set-you #sciCard'); return out;
+  });
+  expect(r.page.join(' ')).toContain('Ceriagrion'); expect(r.page.join(' ')).toContain('cerinorubellum'); expect(r.page).toContain('Shorea robusta');
+  expect(r.page.join(' ')).not.toContain('sparrow'); expect(r.file).toEqual(r.page); expect(r.all).toContain('& co');
+  expect(r.off).toEqual([]); expect(r.own.join(' ')).toContain('House'); expect(r.own.join(' ')).not.toContain('Ischnura');
+  expect(r.forest).toEqual(['Passer domesticus']); expect(r.card).toBe(true);
+});
+
+test('what is a scientific name, and what is not', async ({ app }) => {
+  const { page } = app;
+  const r = await page.evaluate(() => { const f = t => sciFind(t).map(([a, b]) => t.slice(a, b)).join('|'); return {
+    yes: ['Onychargia atrocyana', 'Homo sapiens', 'Zea mays', 'Passer domesticus', 'E. coli', 'Mus musculus', 'Panthera leo'].map(f),
+    no: ['Body mass', 'House sparrow', 'Corpus luteum', 'Diabetes mellitus', 'Species data', 'Sites means', 'Mishra et al. 2019', 'Males females', 'No. larvae', 'Wilcoxon rank-sum', 'Left hippocampus', 'Water hyacinth'].map(f),
+    part: [f('Eggs of C. cerinorubellum (mm)'), f('Quercus sp.'), f('Oryza sativa subsp. indica'), f('Ceriagrion cerinorub…')] } });
+  expect(r.yes).toEqual(['Onychargia atrocyana', 'Homo sapiens', 'Zea mays', 'Passer domesticus', 'E. coli', 'Mus musculus', 'Panthera leo']);
+  expect(r.no.filter(Boolean)).toEqual([]);
+  expect(r.part).toEqual(['C. cerinorubellum', 'Quercus', 'Oryza sativa|indica', 'Ceriagrion cerinorub']);
+});

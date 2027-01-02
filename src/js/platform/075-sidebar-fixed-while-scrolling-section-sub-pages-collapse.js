@@ -16,7 +16,7 @@ function sbSync(){const side=document.querySelector('.sidebar');if(!side)return;
  side.querySelectorAll('.navsub').forEach(box=>{const k=box.dataset.parent;box.hidden=k!==parent||(k===sbShut&&p===k);const b=side.querySelector(`button[data-page="${k}"]`);if(b)b.setAttribute('aria-expanded',String(!box.hidden))});
  side.querySelectorAll('button[data-page]').forEach(b=>{const inSub=!!b.closest('.navsub'),on=inSub?b.dataset.page===p:b.dataset.page===parent;b.classList.toggle('active',on);if(on&&(inSub||parent===p))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  const a=side.querySelector('.navsub:not([hidden]) button.active')||side.querySelector('.nav > button.active');if(a){const sr=side.getBoundingClientRect(),r=a.getBoundingClientRect();if(r.top<sr.top+8)side.scrollTop-=sr.top+8-r.top;else if(r.bottom>sr.bottom-8)side.scrollTop+=r.bottom-(sr.bottom-8)}}
-function go(p){if(p!==current)sbShut='';fcStep('fcSeenForget');fcStep('rsBeforeGo');if(p==='biology')bioTab=null;content.classList.remove('toolpage');fcStep('fcTraceReset');goBase(p);fcStep('rsAfterGo');sbSync();fcStep('abRenderBarV143');fcStep('pfRenderAvatar');fcStep('fcBkStatus');fcStep('fkPage',p)}
+function go(p){if(p!==current)sbShut='';fcStep('fcSeenForget');fcStep('rsBeforeGo');fcStep('navCame',p);if(p==='biology')bioTab=null;content.classList.remove('toolpage');fcStep('fcTraceReset');goBase(p);fcStep('rsAfterGo');sbSync();fcStep('abRenderBarV143');fcStep('pfRenderAvatar');fcStep('fcBkStatus');fcStep('fkPage',p)}
 (function(){try{sbInit()}catch(e){console.warn('sidebar',e)}})();
 
 async function exMetaLoad(){

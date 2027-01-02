@@ -5,7 +5,7 @@
 const SET_PARTS=[['backup','Back up and restore','Keep a copy of all your work, and bring it back.',[['Manual backup and restore','#fcProtCard'],['Automatic backups to a folder']]],
  ['folders','Folders and files','Where FieldClass keeps your files on this computer.',[['#fcdCard'],['#fsCard']]],
  ['undo','Get something back','Items that you deleted, and your work as it was before a restore or a reset.',[['#trashCard'],['#safetyCard']]],
- ['you','Profile and appearance','Your name on your documents, the pages that you see first, and light or dark.',[['.pfcard','👤 How you use FieldClass'],['Appearance']]],
+ ['you','Profile and appearance','Your name on your documents, the pages that you see first, and light or dark.',[['.pfcard','👤 How you use FieldClass'],['Appearance','#sciCard']]],
  ['more','Practice and updates','Invented data to try FieldClass with, new versions, and a description of the backup file.',[['.fcsamplecard','For other programs'],['🔄 Update & install']]],
  ['storage','Storage and removal','How much this browser holds. The buttons that empty FieldClass are here.',[['Storage'],['Workspace contents']]]];
 function setJump(id){const s=document.getElementById('set-'+id);if(!s)return;const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;s.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'});s.querySelector('h3').focus({preventScroll:true})}

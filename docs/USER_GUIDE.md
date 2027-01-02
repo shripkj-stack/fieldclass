@@ -1,6 +1,6 @@
 <img src="logo.svg" alt="" width="72">
 
-# FieldClass: Biology Research & Teaching — User guide (version 2.3)
+# FieldClass: Biology Research & Teaching — User guide (version 2.3.1)
 
 *An offline workspace for biology research and teaching.* The same guide is built into the app (**📖 Help**) and available as a [PDF](FieldClass_user_guide.pdf).
 
@@ -688,6 +688,8 @@ Example: *“Females at ponds were larger than those in paddy fields (31.1 vs 29
 - **Normal Q–Q plot** — sample against normal quantiles with the quartile line and the Shapiro–Wilk test, one panel per group: a visual check of normality before a t-test or ANOVA.
 - **Correlation matrix** — Pearson or Spearman coefficients for every pair of variables (pairwise complete observations) as a coloured grid from −1 (red) to +1 (blue), with significance stars after Holm or Benjamini–Hochberg adjustment.
 - **Heatmap** — a table of values as colours: the numeric columns of a table, or a summary (count, mean, sum, median) for two categories such as species × site; optional z-scores by row or column or log₁₀(x + 1), and rows and columns ordered by hierarchical clustering with dendrograms.
+
+**Scientific names.** FieldClass writes species names in italics in every chart, on the page and in the exported file. It recognises them by their form (*Shorea robusta*, *C. cerinorubellum*, *Quercus* sp.), so a genus alone is not recognised. In **Settings & Backup → Profile and appearance → Scientific names in charts** you can add words, such as a genus, name words that must stay upright, or turn the italics off. In the R scripts the names are upright.
 
 **One chart style (from version 1.70).** The charts under a result use the Okabe–Ito colours, which readers with colour-blindness can tell apart. Each series also has its own dash pattern and mark, so a chart still works when it is printed in grey.
 
