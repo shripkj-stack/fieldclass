@@ -12,6 +12,7 @@
 
 **Repaired**
 - Importing questions: a correct answer written in full (*Left ventricle*) was stored as its first letter. FieldClass now finds the option, and lists questions whose correct answer is not clear.
+- Exam builder: after a question was swapped, the list moved up by one row, so a second click swapped the next question. It now stays in place.
 - The button for a Word paper says *.docx*, which is the file you get.
 - The heading of a result or a card is no longer hidden under the top bar when the page scrolls to it.
 - Phones: the questions of a draft paper in the exam builder can be read; they were one word wide.

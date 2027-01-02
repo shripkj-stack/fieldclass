@@ -63,6 +63,7 @@ test('"answer any" counts in the marks, the instruction and the printed paper', 
     const w = tExamState(); w.draft = tNewDraft(); w.blueprint = [{ name: 'Section A', type: 'Short answer', count: 8, any: '5', marks: 4, difficulty: '', topic: '', instructions: 'Answer all questions.' }];
     go('teaching'); teachSetTab('exam'); teachGenerateFromBlueprint();
     const d = tExamState().draft, s = d.sections[0], out = { total: tDraftTotal(d), ins: s.instructions, general: d.instructions, print: tPaperHTML(d, 'paper') };
+    const y = () => Math.round(document.querySelector('#content input[value="Section A"]:last-of-type').getBoundingClientRect().top + document.documentElement.scrollHeight), y0 = y(); teachSwapQ(0, 0); out.moved = y() - y0;
     teachSetAny(0, ''); out.all = [tDraftTotal(tExamState().draft), tExamState().draft.sections[0].instructions];
     tExamState().draft.sections[0].instructions = 'My own words'; teachSetAny(0, '3'); out.own = [tDraftTotal(tExamState().draft), tExamState().draft.sections[0].instructions];
     out.old = tDraftTotal({ sections: [{ questions: [{ marks: 2 }, { marks: 3 }] }] });
@@ -70,6 +71,7 @@ test('"answer any" counts in the marks, the instruction and the printed paper', 
     out.bn = tAnyText(5, 'bn'); return out;
   });
   expect(r.total).toBe(20);
+  expect(r.moved, 'nothing moves after a swap').toBe(0);
   expect(r.ins).toBe('Answer any five questions.');
   expect(r.general).not.toContain('Answer all');
   expect(r.print).toContain('Answer any five questions.');
